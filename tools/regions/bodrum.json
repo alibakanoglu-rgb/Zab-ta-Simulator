@@ -1,0 +1,30 @@
+{
+ "ad": "Bodrum",
+ "land": "tools/kaynak/bodrum_land.png",
+ "zones": "tools/bodrum_zones.json",
+ "venues": "data/bodrum/venues.json",
+ "routes": "data/bodrum/routes.json",
+ "out": "data/bodrum",
+ "city_margin": 40,
+ "cut_bottom": 0,
+ "beaches": [
+  [
+   40,
+   240,
+   140,
+   300
+  ],
+  [
+   370,
+   240,
+   500,
+   300
+  ],
+  [
+   500,
+   250,
+   600,
+   330
+  ]
+ ]
+}

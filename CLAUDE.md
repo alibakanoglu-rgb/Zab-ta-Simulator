@@ -1,0 +1,29 @@
+# Zabıta Simülatörü 3D — Otonom Çalışma Kuralları
+
+Bu depo, Steam için geliştirilen mizahi açık dünya oyunu **Zabıta Simülatörü**'nün (günümüz Türkiyesi, GTA tarzı) Godot 4.7.2 projesidir. Depo sahibi Türkçe konuşur; tüm notlar, commit mesajları ve oyun metinleri **Türkçe**.
+
+## Her oturumda yapılacaklar (sırayla)
+1. `YAPILACAKLAR.md` dosyasını oku. **"ACİL"** bölümü boş değilse önce onu yap (kullanıcının bildirdiği hatalar).
+2. Kullanıcı test etmeden üst üste 3 sürüm çıktıysa (`SURUM_NOTLARI.md`'de "test bekliyor" sayısına bak) riskli yeni sistem ekleme; yalnızca küçük, düşük riskli işler (metin, veri, görsel ince ayar, kod temizliği) yap.
+3. "SIRADAKİ" listesinin **en üstündeki** işi al. Bir oturumda tek iş; çok büyükse alt adımlara böl, ilk adımı yap, kalanı listeye yaz.
+4. Kodla. Kurallar aşağıda.
+5. `python3 tools/gdlint.py` çalıştır, "toplam 0" görmeden commit etme.
+6. `project.godot` içindeki `config/name` sürüm numarasını ve `ui/title_screen.gd` içindeki "3D Prototip vN (...)" yazısını bir artır.
+7. `SURUM_NOTLARI.md` en üste yeni sürüm: ne değişti (oyuncunun göreceği dille, 3-6 madde), riskler, "test bekliyor".
+8. `YAPILACAKLAR.md`: işi "BİTENLER"e taşı, iş sırasında fark ettiğin yeni işleri "SIRADAKİ"ye ekle.
+9. Commit + `main`'e push. Commit mesajı Türkçe: `vN: kısa özet`.
+10. Son mesajında kullanıcıya 2-4 cümlelik özet ver (ne yapıldı, nasıl test edilir).
+
+## Kod kuralları (önemli, uyulmazsa oyun açılmaz)
+- GDScript'te **Variant kaynaklı `:=` YASAK** (kullanıcının Godot sürümü tip çıkarımında hata veriyor). Açık tip yaz: `var x: int = ...` ya da `var x = ...`.
+- Girintiler **tab**. Python ile dosya düzenlerken eski metin bulunamazsa sessizce geçme: `assert old in s` kullan.
+- Oyun mantığı 2D piksel koordinatında (`main.gd`, `world/*`), **8 px = 1 m**, 1 karo = 48 px = 6 m. 3D katman (`world3d/world3d.gd`) bu durumu okuyup çizer; 2D düğümler gizli ama çalışır. 2D düğümleri görünür yapma.
+- Mimari ve dosyalar: `docs/3d-prototip-durumu.md`. Konsept çizimler: `art/concept/`.
+- Godot burada çalıştırılamıyor: değişikliklerini kafanda çalıştır, null erişimlerini ve sıralamayı (kim önce `_ready`/`_init` olur) kontrol et. Başka sistemlerin hemen çağırabileceği düğümleri `_init()`'te kur.
+- Gerçek marka/logo/kurum adı kullanma; parodi isimler (Turkcel, Trendoş, Doyurgan, Cıvıl...) kullan.
+- Mizah: hafif, sevecen Türkiye gözlemi; kimseyi aşağılamayan, siyasi taraf tutmayan.
+- Büyük ikili dosya (>5 MB) ekleme. 3D model gerekirse `art/models/` altına ≤2 MB .glb.
+
+## Kullanıcıyla iletişim
+- Kullanıcı test edip hata bildirince `YAPILACAKLAR.md` "ACİL"e yazılır (kullanıcı ya da sohbet oturumu yazar).
+- Kullanıcının tercihleri: mentor tarzı, kısa "Öğrenme Notu" (en fazla 1-2), onay sormadan ilerle, hata düzeltirken kök nedeni bir paragrafla açıkla.

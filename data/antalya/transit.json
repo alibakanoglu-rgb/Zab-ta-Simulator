@@ -1,0 +1,39 @@
+{
+ "_not": "Antalya hatları.",
+ "lines": [
+  {
+   "n": "Nostaljik Tramvay",
+   "dk": 4,
+   "ucret": 30,
+   "stops": [
+    2017,
+    2018,
+    2019
+   ]
+  },
+  {
+   "n": "Antray",
+   "dk": 5,
+   "ucret": 30,
+   "stops": [
+    2015,
+    2016
+   ]
+  },
+  {
+   "n": "Dolmuş Konyaaltı–Merkez–Lara",
+   "dk": 8,
+   "ucret": 40,
+   "stops": [
+    2020,
+    2016,
+    2021
+   ]
+  }
+ ],
+ "anlar": [
+  "Tramvayda klima çalışıyordu. Herkes klimanın altına toplandı, tramvay yan yattı (biraz).",
+  "Dolmuşta Almanca, Rusça ve Türkçe aynı anda 'durakta inecek var' dendi.",
+  "Antray'da biri bavulla yer kapattı. Bavul daha rahattı."
+ ]
+}

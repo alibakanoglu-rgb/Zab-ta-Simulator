@@ -1,0 +1,92 @@
+{
+ "ziyapasa": {
+  "rect": [
+   150,
+   110,
+   300,
+   250
+  ],
+  "ad": "Ziyapaşa ve Kurtuluş",
+  "stil": 5
+ },
+ "merkezpark": {
+  "rect": [
+   262,
+   150,
+   316,
+   320
+  ],
+  "ad": "Merkez Park",
+  "stil": 5
+ },
+ "tasköprü": {
+  "rect": [
+   338,
+   200,
+   420,
+   280
+  ],
+  "ad": "Taşköprü ve Sabancı",
+  "stil": 5
+ },
+ "kazancilar": {
+  "rect": [
+   400,
+   200,
+   500,
+   300
+  ],
+  "ad": "Kazancılar ve Büyük Saat",
+  "stil": 0
+ },
+ "tepebag": {
+  "rect": [
+   340,
+   280,
+   440,
+   360
+  ],
+  "ad": "Tepebağ",
+  "stil": 0
+ },
+ "gar": {
+  "rect": [
+   380,
+   100,
+   500,
+   200
+  ],
+  "ad": "Adana Garı",
+  "stil": 5
+ },
+ "otogar": {
+  "rect": [
+   60,
+   250,
+   160,
+   340
+  ],
+  "ad": "Otogar",
+  "stil": 5
+ },
+ "resatbey": {
+  "rect": [
+   160,
+   250,
+   300,
+   340
+  ],
+  "ad": "Reşatbey",
+  "stil": 5
+ },
+ "baraj": {
+  "rect": [
+   150,
+   60,
+   300,
+   110
+  ],
+  "ad": "Baraj Kıyısı",
+  "stil": 5
+ }
+}

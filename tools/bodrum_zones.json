@@ -1,0 +1,92 @@
+{
+ "gumbet": {
+  "rect": [
+   30,
+   190,
+   150,
+   300
+  ],
+  "ad": "Gümbet",
+  "stil": 4
+ },
+ "yeldegirmeni": {
+  "rect": [
+   150,
+   200,
+   222,
+   352
+  ],
+  "ad": "Yel Değirmenleri Tepesi",
+  "stil": 4
+ },
+ "marina": {
+  "rect": [
+   205,
+   200,
+   318,
+   300
+  ],
+  "ad": "Marina",
+  "stil": 4
+ },
+ "kale": {
+  "rect": [
+   312,
+   250,
+   360,
+   370
+  ],
+  "ad": "Kale Önü",
+  "stil": 4
+ },
+ "carsi": {
+  "rect": [
+   318,
+   190,
+   400,
+   252
+  ],
+  "ad": "Çarşı",
+  "stil": 4
+ },
+ "kumbahce": {
+  "rect": [
+   370,
+   200,
+   520,
+   300
+  ],
+  "ad": "Kumbahçe",
+  "stil": 4
+ },
+ "dogu": {
+  "rect": [
+   500,
+   200,
+   610,
+   300
+  ],
+  "ad": "Kumbahçe Doğu",
+  "stil": 4
+ },
+ "kuzey": {
+  "rect": [
+   180,
+   120,
+   420,
+   200
+  ],
+  "ad": "Kuzey Mahalleler",
+  "stil": 4
+ },
+ "otogar": {
+  "rect": [
+   320,
+   130,
+   390,
+   175
+  ],
+  "ad": "Otogar",
+  "stil": 4
+ }
+}

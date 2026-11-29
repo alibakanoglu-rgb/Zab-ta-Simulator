@@ -1,0 +1,103 @@
+{
+ "_not": "Devriye işgal noktaları: id = mekân id, n = nesne sayısı, r = yayılma yarıçapı (karo, 1 karo = 48 px)",
+ "spots": [
+  {
+   "id": 13,
+   "n": 6,
+   "r": 4.0
+  },
+  {
+   "id": 14,
+   "n": 4,
+   "r": 3.0
+  },
+  {
+   "id": 1,
+   "n": 4,
+   "r": 3.0
+  },
+  {
+   "id": 322,
+   "n": 8,
+   "r": 4.3
+  },
+  {
+   "id": 323,
+   "n": 7,
+   "r": 4.0
+  },
+  {
+   "id": 324,
+   "n": 6,
+   "r": 3.7
+  },
+  {
+   "id": 325,
+   "n": 6,
+   "r": 3.7
+  },
+  {
+   "id": 326,
+   "n": 6,
+   "r": 3.7
+  },
+  {
+   "id": 327,
+   "n": 7,
+   "r": 4.0
+  },
+  {
+   "id": 232,
+   "n": 5,
+   "r": 3.3
+  },
+  {
+   "id": 91,
+   "n": 8,
+   "r": 3.0
+  }
+ ],
+ "kinds": [
+  {
+   "n": "Sandalye",
+   "c": "c98a3a",
+   "lines": [
+    "Abi bir dakika koydum ya!",
+    "Müşteri oturacaktı ama!",
+    "Sandalye benim değil, komşunun."
+   ]
+  },
+  {
+   "n": "Masa",
+   "c": "a86a2a",
+   "lines": [
+    "O masada çay soğuyor amirim!",
+    "Masa kendi yürüdü oraya."
+   ]
+  },
+  {
+   "n": "Tezgâh",
+   "c": "d9c04a",
+   "lines": [
+    "Ekmek parası abi!",
+    "Tezgâh değil o, sergi."
+   ]
+  },
+  {
+   "n": "Ürün kasası",
+   "c": "6aa84f",
+   "lines": [
+    "Kasa boş zaten!",
+    "Domatesler hava alıyor."
+   ]
+  },
+  {
+   "n": "Tabela",
+   "c": "e8622a",
+   "lines": [
+    "Tabelasız nasıl bulsunlar beni?",
+    "O tabela 1987'den beri orada!"
+   ]
+  }
+ ]
+}

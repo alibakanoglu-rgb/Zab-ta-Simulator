@@ -1,0 +1,67 @@
+{
+ "_not": "Adana devriye.",
+ "spots": [
+  {
+   "id": 3051,
+   "n": 8,
+   "r": 3
+  },
+  {
+   "id": 3052,
+   "n": 8,
+   "r": 3
+  },
+  {
+   "id": 3053,
+   "n": 7,
+   "r": 3
+  }
+ ],
+ "kinds": [
+  {
+   "n": "Masa",
+   "c": "a86a2a",
+   "icon": 1,
+   "lines": [
+    "Kebap masası kaldırımda yenir abi, gelenek!",
+    "Masa değil o, ocakbaşının uzantısı."
+   ]
+  },
+  {
+   "n": "Sandalye",
+   "c": "c98a3a",
+   "icon": 0,
+   "lines": [
+    "Sandalye sıcakta yürüdü, ben koymadım.",
+    "Gölgeye kaçtı sandalye, ne yapayım."
+   ]
+  },
+  {
+   "n": "Tezgâh",
+   "c": "d9c04a",
+   "icon": 2,
+   "lines": [
+    "Bici bici sıcakta erir, tezgâh gölgede durmalı!",
+    "Bakır kazan kaldırımda parlıyor, reklam bu!"
+   ]
+  },
+  {
+   "n": "Ürün kasası",
+   "c": "6aa84f",
+   "icon": 3,
+   "lines": [
+    "Biberler hava alıyor abi, acıları artıyor.",
+    "Patlıcan kasası 1 dakika, yemin ederim."
+   ]
+  },
+  {
+   "n": "Tabela",
+   "c": "e8622a",
+   "icon": 4,
+   "lines": [
+    "'EN ACI KEBAP' yazıyor, doğru, test ettik.",
+    "Tabelasız kebapçı olur mu abi?"
+   ]
+  }
+ ]
+}

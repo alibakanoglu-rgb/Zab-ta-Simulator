@@ -1,0 +1,128 @@
+{
+ "_not": "Ek iş: hafta sonu pazar tezgâhı. Malzeme maliyeti peşin, 6 müşteri, pazarlık. Bölgeye göre ürün.",
+ "maliyet": 400,
+ "musteri_sayisi": 6,
+ "sure_dk": 90,
+ "urunler": {
+  "istanbul": [
+   {
+    "n": "Domates (kg)",
+    "f": 45
+   },
+   {
+    "n": "Çorap (5'li)",
+    "f": 100
+   },
+   {
+    "n": "Telefon kılıfı",
+    "f": 150
+   },
+   {
+    "n": "Simit (10'lu)",
+    "f": 180
+   }
+  ],
+  "bodrum": [
+   {
+    "n": "Mandalina (kg)",
+    "f": 60
+   },
+   {
+    "n": "Hasır şapka",
+    "f": 220
+   },
+   {
+    "n": "Zeytinyağlı sabun",
+    "f": 90
+   },
+   {
+    "n": "Deniz kabuğu magnet",
+    "f": 70
+   }
+  ],
+  "antalya": [
+   {
+    "n": "Portakal (kg)",
+    "f": 40
+   },
+   {
+    "n": "Plaj havlusu",
+    "f": 250
+   },
+   {
+    "n": "Muz (kg)",
+    "f": 85
+   },
+   {
+    "n": "Güneş gözlüğü",
+    "f": 200
+   }
+  ],
+  "adana": [
+   {
+    "n": "Pul biber (500 g)",
+    "f": 120
+   },
+   {
+    "n": "Patlıcan (kg)",
+    "f": 35
+   },
+   {
+    "n": "Şalgam (L)",
+    "f": 60
+   },
+   {
+    "n": "Pamuk havlu",
+    "f": 180
+   }
+  ]
+ },
+ "musteriler": [
+  {
+   "s": "Teyze",
+   "t": "Evladım bu {u} kaç? {o} vereyim, ben senin annen yaşındayım."
+  },
+  {
+   "s": "Öğrenci",
+   "t": "Abi {u}'ya {o} lira, burs yattı ama yetmedi."
+  },
+  {
+   "s": "Turist",
+   "t": "How much {u}? I give {o}. Is good price?"
+  },
+  {
+   "s": "Amca",
+   "t": "Bizim zamanımızda {u} bedavaydı. Neyse, {o}."
+  },
+  {
+   "s": "Pazarcı komşu",
+   "t": "Kardeş {u}'yu bana {o}'ya ver, ben satarım daha pahalıya. Şaka. Değil."
+  },
+  {
+   "s": "Genç çift",
+   "t": "{u} alalım mı? Alalım. {o} olur mu abi?"
+  }
+ ],
+ "surprizler": [
+  {
+   "t": "Meslektaşın zabıta geldi: 'Etiket nerede?' Sen de zabıtasın. Göz göze geldiniz. Etiket yazdın.",
+   "para": 0,
+   "esnaf": 1
+  },
+  {
+   "t": "Bir martı tezgâhtan ürün kaptı. Müşteri alkışladı, sen ağladın.",
+   "para": -40,
+   "esnaf": 0
+  },
+  {
+   "t": "Yan tezgâh sana çay ikram etti. Pazar dayanışması.",
+   "para": 0,
+   "esnaf": 2
+  },
+  {
+   "t": "Yağmur başladı, naylon örttün, iki müşteri sığınmak için alışveriş yaptı.",
+   "para": 120,
+   "esnaf": 1
+  }
+ ]
+}

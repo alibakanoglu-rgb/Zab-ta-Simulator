@@ -1,0 +1,318 @@
+[
+ {
+  "id": "b_yol1",
+  "n": "Neyzen Tevfik Caddesi (marina)",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    205,
+    256
+   ],
+   [
+    240,
+    250
+   ],
+   [
+    272,
+    248
+   ],
+   [
+    300,
+    252
+   ],
+   [
+    318,
+    262
+   ]
+  ],
+  "d": "Marina boyunca, yatlar ve dondurmacılar.",
+  "dash": false
+ },
+ {
+  "id": "b_yol2",
+  "n": "Kıbrıs Şehitleri Caddesi (Kumbahçe)",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    360,
+    258
+   ],
+   [
+    392,
+    248
+   ],
+   [
+    432,
+    242
+   ],
+   [
+    472,
+    246
+   ],
+   [
+    508,
+    256
+   ]
+  ],
+  "d": "Barlar Sokağı'na paralel sahil caddesi.",
+  "dash": false
+ },
+ {
+  "id": "b_yol3",
+  "n": "Atatürk Caddesi",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    318,
+    262
+   ],
+   [
+    330,
+    232
+   ],
+   [
+    360,
+    214
+   ],
+   [
+    400,
+    210
+   ],
+   [
+    440,
+    212
+   ],
+   [
+    505,
+    222
+   ]
+  ],
+  "d": "Merkezin omurgası.",
+  "dash": false
+ },
+ {
+  "id": "b_yol4",
+  "n": "Gümbet Yolu",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    35,
+    238
+   ],
+   [
+    90,
+    236
+   ],
+   [
+    140,
+    228
+   ],
+   [
+    190,
+    222
+   ],
+   [
+    240,
+    214
+   ],
+   [
+    300,
+    208
+   ],
+   [
+    330,
+    232
+   ]
+  ],
+  "d": "Tepeden Gümbet'e iner.",
+  "dash": false
+ },
+ {
+  "id": "b_yol5",
+  "n": "Otogar Bağlantısı",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    330,
+    232
+   ],
+   [
+    338,
+    190
+   ],
+   [
+    350,
+    152
+   ]
+  ],
+  "d": "Otogar ve havalimanı yönü.",
+  "dash": false
+ },
+ {
+  "id": "b_yol6",
+  "n": "Turgutreis Yolu (kilitli yön)",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    300,
+    208
+   ],
+   [
+    262,
+    170
+   ],
+   [
+    205,
+    125
+   ],
+   [
+    150,
+    70
+   ]
+  ],
+  "d": "Turgutreis ve Yalıkavak yönü (yakında).",
+  "dash": false
+ },
+ {
+  "id": "b_dis1",
+  "n": "Milas-Bodrum Havalimanı bağlantısı",
+  "k": "dis",
+  "c": "#ffffff",
+  "w": 3,
+  "pts": [
+   [
+    350,
+    152
+   ],
+   [
+    420,
+    100
+   ],
+   [
+    560,
+    40
+   ]
+  ],
+  "d": "Havalimanı harita dışında (35 km).",
+  "dash": true,
+  "lbl": [
+   470,
+   70,
+   "Havalimanı"
+  ]
+ },
+ {
+  "id": "b_dis2",
+  "n": "İstanbul otobüsleri (otogar)",
+  "k": "dis",
+  "c": "#ffffff",
+  "w": 3,
+  "pts": [
+   [
+    350,
+    152
+   ],
+   [
+    380,
+    60
+   ],
+   [
+    400,
+    10
+   ]
+  ],
+  "d": "Gece otobüsü, 12 saat, 3 mola, 1 kavga.",
+  "dash": true,
+  "lbl": [
+   380,
+   40,
+   "İstanbul"
+  ]
+ },
+ {
+  "id": "b_vapur1",
+  "n": "Su taksisi: Gümbet–Marina–Kale",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    70,
+    290
+   ],
+   [
+    120,
+    340
+   ],
+   [
+    190,
+    372
+   ],
+   [
+    240,
+    330
+   ],
+   [
+    262,
+    300
+   ],
+   [
+    290,
+    330
+   ],
+   [
+    312,
+    372
+   ],
+   [
+    336,
+    384
+   ]
+  ],
+  "d": "Küçük tekne, büyük fiyat.",
+  "dash": true
+ },
+ {
+  "id": "b_vapur2",
+  "n": "Mavi Yolculuk teknesi",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    345,
+    378
+   ],
+   [
+    400,
+    392
+   ],
+   [
+    480,
+    385
+   ],
+   [
+    560,
+    360
+   ],
+   [
+    620,
+    380
+   ]
+  ],
+  "d": "Gün boyu koy turu, öğlen makarna.",
+  "dash": true
+ }
+]

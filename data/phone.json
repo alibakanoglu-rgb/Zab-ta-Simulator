@@ -1,0 +1,520 @@
+{
+ "_not": "Telefon içeriği. Mesajlar 'id' ile görevlerden açılır (msg adımı). always: true olanlar baştan açık. gundem: her gün sırayla 3 gönderi Cıvıl'ın başına eklenir.",
+ "chats": {
+  "anne": {
+   "n": "Annem",
+   "msgs": [
+    {
+     "id": "anne_ilk_gun",
+     "from": "Annem",
+     "t": "Oğlum ilk günün hayırlı olsun. Kombi çalışıyor mu? Börek yolladım otobüsle, şoföre sor, Erzincanlı."
+    },
+    {
+     "id": "anne_ilk_gun",
+     "from": "Annem",
+     "t": "Bir de telefonla zabıta olduğunu söyleme kimseye, yaramaz insanlar var."
+    },
+    {
+     "flag": "ucan_zabita",
+     "from": "Annem",
+     "t": "Oğlum seni telefonda uçarken gördüm. Dikkat et, şapkanı al."
+    },
+    {
+     "id": "anne_teyze",
+     "from": "Annem",
+     "t": "Oğlum Saadet teyzene uğra, Balat'ta. Eli boş gitme. Ama elin dolu da dönersin zaten."
+    }
+   ]
+  },
+  "is": {
+   "n": "Tarihi Yarımada Zabıta (İŞ)",
+   "msgs": [
+    {
+     "id": "is_grubu_hosgeldin",
+     "from": "Amir Rıza",
+     "t": "Ahmet'i gruba ekledim. Hoş geldin."
+    },
+    {
+     "id": "is_grubu_hosgeldin",
+     "from": "Kemal (kıdemli)",
+     "t": "Hoş geldin. Grupta günaydın çiçeği atmak zorunlu değil ama atılmazsa Rıza Amir alınır."
+    },
+    {
+     "id": "is_grubu_hosgeldin",
+     "from": "Amir Rıza",
+     "t": "🌹 Günaydın. 🌹"
+    },
+    {
+     "flag": "ucan_zabita",
+     "from": "Amir Rıza",
+     "t": "Ahmet. Bir daha rampa yok."
+    },
+    {
+     "id": "is_bahis_ihbar",
+     "from": "Kemal (kıdemli)",
+     "t": "Eminönü'ndeki tost büfesine ihbar var. Tostun yanında 'oran' satıyormuş. Bak bakalım."
+    }
+   ]
+  },
+  "nurten": {
+   "n": "Nurten Hanım (Ev sahibi)",
+   "msgs": [
+    {
+     "always": true,
+     "from": "Nurten Hanım",
+     "t": "Ahmet bey, sayaç fotoğrafını atar mısınız. Ben de atıyorum ama siz de atın."
+    }
+   ]
+  },
+  "salih": {
+   "n": "Salih (abi, Bodrum)",
+   "msgs": [
+    {
+     "always": true,
+     "from": "Salih",
+     "t": "Kanka İstanbul nasıl? Burada sezon bitti, plajda bir tek ben bir de şezlong kaldık."
+    },
+    {
+     "flag": "figuran",
+     "from": "Salih",
+     "t": "Kanka dizide gördüm seni! Bodrum'da da çekim var, gel figüran ol, şezlong denetleriz."
+    },
+    {
+     "id": "civil_viral",
+     "from": "Salih",
+     "t": "KANKA SEN Mİ O 😂 Bodrum'da herkes izledi. Şezlonglar bile güldü."
+    },
+    {
+     "id": "c4_salih",
+     "from": "Salih",
+     "t": "Elif, sezon nasıl? Şezlong görürsen bana haber ver, refleks oldu artık."
+    },
+    {
+     "id": "c4_anneanne",
+     "from": "Salih",
+     "t": "Antalya'ya geliyorum! Anneanne akşam yemeği yapıyor, sen de gel. Hayır demek yok, biliyorsun."
+    }
+   ]
+  },
+  "ahmet": {
+   "n": "Ahmet (kuzen)",
+   "msgs": [
+    {
+     "id": "ahmet_c2",
+     "from": "Ahmet",
+     "t": "Kuzen hayırlı olsun gece vardiyası. Taksim'de kokoreççi Geceyarısı'na benden selam söyle. Bir de borç verdiğim 500'ü."
+    },
+    {
+     "id": "ahmet_c2",
+     "from": "Ahmet",
+     "t": "Nurten Hanım kombiyi tamir ettirdi bu arada. Kombi şimdi ağlıyor, çalışmıyor ama duygusal."
+    },
+    {
+     "id": "ahmet_bulusma",
+     "from": "Ahmet",
+     "t": "Yarın öğlen Yavuz abide köfte? Salih'ten haber var, konuşmamız lazım. Bodrum'la ilgili."
+    },
+    {
+     "flag": "bodrum_emre",
+     "from": "Ahmet",
+     "t": "Bodrum'a giden kuzene güneş kremi! Şezlong mafyasına benden selam."
+    },
+    {
+     "flag": "bodrum_ahmet",
+     "from": "Ahmet",
+     "t": "Terlik aldım. Mavi. Bodrum'a hazırım. Nurten Hanım'a da söyledim, ağladı (kombi gibi)."
+    },
+    {
+     "id": "c3_gelis",
+     "from": "Ahmet",
+     "t": "Salih, ben yoldayım! Otobüs 12 saat. Otogarda karşıla, terliklerim mavi, tanırsın.",
+     "flag": "bodrum_ahmet"
+    },
+    {
+     "id": "c3_final",
+     "from": "Ahmet",
+     "t": "Tebrikler Salih! Nurten Hanım da tebrik etti, kombi de (ses çıkardı)."
+    }
+   ]
+  },
+  "nermin": {
+   "n": "Amir Nermin (Beyoğlu Gece)",
+   "msgs": [
+    {
+     "id": "ahmet_c2",
+     "from": "Amir Nermin",
+     "t": "Emre, gece grubuna hoş geldin. Burada günaydın çiçeği yok. İyi geceler baykuşu var. 🦉"
+    }
+   ]
+  },
+  "bodrum_is": {
+   "n": "Bodrum Zabıta (İŞ)",
+   "msgs": [
+    {
+     "id": "c3_gelis",
+     "from": "Amir Hülya",
+     "t": "Salih, sabah toplantı. Konu: şezlong. Yine.",
+     "always": false
+    },
+    {
+     "id": "c3_pansiyon",
+     "from": "Kâmil (kıdemli)",
+     "t": "Necdet'in adamları pazara da uğruyor. Mandalinacı Hüsnü bir şey biliyor."
+    },
+    {
+     "id": "c3_final",
+     "from": "Amir Hülya",
+     "t": "Salih. Belediye başkan yardımcısı aradı. Şezlong konusu çözülmüş. 40 yıldır ilk kez. Tebrikler."
+    }
+   ]
+  },
+  "emre": {
+   "n": "Emre (kuzen)",
+   "msgs": [
+    {
+     "id": "c3_gelis",
+     "from": "Emre",
+     "t": "Salih, gece otobüsündeyim. Sabah otogarda ol. Kokoreç bulamazsam döneceğim.",
+     "flag": "bodrum_emre"
+    },
+    {
+     "id": "c3_final",
+     "from": "Emre",
+     "t": "Salih! Şezlong mafyası çökmüş diyorlar. Beyoğlu'nda da bir 'sandalye karteli' var, haberin olsun 😂"
+    }
+   ]
+  },
+  "anneanne": {
+   "n": "Anneanne Fatma",
+   "msgs": [
+    {
+     "id": "c4_salih",
+     "from": "Anneanne Fatma",
+     "t": "Kızım su iç. Bol su iç. Şapka tak. Bir de yemek ye. Gelirken limon al bahçede çürüyor."
+    },
+    {
+     "id": "c4_anneanne",
+     "from": "Anneanne Fatma",
+     "t": "Akşam yemeğe gelin. Salih de geliyor. Adana'daki Yusuf'tan haber var."
+    }
+   ]
+  },
+  "yusuf_aile": {
+   "n": "Aile Grubu 🌶️",
+   "msgs": [
+    {
+     "id": "c5_gelis",
+     "from": "Anneanne Fatma",
+     "t": "Yusuf'a misafir gidiyor. Yusuf, kebap yedir ama acı yedirme. Elif'in midesi hassas.",
+     "flag": "adana_elif"
+    },
+    {
+     "id": "c5_gelis",
+     "from": "Anneanne Fatma",
+     "t": "Salih Adana'ya gidiyor. Yusuf, Salih'e acı yedirme, şezlongdan sonra midesi zayıf.",
+     "flag": "adana_salih"
+    },
+    {
+     "id": "c5_misafir",
+     "from": "Elif",
+     "t": "Yusuf, misafirhanenin kliması 2019'dan beri açıkmış. Kumandayı buldum. Kapatmadım. Gelenek.",
+     "flag": "adana_elif"
+    },
+    {
+     "id": "c5_misafir",
+     "from": "Salih",
+     "t": "Kuzen, misafirhanede bir şezlong var. Yasal mı diye baktım. Refleks.",
+     "flag": "adana_salih"
+    },
+    {
+     "id": "c5_davetiye",
+     "from": "Ahmet",
+     "t": "AİLE! Evleniyorum! Zeynep'le (nüfus müdürlüğü). Herkes İstanbul'a, Balat'ta sokak düğünü. Hayır demek yok!"
+    },
+    {
+     "id": "c5_davetiye",
+     "from": "Saadet Teyze",
+     "t": "Ben demiştim. 🌹"
+    },
+    {
+     "id": "c6_davet",
+     "from": "Emre",
+     "t": "Damat bey! Ben Sirkeci'de herkesi karşılarım. Gece kuşu gündüz görevde."
+    },
+    {
+     "id": "c6_son",
+     "from": "Zeynep",
+     "t": "Ahmet, iş yerinde dosyaları dizdim. Senin de sandalyeleri dizdiğin aklıma geldi. Güldüm. ❤️"
+    }
+   ]
+  }
+ },
+ "civil": [
+  {
+   "always": true,
+   "u": "@eminonu_martisi",
+   "t": "SİMİDİ ELİMDEN ALDI. MARTI DEĞİL BU, VERGİ MEMURU."
+  },
+  {
+   "always": true,
+   "u": "@kopru_balikcisi",
+   "t": "Bugün 3 istavrit 1 şapka 1 turist tuttum. Şapka en iyisiydi."
+  },
+  {
+   "always": true,
+   "u": "@tarihi_yarimada_zab",
+   "t": "Kaldırımlar yayalarındır. (Resmi hesap, 14 takipçi, 3'ü bot)"
+  },
+  {
+   "id": "civil_kumkapi",
+   "u": "@kumkapi_meyhane",
+   "t": "Yeni zabıta geldi, masaları yarım metre çektik. Tarih bunu yazacak. Kimse okumayacak ama yazacak."
+  },
+  {
+   "id": "civil_kumkapi",
+   "u": "@anonim_istanbullu",
+   "t": "kardeşim zabıtaya \"tarih böyle istiyor\" diyen meyhaneciyi kim yetiştirdi, ödül verin"
+  },
+  {
+   "flag": "ucan_zabita",
+   "u": "@istiklal_gozcusu",
+   "t": "UÇAN ZABITA GERÇEK. 3 SANİYE HAVADA KALDI. FİZİK KURALLARI ZABITAYA İŞLEMİYOR MU?"
+  },
+  {
+   "flag": "ucan_zabita",
+   "u": "@tarihi_yarimada_zab",
+   "t": "Personelimiz uçmamıştır. Zıplamıştır. (Resmi açıklama)"
+  },
+  {
+   "flag": "figuran",
+   "u": "@diziboncuk",
+   "t": "Master-Esnaf'ın arkasında kebap yiyen zabıta kim? Rol çalmış resmen."
+  },
+  {
+   "flag": "yavuz_ikram",
+   "u": "@eminonu_esnafi",
+   "t": "Köfteci Yavuz yeni zabıtaya ikram etmiş diyorlar. Bende de masa taşıyor, ben de ikram edeyim mi?"
+  },
+  {
+   "flag": "bahis_ihbar",
+   "u": "@tostsever",
+   "t": "Eminönü'ndeki tost büfesine baskın olmuş. Kaşarlı tost 1.85'ten 2.10'a çıktı. Neyse ki sadece tost."
+  },
+  {
+   "flag": "kombi_sikayet",
+   "u": "@cankurtaran_kiracilari",
+   "t": "Kombi değil o, karakter. — her ev sahibi, 2026"
+  },
+  {
+   "id": "civil_viral",
+   "u": "@istanbul_anlik",
+   "t": "ZABITA SANDALYE TOPLARKEN SANDALYE ZABITAYI TOPLADI 😭 2M izlenme (video)"
+  },
+  {
+   "id": "civil_viral",
+   "u": "@anonim_istanbullu",
+   "t": "bu adamı sandalye federasyonu başkanı yapın"
+  },
+  {
+   "flag": "martas_sikayet",
+   "u": "@martas_destek",
+   "t": "Değerli kullanıcımız, scooter'larımız raylara değil kalplere park eder. 🛴❤️"
+  },
+  {
+   "id": "ahmet_c2",
+   "u": "@beyoglu_gece",
+   "t": "gece 3'te İstiklal'de zabıta gördüm, kokoreç yiyordu, ben de yiyordum, göz göze geldik, ikimiz de bir şey demedik. huzur."
+  },
+  {
+   "flag": "ters_degirmen",
+   "u": "@bodrum_anlik",
+   "t": "BODRUM'DA ZAMAN TERS AKIYOR. YEL DEĞİRMENİ TERS DÖNÜYOR. BİLİM İNSANLARI ŞAŞKIN (bir zabıta fotoğrafladı)"
+  },
+  {
+   "flag": "sezlong_kooperatif",
+   "u": "@bodrum_belediye_kurgu",
+   "t": "Şezlong Kooperatifi kuruldu! Kumsal halkındır, şezlong kooperatifindir. Necdet Bey 'yönetim kurulu başkanı'."
+  },
+  {
+   "flag": "defter_teslim",
+   "u": "@bodrum_anlik",
+   "t": "'Defter-i Şezlong' belediyeye teslim edildi. 1.204 şezlong numaralıymış. Bodrum şokta."
+  },
+  {
+   "flag": "klaus_selfie",
+   "u": "@antalya_anlik",
+   "t": "AYNI TURİST AYNI FOTOĞRAFTA 3 KEZ ÇIKTI. ANTALYA'DA ZAMAN BÜKÜLÜYOR (zabıta çekmiş)"
+  },
+  {
+   "flag": "ucan_salgam",
+   "u": "@adana_anlik",
+   "t": "ADANA'DA ŞALGAM UÇUYOR. BİR ZABITA FOTOĞRAFLADI. YERÇEKİMİ AÇIKLAMA YAPMADI."
+  },
+  {
+   "flag": "aci_barisi",
+   "u": "@adana_anlik",
+   "t": "20 yıllık kebap küslüğü bitti! Acı Ligi finalinde iki usta sarıldı. Jüri zabıta Yusuf ağladı (sos)."
+  },
+  {
+   "flag": "aci_etiket_yasa",
+   "u": "@adana_belediye_kurgu",
+   "t": "Yeni dönem: acı soslara 'Şalgam Birimi' etiketi zorunlu. 0: ayran, 10: ambulans."
+  },
+  {
+   "id": "c6_son",
+   "u": "@istanbul_anlik",
+   "t": "Sandalye zabıtası evlendi! Kendi düğününde sandalyeleri topladı. Halaya bir martı katıldı. Efsane."
+  }
+ ],
+ "karelik": [
+  {
+   "always": true,
+   "u": "kuzen.selin",
+   "t": "📸 Galata'da 47. kahvaltı fotoğrafım. #istanbulvibes (Kahvaltı 2.400 ₺)"
+  },
+  {
+   "always": true,
+   "u": "atakan.fastfood",
+   "t": "📸 Yeni Atakan Mega Dürger! Dürüm mü burger mi? İkisi de değil, ikisi de."
+  },
+  {
+   "always": true,
+   "u": "salih.bodrum",
+   "t": "📸 Gün batımı + kaçak şezlong. Mesleki deformasyon."
+  },
+  {
+   "flag": "ucan_zabita",
+   "u": "kuzen.selin",
+   "t": "📸 Kuzenim uçtu (?) #zabitalife"
+  },
+  {
+   "flag": "figuran",
+   "u": "masteresnaf.resmi",
+   "t": "📸 Kamera arkası: ekibimize katılan 'Kebapçı Zabıta' 🌯"
+  },
+  {
+   "id": "karelik_kaan",
+   "u": "kaan.thirdwave",
+   "t": "📸 Minimalist dönüşüm: sandalyelerimizi yarım metre geri çektik. Daha az sandalye, daha çok anlam. ☕"
+  },
+  {
+   "id": "c6_son",
+   "u": "saadet.teyze.balat",
+   "t": "📸 Ben demiştim. 💐 #düğün #balat #sandalyezabitasi"
+  }
+ ],
+ "abisor": [
+  {
+   "q": "Kira nasıl ödenir?",
+   "a": "Analiz ettim: Maaş - Kira = Üzüntü. Öneri: Daha az ye, daha çok yürü, scooter kiralama."
+  },
+  {
+   "q": "Sandalye toplamak etik mi?",
+   "a": "Etik sandalyenin kime ait olduğuna, kaldırımın kime ait olduğuna ve köftecinin seni tanıyıp tanımadığına bağlıdır. Bu bir tavsiye değildir."
+  },
+  {
+   "q": "Kartaltaş mı Atabahçe mi?",
+   "a": "Bu konuda tarafsızım. Ama sunucularım Kadıköy'de. Yani tarafsızım."
+  },
+  {
+   "q": "Bana bir şaka yap",
+   "a": "Zabıta neden tezgâha gitmiş? Tezgâh ona gelmediği için. ...Güncelleme bekleniyor."
+  },
+  {
+   "q": "Ay sonunu nasıl getiririm?",
+   "a": "Ay sonu getirilmez, karşılanır. Kapıyı açın, içeri alın, çay koyun."
+  }
+ ],
+ "kulupler": [
+  "Kartaltaş",
+  "Atabahçe",
+  "Aslanyurt",
+  "Fırtınaspor",
+  "Karagümrük Gücü",
+  "Kasımpaşa Yıldızı",
+  "Başakkent",
+  "Konyagücü"
+ ],
+ "gundem": [
+  {
+   "u": "@istanbul_anlik",
+   "t": "SON DAKİKA: Eminönü'nde bir martı simit tezgâhını tamamen ele geçirdi. Simitçi: 'Artık ortağız.'"
+  },
+  {
+   "u": "@hava_durumu_abi",
+   "t": "Bugün hava: sabah güneş, öğlen yağmur, akşam 'ben demiştim'."
+  },
+  {
+   "u": "@trafik_cini",
+   "t": "Galata Köprüsü'nde trafik yok. Tekrar ediyorum, trafik yok. Bu bir tatbikat değil. Fotoğraf çekin."
+  },
+  {
+   "u": "@kira_gundem",
+   "t": "Ev sahibi kirayı artırmadı haberi yalanlandı. Kimse şaşırmadı."
+  },
+  {
+   "u": "@anonim_istanbullu",
+   "t": "tramvayda biri telefonu hoparlörden konuşuyor, bütün vagon annesinin tansiyonunu öğrendi, geçmiş olsun teyze"
+  },
+  {
+   "u": "@skorkolik_resmi",
+   "t": "Bu hafta derbi: Kartaltaş - Atabahçe! Kurgusal ligde gerçek heyecan. (Bahis yok, sadece heyecan.)"
+  },
+  {
+   "u": "@sokak_kedisi_ist",
+   "t": "Karaköy'de bir kedi kafe sandalyesine 6 saattir oturuyor. Zabıta kaldırmaya kıyamadı. Haklı."
+  },
+  {
+   "u": "@abisor_resmi",
+   "t": "Abisor yeni güncelleme: artık 'bilmiyorum' demek yerine 'güzel soru' diyor. İlerleme."
+  },
+  {
+   "u": "@vapur_ici",
+   "t": "vapurda simit atma yarışı: martı 1, turist 0. maç devam ediyor."
+  },
+  {
+   "u": "@esnaf_birligi_kurgu",
+   "t": "Esnaf kuralları güncellendi: Sandalye sokağa taşabilir mi? Hayır. Ama 'biraz' taşabilir mi? Tartışılıyor."
+  },
+  {
+   "u": "@atakan_fastfood",
+   "t": "Atakan'da bugün 2. Mega Dürger yarı fiyata! (1. Mega Dürger tam fiyata.)"
+  },
+  {
+   "u": "@beyoglu_gece",
+   "t": "İstiklal'de kokoreççi saat 4'te kapanır dediler. Saat 5, açık. Efsane."
+  },
+  {
+   "u": "@zabita_meme",
+   "t": "zabıtayı görünce sandalyesini içeri çeken esnaf vs zabıta gidince sandalyesini 2 metre dışarı koyan esnaf"
+  },
+  {
+   "u": "@kadikoy_rihtim",
+   "t": "Kadıköy'de bugün: 3 sokak müzisyeni aynı anda aynı şarkıyı çaldı. Kimse fark etmedi, sonra herkes fark etti."
+  },
+  {
+   "u": "@marmaray_kullanici",
+   "t": "Marmaray'da yer bulmak için sabah 6'da bindim. Yer yoktu. Saat 6'da bile."
+  },
+  {
+   "u": "@bodrum_anlik",
+   "t": "Sezon bitti ama şezlonglar bitmedi. Kumsalda yürüyecek yer yok, kış ortasında."
+  },
+  {
+   "u": "@ege_meteoroloji_abi",
+   "t": "Bodrum'da hava 24 derece. İstanbul'dan gelenler 'kış mı bu?' diye ağlıyor (mutluluktan)."
+  },
+  {
+   "u": "@antalya_sicak",
+   "t": "Antalya'da hava 42 derece. Gölgede 40. Gölge de 'yeter' dedi."
+  },
+  {
+   "u": "@turizm_kurgu",
+   "t": "Sezon rekoru: bir otelde aynı anda 14 animatör 'Su topu!' dedi."
+  },
+  {
+   "u": "@adana_sicak",
+   "t": "Adana'da hava 44 derece. Şalgam soğuk, kebap sıcak, insan arada."
+  }
+ ]
+}

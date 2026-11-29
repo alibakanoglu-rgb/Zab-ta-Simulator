@@ -1,0 +1,20 @@
+{
+ "_not": "Hat = sıralı durak listesi (mekân id). dk = durak başı süre, ucret = İstanbulkart tarzı 'İstanbulkard' ücreti (kurgusal).",
+ "lines": [
+  {"n": "T1 Tramvay", "dk": 3, "ucret": 27, "stops": [178, 125, 21, 24, 36, 45, 62, 61, 95]},
+  {"n": "M2 Metro", "dk": 3, "ucret": 27, "stops": [77, 54, 145, 164]},
+  {"n": "F1 Füniküler", "dk": 3, "ucret": 27, "stops": [179, 164]},
+  {"n": "Tünel", "dk": 2, "ucret": 27, "stops": [124, 144]},
+  {"n": "Marmaray", "dk": 4, "ucret": 27, "stops": [77, 25]},
+  {"n": "Vapur", "dk": 20, "ucret": 30, "hepsi": true, "stops": [20, 123, 178, 209, 220, 78]}
+ ],
+ "anlar": [
+  "Tramvayda biri hoparlörden türkü açtı. Kimse bir şey demedi. İstanbul.",
+  "Kapıya yaslanan amca \"Arkaya doğru ilerleyelim!\" dedi ama kendisi ilerlemedi.",
+  "Vapurda simit attın, martı havada kaptı. Alkış aldın.",
+  "Yanındaki öğrenci telefondan Cıvıl'da senin hakkında bir gönderi okuyordu. Fark ettirmedin.",
+  "Turnikede kart okumadı, üç kere bastın. Arkadaki teyze iç çekti.",
+  "Biri bir koltuğa çanta, bir koltuğa poşet koymuş. Ayakta gittin.",
+  "Kemancı abi \"Üsküdar'a gider iken\"i 4. kez çaldı. Bahşiş verdin (zihinsel olarak)."
+ ]
+}

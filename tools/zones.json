@@ -1,0 +1,232 @@
+{
+ "eminonu": {
+  "rect": [
+   570,
+   380,
+   740,
+   490
+  ],
+  "ad": "Eminönü",
+  "stil": 0
+ },
+ "sirkeci": {
+  "rect": [
+   660,
+   430,
+   790,
+   510
+  ],
+  "ad": "Sirkeci",
+  "stil": 0
+ },
+ "sultanahmet": {
+  "rect": [
+   650,
+   500,
+   790,
+   575
+  ],
+  "ad": "Sultanahmet",
+  "stil": 0
+ },
+ "beyazit": {
+  "rect": [
+   420,
+   420,
+   570,
+   500
+  ],
+  "ad": "Beyazıt",
+  "stil": 0
+ },
+ "suleymaniye": {
+  "rect": [
+   430,
+   330,
+   570,
+   415
+  ],
+  "ad": "Süleymaniye-Vefa",
+  "stil": 0
+ },
+ "aksaray": {
+  "rect": [
+   300,
+   430,
+   425,
+   545
+  ],
+  "ad": "Aksaray-Laleli",
+  "stil": 0
+ },
+ "kumkapi": {
+  "rect": [
+   445,
+   505,
+   640,
+   580
+  ],
+  "ad": "Kumkapı-Yenikapı",
+  "stil": 0
+ },
+ "balat": {
+  "rect": [
+   320,
+   295,
+   420,
+   385
+  ],
+  "ad": "Fener-Balat",
+  "stil": 0
+ },
+ "capa": {
+  "rect": [
+   225,
+   400,
+   320,
+   520
+  ],
+  "ad": "Çapa-Şehremini",
+  "stil": 0
+ },
+ "samatya": {
+  "rect": [
+   200,
+   505,
+   330,
+   585
+  ],
+  "ad": "Samatya-Yedikule",
+  "stil": 0
+ },
+ "edirnekapi": {
+  "rect": [
+   220,
+   300,
+   320,
+   400
+  ],
+  "ad": "Edirnekapı-Karagümrük",
+  "stil": 0
+ },
+ "karakoy": {
+  "rect": [
+   660,
+   280,
+   830,
+   365
+  ],
+  "ad": "Karaköy-Galata",
+  "stil": 1
+ },
+ "istiklal": {
+  "rect": [
+   690,
+   190,
+   840,
+   300
+  ],
+  "ad": "İstiklal-Tünel",
+  "stil": 1
+ },
+ "taksim": {
+  "rect": [
+   770,
+   80,
+   920,
+   175
+  ],
+  "ad": "Taksim",
+  "stil": 1
+ },
+ "cihangir": {
+  "rect": [
+   840,
+   185,
+   960,
+   300
+  ],
+  "ad": "Cihangir-Kabataş",
+  "stil": 1
+ },
+ "tarlabasi": {
+  "rect": [
+   745,
+   140,
+   845,
+   225
+  ],
+  "ad": "Tarlabaşı-Dolapdere",
+  "stil": 1
+ },
+ "kasimpasa": {
+  "rect": [
+   655,
+   185,
+   745,
+   265
+  ],
+  "ad": "Kasımpaşa-Tepebaşı",
+  "stil": 1
+ },
+ "besiktas": {
+  "rect": [
+   990,
+   120,
+   1110,
+   235
+  ],
+  "ad": "Beşiktaş",
+  "stil": 1
+ },
+ "kadikoy": {
+  "rect": [
+   1100,
+   330,
+   1215,
+   455
+  ],
+  "ad": "Kadıköy Çarşı",
+  "stil": 2
+ },
+ "moda": {
+  "rect": [
+   1185,
+   270,
+   1295,
+   385
+  ],
+  "ad": "Moda",
+  "stil": 2
+ },
+ "bahariye": {
+  "rect": [
+   1225,
+   420,
+   1345,
+   525
+  ],
+  "ad": "Bahariye-Caddebostan",
+  "stil": 2
+ },
+ "fenerbahce": {
+  "rect": [
+   1160,
+   555,
+   1265,
+   650
+  ],
+  "ad": "Fenerbahçe",
+  "stil": 2
+ },
+ "yeldegirmeni": {
+  "rect": [
+   1125,
+   445,
+   1230,
+   525
+  ],
+  "ad": "Yeldeğirmeni",
+  "stil": 2
+ }
+}

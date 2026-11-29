@@ -1,0 +1,174 @@
+{
+ "_not": "Başarımlar: tür 'flag' (bayrak varsa), 'stat' (toplam sayaç >= hedef), 'bolum' (bölüme ulaşıldı). İleride Steam başarımlarına eşlenir.",
+ "liste": [
+  {
+   "id": "ilk_sandalye",
+   "ad": "Sicile İşlendi",
+   "acik": "İlk işgal nesnesini topla.",
+   "tur": "stat",
+   "anahtar": "topla",
+   "hedef": 1
+  },
+  {
+   "id": "sandalye_100",
+   "ad": "Sandalye Federasyonu Başkanı",
+   "acik": "100 işgal nesnesi topla.",
+   "tur": "stat",
+   "anahtar": "topla",
+   "hedef": 100
+  },
+  {
+   "id": "uyari_50",
+   "ad": "Sözün Eri",
+   "acik": "50 sözlü uyarı yap.",
+   "tur": "stat",
+   "anahtar": "uyari",
+   "hedef": 50
+  },
+  {
+   "id": "denetim_20",
+   "ad": "Tartının Efendisi",
+   "acik": "20 tezgâh denetle.",
+   "tur": "stat",
+   "anahtar": "denetim",
+   "hedef": 20
+  },
+  {
+   "id": "yolculuk_30",
+   "ad": "İstanbulkard Sadakati",
+   "acik": "30 kez toplu taşıma kullan.",
+   "tur": "stat",
+   "anahtar": "yolculuk",
+   "hedef": 30
+  },
+  {
+   "id": "olay_25",
+   "ad": "Her Gün Bir Olay",
+   "acik": "25 sokak olayına müdahale et.",
+   "tur": "stat",
+   "anahtar": "olay",
+   "hedef": 25
+  },
+  {
+   "id": "tezgah",
+   "ad": "Hafta Sonu Esnafı",
+   "acik": "Pazarda 5 kez tezgâh aç.",
+   "tur": "stat",
+   "anahtar": "tezgah",
+   "hedef": 5
+  },
+  {
+   "id": "ihbar",
+   "ad": "Telsiz Kahramanı",
+   "acik": "10 telsiz ihbarını süresinde kapat.",
+   "tur": "stat",
+   "anahtar": "ihbar",
+   "hedef": 10
+  },
+  {
+   "id": "ucan",
+   "ad": "Uçan Zabıta",
+   "acik": "Uçan bisiklet rampasını dene.",
+   "tur": "flag",
+   "anahtar": "ucan_zabita"
+  },
+  {
+   "id": "figuran",
+   "ad": "Kebapçı Zabıta",
+   "acik": "Dizi setinde figüran ol.",
+   "tur": "flag",
+   "anahtar": "figuran"
+  },
+  {
+   "id": "klaus",
+   "ad": "Klaus Her Yerde",
+   "acik": "Klaus'la selfie çek.",
+   "tur": "flag",
+   "anahtar": "klaus_selfie"
+  },
+  {
+   "id": "degirmen",
+   "ad": "Zaman Ters Akıyor",
+   "acik": "Ters dönen yel değirmenini fotoğrafla.",
+   "tur": "flag",
+   "anahtar": "ters_degirmen"
+  },
+  {
+   "id": "salgam",
+   "ad": "Yerçekimi Tatilde",
+   "acik": "Uçan şalgamı fotoğrafla.",
+   "tur": "flag",
+   "anahtar": "ucan_salgam"
+  },
+  {
+   "id": "kooperatif",
+   "ad": "Kumsal Halkındır",
+   "acik": "Şezlong Kooperatifi'ni kur.",
+   "tur": "flag",
+   "anahtar": "sezlong_kooperatif"
+  },
+  {
+   "id": "defter",
+   "ad": "Defter-i Şezlong",
+   "acik": "Necdet'in defterini belediyeye teslim et.",
+   "tur": "flag",
+   "anahtar": "defter_teslim"
+  },
+  {
+   "id": "baris",
+   "ad": "Acının Kazananı Olmaz",
+   "acik": "Acı Ligi'nde iki ustayı barıştır.",
+   "tur": "flag",
+   "anahtar": "aci_barisi"
+  },
+  {
+   "id": "forma",
+   "ad": "Bizden Biri",
+   "acik": "Trendoş'tan Kartaltaş forması al.",
+   "tur": "flag",
+   "anahtar": "has_forma"
+  },
+  {
+   "id": "airfryer",
+   "ad": "Her Şeyi Pişirir (Bazen)",
+   "acik": "Air fryer al.",
+   "tur": "flag",
+   "anahtar": "has_airfryer"
+  },
+  {
+   "id": "kira_gecikti",
+   "ad": "Kombi Değil, Karakter",
+   "acik": "Kirayı geciktir (Nurten Hanım hatırlayacak).",
+   "tur": "flag",
+   "anahtar": "kira_gecikti"
+  },
+  {
+   "id": "bodrum",
+   "ad": "Ege'ye Merhaba",
+   "acik": "Bodrum'a ulaş.",
+   "tur": "flag",
+   "anahtar": "bolge_bodrum"
+  },
+  {
+   "id": "antalya",
+   "ad": "42 Derece",
+   "acik": "Antalya'ya ulaş.",
+   "tur": "flag",
+   "anahtar": "bolge_antalya"
+  },
+  {
+   "id": "adana",
+   "ad": "Şalgam Birimi",
+   "acik": "Adana'ya ulaş.",
+   "tur": "flag",
+   "anahtar": "bolge_adana"
+  },
+  {
+   "id": "final",
+   "ad": "Ben Demiştim",
+   "acik": "Ahmet ile Zeynep'in düğününe katıl.",
+   "tur": "bolum",
+   "anahtar": "6"
+  }
+ ]
+}

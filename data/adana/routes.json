@@ -1,0 +1,257 @@
+[
+ {
+  "id": "ad_yol1",
+  "n": "Atatürk Caddesi",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    100,
+    220
+   ],
+   [
+    180,
+    214
+   ],
+   [
+    260,
+    208
+   ],
+   [
+    310,
+    206
+   ]
+  ],
+  "d": "Batı yakasının omurgası.",
+  "dash": false
+ },
+ {
+  "id": "ad_kopru1",
+  "n": "Seyhan Köprüsü",
+  "k": "kopru",
+  "c": "#ff5a4a",
+  "w": 4,
+  "pts": [
+   [
+    300,
+    170
+   ],
+   [
+    330,
+    170
+   ],
+   [
+    350,
+    170
+   ]
+  ],
+  "d": "Modern köprü.",
+  "dash": false
+ },
+ {
+  "id": "ad_kopru2",
+  "n": "Taşköprü (Roma köprüsü, yaya)",
+  "k": "kopru",
+  "c": "#ff5a4a",
+  "w": 4,
+  "pts": [
+   [
+    300,
+    236
+   ],
+   [
+    326,
+    236
+   ],
+   [
+    348,
+    236
+   ]
+  ],
+  "d": "Dünyanın hâlâ kullanılan en eski köprülerinden. Şimdi yaya.",
+  "dash": false
+ },
+ {
+  "id": "ad_kopru3",
+  "n": "Regülatör Köprüsü",
+  "k": "kopru",
+  "c": "#ff5a4a",
+  "w": 4,
+  "pts": [
+   [
+    300,
+    305
+   ],
+   [
+    322,
+    305
+   ],
+   [
+    344,
+    305
+   ]
+  ],
+  "d": "Güney geçişi.",
+  "dash": false
+ },
+ {
+  "id": "ad_yol2",
+  "n": "Abidinpaşa Caddesi",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    350,
+    170
+   ],
+   [
+    400,
+    176
+   ],
+   [
+    450,
+    190
+   ],
+   [
+    500,
+    210
+   ]
+  ],
+  "d": "Doğu yakası ana caddesi.",
+  "dash": false
+ },
+ {
+  "id": "ad_yol3",
+  "n": "Kuruköprü–Gar yolu",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    420,
+    230
+   ],
+   [
+    430,
+    190
+   ],
+   [
+    440,
+    150
+   ],
+   [
+    440,
+    120
+   ]
+  ],
+  "d": "Gar'a çıkan yol.",
+  "dash": false
+ },
+ {
+  "id": "ad_yol4",
+  "n": "Otogar Bulvarı",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    100,
+    220
+   ],
+   [
+    100,
+    260
+   ],
+   [
+    110,
+    300
+   ]
+  ],
+  "d": "Otogara.",
+  "dash": false
+ },
+ {
+  "id": "ad_yol5",
+  "n": "Ziyapaşa Bulvarı",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    180,
+    120
+   ],
+   [
+    190,
+    170
+   ],
+   [
+    200,
+    214
+   ],
+   [
+    210,
+    280
+   ],
+   [
+    220,
+    330
+   ]
+  ],
+  "d": "Kuzey-güney bulvar.",
+  "dash": false
+ },
+ {
+  "id": "ad_ray1",
+  "n": "Adana Metrosu (yer altı)",
+  "k": "ray",
+  "c": "#ff7a45",
+  "w": 3,
+  "pts": [
+   [
+    200,
+    120
+   ],
+   [
+    260,
+    160
+   ],
+   [
+    300,
+    180
+   ]
+  ],
+  "d": "Yer altında.",
+  "dash": true
+ },
+ {
+  "id": "ad_dis1",
+  "n": "Çukurova Havalimanı bağlantısı",
+  "k": "dis",
+  "c": "#ffffff",
+  "w": 3,
+  "pts": [
+   [
+    440,
+    120
+   ],
+   [
+    520,
+    80
+   ],
+   [
+    630,
+    40
+   ]
+  ],
+  "d": "Havalimanı harita dışında.",
+  "dash": true,
+  "lbl": [
+   560,
+   60,
+   "Havalimanı"
+  ]
+ }
+]

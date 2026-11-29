@@ -1,0 +1,55 @@
+{
+ "_not": "Yaya tipleri: peds.png satır sırası (0-7). Yayaya yaklaşıp E: rastgele laf.",
+ "tipler": [
+  "hödük",
+  "afacan",
+  "teyze",
+  "amca",
+  "genç",
+  "turist",
+  "asosyal",
+  "esnaf"
+ ],
+ "laflar": {
+  "hödük": [
+   "NE BAKIYON? ...Pardon, zabıta mısın? Merhaba abi.",
+   "Kardeşim bu sokak benim sokağım. Kira mı? Yok, sadece benim.",
+   "Arabayı kaldırıma çektim çünkü kaldırım boştu. Mantık."
+  ],
+  "afacan": [
+   "Abi sen polis misin? Zabıta mı? O ne? Süper kahraman gibi mi?",
+   "Simidimi martı aldı, sen martıya ceza yazabilir misin?",
+   "Abi şapkanı deneyebilir miyim? Bir saniye. İki saniye. Koştum!"
+  ],
+  "teyze": [
+   "Oğlum zayıflamışsın, ye biraz. Al şu poğaçayı. Hayır deme.",
+   "Bizim komşunun oğlu da zabıta. Sen evli misin? Sormadım, merak ettim.",
+   "Pazarda domates 45 olmuş! Sen bir şey yapsana!"
+  ],
+  "amca": [
+   "Bizim zamanımızda zabıta bisikletle gelirdi. Şimdi scooter. Vay be.",
+   "Kartaltaş bu sene şampiyon. Yazdım bir kenara. 1987'den beri yazıyorum.",
+   "Evladım şu tabelaları kaldırın, gözlüğüm yok, okuyamıyorum zaten."
+  ],
+  "genç": [
+   "abi bi selfie? zabıtayla selfie trend oldu kanka",
+   "Cıvıl'da senin videonu gördüm galiba. Sandalye olan.",
+   "Abi Wi-Fi şifresi biliyor musun? Belediyenin? Hiç mi yok?"
+  ],
+  "turist": [
+   "Excuse me, Hagia Sophia? ...Ayasofya? Oh, thank you zabıta!",
+   "Is this the famous 'simit'? I paid 200 lira, is it normal?",
+   "Your city is beautiful. Your stairs are... many."
+  ],
+  "asosyal": [
+   "...",
+   "(kulaklığı çıkarıyor) Efendim? (geri takıyor)",
+   "Ben sadece buradan geçiyordum. Hep geçiyorum. Kimse fark etmiyor."
+  ],
+  "esnaf": [
+   "Abi sandalyeyi içeri aldım bak! (Yarısını.)",
+   "Bir çay içer misin? Rüşvet değil, misafirperverlik.",
+   "Zabıta bey bugün hangi taraftasın? Esnaf mı, kaldırım mı?"
+  ]
+ }
+}

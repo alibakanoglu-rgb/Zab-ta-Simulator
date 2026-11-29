@@ -1,0 +1,270 @@
+[
+ {
+  "id": "a_yol1",
+  "n": "Konyaaltı Caddesi",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    50,
+    300
+   ],
+   [
+    120,
+    290
+   ],
+   [
+    190,
+    280
+   ],
+   [
+    260,
+    270
+   ],
+   [
+    330,
+    262
+   ],
+   [
+    380,
+    250
+   ]
+  ],
+  "d": "Plaj boyunca uzanan cadde.",
+  "dash": false
+ },
+ {
+  "id": "a_yol2",
+  "n": "Atatürk Caddesi",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    380,
+    250
+   ],
+   [
+    400,
+    232
+   ],
+   [
+    430,
+    222
+   ],
+   [
+    470,
+    228
+   ],
+   [
+    520,
+    240
+   ]
+  ],
+  "d": "Kalekapısı'ndan Hadrian Kapısı'na.",
+  "dash": false
+ },
+ {
+  "id": "a_yol3",
+  "n": "Lara Caddesi",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    520,
+    240
+   ],
+   [
+    570,
+    255
+   ],
+   [
+    620,
+    270
+   ],
+   [
+    690,
+    285
+   ]
+  ],
+  "d": "Lara'ya, otellere, Düden'e.",
+  "dash": false
+ },
+ {
+  "id": "a_yol4",
+  "n": "Otogar Bulvarı",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    400,
+    232
+   ],
+   [
+    380,
+    190
+   ],
+   [
+    360,
+    140
+   ],
+   [
+    350,
+    110
+   ]
+  ],
+  "d": "Kuzeye, otogara.",
+  "dash": false
+ },
+ {
+  "id": "a_yol5",
+  "n": "Kepez Bağlantısı",
+  "k": "yol",
+  "c": "#ffd54a",
+  "w": 4,
+  "pts": [
+   [
+    430,
+    222
+   ],
+   [
+    470,
+    180
+   ],
+   [
+    530,
+    150
+   ],
+   [
+    590,
+    130
+   ]
+  ],
+  "d": "Mahallelere.",
+  "dash": false
+ },
+ {
+  "id": "a_ray1",
+  "n": "Nostaljik Tramvay (Müze–Kaleiçi–Zerdalilik)",
+  "k": "ray",
+  "c": "#ff7a45",
+  "w": 3,
+  "pts": [
+   [
+    260,
+    262
+   ],
+   [
+    330,
+    255
+   ],
+   [
+    380,
+    244
+   ],
+   [
+    420,
+    236
+   ],
+   [
+    470,
+    236
+   ],
+   [
+    510,
+    244
+   ]
+  ],
+  "d": "Tek vagon, çok turist.",
+  "dash": false
+ },
+ {
+  "id": "a_ray2",
+  "n": "Antray (Otogar–Merkez)",
+  "k": "ray",
+  "c": "#ff7a45",
+  "w": 3,
+  "pts": [
+   [
+    352,
+    112
+   ],
+   [
+    366,
+    160
+   ],
+   [
+    385,
+    205
+   ],
+   [
+    400,
+    236
+   ]
+  ],
+  "d": "Otogardan şehre hafif raylı.",
+  "dash": false
+ },
+ {
+  "id": "a_dis1",
+  "n": "Antalya Havalimanı bağlantısı",
+  "k": "dis",
+  "c": "#ffffff",
+  "w": 3,
+  "pts": [
+   [
+    590,
+    130
+   ],
+   [
+    660,
+    90
+   ],
+   [
+    710,
+    40
+   ]
+  ],
+  "d": "Havalimanı doğuda, harita dışı.",
+  "dash": true,
+  "lbl": [
+   640,
+   70,
+   "Havalimanı"
+  ]
+ },
+ {
+  "id": "a_vapur1",
+  "n": "Kaleiçi tekne turları",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    422,
+    304
+   ],
+   [
+    440,
+    340
+   ],
+   [
+    520,
+    360
+   ],
+   [
+    600,
+    340
+   ],
+   [
+    612,
+    318
+   ]
+  ],
+  "d": "Düden Şelalesi'ni denizden gören tur.",
+  "dash": true
+ }
+]

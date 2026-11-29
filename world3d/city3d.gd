@@ -1,0 +1,418 @@
+extends Node3D
+# 3D şehir: Game.land (tiles.png) karo verisinden parça parça (chunk) mesh üretir.
+# 1 karo = 6 m. Binalar karo başına kutu; komşu daha alçaksa aradaki duvar çizilir (bloklar birleşik görünür).
+# Oyuncunun çevresindeki parçalar her karede en fazla bir tane olacak şekilde üretilir, uzaktakiler silinir.
+
+const CHUNK: int = 16
+const TILE_M: float = 6.0
+const VIEW: int = 5                 # oyuncu çevresinde kaç parça yarıçapı (16 karo x 6 m = 96 m/parça)
+const WATER_Y: float = -0.7
+const WALK_Y: float = 0.0
+
+const WATER: int = 0
+const STREET: int = 1
+const PLAZA: int = 2
+const BUILD: int = 3
+const PARK: int = 4
+const ROAD: int = 5
+const RAIL: int = 6
+const BRIDGE: int = 7
+const QUAY: int = 8
+const LOCKED: int = 9
+const STAND: int = 10
+const LANDMARK: int = 11
+const PITCH: int = 12
+const SAND: int = 13
+
+# Çatı paletleri (2D shader ile aynı): stil * 5 + varyant
+const PAL: Array = [
+	Color(0.69, 0.36, 0.24), Color(0.75, 0.43, 0.28), Color(0.63, 0.32, 0.23), Color(0.78, 0.67, 0.55), Color(0.59, 0.51, 0.45),
+	Color(0.59, 0.59, 0.61), Color(0.73, 0.69, 0.63), Color(0.67, 0.37, 0.27), Color(0.47, 0.47, 0.50), Color(0.80, 0.76, 0.71),
+	Color(0.78, 0.76, 0.73), Color(0.65, 0.63, 0.63), Color(0.73, 0.43, 0.31), Color(0.55, 0.55, 0.59), Color(0.84, 0.82, 0.78),
+	Color(0.40, 0.40, 0.41), Color(0.42, 0.42, 0.43), Color(0.38, 0.38, 0.40), Color(0.44, 0.43, 0.42), Color(0.40, 0.41, 0.42),
+	Color(0.93, 0.93, 0.90), Color(0.96, 0.96, 0.93), Color(0.89, 0.87, 0.83), Color(0.93, 0.91, 0.87), Color(0.84, 0.82, 0.77),
+	Color(0.77, 0.75, 0.70), Color(0.69, 0.67, 0.65), Color(0.82, 0.78, 0.71), Color(0.63, 0.62, 0.61), Color(0.86, 0.84, 0.78)]
+# Duvar boyaları (Ege beyaz, diğerleri sıcak tonlar)
+const FACADE: Array = [
+	Color(0.93, 0.87, 0.74), Color(0.90, 0.66, 0.55), Color(0.88, 0.75, 0.45), Color(0.92, 0.76, 0.72), Color(0.82, 0.80, 0.76),
+	Color(0.84, 0.78, 0.66), Color(0.72, 0.80, 0.70), Color(0.85, 0.68, 0.62), Color(0.68, 0.68, 0.70), Color(0.92, 0.88, 0.78),
+	Color(0.90, 0.86, 0.80), Color(0.80, 0.84, 0.88), Color(0.88, 0.78, 0.70), Color(0.75, 0.75, 0.78), Color(0.95, 0.92, 0.86),
+	Color(0.55, 0.55, 0.56), Color(0.58, 0.57, 0.55), Color(0.52, 0.53, 0.55), Color(0.56, 0.55, 0.53), Color(0.54, 0.55, 0.57),
+	Color(0.97, 0.97, 0.95), Color(0.98, 0.98, 0.96), Color(0.95, 0.94, 0.91), Color(0.97, 0.96, 0.93), Color(0.93, 0.92, 0.89),
+	Color(0.86, 0.83, 0.76), Color(0.92, 0.90, 0.85), Color(0.80, 0.78, 0.74), Color(0.88, 0.84, 0.72), Color(0.95, 0.94, 0.90)]
+const FLOOR_BASE: Array = [2, 4, 3, 2, 1, 4]
+const FLOOR_SPAN: Array = [3, 4, 3, 1, 1, 4]
+
+var focus_px: Vector2 = Vector2.ZERO
+var material: ShaderMaterial
+var _chunks: Dictionary = {}        # Vector2i -> MeshInstance3D
+var _data: PackedByteArray = PackedByteArray()
+var _w: int = 0
+var _h: int = 0
+var _outer: MeshInstance3D
+
+
+func _ready() -> void:
+	material = ShaderMaterial.new()
+	material.shader = load("res://world3d/city.gdshader")
+	rebuild()
+
+
+# Bölge değişince her şeyi baştan kur.
+func rebuild() -> void:
+	for k in _chunks:
+		var mi: MeshInstance3D = _chunks[k]
+		mi.queue_free()
+	_chunks.clear()
+	var img: Image = Game.land.duplicate() as Image
+	if img.get_format() != Image.FORMAT_RGB8:
+		img.convert(Image.FORMAT_RGB8)
+	_data = img.get_data()
+	_w = img.get_width()
+	_h = img.get_height()
+	_build_outer_sea()
+
+
+# Haritanın dışını sonsuz deniz gibi gösteren büyük düzlem.
+func _build_outer_sea() -> void:
+	if _outer:
+		_outer.queue_free()
+	_outer = MeshInstance3D.new()
+	var pm: PlaneMesh = PlaneMesh.new()
+	pm.size = Vector2(_w * TILE_M + 4000.0, _h * TILE_M + 4000.0)
+	_outer.mesh = pm
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.albedo_color = Color(0.16, 0.33, 0.47)
+	m.roughness = 0.35
+	_outer.material_override = m
+	_outer.position = Vector3(_w * TILE_M / 2.0, WATER_Y - 0.05, _h * TILE_M / 2.0)
+	add_child(_outer)
+
+
+func t_at(x: int, y: int) -> int:
+	if x < 0 or y < 0 or x >= _w or y >= _h:
+		return WATER
+	return _data[(y * _w + x) * 3]
+
+
+func _g(x: int, y: int) -> int:
+	return _data[(y * _w + x) * 3 + 1]
+
+
+func _st(x: int, y: int) -> int:
+	return clampi(_data[(y * _w + x) * 3 + 2], 0, 5)
+
+
+func _hash(x: int, y: int) -> float:
+	var v: float = sin(float(x) * 127.1 + float(y) * 311.7) * 43758.5453
+	return v - floor(v)
+
+
+# Karonun bina yüksekliği (metre). Bina değilse 0.
+func height_at(x: int, y: int) -> float:
+	var t: int = t_at(x, y)
+	if t == BUILD:
+		var st: int = _st(x, y)
+		var g: int = _g(x, y)
+		var floors: int = FLOOR_BASE[st] + g % (FLOOR_SPAN[st] + 1)
+		return float(floors) * 3.2 + 0.4
+	if t == LOCKED:
+		return 5.0 + float(_g(x, y) % 3) * 3.0
+	if t == STAND:
+		return 9.0
+	return 0.0
+
+
+# Dünya pikselinden (2D mantık koordinatı) bina yüksekliği: kamera çarpışması için.
+func height_at_px(p: Vector2) -> float:
+	return height_at(int(floor(p.x / 48.0)), int(floor(p.y / 48.0)))
+
+
+func _process(_d: float) -> void:
+	if _w == 0:
+		return
+	var cx: int = int(floor(focus_px.x / 48.0)) / CHUNK
+	var cy: int = int(floor(focus_px.y / 48.0)) / CHUNK
+	# uzaktaki parçaları sil
+	var drop: Array = []
+	for k in _chunks:
+		var kv: Vector2i = k
+		if absi(kv.x - cx) > VIEW + 1 or absi(kv.y - cy) > VIEW + 1:
+			drop.append(kv)
+	for kv in drop:
+		var mi: MeshInstance3D = _chunks[kv]
+		mi.queue_free()
+		_chunks.erase(kv)
+	# en yakın eksik parçayı üret (karede bir tane)
+	var best: Vector2i = Vector2i(-1, -1)
+	var best_d: int = 1000000
+	for dy in range(-VIEW, VIEW + 1):
+		for dx in range(-VIEW, VIEW + 1):
+			var k2: Vector2i = Vector2i(cx + dx, cy + dy)
+			if k2.x < 0 or k2.y < 0 or k2.x * CHUNK >= _w or k2.y * CHUNK >= _h:
+				continue
+			if _chunks.has(k2):
+				continue
+			var d: int = dx * dx + dy * dy
+			if d < best_d:
+				best_d = d
+				best = k2
+	if best.x >= 0:
+		_build_chunk(best)
+
+
+func _ground_color(t: int, x: int, y: int, st: int) -> Color:
+	var n: float = 0.93 + 0.07 * _hash(x, y)
+	match t:
+		WATER:
+			return Color(0.16, 0.34, 0.48)
+		STREET:
+			if st == 0:
+				return Color(0.42, 0.40, 0.38) * n          # Arnavut kaldırımı tonu
+			if st == 4:
+				return Color(0.68, 0.65, 0.60) * n          # Ege taş döşeme
+			return Color(0.33, 0.34, 0.37) * n
+		ROAD:
+			return Color(0.24, 0.25, 0.28) * n
+		PLAZA, LANDMARK:
+			return Color(0.74, 0.70, 0.63) * n
+		PARK:
+			return Color(0.30, 0.50, 0.24) * n
+		RAIL:
+			return Color(0.42, 0.38, 0.34) * n
+		BRIDGE:
+			return Color(0.36, 0.36, 0.38)
+		QUAY:
+			return Color(0.70, 0.68, 0.63) * n
+		SAND:
+			return Color(0.88, 0.80, 0.58) * n
+		PITCH:
+			return Color(0.26, 0.55, 0.24)
+	return Color(0.5, 0.5, 0.5)
+
+
+# --- mesh yardımcıları (SurfaceTool, renk + normal) ---
+func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3, col: Color) -> void:
+	st.set_color(col)
+	st.set_normal(n)
+	st.add_vertex(a)
+	st.add_vertex(b)
+	st.add_vertex(c)
+	st.add_vertex(a)
+	st.add_vertex(c)
+	st.add_vertex(d)
+
+
+func _top(st: SurfaceTool, x0: float, z0: float, x1: float, z1: float, y: float, col: Color) -> void:
+	_quad(st, Vector3(x0, y, z0), Vector3(x1, y, z0), Vector3(x1, y, z1), Vector3(x0, y, z1), Vector3.UP, col)
+
+
+# Kutunun bir yan yüzü: side 0=batı(-x) 1=doğu(+x) 2=kuzey(-z) 3=güney(+z)
+func _side(st: SurfaceTool, x0: float, z0: float, x1: float, z1: float, y0: float, y1: float, side: int, col: Color) -> void:
+	match side:
+		0:
+			_quad(st, Vector3(x0, y0, z0), Vector3(x0, y0, z1), Vector3(x0, y1, z1), Vector3(x0, y1, z0), Vector3.LEFT, col)
+		1:
+			_quad(st, Vector3(x1, y0, z0), Vector3(x1, y0, z1), Vector3(x1, y1, z1), Vector3(x1, y1, z0), Vector3.RIGHT, col)
+		2:
+			_quad(st, Vector3(x0, y0, z0), Vector3(x1, y0, z0), Vector3(x1, y1, z0), Vector3(x0, y1, z0), Vector3.FORWARD, col)
+		3:
+			_quad(st, Vector3(x0, y0, z1), Vector3(x1, y0, z1), Vector3(x1, y1, z1), Vector3(x0, y1, z1), Vector3.BACK, col)
+
+
+func _box(st: SurfaceTool, x0: float, z0: float, x1: float, z1: float, y0: float, y1: float, top_col: Color, side_col: Color) -> void:
+	_top(st, x0, z0, x1, z1, y1, top_col)
+	for s in 4:
+		_side(st, x0, z0, x1, z1, y0, y1, s, side_col)
+
+
+func _is_road(t: int) -> bool:
+	return t == ROAD or t == BRIDGE
+
+
+# Sokak lambası: kaldırım şeridinin ortasında direk, yola uzanan kol, ucunda lamba (gece yanar: alfa 0.9).
+func _lamp(st: SurfaceTool, x0: float, z0: float, x1: float, z1: float, side: int) -> void:
+	var cx: float = (x0 + x1) / 2.0
+	var cz: float = (z0 + z1) / 2.0
+	var pole: Color = Color(0.22, 0.24, 0.26)
+	_box(st, cx - 0.08, cz - 0.08, cx + 0.08, cz + 0.08, 0.15, 5.2, pole, pole)
+	var dx: float = 0.0
+	var dz: float = 0.0
+	match side:
+		0:
+			dx = 1.2
+		1:
+			dx = -1.2
+		2:
+			dz = 1.2
+		3:
+			dz = -1.2
+	_box(st, minf(cx, cx + dx) - 0.05, minf(cz, cz + dz) - 0.05, maxf(cx, cx + dx) + 0.05, maxf(cz, cz + dz) + 0.05, 5.1, 5.2, pole, pole)
+	var head: Color = Color(1.0, 0.86, 0.55, 0.9)
+	_box(st, cx + dx - 0.22, cz + dz - 0.22, cx + dx + 0.22, cz + dz + 0.22, 4.95, 5.1, head, head)
+
+
+# Beşik çatı: doğu-batı mahya, iki eğimli yüz + uçlarda üçgen alınlık.
+func _gable(st: SurfaceTool, x0: float, z0: float, x1: float, z1: float, h: float, col: Color) -> void:
+	var zm: float = (z0 + z1) / 2.0
+	var top: float = h + 1.8
+	var dark: Color = col * 0.82
+	dark.a = 1.0
+	_quad(st, Vector3(x0, h, z0), Vector3(x1, h, z0), Vector3(x1, top, zm), Vector3(x0, top, zm), Vector3(0, 0.7, -0.7), col)
+	_quad(st, Vector3(x0, top, zm), Vector3(x1, top, zm), Vector3(x1, h, z1), Vector3(x0, h, z1), Vector3(0, 0.7, 0.7), dark)
+	for x in [x0, x1]:
+		var xv: float = x
+		st.set_color(dark)
+		st.set_normal(Vector3.LEFT if xv == x0 else Vector3.RIGHT)
+		st.add_vertex(Vector3(xv, h, z0))
+		st.add_vertex(Vector3(xv, h, z1))
+		st.add_vertex(Vector3(xv, top, zm))
+
+
+func _is_build(t: int) -> bool:
+	return t == BUILD or t == LOCKED or t == STAND
+
+
+func _build_chunk(k: Vector2i) -> void:
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var nb: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+	for ty in range(k.y * CHUNK, mini((k.y + 1) * CHUNK, _h)):
+		for tx in range(k.x * CHUNK, mini((k.x + 1) * CHUNK, _w)):
+			var t: int = t_at(tx, ty)
+			var sty: int = _st(tx, ty)
+			var x0: float = tx * TILE_M
+			var z0: float = ty * TILE_M
+			var x1: float = x0 + TILE_M
+			var z1: float = z0 + TILE_M
+			if _is_build(t):
+				var h: float = height_at(tx, ty)
+				var roof: Color = PAL[sty * 5 + _g(tx, ty) % 5]
+				roof = roof * (0.94 + 0.1 * _hash(tx / 2, ty / 2))
+				if t == LOCKED:
+					var gr: float = (roof.r + roof.g + roof.b) / 3.0 * 0.55
+					roof = Color(gr, gr, gr)
+				if t == STAND:
+					roof = Color(0.80, 0.80, 0.85)
+				var wall: Color = FACADE[sty * 5 + (_g(tx, ty) / 5) % 5]
+				if t == LOCKED or t == STAND:
+					wall = roof * 0.82
+				wall.a = 0.5                                 # shader için "pencereli duvar" işareti
+				if t == BUILD and sty == 0:
+					_gable(st, x0, z0, x1, z1, h, roof)       # Fatih: kiremitli beşik çatı
+				else:
+					_top(st, x0, z0, x1, z1, h, roof)
+				for s in 4:
+					var nv: Vector2i = nb[s]
+					var nh: float = height_at(tx + nv.x, ty + nv.y)
+					if nh < h:
+						_side(st, x0, z0, x1, z1, nh, h, s, wall)
+				# çatı detayı: klima / termosifon kutusu
+				var hc: float = _hash(tx, ty)
+				if t == BUILD and hc > 0.7:
+					var cx: float = x0 + 1.5 + hc * 2.0
+					var cz: float = z0 + 1.5 + _hash(ty, tx) * 2.0
+					var tank: Color = Color(0.9, 0.9, 0.88) if sty == 5 else Color(0.6, 0.6, 0.62)
+					_box(st, cx, cz, cx + 1.2, cz + 0.9, h, h + 0.9, tank, tank * 0.85)
+				continue
+			var y: float = WALK_Y
+			if t == WATER:
+				y = WATER_Y
+			var gc: Color = _ground_color(t, tx, ty, sty)
+			_top(st, x0, z0, x1, z1, y, gc)
+			if t == WATER:
+				# kıyı duvarı: suyun yanındaki karaya doğru taş yüz
+				for s in 4:
+					var nv2: Vector2i = nb[s]
+					var nt: int = t_at(tx + nv2.x, ty + nv2.y)
+					if nt != WATER and nt != BRIDGE:
+						_side(st, x0, z0, x1, z1, WATER_Y, WALK_Y, s, Color(0.55, 0.53, 0.50))
+				continue
+			if t == STREET or t == ROAD:
+				# kaldırım: binaya bakan kenarda 1.4 m genişlik, 0.15 m yükseklik
+				for s in 4:
+					var nv3: Vector2i = nb[s]
+					if _is_build(t_at(tx + nv3.x, ty + nv3.y)):
+						var sx0: float = x0
+						var sz0: float = z0
+						var sx1: float = x1
+						var sz1: float = z1
+						match s:
+							0:
+								sx1 = x0 + 1.4
+							1:
+								sx0 = x1 - 1.4
+							2:
+								sz1 = z0 + 1.4
+							3:
+								sz0 = z1 - 1.4
+						_box(st, sx0, sz0, sx1, sz1, 0.0, 0.15, Color(0.66, 0.64, 0.60), Color(0.5, 0.5, 0.5))
+						if (tx * 7 + ty * 3) % 4 == 0:
+							_lamp(st, sx0, sz0, sx1, sz1, s)
+			if t == ROAD:
+				# yol çizgisi: tek yönlü uzanan yolda kesik beyaz şerit
+				var hz2: bool = _is_road(t_at(tx - 1, ty)) and _is_road(t_at(tx + 1, ty))
+				var vt2: bool = _is_road(t_at(tx, ty - 1)) and _is_road(t_at(tx, ty + 1))
+				var lane: Color = Color(0.92, 0.9, 0.82)
+				if hz2 and not vt2:
+					_box(st, x0 + 1.0, z0 + 2.9, x0 + 4.0, z0 + 3.1, 0.0, 0.03, lane, lane)
+				elif vt2 and not hz2:
+					_box(st, x0 + 2.9, z0 + 1.0, x0 + 3.1, z0 + 4.0, 0.0, 0.03, lane, lane)
+				elif hz2 and vt2 and _hash(tx, ty) > 0.82:
+					# kavşakta yaya geçidi (zebra)
+					for zi in 5:
+						var zz: float = z0 + 0.6 + float(zi) * 1.0
+						_box(st, x0 + 0.4, zz, x0 + 1.8, zz + 0.5, 0.0, 0.03, lane, lane)
+			if t == BRIDGE:
+				# köprü korkuluğu: suya bakan kenarlarda
+				for s in 4:
+					var nv4: Vector2i = nb[s]
+					if t_at(tx + nv4.x, ty + nv4.y) == WATER:
+						var bx0: float = x0
+						var bz0: float = z0
+						var bx1: float = x1
+						var bz1: float = z1
+						match s:
+							0:
+								bx1 = x0 + 0.3
+							1:
+								bx0 = x1 - 0.3
+							2:
+								bz1 = z0 + 0.3
+							3:
+								bz0 = z1 - 0.3
+						_box(st, bx0, bz0, bx1, bz1, 0.0, 1.1, Color(0.55, 0.5, 0.45), Color(0.5, 0.46, 0.42))
+			if t == PARK and _hash(tx, ty) > 0.3:
+				# ağaç: gövde + taç
+				var px: float = x0 + 2.0 + _hash(tx + 1, ty) * 2.0
+				var pz: float = z0 + 2.0 + _hash(tx, ty + 1) * 2.0
+				var th: float = 2.0 + _hash(tx + 3, ty) * 1.4
+				var cr: float = 1.2 + _hash(tx, ty + 5) * 0.9
+				var leaf: Color = Color(0.18, 0.40, 0.16).lerp(Color(0.32, 0.46, 0.18), _hash(tx + 9, ty))
+				_box(st, px - 0.18, pz - 0.18, px + 0.18, pz + 0.18, 0.0, th + 0.4, Color(0.4, 0.28, 0.16), Color(0.36, 0.25, 0.14))
+				_box(st, px - cr, pz - cr, px + cr, pz + cr, th, th + 2.0, leaf, leaf * 0.85)
+				_box(st, px - cr * 0.65, pz - cr * 0.65, px + cr * 0.65, pz + cr * 0.65, th + 2.0, th + 3.0, leaf * 1.08, leaf * 0.9)
+				if _hash(tx + 2, ty + 2) > 0.6:
+					# park bankı
+					var bx: float = x0 + 0.8
+					var wood: Color = Color(0.5, 0.33, 0.18)
+					var iron: Color = Color(0.2, 0.2, 0.2)
+					_box(st, bx, z0 + 4.4, bx + 1.8, z0 + 4.9, 0.4, 0.48, wood, wood * 0.8)
+					_box(st, bx, z0 + 4.85, bx + 1.8, z0 + 4.95, 0.48, 0.9, wood, wood * 0.8)
+					_box(st, bx + 0.1, z0 + 4.5, bx + 0.2, z0 + 4.8, 0.0, 0.4, iron, iron)
+					_box(st, bx + 1.6, z0 + 4.5, bx + 1.7, z0 + 4.8, 0.0, 0.4, iron, iron)
+			if t == RAIL:
+				# raylar: iki ince metal çizgi (yöne bakmadan her iki eksende)
+				var hz: bool = t_at(tx - 1, ty) == RAIL or t_at(tx + 1, ty) == RAIL
+				if hz:
+					_box(st, x0, z0 + 2.2, x1, z0 + 2.4, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
+					_box(st, x0, z0 + 3.6, x1, z0 + 3.8, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
+				else:
+					_box(st, x0 + 2.2, z0, x0 + 2.4, z1, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
+					_box(st, x0 + 3.6, z0, x0 + 3.8, z1, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
+	var mesh: ArrayMesh = st.commit()
+	var mi2: MeshInstance3D = MeshInstance3D.new()
+	mi2.mesh = mesh
+	mi2.material_override = material
+	add_child(mi2)
+	_chunks[k] = mi2

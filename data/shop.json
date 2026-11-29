@@ -1,0 +1,78 @@
+{
+ "_not": "Telefon alışveriş uygulamaları (kurgusal parodiler). Doyurgan: yemek siparişi, kurye gelir. Trendoş: ertesi gün 10:00'da eve kargo.",
+ "doyurgan": [
+  {
+   "n": "Atakan Mega Dürger Menü",
+   "f": 340,
+   "e": 55,
+   "dk": 35,
+   "kurye": "Kurye Burak: 'Abi adresi 3 kere sordum, sen aradın sandım.'"
+  },
+  {
+   "n": "Lahmacun (3'lü) + ayran",
+   "f": 290,
+   "e": 50,
+   "dk": 40,
+   "kurye": "Kurye: 'Lahmacun sıcak, ben soğuk. Kasım ayı abi.'"
+  },
+  {
+   "n": "Mercimek çorbası (gece ilacı)",
+   "f": 120,
+   "e": 25,
+   "dk": 25,
+   "kurye": "Kurye: 'Çorbayı dökmedim, sadece biraz salladım.'"
+  },
+  {
+   "n": "Pide (kıymalı, 'aile boyu')",
+   "f": 420,
+   "e": 70,
+   "dk": 45,
+   "kurye": "Kurye: 'Aile boyu dedin, ailen nerede abi?'"
+  },
+  {
+   "n": "Sushi (Eminönü usulü)",
+   "f": 690,
+   "e": 35,
+   "dk": 60,
+   "kurye": "Kurye: 'Abi bu balık çiğ, haberin olsun. Bilerek mi?'"
+  }
+ ],
+ "trendos": [
+  {
+   "id": "semsiye",
+   "n": "Şemsiye (rüzgâra dayanıklı*)",
+   "f": 180,
+   "etki": "Yağmurda ıslanıp enerji kaybetmezsin. *İstanbul rüzgârı hariç."
+  },
+  {
+   "id": "gunes_gozlugu",
+   "n": "Güneş gözlüğü 'Rey-Ben'",
+   "f": 250,
+   "etki": "Havalı görünürsün. Esnaf %3 daha az itiraz eder (iddia)."
+  },
+  {
+   "id": "powerbank",
+   "n": "Powerbank 20.000 mAh (gerçekte 4.000)",
+   "f": 390,
+   "etki": "Telefon hep açık. Pratikte hiçbir şey değişmez."
+  },
+  {
+   "id": "airfryer",
+   "n": "Air fryer (her şeyi pişirir, bazen)",
+   "f": 2400,
+   "etki": "Evde 'yemek yap' seçeneği açılır: ucuza enerji."
+  },
+  {
+   "id": "terlik",
+   "n": "Mavi terlik (Ahmet onaylı)",
+   "f": 120,
+   "etki": "Hiçbir şey yapmaz. Ama mavi."
+  },
+  {
+   "id": "forma",
+   "n": "Kartaltaş forması (lisanssız*)",
+   "f": 650,
+   "etki": "Maç gecesi taraftarlar sana daha sıcak davranır. *Kurgusal kulüp."
+  }
+ ]
+}

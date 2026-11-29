@@ -1,0 +1,76 @@
+extends Node2D
+# Oyuncunun sürdüğü zabıta aracı. Basit "arcade" fizik: gaz/fren, direksiyon, sürtünme.
+# Binaya çarpınca seker; trafiğe/yayaya çarpınca trajikomik tepki (kimse yaralanmaz).
+
+signal crash(pos: Vector2, text: String, hard: bool)
+
+const ACCEL := 70.0
+const BRAKE := 160.0
+const MAX_SPEED := 240.0      # 30 m/s
+const REVERSE_MAX := -60.0
+const FRICTION := 40.0
+const TURN := 1.9            # rad/sn (tam hızda)
+const CORNERS := [Vector2(-7, -17), Vector2(7, -17), Vector2(-7, 17), Vector2(7, 17)]
+const CRASH_LINES := ["GÜMM! Tampon: hafif yaralı. Sen: utangaç.", "Duvar kazandı. Araç 'ben iyiyim' dedi.", "Ön far şimdi biraz şaşı bakıyor.", "Esnaf alkışladı. Neden, bilmiyorsun."]
+
+var tex: Texture2D = preload("res://art/zabita_arac.png")
+var speed := 0.0
+var driving := false
+var _crash_cd := 0.0
+
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	z_index = 1
+
+
+func park_at(p: Vector2) -> void:
+	position = p
+	rotation = 0.0
+	speed = 0.0
+
+
+func _fits_at(p: Vector2, rot: float) -> bool:
+	for c in CORNERS:
+		var cv: Vector2 = c
+		if not Game.is_land(p + cv.rotated(rot)):
+			return false
+	return true
+
+
+# Sürüş: girdiyi okuyup aracı hareket ettirir. Çarpışmada sinyal verir.
+func drive(delta: float) -> void:
+	_crash_cd = maxf(0.0, _crash_cd - delta)
+	var gas = float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))
+	var rev = float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))
+	var steer = float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
+	if gas > 0.0:
+		speed += ACCEL * delta
+	elif rev > 0.0:
+		speed -= (BRAKE if speed > 0.0 else ACCEL * 0.6) * delta
+	else:
+		speed = move_toward(speed, 0.0, FRICTION * delta)
+	speed = clampf(speed, REVERSE_MAX, MAX_SPEED)
+	# hız arttıkça direksiyon etkisi artar, durağanken dönmez
+	var turn_k = clampf(absf(speed) / 60.0, 0.0, 1.0) * signf(speed)
+	var new_rot = rotation + steer * TURN * turn_k * delta
+	var fwd = Vector2.UP.rotated(new_rot)
+	var np = position + fwd * speed * delta
+	if _fits_at(np, new_rot):
+		position = np
+		rotation = new_rot
+	else:
+		if absf(speed) > 60.0 and _crash_cd <= 0.0:
+			_crash_cd = 1.2
+			crash.emit(position + fwd * 20.0, CRASH_LINES[randi() % CRASH_LINES.size()], absf(speed) > 160.0)
+		speed = -speed * 0.3
+
+
+func _draw() -> void:
+	draw_texture(tex, -tex.get_size() / 2.0)
+	if driving and speed > 0.0 and Time.get_ticks_msec() % 400 < 200:
+		draw_rect(Rect2(-5, -10, 5, 4), Color(0.2, 0.4, 1.0))   # tepe lambası yanıp söner
+
+
+func _process(_d: float) -> void:
+	queue_redraw()

@@ -1,0 +1,78 @@
+{
+ "_not": "Bodrum devriye: plaj ve sahil işgali. icon = art/items.png sırası (0 sandalye,1 masa,2 tezgâh,3 kasa,4 tabela,5 şezlong,6 şemsiye).",
+ "spots": [
+  {
+   "id": 1063,
+   "n": 9,
+   "r": 4
+  },
+  {
+   "id": 1064,
+   "n": 9,
+   "r": 4
+  },
+  {
+   "id": 1065,
+   "n": 7,
+   "r": 3
+  },
+  {
+   "id": 1066,
+   "n": 6,
+   "r": 3
+  },
+  {
+   "id": 1055,
+   "n": 8,
+   "r": 3
+  }
+ ],
+ "kinds": [
+  {
+   "n": "Şezlong",
+   "c": "3a7fe0",
+   "icon": 5,
+   "lines": [
+    "Bu şezlong 1994'ten beri burada!",
+    "Şezlong değil abi, deniz yatağı.",
+    "Necdet abiye sor, o bilir."
+   ]
+  },
+  {
+   "n": "Şemsiye",
+   "c": "e8622a",
+   "icon": 6,
+   "lines": [
+    "Güneş çarpmasın diye halk hizmeti!",
+    "Şemsiye bizim değil, rüzgâr getirdi."
+   ]
+  },
+  {
+   "n": "Masa",
+   "c": "a86a2a",
+   "icon": 1,
+   "lines": [
+    "Denize sıfır masa, turist bayılıyor!",
+    "Masa kumda, kum kimin?"
+   ]
+  },
+  {
+   "n": "Tabela",
+   "c": "e8622a",
+   "icon": 4,
+   "lines": [
+    "HAPPY HOUR yazıyor, saat önemli değil!",
+    "Tabelasız turist bizi bulamaz abi!"
+   ]
+  },
+  {
+   "n": "Tezgâh",
+   "c": "d9c04a",
+   "icon": 2,
+   "lines": [
+    "Hatıra magneti 3 tane 100 lira, sana 2 tane 100!",
+    "Tezgâh yatın gölgesinde, yat kimin?"
+   ]
+  }
+ ]
+}

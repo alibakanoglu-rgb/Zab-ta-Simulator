@@ -1,0 +1,158 @@
+extends Node3D
+# Simge yapılar: mekân adına göre basit ama tanınır 3D biçimler (cami, kule, minare, saray, gar, kale, değirmen, anıt).
+# Ölçüler metre; konum mekânın harita noktası (8 px = 1 m).
+
+const STONE: Color = Color(0.86, 0.82, 0.74)
+const LEAD: Color = Color(0.52, 0.58, 0.63)      # kurşun kubbe rengi
+
+
+func rebuild() -> void:
+	for c in get_children():
+		c.queue_free()
+	for v in Game.venues:
+		var n: String = String(v["n"])
+		var tier: int = int(v["t"])
+		var pv: Vector2 = Game.venue_pos(v)
+		var p: Vector3 = Vector3(pv.x / 8.0, 0.0, pv.y / 8.0)
+		if n.contains("Camii") or n.begins_with("Ayasofya"):
+			var k: float = 1.0 if tier == 1 else 0.55
+			var col: Color = Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE
+			_mosque(p, k, col, 2 if tier == 2 else 4)
+		elif n.contains("Yivli Minare"):
+			_minaret(p, 38.0, 1.6, Color(0.66, 0.36, 0.26))
+		elif n.contains("Galata Kulesi"):
+			_round_tower(p, 5.2, 46.0, Color(0.78, 0.72, 0.62), 12.0)
+		elif n.contains("Hıdırlık"):
+			_round_tower(p, 5.0, 14.0, Color(0.72, 0.64, 0.52), 0.0)
+		elif n.contains("Saat Kulesi"):
+			_clock_tower(p, 30.0)
+		elif n.contains("Sarayı"):
+			_palace(p)
+		elif n.ends_with("Garı"):
+			_station(p)
+		elif n.contains("Kalesi"):
+			_castle(p)
+		elif n.contains("Yel Değirmen"):
+			for i in 3:
+				_windmill(p + Vector3(float(i) * 9.0 - 9.0, 0.0, float(i % 2) * 6.0))
+		elif n.contains("Cumhuriyet Anıtı") or n.contains("Hadrian"):
+			_monument(p, n.contains("Hadrian"))
+
+
+func _mat(c: Color) -> StandardMaterial3D:
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = 0.85
+	return m
+
+
+func _add(mesh: Mesh, pos: Vector3, c: Color) -> MeshInstance3D:
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.position = pos
+	mi.material_override = _mat(c)
+	add_child(mi)
+	return mi
+
+
+func _box(s: Vector3) -> BoxMesh:
+	var b: BoxMesh = BoxMesh.new()
+	b.size = s
+	return b
+
+
+func _cyl(r_top: float, r_bot: float, h: float, seg: int = 16) -> CylinderMesh:
+	var c: CylinderMesh = CylinderMesh.new()
+	c.top_radius = r_top
+	c.bottom_radius = r_bot
+	c.height = h
+	c.radial_segments = seg
+	return c
+
+
+func _dome(r: float) -> SphereMesh:
+	var s: SphereMesh = SphereMesh.new()
+	s.radius = r
+	s.height = r * 2.0
+	s.is_hemisphere = true
+	return s
+
+
+# Osmanlı camisi: kare gövde, kasnak, merkezi kubbe, yarım kubbeler, köşelerde ince minareler.
+func _mosque(p: Vector3, k: float, col: Color, minarets: int) -> void:
+	var w: float = 20.0 * k
+	_add(_box(Vector3(w, 11.0 * k, w)), p + Vector3(0, 5.5 * k, 0), col)
+	_add(_cyl(w * 0.36, w * 0.38, 3.0 * k, 24), p + Vector3(0, 12.5 * k, 0), col)
+	_add(_dome(w * 0.36), p + Vector3(0, 14.0 * k, 0), LEAD)
+	for d in [Vector3(1, 0, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1), Vector3(0, 0, -1)]:
+		var dv: Vector3 = d
+		_add(_dome(w * 0.2), p + dv * w * 0.32 + Vector3(0, 11.0 * k, 0), LEAD)
+	var corners: Array = [Vector3(1, 0, 1), Vector3(-1, 0, -1), Vector3(1, 0, -1), Vector3(-1, 0, 1)]
+	for i in minarets:
+		var cv: Vector3 = corners[i]
+		_minaret(p + cv * (w * 0.62), 34.0 * k + 6.0, 0.9 * maxf(k, 0.7), col)
+
+
+func _minaret(p: Vector3, h: float, r: float, col: Color) -> void:
+	_add(_cyl(r, r * 1.1, h, 12), p + Vector3(0, h / 2.0, 0), col)
+	_add(_cyl(r * 1.5, r * 1.5, 0.6, 12), p + Vector3(0, h * 0.78, 0), col * 0.9)     # şerefe
+	_add(_cyl(0.0, r * 1.05, h * 0.18, 12), p + Vector3(0, h + h * 0.09, 0), LEAD)    # külah
+
+
+func _round_tower(p: Vector3, r: float, h: float, col: Color, cone: float) -> void:
+	_add(_cyl(r, r * 1.08, h, 24), p + Vector3(0, h / 2.0, 0), col)
+	_add(_cyl(r * 1.12, r * 1.12, 1.2, 24), p + Vector3(0, h * 0.86, 0), col * 0.8)  # seyir terası
+	if cone > 0.0:
+		_add(_cyl(0.0, r * 1.05, cone, 24), p + Vector3(0, h + cone / 2.0, 0), LEAD)
+
+
+func _clock_tower(p: Vector3, h: float) -> void:
+	_add(_box(Vector3(4.0, h, 4.0)), p + Vector3(0, h / 2.0, 0), STONE)
+	for d in [Vector3(0, 0, 2.02), Vector3(0, 0, -2.02), Vector3(2.02, 0, 0), Vector3(-2.02, 0, 0)]:
+		var dv: Vector3 = d
+		_add(_box(Vector3(2.4 if absf(dv.z) > 0.0 else 0.05, 2.4, 0.05 if absf(dv.z) > 0.0 else 2.4)), p + dv + Vector3(0, h - 3.0, 0), Color(0.95, 0.95, 0.9))
+	_add(_cyl(0.0, 3.0, 4.0, 4), p + Vector3(0, h + 2.0, 0), LEAD)
+
+
+func _palace(p: Vector3) -> void:
+	_add(_box(Vector3(60.0, 12.0, 18.0)), p + Vector3(0, 6.0, 0), Color(0.93, 0.92, 0.88))
+	_add(_box(Vector3(18.0, 16.0, 20.0)), p + Vector3(0, 8.0, 0), Color(0.95, 0.94, 0.9))
+	_add(_dome(6.0), p + Vector3(0, 16.0, 0), LEAD)
+
+
+func _station(p: Vector3) -> void:
+	_add(_box(Vector3(46.0, 11.0, 14.0)), p + Vector3(0, 5.5, 0), Color(0.82, 0.68, 0.55))
+	_add(_box(Vector3(6.0, 20.0, 6.0)), p + Vector3(-18.0, 10.0, 0), Color(0.78, 0.62, 0.5))
+	_add(_cyl(0.0, 4.0, 5.0, 4), p + Vector3(-18.0, 22.5, 0), LEAD)
+
+
+func _castle(p: Vector3) -> void:
+	_add(_box(Vector3(40.0, 10.0, 30.0)), p + Vector3(0, 5.0, 0), Color(0.72, 0.66, 0.56))
+	for d in [Vector3(-18, 0, -13), Vector3(18, 0, 13)]:
+		var dv: Vector3 = d
+		_add(_box(Vector3(9.0, 22.0, 9.0)), p + dv + Vector3(0, 11.0, 0), Color(0.68, 0.62, 0.52))
+
+
+func _windmill(p: Vector3) -> void:
+	_add(_cyl(2.0, 2.6, 9.0, 16), p + Vector3(0, 4.5, 0), Color(0.96, 0.95, 0.9))
+	_add(_cyl(0.0, 2.3, 2.5, 16), p + Vector3(0, 10.2, 0), Color(0.55, 0.42, 0.3))
+	var blades: Node3D = Node3D.new()
+	blades.position = p + Vector3(0, 8.0, 2.8)
+	add_child(blades)
+	for i in 4:
+		var b: MeshInstance3D = MeshInstance3D.new()
+		b.mesh = _box(Vector3(0.6, 6.0, 0.1))
+		b.material_override = _mat(Color(0.85, 0.8, 0.7))
+		b.position = Vector3(0, 3.0, 0).rotated(Vector3.FORWARD, float(i) * PI / 2.0)
+		b.rotation.z = float(i) * PI / 2.0
+		blades.add_child(b)
+
+
+func _monument(p: Vector3, gate: bool) -> void:
+	if gate:
+		for x in [-5.0, 5.0]:
+			_add(_box(Vector3(3.0, 9.0, 3.0)), p + Vector3(x, 4.5, 0), Color(0.8, 0.74, 0.62))
+		_add(_box(Vector3(13.0, 2.5, 3.2)), p + Vector3(0, 10.2, 0), Color(0.8, 0.74, 0.62))
+	else:
+		_add(_box(Vector3(6.0, 2.0, 6.0)), p + Vector3(0, 1.0, 0), STONE)
+		_add(_box(Vector3(3.0, 10.0, 3.0)), p + Vector3(0, 7.0, 0), Color(0.78, 0.75, 0.68))

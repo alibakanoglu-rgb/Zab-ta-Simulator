@@ -1,0 +1,466 @@
+extends Node
+# Autoload "Game": oyunun tek doğruluk kaynağı.
+# Zaman, para, ölçüler (amir/esnaf/vicdan), bayraklar, kayıt/yükleme ve ortak veri burada.
+
+signal minute_passed(day: int, minute: int)
+signal day_started(day: int)
+signal stats_changed
+signal toast(text: String)
+signal chapter_started(n: int, cfg: Dictionary)
+signal region_changed(region: String)
+
+const WORLD_SCALE := 48.0                 # 1 harita pikseli = 1 karo = 48 dünya pikseli
+const WALKABLE := [1, 2, 4, 5, 6, 7, 8, 13]    # tilegen.py: sokak, meydan, park, cadde, ray, köprü, rıhtım, kum
+const SAVE_PATH := "user://kayit.json"
+const SECONDS_PER_GAME_MINUTE := 1.0   # 1 gerçek saniye = 1 oyun dakikası (1 gün = 24 dk)
+const SALARY := 42500                  # kurgusal memur maaşı, ayın 15'i
+const DAYS_IN_MONTH := 30
+
+var venues: Array = []
+var routes: Array = []
+var by_id: Dictionary = {}
+var land: Image
+var map_size := Vector2(1408, 768)        # karo sayısı (bölgeye göre)
+var world_size := map_size * WORLD_SCALE
+var regions: Dictionary = {}
+var region := "istanbul"
+var region_dir := "res://data"
+
+# --- kalıcı durum (kaydedilir) ---
+var day := 1
+var minute := 8 * 60
+var money := 6400
+var debt := 18750          # kredi kartı borcu
+var amir := 0
+var esnaf := 0
+var vicdan := 0
+var flags: Dictionary = {}
+var mission_index := 0
+var mission_step := 0
+var player_pos := Vector2.ZERO
+var energy := 80            # 0-100; yemek ve uyku doldurur
+var rent_due := 0           # ödenmemiş kira (kapı kilidi buna bağlı)
+var rent := 22000           # aylık kira (bölüme göre değişir), ayın 1'i
+var chapter := 1
+var hero := "Ahmet"
+var hero_sprite := "zabita"
+var home_id := 328
+
+var totals: Dictionary = {}     # kalıcı toplam sayaçlar (başarımlar için)
+var achievements: Array = []     # data/achievements.json
+var orders: Array = []           # bekleyen siparişler: {due, t, e, flag}
+var ihbar: Dictionary = {}       # aktif telsiz ihbarı: {id, due, ad}
+var event_ids: Array = []        # bu bölgedeki olay mekânları (events.json "v<id>")
+var day_stats: Dictionary = {}   # günlük özet: harcama, toplama, uyarı, olay, denetim
+var _acc := 0.0
+var paused := false
+
+
+func _ready() -> void:
+	achievements = load_dict("res://data/achievements.json").get("liste", [])
+	regions = load_dict("res://data/regions.json")
+	load_region("istanbul")
+
+
+# Bölgeye özel dosya yolu; bölgede yoksa ortak data/ klasörüne düşer.
+func rpath(file: String) -> String:
+	var p = region_dir + "/" + file
+	if FileAccess.file_exists(p) or ResourceLoader.exists(p):
+		return p
+	return "res://data/" + file
+
+
+# Bölge (şehir) yükle: harita boyutu, mekânlar, hatlar, karo haritası. Dünya katmanları region_changed ile yeniden kurulur.
+func load_region(r: String) -> void:
+	var cfg: Dictionary = regions.get(r, {})
+	if cfg.is_empty():
+		push_error("Bölge bulunamadı: " + r)
+		return
+	region = r
+	region_dir = String(cfg["dir"])
+	var ms: Array = cfg.get("map_size", [1408, 768])
+	map_size = Vector2(float(ms[0]), float(ms[1]))
+	world_size = map_size * WORLD_SCALE
+	venues = _load_json(rpath("venues.json"))
+	routes = _load_json(rpath("routes.json"))
+	by_id.clear()
+	for v in venues:
+		by_id[int(v["id"])] = v
+	land = (load(rpath("tiles.png")) as Texture2D).get_image()
+	flags["bolge_" + r] = true      # bir kez gidilen bölge şehirler arası yolculukta açık kalır
+	ihbar = {}
+	event_ids.clear()
+	var evs: Dictionary = load_dict("res://data/events.json")
+	for v in venues:
+		if evs.has("v%d" % int(v["id"])):
+			event_ids.append(int(v["id"]))
+	region_changed.emit(r)
+
+
+func _load_json(path: String) -> Array:
+	var f = FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		push_error(path + " bulunamadı")
+		return []
+	var data: Variant = JSON.parse_string(f.get_as_text())
+	if data is Array:
+		return data
+	return []
+
+
+func load_dict(path: String) -> Dictionary:
+	var f = FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		push_error(path + " bulunamadı")
+		return {}
+	var data: Variant = JSON.parse_string(f.get_as_text())
+	if data is Dictionary:
+		return data
+	return {}
+
+
+# ---------- yardımcılar ----------
+func venue_pos(v: Dictionary) -> Vector2:
+	return Vector2(float(v["x"]) / 100.0 * world_size.x, float(v["y"]) / 100.0 * world_size.y)
+
+
+func pos_of(id: int) -> Vector2:
+	if by_id.has(id):
+		return venue_pos(by_id[id])
+	return Vector2.ZERO
+
+
+# Yürünebilirlik: dünya noktasının düştüğü karonun türüne bakılır (tiles.png R kanalı).
+func tile_type(p: Vector2) -> int:
+	var q = p / WORLD_SCALE
+	if q.x < 0.0 or q.y < 0.0 or q.x >= land.get_width() or q.y >= land.get_height():
+		return -1
+	return land.get_pixel(int(q.x), int(q.y)).r8
+
+
+func is_land(p: Vector2) -> bool:
+	return WALKABLE.has(tile_type(p))
+
+
+func nearest_venue(p: Vector2, max_d: float, filter: Callable = Callable()) -> Dictionary:
+	var best = max_d
+	var found: Dictionary = {}
+	for v in venues:
+		if filter.is_valid() and not filter.call(v):
+			continue
+		var d = venue_pos(v).distance_to(p)
+		if d < best:
+			best = d
+			found = v
+	return found
+
+
+# ---------- zaman ----------
+func _process(delta: float) -> void:
+	if paused:
+		return
+	_acc += delta
+	while _acc >= SECONDS_PER_GAME_MINUTE:
+		_acc -= SECONDS_PER_GAME_MINUTE
+		_tick()
+
+
+func abs_minute() -> int:
+	return (day - 1) * 1440 + minute
+
+
+func _tick() -> void:
+	minute += 1
+	_check_orders()
+	_check_ihbar()
+	if minute % 10 == 0 and energy > 0:
+		energy -= 1
+		if energy == 20:
+			toast.emit("Acıktın. Enerji düşük: bir şeyler ye (yemek mekânında E).")
+	if minute >= 24 * 60:
+		minute = 0
+		_new_day()
+	minute_passed.emit(day, minute)
+
+
+func _new_day() -> void:
+	day += 1
+	var dom = day_of_month()
+	if dom == 1:
+		if money >= rent and rent_due == 0:
+			money -= rent
+			toast.emit("Kira ödendi: -%s ₺. Ev sahibi Nurten Hanım: \"Allah razı olsun.\"" % fmt(rent))
+		else:
+			rent_due += rent
+			flags["kira_gecikti"] = true
+			toast.emit("Kira ödenemedi! Borç: %s ₺. Nurten Hanım kapıya not bıraktı..." % fmt(rent_due))
+	if dom == 15:
+		money += SALARY
+		toast.emit("Maaş yattı: +%s ₺. Ay sonuna 15 gün var, dikkat." % fmt(SALARY))
+	if dom == 20 and debt > 0:
+		var min_pay = int(debt * 0.2)
+		money -= min_pay
+		debt -= min_pay
+		toast.emit("Kredi kartı asgari ödeme: -%s ₺" % fmt(min_pay))
+	day_started.emit(day)
+
+
+# Bölüm geçişi: yeni kahraman, yeni ev, yeni cüzdan. Ölçüler (amir/esnaf/vicdan) bölüme özeldir.
+# Şehirler arası yolculuk seçenekleri: açık bölgeler ve bağlantı bilgisi.
+func travel_options() -> Array:
+	var out: Array = []
+	var links: Dictionary = regions.get("_baglantilar", {})
+	for r in regions:
+		if String(r).begins_with("_") or r == region or not flags.has("bolge_" + String(r)):
+			continue
+		var link: Dictionary = links.get("%s>%s" % [region, r], {"arac": "Otobüs", "ucret": 1000, "sure": 600, "an": ""})
+		out.append({"bolge": String(r), "ad": String(regions[r]["ad"]), "link": link})
+	return out
+
+
+func start_chapter(n: int, cfg: Dictionary) -> void:
+	chapter = n
+	hero = String(cfg.get("kahraman", hero))
+	hero_sprite = String(cfg.get("sprite", hero_sprite))
+	home_id = int(cfg.get("home", home_id))
+	if cfg.has("bolge") and String(cfg["bolge"]) != region:
+		load_region(String(cfg["bolge"]))
+	money = int(cfg.get("para", money))
+	debt = int(cfg.get("borc", debt))
+	rent = int(cfg.get("kira", rent))
+	rent_due = 0
+	amir = 0
+	esnaf = 0
+	vicdan = 0
+	energy = 90
+	minute = int(cfg.get("saat", 8)) * 60
+	stats_changed.emit()
+	check_achievements()
+	chapter_started.emit(n, cfg)
+
+
+func month() -> int:
+	return (day - 1) / DAYS_IN_MONTH + 1
+
+
+func pay_rent() -> bool:
+	if rent_due <= 0 or money < rent_due:
+		return false
+	money -= rent_due
+	rent_due = 0
+	flags.erase("kira_gecikti")
+	stats_changed.emit()
+	return true
+
+
+func day_of_month() -> int:
+	return ((day - 1) % DAYS_IN_MONTH) + 1
+
+
+func weekday() -> int:
+	return (day - 1) % 7   # 0 = Pazartesi
+
+
+func weekday_name() -> String:
+	return ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"][weekday()]
+
+
+func clock_text() -> String:
+	return "%02d:%02d" % [minute / 60, minute % 60]
+
+
+func hour() -> float:
+	return minute / 60.0
+
+
+func is_match_night() -> bool:
+	# Maç günü: Pazar akşamı 19:00 sonrası (maç sonrası olaylar)
+	return weekday() == 6 and minute >= 19 * 60
+
+
+# ---------- telsiz ihbarları (açık dünya döngüsü) ----------
+const IHBAR_EVERY := 150      # dakikada bir yeni ihbar şansı
+const IHBAR_LIMIT := 90       # müdahale süresi (oyun dakikası)
+const IHBAR_PRIM := 250
+
+
+func _check_ihbar() -> void:
+	if not ihbar.is_empty() and abs_minute() > int(ihbar["due"]):
+		toast.emit("📻 Telsiz: %s ihbarı başka ekibe devredildi." % String(ihbar["ad"]))
+		ihbar = {}
+	if ihbar.is_empty() and minute % IHBAR_EVERY == 0 and minute >= 8 * 60 and minute <= 23 * 60 and not event_ids.is_empty():
+		var id: int = event_ids[randi() % event_ids.size()]
+		if by_id.has(id) and not flags.has("olay_%d_%d" % [id, day]):
+			ihbar = {"id": id, "due": abs_minute() + IHBAR_LIMIT, "ad": String(by_id[id]["n"])}
+			toast.emit("📻 Telsiz: %s — %d dk içinde müdahale et, prim %d ₺ (haritada turuncu)." % [ihbar["ad"], IHBAR_LIMIT, IHBAR_PRIM])
+
+
+# Olaya müdahale edildi: aktif ihbarsa prim öde.
+func ihbar_resolved(id: int) -> void:
+	if not ihbar.is_empty() and int(ihbar["id"]) == id:
+		money += IHBAR_PRIM
+		amir += 1
+		stat("ihbar")
+		toast.emit("📻 İhbar kapandı. Prim: +%d ₺, Amir +1" % IHBAR_PRIM)
+		ihbar = {}
+
+
+# ---------- online alışveriş (Doyurgan / Trendoş) ----------
+func order(price: int, wait_min: int, text: String, gain: int, flag: String) -> bool:
+	if money < price:
+		return false
+	money -= price
+	stat("harcama", price)
+	orders.append({"due": abs_minute() + wait_min, "t": text, "e": gain, "flag": flag})
+	return true
+
+
+func next_day_10_wait() -> int:
+	return day * 1440 + 600 - abs_minute()
+
+
+func _check_orders() -> void:
+	if orders.is_empty():
+		return
+	var now = abs_minute()
+	var left: Array = []
+	for o in orders:
+		if int(o["due"]) <= now:
+			energy = clampi(energy + int(o["e"]), 0, 100)
+			if String(o["flag"]) != "":
+				flags[String(o["flag"])] = true
+				check_achievements()
+			toast.emit("📦 " + String(o["t"]))
+		else:
+			left.append(o)
+	orders = left
+
+
+func advance_minutes(n: int) -> void:
+	for i in n:
+		_tick()
+
+
+func eat(price: int, gain: int) -> void:
+	money -= price
+	stat("harcama", price)
+	energy = clampi(energy + gain, 0, 100)
+	stats_changed.emit()
+
+
+func sleep_until_morning() -> void:
+	energy = 100
+	if minute >= 8 * 60:
+		minute = 0
+		_new_day()
+	minute = 8 * 60
+	minute_passed.emit(day, minute)
+
+
+# ---------- ölçüler ----------
+func stat(key: String, n: int = 1) -> void:
+	day_stats[key] = int(day_stats.get(key, 0)) + n
+	totals[key] = int(totals.get(key, 0)) + n
+	check_achievements()
+
+
+# Başarım kontrolü: koşulu sağlanan ve henüz açılmamış başarımı aç, bildirim gönder.
+func check_achievements() -> void:
+	for a in achievements:
+		var key = "ach_" + String(a["id"])
+		if flags.has(key):
+			continue
+		var ok = false
+		match String(a["tur"]):
+			"flag":
+				ok = flags.has(String(a["anahtar"]))
+			"stat":
+				ok = int(totals.get(String(a["anahtar"]), 0)) >= int(a["hedef"])
+			"bolum":
+				ok = chapter >= int(a["anahtar"])
+		if ok:
+			flags[key] = true
+			toast.emit("🏆 Başarım: %s — %s" % [a["ad"], a["acik"]])
+
+
+func day_summary() -> String:
+	var t = "%d. gün bitti (%s).\n\n" % [day, weekday_name()]
+	t += "Harcama: %s ₺   Toplanan işgal: %d   Sözlü uyarı: %d\n" % [fmt(int(day_stats.get("harcama", 0))), int(day_stats.get("topla", 0)), int(day_stats.get("uyari", 0))]
+	t += "Olaylar: %d   Tezgâh denetimi: %d   Yolculuk: %d\n\n" % [int(day_stats.get("olay", 0)), int(day_stats.get("denetim", 0)), int(day_stats.get("yolculuk", 0))]
+	var dom = day_of_month()
+	var to_salary = (15 - dom) if dom <= 15 else (DAYS_IN_MONTH - dom + 15)
+	t += "Cüzdan: %s ₺  •  Maaşa %d gün  •  Kiraya %d gün" % [fmt(money), to_salary, DAYS_IN_MONTH - dom + 1]
+	if rent_due > 0:
+		t += "\n⚠ Ödenmemiş kira: %s ₺" % fmt(rent_due)
+	day_stats.clear()
+	return t
+
+
+func apply_fx(fx: Dictionary) -> void:
+	amir += int(fx.get("amir", 0))
+	esnaf += int(fx.get("esnaf", 0))
+	vicdan += int(fx.get("vicdan", 0))
+	money += int(fx.get("para", 0))
+	if fx.has("flag"):
+		flags[String(fx["flag"])] = true
+	stats_changed.emit()
+	check_achievements()
+
+
+func fmt(n: int) -> String:
+	var s = str(absi(n))
+	var out = ""
+	while s.length() > 3:
+		out = "." + s.substr(s.length() - 3) + out
+		s = s.substr(0, s.length() - 3)
+	return ("-" if n < 0 else "") + s + out
+
+
+# ---------- kayıt ----------
+func save_game() -> void:
+	var d = {
+		"day": day, "minute": minute, "money": money, "debt": debt,
+		"amir": amir, "esnaf": esnaf, "energy": energy, "rent_due": rent_due,
+		"rent": rent, "chapter": chapter, "region": region, "orders": orders, "totals": totals, "hero": hero, "hero_sprite": hero_sprite, "home_id": home_id, "vicdan": vicdan, "flags": flags,
+		"mission_index": mission_index, "mission_step": mission_step,
+		"px": player_pos.x, "py": player_pos.y,
+	}
+	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(d))
+		toast.emit("Oyun kaydedildi.")
+
+
+func load_game() -> bool:
+	if not FileAccess.file_exists(SAVE_PATH):
+		toast.emit("Kayıt bulunamadı.")
+		return false
+	var d = load_dict(SAVE_PATH)
+	if d.is_empty():
+		return false
+	day = int(d.get("day", 1))
+	minute = int(d.get("minute", 480))
+	money = int(d.get("money", 0))
+	debt = int(d.get("debt", 0))
+	amir = int(d.get("amir", 0))
+	esnaf = int(d.get("esnaf", 0))
+	vicdan = int(d.get("vicdan", 0))
+	energy = int(d.get("energy", 80))
+	rent_due = int(d.get("rent_due", 0))
+	rent = int(d.get("rent", 22000))
+	orders = d.get("orders", [])
+	totals = d.get("totals", {})
+	chapter = int(d.get("chapter", 1))
+	hero = String(d.get("hero", "Ahmet"))
+	hero_sprite = String(d.get("hero_sprite", "zabita"))
+	home_id = int(d.get("home_id", 328))
+	var reg = String(d.get("region", "istanbul"))
+	if reg != region:
+		load_region(reg)
+	flags = d.get("flags", {})
+	mission_index = int(d.get("mission_index", 0))
+	mission_step = int(d.get("mission_step", 0))
+	player_pos = Vector2(float(d.get("px", 0)), float(d.get("py", 0)))
+	stats_changed.emit()
+	toast.emit("Kayıt yüklendi.")
+	return true

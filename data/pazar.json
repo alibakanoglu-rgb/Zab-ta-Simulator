@@ -1,0 +1,269 @@
+{
+ "_not": "Tezgâh denetimi: tartı farkı, etiket, menşei. hile: true ise doğru karar 'tutanak'. bolge: hangi bölgede çıkar.",
+ "stalls": [
+  {
+   "esnaf": "Domatesçi Remzi",
+   "urun": "Domates",
+   "etiket": "45 ₺/kg",
+   "tarti": 1.0,
+   "gercek": 0.82,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Bu domates güneşten geldi abi, güneş tartıyı etkiler.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Lokumcu Sabri'nin Kuzeni",
+   "urun": "Lokum",
+   "etiket": "320 ₺/kg",
+   "tarti": 0.5,
+   "gercek": 0.5,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Tadına bak amirim, hile varsa lokum yemem.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Baharatçı Kemal",
+   "urun": "Safran (!)",
+   "etiket": "yok",
+   "tarti": 0.01,
+   "gercek": 0.01,
+   "etiket_var": false,
+   "hile": true,
+   "laf": "Gerçek safran abi. Aspir değil. Aspir olsa söylerdim.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Çorapçı Necmi",
+   "urun": "Çorap (5'li)",
+   "etiket": "100 ₺",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "5 çift 100 lira! 6'ncıyı da sen al, hediye.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Saatçi Fikret",
+   "urun": "Markalı saat",
+   "etiket": "750 ₺",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Orijinal abi. Kutusu orijinal en azından.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Fındıkçı Ayten Abla",
+   "urun": "Fındık",
+   "etiket": "380 ₺/kg",
+   "tarti": 1.0,
+   "gercek": 0.99,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Giresun'dan geldi, ben de Giresun'dan geldim.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Kuruyemişçi Selo",
+   "urun": "Antep fıstığı",
+   "etiket": "900 ₺/kg",
+   "tarti": 1.0,
+   "gercek": 0.78,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Kabuğu ağır abi, fıstık hafif. Fizik.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Simitçi Bekir",
+   "urun": "Simit",
+   "etiket": "20 ₺",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Taze! Martılar şahidim.",
+   "bolge": "istanbul"
+  },
+  {
+   "bolge": "bodrum",
+   "esnaf": "Mandalinacı Hüsnü",
+   "urun": "Bodrum mandalinası",
+   "etiket": "60 ₺/kg",
+   "tarti": 2.0,
+   "gercek": 1.7,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Mandalina sulu abi, su tartıda uçuyor."
+  },
+  {
+   "bolge": "bodrum",
+   "esnaf": "Sandaletçi Vedat",
+   "urun": "El yapımı sandalet",
+   "etiket": "1.200 ₺",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Elimle diktim. Bak, parmağımda iz var."
+  },
+  {
+   "bolge": "bodrum",
+   "esnaf": "Zeytinyağcı Melahat",
+   "urun": "Sızma zeytinyağı",
+   "etiket": "450 ₺/L",
+   "tarti": 1.0,
+   "gercek": 1.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Köyden geldi, ağaçtan sıktım, sana sattım. Zincir bu."
+  },
+  {
+   "bolge": "bodrum",
+   "esnaf": "Çantacı 'Lui' Ferhat",
+   "urun": "Marka çanta",
+   "etiket": "900 ₺",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Lui Vitton abi. Bir harf eksik ama kalite tam."
+  },
+  {
+   "bolge": "bodrum",
+   "esnaf": "Bal Teyzesi Nebahat",
+   "urun": "Çam balı",
+   "etiket": "yok",
+   "tarti": 1.0,
+   "gercek": 0.85,
+   "etiket_var": false,
+   "hile": true,
+   "laf": "Arı da benim, çam da benim, tartı... tartı komşunun."
+  },
+  {
+   "bolge": "bodrum",
+   "esnaf": "Süngerci Kâmil",
+   "urun": "Doğal sünger",
+   "etiket": "250 ₺",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Babam dalardı, ben satıyorum. Nesil değişti, sünger aynı."
+  },
+  {
+   "bolge": "antalya",
+   "esnaf": "Domatesçi Kenan",
+   "urun": "Kumluca domatesi",
+   "etiket": "30 ₺/kg",
+   "tarti": 2.0,
+   "gercek": 2.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Serada değil abi, sevgide büyüdü."
+  },
+  {
+   "bolge": "antalya",
+   "esnaf": "Muzcu Cemal",
+   "urun": "Yerli muz (kısa)",
+   "etiket": "85 ₺/kg",
+   "tarti": 1.0,
+   "gercek": 0.8,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Yerli muz kısa olur ama tartıda uzun görünür."
+  },
+  {
+   "bolge": "antalya",
+   "esnaf": "Baharatçı 'Turkish Viagra' Ali",
+   "urun": "'Sultan macunu'",
+   "etiket": "yok",
+   "tarti": 0.5,
+   "gercek": 0.5,
+   "etiket_var": false,
+   "hile": true,
+   "laf": "Turistler bayılıyor! İçinde ne var? Sır."
+  },
+  {
+   "bolge": "antalya",
+   "esnaf": "Portakalcı Hüseyin",
+   "urun": "Finike portakalı",
+   "etiket": "40 ₺/kg",
+   "tarti": 3.0,
+   "gercek": 3.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Finike'den geldi, ben de Finike'den geldim. Hep beraber."
+  },
+  {
+   "bolge": "antalya",
+   "esnaf": "Havlucu Serkan",
+   "urun": "'Pamuklu' plaj havlusu",
+   "etiket": "250 ₺",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Yüzde yüz pamuk. Yüzde kaçı? Yüzde yüz... polyester."
+  },
+  {
+   "bolge": "adana",
+   "esnaf": "Biberci Gülizar",
+   "urun": "Acı biber (etiket: 'az acı')",
+   "etiket": "60 ₺/kg",
+   "tarti": 1.0,
+   "gercek": 1.0,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Az acı abi! Bana göre az. Sana göre ambulans."
+  },
+  {
+   "bolge": "adana",
+   "esnaf": "Patlıcancı Mahmut",
+   "urun": "Kebaplık patlıcan",
+   "etiket": "35 ₺/kg",
+   "tarti": 2.0,
+   "gercek": 2.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Közlenmeye hazır. Ben de hazırım, sıcak."
+  },
+  {
+   "bolge": "adana",
+   "esnaf": "Şalgamcı Kenan'ın oğlu",
+   "urun": "Ev yapımı şalgam",
+   "etiket": "yok",
+   "tarti": 1.0,
+   "gercek": 0.9,
+   "etiket_var": false,
+   "hile": true,
+   "laf": "Şalgam litreyle değil, gönülle satılır."
+  },
+  {
+   "bolge": "adana",
+   "esnaf": "Pamukçu Hasan",
+   "urun": "Çukurova pamuğu (havlu)",
+   "etiket": "180 ₺",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Gerçek pamuk. Antalya'daki havlucu gibi değil, adını vermeyeyim."
+  },
+  {
+   "bolge": "adana",
+   "esnaf": "Kebap Baharatçısı Nuri",
+   "urun": "'Gizli' kebap baharatı",
+   "etiket": "300 ₺/kg",
+   "tarti": 0.5,
+   "gercek": 0.4,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Sırrı tartıda abi. Şaka. Sırrı pul biberde."
+  }
+ ]
+}

@@ -1,0 +1,834 @@
+[
+{
+"id": "yol1",
+"n": "Sahil Yolu (Kennedy Caddesi)",
+"k": "yol",
+"c": "#ffd54a",
+"w": 5,
+"pts": [
+[
+225,
+590
+],
+[
+330,
+603
+],
+[
+470,
+600
+],
+[
+600,
+598
+],
+[
+700,
+590
+],
+[
+790,
+560
+],
+[
+840,
+515
+],
+[
+850,
+470
+],
+[
+820,
+430
+],
+[
+760,
+418
+],
+[
+690,
+410
+],
+[
+655,
+405
+]
+],
+"d": "Fatih sahili boyunca ana karayolu. Samatya, Yenikapı, Kumkapı ve Sarayburnu üzerinden Eminönü köprü ayağına gider. Benzin istasyonu ve gece trafik olayları.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "kopru1",
+"n": "Galata Köprüsü (gerçek köprü)",
+"k": "kopru",
+"c": "#ff5a4a",
+"w": 8,
+"pts": [
+[
+655,
+405
+],
+[
+690,
+372
+],
+[
+715,
+345
+]
+],
+"d": "Eminönü ile Karaköy arasında. Üst katta araç yolu ve T1 tramvay, kenarlarda köprü balıkçıları. Alt katta kafe ve restoranlar. Ana araç geçişi ve en ikonik köprü sahnesi.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol2",
+"n": "Boğaz Hattı (Karaköy–Kabataş–Beşiktaş)",
+"k": "yol",
+"c": "#ffd54a",
+"w": 5,
+"pts": [
+[
+715,
+345
+],
+[
+760,
+330
+],
+[
+810,
+312
+],
+[
+860,
+292
+],
+[
+900,
+270
+],
+[
+955,
+238
+],
+[
+1010,
+205
+]
+],
+"d": "Beyoğlu sahil yolu. Tophane, Kabataş ve Dolmabahçe üzerinden Beşiktaş ve stat çevresine uzanır.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol3",
+"n": "Atatürk Bulvarı",
+"k": "yol",
+"c": "#ffd54a",
+"w": 5,
+"pts": [
+[
+345,
+478
+],
+[
+410,
+440
+],
+[
+470,
+395
+],
+[
+505,
+348
+]
+],
+"d": "Aksaray ile Unkapanı arası ana bulvar. Haliç geçişine bağlanır.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "kopru2",
+"n": "Atatürk Köprüsü (gerçek köprü)",
+"k": "kopru",
+"c": "#ff5a4a",
+"w": 8,
+"pts": [
+[
+505,
+348
+],
+[
+540,
+305
+],
+[
+580,
+265
+]
+],
+"d": "Unkapanı ile Azapkapı arasında Haliç geçişi. Fatih ile Beyoğlu arasında ikinci araç köprüsü.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol4",
+"n": "Tarlabaşı Bulvarı",
+"k": "yol",
+"c": "#ffd54a",
+"w": 5,
+"pts": [
+[
+580,
+265
+],
+[
+650,
+232
+],
+[
+730,
+205
+],
+[
+790,
+190
+],
+[
+820,
+150
+],
+[
+840,
+115
+]
+],
+"d": "Haliç kıyısından Taksim’e çıkan bulvar. Opat benzin istasyonu bu hat üstünde.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol5",
+"n": "Ordu Caddesi ve Divanyolu",
+"k": "yol",
+"c": "#ffd54a",
+"w": 4,
+"pts": [
+[
+345,
+478
+],
+[
+420,
+470
+],
+[
+500,
+455
+],
+[
+590,
+470
+],
+[
+660,
+505
+],
+[
+702,
+530
+]
+],
+"d": "Aksaray’dan Beyazıt’a, Sultanahmet’e giden tarihi yarımada ana caddesi. T1 tramvay ile paralel.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol6",
+"n": "Millet Caddesi (batı çıkışı)",
+"k": "yol",
+"c": "#ffd54a",
+"w": 4,
+"pts": [
+[
+220,
+430
+],
+[
+290,
+455
+],
+[
+345,
+478
+]
+],
+"d": "Çapa, Topkapı ve şehir dışı yönüne açılan batı çıkışı.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol7",
+"n": "Beşiktaş–Taksim Yokuşu",
+"k": "yol",
+"c": "#ffd54a",
+"w": 4,
+"pts": [
+[
+1010,
+205
+],
+[
+960,
+160
+],
+[
+900,
+130
+],
+[
+840,
+115
+]
+],
+"d": "Beşiktaş kıyısından Taksim’e çıkan yokuş yolu.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol8",
+"n": "Kadıköy Rıhtım Caddesi",
+"k": "yol",
+"c": "#ffd54a",
+"w": 4,
+"pts": [
+[
+1125,
+378
+],
+[
+1150,
+415
+],
+[
+1210,
+440
+],
+[
+1260,
+455
+]
+],
+"d": "Kadıköy iskelesinden Bahariye’ye.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol9",
+"n": "Bağdat Caddesi (kısa hat)",
+"k": "yol",
+"c": "#ffd54a",
+"w": 4,
+"pts": [
+[
+1260,
+455
+],
+[
+1310,
+500
+],
+[
+1360,
+540
+]
+],
+"d": "Caddebostan yönüne uzanan geniş cadde.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol10",
+"n": "Moda–Fenerbahçe Caddesi",
+"k": "yol",
+"c": "#ffd54a",
+"w": 4,
+"pts": [
+[
+1150,
+415
+],
+[
+1200,
+480
+],
+[
+1218,
+540
+],
+[
+1212,
+598
+]
+],
+"d": "Moda üzerinden Atabahçe Stadı çevresine inen yol. Maç günü trafik kilidi.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "ray1",
+"n": "T1 Kabataş–Bağcılar Tramvayı",
+"k": "ray",
+"c": "#ff7a45",
+"w": 4,
+"pts": [
+[
+885,
+268
+],
+[
+810,
+312
+],
+[
+745,
+352
+],
+[
+715,
+345
+],
+[
+690,
+372
+],
+[
+655,
+405
+],
+[
+642,
+440
+],
+[
+702,
+470
+],
+[
+700,
+530
+],
+[
+600,
+480
+],
+[
+480,
+452
+],
+[
+400,
+462
+],
+[
+340,
+478
+],
+[
+260,
+470
+]
+],
+"d": "Kabataş, Karaköy, Galata Köprüsü, Eminönü, Sirkeci, Sultanahmet, Beyazıt, Laleli, Aksaray, Çapa. Oyunun ana tarihi hat tramvayı.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "ray2",
+"n": "M2 Yenikapı–Hacıosman Metrosu",
+"k": "ray",
+"c": "#3aa655",
+"w": 4,
+"pts": [
+[
+560,
+555
+],
+[
+520,
+470
+],
+[
+500,
+400
+],
+[
+505,
+348
+],
+[
+545,
+300
+],
+[
+640,
+280
+],
+[
+722,
+262
+],
+[
+770,
+200
+],
+[
+830,
+140
+],
+[
+840,
+115
+]
+],
+"d": "Yenikapı, Vezneciler, Haliç Metro Köprüsü, Şişhane, Taksim. Fatih ve Beyoğlu arasında hızlı hat.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "ray3",
+"n": "Marmaray (Sirkeci–Anadolu yakası)",
+"k": "ray",
+"c": "#a06be0",
+"w": 4,
+"pts": [
+[
+560,
+560
+],
+[
+702,
+478
+],
+[
+900,
+475
+],
+[
+1060,
+470
+],
+[
+1190,
+430
+]
+],
+"d": "Yenikapı ve Sirkeci’den boğaz altı geçişle Anadolu yakasına. Yeraltı hat, yükleme geçişi.",
+"dash": true,
+"lbl": null
+},
+{
+"id": "ray4",
+"n": "F1 Taksim–Kabataş Füniküleri",
+"k": "ray",
+"c": "#ffffff",
+"w": 3,
+"pts": [
+[
+885,
+268
+],
+[
+870,
+200
+],
+[
+845,
+120
+]
+],
+"d": "Kabataş ve Taksim arasında kısa yeraltı füniküler.",
+"dash": true,
+"lbl": null
+},
+{
+"id": "ray5",
+"n": "Tünel (F2)",
+"k": "ray",
+"c": "#ffffff",
+"w": 3,
+"pts": [
+[
+745,
+352
+],
+[
+765,
+270
+]
+],
+"d": "Karaköy ile İstiklal alt ucu arasında tarihi yeraltı füniküler.",
+"dash": true,
+"lbl": null
+},
+{
+"id": "ray6",
+"n": "T2 Nostaljik Tramvay (İstiklal)",
+"k": "ray",
+"c": "#ff9ec7",
+"w": 4,
+"pts": [
+[
+840,
+115
+],
+[
+800,
+195
+],
+[
+765,
+270
+]
+],
+"d": "Taksim ile Tünel arasında İstiklal Caddesi boyunca nostaljik tramvay.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "ray7",
+"n": "T3 Kadıköy–Moda Nostaljik Tramvay",
+"k": "ray",
+"c": "#ff9ec7",
+"w": 4,
+"pts": [
+[
+1130,
+410
+],
+[
+1200,
+445
+],
+[
+1255,
+450
+]
+],
+"d": "Kadıköy ve Bahariye hattında nostaljik tramvay.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "vapur1",
+"n": "Vapur: Eminönü–Kadıköy",
+"k": "vapur",
+"c": "#3ac0ff",
+"w": 3,
+"pts": [
+[
+665,
+415
+],
+[
+740,
+425
+],
+[
+830,
+425
+],
+[
+930,
+420
+],
+[
+1040,
+400
+],
+[
+1125,
+378
+]
+],
+"d": "Simit, çay, martı. Şehir Hatları - Martı Ekspres. Yaka değişimi hattı.",
+"dash": true,
+"lbl": null
+},
+{
+"id": "vapur2",
+"n": "Vapur: Karaköy–Moda",
+"k": "vapur",
+"c": "#3ac0ff",
+"w": 3,
+"pts": [
+[
+745,
+360
+],
+[
+850,
+400
+],
+[
+950,
+450
+],
+[
+1010,
+510
+],
+[
+1065,
+540
+]
+],
+"d": "Karaköy ile Moda iskelesi arasında hat.",
+"dash": true,
+"lbl": null
+},
+{
+"id": "vapur3",
+"n": "Vapur: Kabataş–Kadıköy",
+"k": "vapur",
+"c": "#3ac0ff",
+"w": 3,
+"pts": [
+[
+900,
+278
+],
+[
+960,
+320
+],
+[
+1040,
+360
+],
+[
+1125,
+378
+]
+],
+"d": "Kabataş ile Kadıköy arasında kısa hat.",
+"dash": true,
+"lbl": null
+},
+{
+"id": "vapur4",
+"n": "Vapur: Beşiktaş–Kadıköy",
+"k": "vapur",
+"c": "#3ac0ff",
+"w": 3,
+"pts": [
+[
+1030,
+195
+],
+[
+1070,
+280
+],
+[
+1100,
+350
+],
+[
+1125,
+378
+]
+],
+"d": "Beşiktaş ile Kadıköy arasında hat.",
+"dash": true,
+"lbl": null
+},
+{
+"id": "dis1",
+"n": "Kuzey Havalimanı bağlantısı (M11, Havaist)",
+"k": "dis",
+"c": "#ffffff",
+"w": 3,
+"pts": [
+[
+840,
+115
+],
+[
+870,
+60
+],
+[
+890,
+12
+]
+],
+"d": "Şehir merkezine yaklaşık 35 km mesafede, kurgusal \"Kuzey Havalimanı\". M11 metro, Havaist tarzı otobüs ve taksiyle bağlanır. İçi ayrı harita.",
+"dash": true,
+"lbl": [
+700,
+30,
+"Kuzey Havalimanı (35 km)"
+]
+},
+{
+"id": "dis2",
+"n": "Marmara Garı ve YHT bağlantısı",
+"k": "dis",
+"c": "#ffffff",
+"w": 3,
+"pts": [
+[
+225,
+590
+],
+[
+120,
+600
+],
+[
+20,
+605
+]
+],
+"d": "Halkalı tarafındaki kurgusal büyük gar. YHT ve şehirlerarası trenler. Bölüm geçişi seyahat sahnesi.",
+"dash": true,
+"lbl": [
+20,
+590,
+"Marmara Garı / YHT"
+]
+},
+{
+"id": "dis3",
+"n": "Boğaz Köprüsü araç geçişi",
+"k": "dis",
+"c": "#ffffff",
+"w": 3,
+"pts": [
+[
+1010,
+205
+],
+[
+1060,
+120
+],
+[
+1110,
+40
+]
+],
+"d": "Araçla yaka değiştirme: yükleme sahneli köprü geçişi. Haritanın kuzeyinde, oyun alanı dışında.",
+"dash": true,
+"lbl": [
+1030,
+30,
+"Boğaz Köprüsü"
+]
+}
+]

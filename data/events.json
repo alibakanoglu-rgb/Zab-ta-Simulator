@@ -1,0 +1,1265 @@
+{
+ "taraftar_kavgasi": {
+  "lines": [
+   {
+    "s": "Anons",
+    "t": "Maç bitti: Kartaltaş 2 - 2 Atabahçe. Stat çıkışında iki grup karşı karşıya. Biri elinde dürüm, biri elinde atkı."
+   },
+   {
+    "s": "Taraftar Ziya (siyah-beyaz)",
+    "t": "Penaltı değildi! Hakem gözlüğünü evde unutmuş!"
+   },
+   {
+    "s": "Taraftar Bora (sarı-lacivert)",
+    "t": "Gözlüğü sizin kaleci kırdı zaten!"
+   },
+   {
+    "s": "Taraftar Ziya (siyah-beyaz)",
+    "t": "Dur! Zabıtanın üstünde Kartaltaş forması var! Bizden biri! ...Ama yine de hakem gözlüklüydü.",
+    "flag": "has_forma"
+   },
+   {
+    "s": "Ahmet",
+    "t": "Durum gergin. Ne yapacaksın?",
+    "c": [
+     {
+      "t": "Araya gir: \"Beyler dürüm soğuyor!\"",
+      "fx": {
+       "esnaf": 2,
+       "vicdan": 1
+      },
+      "r": "İkisi de dürüme baktı. Kavga dürüm sırasına dönüştü. Ziya Bora'ya acı sos uzattı. Barış."
+     },
+     {
+      "t": "Polisi çağır",
+      "fx": {
+       "amir": 1
+      },
+      "r": "Polis 12 dakikada geldi. O sırada ikisi forma değiş tokuşu yapmıştı bile. Tutanak: \"Olay yerinde olay yok.\""
+     },
+     {
+      "t": "Megafonla anons yap",
+      "fx": {
+       "amir": 2,
+       "esnaf": -1
+      },
+      "r": "Megafon pili bitti, son cümle \"...lütfen dağı...\" oldu. Herkes güldü, dağıldı. Kimse yaralanmadı, sadece megafonun onuru."
+     }
+    ]
+   }
+  ]
+ },
+ "bahis_bufesi": {
+  "lines": [
+   {
+    "s": "Büfeci Turan",
+    "t": "Amirim, burası sadece tost büfesi. O ekranda oranlar mı var? Yok, o menü. Kaşarlı 1.85, karışık 2.40..."
+   },
+   {
+    "s": "Ahmet",
+    "t": "...",
+    "c": [
+     {
+      "t": "Tutanak tut, ihbar et",
+      "fx": {
+       "amir": 2,
+       "esnaf": -2,
+       "flag": "bahis_ihbar"
+      },
+      "r": "Turan: \"Tostun oranı da mı yasak artık?\""
+     },
+     {
+      "t": "Bir karışık tost al, sonra not al",
+      "fx": {
+       "para": -90,
+       "vicdan": -1,
+       "flag": "bahis_gozlem"
+      },
+      "r": "Tost güzeldi. Not: \"İleride bakılacak.\" Turan göz kırptı."
+     }
+    ]
+   }
+  ]
+ },
+ "v13": {
+  "lines": [
+   {
+    "s": "Simitçi Hayri",
+    "t": "İskelenin tam ağzına tezgâhı kurmuşum amirim, vapurdan inen simitsiz geçmesin diye. Kamu hizmeti bu."
+   },
+   {
+    "s": "Ahmet",
+    "t": "İskele çıkışı kapanmış...",
+    "c": [
+     {
+      "t": "\"Bir metre sağa kaydır.\"",
+      "fx": {
+       "esnaf": 1
+      },
+      "r": "Hayri bir metre kaydırdı. Martılar da kaydı. Düzen sağlandı."
+     },
+     {
+      "t": "Tezgâhı topla",
+      "fx": {
+       "amir": 2,
+       "esnaf": -2
+      },
+      "r": "Hayri: \"Simitler ne olacak?\" Simitler tutanağa yazıldı: 23 adet, susamlı."
+     },
+     {
+      "t": "Bir simit al, sohbet et",
+      "fx": {
+       "para": -20,
+       "esnaf": 2,
+       "vicdan": -1
+      },
+      "r": "Simit sıcaktı. Tezgâh hâlâ iskelede. Ama simit sıcaktı."
+     }
+    ]
+   }
+  ]
+ },
+ "v14": {
+  "lines": [
+   {
+    "s": "Güvercin yemcisi Feride Teyze",
+    "t": "Güvercinler aç, ben de açım. Bir paket yem 20 lira, pazarlık yok, dua var."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Ruhsatsız satış ama teyze...",
+    "c": [
+     {
+      "t": "Sadece uyar",
+      "fx": {
+       "vicdan": 2,
+       "esnaf": 1
+      },
+      "r": "Feride Teyze dua etti. Bir güvercin şapkana kondu. Bu da bir tür teşekkür."
+     },
+     {
+      "t": "Tutanak tut",
+      "fx": {
+       "amir": 2,
+       "vicdan": -2
+      },
+      "r": "Teyze tutanağı imzaladı, altına güvercin çizdi. Amir Rıza çizimi beğendi."
+     },
+     {
+      "t": "Bir paket yem al",
+      "fx": {
+       "para": -20,
+       "vicdan": 1
+      },
+      "r": "Yemleri attın. 300 güvercin aynı anda havalandı. Bir turist ağladı (mutluluktan)."
+     }
+    ]
+   }
+  ]
+ },
+ "v15": {
+  "lines": [
+   {
+    "s": "Tezgâhçı Cemo",
+    "t": "3 lira 5 lira! Her şey 3 lira! Bu da 5 lira. Bu da 3. Bu 50."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Fiyat etiketi yok, tezgâh yolda.",
+    "c": [
+     {
+      "t": "Fiyat etiketi istet",
+      "fx": {
+       "amir": 1,
+       "esnaf": 1
+      },
+      "r": "Cemo kartona \"HER ŞEY 3 (BAZILARI DEĞİL)\" yazdı. Teknik olarak etiket."
+     },
+     {
+      "t": "Tezgâhı topla",
+      "fx": {
+       "amir": 2,
+       "esnaf": -2
+      },
+      "r": "Toplarken bir şarj aleti düştü. Cemo: \"O da 3 lira, al senin olsun.\""
+     }
+    ]
+   }
+  ]
+ },
+ "v37": {
+  "lines": [
+   {
+    "s": "Kaçak rehber 'Mister Kemal'",
+    "t": "Welcome my friend! Ayasofya tour, 100 dolar, Kapalıçarşı halı dükkanı dahil, halı mecburi değil (mecburi)."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Turistler kandırılıyor.",
+    "c": [
+     {
+      "t": "Turistleri uyar, ücretsiz yol tarif et",
+      "fx": {
+       "vicdan": 2,
+       "esnaf": -1
+      },
+      "r": "Turistler sana teşekkür etti, Kemal sana bakarak halıya küstü."
+     },
+     {
+      "t": "Kemal'den ruhsat iste",
+      "fx": {
+       "amir": 2
+      },
+      "r": "Ruhsat yerine kartvizit verdi. Kartvizitte \"Lisanslı Rehber (Yakında)\" yazıyor."
+     }
+    ]
+   }
+  ]
+ },
+ "v50": {
+  "lines": [
+   {
+    "s": "Kapalıçarşı esnafı Vartan",
+    "t": "Bu çanta orijinal amirim. İtalyan. İtalya'yı görmedi ama ruhu İtalyan."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Sahte ürün şüphesi.",
+    "c": [
+     {
+      "t": "Ürünlere el koy",
+      "fx": {
+       "amir": 2,
+       "esnaf": -2
+      },
+      "r": "14 çanta, 3 kemer, 1 'Rolaks' saat. Saat tutanak sırasında durdu."
+     },
+     {
+      "t": "Etikete 'replika' yazdır",
+      "fx": {
+       "esnaf": 1,
+       "vicdan": 1
+      },
+      "r": "Vartan etikete 'REPLİKA (çok iyi)' yazdı. Dürüstlük satışları artırdı."
+     }
+    ]
+   }
+  ]
+ },
+ "v71": {
+  "lines": [
+   {
+    "s": "Toptancı Hüsnü",
+    "t": "Kargo kamyonu sokağı kapattı ama 10 dakika, yemin ederim 10 dakika. Dün de 10 dakikaydı, 4 saat sürdü."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Sokak tıkalı, korna konseri başladı.",
+    "c": [
+     {
+      "t": "Kamyonu çektir",
+      "fx": {
+       "amir": 2,
+       "esnaf": -2
+      },
+      "r": "Çekici geldi, çekici de sıkıştı. Şimdi iki araç var. İlerleme."
+     },
+     {
+      "t": "Trafiği yönlendir",
+      "fx": {
+       "esnaf": 2,
+       "vicdan": 1
+      },
+      "r": "El kol hareketlerinle trafik açıldı. Bir dolmuşçu sana selam çaktı."
+     }
+    ]
+   }
+  ]
+ },
+ "v82": {
+  "lines": [
+   {
+    "s": "Garson Sedat",
+    "t": "Masalar sokağa taşmadı amirim, sokak masaların altına girdi."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Kumkapı'da masa işgali.",
+    "c": [
+     {
+      "t": "Yarım metre geri çektir",
+      "fx": {
+       "esnaf": 1,
+       "amir": 1
+      },
+      "r": "Masalar yarım metre çekildi. Bir müşteri rakı kadehini yarım metre çekti."
+     },
+     {
+      "t": "Fazla masaları topla",
+      "fx": {
+       "amir": 2,
+       "esnaf": -2
+      },
+      "r": "6 masa toplandı. Garson Sedat masaları tek tek uğurladı, 1'ine isim koymuştu."
+     }
+    ]
+   }
+  ]
+ },
+ "v83": {
+  "lines": [
+   {
+    "s": "Yapımcı Fırat",
+    "t": "Master-Esnaf çekimi var! Kaldırımı 3 günlüğüne kapattık. İzin? Var. Biri aldı. Kimdi o?"
+   },
+   {
+    "s": "Ahmet",
+    "t": "Çekim ekibi yolu kapatmış.",
+    "c": [
+     {
+      "t": "İzin belgesini iste",
+      "fx": {
+       "amir": 2
+      },
+      "r": "Belge çıktı ama tarihi geçen sezona aitti. Çekim 1 saate düşürüldü."
+     },
+     {
+      "t": "Figüran olarak çık",
+      "fx": {
+       "vicdan": -1,
+       "flag": "figuran"
+      },
+      "r": "Arka planda kebap yiyen zabıta olarak yayına girdin. Cıvıl'da tanındın."
+     }
+    ]
+   }
+  ]
+ },
+ "v89": {
+  "lines": [
+   {
+    "s": "Set amiri",
+    "t": "'Taşacak Bu Deniz' setine hoş geldin! Tekne kaldırımda ama sahne gereği."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Kaldırımda koca bir tekne var.",
+    "c": [
+     {
+      "t": "Tekneyi kaldırt",
+      "fx": {
+       "amir": 2,
+       "esnaf": -1
+      },
+      "r": "Tekne kaldırılırken başrol oyuncusu dramatik şekilde bağırdı. Sahne o oldu."
+     },
+     {
+      "t": "Çekimi izle",
+      "fx": {
+       "vicdan": 1
+      },
+      "r": "Yönetmen seni 'gerçekçi zabıta' diye kadraja aldı. Bir replik bile verdi: \"...\""
+     }
+    ]
+   }
+  ]
+ },
+ "v134": {
+  "lines": [
+   {
+    "s": "Balıkçı Tahsin Abi",
+    "t": "Bugün rüzgâr poyraz, istavrit bol, turist dikkatsiz. Kanca uçuyor."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Oltalar yaya yoluna sallanıyor.",
+    "c": [
+     {
+      "t": "Mesafe uyarısı yap",
+      "fx": {
+       "amir": 1,
+       "esnaf": 1
+      },
+      "r": "Tahsin Abi oltayı 30 cm içeri aldı. Bir martı bunu protesto etti."
+     },
+     {
+      "t": "Bir istavrit al",
+      "fx": {
+       "para": -50,
+       "esnaf": 2
+      },
+      "r": "Sıcak istavrit, limon, köprü manzarası. Hayat bazen güzel."
+     }
+    ]
+   }
+  ]
+ },
+ "v135": {
+  "lines": [
+   {
+    "s": "[BUG] Fizik motoru",
+    "t": "Bu rampadan geçen bisikletler 3 saniye havada kalıyor. Bilimsel açıklaması yok. Kasıtlı bir hata."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Yanındaki bisikletli çocuk sana bakıyor...",
+    "c": [
+     {
+      "t": "Rampayı kapat",
+      "fx": {
+       "amir": 1
+      },
+      "r": "Rampa kapandı. Bisikletli çocuk yürüyerek geçti. Ve 3 saniye havada kaldı."
+     },
+     {
+      "t": "Sen de dene",
+      "fx": {
+       "vicdan": 1,
+       "flag": "ucan_zabita"
+      },
+      "r": "3 saniye havada kaldın. Aşağıda biri video çekti. Cıvıl: \"UÇAN ZABITA GERÇEK.\""
+     }
+    ]
+   }
+  ]
+ },
+ "v157": {
+  "lines": [
+   {
+    "s": "Sokak sanatçısı Melodi",
+    "t": "Akordeonla Mozart çalıyorum, şapka yerde. Kaldırım bana küsmez."
+   },
+   {
+    "s": "Ahmet",
+    "t": "İstiklal'de kalabalık birikti.",
+    "c": [
+     {
+      "t": "Kalabalığı yönlendir, devam etsin",
+      "fx": {
+       "vicdan": 2,
+       "esnaf": 1
+      },
+      "r": "Melodi bir sonraki şarkıyı 'zabıta amca'ya ithaf etti. Utandın."
+     },
+     {
+      "t": "İzin belgesi iste",
+      "fx": {
+       "amir": 2,
+       "vicdan": -1
+      },
+      "r": "Belge vardı. Sen yanıldın. Melodi sana Mozart'ın 'Pardon'unu çaldı."
+     }
+    ]
+   }
+  ]
+ },
+ "v158": {
+  "lines": [
+   {
+    "s": "İki genç",
+    "t": "Kafa atma yarışması yapıyoruz abi, kaldırım taşına. Taş kazanıyor şimdilik."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Kimse yaralanmasın...",
+    "c": [
+     {
+      "t": "Durdur, ikisine su ver",
+      "fx": {
+       "vicdan": 2,
+       "para": -15
+      },
+      "r": "İkisi de suyu içti, taşı kutladı. Taş 3-0 galip."
+     },
+     {
+      "t": "Polise devret",
+      "fx": {
+       "amir": 1
+      },
+      "r": "Polis geldi, gençler polise taşı anlattı. Polis taşı tebrik etti."
+     }
+    ]
+   }
+  ]
+ },
+ "v167": {
+  "lines": [
+   {
+    "s": "Taksim kalabalığı",
+    "t": "Meydanda bir şey var ama kimse ne olduğunu bilmiyor. Herkes bakıyor çünkü herkes bakıyor."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Kalabalık büyüyor.",
+    "c": [
+     {
+      "t": "Anons yap: 'Dağılalım!'",
+      "fx": {
+       "amir": 2,
+       "esnaf": -1
+      },
+      "r": "Dağıldılar. Ortada bir güvercinin yediği tost vardı. Olay buydu."
+     },
+     {
+      "t": "Sen de bak",
+      "fx": {
+       "vicdan": -1
+      },
+      "r": "Baktın. Yanındaki de baktı. Kalabalık 200 kişi oldu. Tost bitti."
+     }
+    ]
+   }
+  ]
+ },
+ "v192": {
+  "lines": [
+   {
+    "s": "Müteahhit Selami",
+    "t": "Kaçak değil bu kat, sürpriz kat. Proje 3 kattı, inşaat 4 kat çıktı, sevindik."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Kaçak yapı ihbarı.",
+    "c": [
+     {
+      "t": "Mühürle",
+      "fx": {
+       "amir": 3,
+       "esnaf": -2
+      },
+      "r": "Mühür vuruldu. Selami mühürle selfie çekti. 'Resmi oldu' yazdı."
+     },
+     {
+      "t": "Belediyeye raporla",
+      "fx": {
+       "amir": 1,
+       "vicdan": 1
+      },
+      "r": "Rapor gitti. Cevap 6 ay sonra gelecek. Selami 5. katı düşünüyor."
+     }
+    ]
+   }
+  ]
+ },
+ "v232": {
+  "lines": [
+   {
+    "s": "Balıkçı Cemil",
+    "t": "Balık taze! Tezgâh kaldırımda çünkü balık denize yakın durmak istiyor."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Kadıköy çarşısında tezgâh taşmış.",
+    "c": [
+     {
+      "t": "Geri çektir",
+      "fx": {
+       "esnaf": 1,
+       "amir": 1
+      },
+      "r": "Tezgâh çekildi. Balıklar küs gibi baktı."
+     },
+     {
+      "t": "Tutanak",
+      "fx": {
+       "amir": 2,
+       "esnaf": -2
+      },
+      "r": "Cemil: \"Kalkan yazdın mı? Kalkan pahalı, onu yazma.\""
+     }
+    ]
+   }
+  ]
+ },
+ "v233": {
+  "lines": [
+   {
+    "s": "İskele görevlisi",
+    "t": "Vapur geldi, 400 kişi inmek, 500 kişi binmek istiyor. Fizik buna izin vermiyor."
+   },
+   {
+    "s": "Ahmet",
+    "t": "İskele kapısında itişme.",
+    "c": [
+     {
+      "t": "Önce inenler, sonra binenler",
+      "fx": {
+       "vicdan": 2,
+       "amir": 1
+      },
+      "r": "İlk defa düzen sağlandı. Bir amca alkışladı, sonra herkes. Vapur kalktı."
+     },
+     {
+      "t": "Simitçiyi yolun dışına al",
+      "fx": {
+       "amir": 1,
+       "esnaf": -1
+      },
+      "r": "Simitçi çekildi, yol açıldı. Simitçi seni simitsiz bıraktı."
+     }
+    ]
+   }
+  ]
+ },
+ "v246": {
+  "lines": [
+   {
+    "s": "Moda gençleri",
+    "t": "Sahilde akustik gitar abi, saat sadece 02:00. Komşular erken yatıyor, suç bizde mi?"
+   },
+   {
+    "s": "Ahmet",
+    "t": "Gürültü şikâyeti var.",
+    "c": [
+     {
+      "t": "Sesi kıstır",
+      "fx": {
+       "esnaf": 1,
+       "amir": 1
+      },
+      "r": "Gitar kısıldı, şarkı fısıltıya döndü. Komşular yine şikâyet etti: 'Fısıltı daha korkunç.'"
+     },
+     {
+      "t": "Bir şarkı dinle, sonra dağıt",
+      "fx": {
+       "vicdan": 1
+      },
+      "r": "'Ahmet abi' için bir şarkı yazdılar. Kafiyesi 'zabıta / tabela'."
+     }
+    ]
+   }
+  ]
+ },
+ "v247": {
+  "lines": [
+   {
+    "s": "[BUG] Çay bardağında NPC",
+    "t": "Bir NPC çay bardağının içinde duruyor. Çay soğumuyor. NPC de şikâyetçi değil."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Bu bir kasıtlı bug.",
+    "c": [
+     {
+      "t": "NPC'yi bardaktan çıkar",
+      "fx": {
+       "vicdan": 1
+      },
+      "r": "Çıkardın. Bir başka bardağa ışınlandı. Çaycı: 'Her gün böyle, alıştık.'"
+     },
+     {
+      "t": "Bir çay iste",
+      "fx": {
+       "para": -15
+      },
+      "r": "Çay geldi. İçinde kimse yoktu. Rahatladın. Sonra kaşık konuştu."
+     }
+    ]
+   }
+  ]
+ },
+ "v275": {
+  "lines": [
+   {
+    "s": "İki sürücü",
+    "t": "Benim yerimdi! / Ben önce gördüm! (İkisi de çift park etmiş, birbirlerine.)"
+   },
+   {
+    "s": "Ahmet",
+    "t": "Çift park + kavga.",
+    "c": [
+     {
+      "t": "İkisine ceza yaz",
+      "fx": {
+       "amir": 2,
+       "esnaf": -2
+      },
+      "r": "İkisi de ceza aldı, birlikte söylendiler. Kavga dostluğa dönüştü."
+     },
+     {
+      "t": "Arabaları birlikte çektir",
+      "fx": {
+       "amir": 1,
+       "vicdan": 1
+      },
+      "r": "Çekici iki aracı yan yana taşıdı. Dostluk çekicide başladı."
+     }
+    ]
+   }
+  ]
+ },
+ "v329": {
+  "lines": [
+   {
+    "s": "Nurten Hanım",
+    "t": "Ahmet! Kilidi değiştirdim, kirayı da değiştirdim. Şaka şaka. Kilidi değiştirdim."
+   },
+   {
+    "s": "Ahmet",
+    "t": "Anahtar meselesi yine.",
+    "c": [
+     {
+      "t": "Yeni anahtarı al",
+      "fx": {
+       "vicdan": 1
+      },
+      "r": "Anahtarda bir kedi anahtarlığı var. Eski kiracıdan miras."
+     },
+     {
+      "t": "Kombiyi hatırlat",
+      "fx": {
+       "flag": "kombi_ikinci"
+      },
+      "r": "Nurten Hanım: \"Kombi değil o, karakter.\" Bu sefer kombiden bir ses geldi: \"Teşekkürler.\""
+     }
+    ]
+   }
+  ]
+ },
+ "taksi_kazasi": {
+  "lines": [
+   {
+    "s": "Taksici Muammer",
+    "t": "Abi ben fren yaptım, fren yapmadı! Simit arabası da birden önüme çıktı, 20 yıldır orada duruyormuş ama birden çıktı."
+   },
+   {
+    "s": "Simitçi Hayri",
+    "t": "Arabam! 400 simit! Bir de çay termosu, o anneannemdendi!"
+   },
+   {
+    "s": "Ahmet",
+    "t": "Kimse yaralı değil. Etrafta 40 martı toplandı.",
+    "c": [
+     {
+      "t": "Tutanak tut, sigortaya yönlendir",
+      "fx": {
+       "amir": 2
+      },
+      "r": "Muammer sigortacıyı aradı. Sigortacı: 'Simit kapsam dışı.' Hayri bayıldı (2 saniye)."
+     },
+     {
+      "t": "Muammer'e simitleri ödettir",
+      "fx": {
+       "esnaf": 2,
+       "vicdan": 1
+      },
+      "r": "Muammer 400 simiti ödedi, sonra 20 tanesini aldı. 'Madem ödedim' dedi."
+     },
+     {
+      "t": "Simitleri martılara bırak, trafiği aç",
+      "fx": {
+       "vicdan": -1,
+       "amir": 1
+      },
+      "r": "Trafik açıldı. Martılar o gün İstanbul'un en mutlu canlılarıydı."
+     }
+    ]
+   }
+  ]
+ },
+ "t2_tramvay": {
+  "lines": [
+   {
+    "s": "Vatman Şükrü",
+    "t": "Zabıta bey, rayın üstüne biri scooter bırakmış. Bir de turistler arkaya asılıyor, 'authentic experience' diyorlar."
+   },
+   {
+    "s": "Emre",
+    "t": "Scooter Martaş'ın. Turistler ise üç kişi, biri hâlâ selfie çekiyor.",
+    "c": [
+     {
+      "t": "Scooter'ı kaldır, turistleri indir",
+      "fx": {
+       "amir": 2,
+       "esnaf": -1
+      },
+      "r": "Turistler indi, alkışladı, tekrar bindi (içeri). Tramvay 4 dakika rötarla kalktı: rekor."
+     },
+     {
+      "t": "Martaş'ı ara, şikâyet et",
+      "fx": {
+       "amir": 1,
+       "flag": "martas_sikayet"
+      },
+      "r": "Martaş müşteri hizmetleri: 'Scooter'ınız şu an rayda görünüyor, keyifli sürüşler!' Telefonu kapattın."
+     },
+     {
+      "t": "Turistlere 'zabıta deneyimi' sun",
+      "fx": {
+       "vicdan": -1,
+       "para": 50
+      },
+      "r": "Biri 50 lira bahşiş verdi. Almamalıydın. Aldın. Vicdan rötarlı."
+     }
+    ]
+   }
+  ]
+ },
+ "kule_kuyrugu": {
+  "lines": [
+   {
+    "s": "'Biletçi' Cevat",
+    "t": "Kule bileti! Sırasız! Sadece 1.500 lira! Asansör dahil, merdiven bedava!"
+   },
+   {
+    "s": "Emre",
+    "t": "Kulenin gişesi 50 metre ilerde. Cevat'ın elindeki bilet ise el yazısı.",
+    "c": [
+     {
+      "t": "Bilete el koy, turistleri gişeye yönlendir",
+      "fx": {
+       "amir": 2,
+       "vicdan": 1
+      },
+      "r": "Biletlerin arkasında 'GALATA KULESİ (BÜYÜK)' yazıyordu. Delil kuvvetli."
+     },
+     {
+      "t": "Cevat'a 'bir daha görmeyeyim' de",
+      "fx": {
+       "esnaf": 1
+      },
+      "r": "Cevat bir sokak öteye geçti. Şimdi 'Kız Kulesi bileti' satıyor. Kara üstünden."
+     }
+    ]
+   }
+  ]
+ },
+ "v1057": {
+  "lines": [
+   {
+    "s": "'Kaptan' Cemil",
+    "t": "Mavi Yolculuk! 12 koy, öğle yemeği, sınırsız gün batımı! 800 lira! Tekne mi? Tekne var. Şurada. Şu... şuradaydı."
+   },
+   {
+    "s": "Salih",
+    "t": "Kaptan Cemil'in teknesi yok, satış ruhsatı da.",
+    "c": [
+     {
+      "t": "Ruhsatsız satıştan tutanak tut",
+      "fx": {
+       "amir": 2,
+       "esnaf": -1
+      },
+      "r": "Cemil: 'Tutanağı yaz ama arkasına Necdet'in adını yazma, şezlongla döver.' Bilgi geldi."
+     },
+     {
+      "t": "Turistlere gerçek tur ofisini göster",
+      "fx": {
+       "vicdan": 2
+      },
+      "r": "Turistler gerçek tekneye bindi. Cemil fısıldadı: 'Necdet'in defteri kulüpte.'"
+     }
+    ]
+   }
+  ]
+ },
+ "v1058": {
+  "lines": [
+   {
+    "s": "Komşu Teyze Melek",
+    "t": "Saat 23! Bar 'daha akşam' diyor. Benim akşamım 21'de biter!"
+   },
+   {
+    "s": "Salih",
+    "t": "Barlar Sokağı'nda müzik 105 desibel.",
+    "c": [
+     {
+      "t": "Ses ölçer ile ölç, ceza yaz",
+      "fx": {
+       "amir": 2,
+       "esnaf": -2
+      },
+      "r": "Ölçer 108'i gösterdi, sonra pili bitti. Ceza 108 üzerinden yazıldı."
+     },
+     {
+      "t": "Barmenle konuş, sesi kıstır",
+      "fx": {
+       "esnaf": 1,
+       "vicdan": 1
+      },
+      "r": "Barmen sesi kıstı ve fısıldadı: 'Necdet'in kasası kulüpte, şifre şezlong sayısı.'"
+     }
+    ]
+   }
+  ]
+ },
+ "v1059": {
+  "lines": [
+   {
+    "s": "Köpük Partisi DJ'i",
+    "t": "Köpük biraz taştı abi. Biraz derken... dolmuş durağına kadar."
+   },
+   {
+    "s": "Salih",
+    "t": "Gümbet'te sokak köpüğe gömülmüş.",
+    "c": [
+     {
+      "t": "Köpük makinesini kapat",
+      "fx": {
+       "amir": 2
+      },
+      "r": "Makine kapandı. Köpük 20 dakika daha yaşadı. Bir dolmuş köpükten çıktı, şoför 'temizlendik' dedi."
+     },
+     {
+      "t": "Köpüğün içinde kayıp kimse var mı bak",
+      "fx": {
+       "vicdan": 2
+      },
+      "r": "Bir terlik, iki gözlük ve bir turist buldun. Turist mutluydu."
+     }
+    ]
+   }
+  ]
+ },
+ "v1060": {
+  "lines": [
+   {
+    "s": "Fotoğrafçı Ozan",
+    "t": "Kale önünde bir poz 500 lira. Kale bedava, ışık benden."
+   },
+   {
+    "s": "Salih",
+    "t": "Ruhsatsız fotoğraf satışı.",
+    "c": [
+     {
+      "t": "Ruhsat iste",
+      "fx": {
+       "amir": 2,
+       "esnaf": -1
+      },
+      "r": "Ruhsat yok. Ama poz verdirdi, fotoğraf güzel çıktı. Delil olarak dosyaya girdi."
+     },
+     {
+      "t": "Fiyatı 'makul' yaptır",
+      "fx": {
+       "esnaf": 1
+      },
+      "r": "Ozan '500 değil, 450' dedi. Pazarlık kültürü yaşıyor."
+     }
+    ]
+   }
+  ]
+ },
+ "v1061": {
+  "lines": [
+   {
+    "s": "[BUG] Yel Değirmeni",
+    "t": "Değirmen ters dönüyor. Rüzgâr doğudan, değirmen batıdan. Fizik izinli."
+   },
+   {
+    "s": "Salih",
+    "t": "Kasıtlı bug: değirmenler bazen ters döner.",
+    "c": [
+     {
+      "t": "Değirmene 'düzgün dön' de",
+      "fx": {
+       "vicdan": 1
+      },
+      "r": "Değirmen durdu. Sonra düzgün döndü. Sonra sana göz kırptı (değirmenin gözü yok)."
+     },
+     {
+      "t": "Fotoğrafını çek, Cıvıl'a at",
+      "fx": {
+       "flag": "ters_degirmen"
+      },
+      "r": "Gönderi 50 bin beğeni aldı. 'BODRUM'DA ZAMAN TERS AKIYOR' başlığıyla."
+     }
+    ]
+   }
+  ]
+ },
+ "v1062": {
+  "lines": [
+   {
+    "s": "Tır şoförü Hamdi",
+    "t": "Mandalina tırı devrildi abi. Kimse yaralı değil. Yol turuncu, mahalle mutlu."
+   },
+   {
+    "s": "Salih",
+    "t": "Çarşı yolu mandalinayla kaplı.",
+    "c": [
+     {
+      "t": "Trafiği yönlendir, temizlik iste",
+      "fx": {
+       "amir": 2
+      },
+      "r": "Belediye temizledi. Mahalle 3 kasa mandalina kurtardı. Reçel yapılacak."
+     },
+     {
+      "t": "Mahalleliye dağıtılmasına izin ver",
+      "fx": {
+       "vicdan": 2,
+       "esnaf": 2
+      },
+      "r": "Hamdi sigortayı aradı, sigorta 'hasarlı mal' dedi, mahalle 'reçel' dedi."
+     }
+    ]
+   }
+  ]
+ },
+ "v2055": {
+  "lines": [
+   {
+    "s": "Teyze Hayriye",
+    "t": "42 derece mi? Bana bir şey olmaz. Hırka? Hırka ince. Yün ama ince."
+   },
+   {
+    "s": "Elif",
+    "t": "Teyze terden parlıyor, yüzü kırmızı.",
+    "c": [
+     {
+      "t": "Gölgeye al, su ver, hırkayı çıkarmasını rica et",
+      "fx": {
+       "vicdan": 2
+      },
+      "r": "Teyze hırkayı çıkardı. Altından ikinci hırka çıktı. Onu da çıkardı. Kurtuldu."
+     },
+     {
+      "t": "Ambulans çağır",
+      "fx": {
+       "amir": 1,
+       "vicdan": 1
+      },
+      "r": "Ambulans 8 dakikada geldi. Teyze ambulansın klimasını görünce 'ben burada kalayım' dedi."
+     }
+    ]
+   }
+  ]
+ },
+ "v2054": {
+  "lines": [
+   {
+    "s": "Selfie çubuklu kalabalık",
+    "t": "Falez kenarında 60 kişi, 1 korkuluk, 47 selfie çubuğu. Arkada şelale, önde uçurum."
+   },
+   {
+    "s": "Elif",
+    "t": "Biri korkuluğun üstüne çıkmak üzere.",
+    "c": [
+     {
+      "t": "Düdük çal, kalabalığı 2 metre geri çek",
+      "fx": {
+       "amir": 2,
+       "vicdan": 1
+      },
+      "r": "Düdüğü duyan herkes aynı anda geri adım attı. Bir selfie çubuğu düştü, şelaleye karıştı. Ona selam olsun."
+     },
+     {
+      "t": "'Güvenli selfie noktası' ilan et ve sıraya sok",
+      "fx": {
+       "esnaf": 1,
+       "vicdan": 2
+      },
+      "r": "Sıra oluştu. Biri sıra için ücret istemeye kalktı, onu da gördün."
+     }
+    ]
+   }
+  ]
+ },
+ "v2056": {
+  "lines": [
+   {
+    "s": "Animatör Cengo",
+    "t": "SU TOPUUUU! Herkes havuza! Saat 23 ama enerji 9!"
+   },
+   {
+    "s": "Elif",
+    "t": "Komşu siteden şikâyet: megafon 4. saattir açık.",
+    "c": [
+     {
+      "t": "Megafona el koy (tutanaklı)",
+      "fx": {
+       "amir": 2,
+       "esnaf": -1
+      },
+      "r": "Cengo megafonsuz da bağırdı. Sesi daha kısıktı ama ruhu aynıydı."
+     },
+     {
+      "t": "Saat 22'den sonra sessiz animasyon öner",
+      "fx": {
+       "esnaf": 1,
+       "vicdan": 1
+      },
+      "r": "Sessiz su topu: herkes el kol hareketiyle oynadı. Turistler bayıldı. Yeni trend."
+     }
+    ]
+   }
+  ]
+ },
+ "v2057": {
+  "lines": [
+   {
+    "s": "[BUG] Turist Klaus",
+    "t": "Hallo! Ben Klaus. Seni Kaleiçi'nde gördüm. Düden'de gördüm. Şimdi buradayım. Hepsinde ben vardım."
+   },
+   {
+    "s": "Elif",
+    "t": "Kasıtlı bug: Klaus her yerde. Kayıt dosyası güvende.",
+    "c": [
+     {
+      "t": "Klaus'a yol tarif et",
+      "fx": {
+       "vicdan": 1
+      },
+      "r": "Klaus teşekkür etti ve kayboldu. 2 saniye sonra arkanda belirdi."
+     },
+     {
+      "t": "Klaus'la selfie çek",
+      "fx": {
+       "flag": "klaus_selfie"
+      },
+      "r": "Fotoğrafta 3 Klaus çıktı. Cıvıl karıştı."
+     }
+    ]
+   }
+  ]
+ },
+ "v3046": {
+  "lines": [
+   {
+    "s": "4. kat sakini Teyze Sevim",
+    "t": "Duman! Duman! Perdeler kebap kokuyor. Kocam kebap rüyası görüyor, uyandırıyorum."
+   },
+   {
+    "s": "Yusuf",
+    "t": "Ocakbaşı bacası yok, duman doğrudan apartmana.",
+    "c": [
+     {
+      "t": "Baca uyarısı yap, süre ver",
+      "fx": {
+       "esnaf": 1,
+       "amir": 1
+      },
+      "r": "Usta 'yarın baca' dedi. Teyze 'yarın perde' dedi. Uzlaşma."
+     },
+     {
+      "t": "Ocağı mühürle",
+      "fx": {
+       "amir": 3,
+       "esnaf": -3
+      },
+      "r": "Mühür vuruldu. Usta ağladı. Duman olmadan ağladı, ilk kez."
+     }
+    ]
+   }
+  ]
+ },
+ "v3047": {
+  "lines": [
+   {
+    "s": "Turist Ingrid",
+    "t": "It said 'little bit spicy'. I cannot feel my face. Is this normal in Adana?"
+   },
+   {
+    "s": "Yusuf",
+    "t": "Üç turist gözyaşları içinde, biri buz istiyor.",
+    "c": [
+     {
+      "t": "Ayran ve bici bici getir",
+      "fx": {
+       "vicdan": 2,
+       "para": -80
+      },
+      "r": "Ayran yetti. Bici bici gereksizdi ama herkes yedi. Ingrid: 'I love Adana. I hate Adana. I love.'"
+     },
+     {
+      "t": "Kebapçıya 'acı etiketi' tutanağı",
+      "fx": {
+       "amir": 2,
+       "esnaf": -1
+      },
+      "r": "Etiket artık 'ÇOK ACI (Adanalılar için orta)' yazıyor."
+     }
+    ]
+   }
+  ]
+ },
+ "v3048": {
+  "lines": [
+   {
+    "s": "Mangalcı komşu Cemal",
+    "t": "Mangal kaldırımda çünkü balkon küçük. Kaldırım büyük. Matematik."
+   },
+   {
+    "s": "Yusuf",
+    "t": "Apartman önü duman altı.",
+    "c": [
+     {
+      "t": "Mangalı arka bahçeye aldır",
+      "fx": {
+       "esnaf": 1,
+       "vicdan": 1
+      },
+      "r": "Mangal arka bahçeye taşındı. Cemal sana bir şiş uzattı. Almadın. Sonra aldın."
+     },
+     {
+      "t": "Tutanak yaz",
+      "fx": {
+       "amir": 2,
+       "esnaf": -2
+      },
+      "r": "Cemal: 'Mangala tutanak mı olur?' Olur."
+     }
+    ]
+   }
+  ]
+ },
+ "v3049": {
+  "lines": [
+   {
+    "s": "Konvoy başı (gelin arabası)",
+    "t": "Gelin geliyor abi! Korna Adana marşı çalıyor, 22 araç, saat 1!"
+   },
+   {
+    "s": "Yusuf",
+    "t": "Mahalle uyanık, konvoy coşkulu.",
+    "c": [
+     {
+      "t": "Kornayı kes, düğün salonuna yönlendir",
+      "fx": {
+       "amir": 2,
+       "esnaf": -1
+      },
+      "r": "Konvoy sessizce gitti. Sessiz konvoy daha korkunçtu."
+     },
+     {
+      "t": "Gelini tebrik et, 5 dakika ver",
+      "fx": {
+       "vicdan": 2,
+       "esnaf": 1
+      },
+      "r": "5 dakika korna, sonra sessizlik. Gelin el salladı. Sen de salladın."
+     }
+    ]
+   }
+  ]
+ },
+ "v3050": {
+  "lines": [
+   {
+    "s": "[BUG] Şalgam şişesi",
+    "t": "Şalgam şişeden yukarı doğru akıyor. Yerçekimi Adana'da tatilde."
+   },
+   {
+    "s": "Yusuf",
+    "t": "Kasıtlı bug. Kayıt dosyası etkilenmez.",
+    "c": [
+     {
+      "t": "Şişeyi ters çevir",
+      "fx": {
+       "vicdan": 1
+      },
+      "r": "Şalgam aşağı aktı. Sonra yine yukarı. Şişe kendi kararlarını veriyor."
+     },
+     {
+      "t": "Fotoğrafla",
+      "fx": {
+       "flag": "ucan_salgam"
+      },
+      "r": "Cıvıl: 'ADANA'DA ŞALGAM UÇUYOR'. Bir bilim insanı 'acıdan' dedi."
+     }
+    ]
+   }
+  ]
+ }
+}

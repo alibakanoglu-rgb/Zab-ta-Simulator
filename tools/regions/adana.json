@@ -1,0 +1,11 @@
+{
+ "ad": "Adana",
+ "land": "tools/kaynak/adana_land.png",
+ "zones": "tools/adana_zones.json",
+ "venues": "data/adana/venues.json",
+ "routes": "data/adana/routes.json",
+ "out": "data/adana",
+ "city_margin": 40,
+ "cut_bottom": 0,
+ "beaches": []
+}

@@ -1,0 +1,61 @@
+{
+ "_not": "Evde E → TV izle. Kanallar kurgusal parodi; her gün sırayla bir bölüm özeti.",
+ "kanallar": [
+  {
+   "n": "Seyfo 01 (gece kuşağı, bip'li)",
+   "ozet": [
+    "Seyfo bakkala girdi, 14 kez bip sesi duyuldu, ekmek alındı.",
+    "Seyfo dolmuşta yer kavgası: bip, bip, uzun bip. Sonunda ayakta gitti.",
+    "Seyfo'nun kuzeni geldi, iki bip arasında barıştılar."
+   ]
+  },
+  {
+   "n": "Ön Sokaklar (polisiye)",
+   "ozet": [
+    "Ekip otosu 3 dakikada 5 suçlu yakaladı, 1'i yanlışlıkla bakkal.",
+    "Rıza Baba değil, Rıfat Amca. Ama aynı bıyık.",
+    "Bu hafta: kayıp kedi vakası. Kedi zaten evdeydi."
+   ]
+  },
+  {
+   "n": "Kuzular Vadisi (aksiyon)",
+   "ozet": [
+    "Ana karakter 40 dakika boyunca ağır çekimde yürüdü. Hiçbir şey olmadı. Herkes ağladı.",
+    "Dramatik müzik çaldı. Kapı açıldı. Bölüm bitti.",
+    "'Bu iş burada bitmez' dendi. Bitmedi, 9. sezona geçti."
+   ]
+  },
+  {
+   "n": "Yaprak Toplama (aile dramı)",
+   "ozet": [
+    "Ailenin büyük kızı bir bakış attı. Aile dağıldı. Reklam.",
+    "Baba 'Bu evde benim sözüm geçer' dedi, anne 'Geçmez' dedi, geçmedi.",
+    "Yaprak döküldü, kimse toplamadı, sezon finali."
+   ]
+  },
+  {
+   "n": "Hayatta Kal Abi (yarışma)",
+   "ozet": [
+    "Yarışmacılar adada pirinç için ağladı. Sunucu 'Hayatta kal abi' dedi.",
+    "Ödül oyunu: 2 saatte bir hindistancevizi açmak. Kimse açamadı, hindistancevizi kazandı.",
+    "Eleme gecesi: SMS ile en çok oyu alan martı oldu."
+   ]
+  },
+  {
+   "n": "Master-Esnaf (yemek yarışması)",
+   "ozet": [
+    "Şef tadına baktı, tabağı yere attı, sonra 'Ama güzel' dedi.",
+    "Bu hafta görev: kuru fasulye. Herkes ağladı, fasulye pişti.",
+    "Arka planda kebap yiyen bir zabıta vardı. Sen miydin?"
+   ]
+  },
+  {
+   "n": "Haber Bülteni",
+   "ozet": [
+    "Gündem: Kira artışı rekor kırdı, ev sahipleri 'biz de zorlanıyoruz' dedi.",
+    "Hava durumu: yarın güneşli, sonra yağmurlu, sonra 'ben demiştim'.",
+    "Spor: Kartaltaş-Atabahçe derbisi öncesi iki taraf da 'kazanacağız' dedi."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "_not": "Mekân adındaki anahtar kelimeye göre menü. e = enerji, f = fiyat (₺). İlk eşleşen kullanılır.",
+ "menus": [
+  {
+   "k": "Mandalina",
+   "items": [
+    {
+     "n": "Mandalinalı dondurma (3 top)",
+     "f": 180,
+     "e": 12
+    },
+    {
+     "n": "Taze mandalina suyu",
+     "f": 90,
+     "e": 10
+    }
+   ]
+  },
+  {
+   "k": "Gözleme",
+   "items": [
+    {
+     "n": "Peynirli gözleme",
+     "f": 160,
+     "e": 40
+    },
+    {
+     "n": "Ayran (köpüklü)",
+     "f": 40,
+     "e": 6
+    }
+   ]
+  },
+  {
+   "k": "Boyoz",
+   "items": [
+    {
+     "n": "Boyoz + yumurta",
+     "f": 110,
+     "e": 30
+    },
+    {
+     "n": "Kumru",
+     "f": 190,
+     "e": 45
+    }
+   ]
+  },
+  {
+   "k": "Döner",
+   "items": [
+    {
+     "n": "Yarım ekmek döner",
+     "f": 210,
+     "e": 45
+    },
+    {
+     "n": "Dürüm döner",
+     "f": 230,
+     "e": 48
+    }
+   ]
+  },
+  {
+   "k": "Tava",
+   "items": [
+    {
+     "n": "Tava (kuzenin tarifi)",
+     "f": 320,
+     "e": 60
+    }
+   ]
+  },
+  {
+   "k": "Midye",
+   "items": [
+    {
+     "n": "Midye (10'lu, limonlu)",
+     "f": 170,
+     "e": 20
+    }
+   ]
+  },
+  {
+   "k": "Atakan",
+   "items": [
+    {
+     "n": "Mega Dürger (dürüm mü burger mi, ikisi de)",
+     "f": 240,
+     "e": 45
+    },
+    {
+     "n": "Atakan Menü + Ayran",
+     "f": 310,
+     "e": 55
+    },
+    {
+     "n": "Sadece patates (yanlışlıkla soğuk)",
+     "f": 95,
+     "e": 15
+    }
+   ]
+  },
+  {
+   "k": "Köfte",
+   "items": [
+    {
+     "n": "Yarım ekmek köfte",
+     "f": 180,
+     "e": 40
+    },
+    {
+     "n": "Porsiyon köfte + piyaz",
+     "f": 290,
+     "e": 60
+    }
+   ]
+  },
+  {
+   "k": "Balık",
+   "items": [
+    {
+     "n": "Balık-ekmek",
+     "f": 200,
+     "e": 40
+    },
+    {
+     "n": "Midye (10'lu, şüpheli)",
+     "f": 150,
+     "e": 20
+    }
+   ]
+  },
+  {
+   "k": "Kokoreç",
+   "items": [
+    {
+     "n": "Yarım kokoreç",
+     "f": 220,
+     "e": 45
+    }
+   ]
+  },
+  {
+   "k": "Simit",
+   "items": [
+    {
+     "n": "Simit",
+     "f": 20,
+     "e": 12
+    },
+    {
+     "n": "Simit + çay",
+     "f": 35,
+     "e": 16
+    }
+   ]
+  },
+  {
+   "k": "Market",
+   "items": [
+    {
+     "n": "Ekmek + peynir (eve)",
+     "f": 140,
+     "e": 30
+    },
+    {
+     "n": "Enerji içeceği",
+     "f": 75,
+     "e": 18
+    }
+   ]
+  },
+  {
+   "cat": "kahve",
+   "items": [
+    {
+     "n": "Çay",
+     "f": 15,
+     "e": 6
+    },
+    {
+     "n": "Türk kahvesi",
+     "f": 70,
+     "e": 10
+    },
+    {
+     "n": "1 saat okey (gıybet dahil)",
+     "f": 0,
+     "e": -5,
+     "dk": 60
+    }
+   ]
+  },
+  {
+   "cat": "yemek",
+   "items": [
+    {
+     "n": "Günün yemeği (kuru fasulye-pilav)",
+     "f": 220,
+     "e": 55
+    },
+    {
+     "n": "Mercimek çorbası",
+     "f": 90,
+     "e": 25
+    }
+   ]
+  },
+  {
+   "cat": "market",
+   "items": [
+    {
+     "n": "Ekmek + peynir",
+     "f": 140,
+     "e": 30
+    },
+    {
+     "n": "Bisküvi (indirimdeki)",
+     "f": 25,
+     "e": 8
+    }
+   ]
+  }
+ ]
+}

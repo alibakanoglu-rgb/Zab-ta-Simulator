@@ -1,0 +1,41 @@
+{
+ "_not": "Bodrum hatları (mekân id).",
+ "lines": [
+  {
+   "n": "Dolmuş Gümbet–Merkez–Kumbahçe",
+   "dk": 6,
+   "ucret": 45,
+   "stops": [
+    1013,
+    1015,
+    1014
+   ]
+  },
+  {
+   "n": "Dolmuş Merkez–Otogar",
+   "dk": 5,
+   "ucret": 45,
+   "stops": [
+    1015,
+    1012
+   ]
+  },
+  {
+   "n": "Su taksisi",
+   "dk": 12,
+   "ucret": 150,
+   "hepsi": true,
+   "stops": [
+    1018,
+    1016,
+    1017
+   ]
+  }
+ ],
+ "anlar": [
+  "Dolmuşta şoför Ege türküsü açtı, herkes eşlik etti, kimse sözleri bilmiyordu.",
+  "Su taksisinde yunus gördüğünü iddia eden turist. Plastik şişeydi.",
+  "Dolmuş tam doluydu. Sonra bir kişi daha bindi. Sonra bir kişi daha.",
+  "Şoför 'Bodrum'da acele yok' dedi ve 10 dakika simit bekledi."
+ ]
+}

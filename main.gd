@@ -1,0 +1,941 @@
+extends Node2D
+# Zabıta Simülatörü - Faz 1 prototip (Godot 4.7)
+# main.gd sadece "orkestra şefi": sistemleri kurar, girdiyi doğru sisteme yönlendirir.
+# Tuşlar: WASD yürü | E etkileşim/topla | Q uyar | F scooter | P telefon | M/Tab harita | K kaydet | L yükle
+
+const WALK_SPEED := 26.0       # 3.2 m/s (8 px = 1 m) — tempolu yürüyüş, GTA'daki gibi
+const RUN_SPEED := 64.0        # Shift: 8 m/s
+const SCOOTER_SPEED := 72.0    # 9 m/s
+const NEAR_DIST := 110.0
+const FEET := [Vector2(-3, -3), Vector2(3, -3), Vector2(-3, 3), Vector2(3, 3)]   # gövde kutusu (≈0.75 m)
+
+var player := Node2D.new()
+var body = preload("res://world/player_sprite.gd").new()
+var cam := Camera2D.new()
+var patrol = preload("res://world/patrol.gd").new()
+var npcs = preload("res://world/npc_layer.gd").new()
+var missions = preload("res://systems/missions.gd").new()
+var dialogue = preload("res://ui/dialogue_box.gd").new()
+var phone = preload("res://ui/phone.gd").new()
+var pazar = preload("res://ui/pazar_panel.gd").new()
+var minimap = preload("res://ui/minimap.gd").new()
+var map_pins = preload("res://ui/map_pins.gd").new()
+var menu = preload("res://ui/menu_panel.gd").new()
+var stall = preload("res://ui/stall_game.gd").new()
+var title = preload("res://ui/title_screen.gd").new()
+var bubbles = preload("res://world/bubbles.gd").new()
+var weather = preload("res://world/weather.gd").new()
+var traffic = preload("res://world/vehicles.gd").new()
+var car = preload("res://world/player_car.gd").new()
+const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
+const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
+var transit: Dictionary = {}
+var food: Dictionary = {}
+var events: Dictionary = {}
+var tv: Dictionary = {}
+var npc_lines: Dictionary = {}
+
+var _toasts: Array = []
+var _toast_time := 0.0
+var map_layer := CanvasLayer.new()
+var map_bg := ColorRect.new()
+var map_tex := TextureRect.new()
+var map_open := false
+var on_scooter := false
+var _run_tired: float = 0.0
+var _bump_cd: int = 0
+const BUMP_LINES: Array = ["Abi dikkat!", "Önüne baksana!", "Zabıta bey, yavaş!", "Pardon pardon.", "Nereye bu acele?",
+	"Ayağıma bastın ya!", "Tamam abi geçiyorum."]
+const HONK_LINES: Array = ["Ne korna çalıyon be!", "Zabıta değil ambulans sanki.", "Kulağım gitti!", "Tamam, kaçtık!",
+	"Bu ne hız amirim?"]
+var scooter_start_min := 0
+var heading := Vector2.UP
+var _gull_t := 6.0
+var vl
+var w3d = preload("res://world3d/world3d.gd").new()
+var hud = preload("res://ui/hud.gd").new()
+var notify = preload("res://ui/notify.gd").new()
+var last_move: Vector2 = Vector2.ZERO
+
+
+func _ready() -> void:
+	Game.toast.connect(_on_toast)
+	Game.chapter_started.connect(_on_chapter)
+	Game.day_started.connect(func(_d: int) -> void: patrol.respawn_some(weather.raining))
+	transit = Game.load_dict(Game.rpath("transit.json"))
+	Game.region_changed.connect(_apply_region)
+	food = Game.load_dict("res://data/food.json")
+	events = Game.load_dict("res://data/events.json")
+	tv = Game.load_dict("res://data/tv.json")
+	npc_lines = Game.load_dict("res://data/npc_lines.json")
+	Game.minute_passed.connect(_on_minute)
+	_build_world()
+	_build_ui()
+	missions.setup(dialogue, patrol)
+	add_child(missions)
+	pazar.inspected.connect(missions.on_pazar_inspected)
+	# Oyun başlık ekranıyla açılır; görevler "Yeni Oyun" seçilince akmaya başlar.
+
+
+func _build_world() -> void:
+	vl = preload("res://world/venue_layer.gd").new()
+	vl.venues = Game.venues
+	vl.world_size = Game.world_size
+	vl.focus = player
+	add_child(vl)
+	vl.visible = false
+
+	add_child(patrol)
+	npcs.focus = player
+	add_child(npcs)
+	traffic.focus = player
+	add_child(traffic)
+	add_child(car)
+	car.crash.connect(_on_car_crash)
+	_park_car()
+
+	player.add_child(body)
+	player.position = _start_position()
+	add_child(player)
+	w3d.face_open(player.position)
+
+	cam.enabled = false          # 2D kamera kullanılmıyor; görüntü 3D kameradan
+	player.add_child(cam)
+	add_child(bubbles)
+	traffic.honk.connect(bubbles.say)
+	traffic.honk.connect(func(_p: Vector2, _t: String) -> void: Sfx.play("korna", -8.0, randf_range(0.9, 1.1)))
+	weather.cam = cam
+	add_child(weather)
+	# 2D dünya katmanları mantık için çalışır ama çizilmez; görüntü 3D sunum katmanından gelir
+	for n in [patrol, npcs, traffic, car, bubbles, weather, body]:
+		n.visible = false
+	add_child(w3d)
+	w3d.setup(self)
+
+
+# Başlangıç noktası: evin yakınında en "açık" yürünebilir karo (dar avlu yerine sokak).
+# Etrafındaki 5x5 alanda en çok yürünebilir karo olan yer seçilir; karo merkezine konur.
+func _start_position() -> Vector2:
+	var home: Vector2 = Game.pos_of(Game.home_id)
+	var ht: Vector2i = Vector2i(int(home.x / 48.0), int(home.y / 48.0))
+	var best: Vector2 = Vector2.ZERO
+	var best_score: int = -1
+	for dy in range(-6, 7):
+		for dx in range(-6, 7):
+			var c: Vector2 = Vector2((ht.x + dx) * 48 + 24, (ht.y + dy) * 48 + 24)
+			if not _fits(c):
+				continue
+			var score: int = 0
+			for oy in range(-2, 3):
+				for ox in range(-2, 3):
+					if Game.is_land(c + Vector2(ox * 48, oy * 48)):
+						score += 1
+			score = score * 10 - (absi(dx) + absi(dy))     # yakın olanı da tercih et
+			if score > best_score:
+				best_score = score
+				best = c
+	if best_score >= 0:
+		return best
+	for r in range(0, 3000, 15):
+		var q: Vector2 = Game.world_size / 2.0 + Vector2(r, 0)
+		if Game.is_land(q):
+			return q
+	return Game.world_size / 2.0
+
+
+# Oyuncuyu yerleştir ve kamerayı açık yöne çevir.
+func _place_player(p: Vector2) -> void:
+	player.position = p
+	w3d.face_open(p)
+
+
+func _build_ui() -> void:
+	add_child(hud)
+	add_child(notify)
+	hud.add_child(minimap)
+	add_child(dialogue)
+	add_child(phone)
+	add_child(pazar)
+	add_child(menu)
+	add_child(stall)
+	add_child(title)
+	title.start_new.connect(_on_new_game)
+	title.continue_game.connect(_load)
+
+	map_layer.layer = 10
+	map_layer.visible = false
+	add_child(map_layer)
+	map_bg.color = Color(0.03, 0.05, 0.06, 0.97)
+	map_layer.add_child(map_bg)
+	map_tex.texture = load(Game.rpath("mapview.png"))
+	map_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	map_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	map_tex.stretch_mode = TextureRect.STRETCH_SCALE
+	map_layer.add_child(map_tex)
+	map_pins.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_pins.venues = Game.venues
+	map_pins.routes = Game.routes
+	map_layer.add_child(map_pins)
+	var hint = Label.new()
+	hint.text = "M / Tab: kapat    1 2 3: detay seviyesi    Sarı: görev hedefi"
+	hint.position = Vector2(16, 10)
+	hint.add_theme_font_size_override("font_size", 20)
+	map_layer.add_child(hint)
+
+
+func _layout_map() -> void:
+	var vp = get_viewport().get_visible_rect().size
+	var s = minf(vp.x / Game.map_size.x, vp.y / Game.map_size.y) * 0.94
+	var sz: Vector2 = Game.map_size * s
+	var rect = Rect2((vp - sz) / 2.0, sz)
+	map_bg.size = vp
+	map_tex.position = rect.position
+	map_tex.size = rect.size
+	map_pins.size = vp
+	map_pins.map_rect = rect
+	map_pins.player_pct = player.position / Game.world_size * 100.0
+	map_pins.target = missions.target_pos()
+	map_pins.queue_redraw()
+
+
+# ---------- bildirimler ----------
+func _on_toast(t: String) -> void:
+	notify.push(t)
+
+
+func _next_toast() -> void:
+	pass
+
+
+# ---------- girdi yönlendirme ----------
+func _unhandled_input(event: InputEvent) -> void:
+	var mm = event as InputEventMouseMotion
+	if mm != null:
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			w3d.look(mm.relative)
+		return
+	var mb = event as InputEventMouseButton
+	if mb != null and mb.pressed:
+		if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+			w3d.zoom(-0.8)
+		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			w3d.zoom(0.8)
+		return
+	var ev = event as InputEventKey
+	if ev == null or not ev.pressed or ev.echo:
+		return
+	var k: int = ev.keycode
+	# Açık bir panel varsa girdi ona gider (öncelik sırası önemli).
+	if title.active:
+		title.handle_key(k)
+		return
+	if dialogue.active:
+		dialogue.handle_key(k)
+		return
+	if pazar.active:
+		pazar.handle_key(k)
+		return
+	if stall.active:
+		stall.handle_key(k)
+		return
+	if menu.active:
+		menu.handle_key(k)
+		return
+	if phone.active:
+		phone.handle_key(k)
+		return
+	if map_open:
+		if k == KEY_M or k == KEY_TAB or k == KEY_ESCAPE:
+			_toggle_map()
+		elif k >= KEY_1 and k <= KEY_3:
+			map_pins.level = k - KEY_0
+			map_pins.queue_redraw()
+		return
+	match k:
+		KEY_ESCAPE:
+			title.open_pause()
+		KEY_M, KEY_TAB:
+			_toggle_map()
+		KEY_P:
+			phone.toggle()
+			Sfx.play("tik", -8.0)
+		KEY_E:
+			_interact()
+		KEY_Q:
+			_patrol_act(false)
+		KEY_F:
+			if car.driving:
+				_exit_car()
+			elif player.position.distance_to(car.position) < 80.0:
+				_enter_car()
+			else:
+				_toggle_scooter()
+		KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12:
+			_dev_key(k)
+		KEY_H:
+			if car.driving:
+				_honk()
+		KEY_K:
+			_save()
+		KEY_L:
+			_load()
+
+
+func _toggle_map() -> void:
+	map_open = not map_open
+	map_layer.visible = map_open
+	if map_open:
+		_layout_map()
+
+
+# E tuşu: en anlamlı etkileşimi seç.
+# Öncelik: pazar > durak/iskele > özel olaylar > ev > yakındaki işgal nesnesi > yemek/çay.
+func _interact() -> void:
+	var pos = player.position
+	var v: Dictionary = Game.nearest_venue(pos, NEAR_DIST)
+	if not v.is_empty():
+		var id = int(v["id"])
+		var vname = String(v["n"])
+		if vname.contains("pazar simülatörü") or vname.ends_with("Pazarı"):
+			# hafta sonu gündüz: denetim ya da ek iş olarak tezgâh açma
+			if Game.weekday() >= 5 and Game.hour() >= 8.0 and Game.hour() < 18.0:
+				menu.open(vname + " (hafta sonu)", [{"t": "Denetim yap (zabıta)", "cb": pazar.open.bind(id)},
+					{"t": "Tezgâh aç (ek iş, malzeme %d ₺)" % int(stall.cfg.get("maliyet", 400)), "cb": stall.open}])
+			else:
+				pazar.open(id)
+			return
+		if _open_transit(id):
+			return
+		if id == int(Game.regions.get(Game.region, {}).get("hub", -1)):
+			_open_intercity()
+			return
+		if id == 22 and not Game.flags.has("bahis_bufesi_gorusuldu"):
+			Game.flags["bahis_bufesi_gorusuldu"] = true
+			missions.play_event("bahis_bufesi")
+			return
+		if (id == 320 or id == 321) and Game.is_match_night() and not Game.flags.has("kavga_%d_%d" % [id, Game.day]):
+			Game.flags["kavga_%d_%d" % [id, Game.day]] = true
+			missions.play_event("taraftar_kavgasi")
+			return
+		var ekey = "v%d" % id
+		if events.has(ekey):
+			var fkey = "olay_%d_%d" % [id, Game.day]
+			if Game.flags.has(fkey):
+				_on_toast("Bugün buradaki olayla ilgilendin. Yarın yine gel, mutlaka yine olur.")
+			else:
+				Game.flags[fkey] = true
+				Game.stat("olay")
+				Game.ihbar_resolved(id)
+				missions.play_event(ekey)
+			return
+		if id == Game.home_id:
+			_home()
+			return
+		if String(v["c"]) == "ev":
+			_sleep_as_guest(vname)
+			return
+	if patrol.nearest(pos) >= 0:
+		_patrol_act(true)
+		return
+	if not v.is_empty() and _open_food(v):
+		return
+	_chat_ped()
+
+
+# Yayayla sohbet: tipine göre rastgele laf (data/npc_lines.json).
+func _chat_ped() -> void:
+	var i: int = npcs.nearest(player.position, 70.0)
+	if i < 0:
+		return
+	var types: Array = npc_lines.get("tipler", [])
+	var row = int(npcs.peds[i]["row"])
+	if types.is_empty():
+		return
+	var typ = String(types[row % types.size()])
+	var lines: Array = npc_lines["laflar"].get(typ, [])
+	if lines.is_empty():
+		return
+	bubbles.say(npcs.peds[i]["p"], String(lines[randi() % lines.size()]))
+
+
+# Devriye eylemi: sonuç hem bildirime hem esnafın konuşma balonuna gider.
+func _patrol_act(collect: bool) -> void:
+	var i: int = patrol.nearest(player.position)
+	if i < 0:
+		return
+	var ip: Vector2 = patrol.items[i]["pos"]
+	var msg: String = patrol.act(player.position, collect)
+	Sfx.play("topla" if collect else "duduk", -4.0)
+	var q = msg.find("\"")
+	if q >= 0:
+		bubbles.say(ip, msg.substr(q).replace("\"", ""))
+	_on_toast(msg)
+
+
+# Bölge (şehir) değişti: zemin, mekânlar, devriye, yaya, trafik, haritalar yeniden kurulur.
+func _apply_region(_r: String) -> void:
+	w3d.region_changed()
+	vl.venues = Game.venues
+	vl.world_size = Game.world_size
+	patrol.reload()
+	npcs.respawn()
+	traffic.rebuild()
+	minimap.reload()
+	map_tex.texture = load(Game.rpath("mapview.png"))
+	map_pins.venues = Game.venues
+	map_pins.routes = Game.routes
+	transit = Game.load_dict(Game.rpath("transit.json"))
+	_place_player(_start_position())
+	_park_car()
+	cam.reset_smoothing()
+
+
+# Zabıta aracı bölgedeki ilk "Zabıta Amirliği"nin önüne park edilir.
+func _park_car() -> void:
+	if car.driving:
+		_exit_car()
+	for v in Game.venues:
+		if String(v["n"]).contains("Zabıta Amirliği"):
+			var base = Game.venue_pos(v)
+			for r in range(60, 500, 12):
+				for a in 12:
+					var q = base + Vector2.from_angle(a * TAU / 12.0) * r
+					if car._fits_at(q, 0.0):
+						car.park_at(q)
+						return
+
+
+func _enter_car() -> void:
+	car.driving = true
+	if on_scooter:
+		_toggle_scooter()
+	Sfx.play("korna", -12.0, 1.3)
+	_on_toast("Zabıta aracına bindin. W/S gaz-fren, A/D direksiyon, F in.")
+
+
+func _exit_car() -> void:
+	car.driving = false
+	car.speed = 0.0
+	for r in range(30, 200, 8):
+		for a in 8:
+			var q: Vector2 = car.position + Vector2.from_angle(a * TAU / 8.0) * r
+			if _fits(q):
+				player.position = q
+				return
+
+
+func _on_car_crash(p: Vector2, text: String, hard: bool) -> void:
+	Sfx.play("topla", -2.0, 0.7)
+	bubbles.say(p, text)
+	if hard:
+		Game.apply_fx({"amir": -1})
+		_on_toast("Sert çarpışma! Amir Rıza telsizden: \"Araç demirbaş, sen değilsin.\" (Amir -1)")
+
+
+# Bölüm geçişi: kahramanı evine ışınla, sprite'ı değiştir, başlık kartı göster.
+func _on_chapter(n: int, cfg: Dictionary) -> void:
+	on_scooter = false
+	body.set_character(Game.hero_sprite)
+	_place_player(_start_position())
+	cam.reset_smoothing()
+	Sfx.play("gunaydin", -4.0)
+	_on_toast("BÖLÜM %d: %s — artık %s'sin." % [n, String(cfg.get("ad", "")), Game.hero])
+
+
+func _on_new_game() -> void:
+	Sfx.ambience(true)
+	_place_player(_start_position())
+	Game.toast.emit("Bölüm 1: Sicilin Başı. P ile telefonuna, M ile haritaya bak, Esc ile duraklat.")
+
+
+# ---------- geliştirici kısayolları (test için; yayın sürümünde kapatılacak) ----------
+const DEV_KEYS := true
+
+
+func _dev_key(k: int) -> void:
+	if not DEV_KEYS:
+		return
+	match k:
+		KEY_F8:
+			# sonraki bölümün ilk görevine atla
+			for i in range(Game.mission_index + 1, missions.missions.size()):
+				if int(missions.missions[i].get("bolum", 1)) > Game.chapter:
+					Game.mission_index = i
+					Game.mission_step = 0
+					missions._entered = false
+					_on_toast("[DEV] Bölüm atlanıyor...")
+					return
+		KEY_F9:
+			missions._advance()
+			_on_toast("[DEV] Görev adımı atlandı.")
+		KEY_F10:
+			var tp = missions.target_pos()
+			if tp != null:
+				var base: Vector2 = tp
+				for r in range(0, 400, 12):
+					for a in 8:
+						var q = base + Vector2.from_angle(a * TAU / 8.0) * r
+						if _fits(q):
+							player.position = q
+							cam.reset_smoothing()
+							_on_toast("[DEV] Hedefe ışınlandın.")
+							return
+		KEY_F11:
+			Game.money += 10000
+			_on_toast("[DEV] +10.000 ₺")
+		KEY_F12:
+			Game.advance_minutes(180)
+			_on_toast("[DEV] Saat 3 saat ileri: " + Game.clock_text())
+
+
+# ---------- şehirler arası yolculuk ----------
+func _open_intercity() -> void:
+	var opts: Array = []
+	for o in Game.travel_options():
+		var l: Dictionary = o["link"]
+		opts.append({"t": "%s → %s  (%d saat, %s ₺)" % [l["arac"], o["ad"], int(l["sure"]) / 60, Game.fmt(int(l["ucret"]))], "cb": _intercity.bind(String(o["bolge"]), l)})
+	if opts.is_empty():
+		_on_toast("Henüz başka şehir açılmadı. Hikâye ilerledikçe biletler açılır.")
+		return
+	menu.open("Şehirler arası yolculuk — Cüzdan %s ₺" % Game.fmt(Game.money), opts)
+
+
+func _intercity(r: String, link: Dictionary) -> void:
+	if Game.money < int(link["ucret"]):
+		_on_toast("Bilet parası yok. Gişedeki abla 'taksit yok' dedi, gülümsedi.")
+		return
+	Game.money -= int(link["ucret"])
+	Game.stat("harcama", int(link["ucret"]))
+	Game.advance_minutes(int(link["sure"]))
+	Game.load_region(r)
+	var hub = int(Game.regions[r].get("hub", -1))
+	if Game.by_id.has(hub):
+		var base = Game.pos_of(hub)
+		for rr in range(0, 400, 12):
+			for a in 8:
+				var q = base + Vector2.from_angle(a * TAU / 8.0) * rr
+				if _fits(q):
+					player.position = q
+					cam.reset_smoothing()
+					_on_toast("%s %s" % [String(link.get("an", "")), String(Game.regions[r].get("gelis", ""))])
+					return
+
+
+# ---------- toplu taşıma ----------
+func _open_transit(station: int) -> bool:
+	var opts: Array = []
+	for line in transit.get("lines", []):
+		var stops: Array = line["stops"]
+		var idx = stops.find(station)
+		if idx < 0:
+			continue
+		for j in stops.size():
+			if j == idx:
+				continue
+			var dest = int(stops[j])
+			if not Game.by_id.has(dest):
+				continue
+			var n_stop = 1 if bool(line.get("hepsi", false)) else absi(j - idx)
+			var mins = n_stop * int(line["dk"])
+			var fare = int(line["ucret"])
+			var label = "%s → %s  (%d dk, %d ₺)" % [line["n"], Game.by_id[dest]["n"], mins, fare]
+			opts.append({"t": label, "cb": _travel.bind(dest, mins, fare)})
+	if opts.is_empty():
+		return false
+	menu.open("Nereye gidiyoruz? (İstanbulkard bakiyesi = cebindeki para)", opts)
+	return true
+
+
+func _travel(dest: int, mins: int, fare: int) -> void:
+	if Game.money < fare:
+		_on_toast("Bakiye yetersiz. Turnike seni reddetti, arkadaki teyze iç çekti.")
+		return
+	Game.money -= fare
+	Game.stat("harcama", fare)
+	Game.stat("yolculuk")
+	Sfx.play("tramvay", -6.0)
+	Game.advance_minutes(mins)
+	var base = Game.pos_of(dest)
+	for r in range(0, 400, 12):
+		var found = false
+		for a in 8:
+			var q = base + Vector2.from_angle(a * TAU / 8.0) * r
+			if _fits(q):
+				player.position = q
+				found = true
+				break
+		if found:
+			break
+	var anlar: Array = transit.get("anlar", [])
+	var an = String(anlar[randi() % anlar.size()]) if not anlar.is_empty() else ""
+	_on_toast("%s'e vardın. %s" % [Game.by_id[dest]["n"], an])
+
+
+# ---------- yemek / çay ----------
+func _open_food(v: Dictionary) -> bool:
+	var vname = String(v["n"])
+	var cat = String(v["c"])
+	var items: Array = []
+	for m in food.get("menus", []):
+		if m.has("k") and vname.contains(String(m["k"])):
+			items = m["items"]
+			break
+	if items.is_empty():
+		for m in food.get("menus", []):
+			if m.has("cat") and String(m["cat"]) == cat:
+				items = m["items"]
+				break
+	if items.is_empty():
+		return false
+	var opts: Array = []
+	for it in items:
+		var label = "%s — %d ₺ (enerji %+d)" % [it["n"], int(it["f"]), int(it["e"])]
+		opts.append({"t": label, "cb": _buy.bind(String(it["n"]), int(it["f"]), int(it["e"]), int(it.get("dk", 10)))})
+	menu.open("%s — Enerji: %d/100   Cüzdan: %s ₺" % [vname, Game.energy, Game.fmt(Game.money)], opts)
+	return true
+
+
+func _buy(n: String, price: int, gain: int, mins: int) -> void:
+	if Game.money < price:
+		_on_toast("Para yetmedi. Garson anlayışla baktı, sen de anlayışla çıktın.")
+		return
+	Game.eat(price, gain)
+	Sfx.play("para", -6.0)
+	Game.advance_minutes(mins)
+	_on_toast("%s. Enerji: %d/100" % [n, Game.energy])
+
+
+# Misafirlik: akraba/arkadaş evinde gündüz çay, yemek, küçük kuzenle oyun.
+func _visit_menu(vname: String) -> void:
+	var opts: Array = [{"t": "Çay iç, sohbet et (20 dk, enerji +8)", "cb": _visit.bind(vname, "cay")}]
+	if not Game.flags.has("ziyaret_yemek_%d" % Game.day):
+		opts.append({"t": "Yemeğe kal (60 dk, enerji +40, bedava)", "cb": _visit.bind(vname, "yemek")})
+	opts.append({"t": "Küçük kuzenle oyna (30 dk, vicdan +1)", "cb": _visit.bind(vname, "kuzen")})
+	menu.open("Misafirlik: %s" % vname, opts)
+
+
+func _visit(vname: String, kind: String) -> void:
+	match kind:
+		"cay":
+			Game.advance_minutes(20)
+			Game.energy = mini(100, Game.energy + 8)
+			_on_toast("Çay içtin. Konu bir şekilde evliliğe geldi, bir şekilde kaçtın.")
+		"yemek":
+			Game.flags["ziyaret_yemek_%d" % Game.day] = true
+			Game.advance_minutes(60)
+			Game.energy = mini(100, Game.energy + 40)
+			_on_toast("Dolma, börek, pilav, bir de 'az kalmış onu da bitir'. Enerji %d" % Game.energy)
+		"kuzen":
+			Game.advance_minutes(30)
+			Game.apply_fx({"vicdan": 1})
+			Game.energy = maxi(0, Game.energy - 5)
+			_on_toast("Küçük kuzen seni 'at' yaptı, 30 dk sırtında taşıdın. Vicdan +1, bel -1.")
+
+
+# Ev kapısı: kira borcu varsa Nurten Hanım devreye girer (kapı kilidi olayı).
+func _home() -> void:
+	if Game.rent_due <= 0:
+		_home_menu()
+		return
+	var opts: Array = []
+	if Game.money >= Game.rent_due:
+		opts.append({"t": "Kirayı öde (%s ₺)" % Game.fmt(Game.rent_due), "cb": _home_pay})
+	if not Game.flags.has("yalvar_ay_%d" % Game.month()):
+		opts.append({"t": "Nurten Hanım'a yalvar (bu ay bir kez)", "cb": _home_beg})
+	opts.append({"t": "Vazgeç (arkadaş evinde kal: haritada pembe ev işaretleri)", "cb": _home_leave})
+	menu.open("KAPI KİLİTLİ — Kira borcu: %s ₺   Cüzdan: %s ₺" % [Game.fmt(Game.rent_due), Game.fmt(Game.money)], opts)
+
+
+func _home_pay() -> void:
+	Game.pay_rent()
+	_on_toast("Nurten Hanım: \"Allah razı olsun. Kombiye de bakarız (bakmayacağız).\"")
+	_home_menu()
+
+
+# Ev menüsü: uyu, TV izle, (air fryer varsa) yemek yap.
+func _home_menu() -> void:
+	var opts: Array = [{"t": "Uyu (20:00 sonrası / 06:00 öncesi)", "cb": _try_sleep}, {"t": "TV izle (45 dk)", "cb": _tv_menu}]
+	if Game.flags.has("has_airfryer"):
+		opts.append({"t": "Air fryer'da yemek yap (60 ₺, 30 dk)", "cb": _cook})
+	menu.open("Ev — %s  •  Enerji %d" % [Game.clock_text(), Game.energy], opts)
+
+
+func _tv_menu() -> void:
+	var opts: Array = []
+	var ch: Array = tv.get("kanallar", [])
+	for i in ch.size():
+		opts.append({"t": String(ch[i]["n"]), "cb": _watch.bind(i)})
+	menu.open("Kumanda elinde. Hangi kanal?", opts)
+
+
+func _watch(i: int) -> void:
+	var c: Dictionary = tv["kanallar"][i]
+	var oz: Array = c["ozet"]
+	Game.advance_minutes(45)
+	Game.energy = mini(100, Game.energy + 5)
+	dialogue.play([{"s": "📺 " + String(c["n"]), "t": String(oz[Game.day % oz.size()]) + "\n\n(45 dakika geçti. Kanepe seni biraz dinlendirdi.)"}])
+
+
+func _cook() -> void:
+	if Game.money < 60:
+		_on_toast("Malzeme parası yok. Air fryer boş boş döndü.")
+		return
+	Game.eat(60, 35)
+	Game.advance_minutes(30)
+	_on_toast("Air fryer'da her şeyi pişirdin: patates, tavuk, bir de yanlışlıkla bir kaşık. Enerji %d" % Game.energy)
+
+
+func _home_beg() -> void:
+	Game.flags["yalvar_ay_%d" % Game.month()] = true
+	Game.apply_fx({"vicdan": -1})
+	_on_toast("Nurten Hanım: \"Bu seferlik. Kedi bile kirasını zamanında ödüyor, bilesin.\"")
+	_try_sleep()
+
+
+func _home_leave() -> void:
+	_on_toast("Kapı kilitli. Nurten Hanım kapıya not yapıştırmış: \"KİRA. Sevgiler.\"")
+
+
+func _sleep_as_guest(vname: String) -> void:
+	if Game.hour() > 6.0 and Game.hour() < 20.0:
+		_visit_menu(vname)
+		return
+	var summary = Game.day_summary()
+	Game.sleep_until_morning()
+	dialogue.play([{"s": "Günün Özeti", "t": summary}])
+	missions.on_sleep()
+	_on_toast("Misafir kaldın (%s). Kahvaltıda menemen vardı. Ev sahibi sabah 6'da elektrik süpürgesi çalıştırdı." % vname)
+
+
+func _try_sleep() -> void:
+	if not missions.wants_sleep() and Game.hour() > 6.0 and Game.hour() < 20.0:
+		_on_toast("Daha uyku vakti değil. (20:00 sonrası ya da sabah 06:00'dan önce)")
+		return
+	var summary = Game.day_summary()
+	Game.sleep_until_morning()
+	Sfx.play("gunaydin", -6.0)
+	dialogue.play([{"s": "Günün Özeti", "t": summary}])
+	missions.on_sleep()
+	Game.player_pos = player.position
+	Game.save_game()
+	_on_toast("Günaydın! %d. gün, %s. Telefona bakmayı unutma." % [Game.day, Game.weekday_name()])
+
+
+func _toggle_scooter() -> void:
+	if on_scooter:
+		on_scooter = false
+		body.set_scooter(false)
+		var mins = (Game.minute - scooter_start_min + 1440) % 1440
+		var fee = 15 + mins * 4
+		Game.money -= fee
+		_on_toast("Scooter bırakıldı. %d dk sürdün, ücret: %d ₺ (açılış 15 ₺ + dakikası 4 ₺)" % [mins, fee])
+		return
+	var v: Dictionary = Game.nearest_venue(player.position, NEAR_DIST, func(x: Dictionary) -> bool: return String(x["c"]) == "scooter")
+	if v.is_empty():
+		_on_toast("Yakında Martaş/BinBen istasyonu yok.")
+		return
+	on_scooter = true
+	scooter_start_min = Game.minute
+	body.set_scooter(true)
+	_on_toast("Scooter kiralandı: " + String(v["n"]))
+
+
+func _save() -> void:
+	Game.player_pos = player.position
+	Game.save_game()
+
+
+func _load() -> void:
+	Sfx.ambience(true)
+	if Game.load_game():
+		# Eski sürüm kaydı ya da bina içine düşen konum: eve ışınla.
+		body.set_character(Game.hero_sprite)
+		if Game.player_pos != Vector2.ZERO and _fits(Game.player_pos):
+			player.position = Game.player_pos
+		else:
+			player.position = _start_position()
+		missions._entered = false
+
+
+# ---------- her kare ----------
+func _physics_process(delta: float) -> void:
+	_update_daylight()
+	_ambient_gulls(delta)
+	# fare: oyun sırasında yakalı (kamera), başlık/duraklatma ekranında serbest
+	var want_capture: bool = not title.active
+	if want_capture and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif not want_capture and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var busy: bool = title.active or map_open or dialogue.active or phone.active or pazar.active or menu.active or stall.active
+	if not busy:
+		if car.driving:
+			_drive(delta)
+		else:
+			_move(delta)
+		missions.update(player.position)
+	minimap.player_pos = player.position
+	minimap.heading = heading
+	minimap.cam_fwd = w3d.forward_px()
+	var mt = missions.target_pos()
+	minimap.target = mt
+	minimap.ihbar = Game.pos_of(int(Game.ihbar["id"])) if not Game.ihbar.is_empty() else null
+	_update_hud()
+
+
+func _move(delta: float) -> void:
+	var fwd_in: float = float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)) - float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))
+	var side_in: float = float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
+	# yön kameraya göre: W kameranın baktığı yöne yürür
+	var dir: Vector2 = w3d.forward_px() * fwd_in + w3d.right_px() * side_in
+	last_move = dir
+	if dir == Vector2.ZERO:
+		return
+	heading = dir
+	var tired: float = 0.65 if Game.energy < 15 else 1.0
+	var spd: float = WALK_SPEED
+	if on_scooter:
+		spd = SCOOTER_SPEED
+	elif Input.is_key_pressed(KEY_SHIFT) and Game.energy > 5:
+		spd = RUN_SPEED
+		_run_tired += delta
+		if _run_tired > 20.0:                  # 20 sn koşu = 1 enerji
+			_run_tired = 0.0
+			Game.energy = maxi(0, Game.energy - 1)
+	var step: Vector2 = dir.normalized() * spd * tired * delta
+	# Eksen eksen dene: duvara çarpınca kayarak ilerler.
+	var p: Vector2 = player.position
+	if _fits(p + step):
+		p += step
+	elif _fits(p + Vector2(step.x, 0)):
+		p.x += step.x
+	elif _fits(p + Vector2(0, step.y)):
+		p.y += step.y
+	player.position = p
+	_push_peds(p)
+
+
+# Oyuncu yayanın içinden geçmesin: çok yakındaki yayayı yana kaydır (yaya yürünebilir zeminde kalır).
+func _push_peds(p: Vector2) -> void:
+	var i: int = npcs.find_near(p, 9.0)
+	if i < 0:
+		return
+	var pp: Vector2 = npcs.peds[i]["p"]
+	var away: Vector2 = (pp - p)
+	if away.length() < 0.01:
+		away = Vector2.RIGHT
+	var to: Vector2 = p + away.normalized() * 10.0
+	if Game.is_land(to):
+		npcs.peds[i]["p"] = to
+	if Time.get_ticks_msec() > _bump_cd:
+		_bump_cd = Time.get_ticks_msec() + 2500
+		bubbles.say(pp, BUMP_LINES[randi() % BUMP_LINES.size()])
+
+
+# Korna (araçtayken H): yakındaki yayalar kaçışır, önündeki araç laf atar.
+func _honk() -> void:
+	Sfx.play("korna", -4.0)
+	for i in npcs.peds.size():
+		var pp: Vector2 = npcs.peds[i]["p"]
+		var d: Vector2 = pp - car.position
+		if d.length() < 120.0:
+			npcs.peds[i]["v"] = d.normalized() * 30.0
+			npcs.peds[i]["t"] = 1.5
+	var j: int = npcs.find_near(car.position, 120.0)
+	if j >= 0:
+		bubbles.say(npcs.peds[j]["p"], HONK_LINES[randi() % HONK_LINES.size()])
+
+
+# Sürüş: araç hareket eder, oyuncu aracın içinde taşınır; trafik ve yayalarla temas kontrolü.
+func _drive(delta: float) -> void:
+	last_move = Vector2.ZERO
+	car.drive(delta)
+	player.position = car.position
+	heading = Vector2.UP.rotated(car.rotation)
+	if absf(car.speed) < 120.0:
+		return
+	for v in traffic.vehicles:
+		var tp: Vector2 = traffic.position_of(v)
+		if tp.distance_to(car.position) < 34.0:
+			car.speed = -car.speed * 0.4
+			bubbles.say(tp, CAR_LINES_TRAFFIC[randi() % CAR_LINES_TRAFFIC.size()])
+			Sfx.play("korna", -6.0, 0.9)
+			Game.apply_fx({"amir": -1, "vicdan": -1})
+			return
+	var pi: int = npcs.nearest(car.position, 34.0)
+	if pi >= 0:
+		var pp: Vector2 = npcs.peds[pi]["p"]
+		var car_pos: Vector2 = car.position
+		var away: Vector2 = (pp - car_pos).normalized()
+		var jump = pp + away * 60.0
+		if Game.is_land(jump):
+			npcs.peds[pi]["p"] = jump
+		bubbles.say(pp, CAR_LINES_PED[randi() % CAR_LINES_PED.size()])
+
+
+# Ayak hizasındaki kutunun dört köşesi de yürünebilir karoda mı?
+func _fits(p: Vector2) -> bool:
+	for o in FEET:
+		if not Game.is_land(p + o):
+			return false
+	return true
+
+
+# Yağmurda şemsiye yoksa ıslanırsın: her 30 dakikada ekstra enerji kaybı.
+func _on_minute(_d: int, m: int) -> void:
+	if m % 30 == 0 and weather.raining and not Game.flags.has("has_semsiye"):
+		Game.energy = maxi(0, Game.energy - 1)
+		if m % 120 == 0:
+			_on_toast("Sırılsıklam oldun. Trendoş'ta şemsiye var, söyleyeyim.")
+
+
+# Su kenarındaysan ara sıra martı sesi.
+func _ambient_gulls(delta: float) -> void:
+	if Game.paused:
+		return
+	_gull_t -= delta
+	if _gull_t > 0.0:
+		return
+	_gull_t = randf_range(7.0, 18.0)
+	for o in [Vector2(150, 0), Vector2(-150, 0), Vector2(0, 150), Vector2(0, -150)]:
+		if Game.tile_type(player.position + o) == 0:
+			Sfx.play("marti", -10.0, randf_range(0.9, 1.15))
+			return
+
+
+# Gün/gece 3D katmanda (world3d.gd _update_daylight).
+func _update_daylight() -> void:
+	pass
+
+
+func _update_hud() -> void:
+	var st: Dictionary = {
+		"time": Game.clock_text(),
+		"day": "%s\n%d. gün · ayın %d'i" % [Game.weekday_name(), Game.day, Game.day_of_month()],
+		"money": "%s ₺" % Game.fmt(Game.money),
+		"energy": Game.energy,
+		"stats": "Amir %d   ·   Esnaf %d   ·   Vicdan %d" % [Game.amir, Game.esnaf, Game.vicdan],
+		"unread": phone.unread_count(),
+		"objective": missions.objective_text(),
+	}
+	if on_scooter:
+		st["stats"] = String(st["stats"]) + "   ·   SCOOTER"
+	if car.driving:
+		st["prompt"] = "Zabıta aracı"
+		st["prompt_sub"] = "W/S gaz-fren · A/D direksiyon · H korna · F ile in"
+		st["prompt_key"] = "F"
+	elif patrol.nearest(player.position) >= 0:
+		st["prompt"] = "Kaldırım işgali"
+		st["prompt_sub"] = "E ile topla  ·  Q ile sözlü uyar"
+	else:
+		var v: Dictionary = Game.nearest_venue(player.position, NEAR_DIST)
+		if not v.is_empty():
+			st["prompt"] = String(v["n"])
+			st["prompt_sub"] = String(v["d"])
+		elif player.position.distance_to(car.position) < 80.0:
+			st["prompt"] = "Zabıta aracına bin"
+			st["prompt_key"] = "F"
+		elif npcs.find_near(player.position, 40.0) >= 0:
+			st["prompt"] = "Vatandaş"
+			st["prompt_sub"] = "E ile laf at"
+	hud.update_state(st)

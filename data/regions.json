@@ -1,0 +1,120 @@
+{
+ "istanbul": {
+  "ad": "İstanbul",
+  "dir": "res://data",
+  "map_size": [
+   1408,
+   768
+  ],
+  "hub": 23,
+  "hub_ad": "Sirkeci Garı / Kuzey Havalimanı",
+  "gelis": "Sirkeci'ye indin. Martılar seni hatırladı."
+ },
+ "bodrum": {
+  "ad": "Bodrum",
+  "dir": "res://data/bodrum",
+  "map_size": [
+   640,
+   400
+  ],
+  "hub": 1012,
+  "hub_ad": "Bodrum Otogarı",
+  "gelis": "Bodrum Otogarı. Uykusuz yüzler, boyoz kokusu, 24 derece."
+ },
+ "_baglantilar": {
+  "istanbul>bodrum": {
+   "arac": "Gece otobüsü",
+   "ucret": 1100,
+   "sure": 720,
+   "an": "Otobüste 3 mola, 1 kavga, 2 kez 'muavin su!' dendi."
+  },
+  "bodrum>istanbul": {
+   "arac": "Uçak (Milas-Bodrum → Kuzey Havalimanı)",
+   "ucret": 2400,
+   "sure": 180,
+   "an": "Uçak 40 dakika, havalimanından şehre 2 saat. Fizik bu."
+  },
+  "istanbul>antalya": {
+   "arac": "Uçak",
+   "ucret": 2600,
+   "sure": 150,
+   "an": "Uçakta yanındaki 'İlk kez mi Antalya?' dedi, 4. kez olduğunu söylemedin."
+  },
+  "antalya>istanbul": {
+   "arac": "Uçak",
+   "ucret": 2600,
+   "sure": 150,
+   "an": "İstanbul'a indin, montunu çıkardın, sonra geri giydin."
+  },
+  "bodrum>antalya": {
+   "arac": "Otobüs (sahil yolu)",
+   "ucret": 900,
+   "sure": 480,
+   "an": "8 saat sahil yolu. Her virajda biri 'ne güzel manzara' dedi."
+  },
+  "antalya>bodrum": {
+   "arac": "Otobüs (sahil yolu)",
+   "ucret": 900,
+   "sure": 480,
+   "an": "Muavin 10 kez kolonya dağıttı. Herkes limon kokuyor."
+  },
+  "istanbul>adana": {
+   "arac": "Uçak",
+   "ucret": 2700,
+   "sure": 160,
+   "an": "Uçakta yemek: soğuk sandviç. Adana'ya inince bunu unutacaksın."
+  },
+  "adana>istanbul": {
+   "arac": "Uçak",
+   "ucret": 2700,
+   "sure": 160,
+   "an": "Bavulda 2 kilo pul biber. Güvenlik baktı, güldü."
+  },
+  "antalya>adana": {
+   "arac": "Otobüs (Toroslar)",
+   "ucret": 950,
+   "sure": 600,
+   "an": "Toros virajları: 214. Muavin her virajda 'sağa yaslanın' dedi."
+  },
+  "adana>antalya": {
+   "arac": "Otobüs (Toroslar)",
+   "ucret": 950,
+   "sure": 600,
+   "an": "Yanındaki amca 10 saat boyunca kebap anlattı. Acıktın."
+  },
+  "bodrum>adana": {
+   "arac": "Otobüs (aktarmalı)",
+   "ucret": 1300,
+   "sure": 900,
+   "an": "15 saat. Bir aktarma, iki mola, sonsuz manzara."
+  },
+  "adana>bodrum": {
+   "arac": "Otobüs (aktarmalı)",
+   "ucret": 1300,
+   "sure": 900,
+   "an": "Yol uzun, şalgam yanında. Yetti mi? Yetmedi."
+  }
+ },
+ "antalya": {
+  "ad": "Antalya",
+  "dir": "res://data/antalya",
+  "map_size": [
+   720,
+   420
+  ],
+  "hub": 2015,
+  "hub_ad": "Antalya Otogarı",
+  "gelis": "Antalya. Kapı açıldı, sıcak hava yüzüne çarptı. 'Hoş geldin' dedi sıcak."
+ },
+ "adana": {
+  "ad": "Adana",
+  "dir": "res://data/adana",
+  "map_size": [
+   640,
+   420
+  ],
+  "hub": 3013,
+  "hub_ad": "Adana Otogarı",
+  "gelis": "Adana. Otogarda biri şalgam uzattı, almadın, ısrar etti, aldın."
+ }
+}

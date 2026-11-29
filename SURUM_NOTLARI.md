@@ -1,0 +1,23 @@
+# Sürüm Notları
+
+En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
+
+## v8 — 29.11.2026 (test bekliyor)
+- Trafik sırası: araçlar öndekinin arkasında durur, kuyruk oluşur.
+- Yayalar kaldırımda yürür (%1.5'i yoldan geçer), gece 00-06 sokaklar boşalır.
+- Araçtayken H: korna, yayalar kaçışır. Yayaya çarpınca kenara itilir ve laf atar.
+- Riskler: `vehicles.gd` takip döngüsü (is_same), yeni `find_near`.
+
+## v7 — 29.11.2026 (test bekliyor)
+- Zabıta modeli bacak/kol sallayarak yürür (`body_walk.gdshader`, iskeletsiz).
+- Kaldırım işgali eşyaları gerçek model: sandalye, masa, tenteli tezgâh, kasa, A tabela.
+
+## v6 — 29.11.2026 (test bekliyor)
+- Sokak lambaları (gece yanar), yol şeritleri, kavşakta zebra, iki katlı ağaçlar, banklar.
+- Minimap kamerayla döner (K = kuzey). Gece araç farı. Yürüme 3.2 m/s.
+
+## v5 — 29.11.2026 (test bekliyor)
+- Prosedürel yürüyen yayalar; taksi, dolmuş, otobüs, tramvay, vapur, zabıta pikabı modelleri; 3D scooter; fare tekerleğiyle yakınlaştırma; araçtan inince beliren 2D sprite hatası giderildi.
+
+## v4 — 29.11.2026 (test edildi kısmen)
+- Hunyuan3D zabıta modeli oyuncu olarak.

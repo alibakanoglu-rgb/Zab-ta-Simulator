@@ -1,0 +1,67 @@
+{
+ "_not": "Antalya devriye.",
+ "spots": [
+  {
+   "id": 2051,
+   "n": 9,
+   "r": 4
+  },
+  {
+   "id": 2052,
+   "n": 8,
+   "r": 3
+  },
+  {
+   "id": 2053,
+   "n": 9,
+   "r": 4
+  }
+ ],
+ "kinds": [
+  {
+   "n": "Şezlong",
+   "c": "3a7fe0",
+   "icon": 5,
+   "lines": [
+    "Bu şezlong otelin değil, otelin kuzeninin!",
+    "Çakılda şezlong yasak mı? Çakıl izin verdi ama."
+   ]
+  },
+  {
+   "n": "Şemsiye",
+   "c": "e8622a",
+   "icon": 6,
+   "lines": [
+    "Güneş 42 derece abi, şemsiye insanlık görevi!",
+    "Şemsiye kamu plajına kendisi yürüdü."
+   ]
+  },
+  {
+   "n": "Tabela",
+   "c": "e8622a",
+   "icon": 4,
+   "lines": [
+    "'BEST KEBAB IN TOWN' yazıyor, yalan mı?",
+    "Tabelayı çekersem turist beni bulamaz!"
+   ]
+  },
+  {
+   "n": "Tezgâh",
+   "c": "d9c04a",
+   "icon": 2,
+   "lines": [
+    "Magnet 3 tane 100! Antalya magneti! Made in... Antalya (galiba)!",
+    "Portakal suyu tezgâhı halk sağlığıdır!"
+   ]
+  },
+  {
+   "n": "Masa",
+   "c": "a86a2a",
+   "icon": 1,
+   "lines": [
+    "Masa taş sokağın tarihine dahil abi.",
+    "Turist oturmak istiyor, ben de oturtuyorum."
+   ]
+  }
+ ]
+}

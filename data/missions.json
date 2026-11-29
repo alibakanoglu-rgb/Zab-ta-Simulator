@@ -1,0 +1,2179 @@
+{
+ "_not": "Bölüm 1 Perde 1-2 görev iskeleti. Replikler TASLAK, kullanıcı yazacak. Adım türleri: goto, talk, patrol, pazar, event, sleep, reward, msg.",
+ "missions": [
+  {
+   "id": "m01",
+   "title": "Sicilin Başı",
+   "steps": [
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Nurten Hanım (ev sahibi)",
+       "t": "Ahmet oğlum, hayırlı olsun işin. Kira ayın biri, unutma. Ben unutmam çünkü."
+      },
+      {
+       "s": "Ahmet",
+       "t": "Merak etmeyin Nurten Hanım, devlet memuruyuz artık.",
+       "c": [
+        {
+         "t": "\"Maaş yatınca ilk iş size gelirim.\"",
+         "fx": {
+          "vicdan": 1
+         },
+         "r": "Aferin. Annen iyi yetiştirmiş."
+        },
+        {
+         "t": "\"Kombi de bozuk bu arada.\"",
+         "fx": {
+          "flag": "kombi_sikayet"
+         },
+         "r": "Kombi değil o, karakter. Alışırsın."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "anne_ilk_gun"
+    },
+    {
+     "type": "goto",
+     "id": 19,
+     "obj": "Tarihi Yarımada Zabıta Amirliği'ne git (T1 Sirkeci yakın)"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Amir Rıza",
+       "t": "Hoş geldin evlat. Kural basit: kaldırım halkındır, sandalye esnafındır, sorun bizimdir."
+      },
+      {
+       "s": "Amir Rıza",
+       "t": "Bugün Eminönü'nde tur atacaksın. Masa, sandalye, tezgâh... Taşan ne varsa ya uyar ya topla.",
+       "c": [
+        {
+         "t": "\"Önce uyarırım amirim.\"",
+         "fx": {
+          "esnaf": 1
+         },
+         "r": "Yumuşak başlayan sert biter. Göreceğiz."
+        },
+        {
+         "t": "\"Acımam amirim, hepsini toplarım.\"",
+         "fx": {
+          "amir": 1,
+          "vicdan": -1
+         },
+         "r": "Hah, böyle memur görmedim 3 yıldır. Yavaş ol bari."
+        }
+       ]
+      },
+      {
+       "s": "Amir Rıza",
+       "t": "Telefonuna iş grubunu ekledim. Tab/M ile haritaya bak, sarı işaret hedefin."
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "is_grubu_hosgeldin"
+    },
+    {
+     "type": "patrol",
+     "id": 13,
+     "count": 4,
+     "obj": "Eminönü iskelesi çevresinde 4 işgale müdahale et (E topla, Q uyar)"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "İlk tur tamam. Amir Rıza telsizden: \"Fena değil.\""
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m02",
+   "title": "Öğle Arası",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 1,
+     "obj": "Köfteci Yavuz'un Yeri'ne git, öğle arası"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Köfteci Yavuz",
+       "t": "Zabıta bey! Senin masa hep hazır. Sokağa taşan masa da hep hazır, ona bakmayacaksın ama."
+      },
+      {
+       "s": "Ahmet",
+       "t": "...",
+       "c": [
+        {
+         "t": "Parasını öde (180 ₺)",
+         "fx": {
+          "para": -180,
+          "vicdan": 1
+         },
+         "r": "Eyvallah. Ama masa meselesi duruyor, biliyorsun."
+        },
+        {
+         "t": "\"İkram mı bu?\" de",
+         "fx": {
+          "esnaf": 2,
+          "vicdan": -2,
+          "flag": "yavuz_ikram"
+         },
+         "r": "İkram değil abi, yatırım. Ha ha. Şaka şaka."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Karnın doydu. Enerji yerine geldi."
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m03",
+   "title": "Esnaf Çarşısı Denetimi",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 318,
+     "obj": "Eminönü Esnaf Çarşısı'na git"
+    },
+    {
+     "type": "pazar",
+     "id": 318,
+     "count": 3,
+     "obj": "3 tezgâhı denetle (E ile tezgâh aç)"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Denetim raporu amirliğe gitti."
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m04",
+   "title": "Eve Dönüş",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 328,
+     "obj": "Cankurtaran'daki evine dön"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Nurten Hanım",
+       "t": "Ahmet! Kapının kilidini değiştirdim, yeni anahtar bende. Eski kiracı hâlâ geliyor da."
+      },
+      {
+       "s": "Ahmet",
+       "t": "Hangi eski kiracı?"
+      },
+      {
+       "s": "Nurten Hanım",
+       "t": "Kedi. Anahtarı yok ama bir şekilde giriyor. Al anahtarını."
+      }
+     ]
+    },
+    {
+     "type": "sleep",
+     "obj": "Evde E ile uyu (sabah 08:00'e atlar, oyun kaydedilir)"
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m05",
+   "title": "Kumkapı Masaları",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 322,
+     "obj": "Kumkapı'ya git: masalar sokağı kapatmış"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Meyhaneci Hristo'nun yeğeni Cemil",
+       "t": "Amirim, masalar sokağın değil, sokak masaların. Tarih böyle istiyor."
+      },
+      {
+       "s": "Ahmet",
+       "t": "...",
+       "c": [
+        {
+         "t": "\"Yarım metre geri çekin, yeter.\"",
+         "fx": {
+          "esnaf": 2,
+          "amir": -1
+         },
+         "r": "Yarım metre! Kardeşim sen gelmiş geçmiş en iyi zabıtasın."
+        },
+        {
+         "t": "\"Tutanak yazıyorum.\"",
+         "fx": {
+          "amir": 2,
+          "esnaf": -2
+         },
+         "r": "Yaz yaz. Balık da yazsın, deniz de yazsın."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "patrol",
+     "id": 322,
+     "count": 5,
+     "obj": "Kumkapı'da 5 işgale müdahale et"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "para": 0
+     },
+     "msg": "Kumkapı turu tamam. Cıvıl'da hakkında bir gönderi var, telefona bak (P)."
+    },
+    {
+     "type": "msg",
+     "id": "civil_kumkapi"
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m06",
+   "title": "Karşıya Geçiş",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 120,
+     "obj": "Galata Köprüsü'nden yürüyerek Karaköy'e geç"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Balıkçı Tahsin Abi",
+       "t": "Zabıta! Bak şu turist oltaya takıldı, ben değil o tuttu beni."
+      },
+      {
+       "s": "Ahmet",
+       "t": "Olta kancası şapkasına takılmış... Tamam, sakin.",
+       "c": [
+        {
+         "t": "Kancayı dikkatlice çıkar",
+         "fx": {
+          "vicdan": 1,
+          "esnaf": 1
+         },
+         "r": "Turist: \"Thank you zabita!\" Tahsin Abi: \"Bak İngilizce de biliyor.\""
+        },
+        {
+         "t": "Tahsin Abi'ye olta mesafesi uyarısı ver",
+         "fx": {
+          "amir": 1
+         },
+         "r": "Kural kuraldır abi. Tahsin Abi küstü ama balık ikram etti."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "patrol",
+     "id": 323,
+     "count": 4,
+     "obj": "Karaköy kafelerinin taşan sandalyelerine müdahale et"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Beyoğlu tarafına ilk adım. Bölüm 2'nin kokusu geliyor."
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m08",
+   "title": "Teyze Ziyareti",
+   "steps": [
+    {
+     "type": "msg",
+     "id": "anne_teyze"
+    },
+    {
+     "type": "goto",
+     "id": 91,
+     "obj": "Balat'taki Saadet Teyze'ye git (annen tembihledi)"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Saadet Teyze",
+       "t": "Ahmet! Zayıflamışsın. İstanbul seni yemiş. Otur, ben de seni yiyeyim, yani yedireyim."
+      },
+      {
+       "s": "Saadet Teyze",
+       "t": "Komşunun kızı da memur, biliyor musun? Nüfus müdürlüğünde. Çok düzgün kız, dosyaları hep düzgün.",
+       "c": [
+        {
+         "t": "\"Teyze daha yeni başladım...\"",
+         "fx": {
+          "vicdan": 1
+         },
+         "r": "Yeni başlayan iki kişi bir olsa, iki maaş eder. Matematik oğlum."
+        },
+        {
+         "t": "Konuyu dolmaya getir",
+         "fx": {
+          "flag": "teyze_dolma"
+         },
+         "r": "Dolma konusu açılınca kız konusu kapandı. 3 tabak sonra kapı çaldı: komşunun kızı. Tesadüf (değil)."
+        }
+       ]
+      },
+      {
+       "s": "Saadet Teyze",
+       "t": "Al bu poşeti. İçinde dolma, börek, bir de kavanoz turşu. Kavanozu geri getir, kavanoz mirastır."
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "vicdan": 1
+     },
+     "msg": "Teyze poşeti: 3 gün yemek parası cebinde kaldı. (Enerji tam)",
+     "energy": 100
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m09",
+   "title": "Taksi ve Simit Arabası",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 26,
+     "obj": "Sirkeci taksi durağına git: bir kaza ihbarı var"
+    },
+    {
+     "type": "event",
+     "id": "taksi_kazasi"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Kimse yaralanmadı. Simitler şehit oldu, martılar bayram etti."
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m07",
+   "title": "Maç Gecesi",
+   "steps": [
+    {
+     "type": "time",
+     "after": 19,
+     "obj": "Akşam 19:00'u bekle: maç bitiyor (kahvede E ile çay içip vakit geçirebilirsin)"
+    },
+    {
+     "type": "goto",
+     "id": 320,
+     "obj": "Kartaltaş Stadı çevresine git (maç sonrası gerginlik)"
+    },
+    {
+     "type": "event",
+     "id": "taraftar_kavgasi"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Maç gecesi atlatıldı. Kartaltaş-Atabahçe derbisinden kimse yaralı çıkmadı, sadece dürümler."
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m10",
+   "title": "Kaçak Bahis Büfesi",
+   "steps": [
+    {
+     "type": "msg",
+     "id": "is_bahis_ihbar"
+    },
+    {
+     "type": "goto",
+     "id": 22,
+     "obj": "Eminönü Bahis Büfesi'ne git (ihbar)"
+    },
+    {
+     "type": "event",
+     "id": "bahis_bufesi"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Rapor amirliğe gitti. Skorkolik'te kurgusal lig devam ediyor, gerçek bahis yok."
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m11",
+   "title": "Viral",
+   "steps": [
+    {
+     "type": "msg",
+     "id": "civil_viral"
+    },
+    {
+     "type": "goto",
+     "id": 19,
+     "obj": "Amirliğe git: Amir Rıza seni çağırıyor"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Amir Rıza",
+       "t": "Ahmet. Cıvıl'da 2 milyon izlenmen var. Sandalye toplarken düşmüşsün, sandalye seni toplamış."
+      },
+      {
+       "s": "Amir Rıza",
+       "t": "Belediye başkan yardımcısı aradı. 'Bu çocuk sempatik' dedi. Ne yapacağız?",
+       "c": [
+        {
+         "t": "\"Resmi hesaptan tanıtım videosu çekelim.\"",
+         "fx": {
+          "amir": 2,
+          "flag": "resmi_video"
+         },
+         "r": "Hesap 14 takipçiden 40 bine çıktı. 3'ü hâlâ bot."
+        },
+        {
+         "t": "\"Unutulsun amirim, işime bakayım.\"",
+         "fx": {
+          "vicdan": 2
+         },
+         "r": "Mütevazı. Beğendim. Ama video unutulmayacak, internet unutmaz."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Artık mahallede tanınıyorsun. Esnaf seni görünce sandalyeyi kendi çekiyor (bazen)."
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "m12",
+   "title": "İstiklal Turu",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 327,
+     "obj": "İstiklal'e çık (Tünel veya T1 + F1 ile)"
+    },
+    {
+     "type": "patrol",
+     "id": 327,
+     "count": 5,
+     "obj": "İstiklal'de 5 tezgâh/işgale müdahale et"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Amir Rıza (telsiz)",
+       "t": "Ahmet, Beyoğlu Amirliği senden bahsediyor. Kuzenin de orada çalışıyormuş, öyle mi?"
+      },
+      {
+       "s": "Ahmet",
+       "t": "Kuzenim Emre. Gece vardiyası. Kendisi gece kuşudur."
+      },
+      {
+       "s": "Amir Rıza (telsiz)",
+       "t": "İyi. Bölüm 2'de görüşürüz o zaman. ...Neyse, ben ne dediğimi bilmiyorum, telsiz bozuk."
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Bölüm 1 prototip sonu. Bölüm 2 (Beyoğlu, kuzen Emre) hazırlanıyor."
+    }
+   ],
+   "bolum": 1
+  },
+  {
+   "id": "c2m01",
+   "bolum": 2,
+   "title": "Gece Kuşu",
+   "steps": [
+    {
+     "type": "chapter",
+     "bolum": 2
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Emre",
+       "t": "Ben Emre. Ahmet'in kuzeni. O gündüz zabıtası, ben gece. O sandalye toplar, ben sandalyede uyuyanları uyandırırım."
+      },
+      {
+       "s": "Emre",
+       "t": "Cihangir'de çatı katındayım. Kira Boğaz manzaralı, maaş Haliç manzaralı. Aradaki fark: köprü."
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "ahmet_c2"
+    },
+    {
+     "type": "goto",
+     "id": 172,
+     "obj": "Beyoğlu Zabıta Amirliği'ne git (Taksim)"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Amir Nermin",
+       "t": "Emre. Gece vardiyası kuralları: bağırana sakin, sakin olana dikkat, kokoreççiye saygı."
+      },
+      {
+       "s": "Amir Nermin",
+       "t": "İstiklal'de gece tezgâhları taşmış. Tur at. Bir de... kuzenin viral olmuş, sen olma.",
+       "c": [
+        {
+         "t": "\"Söz amirim, ben görünmezim.\"",
+         "fx": {
+          "amir": 1
+         },
+         "r": "Görünmez zabıta. Yeni bir kavram. Beğendim."
+        },
+        {
+         "t": "\"Viral olmak da bir kamu hizmeti amirim.\"",
+         "fx": {
+          "vicdan": -1,
+          "flag": "emre_viral_istek"
+         },
+         "r": "Değil. Git tur at."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "patrol",
+     "id": 327,
+     "count": 6,
+     "obj": "İstiklal'de 6 gece tezgâhına/işgaline müdahale et"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "İlk gece turu tamam. Saat geç, kokoreç kokusu erken."
+    }
+   ]
+  },
+  {
+   "id": "c2m02",
+   "bolum": 2,
+   "title": "Kafa Atma Ligi",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 158,
+     "obj": "İstiklal'de kaldırım kafa atma ihbarı"
+    },
+    {
+     "type": "event",
+     "id": "v158"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Taş galip, gençler mağlup, kimse yaralanmadı. Gece normal."
+    }
+   ]
+  },
+  {
+   "id": "c2m03",
+   "bolum": 2,
+   "title": "Nostaljik Tramvay",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 144,
+     "obj": "Tünel'deki T2 nostaljik tramvay durağına git"
+    },
+    {
+     "type": "event",
+     "id": "t2_tramvay"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Tramvay yola çıktı. Arkasına asılan turist de."
+    }
+   ]
+  },
+  {
+   "id": "c2m04",
+   "bolum": 2,
+   "title": "Üçüncü Dalga",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 323,
+     "obj": "Karaköy kafelerine in (Kamondo Merdivenleri'nden)"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Barista Kaan",
+       "t": "Abi bu sandalyeler sokakta değil, deneyimin parçası. Kahve Etiyopya'dan, sandalye İskandinav, kaldırım İstanbul."
+      },
+      {
+       "s": "Emre",
+       "t": "...",
+       "c": [
+        {
+         "t": "\"Deneyimi yarım metre geri çek.\"",
+         "fx": {
+          "esnaf": 1,
+          "amir": 1
+         },
+         "r": "Kaan sandalyeleri çekti ve bunu 'minimalist dönüşüm' diye Karelik'e attı."
+        },
+        {
+         "t": "Bir filtre kahve iste (190 ₺)",
+         "fx": {
+          "para": -190,
+          "esnaf": 2,
+          "vicdan": -1
+         },
+         "r": "Kahvenin 'yaban mersini notaları' vardı. Sende sadece hesap notası kaldı."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "patrol",
+     "id": 323,
+     "count": 5,
+     "obj": "Karaköy'de 5 sandalye/tabela işgaline müdahale et"
+    },
+    {
+     "type": "msg",
+     "id": "karelik_kaan"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Karaköy turu tamam."
+    }
+   ]
+  },
+  {
+   "id": "c2m05",
+   "bolum": 2,
+   "title": "Kule Kuyruğu",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 119,
+     "obj": "Galata Kulesi'ne git: kaçak bilet ihbarı"
+    },
+    {
+     "type": "event",
+     "id": "kule_kuyrugu"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Kule kuyruğu 2 saat, dolandırıcı kuyruğu 0. İyi gece."
+    }
+   ]
+  },
+  {
+   "id": "c2m06",
+   "bolum": 2,
+   "title": "Kasımpaşa Pazarı",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 203,
+     "obj": "Sabah oldu bile: Kasımpaşa Pazarı'na git (vardiya uzadı)"
+    },
+    {
+     "type": "pazar",
+     "id": 203,
+     "count": 3,
+     "obj": "Kasımpaşa Pazarı'nda 3 tezgâh denetle"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Gece vardiyası sabah pazarında bitti. Klasik."
+    }
+   ]
+  },
+  {
+   "id": "c2m07",
+   "bolum": 2,
+   "title": "Taksim Gecesi",
+   "steps": [
+    {
+     "type": "time",
+     "after": 22,
+     "obj": "Gece 22:00'yi bekle (Taksim kalabalığı)"
+    },
+    {
+     "type": "goto",
+     "id": 167,
+     "obj": "Taksim Meydanı: kalabalık kontrolü"
+    },
+    {
+     "type": "event",
+     "id": "v167"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Kalabalık dağıldı. Tost yine kayıp."
+    }
+   ]
+  },
+  {
+   "id": "c2m08",
+   "bolum": 2,
+   "title": "Kuzen Buluşması",
+   "steps": [
+    {
+     "type": "msg",
+     "id": "ahmet_bulusma"
+    },
+    {
+     "type": "goto",
+     "id": 1,
+     "obj": "Eminönü'ne geç, Köfteci Yavuz'da Ahmet'le buluş (Galata Köprüsü ya da T1)"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Ahmet",
+       "t": "Kuzen! Gece kuşu gündüz yemeğe inmiş. Yavuz abi, iki porsiyon, biri gece tarifesiyle."
+      },
+      {
+       "s": "Köfteci Yavuz",
+       "t": "Gece tarifesi yok. Ama gece masası var, sokağa taşmış, ikiniz de görmezden geleceksiniz."
+      },
+      {
+       "s": "Emre",
+       "t": "Salih aradı. Bodrum'da sezon kapanmış ama 'büyük bir şey' varmış. Şezlong mafyası mı ne."
+      },
+      {
+       "s": "Ahmet",
+       "t": "Şezlong mafyası... Biri gitmeli.",
+       "c": [
+        {
+         "t": "\"Ben giderim.\" (Emre)",
+         "fx": {
+          "flag": "bodrum_emre"
+         },
+         "r": "Ahmet: \"Sen git, ben Nurten Hanım'ın kombisini bekliyorum zaten.\""
+        },
+        {
+         "t": "\"Ahmet gitsin.\" (Emre)",
+         "fx": {
+          "flag": "bodrum_ahmet"
+         },
+         "r": "Ahmet: \"Ben mi? ...Tamam ama terlik alacağım.\""
+        }
+       ]
+      },
+      {
+       "s": "Köfteci Yavuz",
+       "t": "Hesap benden. Masaya da dokunmuyorsunuz, anlaştık mı? ...Şaka. Hesap sizden."
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "para": -360
+     },
+     "msg": "Bölüm 2 prototip sonu. Bölüm 3: Bodrum (Salih) yakında."
+    }
+   ]
+  },
+  {
+   "id": "c3m01",
+   "bolum": 3,
+   "title": "Sezon Bitti, Şezlong Bitmedi",
+   "steps": [
+    {
+     "type": "chapter",
+     "bolum": 3
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Salih",
+       "t": "Ben Salih. Bodrum zabıtası. Sezon bitti, turist gitti, şezlonglar kaldı. Şezlonglar hiç gitmez."
+      },
+      {
+       "s": "Salih",
+       "t": "Kumbahçe'de arka sokakta oturuyorum. Kira 17.500. Denize 400 metre, dertlere 0 metre."
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "c3_gelis"
+    },
+    {
+     "type": "goto",
+     "id": 1007,
+     "obj": "Bodrum Zabıta Amirliği'ne git (Çarşı)"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Amir Hülya",
+       "t": "Salih. Plajlarda şezlonglar kendi kendine çoğalıyor. Sabah 10, öğlen 30, akşam 50. Kim koyuyor? Necdet."
+      },
+      {
+       "s": "Amir Hülya",
+       "t": "Kanıt lazım. Önce Gümbet'te tur at, işgali kayda geçir. Sonra konuşuruz.",
+       "c": [
+        {
+         "t": "\"Necdet'i tanıyorum amirim, ilkokuldan.\"",
+         "fx": {
+          "flag": "salih_necdet_tanir"
+         },
+         "r": "Tanıyorsan daha zor. Ya da daha kolay. Göreceğiz."
+        },
+        {
+         "t": "\"Kanıtı bulurum amirim.\"",
+         "fx": {
+          "amir": 1
+         },
+         "r": "Güzel. Kanıt bul, şezlong bulma. Şezlong zaten her yerde."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "patrol",
+     "id": 1063,
+     "count": 6,
+     "obj": "Gümbet Plajı'nda 6 şezlong/şemsiye işgaline müdahale et"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Gümbet'te ilk kayıtlar tutuldu. Şezlonglarda aynı damga var: 'Ş.S.'"
+    }
+   ]
+  },
+  {
+   "id": "c3m02",
+   "bolum": 3,
+   "title": "Otogarda Karşılama",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 1012,
+     "obj": "Bodrum Otogarı'na git: İstanbul'dan misafir geliyor"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Emre",
+       "t": "Salih! 12 saat otobüs, 3 mola, 1 kavga. Kavgayı ben çözdüm, mesleki refleks.",
+       "flag": "bodrum_emre"
+      },
+      {
+       "s": "Ahmet",
+       "t": "Salih! Terliklerimle geldim. Mavi. Otobüste biri çaldı, sonra geri verdi, numarası uymamış.",
+       "flag": "bodrum_ahmet"
+      },
+      {
+       "s": "Ahmet",
+       "t": "Salih! Emre gelemedi, gece vardiyası. Ben geldim. Terlik aldım, mavi.",
+       "noflag": "bodrum_emre"
+      },
+      {
+       "s": "Salih",
+       "t": "Hoş geldin! Mavi Kapı Pansiyon'da kalacaksın. Ev sahibi sabah 7'de uyandırır, kahvaltı 9'da biter, arada hayat."
+      },
+      {
+       "s": "Salih",
+       "t": "Şezlong meselesi ciddi. Necdet diye biri var. 'Şezlong Sultan' kulübü onun. Plajları parsellemiş.",
+       "c": [
+        {
+         "t": "\"Birlikte araştıralım.\"",
+         "fx": {
+          "vicdan": 1
+         },
+         "r": "Misafir: 'Tatil mi bu iş mi?' Salih: 'Bodrum'da ikisi aynı şey.'"
+        },
+        {
+         "t": "\"Sen tatil yap, ben hallederim.\"",
+         "fx": {
+          "amir": 1
+         },
+         "r": "Misafir: 'Tamam ama yanlışlıkla tatil yapacağım, haberin olsun.'"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Misafir yerleşti. Telefonda Dedikodu'ya bak."
+    },
+    {
+     "type": "msg",
+     "id": "c3_pansiyon"
+    }
+   ]
+  },
+  {
+   "id": "c3m03",
+   "bolum": 3,
+   "title": "Salı Pazarı",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 1040,
+     "obj": "Bodrum Salı Pazarı'na git (otogar yanında)"
+    },
+    {
+     "type": "pazar",
+     "id": 1040,
+     "count": 3,
+     "obj": "Salı Pazarı'nda 3 tezgâh denetle"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Mandalinacı Hüsnü",
+       "t": "Salih, sen iyi adamsın, söyleyeyim: Necdet pazardan bile şezlong kirası topluyor. Tezgâhın gölgesi şezlongsa diyor, para ver diyor."
+      },
+      {
+       "s": "Salih",
+       "t": "Gölge kirası... Bunu da duydum ya."
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "İpucu: 'gölge kirası'. Necdet'in defteri olmalı."
+    }
+   ]
+  },
+  {
+   "id": "c3m04",
+   "bolum": 3,
+   "title": "Kaptan Cemil'in Turu",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 1057,
+     "obj": "Marina'da kaçak tekne turu satıcısı"
+    },
+    {
+     "type": "event",
+     "id": "v1057"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Kaptan Cemil kaçak tur satıyor ama Necdet'ten de korkuyor. 'Defter kulüpte' dedi."
+    }
+   ]
+  },
+  {
+   "id": "c3m05",
+   "bolum": 3,
+   "title": "Kumbahçe Kumsalı",
+   "steps": [
+    {
+     "type": "patrol",
+     "id": 1064,
+     "count": 7,
+     "obj": "Kumbahçe'de 7 şezlong/masa işgaline müdahale et"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1,
+      "esnaf": -1
+     },
+     "msg": "Kumbahçe'de işgal kayıtları tamam. Necdet'in adamları seni izliyor (güneş gözlüklü iki kişi, ikisi de uyuyor)."
+    }
+   ]
+  },
+  {
+   "id": "c3m06",
+   "bolum": 3,
+   "title": "Barlar Sokağı Gecesi",
+   "steps": [
+    {
+     "type": "time",
+     "after": 22,
+     "obj": "Gece 22:00'yi bekle (Barlar Sokağı uyanıyor)"
+    },
+    {
+     "type": "goto",
+     "id": 1058,
+     "obj": "Barlar Sokağı'na git: gürültü şikâyeti"
+    },
+    {
+     "type": "event",
+     "id": "v1058"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Barmen fısıldadı: 'Necdet'in defteri kulübün kasasında, kasanın şifresi şezlong sayısı.'"
+    }
+   ]
+  },
+  {
+   "id": "c3m07",
+   "bolum": 3,
+   "title": "Şezlong Sultan",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 1055,
+     "obj": "Beach Club Şezlong Sultan'a git: Necdet'le yüzleş"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Necdet",
+       "t": "Salih! İlkokuldan arkadaşım! Gel, şezlong ikram edeyim. Tabii ücreti var. Şaka. Yok. Var.",
+       "flag": "salih_necdet_tanir"
+      },
+      {
+       "s": "Necdet",
+       "t": "Zabıta bey! Hoş geldiniz. Şezlong mu, şemsiye mi, şemsiyeli şezlong mu?",
+       "noflag": "salih_necdet_tanir"
+      },
+      {
+       "s": "Salih",
+       "t": "Necdet. Plajlar halkın. Gölge kirası, kumsal parseli, pazarda şezlong haracı... Hepsi kayıtta."
+      },
+      {
+       "s": "Necdet",
+       "t": "Kayıt mı? Benim de kaydım var. Bak: 'Defter-i Şezlong'. 1.204 şezlong, hepsi numaralı. Ben düzen getirdim!",
+       "c": [
+        {
+         "t": "Defteri tutanakla al, belediyeye teslim et",
+         "fx": {
+          "amir": 3,
+          "esnaf": -2,
+          "flag": "defter_teslim"
+         },
+         "r": "Necdet: 'Defteri al ama şezlonglarımı alma!' Şezlonglar da gitti. Kumsal 40 yıl sonra ilk kez kumu gördü."
+        },
+        {
+         "t": "Necdet'e anlaşma öner: şezlonglar belediyeye kiralansın",
+         "fx": {
+          "vicdan": 2,
+          "esnaf": 1,
+          "flag": "sezlong_kooperatif"
+         },
+         "r": "Necdet düşündü. 'Belediye benden kiralasın?' Hayır. 'Ben belediyeden?' Evet. Ağladı. Kabul etti. Şezlong Kooperatifi kuruldu."
+        },
+        {
+         "t": "Necdet'i bir şezlonga oturt, konuş",
+         "fx": {
+          "vicdan": 1,
+          "flag": "necdet_itiraf"
+         },
+         "r": "Necdet şezlonga oturunca yumuşadı: 'Ben de bir zamanlar plajda yer bulamayan çocuktum Salih.' İkiniz de denize baktınız. Sonra tutanak."
+        }
+       ]
+      },
+      {
+       "s": "Salih",
+       "t": "Plajlar yine halkın. Bir de yanımda misafir var, ona da şezlong lazım, ücretsiz olanından."
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "c3_final"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Bölüm 3 prototip sonu. Bölüm 4 (Antalya ya da Adana) sırada."
+    }
+   ]
+  },
+  {
+   "id": "c4m01",
+   "bolum": 4,
+   "title": "Sezon",
+   "steps": [
+    {
+     "type": "chapter",
+     "bolum": 4
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Elif",
+       "t": "Ben Elif. Salih'in kız kardeşi. Antalya zabıtası. Abim şezlong mafyasını çökertti, gazeteler yazdı. Ben de buradayım: 42 derece, 4. kat, asansör yok."
+      },
+      {
+       "s": "Elif",
+       "t": "Antalya'da iki mevsim var: sezon ve sezon öncesi hazırlık. Şu an ikisi birden."
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "c4_salih"
+    },
+    {
+     "type": "goto",
+     "id": 2011,
+     "obj": "Antalya Zabıta Amirliği'ne git (Kalekapısı)"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Amir Kenan",
+       "t": "Elif, hoş geldin. Klima 16 derecede, kimse dokunmasın. Bu sezonun gündemi: kaçak şezlong, tur satıcısı, sıcak. Bir de halıcılar."
+      },
+      {
+       "s": "Amir Kenan",
+       "t": "Konyaaltı'ndan başla. Ağabeyin Bodrum'da kahraman oldu diye burada kimse sana şezlong bırakmaz.",
+       "c": [
+        {
+         "t": "\"Ben abimin gölgesinde değilim amirim.\"",
+         "fx": {
+          "amir": 1,
+          "vicdan": 1
+         },
+         "r": "Güzel. Zaten burada gölge yok. Her yer güneş."
+        },
+        {
+         "t": "\"Abimden taktik aldım amirim: önce şezlonga otur, sonra konuş.\"",
+         "fx": {
+          "esnaf": 1
+         },
+         "r": "Şezlonga oturma. Kirası var. Şaka. Yok. Var."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "patrol",
+     "id": 2051,
+     "count": 7,
+     "obj": "Konyaaltı'nda 7 kaçak şezlong/şemsiyeye müdahale et"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Konyaaltı turu bitti. Çakıl ayakkabına girdi, hâlâ orada."
+    }
+   ]
+  },
+  {
+   "id": "c4m02",
+   "bolum": 4,
+   "title": "Yün Hırkalı Teyze",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 2055,
+     "obj": "Kalekapısı'nda sıcaktan bayılmak üzere bir teyze var"
+    },
+    {
+     "type": "event",
+     "id": "v2055"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Teyze iyi. Hırka da iyi. Sen terlisin."
+    }
+   ]
+  },
+  {
+   "id": "c4m03",
+   "bolum": 4,
+   "title": "Kaleiçi'nde Halı",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 2045,
+     "obj": "Kaleiçi'nde halıcı şikâyeti: turistler 3 saattir dükkândan çıkamıyor"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Halıcı Mustafa",
+       "t": "Zabıta hanım! Hoş geldiniz! Çay? Elma çayı? Sadece bakın, almayın. Bu halı 200 yıllık. Bu da. Bu... dün geldi ama ruhu eski."
+      },
+      {
+       "s": "Turist Klaus",
+       "t": "Help. We came for 5 minutes. It was Tuesday."
+      },
+      {
+       "s": "Elif",
+       "t": "...",
+       "c": [
+        {
+         "t": "Turistleri çıkar, fiyat etiketlerini kontrol et",
+         "fx": {
+          "amir": 2,
+          "esnaf": -1
+         },
+         "r": "Etiket yok. Mustafa: 'Fiyat sohbete göre değişir.' Tutanak da sohbete göre yazıldı."
+        },
+        {
+         "t": "Mustafa'yla konuş: 'Bakmak serbest, tutmak yasak'",
+         "fx": {
+          "esnaf": 1,
+          "vicdan": 1
+         },
+         "r": "Mustafa güldü: 'Tamam ama bir çay içsinler.' Turistler çayla birlikte çıktı. Klaus halı almadı. Sadece küçük bir tane."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "patrol",
+     "id": 2052,
+     "count": 6,
+     "obj": "Kaleiçi'nde 6 tabela/tezgâh işgaline müdahale et"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Kaleiçi nefes aldı. Taş sokaklar 'teşekkürler' dedi (ses yankısı)."
+    }
+   ]
+  },
+  {
+   "id": "c4m04",
+   "bolum": 4,
+   "title": "Cuma Pazarı",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 2040,
+     "obj": "Kepez Cuma Pazarı'na git"
+    },
+    {
+     "type": "pazar",
+     "id": 2040,
+     "count": 3,
+     "obj": "Cuma Pazarı'nda 3 tezgâh denetle"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Pazar denetimi tamam. Yerli muzun kısa olması suç değil, tartının uzun olması suç."
+    }
+   ]
+  },
+  {
+   "id": "c4m05",
+   "bolum": 4,
+   "title": "Düden'de Selfie",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 2054,
+     "obj": "Lara'da Düden Şelalesi: falez kenarında selfie kalabalığı"
+    },
+    {
+     "type": "event",
+     "id": "v2054"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Kimse düşmedi. Bir selfie çubuğu şehit oldu."
+    }
+   ]
+  },
+  {
+   "id": "c4m06",
+   "bolum": 4,
+   "title": "Animatör",
+   "steps": [
+    {
+     "type": "time",
+     "after": 22,
+     "obj": "Gece 22:00'yi bekle (Lara'da otel gürültüsü)"
+    },
+    {
+     "type": "goto",
+     "id": 2056,
+     "obj": "Lara otel şeridine git: animatör gürültüsü"
+    },
+    {
+     "type": "event",
+     "id": "v2056"
+    },
+    {
+     "type": "patrol",
+     "id": 2053,
+     "count": 6,
+     "obj": "Lara'da kamu plajına taşan 6 otel şezlong/şemsiyesine müdahale et"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Lara'da kamu plajı halka döndü. Animatör 'Su topu yarın!' dedi, herkes rahatladı."
+    }
+   ]
+  },
+  {
+   "id": "c4m07",
+   "bolum": 4,
+   "title": "Anneannede Akşam Yemeği",
+   "steps": [
+    {
+     "type": "msg",
+     "id": "c4_anneanne"
+    },
+    {
+     "type": "goto",
+     "id": 2027,
+     "obj": "Anneanne Fatma'nın evine git (Kepez): aile yemeği"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Anneanne Fatma",
+       "t": "Elif! Kızım zayıflamışsın. Salih de geldi, o da zayıflamış. Bodrum'da şezlongla mı besleniyordu?"
+      },
+      {
+       "s": "Salih",
+       "t": "Anneanne, şezlongu yemedim, kapattım. Fark var."
+      },
+      {
+       "s": "Ahmet (görüntülü arama)",
+       "t": "Selam Antalya! Ben İstanbul'dan. Nurten Hanım da burada, kombiyi gösteriyor.",
+       "flag": "bodrum_ahmet"
+      },
+      {
+       "s": "Emre (görüntülü arama)",
+       "t": "Selam aile! Beyoğlu'ndan gece 3 selamları. Kokoreç de selam söylüyor.",
+       "flag": "bodrum_emre"
+      },
+      {
+       "s": "Anneanne Fatma",
+       "t": "Adana'daki kuzeniniz Yusuf aradı. Belediyede zabıta olmuş, kebapçılar onu çok seviyormuş. Fazla seviyormuş. Bir sorun varmış."
+      },
+      {
+       "s": "Elif",
+       "t": "Ne sorunu anneanne?"
+      },
+      {
+       "s": "Anneanne Fatma",
+       "t": "'Acı' dedi. Ne acısı bilmiyorum. Biber mi, hayat mı? Biri gitsin bakalım.",
+       "c": [
+        {
+         "t": "\"Ben giderim, sezon bitince.\" (Elif)",
+         "fx": {
+          "flag": "adana_elif"
+         },
+         "r": "Anneanne: 'Kebap ye, zayıflama.' Salih: 'Ben de gelirim.' Anneanne: 'Sen dur, sen şezlongdan yeni çıktın.'"
+        },
+        {
+         "t": "\"Salih gitsin, ben sezonu bırakamam.\"",
+         "fx": {
+          "flag": "adana_salih"
+         },
+         "r": "Salih: 'Kebap mı dediniz? Gidiyorum.' Anneanne bir kap dolma paketledi: 'Yolda acıkırsın.'"
+        }
+       ]
+      },
+      {
+       "s": "Anneanne Fatma",
+       "t": "Hadi sofraya. Piyaz Antalya usulü: tahinli. Bir de dolma. Bir de börek. Hayır demek yok."
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "vicdan": 2
+     },
+     "energy": 100,
+     "msg": "Bölüm 4 prototip sonu. Bölüm 5: Adana (kuzen Yusuf, 'Acı') yakında."
+    }
+   ]
+  },
+  {
+   "id": "c5m01",
+   "bolum": 5,
+   "title": "Acı",
+   "steps": [
+    {
+     "type": "chapter",
+     "bolum": 5
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Yusuf",
+       "t": "Ben Yusuf. Elif'le Salih'in kuzeni. Adana zabıtasıyım. Burada sabah 7'de ciğer yenir, öğlen kebap, akşam yine kebap. Arada şalgam."
+      },
+      {
+       "s": "Yusuf",
+       "t": "Bir sorunumuz var: 'Acı Ligi'. Kebapçılar en acı sosu yapmak için yarışıyor. Mahalle ağlıyor. Gerçekten ağlıyor."
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "c5_gelis"
+    },
+    {
+     "type": "goto",
+     "id": 3023,
+     "obj": "Ciğerci Hacı'nın Yeğeni'nde sabah ciğeri (Kazancılar)"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Ciğerci Hacı'nın Yeğeni",
+       "t": "Yusuf! Ciğer hazır. Acı mı? Bizde acı yok. Yani var ama 'Acı Ligi' değil. O deli işi."
+      },
+      {
+       "s": "Yusuf",
+       "t": "Kim başlattı bu ligi?"
+      },
+      {
+       "s": "Ciğerci Hacı'nın Yeğeni",
+       "t": "Kebapçı Mahmut'un Oğlu ile Halil Usta. 20 yıllık rekabet. Şimdi biber savaşına döndü. Turistler 'help' diye bağırıyor.",
+       "c": [
+        {
+         "t": "Bir porsiyon ciğer ye (150 ₺)",
+         "fx": {
+          "para": -150,
+          "esnaf": 1
+         },
+         "r": "Ciğer harikaydı. Günün en sakin anı buydu."
+        },
+        {
+         "t": "\"Sonra yerim, iş var.\"",
+         "fx": {
+          "amir": 1
+         },
+         "r": "Hacı'nın yeğeni darıldı: 'Adana'da sonra diye bir şey yok.'"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "goto",
+     "id": 3008,
+     "obj": "Adana Zabıta Amirliği'ne git"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Amir Selma",
+       "t": "Yusuf. Acı Ligi kontrolden çıktı. Hastane 'acı vakası' için ayrı masa açtı. Bu bir halk sağlığı meselesi değil ama komşuluk meselesi."
+      },
+      {
+       "s": "Amir Selma",
+       "t": "Önce Kazancılar'da tur at. Masalar, kazanlar, biber kasaları... Hepsi yolda.",
+       "c": [
+        {
+         "t": "\"Acı sosa etiket zorunluluğu getirelim amirim.\"",
+         "fx": {
+          "amir": 2,
+          "flag": "aci_etiket"
+         },
+         "r": "Etiket mi? 'Şalgam birimi' ile mi ölçeceğiz? ...Aslında güzel fikir."
+        },
+        {
+         "t": "\"Önce iki ustayı barıştırayım.\"",
+         "fx": {
+          "vicdan": 1
+         },
+         "r": "20 yıllık küslük. Bol şans. Yanına su al."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "patrol",
+     "id": 3051,
+     "count": 6,
+     "obj": "Kazancılar'da 6 tezgâh/kasa işgaline müdahale et"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Kazancılar turu bitti. Bakırcı Rıza çekiçle alkışladı (gürültülü)."
+    }
+   ]
+  },
+  {
+   "id": "c5m02",
+   "bolum": 5,
+   "title": "Kuzen Geldi",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 3013,
+     "obj": "Adana Otogarı'na git: misafir kuzen geliyor"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Elif",
+       "t": "Yusuf! Antalya'dan 10 saat Toros. 214 viraj. Şimdi kebap mı? Kebap.",
+       "flag": "adana_elif"
+      },
+      {
+       "s": "Salih",
+       "t": "Yusuf! Bodrum'dan şezlong yok, Adana'da kebap var mı diye geldim. Var mı? Var.",
+       "flag": "adana_salih"
+      },
+      {
+       "s": "Salih",
+       "t": "Yusuf! Elif sezonu bırakamadı, ben geldim. Dolma da getirdim, anneanneden.",
+       "noflag": "adana_elif"
+      },
+      {
+       "s": "Yusuf",
+       "t": "Hoş geldin! Seyhan Misafirhanesi'nde kalacaksın. Klimanın kumandası kayıp, ama klima açık. 2019'dan beri."
+      },
+      {
+       "s": "Yusuf",
+       "t": "Acı Ligi'nin finali festivalde. İki usta jüri istiyor. Jüri... ben olacakmışım."
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "c5_misafir"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Misafir yerleşti. Gözyaşı vakaları sürüyor."
+    }
+   ]
+  },
+  {
+   "id": "c5m03",
+   "bolum": 5,
+   "title": "Duman",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 3046,
+     "obj": "Kebap sokağında duman şikâyeti"
+    },
+    {
+     "type": "event",
+     "id": "v3046"
+    },
+    {
+     "type": "patrol",
+     "id": 3052,
+     "count": 6,
+     "obj": "Kebap sokağında yola taşan 6 masa/tabelaya müdahale et"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Duman azaldı. 4. kattaki teyze camı açtı, hâlâ ağlıyor ama mutluluktan."
+    }
+   ]
+  },
+  {
+   "id": "c5m04",
+   "bolum": 5,
+   "title": "Biber Pazarı",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 3034,
+     "obj": "Adana Salı Pazarı'na git"
+    },
+    {
+     "type": "pazar",
+     "id": 3034,
+     "count": 3,
+     "obj": "Salı Pazarı'nda 3 tezgâh denetle (dikkat: 'az acı' etiketleri)"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Pazarda 'az acı' etiketinin anlamı resmen tartışmaya açıldı."
+    }
+   ]
+  },
+  {
+   "id": "c5m05",
+   "bolum": 5,
+   "title": "Gözyaşı",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 3047,
+     "obj": "Kazancılar'da gözyaşı vakası: turistler ağlıyor"
+    },
+    {
+     "type": "event",
+     "id": "v3047"
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Turistler kurtuldu. Biri 'en iyi tatilim' dedi, ağlayarak."
+    }
+   ]
+  },
+  {
+   "id": "c5m06",
+   "bolum": 5,
+   "title": "Acı Ligi Finali",
+   "steps": [
+    {
+     "type": "time",
+     "after": 19,
+     "obj": "Akşam 19:00'u bekle: festival başlıyor"
+    },
+    {
+     "type": "goto",
+     "id": 3043,
+     "obj": "Merkez Park'taki Lezzet Festivali Alanı'na git"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Sunucu",
+       "t": "Ve karşınızda... ACI LİGİ FİNALİ! Kırmızı köşede Kebapçı Mahmut'un Oğlu! Mavi köşede Halil Usta! Jüri: Zabıta Yusuf!"
+      },
+      {
+       "s": "Kebapçı Mahmut'un Oğlu",
+       "t": "Benim sosum 9 şalgam birimi. Babam 7'de bırakmıştı. Ben devam ettim."
+      },
+      {
+       "s": "Halil Usta",
+       "t": "Benimki 11. Ama içinde nar ekşisi var, kalbe iyi gelir."
+      },
+      {
+       "s": "Yusuf",
+       "t": "İkisini de tattım. Kulaklarımdan buhar çıkıyor. Karar vermem lazım.",
+       "c": [
+        {
+         "t": "Beraberlik ilan et: 'Acının kazananı olmaz'",
+         "fx": {
+          "vicdan": 3,
+          "esnaf": 2,
+          "flag": "aci_barisi"
+         },
+         "r": "İki usta 20 yıl sonra ilk kez el sıkıştı. Sonra sarıldılar. Sonra ikisi de ağladı (sos yüzünden)."
+        },
+        {
+         "t": "Acı sos etiketini zorunlu kıl, ligi 'ılımlı' yap",
+         "fx": {
+          "amir": 3,
+          "flag": "aci_etiket_yasa"
+         },
+         "r": "Belediye 'Şalgam Birimi' etiketini kabul etti. Turistler artık bilerek ağlıyor."
+        },
+        {
+         "t": "Halil Usta kazandı (nar ekşisi farkı)",
+         "fx": {
+          "esnaf": -1,
+          "vicdan": -1,
+          "flag": "halil_kazandi"
+         },
+         "r": "Mahmut'un oğlu 'rövanş' dedi. Gelecek yıl 13 şalgam birimi. Hastane şimdiden hazırlanıyor."
+        }
+       ]
+      },
+      {
+       "s": "Yusuf",
+       "t": "Telefon titredi. İstanbul'dan Ahmet: 'Düğün davetiyesi geliyor, herkes gelecek, hayır demek yok.'"
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "c5_davetiye"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "amir": 1
+     },
+     "msg": "Bölüm 5 bitti. Final: İstanbul'da düğün!"
+    }
+   ]
+  },
+  {
+   "id": "c6m01",
+   "bolum": 6,
+   "title": "Davetiye",
+   "steps": [
+    {
+     "type": "chapter",
+     "bolum": 6
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Ahmet",
+       "t": "Ben Ahmet. Hatırladınız mı? Sandalye toplayan zabıta. Viral olan. Saadet Teyze'nin 'komşunun kızı' dediği Zeynep var ya, nüfus müdürlüğünden..."
+      },
+      {
+       "s": "Ahmet",
+       "t": "Evleniyoruz. Saadet Teyze 'ben demiştim' dedi. 47 kişiye."
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "c6_davet"
+    },
+    {
+     "type": "goto",
+     "id": 23,
+     "obj": "Sirkeci Garı'na git: aile ve dostlar geliyor"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Salih",
+       "t": "Ahmet! Bodrum'dan geldim. Şezlong getirmedim, söz."
+      },
+      {
+       "s": "Elif",
+       "t": "Antalya'dan portakal getirdim. 3 kasa. Taşıyan Salih."
+      },
+      {
+       "s": "Yusuf",
+       "t": "Adana'dan pul biber, şalgam ve... Acı Ligi'nin iki ustası. Düğünde kebap yapacaklar. Barıştılar, o yüzden tehlikeli değil.",
+       "flag": "aci_barisi"
+      },
+      {
+       "s": "Yusuf",
+       "t": "Adana'dan pul biber ve şalgam. Bir de Halil Usta'nın sosu. Jüri olmadığım için tatmayacağım.",
+       "noflag": "aci_barisi"
+      },
+      {
+       "s": "Emre",
+       "t": "Ben de Beyoğlu'ndan geldim, yürüyerek. Galata Köprüsü'nden. Gece kuşu gündüz yürüdü, tarihe geçsin."
+      },
+      {
+       "s": "Ahmet",
+       "t": "Hepiniz buradasınız. Ağlayacağım. Yusuf'un şalgamı yüzünden değil."
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "vicdan": 2
+     },
+     "msg": "Herkes toplandı. Sırada düğün hazırlıkları."
+    }
+   ]
+  },
+  {
+   "id": "c6m02",
+   "bolum": 6,
+   "title": "Düğün Şekeri",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 318,
+     "obj": "Eminönü Esnaf Çarşısı'nda düğün alışverişi"
+    },
+    {
+     "type": "pazar",
+     "id": 318,
+     "count": 2,
+     "obj": "Alışveriş yaparken refleksle 2 tezgâhı denetle (evet, kendi düğününde)"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "esnaf": 2
+     },
+     "msg": "Esnaf seni tanıdı: 'Sandalye zabıtası evleniyor!' Lokumcu 2 kutu hediye etti."
+    }
+   ]
+  },
+  {
+   "id": "c6m03",
+   "bolum": 6,
+   "title": "Bekârlığa Veda",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 1,
+     "obj": "Köfteci Yavuz'da bekârlığa veda yemeği"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Köfteci Yavuz",
+       "t": "Ahmet! Bu akşam her şey benden. Masalar sokağa taşacak. Bu akşam sen zabıta değilsin, damatsın."
+      },
+      {
+       "s": "Amir Rıza",
+       "t": "Damat da olsa zabıta zabıtadır. Ama bu akşam görmezden geliyorum. Bir kereliğine. Kayda geçmesin."
+      },
+      {
+       "s": "Nurten Hanım",
+       "t": "Ahmet, düğün hediyesi: kombiyi yeniledim. Yeni kombi ağlamıyor. Sadece biraz iç çekiyor."
+      },
+      {
+       "s": "Necdet",
+       "t": "Bodrum'dan geldim. Şezlong Kooperatifi adına hediye: bir şezlong. Yasal. Faturalı.",
+       "flag": "sezlong_kooperatif"
+      },
+      {
+       "s": "Klaus",
+       "t": "Hallo! I am also here! I don't know why. I am everywhere.",
+       "flag": "klaus_selfie"
+      },
+      {
+       "s": "Ahmet",
+       "t": "Bu sofrada herkes var. Fatih, Beyoğlu, Bodrum, Antalya, Adana... Bir masaya sığdı. Masa sokağa taştı tabii.",
+       "c": [
+        {
+         "t": "Kadeh kaldır: 'Kaldırımlar halkındır, sofralar dostlarındır!'",
+         "fx": {
+          "vicdan": 3
+         },
+         "r": "Herkes kadeh kaldırdı. Çay kadehi. Bir de şalgam."
+        },
+        {
+         "t": "Amir Rıza'ya taşan masayı göster",
+         "fx": {
+          "amir": 2
+         },
+         "r": "Amir Rıza baktı, gülümsedi, arkasını döndü. 'Görmedim' dedi. Tarihi an."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Bekârlığa veda bitti. Yarın düğün."
+    }
+   ]
+  },
+  {
+   "id": "c6m04",
+   "bolum": 6,
+   "title": "Sokak Düğünü",
+   "steps": [
+    {
+     "type": "goto",
+     "id": 91,
+     "obj": "Balat'ta Saadet Teyze'nin sokağında düğün"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Saadet Teyze",
+       "t": "Sokak düğünü! Masalar kuruldu, sandalyeler dizildi, davul geldi. Sandalyeler biraz... sokağa taştı."
+      },
+      {
+       "s": "Ahmet",
+       "t": "Biraz mı? Sokak yok, sandalye var. Ambulans geçemez bu halde. Damat da olsam... ben zabıtayım."
+      },
+      {
+       "s": "Zeynep",
+       "t": "Ahmet. Kendi düğününde sandalye mi toplayacaksın? ...Tamam. Ben de yardım ederim. Nüfus müdürlüğünde dosya dizmek gibi."
+      }
+     ]
+    },
+    {
+     "type": "patrol",
+     "id": 91,
+     "count": 5,
+     "obj": "Kendi düğününde sokağı açık tut: 5 sandalye/masayı düzenle (ambulans yolu)"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Amir Nermin (Beyoğlu)",
+       "t": "Emre söyledi, geldim. Damat sandalye topluyor. Bunu Beyoğlu'da anlatacağım, 10 yıl."
+      },
+      {
+       "s": "Amir Hülya (Bodrum)",
+       "t": "Bodrum'dan geldim. Salih'in öğretmeniyim sayılır. Bu sokak düğünü şezlongsuz, tebrikler."
+      },
+      {
+       "s": "Amir Kenan (Antalya)",
+       "t": "Elif'i kutlamaya geldim, düğün varmış. Klima var mı? Yok. Tamam, ben dayanırım."
+      },
+      {
+       "s": "Amir Selma (Adana)",
+       "t": "Yusuf getirdi. Kebap ustaları ocağı kurdu. Duman şikâyeti gelmez değil mi? ...Ben şikâyet etmem, ben yerim."
+      },
+      {
+       "s": "Saadet Teyze",
+       "t": "Ve şimdi gelin ile damat! Davul! Zurna! Halay!"
+      },
+      {
+       "s": "Ahmet",
+       "t": "Zeynep, evlenir misin benimle? ...Yani evleniyoruz zaten. Ama bir de sormak istedim.",
+       "c": [
+        {
+         "t": "Halaya kalk",
+         "fx": {
+          "vicdan": 2,
+          "esnaf": 2
+         },
+         "r": "Halay Balat'ın üç sokağını dolaştı. Sandalyeler yerinde kaldı. Kimse düşmedi. Bir martı katıldı."
+        },
+        {
+         "t": "Zeynep'le ilk dans",
+         "fx": {
+          "vicdan": 3
+         },
+         "r": "Davul durdu, keman çaldı. Bütün sokak sustu. Sonra Yusuf hıçkırdı: 'Şalgamdan değil.'"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "reward",
+     "fx": {},
+     "msg": "Düğün bitti. Sokak açık, gönüller dolu."
+    }
+   ]
+  },
+  {
+   "id": "c6m05",
+   "bolum": 6,
+   "title": "Son",
+   "steps": [
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "s": "Anlatıcı",
+       "t": "Ahmet sabah işe gitti. Eminönü'nde bir simitçi tezgâhını iskelenin ağzına kurmuştu."
+      },
+      {
+       "s": "Ahmet",
+       "t": "Hayri abi... Bir metre sağa."
+      },
+      {
+       "s": "Simitçi Hayri",
+       "t": "Hayırlı olsun damat bey! Bir metre mi? Sana yarım metre, hediye."
+      },
+      {
+       "s": "Anlatıcı",
+       "t": "Kaldırımlar halkındır. Sandalyeler esnafındır. Sorun zabıtanındır. Hikâye ise hepimizin."
+      },
+      {
+       "s": "ZABITA SİMÜLATÖRÜ",
+       "t": "SON\n\nYazan: (senin replik ve fikirlerin)\nKod ve harita: Claude ile birlikte\nTeşekkürler: martılar, kombi, Klaus\n\nOyun devam ediyor: şehirler arası yolculuk açık, devriye bitmez."
+      }
+     ]
+    },
+    {
+     "type": "msg",
+     "id": "c6_son"
+    },
+    {
+     "type": "reward",
+     "fx": {
+      "vicdan": 5
+     },
+     "msg": "TEBRİKLER! Hikâye bitti. Serbest dolaşım açık: devriye, pazar, yolculuk."
+    }
+   ]
+  }
+ ],
+ "chapters": {
+  "1": {
+   "ad": "Sicilin Başı",
+   "kahraman": "Ahmet",
+   "sprite": "zabita",
+   "home": 328,
+   "para": 6400,
+   "borc": 18750,
+   "kira": 22000,
+   "saat": 8
+  },
+  "2": {
+   "ad": "Gece Kuşu",
+   "kahraman": "Emre",
+   "sprite": "emre",
+   "home": 184,
+   "para": 3200,
+   "borc": 41000,
+   "kira": 26000,
+   "saat": 20
+  },
+  "3": {
+   "ad": "Şezlong Mafyası",
+   "kahraman": "Salih",
+   "sprite": "salih",
+   "bolge": "bodrum",
+   "home": 1022,
+   "para": 5100,
+   "borc": 12400,
+   "kira": 17500,
+   "saat": 9
+  },
+  "4": {
+   "ad": "Sezon",
+   "kahraman": "Elif",
+   "sprite": "elif",
+   "bolge": "antalya",
+   "home": 2026,
+   "para": 4800,
+   "borc": 22600,
+   "kira": 19000,
+   "saat": 8
+  },
+  "5": {
+   "ad": "Acı",
+   "kahraman": "Yusuf",
+   "sprite": "yusuf",
+   "bolge": "adana",
+   "home": 3019,
+   "para": 5600,
+   "borc": 15800,
+   "kira": 14500,
+   "saat": 7
+  },
+  "6": {
+   "ad": "Düğün (Final)",
+   "kahraman": "Ahmet",
+   "sprite": "zabita",
+   "bolge": "istanbul",
+   "home": 328,
+   "para": 9800,
+   "borc": 9000,
+   "kira": 22000,
+   "saat": 9
+  }
+ }
+}

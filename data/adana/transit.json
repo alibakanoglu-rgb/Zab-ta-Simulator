@@ -1,0 +1,30 @@
+{
+ "_not": "Adana hatları.",
+ "lines": [
+  {
+   "n": "Dolmuş Batı–Doğu (Taşköprü üstü değil, Seyhan Köprüsü)",
+   "dk": 7,
+   "ucret": 35,
+   "stops": [
+    3013,
+    3014,
+    3015,
+    3012
+   ]
+  },
+  {
+   "n": "Adana Metrosu",
+   "dk": 4,
+   "ucret": 30,
+   "stops": [
+    3016,
+    3014
+   ]
+  }
+ ],
+ "anlar": [
+  "Dolmuşta klima yoktu ama şoför 'pencere klima' dedi.",
+  "Dolmuştaki teyze herkese limonlu kolonya dağıttı. Dolmuş limon kokusuna boğuldu.",
+  "Metro serindi. Bir durak fazla gittin, değdi."
+ ]
+}

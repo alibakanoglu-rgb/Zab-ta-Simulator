@@ -1,0 +1,723 @@
+extends Node3D
+# 3D sunum katmanı. Oyunun mantığı main.gd'de 2D "piksel" koordinatlarında çalışır (görevler, çarpışma, mekânlar).
+# Bu düğüm o durumu okuyup 3D çizer: şehir, oyuncu, araç, yaya, trafik, devriye eşyası, tabela, balon, ışın, gökyüzü.
+# Ölçek: 8 piksel = 1 metre (1 karo = 48 px = 6 m).
+
+const Cats = preload("res://cats.gd")
+const Veh = preload("res://world/vehicles.gd")
+const PeopleMesh = preload("res://world3d/people_mesh.gd")
+const VM = preload("res://world3d/vehicle_mesh.gd")
+const PM = preload("res://world3d/props_mesh.gd")
+const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur"]
+const PX_PER_M: float = 8.0
+const WATER_Y: float = -0.7
+const CULL_M: float = 170.0
+const SHIRTS: Array = [Color(0.85, 0.3, 0.2), Color(0.2, 0.45, 0.8), Color(0.2, 0.6, 0.35), Color(0.85, 0.3, 0.45),
+	Color(0.92, 0.92, 0.9), Color(0.25, 0.25, 0.27), Color(0.55, 0.35, 0.8), Color(0.9, 0.75, 0.2)]
+const CAR_COLORS: Array = [Color(0.95, 0.8, 0.15), Color(0.93, 0.93, 0.93), Color(0.75, 0.18, 0.16), Color(0.2, 0.36, 0.68),
+	Color(0.13, 0.13, 0.15), Color(0.6, 0.6, 0.62)]
+const ITEM_SIZES: Array = [Vector3(0.5, 0.9, 0.5), Vector3(0.9, 0.75, 0.9), Vector3(1.8, 1.0, 0.9), Vector3(0.6, 0.45, 0.45),
+	Vector3(0.6, 1.0, 0.12), Vector3(0.7, 0.35, 1.9), Vector3(2.0, 0.15, 2.0)]
+const HEROES: Dictionary = {
+	"zabita": [Color(0.11, 0.16, 0.31), true, Color(0.16, 0.11, 0.08)],
+	"emre": [Color(0.15, 0.21, 0.38), false, Color(0.07, 0.05, 0.05)],
+	"salih": [Color(0.47, 0.67, 0.84), true, Color(0.16, 0.11, 0.08)],
+	"elif": [Color(0.43, 0.63, 0.80), true, Color(0.43, 0.24, 0.12)],
+	"yusuf": [Color(0.13, 0.24, 0.27), true, Color(0.16, 0.11, 0.08)]}
+
+const SIGN_FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+var landmarks: Node3D
+var main                      # main.gd (2D mantık)
+var city                      # city3d.gd
+var cam: Camera3D
+var sun: DirectionalLight3D
+var env: Environment
+var sky_mat: ProceduralSkyMaterial
+var yaw: float = 0.0
+var pitch: float = 0.55
+var player_root: Node3D
+var scooter: Node3D
+var body_mat: ShaderMaterial
+var _walk_phase: float = 0.0
+var _swing: float = 0.0
+var player_body: Node3D          # yürürken sallanan gövde (gerçek model)
+const MODEL_SCALE: float = 1.8 / 1.15
+var _hero: String = ""
+var car_root: Node3D
+var car_light: MeshInstance3D
+var car_beam: SpotLight3D
+var night_k: float = 0.0
+var npc_mm: MultiMeshInstance3D
+var _ped_look: Array = []
+var veh_mms: Dictionary = {}        # tür → MultiMeshInstance3D
+var veh_mat: ShaderMaterial
+var _veh_kind: Array = []          # araç indeksi → [tür, gövde rengi]
+var _veh_slots: Dictionary = {}    # tür → [araç indeksleri]
+var item_mms: Array = []           # devriye eşyası ikon sırasıyla
+var _item_slots: Array = []        # ikon → [eşya indeksleri]
+var _item_count: int = -1
+var signs: Array = []
+var bubble_labels: Array = []
+var beam: MeshInstance3D
+var ihbar_beam: MeshInstance3D
+var rain: CPUParticles3D
+var _sign_t: float = 0.0
+var _clock: float = 0.0
+
+
+static func p3(p: Vector2, y: float) -> Vector3:
+	return Vector3(p.x / PX_PER_M, y, p.y / PX_PER_M)
+
+
+# Yön vektöründen (2D piksel uzayı) 3D dönüş açısı: model -Z yönüne bakar.
+static func yaw_of(d: Vector2) -> float:
+	return atan2(-d.x, -d.y)
+
+
+func setup(m) -> void:
+	main = m
+	_build_env()
+	city = preload("res://world3d/city3d.gd").new()
+	add_child(city)
+	landmarks = preload("res://world3d/landmarks.gd").new()
+	add_child(landmarks)
+	landmarks.rebuild()
+	cam = Camera3D.new()
+	cam.fov = 70.0
+	cam.far = 1200.0
+	cam.near = 0.1
+	add_child(cam)
+	cam.make_current()
+	_build_player()
+	_build_vehicle_meshes()
+	_build_car()
+	npc_mm = _make_people_mm()
+	_build_item_meshes()
+	for i in 28:
+		var l: Label3D = Label3D.new()
+		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		l.font_size = 44
+		l.pixel_size = 0.012
+		l.outline_size = 14
+		l.font = SIGN_FONT
+		l.outline_modulate = Color(0, 0, 0, 0.85)
+		l.visible = false
+		add_child(l)
+		signs.append(l)
+	for i in 10:
+		var b: Label3D = Label3D.new()
+		b.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		b.font_size = 40
+		b.pixel_size = 0.011
+		b.outline_size = 16
+		b.font = SIGN_FONT
+		b.modulate = Color(1.0, 0.95, 0.6)
+		b.no_depth_test = true
+		b.visible = false
+		add_child(b)
+		bubble_labels.append(b)
+	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
+	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
+	_build_rain()
+
+
+# ---------- yapı yardımcıları ----------
+func _mat(c: Color) -> StandardMaterial3D:
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = 0.8
+	return m
+
+
+func _capsule(r: float, h: float) -> CapsuleMesh:
+	var cm: CapsuleMesh = CapsuleMesh.new()
+	cm.radius = r
+	cm.height = h
+	return cm
+
+
+func _sphere(r: float) -> SphereMesh:
+	var sm: SphereMesh = SphereMesh.new()
+	sm.radius = r
+	sm.height = r * 2.0
+	return sm
+
+
+func _unit_box() -> BoxMesh:
+	var bm: BoxMesh = BoxMesh.new()
+	bm.size = Vector3.ONE
+	return bm
+
+
+func _part(parent: Node3D, mesh: Mesh, pos: Vector3, c: Color) -> MeshInstance3D:
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.position = pos
+	mi.material_override = _mat(c)
+	parent.add_child(mi)
+	return mi
+
+
+func _box_mesh(s: Vector3) -> BoxMesh:
+	var bm: BoxMesh = BoxMesh.new()
+	bm.size = s
+	return bm
+
+
+func _make_mm(mesh: Mesh, count: int) -> MultiMeshInstance3D:
+	var mm: MultiMesh = MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = mesh
+	mm.instance_count = count
+	var mmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.roughness = 0.8
+	mmi.material_override = m
+	add_child(mmi)
+	return mmi
+
+
+func _build_vehicle_meshes() -> void:
+	veh_mat = ShaderMaterial.new()
+	veh_mat.shader = preload("res://world3d/vehicle.gdshader")
+	var meshes: Dictionary = {"car": VM.sedan(), "classic": VM.sedan(false, true), "taxi": VM.sedan(true),
+		"dolmus": VM.dolmus(), "bus": VM.bus(), "tram": VM.tram(false), "nostalji": VM.tram(true), "vapur": VM.ferry()}
+	for k in VEH_KINDS:
+		var mm: MultiMesh = MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = meshes[k]
+		mm.instance_count = 0
+		var mmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.material_override = veh_mat
+		add_child(mmi)
+		veh_mms[k] = mmi
+
+
+func _build_item_meshes() -> void:
+	for mesh in PM.all():
+		var mm: MultiMesh = MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = mesh
+		var mmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.material_override = veh_mat
+		add_child(mmi)
+		item_mms.append(mmi)
+
+
+# Yayalar: kutulu insan modeli + yürüme shader'ı, kişi başı renk INSTANCE_CUSTOM ile.
+func _make_people_mm() -> MultiMeshInstance3D:
+	var mm: MultiMesh = MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = PeopleMesh.build()
+	mm.instance_count = 0
+	var mmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	var sm: ShaderMaterial = ShaderMaterial.new()
+	sm.shader = preload("res://world3d/people.gdshader")
+	mmi.material_override = sm
+	add_child(mmi)
+	return mmi
+
+
+func _make_beam(c: Color) -> MeshInstance3D:
+	var cm: CylinderMesh = CylinderMesh.new()
+	cm.top_radius = 1.1
+	cm.bottom_radius = 1.1
+	cm.height = 90.0
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.albedo_color = c
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = cm
+	mi.material_override = m
+	mi.visible = false
+	add_child(mi)
+	return mi
+
+
+func _build_env() -> void:
+	var we: WorldEnvironment = WorldEnvironment.new()
+	env = Environment.new()
+	env.background_mode = Environment.BG_SKY
+	var sky: Sky = Sky.new()
+	sky_mat = ProceduralSkyMaterial.new()
+	sky.sky_material = sky_mat
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.8
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.fog_enabled = true
+	env.fog_density = 0.0035
+	env.fog_light_color = Color(0.72, 0.78, 0.86)
+	env.glow_enabled = true
+	we.environment = env
+	add_child(we)
+	sun = DirectionalLight3D.new()
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 140.0
+	add_child(sun)
+
+
+func _build_player() -> void:
+	if player_root:
+		player_root.queue_free()
+	player_root = Node3D.new()
+	player_body = null
+	add_child(player_root)
+	_build_scooter()
+	_hero = Game.hero_sprite
+	var cfg: Array = HEROES.get(_hero, HEROES["zabita"])
+	var uni: Color = cfg[0]
+	# Gerçek 3D model varsa onu kullan (Hunyuan3D'den, art/models/<kahraman>.glb); yoksa basit parçalı model.
+	var model_path: String = "res://art/models/%s.glb" % ("zabita" if _hero == "" else _hero)
+	if not ResourceLoader.exists(model_path):
+		model_path = "res://art/models/zabita.glb"
+	if ResourceLoader.exists(model_path):
+		var ps: PackedScene = load(model_path)
+		var inst: Node3D = ps.instantiate()
+		inst.scale = Vector3.ONE * MODEL_SCALE        # modelin boyu 1.15 birim → 1.8 m
+		inst.rotation.y = PI                          # model +Z'ye bakıyor, oyunda ileri -Z
+		player_body = inst
+		player_root.add_child(inst)
+		_apply_walk_shader(inst)
+		return
+	_part(player_root, _box_mesh(Vector3(0.16, 0.85, 0.2)), Vector3(-0.12, 0.43, 0.0), Color(0.1, 0.1, 0.12))   # bacaklar
+	_part(player_root, _box_mesh(Vector3(0.16, 0.85, 0.2)), Vector3(0.12, 0.43, 0.0), Color(0.1, 0.1, 0.12))
+	_part(player_root, _capsule(0.27, 0.95), Vector3(0.0, 1.22, 0.0), uni)                                       # gövde
+	_part(player_root, _box_mesh(Vector3(0.1, 0.1, 0.03)), Vector3(0.12, 1.4, -0.27), Color(0.95, 0.78, 0.2))   # rozet
+	_part(player_root, _sphere(0.18), Vector3(0.0, 1.82, 0.0), Color(0.88, 0.7, 0.54))                          # baş
+	if bool(cfg[1]):
+		var cap: CylinderMesh = CylinderMesh.new()
+		cap.top_radius = 0.19
+		cap.bottom_radius = 0.2
+		cap.height = 0.12
+		_part(player_root, cap, Vector3(0.0, 1.97, 0.0), uni * 0.7)
+		_part(player_root, _box_mesh(Vector3(0.3, 0.03, 0.14)), Vector3(0.0, 1.93, -0.2), uni * 0.6)              # siper
+	else:
+		_part(player_root, _sphere(0.19), Vector3(0.0, 1.88, 0.03), cfg[2])                                     # saç
+	if _hero == "elif":
+		_part(player_root, _box_mesh(Vector3(0.1, 0.3, 0.1)), Vector3(0.0, 1.72, 0.2), cfg[2])                   # at kuyruğu
+
+
+# Modelin kendi dokularını yürüme shader'ına aktar (bacak/kol köşeleri shader'da sallanır).
+func _apply_walk_shader(root: Node) -> void:
+	body_mat = null
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = node
+		var src: BaseMaterial3D = mi.get_active_material(0) as BaseMaterial3D
+		if src == null:
+			continue
+		var sm: ShaderMaterial = ShaderMaterial.new()
+		sm.shader = preload("res://world3d/body_walk.gdshader")
+		sm.set_shader_parameter("albedo_tex", src.albedo_texture)
+		sm.set_shader_parameter("normal_tex", src.normal_texture)
+		sm.set_shader_parameter("mr_tex", src.roughness_texture)
+		mi.material_override = sm
+		body_mat = sm
+
+
+# Kiralık scooter: deste, gidon, iki tekerlek (Martaş/BinBen yeşili).
+func _build_scooter() -> void:
+	scooter = Node3D.new()
+	player_root.add_child(scooter)
+	var green: Color = Color(0.15, 0.7, 0.4)
+	_part(scooter, _box_mesh(Vector3(0.18, 0.06, 0.95)), Vector3(0.0, 0.14, 0.0), green)
+	_part(scooter, _box_mesh(Vector3(0.05, 1.0, 0.05)), Vector3(0.0, 0.62, -0.44), Color(0.2, 0.2, 0.22))
+	_part(scooter, _box_mesh(Vector3(0.55, 0.04, 0.04)), Vector3(0.0, 1.1, -0.44), Color(0.1, 0.1, 0.1))
+	for z in [-0.42, 0.42]:
+		var w: CylinderMesh = CylinderMesh.new()
+		w.top_radius = 0.11
+		w.bottom_radius = 0.11
+		w.height = 0.06
+		var wm: MeshInstance3D = _part(scooter, w, Vector3(0.0, 0.11, z), Color(0.06, 0.06, 0.06))
+		wm.rotation.z = PI / 2.0
+	scooter.visible = false
+
+
+func _build_car() -> void:
+	car_root = Node3D.new()
+	add_child(car_root)
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = VM.pickup()
+	mi.material_override = veh_mat
+	car_root.add_child(mi)
+	_part(car_root, _box_mesh(Vector3(1.3, 0.12, 0.3)), Vector3(0.0, 1.72, -0.6), Color(0.15, 0.15, 0.17))   # lamba tabanı
+	car_light = _part(car_root, _box_mesh(Vector3(1.2, 0.14, 0.26)), Vector3(0.0, 1.84, -0.6), Color(1.0, 0.5, 0.1))
+	var lm: StandardMaterial3D = car_light.material_override
+	lm.emission_enabled = true
+	car_beam = SpotLight3D.new()
+	car_beam.position = Vector3(0.0, 0.9, -2.5)
+	car_beam.rotation.x = -0.12               # hafif yere doğru
+	car_beam.spot_range = 28.0
+	car_beam.spot_angle = 38.0
+	car_beam.light_energy = 0.0
+	car_beam.light_color = Color(1.0, 0.95, 0.82)
+	car_root.add_child(car_beam)
+
+
+func _build_rain() -> void:
+	rain = CPUParticles3D.new()
+	rain.amount = 1500
+	rain.lifetime = 1.0
+	rain.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	rain.emission_box_extents = Vector3(30.0, 1.0, 30.0)
+	rain.direction = Vector3(0.05, -1.0, 0.0)
+	rain.spread = 3.0
+	rain.initial_velocity_min = 22.0
+	rain.initial_velocity_max = 26.0
+	rain.gravity = Vector3(0.0, -9.8, 0.0)
+	var drop: BoxMesh = _box_mesh(Vector3(0.02, 0.45, 0.02))
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.albedo_color = Color(0.75, 0.82, 0.95, 0.45)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	drop.material = m
+	rain.mesh = drop
+	rain.emitting = false
+	add_child(rain)
+
+
+# ---------- girdi ----------
+var cam_dist: float = 6.5                 # fare tekerleğiyle 3-14 m
+
+
+func zoom(d: float) -> void:
+	cam_dist = clampf(cam_dist + d, 3.0, 14.0)
+
+
+func look(rel: Vector2) -> void:
+	yaw -= rel.x * 0.0035
+	pitch = clampf(pitch + rel.y * 0.003, 0.05, 1.3)
+
+
+# Kamerayı oyuncunun etrafındaki en açık yöne çevir (başlangıçta duvara bakmasın).
+func face_open(p: Vector2) -> void:
+	var best: Vector2 = Vector2(0, -1)
+	var best_n: int = -1
+	for a in 8:
+		var d: Vector2 = Vector2.from_angle(float(a) * TAU / 8.0)
+		var n: int = 0
+		for k in range(1, 7):
+			if Game.is_land(p + d * 48.0 * float(k)):
+				n += 1
+			else:
+				break
+		if n > best_n:
+			best_n = n
+			best = d
+	yaw = yaw_of(best)
+	_clock = 0.0
+
+
+func region_changed() -> void:
+	_veh_kind.clear()
+	city.rebuild()
+	landmarks.rebuild()
+
+
+# ---------- her kare ----------
+func _process(delta: float) -> void:
+	if main == null:
+		return
+	_clock += delta
+	var ppx: Vector2 = main.player.position
+	city.focus_px = ppx
+	if Game.hero_sprite != _hero:
+		_build_player()
+	_update_daylight()
+	_update_player(delta)
+	_update_car()
+	_update_camera(delta)
+	_update_npcs()
+	_update_vehicles()
+	_update_items()
+	_sign_t -= delta
+	if _sign_t <= 0.0:
+		_sign_t = 0.4
+		_update_signs()
+	_update_bubbles()
+	_update_beams()
+	rain.emitting = bool(main.weather.raining)
+	rain.global_position = cam.global_position + Vector3(0.0, 16.0, 0.0)
+
+
+func _update_daylight() -> void:
+	var h: float = Game.hour()
+	var elev: float = sin((h - 6.0) / 12.0 * PI)          # 6:00 doğar, 12:00 tepede, 18:00 batar
+	var day: float = clampf(elev * 2.5, 0.0, 1.0)
+	sun.rotation = Vector3(-deg_to_rad(maxf(elev * 65.0, 8.0)), deg_to_rad(-40.0 + (h - 6.0) * 10.0), 0.0)
+	sun.light_energy = lerpf(0.12, 1.15, day)
+	sun.light_color = Color(1.0, 0.92, 0.82).lerp(Color(0.55, 0.62, 0.9), 1.0 - day)
+	sky_mat.sky_top_color = Color(0.06, 0.08, 0.16).lerp(Color(0.3, 0.52, 0.82), day)
+	sky_mat.sky_horizon_color = Color(0.12, 0.13, 0.22).lerp(Color(0.72, 0.8, 0.88), day)
+	if h > 17.0 and h < 20.0:
+		sky_mat.sky_horizon_color = sky_mat.sky_horizon_color.lerp(Color(1.0, 0.6, 0.35), 0.5)
+	env.ambient_light_energy = lerpf(0.35, 0.85, day)
+	env.fog_light_color = Color(0.1, 0.12, 0.2).lerp(Color(0.72, 0.78, 0.86), day)
+	city.material.set_shader_parameter("night", 1.0 - day)
+	veh_mat.set_shader_parameter("night", 1.0 - day)
+	night_k = 1.0 - day
+
+
+func _update_player(delta: float) -> void:
+	var driving: bool = bool(main.car.driving)
+	player_root.visible = not driving
+	var ppx: Vector2 = main.player.position
+	var moving: bool = main.last_move.length() > 0.01
+	var running: bool = Input.is_key_pressed(KEY_SHIFT)
+	var freq: float = 13.0 if running else 9.0
+	var bob: float = absf(sin(_walk_phase)) * (0.06 if running else 0.03) if moving else 0.0
+	var riding: bool = bool(main.on_scooter)
+	scooter.visible = riding
+	if riding:
+		bob = 0.12                              # scooter destesinin üstünde dur, zıplama yok
+		moving = false
+	player_root.position = p3(ppx, bob)
+	if player_body:
+		# iskelet gelene kadar basit yürüme hissi: öne eğilme + yana salınım
+		var lean: float = (0.1 if running else 0.03) if moving else 0.0
+		player_body.rotation.x = lerpf(player_body.rotation.x, lean, clampf(delta * 8.0, 0.0, 1.0))
+		# adım: faz ilerler, salınım genliği yürürken 0.45, koşarken 0.75 rad; durunca yavaşça sıfırlanır
+		if moving:
+			_walk_phase += delta * freq * 1.5          # ~4 adım/sn yürürken (3.2 m/s, 0.75 m adım)
+		var target_amp: float = (0.75 if running else 0.45) if moving else 0.0
+		_swing = lerpf(_swing, sin(_walk_phase) * target_amp, clampf(delta * 12.0, 0.0, 1.0))
+		if body_mat:
+			body_mat.set_shader_parameter("swing", _swing)
+	var hd: Vector2 = main.heading
+	if hd.length() > 0.01:
+		player_root.rotation.y = lerp_angle(player_root.rotation.y, yaw_of(hd), clampf(delta * 12.0, 0.0, 1.0))
+
+
+func _update_car() -> void:
+	var cp: Vector2 = main.car.position
+	car_root.position = p3(cp, 0.0)
+	car_root.rotation.y = -float(main.car.rotation)
+	var blink: bool = int(_clock * 4.0) % 2 == 0
+	var lm: StandardMaterial3D = car_light.material_override
+	var lc: Color = Color(1.0, 0.5, 0.1) if blink else Color(0.15, 0.35, 1.0)    # turuncu-mavi tepe lambası
+	lm.albedo_color = lc
+	lm.emission = lc
+	lm.emission_energy_multiplier = 2.0 if main.car.driving else 0.0
+	car_beam.light_energy = 3.0 * night_k if main.car.driving else 0.0
+
+
+func _update_camera(delta: float) -> void:
+	var driving: bool = bool(main.car.driving)
+	var target: Vector3 = player_root.position + Vector3(0.0, 1.5, 0.0)
+	var dist: float = cam_dist
+	if driving:
+		target = car_root.position + Vector3(0.0, 1.6, 0.0)
+		dist = cam_dist + 3.5
+		# araç sürerken kamera yavaşça aracın arkasına döner
+		yaw = lerp_angle(yaw, -float(main.car.rotation), clampf(delta * 2.5, 0.0, 1.0))
+	var dir: Vector3 = Basis(Vector3.UP, yaw) * (Basis(Vector3.RIGHT, -pitch) * Vector3(0.0, 0.0, 1.0))
+	# kamera binanın içine girmesin: hedeften dışa doğru örnekle
+	var use: float = dist
+	for i in range(1, 11):
+		var f: float = float(i) / 10.0
+		var q: Vector3 = target + dir * dist * f
+		var hq: float = city.height_at_px(Vector2(q.x * PX_PER_M, q.z * PX_PER_M))
+		if hq > q.y - 0.3:
+			use = maxf(1.2, dist * f - 0.8)
+			break
+	var pos: Vector3 = target + dir * use
+	if _clock < 0.2:
+		cam.global_position = pos             # ilk karede doğrudan yerine otur
+	else:
+		cam.global_position = cam.global_position.lerp(pos, clampf(delta * 10.0, 0.0, 1.0))
+	if cam.global_position.distance_to(target) > 0.2:
+		cam.look_at(target, Vector3.UP)
+
+
+# Kameranın yatay ileri ve sağ yönleri (2D piksel uzayında): yürüyüş kameraya göre olur.
+func forward_px() -> Vector2:
+	return Vector2(-sin(yaw), -cos(yaw))
+
+
+func right_px() -> Vector2:
+	return Vector2(cos(yaw), -sin(yaw))
+
+
+func _hidden() -> Transform3D:
+	return Transform3D(Basis.from_scale(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -50.0, 0.0))
+
+
+func _update_npcs() -> void:
+	var peds: Array = main.npcs.peds
+	var mm: MultiMesh = npc_mm.multimesh
+	var n: int = peds.size()
+	if mm.instance_count != n:
+		mm.instance_count = n
+		_ped_look.resize(n)
+		for i in n:
+			var row: int = int(peds[i]["row"])
+			var h: int = absi(hash(i * 7919 + row))
+			# r: gömlek, g: pantolon, b: ten+saç (0-19), a: yürüme fazı (0-0.5)
+			_ped_look[i] = Color(float((row * 3 + h) % 10) / 255.0, float((h / 10) % 6) / 255.0,
+				float((h / 60) % 20) / 255.0, float((h / 1200) % 100) / 200.0)
+	var me: Vector3 = p3(main.player.position, 0.0)
+	var hr: float = Game.hour()
+	var late: bool = hr < 6.0
+	for i in n:
+		var pp: Vector2 = peds[i]["p"]
+		var w: Vector3 = p3(pp, 0.0)
+		# gece sokaklar boşalır: saat 0-6 arası yayaların çoğu evde
+		if w.distance_to(me) > CULL_M or (late and i % 5 > 1):
+			mm.set_instance_transform(i, _hidden())
+			continue
+		var v: Vector2 = peds[i]["v"]
+		var walking: bool = v.length() > 0.1
+		var b: Basis = Basis(Vector3.UP, yaw_of(v)) if walking else Basis(Vector3.UP, float(i))
+		mm.set_instance_transform(i, Transform3D(b, w))
+		var lk: Color = _ped_look[i]
+		lk.a = fmod(lk.a, 0.5) + (0.5 if walking else 0.0)
+		mm.set_instance_custom_data(i, lk)
+
+
+# Trafikteki aracın türü ve rengi (2D'deki sprite kaynağından).
+func _vehicle_kind(v: Dictionary, i: int) -> Array:
+	var src: Rect2 = v["src"]
+	if src == Veh.TRAM_SRC:
+		return ["tram", Color.WHITE]
+	if src == Veh.NOSTALJI_SRC:
+		return ["nostalji", Color.WHITE]
+	if src == Veh.VAPUR_SRC:
+		return ["vapur", Color.WHITE]
+	if src == Veh.BUS_SRC:
+		return ["bus", Color.WHITE]
+	if src == Veh.DOLMUS_SRC:
+		return ["dolmus", Color.WHITE]
+	var h: int = absi(hash(i * 31 + 7))
+	if h % 4 == 0:
+		return ["taxi", Color(0.98, 0.78, 0.1)]       # İstanbul trafiğinde her dört araçtan biri taksi
+	var c: Color = CAR_COLORS[(h / 4) % CAR_COLORS.size()]
+	return ["classic" if h % 7 == 1 else "car", c]
+
+
+func _update_vehicles() -> void:
+	var vs: Array = main.traffic.vehicles
+	if _veh_kind.size() != vs.size():
+		_veh_kind.clear()
+		_veh_slots.clear()
+		for k in VEH_KINDS:
+			_veh_slots[k] = []
+		for i in vs.size():
+			var kc: Array = _vehicle_kind(vs[i], i)
+			_veh_kind.append(kc)
+			(_veh_slots[kc[0]] as Array).append(i)
+		for k in VEH_KINDS:
+			var mm: MultiMesh = (veh_mms[k] as MultiMeshInstance3D).multimesh
+			var slots: Array = _veh_slots[k]
+			mm.instance_count = slots.size()
+			for n in slots.size():
+				var bc: Color = _veh_kind[slots[n]][1]
+				mm.set_instance_custom_data(n, Color(bc.r, bc.g, bc.b, 1.0))
+	var me: Vector3 = p3(main.player.position, 0.0)
+	for k in VEH_KINDS:
+		var mm2: MultiMesh = (veh_mms[k] as MultiMeshInstance3D).multimesh
+		var slots2: Array = _veh_slots[k]
+		var y: float = WATER_Y if k == "vapur" else 0.0
+		for n in slots2.size():
+			var pose: Array = main.traffic.pose_of(vs[slots2[n]])
+			var w: Vector3 = p3(pose[0], y)
+			if w.distance_to(me) > CULL_M * 1.5:
+				mm2.set_instance_transform(n, _hidden())
+				continue
+			mm2.set_instance_transform(n, Transform3D(Basis(Vector3.UP, yaw_of(pose[1])), w))
+
+
+func _update_items() -> void:
+	var items: Array = main.patrol.items
+	var sig: int = items.size() * 100000
+	for it0 in items:
+		var ip0: Vector2 = it0["pos"]
+		sig += int(it0["icon"]) * 7 + int(ip0.x) % 97
+	if sig != _item_count:                        # eşyalar yeniden dağıtıldı (yeni gün/bölge)
+		_item_count = sig
+		_item_slots.clear()
+		for m in item_mms.size():
+			_item_slots.append([])
+		for i in items.size():
+			var icon: int = clampi(int(items[i]["icon"]), 0, item_mms.size() - 1)
+			(_item_slots[icon] as Array).append(i)
+		for m in item_mms.size():
+			(item_mms[m] as MultiMeshInstance3D).multimesh.instance_count = (_item_slots[m] as Array).size()
+	var me: Vector3 = p3(main.player.position, 0.0)
+	for m in item_mms.size():
+		var mm: MultiMesh = (item_mms[m] as MultiMeshInstance3D).multimesh
+		var slots: Array = _item_slots[m]
+		for n in slots.size():
+			var it: Dictionary = items[slots[n]]
+			var w: Vector3 = p3(it["pos"], 0.0)
+			if int(it["state"]) == 2 or w.distance_to(me) > CULL_M:
+				mm.set_instance_transform(n, _hidden())
+				continue
+			mm.set_instance_transform(n, Transform3D(Basis(Vector3.UP, float(slots[n]) * 1.7), w))
+			var c: Color = it["color"]
+			if int(it["state"]) == 1:
+				c = Color(0.55, 0.8, 0.35)                # uyarıldı: yeşile döner
+			mm.set_instance_custom_data(n, Color(c.r, c.g, c.b, 1.0))
+
+
+func _update_signs() -> void:
+	var me: Vector2 = main.player.position
+	var near: Array = []
+	for v in Game.venues:
+		var vp: Vector2 = Game.venue_pos(v)
+		var d: float = vp.distance_to(me)
+		if d < 1100.0:
+			near.append([d, v])
+	near.sort_custom(func(a, b) -> bool: return float(a[0]) < float(b[0]))
+	for i in signs.size():
+		var l: Label3D = signs[i]
+		if i >= near.size():
+			l.visible = false
+			continue
+		var v2: Dictionary = near[i][1]
+		var tier: int = int(v2["t"])
+		l.text = String(v2["n"])
+		l.position = p3(Game.venue_pos(v2), 6.5 if tier == 1 else 4.2)
+		l.modulate = Color.WHITE
+		l.outline_modulate = Cats.color_of(String(v2["c"])).darkened(0.35)
+		l.font_size = 52 if tier == 1 else 40
+		l.visible = true
+
+
+func _update_bubbles() -> void:
+	var its: Array = main.bubbles._items
+	for i in bubble_labels.size():
+		var b: Label3D = bubble_labels[i]
+		if i >= its.size():
+			b.visible = false
+			continue
+		var it: Dictionary = its[i]
+		var bp: Vector2 = it["p"]
+		b.text = String(it["t"])
+		b.position = p3(bp, 2.8 + (3.5 - float(it["life"])) * 0.25)
+		b.visible = true
+
+
+func _update_beams() -> void:
+	var tp = main.missions.target_pos()
+	if tp != null:
+		var t2: Vector2 = tp
+		beam.position = p3(t2, 45.0)
+		beam.visible = true
+	else:
+		beam.visible = false
+	if not Game.ihbar.is_empty():
+		ihbar_beam.position = p3(Game.pos_of(int(Game.ihbar["id"])), 45.0)
+		ihbar_beam.visible = true
+	else:
+		ihbar_beam.visible = false

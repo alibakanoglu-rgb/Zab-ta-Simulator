@@ -1,0 +1,82 @@
+{
+ "konyaalti": {
+  "rect": [
+   40,
+   230,
+   260,
+   340
+  ],
+  "ad": "Konyaaltı",
+  "stil": 5
+ },
+ "muze": {
+  "rect": [
+   240,
+   220,
+   340,
+   300
+  ],
+  "ad": "Müze ve Falez",
+  "stil": 5
+ },
+ "kaleici": {
+  "rect": [
+   380,
+   240,
+   460,
+   296
+  ],
+  "ad": "Kaleiçi",
+  "stil": 0
+ },
+ "merkez": {
+  "rect": [
+   340,
+   170,
+   480,
+   245
+  ],
+  "ad": "Merkez (Kalekapısı)",
+  "stil": 5
+ },
+ "karaalioglu": {
+  "rect": [
+   455,
+   235,
+   540,
+   300
+  ],
+  "ad": "Karaalioğlu Parkı",
+  "stil": 5
+ },
+ "lara": {
+  "rect": [
+   540,
+   220,
+   700,
+   318
+  ],
+  "ad": "Lara",
+  "stil": 5
+ },
+ "otogar": {
+  "rect": [
+   300,
+   90,
+   420,
+   170
+  ],
+  "ad": "Otogar ve Kuzey",
+  "stil": 5
+ },
+ "kepez": {
+  "rect": [
+   420,
+   110,
+   600,
+   220
+  ],
+  "ad": "Kepez Mahalleleri",
+  "stil": 5
+ }
+}

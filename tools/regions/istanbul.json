@@ -1,0 +1,12 @@
+{
+ "ad": "İstanbul",
+ "land": "tools/kaynak/land.png",
+ "zones": "tools/zones.json",
+ "venues": "data/venues.json",
+ "routes": "data/routes.json",
+ "out": "data",
+ "home": 328,
+ "cut_bottom": 662,
+ "city_margin": 60,
+ "beaches": []
+}
