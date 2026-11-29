@@ -270,6 +270,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_enter_car()
 			else:
 				_toggle_scooter()
+		KEY_F3:
+			hud.toggle_fps()
 		KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12:
 			_dev_key(k)
 		KEY_H:

@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v9 — 30.11.2026 (test bekliyor)
+- F3: sağ altta FPS sayacı (kare süresi ms ve çizim çağrısı sayısıyla). 50+ yeşil, 30-50 sarı, 30 altı kırmızı.
+- Başlangıç ekranındaki kısayol listesine F3 eklendi.
+- Küçük iş seçildi: v5–v8 henüz test edilmedi. Sayaç, test ederken performans sorunlarını görmeyi kolaylaştırır.
+- Riskler: çok düşük (yalnızca `hud.gd` içinde yeni etiket ve `_process`).
+
 ## v8 — 29.11.2026 (test bekliyor)
 - Trafik sırası: araçlar öndekinin arkasında durur, kuyruk oluşur.
 - Yayalar kaldırımda yürür (%1.5'i yoldan geçer), gece 00-06 sokaklar boşalır.

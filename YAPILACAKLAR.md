@@ -16,12 +16,13 @@ _(boş)_
 8. **Adım ve motor sesleri:** `Sfx` ile yürürken adım sesi (zemine göre: kaldırım/çim), araçta hıza göre perdesi değişen motor uğultusu (AudioStreamGenerator ya da mevcut sfx'ten).
 9. **Pazar yeri 3D:** Pazar venue'lerinde hafta sonu tenteli tezgâh sıraları ve kalabalık (props_mesh.stall + yoğun yaya).
 10. **Minimap rota çizgisi:** Görev hedefine giden yürünebilir yolu (karo ızgarasında A*) minimapte sarı çizgi olarak göster; her 1 sn yeniden hesapla.
-11. **Performans:** Uzak şehir parçaları için basit LOD (pencere detayı yok, birleşik bloklar), MultiMesh'lerde `visibility_range_end`. FPS sayacı (F3).
+11. **Performans:** Uzak şehir parçaları için basit LOD (pencere detayı yok, birleşik bloklar), MultiMesh'lerde `visibility_range_end`. (FPS sayacı v9'da yapıldı; F3 ile ölçerek ilerle.)
 12. **Telefona Harita uygulaması:** Telefonda mini harita + yakındaki mekân listesi, seçince hedef işaretlensin.
 
 ## BEKLEYEN (kullanıcı gerektirir)
 - Diğer karakter modelleri (Hunyuan3D, hy3d.tencent.ai — kullanıcının e-posta girişi lazım). Çizimler `art/concept/`.
-- v5–v8 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
+- v5–v9 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
 - v1–v8: 3D şehir, Inter font + yeni arayüz, akıllı telefon, bildirim kartları, başlangıç noktası düzeltmesi, simge yapılar, semt cepheleri, Hunyuan zabıta modeli + iskeletsiz yürüme, prosedürel yayalar ve araçlar, sokak lambaları, yol şeritleri, işgal eşyaları, dönen minimap, trafik sırası, korna, kaldırımda yürüyen yayalar.
+- v9: F3 FPS sayacı (FPS, ms, çizim çağrısı).

@@ -16,6 +16,8 @@ var _prompt_key: PanelContainer
 var _prompt_text: Label
 var _prompt_sub: Label
 var _status: PanelContainer
+var _fps: Label   # F3 ile açılan FPS / çizim çağrısı sayacı
+var _fps_t: float = 0.0
 
 
 func _init() -> void:   # düğümler oluşturulur oluşturulmaz hazır (sahneye eklenmeden çağrılsa da)
@@ -73,9 +75,40 @@ func _init() -> void:   # düğümler oluşturulur oluşturulmaz hazır (sahneye
 	pv.add_child(_prompt_text)
 	_prompt_sub = S.wrap(S.label("", 13, S.MUTED, "Medium"), 420)
 	pv.add_child(_prompt_sub)
+	# --- FPS sayacı (F3), varsayılan kapalı
+	_fps = S.label("", 13, S.GOOD, "SemiBold")
+	_fps.visible = false
+	add_child(_fps)
 
 
 # state: time, day, money, energy, stats, unread, objective, prompt, prompt_sub, prompt_key
+func toggle_fps() -> void:
+	_fps.visible = not _fps.visible
+	_fps_t = 0.0
+
+
+func _process(delta: float) -> void:
+	if not _fps.visible:
+		return
+	_fps_t -= delta
+	if _fps_t > 0.0:
+		return
+	_fps_t = 0.25   # saniyede 4 kez güncelle, titremesin
+	var fps: float = Engine.get_frames_per_second()
+	var calls: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	var ms: float = 1000.0 / maxf(fps, 1.0)
+	_fps.text = "FPS %d  ·  %.1f ms  ·  %d çizim" % [int(fps), ms, calls]
+	if fps >= 50.0:
+		_fps.add_theme_color_override("font_color", S.GOOD)
+	elif fps >= 30.0:
+		_fps.add_theme_color_override("font_color", Color(1.0, 0.77, 0.26))
+	else:
+		_fps.add_theme_color_override("font_color", Color(1.0, 0.4, 0.35))
+	var vp: Vector2 = get_viewport().get_visible_rect().size
+	_fps.reset_size()
+	_fps.position = Vector2(vp.x - _fps.size.x - 18, vp.y - _fps.size.y - 10)
+
+
 func update_state(st: Dictionary) -> void:
 	_time.text = String(st.get("time", ""))
 	_day.text = String(st.get("day", ""))
