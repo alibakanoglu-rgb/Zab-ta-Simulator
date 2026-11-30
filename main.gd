@@ -28,6 +28,7 @@ var weather = preload("res://world/weather.gd").new()
 var traffic = preload("res://world/vehicles.gd").new()
 var car = preload("res://world/player_car.gd").new()
 var lights = preload("res://world/traffic_lights.gd").new()   # trafik ışıkları (kapatmak: traffic_lights.gd ENABLED)
+var red_fine = preload("res://world/red_light_fine.gd").new()
 var crossings = preload("res://world/crosswalks.gd").new()   # yaya geçitleri (kapatmak: crosswalks.gd ENABLED)
 var settings = preload("res://ui/settings.gd").new()   # ayarlar (kapatmak: settings.gd ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
@@ -100,6 +101,8 @@ func _build_world() -> void:
 	lights.traffic = traffic
 	traffic.lights = lights
 	add_child(lights)
+	red_fine.main = self                 # kırmızıda geçme cezası (kapatmak: world/red_light_fine.gd ENABLED)
+	add_child(red_fine)
 	crossings.traffic = traffic
 	crossings.npcs = npcs
 	crossings.lights = lights

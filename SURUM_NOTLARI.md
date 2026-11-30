@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v23 — 30.11.2026 (test bekliyor)
+- **Kırmızıda geçme cezası:** zabıta aracıyla kırmızı ışıkta kavşağa girersen amir −1, düdük sesi ve mizahi bildirim ("Zabıta da olsan ışık ışıktır", "Kavşaktaki simitçi bile durdu, sen durmadın"... 6 replik).
+- Sarıda geçmek serbest; kavşakta çok yavaş (≈3 m/s altı) sürünürken ceza yok.
+- Aynı kavşak için 30 sn, genel olarak 8 sn içinde ikinci ceza gelmez (ceza yağmuru olmasın).
+- Oyunda henüz siren olmadığı için ceza her zaman geçerli (siren eklenirse dosyada not var).
+- **Kapatma:** `world/red_light_fine.gd` başındaki `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Yeni dosya `world/red_light_fine.gd`, `main.gd`'ye 3 satır. Kavşak merkezine 7 m yaklaşınca algılar; geniş caddede kenardan geçince ceza kaçabilir, haksız ceza görürsen bildir.
+
 ## v22 — 30.11.2026 (test bekliyor)
 - **Performans (LOD):** şehir parçalarındaki küçük ayrıntılar (çatıdaki su depoları/klimalar, kaldırım taşları, yol şeritleri, zebralar, park bankları, raylar) ayrı bir katmana alındı; kameradan ~150 m ötede çizilmez ve gölge hesabına hiç girmez.
 - Binaların pencere ve vitrin deseni 280 m ötede hesaplanmaz; uzak duvarlar düz renkte, gece hafifçe ışıldar (uzak binalardaki titreşim de azalır).
