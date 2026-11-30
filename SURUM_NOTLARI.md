@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v14 — 30.11.2026 (test bekliyor)
+- **Yaya geçitleri:** trafik hatları boyunca her ~75 m'de bir ve ışıklı kavşakların iki yanında yolu boydan boya kesen beyaz zebra çizgileri.
+- Yakındaki yayalar ara sıra geçide yürüyüp karşıya geçer; geçitte yaya varken gelen araçlar geçidin önünde durur, arkadakiler kuyruk olur.
+- Yayalar yoldan rastgele dalmayı neredeyse bıraktı (%1.5 → %0.4); karşıya geçmek için geçidi kullanıyorlar.
+- Geçidin tam üstünde araç varken yaya geçmeye başlamaz. Gece 00-06 kimse geçmez.
+- **Kapatma:** `world/crosswalks.gd` başındaki `const ENABLED: bool = true` → `false` (çizgiler, geçen yayalar ve araçların durması kapanır).
+- Riskler: orta-düşük. `npc_layer.gd` 4 satır (geçen yayayı atla), `vehicles.gd` 3 satır, `main.gd` 6 satır, `world3d.gd` 3 satır; yeni dosyalar `world/crosswalks.gd`, `world3d/crosswalks3d.gd`. Oyuncunun aracı geçitte durmak zorunda değil (yayaya çarpınca eskisi gibi kenara sıçrar).
+
 ## v13 — 30.11.2026 (test bekliyor)
 - **Trafik ışıkları:** trafik hatlarının kesiştiği ve birleştiği kavşaklarda köşe direkleri, tepede iki ışık kafası (biri kuzey-güney, biri doğu-batı akışına bakar). Lambalar gece de parlar.
 - 20 saniyelik tek döngü: 8 sn yeşil, 2 sn sarı, sonra öbür yön. Araçlar kırmızı/sarıda kavşağa ~1.5 karo kala durur; arkadakiler kuyruk olur (önceden yavaş araç duran aracın içinden geçebiliyordu, düzeldi).

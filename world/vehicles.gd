@@ -9,6 +9,7 @@ const CULL := 1700.0
 var tex: Texture2D = preload("res://art/vehicles.png")
 var focus: Node2D
 var lights                 # world/traffic_lights.gd (main bağlar; yoksa ışık yok)
+var crossings              # world/crosswalks.gd (yaya geçidi)
 var paths: Array = []      # {pts: PackedVector2Array, cum: PackedFloat32Array, len, kind}
 var vehicles: Array = []   # {path, s, dir, speed, src: Rect2, lane, wait, honk_cd}
 var _rng := RandomNumberGenerator.new()
@@ -114,6 +115,8 @@ func _process(delta: float) -> void:
 				honk.emit(pos, KORNA[_rng.randi() % KORNA.size()])
 		if not blocked and lights != null and String(p["kind"]) != "vapur" and lights.must_stop(pos, dir):
 			blocked = true                     # kırmızı/sarı ışık
+		if not blocked and crossings != null and String(p["kind"]) != "vapur" and crossings.must_yield(pos, dir):
+			blocked = true                     # geçitte yaya var
 		if not blocked and String(p["kind"]) != "vapur":
 			var my_s: float = float(v["s"])
 			var my_dir: float = float(v["dir"])

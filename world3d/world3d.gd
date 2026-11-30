@@ -122,6 +122,9 @@ func setup(m) -> void:
 	var lights3d = preload("res://world3d/traffic_lights3d.gd").new()   # trafik ışığı direkleri
 	add_child(lights3d)
 	lights3d.setup(m)
+	var zebra3d = preload("res://world3d/crosswalks3d.gd").new()   # yaya geçidi çizgileri
+	add_child(zebra3d)
+	zebra3d.setup(m)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()

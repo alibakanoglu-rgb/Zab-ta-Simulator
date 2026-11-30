@@ -11,6 +11,8 @@ var peds: Array = []   # {p, v, t, row, ph}
 var tex: Texture2D = preload("res://art/peds.png")
 var _clock := 0.0
 var _rng := RandomNumberGenerator.new()
+const CW = preload("res://world/crosswalks.gd")
+var _jay_keep: float = 0.996 if CW.ENABLED else 0.985    # geçit varken yayalar yoldan rastgele daha az geçer
 
 
 func _ready() -> void:
@@ -47,13 +49,15 @@ func _process(delta: float) -> void:
 		var pp: Vector2 = ped["p"]
 		if focus and (absf(pp.x - fp.x) > CULL or absf(pp.y - fp.y) > CULL):
 			continue
+		if ped.has("cross"):
+			continue                           # yaya geçidinden karşıya geçiyor (crosswalks.gd yürütür)
 		ped["t"] -= delta
 		if ped["t"] <= 0.0:
 			ped["t"] = _rng.randf_range(2.0, 6.0)
 			ped["v"] = _rand_dir() if _rng.randf() > 0.2 else Vector2.ZERO
 		var np: Vector2 = ped["p"] + ped["v"] * delta
 		var into_road: bool = Game.tile_type(np) == ROAD and Game.tile_type(pp) != ROAD
-		if into_road and _rng.randf() < 0.985:
+		if into_road and _rng.randf() < _jay_keep:
 			var rv: Vector2 = ped["v"]
 			ped["v"] = -rv                     # kaldırımda kal (çok azı kırmızıda geçer)
 		elif Game.is_land(np):
