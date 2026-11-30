@@ -19,6 +19,7 @@ var _umb: MultiMeshInstance3D
 var _who: PackedInt32Array = PackedInt32Array()   # şemsiyeli yaya indeksleri
 var _n_peds: int = -1
 var _region: String = ""
+var _player_umb: MeshInstance3D = null    # v28: Trendoş şemsiyesi (has_semsiye) oyuncunun elinde
 
 
 func setup(world) -> void:
@@ -69,6 +70,29 @@ func _process(delta: float) -> void:
 	if wet > 0.001:
 		_apply_sky()
 	_update_umbrellas(raining)
+	var walking: bool = not bool(w.main.car.driving) and not bool(w.main.on_scooter)
+	var want: bool = raining and wet > 0.3 and walking and Game.flags.has("has_semsiye")
+	if want:
+		_ensure_player_umb()
+	if _player_umb != null and is_instance_valid(_player_umb):
+		_player_umb.visible = want
+
+
+# Oyuncu modeli kahraman değişince yeniden kurulur (player_root silinir); şemsiye her seferinde yeniden takılır.
+func _ensure_player_umb() -> void:
+	if _umb == null or w.player_root == null:
+		return
+	if _player_umb != null and is_instance_valid(_player_umb) and _player_umb.get_parent() == w.player_root:
+		return
+	_player_umb = MeshInstance3D.new()
+	_player_umb.mesh = _umb.multimesh.mesh
+	var pm: StandardMaterial3D = StandardMaterial3D.new()
+	pm.albedo_color = Color(0.1, 0.32, 0.6)                # zabıta laciverti
+	pm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	pm.roughness = 0.4
+	_player_umb.material_override = pm
+	_player_umb.position = Vector3(0.0, 0.08, 0.0)          # zabıta modeli yayadan biraz uzun
+	w.player_root.add_child(_player_umb)
 
 
 func _apply_sky() -> void:

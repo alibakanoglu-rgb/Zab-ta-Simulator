@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v28 — 30.11.2026 (test bekliyor)
+- **Oyuncuya şemsiye:** telefondan Trendoş'ta şemsiye aldıysan, yağmurlu günde yürürken zabıtanın elinde lacivert şemsiye görünür (yayalarınkiyle aynı model).
+- Araçta ya da scooter'dayken şemsiye kapanır (görünmez); zemin ıslanmaya başlayınca (~4 sn) açılır.
+- Kahraman değişince (yeni bölüm) şemsiye yeni modele kendiliğinden takılır.
+- Şemsiyesiz ıslanma bildirimleri eskisi gibi; şemsiye alınca kesilir.
+- **Kapatma:** `world3d/rain_look3d.gd` `ENABLED` (tüm yağmur görünümüyle birlikte kapanır).
+- Riskler: çok düşük. Yalnızca `rain_look3d.gd`'ye 25 satır.
+
 ## v27 — 30.11.2026 (test bekliyor)
 - **Siren (araçtayken G):** yükselip alçalan siren sesi, tepe lambası hızlı kırmızı-mavi yanıp söner ve çevreyi renkli ışıkla boyar. Araçtan inince kendiliğinden kapanır.
 - **Trafik kenara çekilir:** siren açıkken önündeki (≈30 m içi, aynı yöne giden) araçlar sağa ≈1.5 m kayıp durur; tramvay kayamaz, sadece durur. Siren kapanınca yollarına devam ederler.

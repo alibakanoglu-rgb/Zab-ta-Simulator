@@ -8,7 +8,6 @@ _(boş)_
 ## SIRADAKİ
 12. **Eski rastgele zebralar:** `city3d.gd`'deki karma (hash) ile çizilen eski zebra şeritleri artık anlamsız; v14 geçitleri test edildikten sonra kaldır.
 17. **Siren açıkken yayalar:** siren yaklaşınca yoldaki/geçitteki yayalar kaldırıma kaçsın, bazıları balkondan bakar gibi durup izlesin (baloncuk replikleri).
-18. **Oyuncuya şemsiye:** Trendoş'tan alınan şemsiye (`has_semsiye` bayrağı) yağmurda oyuncunun elinde 3D görünsün (`rain_look3d.gd` şemsiye mesh'i yeniden kullanılabilir).
 
 ## BEKLEYEN (kullanıcı gerektirir)
 - Sokak hayatı karakter çizimleri (dilenci, su satan çocuk, mendil satan kadın): kullanıcı Gemini'de üretecek → `art/concept/`.
@@ -36,3 +35,4 @@ _(boş)_
 - v25: Telefonda Harita uygulaması (çevre haritası, en yakın 9 mekân, hedef işaretleme).
 - v26: Pazar tezgâhları katı (Game.set_blockers, is_land engel listesi).
 - v27: Siren (G): ses, kırmızı-mavi tepe lambası, trafik sağa çekilir, kırmızı ışık cezası yok, ihbarsız siren kötüye kullanımı.
+- v28: Oyuncuya şemsiye (has_semsiye, yağmurda yürürken elinde).
