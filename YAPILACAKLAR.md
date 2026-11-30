@@ -6,6 +6,7 @@ Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alı
 _(boş)_
 
 ## SIRADAKİ
+0. **Sokak hayatı NPC'leri (kullanıcı isteği, 30.11):** dilenci, su/mendil satan çocuk, mendil/çiçek satan kadınlar. Yeni dosya `world/street_life.gd` (`const ENABLED`). Belirli noktalarda (köprü, iskele, ışıklar, cami önü) dururlar; oyuncu yaklaşınca seslenir, trafik ışığında araç camına gelir. Zabıta etkileşimi: E ile konuş → seçenekler (yardım et/para ver, sosyal hizmetlere yönlendir, yer değiştirmesini rica et). Bu kişiler **asla alay konusu değil**: mizah kurallara ve zabıtanın ikilemine yönelik, insanlara değil; çocuklarda ceza/kovalama seçeneği yok, sadece koruma ve yönlendirme. Vicdan puanını etkiler. Şimdilik prosedürel yaya modeliyle (farklı kıyafet + elde mendil/su şişesi kutusu), çizimler gelince modelle değişir.
 1. **Trafik ışıkları:** Yol kavşaklarında (ROAD karolarının 3+ yöne açıldığı yerler) direkli trafik ışığı modeli (`city3d.gd`), 20 sn döngü. Araçlar (`world/vehicles.gd`) kırmızıda kavşağa 1 karo kala dursun. Işık durumu tek bir global saatle hesaplansın (kayıt gerekmez).
 2. **Yaya geçidinde yol verme:** Zebra karosunda yaya varken araçlar dursun; yayalar zebradan karşıya geçmeyi tercih etsin.
 3. **Yayalara tip ve eşya:** `npc_lines.json` tipleri (simitçi, teyze, öğrenci, turist, esnaf...) için ayrı görünüm: simitçide baştaki simit tablası, teyzede başörtüsü + poşet, öğrencide sırt çantası, turistte fotoğraf makinesi. `people_mesh.gd`'de tip başına mesh varyantı, `world3d.gd`'de tip başına MultiMesh.
@@ -19,6 +20,7 @@ _(boş)_
 11. **Telefona Harita uygulaması:** Telefonda mini harita + yakındaki mekân listesi, seçince hedef işaretlensin.
 
 ## BEKLEYEN (kullanıcı gerektirir)
+- Sokak hayatı karakter çizimleri (dilenci, su satan çocuk, mendil satan kadın): kullanıcı Gemini'de üretecek → `art/concept/`.
 - Diğer karakter modelleri (Hunyuan3D, hy3d.tencent.ai — kullanıcının e-posta girişi lazım). Çizimler `art/concept/`.
 - v5–v11 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
