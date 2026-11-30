@@ -56,10 +56,13 @@ var _outer: MeshInstance3D
 const FLife = preload("res://world3d/facade_life3d.gd")   # v32 cephe hayatı (gece kepenk)
 const Bld = preload("res://world3d/buildings3d.gd")   # v31 tipolojili binalar (Bld.ENABLED ile kapanır)
 var _bld = null
+const SG = preload("res://world3d/street_ground3d.gd")    # v34 sokak zemini (SG.ENABLED ile kapanır)
+var _sg = null
 
 
 func _init() -> void:
 	_bld = Bld.new(self, FACADE, PAL)
+	_sg = SG.new(self)
 
 
 func _ready() -> void:
@@ -241,6 +244,11 @@ func _box(st: SurfaceTool, x0: float, z0: float, x1: float, z1: float, y0: float
 		_side(st, x0, z0, x1, z1, y0, y1, s, side_col)
 
 
+# Rengi koyulaştır/aç ama alfayı koru (alfa shader'da yüzey türüdür: 0.85-0.95 lamba gibi parlar).
+func _dim(c: Color, f: float) -> Color:
+	return Color(c.r * f, c.g * f, c.b * f, c.a)
+
+
 func _is_road(t: int) -> bool:
 	return t == ROAD or t == BRIDGE
 
@@ -313,7 +321,7 @@ func _build_chunk(k: Vector2i) -> void:
 			if _is_build(t):
 				var h: float = height_at(tx, ty)
 				var roof: Color = PAL[sty * 5 + _g(tx, ty) % 5]
-				roof = roof * (0.94 + 0.1 * _hash(tx / 2, ty / 2))
+				roof = _dim(roof, 0.94 + 0.1 * _hash(tx / 2, ty / 2))
 				if t == LOCKED:
 					var gr: float = (roof.r + roof.g + roof.b) / 3.0 * 0.55
 					roof = Color(gr, gr, gr)
@@ -338,12 +346,15 @@ func _build_chunk(k: Vector2i) -> void:
 					var cx: float = x0 + 1.5 + hc * 2.0
 					var cz: float = z0 + 1.5 + _hash(ty, tx) * 2.0
 					var tank: Color = Color(0.9, 0.9, 0.88) if sty == 5 else Color(0.6, 0.6, 0.62)
-					_box(sd, cx, cz, cx + 1.2, cz + 0.9, h, h + 0.9, tank, tank * 0.85)
+					_box(sd, cx, cz, cx + 1.2, cz + 0.9, h, h + 0.9, tank, _dim(tank, 0.85))
 				continue
 			var y: float = WALK_Y
 			if t == WATER:
 				y = WATER_Y
 			var gc: Color = _ground_color(t, tx, ty, sty)
+			gc.a = 1.0                                     # "* n" alfayı da küçültüyordu (lamba sanılıp gece parlıyordu)
+			if _sg.cobble(t, sty):
+				gc = Color(0.46, 0.43, 0.40, SG.A_COBBLE)      # arnavut kaldırımı (shader deseni)
 			_top(st, x0, z0, x1, z1, y, gc)
 			if t == WATER:
 				# kıyı duvarı: suyun yanındaki karaya doğru taş yüz
@@ -372,8 +383,12 @@ func _build_chunk(k: Vector2i) -> void:
 							3:
 								sz0 = z1 - 1.4
 						_box(sd, sx0, sz0, sx1, sz1, 0.0, 0.15, Color(0.66, 0.64, 0.60), Color(0.5, 0.5, 0.5))
+						if SG.ENABLED:
+							_sg.curb(sd, sx0, sz0, sx1, sz1, s)
 						if (tx * 7 + ty * 3) % 4 == 0:
 							_lamp(st, sx0, sz0, sx1, sz1, s)
+			if (t == STREET or t == ROAD) and SG.ENABLED:
+				_sg.tile(sd, tx, ty, t)
 			if t == ROAD:
 				# yol çizgisi: tek yönlü uzanan yolda kesik beyaz şerit
 				var hz2: bool = _is_road(t_at(tx - 1, ty)) and _is_road(t_at(tx + 1, ty))
@@ -415,15 +430,15 @@ func _build_chunk(k: Vector2i) -> void:
 				var cr: float = 1.2 + _hash(tx, ty + 5) * 0.9
 				var leaf: Color = Color(0.18, 0.40, 0.16).lerp(Color(0.32, 0.46, 0.18), _hash(tx + 9, ty))
 				_box(st, px - 0.18, pz - 0.18, px + 0.18, pz + 0.18, 0.0, th + 0.4, Color(0.4, 0.28, 0.16), Color(0.36, 0.25, 0.14))
-				_box(st, px - cr, pz - cr, px + cr, pz + cr, th, th + 2.0, leaf, leaf * 0.85)
-				_box(st, px - cr * 0.65, pz - cr * 0.65, px + cr * 0.65, pz + cr * 0.65, th + 2.0, th + 3.0, leaf * 1.08, leaf * 0.9)
+				_box(st, px - cr, pz - cr, px + cr, pz + cr, th, th + 2.0, leaf, _dim(leaf, 0.85))
+				_box(st, px - cr * 0.65, pz - cr * 0.65, px + cr * 0.65, pz + cr * 0.65, th + 2.0, th + 3.0, _dim(leaf, 1.08), _dim(leaf, 0.9))
 				if _hash(tx + 2, ty + 2) > 0.6:
 					# park bankı
 					var bx: float = x0 + 0.8
 					var wood: Color = Color(0.5, 0.33, 0.18)
 					var iron: Color = Color(0.2, 0.2, 0.2)
-					_box(sd, bx, z0 + 4.4, bx + 1.8, z0 + 4.9, 0.4, 0.48, wood, wood * 0.8)
-					_box(sd, bx, z0 + 4.85, bx + 1.8, z0 + 4.95, 0.48, 0.9, wood, wood * 0.8)
+					_box(sd, bx, z0 + 4.4, bx + 1.8, z0 + 4.9, 0.4, 0.48, wood, _dim(wood, 0.8))
+					_box(sd, bx, z0 + 4.85, bx + 1.8, z0 + 4.95, 0.48, 0.9, wood, _dim(wood, 0.8))
 					_box(sd, bx + 0.1, z0 + 4.5, bx + 0.2, z0 + 4.8, 0.0, 0.4, iron, iron)
 					_box(sd, bx + 1.6, z0 + 4.5, bx + 1.7, z0 + 4.8, 0.0, 0.4, iron, iron)
 			if t == RAIL:

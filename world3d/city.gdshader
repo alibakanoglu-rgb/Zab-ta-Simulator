@@ -54,6 +54,7 @@ void fragment() {
 	else if (a < 0.75) { kind = 6; }
 	else if (a < 0.85) { kind = 7; }
 	else if (a < 0.95) { kind = 8; }
+	else if (a < 0.985) { kind = 10; }
 	bool wall = kind <= 5 && vert;
 	if (kind == 6) {
 		// korkuluk: COLOR.r demir tonu, COLOR.b = üst kenar (mod 4 m) / 4; aralar delinir
@@ -200,6 +201,18 @@ void fragment() {
 					}
 				}
 			}
+		}
+	}
+	// H4 arnavut kaldırımı: yarım kaydırmalı sıralarda yuvarlak hatlı taşlar, koyu derz
+	if (kind == 10 && near_detail) {
+		vec2 q = wpos.xz / 0.24;
+		q.x += mod(floor(q.y), 2.0) * 0.5;
+		vec2 cf = fract(q) - 0.5;
+		c *= 0.8 + 0.35 * rnd(floor(q));
+		if (max(abs(cf.x), abs(cf.y)) > 0.43) {
+			c *= 0.55;
+		} else {
+			c *= 1.0 - 0.25 * smoothstep(0.2, 0.47, length(cf));
 		}
 	}
 	// H3 malzeme katmanı (yakın mesafe)

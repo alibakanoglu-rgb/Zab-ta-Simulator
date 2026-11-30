@@ -13,7 +13,7 @@ _(boş)_
 
 ### FAZ 1 — HARİTA (öncelik)
 **H1b. Bina parselleri (H1 sonrası):** şu an her 6 m'lik karo ayrı bina; köşe karolarında iki çıkma birleşmiyor (köşede küçük boşluk) ve kırma çatılar sıra sıra piramit gibi. Sokak boyunca 2 karoluk parsel birleştirme (aynı tip + yükseklik), köşe binasına pahlı/yuvarlak köşe, kalkan duvarına arada bir boyalı dev reklam.
-**H4. Sokak zemini:** yükseltilmiş kaldırım bordürü (+15 cm, rampa köşelerde), tarihi sokaklarda arnavut kaldırımı, asfalt yamaları + rögar kapakları + çatlaklar, cadde ortasında refüj ve dikili ağaç, otopark çizgileri.
+**H4b. Refüj ve köşe rampaları:** geniş caddelerde (3+ karo yol) ortada bordürlü refüj ve dikili ağaç — önce `world/vehicles.gd` şerit ofsetlerini kontrol et (araçlar refüjün içinden geçmesin); kaldırım köşelerinde ve yaya geçidi hizasında rampa.
 **H5. Sokak mobilyası:** elektrik direği + kablo, çöp konteyneri (taşan poşet), otobüs durağı (reklam panolu), büfe, ATM, çay ocağı, demir bariyer/delineatör, park halindeki araç ve motosikletler, sokak kedisi/köpeği (sevgiyle), mama kabı. Veri güdümlü: `data/sokak_esyasi.json` yoğunluk tablosu (semt başına).
 **H6. Arazi ve yokuşlar:** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel.
 **H7. Su ve kıyı:** Boğaz/Haliç suyu shader (dalga, güneş yansıması, gece ışık yansıması), rıhtım kenarı taş + baba + halat, iskeleye bağlı tekneler, martılar.
@@ -66,6 +66,7 @@ _(boş)_
 - v28: Oyuncuya şemsiye (has_semsiye, yağmurda yürürken elinde).
 - v29: Yayalar sirene tepki verir (yoldan kaçar, izler, laf atar).
 - v30: Tek katlı binalardaki dükkânlara kaldırımda ayaklı, iki yüzlü tabela.
+- v34: H4 sokak zemini (`world3d/street_ground3d.gd`: arnavut kaldırımı, granit bordür, rögar, yağmur ızgarası, park çizgileri) + gece parlayan zemin/ağaç hatası.
 - v33: H3 malzeme dokuları (`world3d/doku3d.gd` + `tools/doku_uret.py`: sıva, kesme taş, pencere altı kir izi, grafiti/afiş, asfalt çatlak/yama).
 - v32: H2 cephe hayatı (`world3d/facade_life3d.gd`: klima, çiçeklik, tente, apartman girişi + kapı numarası, balkon saksı/çamaşır, sokak üstü kablo ve çamaşır ipi, gece kepenk).
 - v31: H1 tipolojili binalar (`world3d/buildings3d.gd`: apartman cumba/balkon, Balat eski ev çıkma + beşik çatı, Beyoğlu taş apartman korniş + Fransız balkon, kaçak kat filiz demiri, plaza cam cephe, kalkan duvarı).

@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v34 — 01.12.2026 (test bekliyor)
+- **Arnavut kaldırımı (H4):** tarihi yarımada (Eminönü, Sultanahmet, Balat...) ve Beyoğlu ara sokakları artık yarım kaydırmalı sıralarda yuvarlak taş döşeli; yağmurda taşlar parlar.
+- Kaldırımların yola bakan kenarında **granit bordür taşı**.
+- Yollarda ve sokaklarda **rögar kapakları**, bordür dibinde **yağmur suyu ızgaraları**, cadde kenarlarında beyaz **park çizgileri**.
+- **Hata düzeltmesi:** bazı zemin karoları, ağaç tepeleri ve eski çatı depoları gece lamba gibi parlıyordu. Kök neden: renk koyulaştırılırken (`renk * 0.9`) alfa da küçülüyordu; shader alfa 0.85-0.95'i "sokak lambası" sayıyor. Artık alfa korunuyor (`_dim`).
+- **Kapatma:** `world3d/street_ground3d.gd` içindeki `const ENABLED: bool = true` → `false` (düz zemin, bordürsüz kaldırım).
+- Riskler: düşük. Hepsi ayrıntı mesh'inde, zemine yapışık ince yüzeyler.
+
 ## v33 — 01.12.2026 (test bekliyor)
 - **Malzeme ve doku (H3):** duvarlar artık tek renk değil: sıva lekeleri ve nem izleri, Beyoğlu taş binalarında kesme taş blok deseni, tuğlada hafif ton farkı.
 - **Pencere altlarından süzülen kir izleri** ve duvar diplerinde zemin hizası kir (yağmur sıçraması).
