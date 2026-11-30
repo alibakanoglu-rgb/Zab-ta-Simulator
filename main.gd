@@ -27,6 +27,7 @@ var bubbles = preload("res://world/bubbles.gd").new()
 var weather = preload("res://world/weather.gd").new()
 var traffic = preload("res://world/vehicles.gd").new()
 var car = preload("res://world/player_car.gd").new()
+var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
 const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
 var transit: Dictionary = {}
@@ -92,6 +93,8 @@ func _build_world() -> void:
 	add_child(traffic)
 	add_child(car)
 	car.crash.connect(_on_car_crash)
+	street.main = self
+	add_child(street)
 	_park_car()
 
 	player.add_child(body)
@@ -107,7 +110,7 @@ func _build_world() -> void:
 	weather.cam = cam
 	add_child(weather)
 	# 2D dünya katmanları mantık için çalışır ama çizilmez; görüntü 3D sunum katmanından gelir
-	for n in [patrol, npcs, traffic, car, bubbles, weather, body]:
+	for n in [patrol, npcs, traffic, car, bubbles, weather, body, street]:
 		n.visible = false
 	add_child(w3d)
 	w3d.setup(self)
@@ -297,6 +300,8 @@ func _toggle_map() -> void:
 # Öncelik: pazar > durak/iskele > özel olaylar > ev > yakındaki işgal nesnesi > yemek/çay.
 func _interact() -> void:
 	var pos = player.position
+	if street.interact(pos):
+		return
 	var v: Dictionary = Game.nearest_venue(pos, NEAR_DIST)
 	if not v.is_empty():
 		var id = int(v["id"])
@@ -943,4 +948,7 @@ func _update_hud() -> void:
 		elif npcs.find_near(player.position, 40.0) >= 0:
 			st["prompt"] = "Vatandaş"
 			st["prompt_sub"] = "E ile laf at"
+	var sp: Dictionary = street.hud_prompt(player.position)
+	if not sp.is_empty():
+		st.merge(sp, true)
 	hud.update_state(st)

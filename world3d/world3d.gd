@@ -116,6 +116,9 @@ func setup(m) -> void:
 		b.visible = false
 		add_child(b)
 		bubble_labels.append(b)
+	var street3d = preload("res://world3d/street_life3d.gd").new()   # sokak hayatı çizimi
+	add_child(street3d)
+	street3d.setup(m)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()

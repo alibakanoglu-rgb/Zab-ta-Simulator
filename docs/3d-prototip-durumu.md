@@ -5,6 +5,7 @@
 - Simge yapılar: `world3d/landmarks.gd` (mekân adına göre cami/minare, Galata Kulesi, saray, gar, kale, yel değirmeni, Saat Kulesi, Hadrian Kapısı).
 - Yayalar: `people_mesh.gd` + `people.gdshader` — tek MultiMesh; köşe rengi COLOR.r = malzeme, COLOR.g = sallanan uzuv; INSTANCE_CUSTOM = (gömlek, pantolon, ten/saç, yürüme fazı). Mantık: `world/npc_layer.gd` (`find_near` durdurmaz, `nearest` durdurur).
 - Araçlar: `vehicle_mesh.gd` + `vehicle.gdshader` — köşe alfa 0 gövde rengi (INSTANCE_CUSTOM), 0.5 sabit, 1 parlayan. Türler: car, classic, taxi, dolmus, bus, tram, nostalji, vapur; oyuncu aracı = pickup. Trafik mantığı: `world/vehicles.gd` (yol üzerinde s parametresi, öndekini takip).
+- Sokak hayatı: `world/street_life.gd` (mantık, `ENABLED`) + `world3d/street_life3d.gd` (iki MultiMesh: ayakta/oturan + eşya kutuları).
 - İşgal eşyaları: `props_mesh.gd` (sandalye, masa, tezgâh, kasa, tabela) — `world/patrol.gd`.
 - Oyuncu: `art/models/zabita.glb` (Hunyuan3D). `body_walk.gdshader` iskeletsiz yürüme; model uzayı yukarı -Z (boy 1.15), ön +Y; ölçek 1.8/1.15, Y'de 180°.
 - UI: `ui/style.gd` (Inter font, renkler, kart kutusu), `hud.gd`, `notify.gd` (bildirim kartları, metin önekine göre tür), `phone.gd`, `dialogue_box.gd`, `menu_panel.gd`, `pazar_panel.gd`, `stall_game.gd`, `minimap.gd` (kamerayla döner), `title_screen.gd`.

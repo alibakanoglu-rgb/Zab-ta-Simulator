@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v12 — 30.11.2026 (test bekliyor)
+- **Sokak hayatı:** cami önlerinde kartona oturmuş yaşlı amca/teyzeler, köprü ve iskelelerde mendil/çiçek satan kadınlar, kavşak kenarlarında su ve mendil satan çocuklar (bölge başına en fazla 28 kişi, saatlerine göre: çocuklar yalnızca 10-19 arası sokakta).
+- Yanlarından geçerken seslenirler ("Mendil al, hayır dua al!"). Zabıta aracıyla yanlarında yavaşlayınca/durunca sürücü camına gelirler.
+- Yanlarına gidip (araçtaysan camdayken) **E**: yaşlılara bozukluk/çorba, hal hatır sorma, sosyal yardım masasına yönlendirme ya da yer değiştirmesini rica etme; satıcılardan alışveriş, seyyar satış izni sorma, görmezden gelme.
+- Çocuklarda ceza/kovalama yok: su-mendil al, simit-ayran ısmarla, okulunu sor ya da **Sosyal Destek ekibine haber ver** (çocuk o köşeden kalıcı olarak kaybolur, vicdan +2).
+- Vicdan günde bir kez artar (para basıp vicdan toplanmasın); "yer değiştir" amir +1, vicdan −1.
+- Görünüm şimdilik prosedürel: başörtüsü, uzun etek, mendil kutusu, su kasası, çiçek kovası, karton + kâğıt bardak; çocuklar %72 boy. Çizimler gelince modelle değişecek.
+- **Kapatma:** `world/street_life.gd` başındaki `const ENABLED: bool = true` → `false` (kimse doğmaz, E/ipucu/çizim kapanır).
+- Riskler: orta. Yeni dosyalar `world/street_life.gd`, `world3d/street_life3d.gd`; `main.gd`'de 6 satır (E önceliği: yanında sokak satıcısı varsa mekân menüsünden önce o açılır), `world3d.gd`'de 3 satır. Nokta bulma mekân çevresindeki karoları tarar; hiç nokta çıkmazsa kimse görünmez.
+
 ## v11 — 30.11.2026 (test bekliyor)
 - Araçtayken **V** tuşu kamera modunu değiştirir: arkadan takip / kaput üstü (sürücü gözü). Modun adı bildirim olarak çıkar.
 - Araç hızlandıkça görüş açısı 70°'den 82°'ye yumuşakça açılır; yüksek hızda yol daha hızlı akıyor hissi verir. Araçtan inince normale döner.
