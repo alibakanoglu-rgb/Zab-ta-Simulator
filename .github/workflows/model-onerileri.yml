@@ -1,0 +1,55 @@
+# GitHub Models (ücretsiz kota) ile içerik önerisi üretir.
+# Kod YAZMAZ: yalnızca data/oneriler/ altına JSON öneri dosyası koyar ve
+# "model-onerileri-<tarih>" dalına iter. Claude oturumları inceleyip ana veriye taşır.
+# Kapatma: GitHub > Actions > "Model önerileri" > Disable workflow (ya da bu dosyayı sil).
+name: Model önerileri
+
+on:
+  schedule:
+    - cron: "40 7 * * *"   # her gün 10:40 (İstanbul)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  oneri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mevcut tipleri hazırla
+        run: python3 -c "import json;print(', '.join(json.load(open('data/npc_lines.json'))['tipler']))" > /tmp/tipler.txt
+
+      - name: GitHub Models ile NPC replikleri
+        id: ai
+        uses: actions/ai-inference@v1
+        with:
+          model: openai/gpt-4.1
+          max-tokens: 3000
+          system-prompt: |
+            Türkiye'de geçen sevecen, mizahi bir zabıta oyununun metin yazarısın.
+            Kurallar: kimseyi aşağılama, siyaset/parti/gerçek kişi/gerçek marka yok
+            (parodi markalar serbest: Turkcel, Trendoş, Doyurgan, Cıvıl, İstanbulkard).
+            Küfür yok. Her replik en fazla 120 karakter, gündelik İstanbul Türkçesi.
+            YALNIZCA geçerli JSON döndür, açıklama ya da ``` yazma.
+          prompt: |
+            Yaya tipleri: hödük, afacan, teyze, amca, genç, turist, asosyal, esnaf.
+            Oyuncu zabıtadır; yaya ona yaklaşınca tek replik söyler.
+            Her tip için 6 yeni, birbirinden farklı replik üret.
+            Biçim: {"hödük": ["...", ...], "afacan": [...], ...} (8 anahtar).
+
+      - name: Doğrula ve dala it
+        env:
+          RESP_FILE: ${{ steps.ai.outputs.response-file }}
+        run: |
+          python3 tools/model_oneri_kontrol.py "$RESP_FILE" data/npc_lines.json data/oneriler/npc_lines_$(date +%Y%m%d).json
+          git config user.name "model-onerileri"
+          git config user.email "actions@users.noreply.github.com"
+          DAL="model-onerileri-$(date +%Y%m%d)"
+          git checkout -b "$DAL"
+          git add data/oneriler
+          git commit -m "Öneri: NPC replikleri (GitHub Models)"
+          git push origin "$DAL"

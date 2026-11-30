@@ -41,6 +41,7 @@ _(boş)_
 - Sokak hayatı karakter çizimleri (dilenci, su satan çocuk, mendil satan kadın): kullanıcı Gemini'de üretecek → `art/concept/`.
 - Diğer karakter modelleri (Hunyuan3D, hy3d.tencent.ai — kullanıcının e-posta girişi lazım). Çizimler `art/concept/`.
 - **Street View referansları:** kullanıcı semt başına 3-5 ekran görüntüsü alıp `art/referans/<semt>/` klasörüne koyabilir (her biri <1 MB). Yalnızca gözlem için, oyuna konmaz.
+- **GitHub Models iş akışı:** `.github/workflows/model-onerileri.yml` her gün 10:40'da NPC replik önerisi üretir. İlk denemeyi kullanıcı GitHub > Actions > "Model önerileri" > **Run workflow** ile elle başlatabilir; hata verirse ekran görüntüsü at. Gemini bağlanınca aynı düzenle ikinci bir öneri iş akışı eklenecek.
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER

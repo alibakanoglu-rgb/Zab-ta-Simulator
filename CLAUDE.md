@@ -4,6 +4,7 @@ Bu depo, Steam için geliştirilen mizahi açık dünya oyunu **Zabıta Simülat
 
 ## Her oturumda yapılacaklar (sırayla)
 1. `YAPILACAKLAR.md` dosyasını oku. **"ACİL"** bölümü boş değilse önce onu yap (kullanıcının bildirdiği hatalar).
+1b. **Model önerileri (GitHub Models):** `git ls-remote --heads origin 'model-onerileri-*'` ile öneri dalı var mı bak. Varsa `git fetch --depth=1 origin <dal>` ve `data/oneriler/*.json` dosyasını oku; ton kurallarına uyan, tekrar etmeyen replikleri ilgili `data/*.json` dosyasına ekle (beğenmediğini at), o oturumun ilk sürümüne "model önerileri eklendi" maddesiyle dahil et, sonra dalı sil: `git push origin --delete <dal>`. Öneri dosyalarını `main`'e kopyalama; yalnız seçilen satırlar girer.
 2. Kullanıcının isteği (30.11.2026): her oturum **büyük, anlamlı bir iş** yapsın; test bekleyen sürüm sayısı bunu engellemez. Riski şöyle azalt: yeni sistemi mümkünse **ayrı dosyada** kur, `main.gd`/`world3d.gd`'ye az satırla bağla ve dosyanın başına `const ENABLED: bool = true` koy; hata çıkarsa tek satırla kapatılabilsin. Sürüm notunda bu kapatma yerini yaz.
 3. "SIRADAKİ" listesi boşsa hiçbir şey değiştirme, commit atma; kullanıcıya açıkça "YAPILACAKLAR LİSTESİ BİTTİ — yeni iş bekliyorum" diye haber ver ve dur. Bir oturumda son işi bitirip liste boşaldıysa da özetin başına aynı uyarıyı yaz. Doluysa en üstten başlayarak **sığdırabildiğin kadar çok iş yap** (kullanıcı isteği, 30.11): depoyu indirme ve dosya okuma gibi sabit maliyet oturum başına bir kez ödenir, o yüzden bir oturumda 2-4 iş hedefle. Her iş bitince 5-9. adımları o iş için uygula (ayrı sürüm, ayrı commit, push), sonra sıradakine geç. Bağlam çok dolmaya başlarsa ya da yarım kalacak bir işe başlamak üzereysen dur; yarım işi asla commit etme.
 4. Kodla. Kurallar aşağıda.
@@ -27,6 +28,7 @@ Bu depo, Steam için geliştirilen mizahi açık dünya oyunu **Zabıta Simülat
 ## Para ve hesaplar (kesin kural)
 - Hiçbir şey satın alma, abonelik başlatma, kredi/jeton yükleme, ücretli plana geçme ya da ödeme gerektiren bir servisi kullanma. Ücretli bir şey gerekiyorsa yapma; `YAPILACAKLAR.md` "BEKLEYEN" bölümüne not yaz ve kullanıcıya söyle.
 - Yeni hesap açma; yalnızca bu GitHub deposunu kullan.
+- GitHub Models yalnızca **ücretsiz kota** ile, `.github/workflows/model-onerileri.yml` üzerinden kullanılır; kota biterse beklenir, ücretli faturalandırma açılmaz. Bu model kod yazmaz, yalnızca içerik önerir.
 
 ## Kullanıcıyla iletişim
 - Kullanıcı test edip hata bildirince `YAPILACAKLAR.md` "ACİL"e yazılır (kullanıcı ya da sohbet oturumu yazar).
