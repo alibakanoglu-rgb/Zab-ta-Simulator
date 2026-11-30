@@ -29,6 +29,7 @@ var traffic = preload("res://world/vehicles.gd").new()
 var car = preload("res://world/player_car.gd").new()
 var lights = preload("res://world/traffic_lights.gd").new()   # trafik ışıkları (kapatmak: traffic_lights.gd ENABLED)
 var crossings = preload("res://world/crosswalks.gd").new()   # yaya geçitleri (kapatmak: crosswalks.gd ENABLED)
+var settings = preload("res://ui/settings.gd").new()   # ayarlar (kapatmak: settings.gd ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
 const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
@@ -74,6 +75,9 @@ func _ready() -> void:
 	Game.minute_passed.connect(_on_minute)
 	_build_world()
 	_build_ui()
+	title.settings = settings
+	add_child(settings)
+	settings.setup(self)
 	missions.setup(dialogue, patrol)
 	add_child(missions)
 	pazar.inspected.connect(missions.on_pazar_inspected)

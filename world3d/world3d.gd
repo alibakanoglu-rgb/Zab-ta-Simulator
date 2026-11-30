@@ -403,6 +403,7 @@ func _build_rain() -> void:
 
 # ---------- girdi ----------
 var cam_dist: float = 6.5                 # fare tekerleğiyle 3-14 m
+var mouse_k: float = 1.0                  # fare hassasiyeti (ui/settings.gd)
 var car_cam_mode: int = 0                 # araç kamerası: 0 = arkadan, 1 = kaput üstü
 
 
@@ -418,8 +419,8 @@ func zoom(d: float) -> void:
 
 
 func look(rel: Vector2) -> void:
-	yaw -= rel.x * 0.0035
-	pitch = clampf(pitch + rel.y * 0.003, 0.05, 1.3)
+	yaw -= rel.x * 0.0035 * mouse_k
+	pitch = clampf(pitch + rel.y * 0.003 * mouse_k, 0.05, 1.3)
 
 
 # Kamerayı oyuncunun etrafındaki en açık yöne çevir (başlangıçta duvara bakmasın).

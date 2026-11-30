@@ -1,0 +1,102 @@
+extends Node
+# Ayarlar: fare hassasiyeti, ana ses, efekt sesi, gölge, sis, görüş mesafesi. user://ayarlar.cfg'ye kaydedilir.
+# Duraklatma ekranında (Esc) sayı tuşlarıyla değişir: title_screen.gd bu düğümün key() ve text() işlevlerini çağırır.
+# Sorun çıkarsa: ENABLED = false → ayar satırları gösterilmez, kayıtlı ayarlar uygulanmaz (eski davranış).
+
+const ENABLED: bool = true
+const PATH: String = "user://ayarlar.cfg"
+const SECTION: String = "ayar"
+
+var main                          # main.gd
+var mouse: float = 1.0            # 0.3 - 2.5 çarpan
+var master_db: float = 0.0        # -40 .. +6
+var fx_db: float = 0.0            # -30 .. +6
+var shadows: bool = true
+var fog: bool = true
+var view: int = 5                 # city3d parça yarıçapı 3-6
+
+
+func setup(m) -> void:
+	main = m
+	if not ENABLED:
+		return
+	var cf: ConfigFile = ConfigFile.new()
+	if cf.load(PATH) == OK:
+		mouse = clampf(float(cf.get_value(SECTION, "fare", mouse)), 0.3, 2.5)
+		master_db = clampf(float(cf.get_value(SECTION, "ana_ses", master_db)), -40.0, 6.0)
+		fx_db = clampf(float(cf.get_value(SECTION, "efekt_ses", fx_db)), -30.0, 6.0)
+		shadows = bool(cf.get_value(SECTION, "golge", shadows))
+		fog = bool(cf.get_value(SECTION, "sis", fog))
+		view = clampi(int(cf.get_value(SECTION, "gorus", view)), 3, 6)
+	else:
+		master_db = AudioServer.get_bus_volume_db(0)
+	apply()
+
+
+func apply() -> void:
+	if not ENABLED or main == null:
+		return
+	AudioServer.set_bus_volume_db(0, master_db)
+	Sfx.fx_db = fx_db
+	var w = main.w3d
+	if w != null:
+		w.mouse_k = mouse
+		if w.sun != null:
+			w.sun.shadow_enabled = shadows
+		if w.env != null:
+			w.env.fog_enabled = fog
+		if w.city != null:
+			w.city.view = view
+
+
+func save() -> void:
+	var cf: ConfigFile = ConfigFile.new()
+	cf.set_value(SECTION, "fare", mouse)
+	cf.set_value(SECTION, "ana_ses", master_db)
+	cf.set_value(SECTION, "efekt_ses", fx_db)
+	cf.set_value(SECTION, "golge", shadows)
+	cf.set_value(SECTION, "sis", fog)
+	cf.set_value(SECTION, "gorus", view)
+	cf.save(PATH)
+
+
+# Duraklatma ekranındaki ayar satırları.
+func text() -> String:
+	if not ENABLED:
+		return ""
+	return ("AYARLAR\n1/2: fare hassasiyeti  %.1fx\n3/4: ana ses  %d dB      5/6: efekt sesi  %d dB\n" % [mouse, int(master_db), int(fx_db)]) + \
+		("7: gölge  %s      8: sis  %s      9/0: görüş mesafesi  %d (%d m)\n" % ["açık" if shadows else "kapalı", "açık" if fog else "kapalı", view, view * 96])
+
+
+# Tuşu işlediyse true döner (title_screen yeniden çizer).
+func key(k: int) -> bool:
+	if not ENABLED:
+		return false
+	match k:
+		KEY_1:
+			mouse = maxf(0.3, snappedf(mouse - 0.1, 0.1))
+		KEY_2:
+			mouse = minf(2.5, snappedf(mouse + 0.1, 0.1))
+		KEY_3, KEY_MINUS, KEY_KP_SUBTRACT:
+			master_db = maxf(-40.0, master_db - 3.0)
+		KEY_4, KEY_EQUAL, KEY_PLUS, KEY_KP_ADD:
+			master_db = minf(6.0, master_db + 3.0)
+		KEY_5:
+			fx_db = maxf(-30.0, fx_db - 3.0)
+		KEY_6:
+			fx_db = minf(6.0, fx_db + 3.0)
+		KEY_7:
+			shadows = not shadows
+		KEY_8:
+			fog = not fog
+		KEY_9:
+			view = maxi(3, view - 1)
+		KEY_0:
+			view = mini(6, view + 1)
+		_:
+			return false
+	apply()
+	save()
+	if k == KEY_5 or k == KEY_6:
+		Sfx.play("tik", 0.0)                  # yeni efekt sesini duyur
+	return true

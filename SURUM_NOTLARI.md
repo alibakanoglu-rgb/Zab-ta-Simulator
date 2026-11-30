@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v16 — 30.11.2026 (test bekliyor)
+- **Ayarlar** duraklatma ekranında (Esc): 1/2 fare hassasiyeti (0.3x-2.5x), 3/4 ana ses (eski +/- da çalışır), 5/6 efekt sesi, 7 gölge aç/kapa, 8 sis aç/kapa, 9/0 görüş mesafesi (3-6 parça = 288-576 m).
+- Her değişiklik anında uygulanır ve `user://ayarlar.cfg`'ye kaydedilir; oyun açılınca geri yüklenir.
+- Yavaş bilgisayarda: gölgeyi kapat (7) ve görüş mesafesini 3-4'e indir (9); F3 ile FPS farkına bak.
+- **Kapatma:** `ui/settings.gd` başındaki `const ENABLED: bool = true` → `false` (eski duraklatma ekranı, kayıtlı ayarlar uygulanmaz).
+- Riskler: düşük. `city3d.gd`'de VIEW sabiti yerine `view` değişkeni, `world3d.gd` fare çarpanı, `sfx.gd` efekt ses kaydırması, `title_screen.gd` duraklatma metni.
+
 ## v15 — 30.11.2026 (test bekliyor)
 - **Yayalar tipine göre görünüyor** (konuşma replikleriyle aynı tip): hödük kasketli ve bıyıklı, afacan ters kepli ve çocuk boyunda, teyze başörtülü, uzun etekli, elinde pazar poşeti; amca kasket + yelek + baston.
 - Genç sırt çantalı, turist güneş şapkalı ve göğsünde fotoğraf makinesi, asosyal kulaklıklı ve kapüşonlu, esnaf beyaz önlüklü; esnafların üçte biri simitçi: başında bezli tabla, üstünde simitler.

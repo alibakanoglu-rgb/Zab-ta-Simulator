@@ -5,6 +5,7 @@ const SOUNDS := ["duduk", "topla", "para", "bildirim", "korna", "tramvay", "mart
 var _streams: Dictionary = {}
 var _pool: Array = []
 var _next := 0
+var fx_db: float = 0.0          # efekt sesi ayarı (ui/settings.gd)
 var _amb := AudioStreamPlayer.new()
 
 
@@ -30,7 +31,7 @@ func play(snd: String, volume_db: float = 0.0, pitch: float = 1.0) -> void:
 	var p: AudioStreamPlayer = _pool[_next]
 	_next = (_next + 1) % _pool.size()
 	p.stream = _streams[snd]
-	p.volume_db = volume_db
+	p.volume_db = volume_db + fx_db
 	p.pitch_scale = pitch
 	p.play()
 

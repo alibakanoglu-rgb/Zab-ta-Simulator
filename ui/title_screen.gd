@@ -6,6 +6,7 @@ signal start_new
 signal continue_game
 
 var active := true
+var settings                  # ui/settings.gd (main bağlar)
 var paused_mode := false
 var _bg := ColorRect.new()
 var _title := Label.new()
@@ -41,7 +42,7 @@ func _show_title() -> void:
 	if FileAccess.file_exists(Game.SAVE_PATH):
 		t += "2) Devam Et (kayıttan)\n"
 	t += "\n\n" + _help()
-	t += "\nTekerlek: kamera yakınlaştır   H: korna   V: araç kamerası   F3: FPS sayacı\n\n3D Prototip v15 (yaya tipleri) • Harita taslak • Replikler taslak"
+	t += "\nTekerlek: kamera yakınlaştır   H: korna   V: araç kamerası   F3: FPS sayacı\n\n3D Prototip v16 (ayarlar) • Harita taslak • Replikler taslak"
 	_text.text = t
 
 
@@ -61,7 +62,10 @@ func open_pause() -> void:
 func _render_pause() -> void:
 	var vol = AudioServer.get_bus_volume_db(0)
 	var full = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-	_text.text = "Esc: devam   K: kaydet   Q: oyundan çık\n+/-: ses (%d dB)   F: tam ekran (%s)\n\n" % [int(vol), "açık" if full else "kapalı"] + _help() + "\n\n%s • %d. gün • %s • Para %s ₺" % [Game.hero, Game.day, Game.clock_text(), Game.fmt(Game.money)]
+	var head: String = "Esc: devam   K: kaydet   Q: oyundan çık\n+/-: ses (%d dB)   F: tam ekran (%s)\n\n" % [int(vol), "açık" if full else "kapalı"]
+	if settings != null and String(settings.text()) != "":
+		head = "Esc: devam   K: kaydet   Q: oyundan çık   F: tam ekran (%s)\n\n" % ["açık" if full else "kapalı"] + String(settings.text()) + "\n"
+	_text.text = head + _help() + "\n\n%s • %d. gün • %s • Para %s ₺" % [Game.hero, Game.day, Game.clock_text(), Game.fmt(Game.money)]
 
 
 func close() -> void:
@@ -72,6 +76,9 @@ func close() -> void:
 
 func handle_key(k: int) -> void:
 	if paused_mode:
+		if settings != null and settings.key(k):
+			_render_pause()
+			return
 		match k:
 			KEY_ESCAPE:
 				close()

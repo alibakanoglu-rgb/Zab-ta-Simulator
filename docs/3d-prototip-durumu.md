@@ -9,6 +9,7 @@
 - Trafik ışıkları: `world/traffic_lights.gd` (hat kesişimlerinden kavşak, global 20 sn saat, `must_stop`) + `world3d/traffic_lights3d.gd` (direkler).
 - Yaya geçitleri: `world/crosswalks.gd` (hat boyunca + kavşak yanı geçitler, geçen yayalar `ped["cross"]`, `must_yield`) + `world3d/crosswalks3d.gd`.
 - Yaya tipleri: `world3d/people_types.gd` (row → 9 mesh varyantı, aksesuar malzeme kodları 0.6-0.9), `world3d.gd` tip başına MultiMesh + `_ped_slot`.
+- Ayarlar: `ui/settings.gd` (ConfigFile `user://ayarlar.cfg`; `title_screen` duraklatmada `key()`/`text()` çağırır).
 - İşgal eşyaları: `props_mesh.gd` (sandalye, masa, tezgâh, kasa, tabela) — `world/patrol.gd`.
 - Oyuncu: `art/models/zabita.glb` (Hunyuan3D). `body_walk.gdshader` iskeletsiz yürüme; model uzayı yukarı -Z (boy 1.15), ön +Y; ölçek 1.8/1.15, Y'de 180°.
 - UI: `ui/style.gd` (Inter font, renkler, kart kutusu), `hud.gd`, `notify.gd` (bildirim kartları, metin önekine göre tür), `phone.gd`, `dialogue_box.gd`, `menu_panel.gd`, `pazar_panel.gd`, `stall_game.gd`, `minimap.gd` (kamerayla döner), `title_screen.gd`.

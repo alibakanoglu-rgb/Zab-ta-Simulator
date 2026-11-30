@@ -6,6 +6,7 @@ extends Node3D
 const CHUNK: int = 16
 const TILE_M: float = 6.0
 const VIEW: int = 5                 # oyuncu çevresinde kaç parça yarıçapı (16 karo x 6 m = 96 m/parça)
+var view: int = VIEW                # ayarlardan değişir (3-6)
 const WATER_Y: float = -0.7
 const WALK_Y: float = 0.0
 
@@ -137,7 +138,7 @@ func _process(_d: float) -> void:
 	var drop: Array = []
 	for k in _chunks:
 		var kv: Vector2i = k
-		if absi(kv.x - cx) > VIEW + 1 or absi(kv.y - cy) > VIEW + 1:
+		if absi(kv.x - cx) > view + 1 or absi(kv.y - cy) > view + 1:
 			drop.append(kv)
 	for kv in drop:
 		var mi: MeshInstance3D = _chunks[kv]
@@ -146,8 +147,8 @@ func _process(_d: float) -> void:
 	# en yakın eksik parçayı üret (karede bir tane)
 	var best: Vector2i = Vector2i(-1, -1)
 	var best_d: int = 1000000
-	for dy in range(-VIEW, VIEW + 1):
-		for dx in range(-VIEW, VIEW + 1):
+	for dy in range(-view, view + 1):
+		for dx in range(-view, view + 1):
 			var k2: Vector2i = Vector2i(cx + dx, cy + dy)
 			if k2.x < 0 or k2.y < 0 or k2.x * CHUNK >= _w or k2.y * CHUNK >= _h:
 				continue
