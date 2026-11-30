@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v31 — 01.12.2026 (test bekliyor)
+- **Binalar artık düz kutu değil (H1):** her semtin kendi bina karışımı var. Apartmanlarda zemin kat dükkân, kat silmesi, **cumba** ya da demir korkuluklu **balkonlar** (bir kısmı camla kapatılmış), bazılarında kiremitli kırma çatı; düz çatılarda su deposu, güneş enerjili termosifon, çanak anten, merdiven kulesi.
+- **Fatih/Balat eski evleri:** renkli cephe, üst katlar ahşap payandalı **çıkma** ile sokağa taşar, saçaklı kiremit beşik çatı, ahşap tahta kaplama, açık panjurlar, tuğla baca.
+- **Beyoğlu taş apartmanları:** yüksek tavanlı katlar, rustik zemin kat, her katta silme, pencere alınlıkları, **Fransız balkonlar**, gölge atan büyük korniş, çatıda bacalar.
+- **Kaçak kat / gecekondu** (en çok kenar mahallelerde): sıvasız tuğla, beton hatıllar, korkuluksuz balkon, tepede yarım kalmış kolonlar ve **paslı filiz demirleri**, yarım örülmüş duvar, mavi su deposu.
+- **Plazalar** yalnızca büyük yol kenarında 3x3 karoluk bloklar halinde: cam giydirme cephe, gece ofis ışıkları, giriş saçağı, çatıda teknik kat ve kırmızı uçlu anten.
+- Bitişik nizam: alçak komşuya bakan yüzler artık pencereli değil, sağır **kalkan duvarı** (ara sıra küçük bir pencere). Gece pencerelerin bir kısmında mavi televizyon ışığı.
+- **Kapatma:** `world3d/buildings3d.gd` içindeki `const ENABLED: bool = true` → `false` (eski kutu binalar ve eski yükseklikler geri gelir; shader eski alfa 0.5 duvarları yine pencereli çizer).
+- Riskler: orta. `city.gdshader` duvar bölümü yeniden yazıldı (türü köşe alfasından okur, korkulukta `discard`). Bina yükseklikleri değişti (kamera çarpışması ve tabelalar aynı fonksiyonu kullanıyor). Parça (chunk) üretimi biraz daha ağır; ilk yüklemede kısa takılma olursa haber ver.
+
 ## v30 — 30.11.2026 (test bekliyor)
 - **Ayaklı tabelalar:** tek katlı binalardaki dükkânların (v17'de tabelası çıkmayanlar) adı artık kaldırımda, duvardan 1 m önde iki ayaklı tabelada duruyor.
 - Ayaklı tabela daha dar (en fazla ≈2.4 m), iki yüzünde de yazı var; kutu yine kategori renginde.

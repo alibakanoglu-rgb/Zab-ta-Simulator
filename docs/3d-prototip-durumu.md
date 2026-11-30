@@ -17,6 +17,7 @@
 - Minimap rota: `ui/route_line.gd` (AStarGrid2D, 256x256 pencere). Telefon Harita: `ui/phone_map_app.gd`, `main.nav_target()`.
 - LOD: `city3d.gd` `LOD_ENABLED` (ayrıntı alt mesh'i, `visibility_range_end`), shader 280 m pencere sınırı.
 - Trafik kuralları: `world/red_light_fine.gd` (kırmızı ışık cezası), `world/siren.gd` (G, `vehicles.gd` `pull`, yaya tepkisi).
+- Binalar (v31, H1): `world3d/buildings3d.gd` (`ENABLED`) — tip karosu önbellekli (`kind_of`), semt stili → `MIX` karışımı, plaza 3x3 hücre + yol şartı; `height()` city3d `height_at`'in yerine geçer. Köşe alfası duvar türü: 0.05 cam, 0.15 eski ev, 0.25 taş, 0.35 tuğla, 0.5 apartman, 0.6 kalkan, 0.7 korkuluk (COLOR.b üst kenar mod 4/4, shader `discard`), 0.8 kiremit, 0.9 lamba. Shader tür başına G/F/M (zemin kat, kat, pencere modülü). Uzak siluet: çatı silüeti (kırma/beşik, kolon, merdiven kulesi, plaza anteni); yakın: korkuluk, payanda, filiz demiri ayrıntı mesh'inde; gece: tür başına pencere ışığı + TV mavisi.
 - İşgal eşyaları: `props_mesh.gd` (sandalye, masa, tezgâh, kasa, tabela) — `world/patrol.gd`.
 - Oyuncu: `art/models/zabita.glb` (Hunyuan3D). `body_walk.gdshader` iskeletsiz yürüme; model uzayı yukarı -Z (boy 1.15), ön +Y; ölçek 1.8/1.15, Y'de 180°.
 - UI: `ui/style.gd` (Inter font, renkler, kart kutusu), `hud.gd`, `notify.gd` (bildirim kartları, metin önekine göre tür), `phone.gd`, `dialogue_box.gd`, `menu_panel.gd`, `pazar_panel.gd`, `stall_game.gd`, `minimap.gd` (kamerayla döner), `title_screen.gd`.

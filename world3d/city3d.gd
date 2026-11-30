@@ -53,6 +53,12 @@ var _data: PackedByteArray = PackedByteArray()
 var _w: int = 0
 var _h: int = 0
 var _outer: MeshInstance3D
+const Bld = preload("res://world3d/buildings3d.gd")   # v31 tipolojili binalar (Bld.ENABLED ile kapanır)
+var _bld = null
+
+
+func _init() -> void:
+	_bld = Bld.new(self, FACADE, PAL)
 
 
 func _ready() -> void:
@@ -73,6 +79,7 @@ func rebuild() -> void:
 	_data = img.get_data()
 	_w = img.get_width()
 	_h = img.get_height()
+	_bld.reset(_w, _h)
 	_build_outer_sea()
 
 
@@ -115,6 +122,8 @@ func _hash(x: int, y: int) -> float:
 func height_at(x: int, y: int) -> float:
 	var t: int = t_at(x, y)
 	if t == BUILD:
+		if Bld.ENABLED:
+			return _bld.height(x, y)
 		var st: int = _st(x, y)
 		var g: int = _g(x, y)
 		var floors: int = FLOOR_BASE[st] + g % (FLOOR_SPAN[st] + 1)
@@ -295,6 +304,9 @@ func _build_chunk(k: Vector2i) -> void:
 			var z0: float = ty * TILE_M
 			var x1: float = x0 + TILE_M
 			var z1: float = z0 + TILE_M
+			if t == BUILD and Bld.ENABLED:
+				_bld.build_tile(st, sd, tx, ty)
+				continue
 			if _is_build(t):
 				var h: float = height_at(tx, ty)
 				var roof: Color = PAL[sty * 5 + _g(tx, ty) % 5]

@@ -12,7 +12,7 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### FAZ 1 — HARİTA (öncelik)
-**H1. Bina gövdeleri yeniden (yeni `world3d/buildings3d.gd`):** düz kutular yerine tipoloji: (a) 5-8 katlı apartman — zemin kat dükkân, üst katlarda **cumba/çıkma**, balkon döşemesi + demir korkuluk, girintili pencere + pervaz, kat silmeleri; (b) 2-4 katlı eski yapı (Fatih/Balat ahşap ve taş, renkli cephe, kiremit beşik/kırma çatı); (c) 19. yy Beyoğlu taş apartmanı (yüksek kat, süslü korniş, Fransız balkon); (d) modern plaza/AVM (cam cephe, sadece büyük yollarda); (e) gecekondu/kaçak kat (yarım bitmiş, filiz demirli tepe katı — kesin İstanbul detayı). Semt stili (B kanalı) tipoloji karışımını seçer. Çatı: teras + su deposu + çanak anten + güneş paneli ya da kiremit. Komşu binalar aynı sokakta bitişik nizam, farklı yükseklik (kalkan duvarı görünür). Kapatma: `ENABLED` → eski `city3d` kutuları.
+**H1b. Bina parselleri (H1 sonrası):** şu an her 6 m'lik karo ayrı bina; köşe karolarında iki çıkma birleşmiyor (köşede küçük boşluk) ve kırma çatılar sıra sıra piramit gibi. Sokak boyunca 2 karoluk parsel birleştirme (aynı tip + yükseklik), köşe binasına pahlı/yuvarlak köşe, kalkan duvarına arada bir boyalı dev reklam.
 **H2. Cephe hayatı:** klima dış üniteleri, çamaşır ipleri, tente, kepenkli dükkânlar (gece kapalı), apartman giriş kapısı + kapı numarası mavisi, zil paneli, uydu, saksılar, elektrik/telefon kabloları binadan binaya. Tek MultiMesh havuzları, LOD'lu.
 **H3. Malzeme ve doku:** `city.gdshader`'a prosedürel sıva lekesi, kir izi (pencere altı akıntı), tuğla/taş blok deseni, zemin katta grafiti/afiş izi; cephe başına ton farkı. Python ile 3-4 küçük tekrar eden doku (sıva, taş, kiremit, asfalt) `art/textures/`.
 **H4. Sokak zemini:** yükseltilmiş kaldırım bordürü (+15 cm, rampa köşelerde), tarihi sokaklarda arnavut kaldırımı, asfalt yamaları + rögar kapakları + çatlaklar, cadde ortasında refüj ve dikili ağaç, otopark çizgileri.
@@ -68,3 +68,4 @@ _(boş)_
 - v28: Oyuncuya şemsiye (has_semsiye, yağmurda yürürken elinde).
 - v29: Yayalar sirene tepki verir (yoldan kaçar, izler, laf atar).
 - v30: Tek katlı binalardaki dükkânlara kaldırımda ayaklı, iki yüzlü tabela.
+- v31: H1 tipolojili binalar (`world3d/buildings3d.gd`: apartman cumba/balkon, Balat eski ev çıkma + beşik çatı, Beyoğlu taş apartman korniş + Fransız balkon, kaçak kat filiz demiri, plaza cam cephe, kalkan duvarı).
