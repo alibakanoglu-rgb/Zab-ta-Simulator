@@ -42,7 +42,7 @@ func _show_title() -> void:
 	if FileAccess.file_exists(Game.SAVE_PATH):
 		t += "2) Devam Et (kayıttan)\n"
 	t += "\n\n" + _help()
-	t += "\nTekerlek: kamera yakınlaştır   H: korna   V: araç kamerası   F3: FPS sayacı\n\n3D Prototip v16 (ayarlar) • Harita taslak • Replikler taslak"
+	t += "\nTekerlek: kamera yakınlaştır   H: korna   V: araç kamerası   F3: FPS sayacı\n\n3D Prototip v17 (dükkân tabelaları) • Harita taslak • Replikler taslak"
 	_text.text = t
 
 

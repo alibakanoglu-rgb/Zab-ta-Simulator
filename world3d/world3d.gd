@@ -61,6 +61,7 @@ var item_mms: Array = []           # devriye eşyası ikon sırasıyla
 var _item_slots: Array = []        # ikon → [eşya indeksleri]
 var _item_count: int = -1
 var signs: Array = []
+var shop_signs = null              # shop_signs3d.gd
 var bubble_labels: Array = []
 var beam: MeshInstance3D
 var ihbar_beam: MeshInstance3D
@@ -130,6 +131,9 @@ func setup(m) -> void:
 	var zebra3d = preload("res://world3d/crosswalks3d.gd").new()   # yaya geçidi çizgileri
 	add_child(zebra3d)
 	zebra3d.setup(m)
+	shop_signs = preload("res://world3d/shop_signs3d.gd").new()   # dükkân cephe tabelaları
+	add_child(shop_signs)
+	shop_signs.setup(m, city)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()
@@ -446,6 +450,8 @@ func region_changed() -> void:
 	_veh_kind.clear()
 	city.rebuild()
 	landmarks.rebuild()
+	if shop_signs != null:
+		shop_signs.reset()
 
 
 # ---------- her kare ----------

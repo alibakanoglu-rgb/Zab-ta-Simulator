@@ -6,7 +6,6 @@ Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alı
 _(boş)_
 
 ## SIRADAKİ
-5. **Dükkân tabelaları:** Mekân (venue) adlarını binanın zemin kat cephesine yatay tabela olarak koy (Label3D + arka plan kutusu), kategori rengiyle. (Uçan tabelaların uzaklıkla küçülmesi v10'da yapıldı.)
 6. **Yağmur görünümü:** Yağarken zemin ıslak (city.gdshader'da `wet` uniform: daha koyu + düşük pürüzlülük), gökyüzü gri, yayaların %30'unda şemsiye (people mesh varyantı).
 7. **Adım ve motor sesleri:** `Sfx` ile yürürken adım sesi (zemine göre: kaldırım/çim), araçta hıza göre perdesi değişen motor uğultusu (AudioStreamGenerator ya da mevcut sfx'ten).
 8. **Pazar yeri 3D:** Pazar venue'lerinde hafta sonu tenteli tezgâh sıraları ve kalabalık (props_mesh.stall + yoğun yaya).
@@ -32,3 +31,4 @@ _(boş)_
 - v14: Yaya geçitleri (zebra çizgileri, yayalar geçitten karşıya geçer, araçlar yol verir).
 - v15: Yaya tipleri (kasket, başörtüsü, sırt çantası, fotoğraf makinesi, kulaklık, önlük, simit tablası; afacan çocuk boyu).
 - v16: Ayarlar (Esc: fare hassasiyeti, ana/efekt sesi, gölge, sis, görüş mesafesi; user://ayarlar.cfg).
+- v17: Dükkân tabelaları (mekân adları zemin kat cephesinde, kategori renginde kutu).

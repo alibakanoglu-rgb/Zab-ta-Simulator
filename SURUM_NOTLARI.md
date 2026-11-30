@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v17 — 30.11.2026 (test bekliyor)
+- **Dükkân tabelaları:** 75 m içindeki lokanta, kahveci, market, AVM, eczane/sağlık, eğlence, esnaf ve kamu mekânlarının adı, en yakın binanın zemin kat cephesinde (≈3.3 m yükseklikte) yatay tabela olarak duruyor.
+- Tabela kutusu kategori renginde, yazı beyaz; uzun adlar iki satıra bölünür, sığmazsa küçülür. Gece hafif ışıldar.
+- Aynı cepheye iki tabela binmez; en fazla 18 tabela aynı anda görünür (yakından uzağa).
+- Uçan tabelalar eskisi gibi duruyor (uzaktan yön bulmak için).
+- **Kapatma:** `world3d/shop_signs3d.gd` başındaki `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Yeni dosya `world3d/shop_signs3d.gd`; `world3d.gd`'ye 6 satır (kurulum + bölge değişince önbellek sıfırlama). Tabela tek katlı binalara asılmaz; yanlış yüze binerse ekran görüntüsü at.
+
 ## v16 — 30.11.2026 (test bekliyor)
 - **Ayarlar** duraklatma ekranında (Esc): 1/2 fare hassasiyeti (0.3x-2.5x), 3/4 ana ses (eski +/- da çalışır), 5/6 efekt sesi, 7 gölge aç/kapa, 8 sis aç/kapa, 9/0 görüş mesafesi (3-6 parça = 288-576 m).
 - Her değişiklik anında uygulanır ve `user://ayarlar.cfg`'ye kaydedilir; oyun açılınca geri yüklenir.
