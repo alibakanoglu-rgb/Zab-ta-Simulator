@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v26 — 30.11.2026 (test bekliyor)
+- **Pazar tezgâhları artık katı:** hafta sonu pazarı kurulduğunda (v20) tezgâhların içinden yürünemez; oyuncu, zabıta aracı ve yayalar tezgâha takılır, koridordan dolaşır.
+- Araçla pazara dalarsan tezgâha çarpma tepkisi verir (duvara çarpma gibi).
+- Pazar kurulurken tam bir tezgâhın üstünde duruyorsan o tezgâh sana engel olmaz (sıkışma olmasın).
+- Pazar toplanınca (19:00 ya da hafta içi) ve bölge değişince engeller kalkar.
+- **Kapatma:** `world3d/pazar3d.gd` içindeki `const BLOCK: bool = true` → `false` (tezgâhlar yine yalnız görüntü). Tüm pazar görüntüsü için `ENABLED`.
+- Riskler: düşük-orta. `systems/game_state.gd` `is_land` artık engel listesine de bakıyor (liste boşken eski hızında). Bir yerde sıkışırsan bildir.
+
 ## v25 — 30.11.2026 (test bekliyor)
 - **Telefona Harita uygulaması:** P → ana ekranda **0** (10. uygulama, yeşil "H"). Üstte çevrenin küçük haritası (kuzey yukarıda, beyaz nokta sensin), altta en yakın 9 mekân: kategori, semt ve uzaklık (m/km).
 - Haritadaki renkli noktalar listedeki numaralarla eşleşir; **1-9** ile mekânı hedef olarak işaretle, **0** işareti kaldırır.

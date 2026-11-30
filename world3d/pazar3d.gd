@@ -7,6 +7,7 @@ extends Node3D
 # Kapatmak için: ENABLED = false.
 
 const ENABLED: bool = true
+const BLOCK: bool = true                             # v26: tezgâhlar katı (oyuncu, araç, yaya içinden geçemez)
 const PM = preload("res://world3d/props_mesh.gd")
 const PT = preload("res://world3d/people_types.gd")
 const PX_PER_M: float = 8.0
@@ -71,6 +72,8 @@ func reset() -> void:
 func _show(on: bool) -> void:
 	if _stall_mm == null:
 		return
+	if not on and not Game.blocked_rects.is_empty():
+		Game.set_blockers([])
 	_stall_mm.visible = on
 	_crate_mm.visible = on
 	for v in _ppl:
@@ -168,6 +171,16 @@ func _activate(vi: int) -> void:
 		(_ppl[v2] as MultiMeshInstance3D).multimesh.instance_count = int(counts[v2])
 	_cur = vi
 	_show(true)
+	if BLOCK:
+		# tezgâh ayak izi (1.8 x 0.9 m + pay) dünya pikselinde; oyuncu o an içindeyse o tezgâh atlanır
+		var me: Vector2 = w.main.player.position
+		var rects: Array = []
+		for s2 in st:
+			var sp: Vector3 = s2[0]
+			var r: Rect2 = Rect2(sp.x * PX_PER_M - 8.0, sp.z * PX_PER_M - 4.5, 16.0, 9.0)
+			if not r.grow(6.0).has_point(me):
+				rects.append(r)
+		Game.set_blockers(rects)
 
 
 func _process(delta: float) -> void:

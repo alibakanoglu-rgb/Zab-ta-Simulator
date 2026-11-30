@@ -20,6 +20,8 @@ var venues: Array = []
 var routes: Array = []
 var by_id: Dictionary = {}
 var land: Image
+var blocked_rects: Array = []            # set_blockers() ile
+var blocked_bounds: Rect2 = Rect2()
 var map_size := Vector2(1408, 768)        # karo sayısı (bölgeye göre)
 var world_size := map_size * WORLD_SCALE
 var regions: Dictionary = {}
@@ -139,7 +141,22 @@ func tile_type(p: Vector2) -> int:
 
 
 func is_land(p: Vector2) -> bool:
-	return WALKABLE.has(tile_type(p))
+	if not WALKABLE.has(tile_type(p)):
+		return false
+	if not blocked_rects.is_empty() and blocked_bounds.has_point(p):
+		for r in blocked_rects:
+			if (r as Rect2).has_point(p):
+				return false
+	return true
+
+
+# Geçici engeller (dünya pikseli dikdörtgenleri): ör. hafta sonu pazar tezgâhları (world3d/pazar3d.gd yazar).
+func set_blockers(rects: Array) -> void:
+	blocked_rects = rects
+	blocked_bounds = Rect2()
+	for i in rects.size():
+		var r: Rect2 = rects[i]
+		blocked_bounds = r if i == 0 else blocked_bounds.merge(r)
 
 
 func nearest_venue(p: Vector2, max_d: float, filter: Callable = Callable()) -> Dictionary:
