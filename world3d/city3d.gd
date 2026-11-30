@@ -66,6 +66,7 @@ func _ready() -> void:
 	material = ShaderMaterial.new()
 	material.shader = load("res://world3d/city.gdshader")
 	material.set_shader_parameter("kepenk", 1.0 if FLife.ENABLED else 0.0)
+	preload("res://world3d/doku3d.gd").apply(material)          # v33 H3 dokular (doku3d.gd ENABLED)
 	rebuild()
 
 

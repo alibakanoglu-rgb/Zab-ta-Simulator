@@ -5,6 +5,11 @@ render_mode cull_disabled, specular_disabled;
 
 uniform float night = 0.0;
 uniform float wet = 0.0;                 // yağmur: 0 kuru, 1 sırılsıklam (rain_look3d.gd)
+uniform float doku = 0.0;                // v33 H3: 1 ise sıva/taş/asfalt/grafiti dokuları (doku3d.gd)
+uniform sampler2D siva_tex : filter_linear_mipmap, repeat_enable;
+uniform sampler2D tas_tex : filter_linear_mipmap, repeat_enable;
+uniform sampler2D asfalt_tex : filter_linear_mipmap, repeat_enable;
+uniform sampler2D grafiti_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform float kepenk = 0.0;              // v32: 1 ise gece dükkânların çoğu kepenk indirir (facade_life3d.gd)
 varying vec3 wpos;
 varying vec3 wnrm;
@@ -194,6 +199,56 @@ void fragment() {
 						emc = vec3(0.55, 0.7, 1.0);                               // televizyon ışığı
 					}
 				}
+			}
+		}
+	}
+	// H3 malzeme katmanı (yakın mesafe)
+	if (doku > 0.5 && near_detail) {
+		if (wall) {
+			vec2 wuv = vec2(along, wpos.y) / 3.0;
+			if (kind == 2) {
+				c *= 0.55 + 0.5 * texture(tas_tex, wuv).r;                     // kesme taş blokları
+			} else if (kind != 4) {
+				float sv = texture(siva_tex, wuv).r;
+				c *= kind == 3 ? 0.9 + 0.16 * sv : 0.82 + 0.32 * sv;          // sıva lekeleri
+			}
+			// pencere altından süzülen kir izi
+			if (wpos.y >= G && kind != 4 && kind != 5) {
+				float fy2 = fract((wpos.y - G) / F);
+				float fx2 = fract(along / M);
+				if (fx2 > wb.x && fx2 < wb.y && fy2 < wb.z && fy2 > wb.z - 0.28) {
+					float k2 = (fy2 - (wb.z - 0.28)) / 0.28;
+					float streak = texture(siva_tex, vec2(along * 2.5, 0.37)).r;
+					c *= 1.0 - 0.3 * k2 * streak;
+				}
+			}
+			// zemin hizasında sıçrayan kir
+			if (wpos.y < 0.7) {
+				c *= 0.8 + 0.2 * (wpos.y / 0.7);
+			}
+			// zemin katta grafiti ve yırtık afiş (vitrin camında değil: cam her zaman biraz parlar)
+			if (wpos.y > 0.3 && wpos.y < 2.6 && kind != 4 && em < 0.05) {
+				if (rnd(vec2(cell, 12.7)) > 0.5) {
+					vec4 gt = texture(grafiti_tex, vec2(along / 5.0 + rnd(vec2(cell, 1.3)), (2.6 - wpos.y) / 2.4));
+					c = mix(c, gt.rgb * 0.9, gt.a * 0.85);
+				}
+				float pc = floor(along / 0.8);
+				float pf = fract(along / 0.8);
+				if (rnd(vec2(pc, 2.9)) > 0.8 && pf > 0.06 && pf < 0.94 && wpos.y > 1.0 && wpos.y < 1.95) {
+					float torn = texture(siva_tex, vec2(along, wpos.y) * 1.7).r;
+					if (torn > 0.4) {
+						float pr = rnd(vec2(pc, 7.7));
+						vec3 pcol = pr > 0.66 ? vec3(0.85, 0.3, 0.25) : (pr > 0.33 ? vec3(0.95, 0.85, 0.3) : vec3(0.3, 0.45, 0.8));
+						c = mix(vec3(0.9, 0.88, 0.8), pcol, step(1.5, wpos.y) * 0.6 + 0.15);   // soluk afiş
+					}
+				}
+			}
+		} else if (kind == 9 && wnrm.y > 0.5 && wpos.y < 0.5 && wpos.y > -0.3) {
+			vec3 at = texture(asfalt_tex, wpos.xz / 8.0).rgb;
+			c *= 0.88 + 0.24 * at.r;                                          // tane
+			if (dot(COLOR.rgb, vec3(0.333)) < 0.3) {
+				c = mix(c, c * 0.72, at.b * 0.6);                               // asfalt yaması
+				c *= 1.0 - 0.45 * at.g;                                         // çatlak
 			}
 		}
 	}

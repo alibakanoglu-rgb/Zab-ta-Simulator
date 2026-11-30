@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v33 — 01.12.2026 (test bekliyor)
+- **Malzeme ve doku (H3):** duvarlar artık tek renk değil: sıva lekeleri ve nem izleri, Beyoğlu taş binalarında kesme taş blok deseni, tuğlada hafif ton farkı.
+- **Pencere altlarından süzülen kir izleri** ve duvar diplerinde zemin hizası kir (yağmur sıçraması).
+- **Zemin katta grafiti ve yırtık, solmuş afişler**; gece inen kepenklerin bir kısmında da grafiti var.
+- **Asfalt:** yollarda tane dokusu, kıvrımlı çatlaklar ve koyu asfalt yamaları; kaldırım ve meydanlarda hafif taş tanesi.
+- Dokular kodla üretildi: `tools/doku_uret.py` (numpy + PIL) → `art/textures/` (4 küçük PNG, toplam ≈170 KB). Godot ilk açılışta bunları içe aktarır (birkaç saniye).
+- **Kapatma:** `world3d/doku3d.gd` içindeki `const ENABLED: bool = true` → `false` (shader eski düz renklerle çizer).
+- Riskler: düşük. Yalnızca 280 m içinde çalışır. Dokular bulunamazsa uyarı yazar ve katmanı hiç açmaz.
+
 ## v32 — 01.12.2026 (test bekliyor)
 - **Cephe hayatı (H2):** pencere altlarında klima dış üniteleri, pencere önlerinde sardunyalı çiçeklikler, yağmur boruları, cephe boyunca giden telefon kabloları.
 - Dükkânların üstünde renkli **tenteler**; apartmanların bir cephesinde **giriş kapısı**, beton saçak, gece yanan kapı lambası, **mavi kapı numarası** ve zil paneli.
