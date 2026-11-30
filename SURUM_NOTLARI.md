@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v27 — 30.11.2026 (test bekliyor)
+- **Siren (araçtayken G):** yükselip alçalan siren sesi, tepe lambası hızlı kırmızı-mavi yanıp söner ve çevreyi renkli ışıkla boyar. Araçtan inince kendiliğinden kapanır.
+- **Trafik kenara çekilir:** siren açıkken önündeki (≈30 m içi, aynı yöne giden) araçlar sağa ≈1.5 m kayıp durur; tramvay kayamaz, sadece durur. Siren kapanınca yollarına devam ederler.
+- Siren açıkken kırmızıda geçme cezası (v23) kesilmez.
+- Mizah: telsiz ihbarı yokken sireni 40 sn'den uzun açık tutarsan amir fark eder: −1 ve "Sireni çay ocağına yetişmek için açmıyoruz evladım" (2 dakikada en fazla bir kez).
+- Değişiklik: siren kapalıyken tepe lambası artık yanmıyor (önceden araçta hep yanıp sönüyordu).
+- **Kapatma:** `world/siren.gd` başındaki `const ENABLED: bool = true` → `false` (G çalışmaz, lamba eskisi gibi hep yanıp söner).
+- Riskler: düşük-orta. Yeni dosya `world/siren.gd`; `vehicles.gd`'ye çekilme (12 satır), `main.gd` 7 satır, `red_light_fine.gd` 2 satır, başlık ekranı yardım metni.
+
 ## v26 — 30.11.2026 (test bekliyor)
 - **Pazar tezgâhları artık katı:** hafta sonu pazarı kurulduğunda (v20) tezgâhların içinden yürünemez; oyuncu, zabıta aracı ve yayalar tezgâha takılır, koridordan dolaşır.
 - Araçla pazara dalarsan tezgâha çarpma tepkisi verir (duvara çarpma gibi).

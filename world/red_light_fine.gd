@@ -2,7 +2,7 @@ extends Node
 # Kırmızıda geçme cezası: oyuncu zabıta aracıyla kırmızı ışıkta kavşağa girerse amir −1 ve mizahi bildirim.
 # Algılama: araç bir kavşak merkezine ENTER_R pikselden daha fazla yaklaştığı karede, gidiş ekseninin ışığı
 # kırmızıysa ceza. Sarıda geçmek serbest (Türkiye klasiği). Aynı kavşak için 30 sn, genel 8 sn bekleme.
-# Oyunda henüz siren yok; siren gelirse burada `if siren_on: return` eklenmeli.
+# Siren açıkken (world/siren.gd, G tuşu) ceza yok.
 # Kapatmak için: ENABLED = false.
 
 const ENABLED: bool = true
@@ -39,7 +39,8 @@ func _process(delta: float) -> void:
 		_cool[k] = float(_cool[k]) - delta
 		if float(_cool[k]) <= 0.0:
 			_cool.erase(k)
-	if not bool(car.driving) or lights == null or not TL.ENABLED or delta <= 0.0:
+	var siren_on: bool = main.siren != null and bool(main.siren.on)
+	if not bool(car.driving) or siren_on or lights == null or not TL.ENABLED or delta <= 0.0:
 		_inside.clear()
 		return
 	var js: Array = lights.junctions

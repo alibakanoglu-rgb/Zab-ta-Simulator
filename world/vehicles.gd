@@ -10,6 +10,8 @@ var tex: Texture2D = preload("res://art/vehicles.png")
 var focus: Node2D
 var lights                 # world/traffic_lights.gd (main bağlar; yoksa ışık yok)
 var crossings              # world/crosswalks.gd (yaya geçidi)
+const PULL_PX: float = 12.0   # sirende sağa çekilme (≈1.5 m)
+var siren                  # world/siren.gd: açıkken öndeki araçlar sağa çekilip durur
 var paths: Array = []      # {pts: PackedVector2Array, cum: PackedFloat32Array, len, kind}
 var vehicles: Array = []   # {path, s, dir, speed, src: Rect2, lane, wait, honk_cd}
 var _rng := RandomNumberGenerator.new()
@@ -113,6 +115,16 @@ func _process(delta: float) -> void:
 			if blocked and float(v["honk_cd"]) <= 0.0:
 				v["honk_cd"] = 4.0
 				honk.emit(pos, KORNA[_rng.randi() % KORNA.size()])
+		var pull_to: float = 0.0
+		if siren != null and bool(siren.on) and String(p["kind"]) != "vapur" and pos.distance_to(siren.main.car.position) < 300.0:
+			var cfw: Vector2 = Vector2.UP.rotated(float(siren.main.car.rotation))
+			var rel2: Vector2 = pos - Vector2(siren.main.car.position)
+			var ah2: float = rel2.dot(cfw)
+			if ah2 > 0.0 and ah2 < 260.0 and absf(rel2.dot(Vector2(-cfw.y, cfw.x))) < 60.0 and dir.dot(cfw) > 0.3:
+				blocked = true                 # siren: öndeki araç sağa çekilip durur
+				if String(p["kind"]) != "tram":
+					pull_to = 1.0
+		v["pull"] = move_toward(float(v.get("pull", 0.0)), pull_to, delta * 1.2)
 		if not blocked and lights != null and String(p["kind"]) != "vapur" and lights.must_stop(pos, dir):
 			blocked = true                     # kırmızı/sarı ışık
 		if not blocked and crossings != null and String(p["kind"]) != "vapur" and crossings.must_yield(pos, dir):
@@ -155,7 +167,7 @@ func _draw() -> void:
 			continue
 		var sd: Vector2 = smp[1]
 		var dir: Vector2 = sd * float(v["dir"])
-		pos += Vector2(-dir.y, dir.x) * -float(v["lane"])   # sağ şerit
+		pos += Vector2(-dir.y, dir.x) * -(float(v["lane"]) + float(v.get("pull", 0.0)) * PULL_PX)   # sağ şerit
 		var src: Rect2 = v["src"]
 		draw_set_transform(pos, dir.angle() + PI / 2.0, Vector2.ONE)
 		draw_texture_rect_region(tex, Rect2(-src.size / 2.0, src.size), src)
@@ -176,5 +188,5 @@ func pose_of(v: Dictionary) -> Array:
 	var pos: Vector2 = smp[0]
 	var sd: Vector2 = smp[1]
 	var dir: Vector2 = sd * float(v["dir"])
-	pos += Vector2(-dir.y, dir.x) * -float(v["lane"])
+	pos += Vector2(-dir.y, dir.x) * -(float(v["lane"]) + float(v.get("pull", 0.0)) * PULL_PX)
 	return [pos, dir]

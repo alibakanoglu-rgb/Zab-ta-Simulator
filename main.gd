@@ -29,6 +29,7 @@ var traffic = preload("res://world/vehicles.gd").new()
 var car = preload("res://world/player_car.gd").new()
 var lights = preload("res://world/traffic_lights.gd").new()   # trafik ışıkları (kapatmak: traffic_lights.gd ENABLED)
 var red_fine = preload("res://world/red_light_fine.gd").new()
+var siren = preload("res://world/siren.gd").new()        # G: siren (kapatmak: world/siren.gd ENABLED)
 var crossings = preload("res://world/crosswalks.gd").new()   # yaya geçitleri (kapatmak: crosswalks.gd ENABLED)
 var settings = preload("res://ui/settings.gd").new()   # ayarlar (kapatmak: settings.gd ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
@@ -131,6 +132,9 @@ func _build_world() -> void:
 		n.visible = false
 	add_child(w3d)
 	w3d.setup(self)
+	add_child(siren)                     # w3d'den sonra: tepe lambasını onun üstüne yazar
+	siren.setup(self)
+	traffic.siren = siren
 
 
 # Başlangıç noktası: evin yakınında en "açık" yürünebilir karo (dar avlu yerine sokak).
@@ -313,6 +317,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_V:
 			if car.driving:
 				_on_toast(w3d.cycle_car_cam())
+		KEY_G:
+			if car.driving and siren.ENABLED:
+				_on_toast(siren.toggle())
 		KEY_K:
 			_save()
 		KEY_L:
