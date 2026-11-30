@@ -62,6 +62,7 @@ var _item_slots: Array = []        # ikon → [eşya indeksleri]
 var _item_count: int = -1
 var signs: Array = []
 var shop_signs = null              # shop_signs3d.gd
+var pazar3d = null                 # pazar3d.gd
 var bubble_labels: Array = []
 var beam: MeshInstance3D
 var ihbar_beam: MeshInstance3D
@@ -140,6 +141,9 @@ func setup(m) -> void:
 	var move_snd = preload("res://world3d/move_sounds.gd").new()   # adım ve motor sesleri
 	add_child(move_snd)
 	move_snd.setup(self)
+	pazar3d = preload("res://world3d/pazar3d.gd").new()   # hafta sonu pazar tezgâhları ve kalabalık
+	add_child(pazar3d)
+	pazar3d.setup(self)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()
@@ -458,6 +462,8 @@ func region_changed() -> void:
 	landmarks.rebuild()
 	if shop_signs != null:
 		shop_signs.reset()
+	if pazar3d != null:
+		pazar3d.reset()
 
 
 # ---------- her kare ----------

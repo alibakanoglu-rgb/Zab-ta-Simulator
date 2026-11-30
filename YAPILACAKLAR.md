@@ -6,13 +6,13 @@ Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alı
 _(boş)_
 
 ## SIRADAKİ
-8. **Pazar yeri 3D:** Pazar venue'lerinde hafta sonu tenteli tezgâh sıraları ve kalabalık (props_mesh.stall + yoğun yaya).
 9. **Minimap rota çizgisi:** Görev hedefine giden yürünebilir yolu (karo ızgarasında A*) minimapte sarı çizgi olarak göster; her 1 sn yeniden hesapla.
 10. **Performans:** Uzak şehir parçaları için basit LOD (pencere detayı yok, birleşik bloklar), MultiMesh'lerde `visibility_range_end`. (FPS sayacı v9'da yapıldı; F3 ile ölçerek ilerle.)
 11. **Kırmızıda geçme cezası:** oyuncu zabıta aracıyla kırmızıda kavşaktan geçerse amir −1 ve mizahi bildirim ("Zabıta da olsan ışık ışıktır"); siren yoksa. `traffic_lights.gd` `state()` + `junctions` hazır.
 12. **Eski rastgele zebralar:** `city3d.gd`'deki karma (hash) ile çizilen eski zebra şeritleri artık anlamsız; v14 geçitleri test edildikten sonra kaldır.
 13. **Yaşlı yayalara gri saç:** amca/teyze tiplerinde `_ped_look` ten-saç değerini gri saç (HAIR 3) olacak şekilde seç (`world3d.gd` `_update_npcs`).
 14. **Telefona Harita uygulaması:** Telefonda mini harita + yakındaki mekân listesi, seçince hedef işaretlensin.
+15. **Pazar tezgâhlarına çarpışma:** v20 tezgâhları yalnız görüntü; oyuncu/yaya içinden geçiyor. 2D tarafta pazar açıkken tezgâh karolarını yürünmez say ya da yayaları koridora yönlendir.
 
 ## BEKLEYEN (kullanıcı gerektirir)
 - Sokak hayatı karakter çizimleri (dilenci, su satan çocuk, mendil satan kadın): kullanıcı Gemini'de üretecek → `art/concept/`.
@@ -32,3 +32,4 @@ _(boş)_
 - v17: Dükkân tabelaları (mekân adları zemin kat cephesinde, kategori renginde kutu).
 - v18: Yağmur görünümü (ıslak zemin + birikinti, gri gök, şemsiyeli yayalar).
 - v19: Adım sesleri (zemine göre) ve hıza göre motor uğultusu, scooter vınlaması.
+- v20: Pazar yeri 3D (hafta sonu tenteli tezgâh sıraları, esnaf ve kalabalık).

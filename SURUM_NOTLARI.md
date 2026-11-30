@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v20 — 30.11.2026 (test bekliyor)
+- **Pazar yeri 3D:** Cumartesi ve Pazar 07:00-19:00 arası, "...Pazarı" ve "pazar simülatörü" mekânlarının çevresindeki sokak/meydan karolarına karşılıklı iki sıra tenteli tezgâh kurulur (en fazla 10 karo, 40 tezgâh).
+- Tente renkleri karışık (kırmızı, mavi, sarı, yeşil, beyaz, turuncu); bazı tezgâhların yanında ürün kasaları.
+- Her tezgâhın arkasında beyaz önlüklü esnaf durur; tezgâh önünde ürünleri süzen müşteriler, ortadaki koridorda ağır ağır gezinen kalabalık (teyze ağırlıklı, amca, genç, turist).
+- Yalnızca oyuncuya en yakın (250 m içi) pazar çizilir; hafta içi ve akşam tezgâhlar toplanır.
+- Denetim / tezgâh açma eskisi gibi E menüsünden.
+- **Kapatma:** `world3d/pazar3d.gd` başındaki `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Yeni dosya `world3d/pazar3d.gd`, `world3d.gd`'ye 6 satır. Tezgâhlar yalnız görüntü: oyuncu ve yayalar içinden geçebilir. Test: günü Cumartesi'ye getir, Samatya/Karagümrük/Kasımpaşa Pazarı'na git.
+
 ## v19 — 30.11.2026 (test bekliyor)
 - **Adım sesleri:** yürürken her adımda ses; zemine göre değişir: kaldırım/asfalt sert "tık", park, kum ve sahada yumuşak hışırtı, köprü ve rıhtımda tok tahta sesi, yağmurlu günde ıslak şıpırtı. Shift ile koşarken daha yüksek ve sık.
 - **Motor sesi:** zabıta aracındayken hıza göre perdesi yükselen motor uğultusu (rölantide alçak, gaza basınca tizleşir). Araçtan inince yavaşça susar.
