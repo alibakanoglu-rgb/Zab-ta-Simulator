@@ -10,6 +10,13 @@
 - Yaya geçitleri: `world/crosswalks.gd` (hat boyunca + kavşak yanı geçitler, geçen yayalar `ped["cross"]`, `must_yield`) + `world3d/crosswalks3d.gd`.
 - Yaya tipleri: `world3d/people_types.gd` (row → 9 mesh varyantı, aksesuar malzeme kodları 0.6-0.9), `world3d.gd` tip başına MultiMesh + `_ped_slot`.
 - Ayarlar: `ui/settings.gd` (ConfigFile `user://ayarlar.cfg`; `title_screen` duraklatmada `key()`/`text()` çağırır).
+- Dükkân tabelaları: `world3d/shop_signs3d.gd` (18'lik havuz, cephe arama önbelleği, `STANDS` ayaklı tabela yedeği).
+- Yağmur görünümü: `world3d/rain_look3d.gd` (`wet` → `city.gdshader`, gök/sis, şemsiye MultiMesh + oyuncu şemsiyesi).
+- Hareket sesleri: `world3d/move_sounds.gd` (kodla üretilen adım WAV'ları, AudioStreamGenerator motor sesi).
+- Pazar 3D: `world3d/pazar3d.gd` (hafta sonu tezgâh/esnaf/kalabalık, `Game.set_blockers` ile katı tezgâhlar).
+- Minimap rota: `ui/route_line.gd` (AStarGrid2D, 256x256 pencere). Telefon Harita: `ui/phone_map_app.gd`, `main.nav_target()`.
+- LOD: `city3d.gd` `LOD_ENABLED` (ayrıntı alt mesh'i, `visibility_range_end`), shader 280 m pencere sınırı.
+- Trafik kuralları: `world/red_light_fine.gd` (kırmızı ışık cezası), `world/siren.gd` (G, `vehicles.gd` `pull`, yaya tepkisi).
 - İşgal eşyaları: `props_mesh.gd` (sandalye, masa, tezgâh, kasa, tabela) — `world/patrol.gd`.
 - Oyuncu: `art/models/zabita.glb` (Hunyuan3D). `body_walk.gdshader` iskeletsiz yürüme; model uzayı yukarı -Z (boy 1.15), ön +Y; ölçek 1.8/1.15, Y'de 180°.
 - UI: `ui/style.gd` (Inter font, renkler, kart kutusu), `hud.gd`, `notify.gd` (bildirim kartları, metin önekine göre tür), `phone.gd`, `dialogue_box.gd`, `menu_panel.gd`, `pazar_panel.gd`, `stall_game.gd`, `minimap.gd` (kamerayla döner), `title_screen.gd`.
