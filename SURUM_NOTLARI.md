@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v30 — 30.11.2026 (test bekliyor)
+- **Ayaklı tabelalar:** tek katlı binalardaki dükkânların (v17'de tabelası çıkmayanlar) adı artık kaldırımda, duvardan 1 m önde iki ayaklı tabelada duruyor.
+- Ayaklı tabela daha dar (en fazla ≈2.4 m), iki yüzünde de yazı var; kutu yine kategori renginde.
+- Önce cephe tabelası aranır; yalnızca uygun cephe yoksa ayaklı tabela konur. Cadde (araç yolu) üstüne konmaz.
+- **Kapatma:** `world3d/shop_signs3d.gd` içindeki `const STANDS: bool = true` → `false` (yalnız cephe tabelaları). Hepsi için `ENABLED`.
+- Riskler: düşük. Yalnızca `shop_signs3d.gd` değişti (yeni yedek yerleşim + tabela ayakları).
+
 ## v29 — 30.11.2026 (test bekliyor)
 - **Yayalar sirene tepki veriyor:** siren açıkken aracın önündeki (≈20 m, şerit genişliğinde) yayalar yolun kenarına doğru kaçar.
 - Yakındaki diğer yayalar durup izler; arada biri laf atar: "Hayırdır, nereye yangın var?", "Çekil oğlum, devlet geçiyor!", "Videoya al, videoya!" (7 replik, 5 sn'de bir).
