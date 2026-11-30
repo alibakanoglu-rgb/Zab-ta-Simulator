@@ -16,7 +16,7 @@ varying vec3 base_col;
 void vertex() {
 	vec4 c = INSTANCE_CUSTOM;
 	int si = int(c.r * 255.0 + 0.5);
-	int part = int(COLOR.r * 10.0 + 0.5);       // 0 ten, 1 gömlek, 2 pantolon, 3 saç, 4 ayakkabı, 5 göz
+	int part = int(COLOR.r * 10.0 + 0.5);       // 0 ten, 1 gömlek, 2 pantolon, 3 saç, 4 ayakkabı, 5 göz, 6-9 aksesuar
 	int limb = int(COLOR.g * 10.0 + 0.5);       // 0 yok, 1 sol bacak, 2 sağ bacak, 3 sol kol, 4 sağ kol
 	float walk = step(0.5, c.a);                // a >= 0.5: yürüyor
 	float phase = fract(c.a * 2.0) * 6.2831;
@@ -39,6 +39,10 @@ void vertex() {
 	else if (part == 2) base_col = PANTS[int(c.g * 255.0 + 0.5) % 6];
 	else if (part == 3) base_col = HAIR[(int(c.b * 255.0 + 0.5) / 4) % 5];
 	else if (part == 4) base_col = vec3(0.07, 0.06, 0.06);
+	else if (part == 6) base_col = vec3(0.10, 0.10, 0.11);           // aksesuar: koyu (kasket, kulaklık, fotoğraf makinesi)
+	else if (part == 7) base_col = vec3(0.92, 0.90, 0.85);           // aksesuar: beyaz (önlük, poşet, şapka)
+	else if (part == 8) base_col = vec3(0.62, 0.40, 0.18);           // aksesuar: kahve (simit, baston, yelek)
+	else if (part == 9) base_col = SHIRTS[(si + 4) % 10];            // aksesuar: kişiye göre renk (başörtüsü, çanta)
 	else base_col = vec3(0.05, 0.05, 0.06);
 }
 

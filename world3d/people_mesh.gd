@@ -35,6 +35,12 @@ static func _box(st: SurfaceTool, c: Vector3, s: Vector3, mat: float, limb: int)
 static func build() -> ArrayMesh:
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	add_body(st)
+	return st.commit()
+
+
+# Gövdeyi verilen SurfaceTool'a ekler (tip varyantları üstüne aksesuar koyar: people_types.gd).
+static func add_body(st: SurfaceTool) -> void:
 	for side in [-1.0, 1.0]:
 		var sx: float = side
 		var leg: int = 1 if sx < 0.0 else 2
@@ -52,4 +58,3 @@ static func build() -> ArrayMesh:
 	for ex in [-0.05, 0.05]:
 		_box(st, Vector3(ex, 1.63, -0.117), Vector3(0.035, 0.03, 0.01), EYES, 0)            # gözler
 	_box(st, Vector3(0.0, 1.57, -0.125), Vector3(0.04, 0.05, 0.03), SKIN, 0)                # burun
-	return st.commit()

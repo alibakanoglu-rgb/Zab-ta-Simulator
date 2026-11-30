@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v15 — 30.11.2026 (test bekliyor)
+- **Yayalar tipine göre görünüyor** (konuşma replikleriyle aynı tip): hödük kasketli ve bıyıklı, afacan ters kepli ve çocuk boyunda, teyze başörtülü, uzun etekli, elinde pazar poşeti; amca kasket + yelek + baston.
+- Genç sırt çantalı, turist güneş şapkalı ve göğsünde fotoğraf makinesi, asosyal kulaklıklı ve kapüşonlu, esnaf beyaz önlüklü; esnafların üçte biri simitçi: başında bezli tabla, üstünde simitler.
+- Başörtüsü ve sırt çantası rengi kişiden kişiye değişir; poşet ve baston kolla birlikte sallanır.
+- Performans: yayalar yine toplu çiziliyor (9 tip = 9 çizim çağrısı, önceden 1). F3 ile kontrol edilebilir.
+- **Kapatma:** `world3d/people_types.gd` başındaki `const ENABLED: bool = true` → `false` (herkes eski düz modele döner).
+- Riskler: düşük-orta. `world3d.gd` `_update_npcs` yeniden yazıldı (tip başına MultiMesh ve yuva sırası), `people_mesh.gd` gövdeyi `add_body`'ye ayırdı, `people.gdshader`'a 4 aksesuar rengi eklendi.
+
 ## v14 — 30.11.2026 (test bekliyor)
 - **Yaya geçitleri:** trafik hatları boyunca her ~75 m'de bir ve ışıklı kavşakların iki yanında yolu boydan boya kesen beyaz zebra çizgileri.
 - Yakındaki yayalar ara sıra geçide yürüyüp karşıya geçer; geçitte yaya varken gelen araçlar geçidin önünde durur, arkadakiler kuyruk olur.

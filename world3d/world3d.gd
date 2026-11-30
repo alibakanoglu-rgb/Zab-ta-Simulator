@@ -6,6 +6,7 @@ extends Node3D
 const Cats = preload("res://cats.gd")
 const Veh = preload("res://world/vehicles.gd")
 const PeopleMesh = preload("res://world3d/people_mesh.gd")
+const PT = preload("res://world3d/people_types.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const PM = preload("res://world3d/props_mesh.gd")
 const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur"]
@@ -47,8 +48,11 @@ var car_root: Node3D
 var car_light: MeshInstance3D
 var car_beam: SpotLight3D
 var night_k: float = 0.0
-var npc_mm: MultiMeshInstance3D
+var ped_mms: Array = []            # yaya tipi varyantı → MultiMeshInstance3D (people_types.gd)
 var _ped_look: Array = []
+var _ped_slot: PackedInt32Array = PackedInt32Array()
+var _ped_var: PackedInt32Array = PackedInt32Array()
+var _ped_region: String = ""
 var veh_mms: Dictionary = {}        # tür → MultiMeshInstance3D
 var veh_mat: ShaderMaterial
 var _veh_kind: Array = []          # araç indeksi → [tür, gövde rengi]
@@ -91,7 +95,8 @@ func setup(m) -> void:
 	_build_player()
 	_build_vehicle_meshes()
 	_build_car()
-	npc_mm = _make_people_mm()
+	for v in PT.VARIANTS:
+		ped_mms.append(_make_people_mm(PT.build(v)))
 	_build_item_meshes()
 	for i in 28:
 		var l: Label3D = Label3D.new()
@@ -221,11 +226,11 @@ func _build_item_meshes() -> void:
 
 
 # Yayalar: kutulu insan modeli + yürüme shader'ı, kişi başı renk INSTANCE_CUSTOM ile.
-func _make_people_mm() -> MultiMeshInstance3D:
+func _make_people_mm(mesh: Mesh) -> MultiMeshInstance3D:
 	var mm: MultiMesh = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
-	mm.mesh = PeopleMesh.build()
+	mm.mesh = mesh
 	mm.instance_count = 0
 	var mmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
 	mmi.multimesh = mm
@@ -595,34 +600,52 @@ func _hidden() -> Transform3D:
 
 func _update_npcs() -> void:
 	var peds: Array = main.npcs.peds
-	var mm: MultiMesh = npc_mm.multimesh
 	var n: int = peds.size()
-	if mm.instance_count != n:
-		mm.instance_count = n
+	var mms: Array = []
+	for mi in ped_mms:
+		mms.append((mi as MultiMeshInstance3D).multimesh)
+	if _ped_look.size() != n or _ped_region != Game.region:
+		_ped_region = Game.region
 		_ped_look.resize(n)
+		_ped_slot.resize(n)
+		_ped_var.resize(n)
+		var counts: Array = []
+		for v in mms.size():
+			counts.append(0)
 		for i in n:
 			var row: int = int(peds[i]["row"])
 			var h: int = absi(hash(i * 7919 + row))
+			var vt: int = PT.variant_of(row, i)
+			_ped_var[i] = vt
+			_ped_slot[i] = int(counts[vt])
+			counts[vt] = int(counts[vt]) + 1
 			# r: gömlek, g: pantolon, b: ten+saç (0-19), a: yürüme fazı (0-0.5)
 			_ped_look[i] = Color(float((row * 3 + h) % 10) / 255.0, float((h / 10) % 6) / 255.0,
 				float((h / 60) % 20) / 255.0, float((h / 1200) % 100) / 200.0)
+		for v2 in mms.size():
+			(mms[v2] as MultiMesh).instance_count = int(counts[v2])
 	var me: Vector3 = p3(main.player.position, 0.0)
 	var hr: float = Game.hour()
 	var late: bool = hr < 6.0
 	for i in n:
+		var mm: MultiMesh = mms[_ped_var[i]]
+		var slot: int = _ped_slot[i]
 		var pp: Vector2 = peds[i]["p"]
 		var w: Vector3 = p3(pp, 0.0)
 		# gece sokaklar boşalır: saat 0-6 arası yayaların çoğu evde
 		if w.distance_to(me) > CULL_M or (late and i % 5 > 1):
-			mm.set_instance_transform(i, _hidden())
+			mm.set_instance_transform(slot, _hidden())
 			continue
 		var v: Vector2 = peds[i]["v"]
 		var walking: bool = v.length() > 0.1
 		var b: Basis = Basis(Vector3.UP, yaw_of(v)) if walking else Basis(Vector3.UP, float(i))
-		mm.set_instance_transform(i, Transform3D(b, w))
+		var sc: float = PT.scale_of(_ped_var[i])
+		if sc != 1.0:
+			b = b.scaled(Vector3(sc, sc, sc))
+		mm.set_instance_transform(slot, Transform3D(b, w))
 		var lk: Color = _ped_look[i]
 		lk.a = fmod(lk.a, 0.5) + (0.5 if walking else 0.0)
-		mm.set_instance_custom_data(i, lk)
+		mm.set_instance_custom_data(slot, lk)
 
 
 # Trafikteki aracın türü ve rengi (2D'deki sprite kaynağından).
