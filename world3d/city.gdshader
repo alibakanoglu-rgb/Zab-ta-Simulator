@@ -4,6 +4,7 @@ render_mode cull_disabled, specular_disabled;
 // duvarlarda dünya konumuna göre pencere ızgarası çizilir, gece bazı pencereler yanar.
 
 uniform float night = 0.0;
+uniform float wet = 0.0;                 // yağmur: 0 kuru, 1 sırılsıklam (rain_look3d.gd)
 varying vec3 wpos;
 varying vec3 wnrm;
 
@@ -50,7 +51,21 @@ void fragment() {
 	if (COLOR.a > 0.85 && COLOR.a < 0.95) {
 		em = night * 2.5;                       // sokak lambası
 	}
+	float rough = 0.92;
+	if (wet > 0.001) {
+		if (!wall && wnrm.y > 0.5 && wpos.y < 0.5) {
+			// zemin: koyulaşır, yer yer gökyüzünü yansıtan birikinti
+			float n = sin(wpos.x * 0.83 + sin(wpos.z * 0.31) * 2.0) * sin(wpos.z * 0.71 + sin(wpos.x * 0.27) * 2.0);
+			float pud = smoothstep(0.45, 0.75, n) * wet;
+			c *= 1.0 - 0.38 * wet;
+			c = mix(c, vec3(0.46, 0.5, 0.56) * (1.0 - night * 0.75), pud * 0.5);
+			em += pud * night * 0.35;               // gece lamba ışığı birikintide parlar
+			rough = mix(0.92, 0.25, wet);
+		} else {
+			c *= 1.0 - 0.12 * wet;                 // ıslak duvar ve çatı biraz koyu
+		}
+	}
 	ALBEDO = c;
-	ROUGHNESS = 0.92;
+	ROUGHNESS = rough;
 	EMISSION = vec3(1.0, 0.82, 0.48) * em * 0.9;
 }

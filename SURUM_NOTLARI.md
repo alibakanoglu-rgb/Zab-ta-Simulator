@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v18 — 30.11.2026 (test bekliyor)
+- **Yağmur görünümü:** yağmurlu günde (günlerin ~%30'u) zemin yavaş yavaş ıslanır: asfalt ve kaldırım koyulaşır, yer yer gökyüzünü yansıtan su birikintileri çıkar. Gece birikintilerde lamba ışığı parlar.
+- Gökyüzü griye döner, güneş zayıflar, sis koyulaşır; duvar ve çatılar da hafif koyu görünür.
+- **Şemsiyeler:** yağmur başlayınca yayaların yaklaşık %30'u renkli şemsiyeyle yürür (siyah, lacivert, bordo...). Çocuk boyundaki yayaların şemsiyesi de küçük.
+- Yağmur durunca zemin ~40 saniyede kurur (ıslanma ~12 sn).
+- **Kapatma:** `world3d/rain_look3d.gd` başındaki `const ENABLED: bool = true` → `false` (zemin kuru, gök mavi, şemsiye yok; yağmur damlaları eskisi gibi yağar).
+- Riskler: düşük. Yeni dosya `world3d/rain_look3d.gd`, `city.gdshader`'a `wet` parametresi (0 iken eski görünüm), `world3d.gd`'ye 3 satır. Test için yağmurlu bir gün beklemek gerekebilir (günü atla).
+
 ## v17 — 30.11.2026 (test bekliyor)
 - **Dükkân tabelaları:** 75 m içindeki lokanta, kahveci, market, AVM, eczane/sağlık, eğlence, esnaf ve kamu mekânlarının adı, en yakın binanın zemin kat cephesinde (≈3.3 m yükseklikte) yatay tabela olarak duruyor.
 - Tabela kutusu kategori renginde, yazı beyaz; uzun adlar iki satıra bölünür, sığmazsa küçülür. Gece hafif ışıldar.
