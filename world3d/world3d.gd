@@ -688,8 +688,14 @@ func _update_signs() -> void:
 		var tier: int = int(v2["t"])
 		l.text = String(v2["n"])
 		l.position = p3(Game.venue_pos(v2), 6.5 if tier == 1 else 4.2)
-		l.modulate = Color.WHITE
-		l.outline_modulate = Cats.color_of(String(v2["c"])).darkened(0.35)
+		# Uzaklık etkisi: 30 m'ye kadar tam boy, 137 m'de %55 boy ve soluk (kalabalık azalsın)
+		var dist: float = float(near[i][0])
+		var f: float = clampf(1.0 - (dist - 240.0) / 860.0, 0.0, 1.0)
+		l.pixel_size = 0.012 * lerpf(0.55, 1.0, f)
+		var oc: Color = Cats.color_of(String(v2["c"])).darkened(0.35)
+		oc.a = lerpf(0.3, 0.85, f)
+		l.modulate = Color(1.0, 1.0, 1.0, lerpf(0.4, 1.0, f))
+		l.outline_modulate = oc
 		l.font_size = 52 if tier == 1 else 40
 		l.visible = true
 

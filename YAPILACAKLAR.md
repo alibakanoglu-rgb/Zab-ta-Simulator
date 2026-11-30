@@ -10,7 +10,7 @@ _(boş)_
 2. **Yaya geçidinde yol verme:** Zebra karosunda yaya varken araçlar dursun; yayalar zebradan karşıya geçmeyi tercih etsin.
 3. **Yayalara tip ve eşya:** `npc_lines.json` tipleri (simitçi, teyze, öğrenci, turist, esnaf...) için ayrı görünüm: simitçide baştaki simit tablası, teyzede başörtüsü + poşet, öğrencide sırt çantası, turistte fotoğraf makinesi. `people_mesh.gd`'de tip başına mesh varyantı, `world3d.gd`'de tip başına MultiMesh.
 4. **Ayarlar menüsü:** Duraklatma ekranına (Esc) fare hassasiyeti, ana ses / efekt sesi, grafik kalitesi (gölge, sis, görüş mesafesi VIEW 3-6) ayarları; `user://ayarlar.cfg`'ye kaydet.
-5. **Dükkân tabelaları:** Mekân (venue) adlarını binanın zemin kat cephesine yatay tabela olarak koy (Label3D + arka plan kutusu), kategori rengiyle. Şu anki uçan tabelaları mesafeye göre küçült.
+5. **Dükkân tabelaları:** Mekân (venue) adlarını binanın zemin kat cephesine yatay tabela olarak koy (Label3D + arka plan kutusu), kategori rengiyle. (Uçan tabelaların uzaklıkla küçülmesi v10'da yapıldı.)
 6. **Yağmur görünümü:** Yağarken zemin ıslak (city.gdshader'da `wet` uniform: daha koyu + düşük pürüzlülük), gökyüzü gri, yayaların %30'unda şemsiye (people mesh varyantı).
 7. **Araç kamerası:** Araçtayken V ile kamera modu değişsin: arkadan / kaput üstü. Hızlanınca FOV hafif artsın (hız hissi).
 8. **Adım ve motor sesleri:** `Sfx` ile yürürken adım sesi (zemine göre: kaldırım/çim), araçta hıza göre perdesi değişen motor uğultusu (AudioStreamGenerator ya da mevcut sfx'ten).
@@ -21,8 +21,9 @@ _(boş)_
 
 ## BEKLEYEN (kullanıcı gerektirir)
 - Diğer karakter modelleri (Hunyuan3D, hy3d.tencent.ai — kullanıcının e-posta girişi lazım). Çizimler `art/concept/`.
-- v5–v9 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
+- v5–v10 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
 - v1–v8: 3D şehir, Inter font + yeni arayüz, akıllı telefon, bildirim kartları, başlangıç noktası düzeltmesi, simge yapılar, semt cepheleri, Hunyuan zabıta modeli + iskeletsiz yürüme, prosedürel yayalar ve araçlar, sokak lambaları, yol şeritleri, işgal eşyaları, dönen minimap, trafik sırası, korna, kaldırımda yürüyen yayalar.
 - v9: F3 FPS sayacı (FPS, ms, çizim çağrısı).
+- v10: Uçan mekân tabelaları uzaklığa göre küçülür ve solar.

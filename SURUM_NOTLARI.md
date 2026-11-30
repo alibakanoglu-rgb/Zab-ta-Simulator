@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v10 — 30.11.2026 (test bekliyor)
+- Mekân tabelaları artık uzaklığa göre küçülür ve solar: 30 m içindekiler tam boy, ~137 m'dekiler yarı boy ve yarı saydam. Ekran daha az kalabalık görünür.
+- Tabela çerçeve rengi (kategori rengi) de uzaklıkla birlikte soluklaşır.
+- Küçük iş seçildi: v5–v9 henüz test edilmedi; büyük sistemler (trafik ışıkları) test sonrasına bırakıldı.
+- Riskler: çok düşük (yalnızca `world3d.gd` `_update_signs` içinde boyut/saydamlık hesabı).
+
 ## v9 — 30.11.2026 (test bekliyor)
 - F3: sağ altta FPS sayacı (kare süresi ms ve çizim çağrısı sayısıyla). 50+ yeşil, 30-50 sarı, 30 altı kırmızı.
 - Başlangıç ekranındaki kısayol listesine F3 eklendi.
