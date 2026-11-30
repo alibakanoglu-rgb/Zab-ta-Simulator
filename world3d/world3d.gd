@@ -389,6 +389,14 @@ func _build_rain() -> void:
 
 # ---------- girdi ----------
 var cam_dist: float = 6.5                 # fare tekerleğiyle 3-14 m
+var car_cam_mode: int = 0                 # araç kamerası: 0 = arkadan, 1 = kaput üstü
+
+
+# V tuşu: araç kamera modunu değiştir; yeni modun adını döndürür.
+func cycle_car_cam() -> String:
+	car_cam_mode = (car_cam_mode + 1) % 2
+	_cam_snap = true
+	return "Kaput kamerası" if car_cam_mode == 1 else "Arka kamera"
 
 
 func zoom(d: float) -> void:
@@ -516,6 +524,14 @@ func _update_camera(delta: float) -> void:
 	var driving: bool = bool(main.car.driving)
 	var target: Vector3 = player_root.position + Vector3(0.0, 1.5, 0.0)
 	var dist: float = cam_dist
+	# hız hissi: araç hızlandıkça görüş açısı 70'ten 82'ye açılır
+	var spd_k: float = 0.0
+	if driving:
+		spd_k = clampf(float(main.car.speed) / 240.0, 0.0, 1.0)
+	cam.fov = lerpf(cam.fov, 70.0 + 12.0 * spd_k, clampf(delta * 3.0, 0.0, 1.0))
+	if driving and car_cam_mode == 1:
+		_hood_camera(delta)
+		return
 	if driving:
 		target = car_root.position + Vector3(0.0, 1.6, 0.0)
 		dist = cam_dist + 3.5
@@ -532,12 +548,27 @@ func _update_camera(delta: float) -> void:
 			use = maxf(1.2, dist * f - 0.8)
 			break
 	var pos: Vector3 = target + dir * use
-	if _clock < 0.2:
-		cam.global_position = pos             # ilk karede doğrudan yerine otur
+	if _clock < 0.2 or _cam_snap:
+		cam.global_position = pos             # ilk karede / mod değişiminde doğrudan yerine otur
+		_cam_snap = false
 	else:
 		cam.global_position = cam.global_position.lerp(pos, clampf(delta * 10.0, 0.0, 1.0))
 	if cam.global_position.distance_to(target) > 0.2:
 		cam.look_at(target, Vector3.UP)
+
+
+var _cam_snap: bool = false
+
+
+# Kaput üstü kamera: aracın ön camının biraz üstünden, aracın baktığı yöne.
+func _hood_camera(delta: float) -> void:
+	var rot: float = -float(main.car.rotation)
+	yaw = lerp_angle(yaw, rot, clampf(delta * 6.0, 0.0, 1.0))   # araçtan inince kamera arkada kalsın
+	var fwd: Vector3 = Basis(Vector3.UP, rot) * Vector3(0.0, 0.0, -1.0)
+	var pos: Vector3 = car_root.position + Vector3(0.0, 1.3, 0.0) + fwd * 1.3   # ön camın önü, kaputun üstü (tepe lambasına girmesin)
+	cam.global_position = pos
+	_cam_snap = false
+	cam.look_at(pos + fwd * 10.0 + Vector3(0.0, -0.3, 0.0), Vector3.UP)
 
 
 # Kameranın yatay ileri ve sağ yönleri (2D piksel uzayında): yürüyüş kameraya göre olur.

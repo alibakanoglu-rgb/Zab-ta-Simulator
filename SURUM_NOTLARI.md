@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v11 — 30.11.2026 (test bekliyor)
+- Araçtayken **V** tuşu kamera modunu değiştirir: arkadan takip / kaput üstü (sürücü gözü). Modun adı bildirim olarak çıkar.
+- Araç hızlandıkça görüş açısı 70°'den 82°'ye yumuşakça açılır; yüksek hızda yol daha hızlı akıyor hissi verir. Araçtan inince normale döner.
+- Başlık ekranındaki tuş listesine "V: araç kamerası" eklendi.
+- Küçük iş seçildi: v5–v10 henüz test edilmedi; trafik ışıkları ve yaya geçidi test sonrasına bırakıldı.
+- Riskler: düşük (`world3d.gd` kamera fonksiyonu + `main.gd`'de V tuşu). Kaput kamerası aracın içini/tepe lambasını gösterirse yükseklik `_hood_camera` içinde ayarlanır.
+
 ## v10 — 30.11.2026 (test bekliyor)
 - Mekân tabelaları artık uzaklığa göre küçülür ve solar: 30 m içindekiler tam boy, ~137 m'dekiler yarı boy ve yarı saydam. Ekran daha az kalabalık görünür.
 - Tabela çerçeve rengi (kategori rengi) de uzaklıkla birlikte soluklaşır.

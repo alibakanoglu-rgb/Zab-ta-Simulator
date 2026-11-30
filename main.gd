@@ -277,6 +277,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_H:
 			if car.driving:
 				_honk()
+		KEY_V:
+			if car.driving:
+				_on_toast(w3d.cycle_car_cam())
 		KEY_K:
 			_save()
 		KEY_L:
