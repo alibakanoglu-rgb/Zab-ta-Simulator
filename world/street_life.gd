@@ -55,6 +55,7 @@ var people: Array = []         # {p, home, kind, v, face, cd, gone_day, helped_d
 var revision: int = 0          # 3D katman bu değişince yeniden kurar
 var _spare: Array = []         # boşta kalan noktalar (yer değiştiren buraya gider)
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _scan_t: float = 0.0
 
 
 func _ready() -> void:
@@ -191,6 +192,10 @@ func _process(delta: float) -> void:
 	var car_pos: Vector2 = main.car.position
 	var slow: bool = driving and absf(float(main.car.speed)) < 8.0
 	var car_left: Vector2 = -Vector2.RIGHT.rotated(float(main.car.rotation))   # sürücü tarafı (solda)
+	_scan_t -= delta
+	var rescan: bool = _scan_t <= 0.0
+	if rescan:
+		_scan_t = 0.5
 	for i in people.size():
 		var s: Dictionary = people[i]
 		s["cd"] = float(s["cd"]) - delta
@@ -203,8 +208,20 @@ func _process(delta: float) -> void:
 		var p: Vector2 = s["p"]
 		var target: Vector2 = home
 		var to_window: bool = bool(k["cam"]) and slow and car_pos.distance_to(home) < WINDOW_RANGE
+		var to_traffic: bool = false
 		if to_window:
 			target = car_pos + car_left * 22.0
+		elif bool(k["cam"]):
+			# kırmızıda bekleyen trafik aracının sürücü camına
+			if rescan:
+				s["veh"] = _stopped_vehicle_near(home)
+			var vi: int = int(s.get("veh", -1))
+			if vi >= 0 and vi < main.traffic.vehicles.size() and bool(main.traffic.vehicles[vi].get("stopped", false)):
+				var pose: Array = main.traffic.pose_of(main.traffic.vehicles[vi])
+				var vp: Vector2 = pose[0]
+				var vd: Vector2 = pose[1]
+				target = vp + Vector2(vd.y, -vd.x) * 15.0
+				to_traffic = true
 		var to: Vector2 = target - p
 		if to.length() > 3.0:
 			var step: Vector2 = to.normalized() * WALK * (1.25 if to_window else 1.0) * delta
@@ -216,10 +233,10 @@ func _process(delta: float) -> void:
 			s["window"] = false
 		else:
 			s["v"] = Vector2.ZERO
-			if to_window:
-				s["face"] = car_pos - p
-				s["window"] = true
-				if float(s["cd"]) <= 0.0:
+			if to_window or to_traffic:
+				s["face"] = (car_pos - p) if to_window else (target - home)
+				s["window"] = to_window
+				if float(s["cd"]) <= 0.0 and p.distance_to(pp) < 400.0:
 					s["cd"] = randf_range(9.0, 14.0)
 					main.bubbles.say(p, _pick(WINDOW_LINES.get(kind, [])))
 			else:
@@ -230,6 +247,24 @@ func _process(delta: float) -> void:
 			s["face"] = pp - p
 			if randf() < 0.6:
 				main.bubbles.say(p, _pick(CALLS.get(kind, [])))
+
+
+func _stopped_vehicle_near(home: Vector2) -> int:
+	if main.traffic == null:
+		return -1
+	var vs: Array = main.traffic.vehicles
+	var best: float = WINDOW_RANGE
+	var idx: int = -1
+	for vi in vs.size():
+		var v: Dictionary = vs[vi]
+		if not bool(v.get("stopped", false)):
+			continue
+		var vp: Vector2 = main.traffic.position_of(v)
+		var d: float = vp.distance_to(home)
+		if d < best:
+			best = d
+			idx = vi
+	return idx
 
 
 # Oyuncunun yanındaki (araçtaysa camdaki) kişi; yoksa -1.

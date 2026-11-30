@@ -8,6 +8,7 @@ signal honk(pos: Vector2, text: String)
 const CULL := 1700.0
 var tex: Texture2D = preload("res://art/vehicles.png")
 var focus: Node2D
+var lights                 # world/traffic_lights.gd (main bağlar; yoksa ışık yok)
 var paths: Array = []      # {pts: PackedVector2Array, cum: PackedFloat32Array, len, kind}
 var vehicles: Array = []   # {path, s, dir, speed, src: Rect2, lane, wait, honk_cd}
 var _rng := RandomNumberGenerator.new()
@@ -111,6 +112,8 @@ func _process(delta: float) -> void:
 			if blocked and float(v["honk_cd"]) <= 0.0:
 				v["honk_cd"] = 4.0
 				honk.emit(pos, KORNA[_rng.randi() % KORNA.size()])
+		if not blocked and lights != null and String(p["kind"]) != "vapur" and lights.must_stop(pos, dir):
+			blocked = true                     # kırmızı/sarı ışık
 		if not blocked and String(p["kind"]) != "vapur":
 			var my_s: float = float(v["s"])
 			var my_dir: float = float(v["dir"])
@@ -118,9 +121,10 @@ func _process(delta: float) -> void:
 				if is_same(o, v):
 					continue
 				var gap: float = (float(o["s"]) - my_s) * my_dir
-				if gap > 0.0 and gap < 52.0 and float(o["speed"]) <= float(v["speed"]):
+				if gap > 0.0 and gap < 52.0 and (bool(o.get("stopped", false)) or float(o["speed"]) <= float(v["speed"])):
 					blocked = true
 					break
+		v["stopped"] = blocked
 		if not blocked:
 			var s = float(v["s"]) + float(v["dir"]) * float(v["speed"]) * delta
 			if s > float(p["len"]) or s < 0.0:

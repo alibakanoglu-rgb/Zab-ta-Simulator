@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v13 — 30.11.2026 (test bekliyor)
+- **Trafik ışıkları:** trafik hatlarının kesiştiği ve birleştiği kavşaklarda köşe direkleri, tepede iki ışık kafası (biri kuzey-güney, biri doğu-batı akışına bakar). Lambalar gece de parlar.
+- 20 saniyelik tek döngü: 8 sn yeşil, 2 sn sarı, sonra öbür yön. Araçlar kırmızı/sarıda kavşağa ~1.5 karo kala durur; arkadakiler kuyruk olur (önceden yavaş araç duran aracın içinden geçebiliyordu, düzeldi).
+- Su/mendil satan çocuklar ve mendil/çiçek satan kadınlar artık kırmızıda bekleyen araçların da sürücü camına gidiyor.
+- Not: kavşaklar `routes.json` hatlarından bulunur; İstanbul'da 6-7, diğer şehirlerde 3-4 kavşak var. Oyuncunun aracı ışığa uymak zorunda değil (henüz ceza yok).
+- **Kapatma:** `world/traffic_lights.gd` başındaki `const ENABLED: bool = true` → `false` (direkler çizilmez, araçlar eskisi gibi akar).
+- Riskler: orta-düşük. `vehicles.gd`'de 4 satır (ışıkta dur + "stopped" bayrağı), `main.gd` 4 satır, `world3d.gd` 3 satır; yeni dosyalar `world/traffic_lights.gd`, `world3d/traffic_lights3d.gd`. Direk bir binanın içine denk gelirse o köşe atlanır.
+
 ## v12 — 30.11.2026 (test bekliyor)
 - **Sokak hayatı:** cami önlerinde kartona oturmuş yaşlı amca/teyzeler, köprü ve iskelelerde mendil/çiçek satan kadınlar, kavşak kenarlarında su ve mendil satan çocuklar (bölge başına en fazla 28 kişi, saatlerine göre: çocuklar yalnızca 10-19 arası sokakta).
 - Yanlarından geçerken seslenirler ("Mendil al, hayır dua al!"). Zabıta aracıyla yanlarında yavaşlayınca/durunca sürücü camına gelirler.

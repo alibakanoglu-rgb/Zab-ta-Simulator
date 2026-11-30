@@ -27,6 +27,7 @@ var bubbles = preload("res://world/bubbles.gd").new()
 var weather = preload("res://world/weather.gd").new()
 var traffic = preload("res://world/vehicles.gd").new()
 var car = preload("res://world/player_car.gd").new()
+var lights = preload("res://world/traffic_lights.gd").new()   # trafik ışıkları (kapatmak: traffic_lights.gd ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
 const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
@@ -91,6 +92,9 @@ func _build_world() -> void:
 	add_child(npcs)
 	traffic.focus = player
 	add_child(traffic)
+	lights.traffic = traffic
+	traffic.lights = lights
+	add_child(lights)
 	add_child(car)
 	car.crash.connect(_on_car_crash)
 	street.main = self
