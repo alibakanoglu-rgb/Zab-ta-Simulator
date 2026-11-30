@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v22 — 30.11.2026 (test bekliyor)
+- **Performans (LOD):** şehir parçalarındaki küçük ayrıntılar (çatıdaki su depoları/klimalar, kaldırım taşları, yol şeritleri, zebralar, park bankları, raylar) ayrı bir katmana alındı; kameradan ~150 m ötede çizilmez ve gölge hesabına hiç girmez.
+- Binaların pencere ve vitrin deseni 280 m ötede hesaplanmaz; uzak duvarlar düz renkte, gece hafifçe ışıldar (uzak binalardaki titreşim de azalır).
+- Sokak lambaları, ağaçlar ve bina gövdeleri uzaktan görünmeye devam eder.
+- F3 ile önce/sonra karşılaştır: özellikle gölgeler açıkken ve görüş mesafesi 5-6 iken FPS artmalı.
+- **Kapatma:** `world3d/city3d.gd` içindeki `const LOD_ENABLED: bool = true` → `false` (ayrıntılar eskisi gibi tek mesh'te; pencere uzaklık sınırı shader'da kalır, onu kapatmak için `city.gdshader`'da `280.0`'ı `99999.0` yap).
+- Riskler: orta-düşük. Ayrıntılar 150 m'de birden kaybolur (sis çoğunu gizler); yakında eksik kaldırım/şerit görürsen bildir. Yaya ve araç MultiMesh'leri zaten 170 m'de tek tek gizleniyor, onlara dokunulmadı.
+
 ## v21 — 30.11.2026 (test bekliyor)
 - **Minimap rota çizgisi:** görev hedefi varken minimapte oyuncudan hedefe giden yürünebilir yol sarı çizgiyle (siyah kenarlı) gösterilir; binaların içinden değil, sokak, meydan, köprü ve rıhtımlardan geçer.
 - Yol her saniye ve hedef değişince hemen yeniden hesaplanır; yürüdükçe çizgi kısalır.

@@ -6,7 +6,6 @@ Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alı
 _(boş)_
 
 ## SIRADAKİ
-10. **Performans:** Uzak şehir parçaları için basit LOD (pencere detayı yok, birleşik bloklar), MultiMesh'lerde `visibility_range_end`. (FPS sayacı v9'da yapıldı; F3 ile ölçerek ilerle.)
 11. **Kırmızıda geçme cezası:** oyuncu zabıta aracıyla kırmızıda kavşaktan geçerse amir −1 ve mizahi bildirim ("Zabıta da olsan ışık ışıktır"); siren yoksa. `traffic_lights.gd` `state()` + `junctions` hazır.
 12. **Eski rastgele zebralar:** `city3d.gd`'deki karma (hash) ile çizilen eski zebra şeritleri artık anlamsız; v14 geçitleri test edildikten sonra kaldır.
 13. **Yaşlı yayalara gri saç:** amca/teyze tiplerinde `_ped_look` ten-saç değerini gri saç (HAIR 3) olacak şekilde seç (`world3d.gd` `_update_npcs`).
@@ -33,3 +32,4 @@ _(boş)_
 - v19: Adım sesleri (zemine göre) ve hıza göre motor uğultusu, scooter vınlaması.
 - v20: Pazar yeri 3D (hafta sonu tenteli tezgâh sıraları, esnaf ve kalabalık).
 - v21: Minimap rota çizgisi (AStarGrid2D, kaldırımı tercih eder, uzak hedefe ara nokta).
+- v22: Performans LOD (küçük ayrıntılar 150 m'de kaybolur, gölgeye girmez; uzak pencere deseni yok).

@@ -22,6 +22,15 @@ void fragment() {
 	float em = 0.0;
 	float along = abs(wnrm.x) > 0.5 ? wpos.z : wpos.x;
 	bool wall = COLOR.a < 0.75 && abs(wnrm.y) < 0.5;
+	// LOD: 280 m ötesinde pencere/vitrin deseni yok (uzakta titreşim yapar, boşuna hesaplanır);
+	// gece uzak duvarlar ortalama pencere ışığıyla hafif parlar.
+	float cam_d = length(wpos - CAMERA_POSITION_WORLD);
+	bool near_detail = cam_d < 280.0;
+	if (wall && !near_detail) {
+		c = mix(c, vec3(0.30, 0.40, 0.50), 0.18);
+		em = night * 0.3;
+		wall = false;
+	}
 	// zemin kat: dükkân vitrini (cam + kepenk/tente şeridi), tipik İstanbul sokak cephesi
 	if (wall && wpos.y < 3.4) {
 		float shop = fract(along / 7.2);

@@ -7,6 +7,8 @@ const CHUNK: int = 16
 const TILE_M: float = 6.0
 const VIEW: int = 5                 # oyuncu çevresinde kaç parça yarıçapı (16 karo x 6 m = 96 m/parça)
 var view: int = VIEW                # ayarlardan değişir (3-6)
+const LOD_ENABLED: bool = true      # v22 performans: küçük ayrıntılar ayrı mesh, LOD_DETAIL_M ötesinde çizilmez
+const LOD_DETAIL_M: float = 150.0
 const WATER_Y: float = -0.7
 const WALK_Y: float = 0.0
 
@@ -277,6 +279,13 @@ func _is_build(t: int) -> bool:
 func _build_chunk(k: Vector2i) -> void:
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# küçük ayrıntılar (çatı kutusu, kaldırım taşı, şerit, zebra, bank, ray) ayrı mesh'e: uzakta çizilmez
+	var sd: SurfaceTool = st
+	var sdet: SurfaceTool = null
+	if LOD_ENABLED:
+		sdet = SurfaceTool.new()
+		sdet.begin(Mesh.PRIMITIVE_TRIANGLES)
+		sd = sdet
 	var nb: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
 	for ty in range(k.y * CHUNK, mini((k.y + 1) * CHUNK, _h)):
 		for tx in range(k.x * CHUNK, mini((k.x + 1) * CHUNK, _w)):
@@ -314,7 +323,7 @@ func _build_chunk(k: Vector2i) -> void:
 					var cx: float = x0 + 1.5 + hc * 2.0
 					var cz: float = z0 + 1.5 + _hash(ty, tx) * 2.0
 					var tank: Color = Color(0.9, 0.9, 0.88) if sty == 5 else Color(0.6, 0.6, 0.62)
-					_box(st, cx, cz, cx + 1.2, cz + 0.9, h, h + 0.9, tank, tank * 0.85)
+					_box(sd, cx, cz, cx + 1.2, cz + 0.9, h, h + 0.9, tank, tank * 0.85)
 				continue
 			var y: float = WALK_Y
 			if t == WATER:
@@ -347,7 +356,7 @@ func _build_chunk(k: Vector2i) -> void:
 								sz1 = z0 + 1.4
 							3:
 								sz0 = z1 - 1.4
-						_box(st, sx0, sz0, sx1, sz1, 0.0, 0.15, Color(0.66, 0.64, 0.60), Color(0.5, 0.5, 0.5))
+						_box(sd, sx0, sz0, sx1, sz1, 0.0, 0.15, Color(0.66, 0.64, 0.60), Color(0.5, 0.5, 0.5))
 						if (tx * 7 + ty * 3) % 4 == 0:
 							_lamp(st, sx0, sz0, sx1, sz1, s)
 			if t == ROAD:
@@ -356,14 +365,14 @@ func _build_chunk(k: Vector2i) -> void:
 				var vt2: bool = _is_road(t_at(tx, ty - 1)) and _is_road(t_at(tx, ty + 1))
 				var lane: Color = Color(0.92, 0.9, 0.82)
 				if hz2 and not vt2:
-					_box(st, x0 + 1.0, z0 + 2.9, x0 + 4.0, z0 + 3.1, 0.0, 0.03, lane, lane)
+					_box(sd, x0 + 1.0, z0 + 2.9, x0 + 4.0, z0 + 3.1, 0.0, 0.03, lane, lane)
 				elif vt2 and not hz2:
-					_box(st, x0 + 2.9, z0 + 1.0, x0 + 3.1, z0 + 4.0, 0.0, 0.03, lane, lane)
+					_box(sd, x0 + 2.9, z0 + 1.0, x0 + 3.1, z0 + 4.0, 0.0, 0.03, lane, lane)
 				elif hz2 and vt2 and _hash(tx, ty) > 0.82:
 					# kavşakta yaya geçidi (zebra)
 					for zi in 5:
 						var zz: float = z0 + 0.6 + float(zi) * 1.0
-						_box(st, x0 + 0.4, zz, x0 + 1.8, zz + 0.5, 0.0, 0.03, lane, lane)
+						_box(sd, x0 + 0.4, zz, x0 + 1.8, zz + 0.5, 0.0, 0.03, lane, lane)
 			if t == BRIDGE:
 				# köprü korkuluğu: suya bakan kenarlarda
 				for s in 4:
@@ -398,22 +407,36 @@ func _build_chunk(k: Vector2i) -> void:
 					var bx: float = x0 + 0.8
 					var wood: Color = Color(0.5, 0.33, 0.18)
 					var iron: Color = Color(0.2, 0.2, 0.2)
-					_box(st, bx, z0 + 4.4, bx + 1.8, z0 + 4.9, 0.4, 0.48, wood, wood * 0.8)
-					_box(st, bx, z0 + 4.85, bx + 1.8, z0 + 4.95, 0.48, 0.9, wood, wood * 0.8)
-					_box(st, bx + 0.1, z0 + 4.5, bx + 0.2, z0 + 4.8, 0.0, 0.4, iron, iron)
-					_box(st, bx + 1.6, z0 + 4.5, bx + 1.7, z0 + 4.8, 0.0, 0.4, iron, iron)
+					_box(sd, bx, z0 + 4.4, bx + 1.8, z0 + 4.9, 0.4, 0.48, wood, wood * 0.8)
+					_box(sd, bx, z0 + 4.85, bx + 1.8, z0 + 4.95, 0.48, 0.9, wood, wood * 0.8)
+					_box(sd, bx + 0.1, z0 + 4.5, bx + 0.2, z0 + 4.8, 0.0, 0.4, iron, iron)
+					_box(sd, bx + 1.6, z0 + 4.5, bx + 1.7, z0 + 4.8, 0.0, 0.4, iron, iron)
 			if t == RAIL:
 				# raylar: iki ince metal çizgi (yöne bakmadan her iki eksende)
 				var hz: bool = t_at(tx - 1, ty) == RAIL or t_at(tx + 1, ty) == RAIL
 				if hz:
-					_box(st, x0, z0 + 2.2, x1, z0 + 2.4, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
-					_box(st, x0, z0 + 3.6, x1, z0 + 3.8, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
+					_box(sd, x0, z0 + 2.2, x1, z0 + 2.4, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
+					_box(sd, x0, z0 + 3.6, x1, z0 + 3.8, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
 				else:
-					_box(st, x0 + 2.2, z0, x0 + 2.4, z1, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
-					_box(st, x0 + 3.6, z0, x0 + 3.8, z1, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
+					_box(sd, x0 + 2.2, z0, x0 + 2.4, z1, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
+					_box(sd, x0 + 3.6, z0, x0 + 3.8, z1, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
 	var mesh: ArrayMesh = st.commit()
 	var mi2: MeshInstance3D = MeshInstance3D.new()
 	mi2.mesh = mesh
 	mi2.material_override = material
 	add_child(mi2)
 	_chunks[k] = mi2
+	if sdet != null:
+		var arr: Array = sdet.commit_to_arrays()
+		var verts = arr[Mesh.ARRAY_VERTEX]
+		if not (verts is PackedVector3Array) or (verts as PackedVector3Array).is_empty():
+			return                                # açık deniz parçası: ayrıntı yok
+		var dmesh: ArrayMesh = ArrayMesh.new()
+		dmesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		var dm: MeshInstance3D = MeshInstance3D.new()
+		dm.mesh = dmesh
+		dm.material_override = material
+		dm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		dm.visibility_range_end = LOD_DETAIL_M
+		dm.visibility_range_end_margin = 20.0
+		mi2.add_child(dm)                         # parça silinince birlikte gider
