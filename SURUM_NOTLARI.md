@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v21 — 30.11.2026 (test bekliyor)
+- **Minimap rota çizgisi:** görev hedefi varken minimapte oyuncudan hedefe giden yürünebilir yol sarı çizgiyle (siyah kenarlı) gösterilir; binaların içinden değil, sokak, meydan, köprü ve rıhtımlardan geçer.
+- Yol her saniye ve hedef değişince hemen yeniden hesaplanır; yürüdükçe çizgi kısalır.
+- Yayalar gibi düşünür: kaldırım ve meydanı cadde ortasına, rayı her şeye tercih eder (cadde 1.6x, ray 3x maliyet).
+- Hedef çok uzaksa (≈180 karo üstü) çizgi hedef yönündeki bir ara noktaya kadar çizilir, yaklaştıkça tamamlanır.
+- **Kapatma:** `ui/route_line.gd` başındaki `const ENABLED: bool = true` → `false` (minimap yalnız hedef noktasını gösterir).
+- Riskler: orta-düşük. Yeni dosya `ui/route_line.gd` (Godot AStarGrid2D), `ui/minimap.gd`'ye 12 satır. Rota penceresi (256x256 karo) yeniden kurulurken çok kısa bir takılma olabilir; F3'te sıçrama görürsen bildir.
+
 ## v20 — 30.11.2026 (test bekliyor)
 - **Pazar yeri 3D:** Cumartesi ve Pazar 07:00-19:00 arası, "...Pazarı" ve "pazar simülatörü" mekânlarının çevresindeki sokak/meydan karolarına karşılıklı iki sıra tenteli tezgâh kurulur (en fazla 10 karo, 40 tezgâh).
 - Tente renkleri karışık (kırmızı, mavi, sarı, yeşil, beyaz, turuncu); bazı tezgâhların yanında ürün kasaları.

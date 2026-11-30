@@ -11,10 +11,13 @@ var target = null                # Vector2 ya da null
 var ihbar = null                 # telsiz ihbarı konumu (turuncu)
 var heading := Vector2.UP
 var cam_fwd := Vector2.UP        # kamera ileri yönü (dünya pikseli)
+var route = null                 # ui/route_line.gd (hedefe yürüme yolu)
 
 
 func _ready() -> void:
 	reload()
+	route = preload("res://ui/route_line.gd").new()
+	add_child(route)
 	clip_contents = true
 
 
@@ -25,6 +28,8 @@ func reload() -> void:
 
 
 func _process(_d: float) -> void:
+	if route != null:
+		route.update_route(player_pos, target, _d)
 	var vp: Vector2 = get_viewport_rect().size
 	position = Vector2(20, vp.y - SIZE.y - 20)
 	size = SIZE
@@ -48,6 +53,13 @@ func _draw() -> void:
 	draw_texture_rect_region(tex, Rect2(-Vector2(big, big) * k / 2.0, Vector2(big, big) * k), src, Color(1, 1, 1, 0.92))
 	draw_set_transform(Vector2.ZERO, 0.0)
 	var inner: Rect2 = Rect2(Vector2(10, 10), SIZE - Vector2(20, 20))
+	if route != null and target != null and route.points.size() > 1:
+		var pts: PackedVector2Array = PackedVector2Array()
+		var src_pts: PackedVector2Array = route.points
+		for i in src_pts.size():
+			pts.append(_to_map(src_pts[i], c, k, rot))
+		draw_polyline(pts, Color(0, 0, 0, 0.6), 6.0, true)
+		draw_polyline(pts, S.ACCENT, 3.5, true)
 	if target != null:
 		var tp: Vector2 = _to_map(target, c, k, rot)
 		var inside: bool = inner.has_point(tp)
