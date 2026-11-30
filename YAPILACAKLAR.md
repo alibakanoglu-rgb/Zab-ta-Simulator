@@ -13,7 +13,6 @@ _(boş)_
 
 ### FAZ 1 — HARİTA (öncelik)
 **H1b. Bina parselleri (H1 sonrası):** şu an her 6 m'lik karo ayrı bina; köşe karolarında iki çıkma birleşmiyor (köşede küçük boşluk) ve kırma çatılar sıra sıra piramit gibi. Sokak boyunca 2 karoluk parsel birleştirme (aynı tip + yükseklik), köşe binasına pahlı/yuvarlak köşe, kalkan duvarına arada bir boyalı dev reklam.
-**H2. Cephe hayatı:** klima dış üniteleri, çamaşır ipleri, tente, kepenkli dükkânlar (gece kapalı), apartman giriş kapısı + kapı numarası mavisi, zil paneli, uydu, saksılar, elektrik/telefon kabloları binadan binaya. Tek MultiMesh havuzları, LOD'lu.
 **H3. Malzeme ve doku:** `city.gdshader`'a prosedürel sıva lekesi, kir izi (pencere altı akıntı), tuğla/taş blok deseni, zemin katta grafiti/afiş izi; cephe başına ton farkı. Python ile 3-4 küçük tekrar eden doku (sıva, taş, kiremit, asfalt) `art/textures/`.
 **H4. Sokak zemini:** yükseltilmiş kaldırım bordürü (+15 cm, rampa köşelerde), tarihi sokaklarda arnavut kaldırımı, asfalt yamaları + rögar kapakları + çatlaklar, cadde ortasında refüj ve dikili ağaç, otopark çizgileri.
 **H5. Sokak mobilyası:** elektrik direği + kablo, çöp konteyneri (taşan poşet), otobüs durağı (reklam panolu), büfe, ATM, çay ocağı, demir bariyer/delineatör, park halindeki araç ve motosikletler, sokak kedisi/köpeği (sevgiyle), mama kabı. Veri güdümlü: `data/sokak_esyasi.json` yoğunluk tablosu (semt başına).
@@ -68,4 +67,5 @@ _(boş)_
 - v28: Oyuncuya şemsiye (has_semsiye, yağmurda yürürken elinde).
 - v29: Yayalar sirene tepki verir (yoldan kaçar, izler, laf atar).
 - v30: Tek katlı binalardaki dükkânlara kaldırımda ayaklı, iki yüzlü tabela.
+- v32: H2 cephe hayatı (`world3d/facade_life3d.gd`: klima, çiçeklik, tente, apartman girişi + kapı numarası, balkon saksı/çamaşır, sokak üstü kablo ve çamaşır ipi, gece kepenk).
 - v31: H1 tipolojili binalar (`world3d/buildings3d.gd`: apartman cumba/balkon, Balat eski ev çıkma + beşik çatı, Beyoğlu taş apartman korniş + Fransız balkon, kaçak kat filiz demiri, plaza cam cephe, kalkan duvarı).

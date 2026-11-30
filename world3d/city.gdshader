@@ -5,6 +5,7 @@ render_mode cull_disabled, specular_disabled;
 
 uniform float night = 0.0;
 uniform float wet = 0.0;                 // yağmur: 0 kuru, 1 sırılsıklam (rain_look3d.gd)
+uniform float kepenk = 0.0;              // v32: 1 ise gece dükkânların çoğu kepenk indirir (facade_life3d.gd)
 varying vec3 wpos;
 varying vec3 wnrm;
 
@@ -102,8 +103,15 @@ void fragment() {
 				vec3 awn = id > 0.66 ? vec3(0.75, 0.18, 0.15) : (id > 0.33 ? vec3(0.15, 0.42, 0.28) : vec3(0.85, 0.62, 0.15));
 				c = mix(awn, awn * 0.75, step(0.5, fract(along / 0.8)));          // çizgili tente
 			} else if (wpos.y > 0.5 && shop > 0.08 && shop < 0.92) {
-				c = id > 0.85 ? vec3(0.42, 0.43, 0.45) : vec3(0.16, 0.21, 0.25);  // kepenk ya da vitrin camı
-				em = id > 0.85 ? 0.0 : night * 0.8 + 0.08;
+				// gece: bakkal/büfe/lokanta açık kalır, diğerleri sırayla kepenk indirir
+				float id2 = rnd(vec2(floor(along / 3.0), 8.3));
+				bool shut = id > 0.85 || (kepenk > 0.5 && id2 > 0.3 && night > 0.3 + 0.4 * id2);
+				if (shut) {
+					c = vec3(0.45, 0.46, 0.48) * (fract(wpos.y / 0.09) < 0.25 ? 0.78 : 1.0);   // oluklu kepenk
+				} else {
+					c = vec3(0.16, 0.21, 0.25);                                   // vitrin camı
+					em = night * 0.8 + 0.08;
+				}
 			} else if (kind == 2 && fract(wpos.y / 0.45) < 0.08) {
 				c *= 0.82;                                                        // taş derz (rustik zemin)
 			}

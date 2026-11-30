@@ -53,6 +53,7 @@ var _data: PackedByteArray = PackedByteArray()
 var _w: int = 0
 var _h: int = 0
 var _outer: MeshInstance3D
+const FLife = preload("res://world3d/facade_life3d.gd")   # v32 cephe hayatı (gece kepenk)
 const Bld = preload("res://world3d/buildings3d.gd")   # v31 tipolojili binalar (Bld.ENABLED ile kapanır)
 var _bld = null
 
@@ -64,6 +65,7 @@ func _init() -> void:
 func _ready() -> void:
 	material = ShaderMaterial.new()
 	material.shader = load("res://world3d/city.gdshader")
+	material.set_shader_parameter("kepenk", 1.0 if FLife.ENABLED else 0.0)
 	rebuild()
 
 

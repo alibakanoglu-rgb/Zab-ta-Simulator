@@ -56,12 +56,15 @@ var _type: PackedByteArray = PackedByteArray()
 var _w: int = 0
 var _h: int = 0
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+const FL = preload("res://world3d/facade_life3d.gd")   # v32 cephe hayatı (FL.ENABLED ile kapanır)
+var _fl = null
 var _x0: float = 0.0           # işlenen karonun köşesi
 var _z0: float = 0.0
 
 
 func _init(c, facade: Array, pal: Array) -> void:
 	city = c
+	_fl = FL.new(self)
 	_facade = facade
 	_pal = pal
 
@@ -373,25 +376,35 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 	var trim: Color = Color(0.9, 0.89, 0.85)
 	var slab: Color = Color(0.78, 0.77, 0.74)
 	var wt: float = h - 0.5 if hip else h
+	var entrance: bool = true
 	for s in 4:
 		if not street[s]:
 			continue
 		_fq(st, s, 0.0, TILE, 0.0, 0.0, wt, wall)
+		var cu0: float = 9.0
+		var cu1: float = -9.0
 		_fb(sd, s, 0.0, TILE, 0.0, 0.14, gh - 0.06, gh + 0.12, trim, _dk(trim, 0.85), true)
 		if not hip:
 			_fb(sd, s, 0.0, TILE, -0.05, 0.12, h - 0.1, h + 0.06, trim, _dk(trim, 0.85), true)
 		if n < 1:
+			if FL.ENABLED:
+				_fl.side(sd, s, APT, gh, fh, n, wt, sty, cu0, cu1, entrance, 0.0)
+				entrance = false
 			continue
 		var r: float = rng.randf()
 		if sty <= 2 and n >= 2 and r < 0.4:
 			# cumba: birinci kattan son kata kadar 0.9 m çıkma, iki pencereli
 			var ctop: float = gh + float(n) * fh
 			_fb(st, s, 1.5, 4.5, 0.0, 0.9, gh, ctop, _wa(roof, 1.0), wall, true)
+			cu0 = 1.5
+			cu1 = 4.5
 			_fb(sd, s, 1.35, 4.65, 0.0, 1.05, ctop, ctop + 0.12, trim, _dk(trim, 0.85), true)
 		elif r < 0.88:
 			var full: bool = rng.randf() < 0.45
 			var u0: float = 0.3 if full else 1.5
 			var u1: float = 5.7 if full else 4.5
+			cu0 = u0
+			cu1 = u1
 			for i in n:
 				var yb: float = gh + float(i) * fh
 				if rng.randf() < 0.25:
@@ -400,6 +413,11 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 				else:
 					_fb(st, s, u0, u1, 0.0, 1.05, yb, yb + 0.15, slab, _dk(slab, 0.9), true)
 					_rail(sd, s, u0 + 0.05, u1 - 0.05, 1.0, yb + 0.15, yb + 1.1)
+					if FL.ENABLED:
+						_fl.balcony(sd, s, u0, u1, yb)
+		if FL.ENABLED:
+			_fl.side(sd, s, APT, gh, fh, n, wt, sty, cu0, cu1, entrance, 0.0)
+			entrance = false
 	if hip:
 		_hip(st, h - 0.5, 1.6, 0.4, _wa(TILE_PAL[rng.randi() % 3], A_TILE))
 		_top(st, h - 0.5, roof)
@@ -407,6 +425,13 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 		_top(st, h - 0.4, roof)
 		_parapet_back(st, street, h, wall)
 		_roof_items(st, sd, h - 0.4, wall, n >= 3)
+
+
+func _first(street: Array) -> int:
+	for s in 4:
+		if street[s]:
+			return s
+	return -1
 
 
 func _top(st: SurfaceTool, y: float, col: Color) -> void:
@@ -435,6 +460,8 @@ func _old(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			continue
 		e[s] = od + 0.45
 		o[s] = od
+		if FL.ENABLED:
+			_fl.side(sd, s, OLD, gh, fh, n, h, 0, 9.0, -9.0, false, od)
 		if s >= 2:
 			any_ns = true
 		if not cikma:
@@ -480,6 +507,8 @@ func _stone(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 		var cumba: bool = n >= 3 and rng.randf() < 0.3
 		if cumba:
 			_fb(st, s, 1.0, 5.0, 0.0, 0.7, gh + fh, gh + float(n) * fh, light, wall, true)
+		if FL.ENABLED:
+			_fl.side(sd, s, STONE, gh, fh, n, h - 1.0, 1, 1.0 if cumba else 9.0, 5.0 if cumba else -9.0, s == _first(street), 0.0)
 		for i in n:
 			if cumba and i > 0:
 				break
@@ -512,6 +541,8 @@ func _kacak(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 		_fq(st, s, 0.0, TILE, 0.0, 0.0, h, wall)
 		if n >= 1 and rng.randf() < 0.45:
 			_fb(st, s, 0.0, TILE, 0.0, 0.9, gh, gh + 0.18, conc, _dk(conc, 0.85), true)
+		if FL.ENABLED:
+			_fl.side(sd, s, KACAK, gh, fh, n, h, 3, 9.0, -9.0, s == _first(street), 0.0)
 	_top(st, h, roof.lerp(conc, 0.6))
 	if rng.randf() < 0.75:
 		# "bir kat daha çıkacağız": kolonlar ve paslı filiz demirleri

@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v32 — 01.12.2026 (test bekliyor)
+- **Cephe hayatı (H2):** pencere altlarında klima dış üniteleri, pencere önlerinde sardunyalı çiçeklikler, yağmur boruları, cephe boyunca giden telefon kabloları.
+- Dükkânların üstünde renkli **tenteler**; apartmanların bir cephesinde **giriş kapısı**, beton saçak, gece yanan kapı lambası, **mavi kapı numarası** ve zil paneli.
+- Açık balkonlarda saksılar, **çamaşır ipi** (rengârenk çamaşırlarla), arada bir çanak anten.
+- Dar sokaklarda karşı binaya uzanan **sarkık elektrik kabloları** ve sokak üstünden geçen çamaşır ipleri (en çok Balat, Tarlabaşı ve kenar mahallelerde).
+- **Gece kepenkler iner:** hava karardıkça dükkânların çoğu oluklu kepenk indirir; bakkal, büfe, lokanta gibi bir kısmı ışıklı kalır.
+- **Kapatma:** `world3d/facade_life3d.gd` içindeki `const ENABLED: bool = true` → `false` (eşyalar çizilmez, gece kepenk inmez).
+- Riskler: düşük-orta. Hepsi ayrıntı mesh'inde (150 m ötesi çizilmez, gölge yok); parça üretimi biraz daha uzar. Kablolar 5.5 m üstünde, araçlara değmez.
+
 ## v31 — 01.12.2026 (test bekliyor)
 - **Binalar artık düz kutu değil (H1):** her semtin kendi bina karışımı var. Apartmanlarda zemin kat dükkân, kat silmesi, **cumba** ya da demir korkuluklu **balkonlar** (bir kısmı camla kapatılmış), bazılarında kiremitli kırma çatı; düz çatılarda su deposu, güneş enerjili termosifon, çanak anten, merdiven kulesi.
 - **Fatih/Balat eski evleri:** renkli cephe, üst katlar ahşap payandalı **çıkma** ile sokağa taşar, saçaklı kiremit beşik çatı, ahşap tahta kaplama, açık panjurlar, tuğla baca.
