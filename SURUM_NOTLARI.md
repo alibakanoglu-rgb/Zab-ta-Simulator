@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v29 — 30.11.2026 (test bekliyor)
+- **Yayalar sirene tepki veriyor:** siren açıkken aracın önündeki (≈20 m, şerit genişliğinde) yayalar yolun kenarına doğru kaçar.
+- Yakındaki diğer yayalar durup izler; arada biri laf atar: "Hayırdır, nereye yangın var?", "Çekil oğlum, devlet geçiyor!", "Videoya al, videoya!" (7 replik, 5 sn'de bir).
+- Yaya geçidinden karşıya geçmekte olanlara dokunulmaz (geçişlerini bitirirler).
+- **Kapatma:** `world/siren.gd` içindeki `const PEDS_REACT: bool = true` → `false` (siren kalır, yayalar tepki vermez).
+- Riskler: düşük. Yalnızca `world/siren.gd`'ye 40 satır.
+
 ## v28 — 30.11.2026 (test bekliyor)
 - **Oyuncuya şemsiye:** telefondan Trendoş'ta şemsiye aldıysan, yağmurlu günde yürürken zabıtanın elinde lacivert şemsiye görünür (yayalarınkiyle aynı model).
 - Araçta ya da scooter'dayken şemsiye kapanır (görünmez); zemin ıslanmaya başlayınca (~4 sn) açılır.

@@ -7,7 +7,8 @@ _(boş)_
 
 ## SIRADAKİ
 12. **Eski rastgele zebralar:** `city3d.gd`'deki karma (hash) ile çizilen eski zebra şeritleri artık anlamsız; v14 geçitleri test edildikten sonra kaldır.
-17. **Siren açıkken yayalar:** siren yaklaşınca yoldaki/geçitteki yayalar kaldırıma kaçsın, bazıları balkondan bakar gibi durup izlesin (baloncuk replikleri).
+19. **Pazar esnafıyla yüz yüze:** v20 tezgâhındaki esnafa yaklaşıp E'ye basınca o tezgâhın `pazar.json` kaydıyla denetim açılsın (şu an pazar denetimi mekân noktasından açılıyor).
+20. **Tek katlı binalara ayaklı tabela:** v17 dükkân tabelaları tek katlı binalara asılmıyor; bu mekânlar için kaldırıma A tipi ayaklı tabela (props_mesh.sign_board) konsun.
 
 ## BEKLEYEN (kullanıcı gerektirir)
 - Sokak hayatı karakter çizimleri (dilenci, su satan çocuk, mendil satan kadın): kullanıcı Gemini'de üretecek → `art/concept/`.
@@ -36,3 +37,4 @@ _(boş)_
 - v26: Pazar tezgâhları katı (Game.set_blockers, is_land engel listesi).
 - v27: Siren (G): ses, kırmızı-mavi tepe lambası, trafik sağa çekilir, kırmızı ışık cezası yok, ihbarsız siren kötüye kullanımı.
 - v28: Oyuncuya şemsiye (has_semsiye, yağmurda yürürken elinde).
+- v29: Yayalar sirene tepki verir (yoldan kaçar, izler, laf atar).

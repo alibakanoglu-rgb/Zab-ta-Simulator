@@ -22,6 +22,18 @@ var _on_t: float = 0.0
 var _abuse_cd: float = 0.0
 var _clock: float = 0.0
 var _omni: OmniLight3D = null
+var _ped_t: float = 0.0
+var _say_cd: float = 0.0
+const PEDS_REACT: bool = true           # v29: yayalar yoldan çekilir, bazıları durup izler (kapatmak: false)
+const PED_LINES: Array = [
+	"Hayırdır, nereye yangın var?",
+	"Sirenli zabıta... Kesin pazarda tartı hilesi.",
+	"Çekil oğlum, devlet geçiyor!",
+	"Bu siren benim telefonun zil sesine benziyor.",
+	"Videoya al, videoya!",
+	"Simitçiye mi gidiyorlar acaba?",
+	"Ben bir şey yapmadım ama yine de kenara çekileyim.",
+]
 
 
 func setup(m) -> void:
@@ -102,6 +114,12 @@ func _process(delta: float) -> void:
 			Game.apply_fx({"amir": -1})
 			Game.toast.emit(String(ABUSE_LINES[randi() % ABUSE_LINES.size()]))
 	_update_lamp()
+	if on and PEDS_REACT and not Game.paused:
+		_say_cd = maxf(0.0, _say_cd - delta)
+		_ped_t -= delta
+		if _ped_t <= 0.0:
+			_ped_t = 0.5
+			_react_peds()
 
 
 # world3d._update_car lambayı her kare yazar; bu düğüm ondan sonra işlediği için (main'de w3d'den sonra
@@ -125,3 +143,33 @@ func _update_lamp() -> void:
 		lm.emission_energy_multiplier = 0.0
 		if _omni != null:
 			_omni.light_energy = 0.0
+
+
+# Sirene tepki: aracın önündeki yol üstündeki yayalar yana kaçar, yakındaki diğerleri durup izler.
+func _react_peds() -> void:
+	var cp: Vector2 = main.car.position
+	var cfw: Vector2 = Vector2.UP.rotated(float(main.car.rotation))
+	var side: Vector2 = Vector2(-cfw.y, cfw.x)
+	var peds: Array = main.npcs.peds
+	var watcher: int = -1
+	for i in peds.size():
+		var ped: Dictionary = peds[i]
+		if ped.has("cross"):
+			continue                           # geçitten geçen yaya crosswalks.gd'de
+		var pp: Vector2 = ped["p"]
+		var rel: Vector2 = pp - cp
+		if absf(rel.x) > 170.0 or absf(rel.y) > 170.0:
+			continue
+		var ahead: float = rel.dot(cfw)
+		var lat: float = rel.dot(side)
+		if ahead > -20.0 and ahead < 170.0 and absf(lat) < 70.0:
+			ped["v"] = side * (32.0 if lat >= 0.0 else -32.0)   # aracın yolundan yana kaç
+			ped["t"] = 1.6
+		elif rel.length() < 150.0:
+			ped["v"] = Vector2.ZERO               # durup izle
+			ped["t"] = 2.0
+			watcher = i
+	if watcher >= 0 and _say_cd <= 0.0:
+		_say_cd = 5.0
+		var wp: Vector2 = peds[watcher]["p"]
+		main.bubbles.say(wp, String(PED_LINES[randi() % PED_LINES.size()]))
