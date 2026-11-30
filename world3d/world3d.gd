@@ -801,7 +801,7 @@ func _update_bubbles() -> void:
 
 
 func _update_beams() -> void:
-	var tp = main.missions.target_pos()
+	var tp = main.nav_target()
 	if tp != null:
 		var t2: Vector2 = tp
 		beam.position = p3(t2, 45.0)

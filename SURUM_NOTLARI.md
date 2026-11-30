@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v25 — 30.11.2026 (test bekliyor)
+- **Telefona Harita uygulaması:** P → ana ekranda **0** (10. uygulama, yeşil "H"). Üstte çevrenin küçük haritası (kuzey yukarıda, beyaz nokta sensin), altta en yakın 9 mekân: kategori, semt ve uzaklık (m/km).
+- Haritadaki renkli noktalar listedeki numaralarla eşleşir; **1-9** ile mekânı hedef olarak işaretle, **0** işareti kaldırır.
+- İşaretlenen yer görev hedefinin önüne geçer: minimapte sarı nokta + rota çizgisi (v21), şehirde sarı ışık sütunu, büyük haritada (M) işaret.
+- Hedefe ~8 m yaklaşınca "İşaretli yere vardın" bildirimi gelir ve işaret kalkar; sonra görev hedefi geri döner.
+- **Kapatma:** `ui/phone_map_app.gd` başındaki `const ENABLED: bool = true` → `false` (uygulama ana ekrandan kalkar).
+- Riskler: düşük. Yeni dosya `ui/phone_map_app.gd`; `phone.gd` uygulama listesi `apps` değişkenine taşındı, `main.gd`'ye `nav_target()` (14 satır), `world3d.gd` 1 satır.
+
 ## v24 — 30.11.2026 (test bekliyor)
 - **Yaşlı yayalara gri saç:** amca ve teyze tipindeki yayaların saçı (ve amcaların bıyığı) gri; her beş kişiden biri "boyatmış", koyu saçlı.
 - Pazar kalabalığındaki (v20) amca ve teyzeler de aynı kurala uyar.

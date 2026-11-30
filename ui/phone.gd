@@ -11,6 +11,11 @@ var screen: String = "home"
 var chat_key: String = ""
 var abisor_answer: String = ""
 var shop_msg: String = ""
+const MapApp = preload("res://ui/phone_map_app.gd")
+var apps: Array = []                 # APPS + (varsa) Harita
+var player_pos: Vector2 = Vector2.ZERO   # main her kare yazar
+var waypoint = null                  # Harita'da işaretlenen hedef (Vector2) ya da null
+var waypoint_name: String = ""
 const APPS: Array = [
 	["dedikodu", "Dedikodu", "D", Color(0.13, 0.68, 0.38)],
 	["civil", "Cıvıl", "C", Color(0.2, 0.6, 0.95)],
@@ -38,6 +43,9 @@ func _init() -> void:   # düğümler oluşturulur oluşturulmaz hazır (sahneye
 	layer = 15
 	data = Game.load_dict("res://data/phone.json")
 	shop = Game.load_dict("res://data/shop.json")
+	apps = APPS.duplicate()
+	if MapApp.ENABLED:
+		apps.append(["harita", "Harita", "H", Color(0.18, 0.55, 0.42)])
 	_frame = PanelContainer.new()
 	var fsb: StyleBoxFlat = S.box(Color(0.03, 0.03, 0.04), 46, 12, Color(0.25, 0.26, 0.3), 3)
 	fsb.shadow_size = 18
@@ -159,10 +167,12 @@ func handle_key(k: int) -> void:
 		_scroll.scroll_vertical += 140 if k == KEY_DOWN else -140
 		return
 	var n: int = k - KEY_1
+	if k == KEY_0:
+		n = 9                            # 10. uygulama
 	match screen:
 		"home":
-			if n >= 0 and n < APPS.size():
-				screen = String(APPS[n][0])
+			if n >= 0 and n < apps.size():
+				screen = String(apps[n][0])
 				abisor_answer = ""
 				shop_msg = ""
 		"dedikodu":
@@ -193,6 +203,20 @@ func handle_key(k: int) -> void:
 					Sfx.play("para", -6.0)
 				else:
 					shop_msg = "Bakiye yetersiz. Sepette bekletiliyor (sonsuza dek)."
+		"harita":
+			if k == KEY_0:
+				if waypoint != null:
+					shop_msg = "İşaret kaldırıldı."
+				waypoint = null
+				waypoint_name = ""
+			elif n >= 0 and n < 9:
+				var near: Array = MapApp.nearest(player_pos, 9)
+				if n < near.size():
+					var hv: Dictionary = near[n][1]
+					waypoint = Game.venue_pos(hv)
+					waypoint_name = String(hv["n"])
+					shop_msg = "Hedef işaretlendi: " + waypoint_name
+					Sfx.play("tik", -6.0)
 		"abisor":
 			var qs: Array = data.get("abisor", [])
 			if n >= 0 and n < qs.size():
@@ -202,10 +226,10 @@ func handle_key(k: int) -> void:
 
 # ---------- görünüm yardımcıları ----------
 func _app(id: String) -> Array:
-	for a in APPS:
+	for a in apps:
 		if String(a[0]) == id:
 			return a
-	return APPS[0]
+	return apps[0]
 
 
 func _set_header(title: String, c: Color) -> void:
@@ -298,6 +322,12 @@ func _render() -> void:
 	match screen:
 		"home":
 			_render_home()
+		"harita":
+			_set_header("Harita", _app("harita")[3])
+			if shop_msg != "":
+				var ml: Label = S.wrap(S.label(shop_msg, 13, S.ACCENT, "SemiBold"), 300)
+				_content.add_child(ml)
+			MapApp.render(_content, player_pos, waypoint, _row)
 		"dedikodu":
 			_set_header("Dedikodu", _app("dedikodu")[3])
 			var keys: Array = _chat_keys()
@@ -421,8 +451,8 @@ func _render_home() -> void:
 	center.add_child(grid)
 	_content.add_child(center)
 	var unread: int = unread_count()
-	for i in APPS.size():
-		var a: Array = APPS[i]
+	for i in apps.size():
+		var a: Array = apps[i]
 		var cell: VBoxContainer = S.vbox(4)
 		var icon: PanelContainer = PanelContainer.new()
 		var sb: StyleBoxFlat = S.box(a[3], 18, 0)
@@ -434,7 +464,7 @@ func _render_home() -> void:
 		il.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		icon.add_child(il)
 		cell.add_child(icon)
-		var name_l: Label = S.label("%d  %s" % [i + 1, a[1]], 12, S.TEXT, "SemiBold")
+		var name_l: Label = S.label("%d  %s" % [(i + 1) % 10, a[1]], 12, S.TEXT, "SemiBold")
 		name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cell.add_child(name_l)
 		if String(a[0]) == "dedikodu" and unread > 0:

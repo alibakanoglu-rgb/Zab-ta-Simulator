@@ -214,8 +214,21 @@ func _layout_map() -> void:
 	map_pins.size = vp
 	map_pins.map_rect = rect
 	map_pins.player_pct = player.position / Game.world_size * 100.0
-	map_pins.target = missions.target_pos()
+	map_pins.target = nav_target()
 	map_pins.queue_redraw()
+
+
+# Gidilecek yer: telefonda Harita'dan işaretlenen yer varsa o, yoksa görev hedefi. İşarete varınca kalkar.
+func nav_target() -> Variant:
+	if phone.waypoint != null:
+		var wp: Vector2 = phone.waypoint
+		if player.position.distance_to(wp) < 64.0:
+			_on_toast("İşaretli yere vardın: %s." % phone.waypoint_name)
+			phone.waypoint = null
+			phone.waypoint_name = ""
+		else:
+			return wp
+	return missions.target_pos()
 
 
 # ---------- bildirimler ----------
@@ -804,7 +817,8 @@ func _physics_process(delta: float) -> void:
 	minimap.player_pos = player.position
 	minimap.heading = heading
 	minimap.cam_fwd = w3d.forward_px()
-	var mt = missions.target_pos()
+	phone.player_pos = player.position
+	var mt = nav_target()
 	minimap.target = mt
 	minimap.ihbar = Game.pos_of(int(Game.ihbar["id"])) if not Game.ihbar.is_empty() else null
 	_update_hud()
