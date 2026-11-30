@@ -5,7 +5,7 @@ Bu depo, Steam için geliştirilen mizahi açık dünya oyunu **Zabıta Simülat
 ## Her oturumda yapılacaklar (sırayla)
 1. `YAPILACAKLAR.md` dosyasını oku. **"ACİL"** bölümü boş değilse önce onu yap (kullanıcının bildirdiği hatalar).
 2. Kullanıcının isteği (30.11.2026): her oturum **büyük, anlamlı bir iş** yapsın; test bekleyen sürüm sayısı bunu engellemez. Riski şöyle azalt: yeni sistemi mümkünse **ayrı dosyada** kur, `main.gd`/`world3d.gd`'ye az satırla bağla ve dosyanın başına `const ENABLED: bool = true` koy; hata çıkarsa tek satırla kapatılabilsin. Sürüm notunda bu kapatma yerini yaz.
-3. "SIRADAKİ" listesi boşsa hiçbir şey değiştirme, commit atma; kullanıcıya "liste bitti, yeni iş bekliyorum" de ve dur. Doluysa en üstten başlayarak **sığdırabildiğin kadar çok iş yap** (kullanıcı isteği, 30.11): depoyu indirme ve dosya okuma gibi sabit maliyet oturum başına bir kez ödenir, o yüzden bir oturumda 2-4 iş hedefle. Her iş bitince 5-9. adımları o iş için uygula (ayrı sürüm, ayrı commit, push), sonra sıradakine geç. Bağlam çok dolmaya başlarsa ya da yarım kalacak bir işe başlamak üzereysen dur; yarım işi asla commit etme.
+3. "SIRADAKİ" listesi boşsa hiçbir şey değiştirme, commit atma; kullanıcıya açıkça "YAPILACAKLAR LİSTESİ BİTTİ — yeni iş bekliyorum" diye haber ver ve dur. Bir oturumda son işi bitirip liste boşaldıysa da özetin başına aynı uyarıyı yaz. Doluysa en üstten başlayarak **sığdırabildiğin kadar çok iş yap** (kullanıcı isteği, 30.11): depoyu indirme ve dosya okuma gibi sabit maliyet oturum başına bir kez ödenir, o yüzden bir oturumda 2-4 iş hedefle. Her iş bitince 5-9. adımları o iş için uygula (ayrı sürüm, ayrı commit, push), sonra sıradakine geç. Bağlam çok dolmaya başlarsa ya da yarım kalacak bir işe başlamak üzereysen dur; yarım işi asla commit etme.
 4. Kodla. Kurallar aşağıda.
 5. `python3 tools/gdlint.py` çalıştır, "toplam 0" görmeden commit etme.
 6. `project.godot` içindeki `config/name` sürüm numarasını ve `ui/title_screen.gd` içindeki "3D Prototip vN (...)" yazısını bir artır.
@@ -23,6 +23,10 @@ Bu depo, Steam için geliştirilen mizahi açık dünya oyunu **Zabıta Simülat
 - Gerçek marka/logo/kurum adı kullanma; parodi isimler (Turkcel, Trendoş, Doyurgan, Cıvıl...) kullan.
 - Mizah: hafif, sevecen Türkiye gözlemi; kimseyi aşağılamayan, siyasi taraf tutmayan.
 - Büyük ikili dosya (>5 MB) ekleme. 3D model gerekirse `art/models/` altına ≤2 MB .glb.
+
+## Para ve hesaplar (kesin kural)
+- Hiçbir şey satın alma, abonelik başlatma, kredi/jeton yükleme, ücretli plana geçme ya da ödeme gerektiren bir servisi kullanma. Ücretli bir şey gerekiyorsa yapma; `YAPILACAKLAR.md` "BEKLEYEN" bölümüne not yaz ve kullanıcıya söyle.
+- Yeni hesap açma; yalnızca bu GitHub deposunu kullan.
 
 ## Kullanıcıyla iletişim
 - Kullanıcı test edip hata bildirince `YAPILACAKLAR.md` "ACİL"e yazılır (kullanıcı ya da sohbet oturumu yazar).
