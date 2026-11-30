@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v24 — 30.11.2026 (test bekliyor)
+- **Yaşlı yayalara gri saç:** amca ve teyze tipindeki yayaların saçı (ve amcaların bıyığı) gri; her beş kişiden biri "boyatmış", koyu saçlı.
+- Pazar kalabalığındaki (v20) amca ve teyzeler de aynı kurala uyar.
+- Ten rengi dağılımı değişmedi; yalnızca saç rengi seçimi.
+- **Kapatma:** `world3d/world3d.gd` içindeki `const GRAY_HAIR: bool = true` → `false`.
+- Riskler: çok düşük. `world3d.gd` `_update_npcs` içinde 3 satır, `pazar3d.gd`'de 3 satır.
+
 ## v23 — 30.11.2026 (test bekliyor)
 - **Kırmızıda geçme cezası:** zabıta aracıyla kırmızı ışıkta kavşağa girersen amir −1, düdük sesi ve mizahi bildirim ("Zabıta da olsan ışık ışıktır", "Kavşaktaki simitçi bile durdu, sen durmadın"... 6 replik).
 - Sarıda geçmek serbest; kavşakta çok yavaş (≈3 m/s altı) sürünürken ceza yok.

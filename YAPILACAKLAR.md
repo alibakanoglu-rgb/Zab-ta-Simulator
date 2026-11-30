@@ -7,7 +7,6 @@ _(boş)_
 
 ## SIRADAKİ
 12. **Eski rastgele zebralar:** `city3d.gd`'deki karma (hash) ile çizilen eski zebra şeritleri artık anlamsız; v14 geçitleri test edildikten sonra kaldır.
-13. **Yaşlı yayalara gri saç:** amca/teyze tiplerinde `_ped_look` ten-saç değerini gri saç (HAIR 3) olacak şekilde seç (`world3d.gd` `_update_npcs`).
 14. **Telefona Harita uygulaması:** Telefonda mini harita + yakındaki mekân listesi, seçince hedef işaretlensin.
 15. **Pazar tezgâhlarına çarpışma:** v20 tezgâhları yalnız görüntü; oyuncu/yaya içinden geçiyor. 2D tarafta pazar açıkken tezgâh karolarını yürünmez say ya da yayaları koridora yönlendir.
 16. **Siren:** zabıta aracına siren (tuşla aç/kapa, tepe lambası yanıp söner, trafik kenara çekilir); siren açıkken `world/red_light_fine.gd` ceza kesmesin.
@@ -34,3 +33,4 @@ _(boş)_
 - v21: Minimap rota çizgisi (AStarGrid2D, kaldırımı tercih eder, uzak hedefe ara nokta).
 - v22: Performans LOD (küçük ayrıntılar 150 m'de kaybolur, gölgeye girmez; uzak pencere deseni yok).
 - v23: Kırmızıda geçme cezası (amir −1, mizahi bildirim, bekleme süreli).
+- v24: Yaşlı yayalara (amca/teyze) gri saç, %20'si boyalı.

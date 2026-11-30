@@ -43,6 +43,7 @@ var _walk_phase: float = 0.0
 var _swing: float = 0.0
 var player_body: Node3D          # yürürken sallanan gövde (gerçek model)
 const MODEL_SCALE: float = 1.8 / 1.15
+const GRAY_HAIR: bool = true          # v24: yaşlı yayalara gri saç (kapatmak: false)
 var _hero: String = ""
 var car_root: Node3D
 var car_light: MeshInstance3D
@@ -639,8 +640,11 @@ func _update_npcs() -> void:
 			_ped_slot[i] = int(counts[vt])
 			counts[vt] = int(counts[vt]) + 1
 			# r: gömlek, g: pantolon, b: ten+saç (0-19), a: yürüme fazı (0-0.5)
+			var th: int = (h / 60) % 20                      # ten = th % 4, saç = (th / 4) % 5
+			if GRAY_HAIR and (vt == 2 or vt == 3) and (h / 7) % 5 != 0:
+				th = 12 + th % 4                             # teyze/amca: gri saç (HAIR 3), %20'si boyalı
 			_ped_look[i] = Color(float((row * 3 + h) % 10) / 255.0, float((h / 10) % 6) / 255.0,
-				float((h / 60) % 20) / 255.0, float((h / 1200) % 100) / 200.0)
+				float(th) / 255.0, float((h / 1200) % 100) / 200.0)
 		for v2 in mms.size():
 			(mms[v2] as MultiMesh).instance_count = int(counts[v2])
 	var me: Vector3 = p3(main.player.position, 0.0)

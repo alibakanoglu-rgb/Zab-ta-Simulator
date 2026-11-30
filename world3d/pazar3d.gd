@@ -239,5 +239,8 @@ func _update_people() -> void:
 			b = b.scaled(Vector3(sc, sc, sc))
 		mm.set_instance_transform(slot, Transform3D(b, pos))
 		var a: float = float(sd % 100) / 200.0 + (0.5 if walking else 0.0)
+		var th: int = (sd / 60) % 20
+		if (pv == 2 or pv == 3) and sd % 5 != 0:
+			th = 12 + th % 4                                 # teyze/amca: gri saç
 		mm.set_instance_custom_data(slot, Color(float(sd % 10) / 255.0, float((sd / 10) % 6) / 255.0,
-			float((sd / 60) % 20) / 255.0, a))
+			float(th) / 255.0, a))
