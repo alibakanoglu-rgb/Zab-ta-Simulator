@@ -137,6 +137,9 @@ func setup(m) -> void:
 	var rain_look = preload("res://world3d/rain_look3d.gd").new()   # ıslak zemin, gri gök, şemsiyeler
 	add_child(rain_look)
 	rain_look.setup(self)
+	var move_snd = preload("res://world3d/move_sounds.gd").new()   # adım ve motor sesleri
+	add_child(move_snd)
+	move_snd.setup(self)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()

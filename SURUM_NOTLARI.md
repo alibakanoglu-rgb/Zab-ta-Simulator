@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v19 — 30.11.2026 (test bekliyor)
+- **Adım sesleri:** yürürken her adımda ses; zemine göre değişir: kaldırım/asfalt sert "tık", park, kum ve sahada yumuşak hışırtı, köprü ve rıhtımda tok tahta sesi, yağmurlu günde ıslak şıpırtı. Shift ile koşarken daha yüksek ve sık.
+- **Motor sesi:** zabıta aracındayken hıza göre perdesi yükselen motor uğultusu (rölantide alçak, gaza basınca tizleşir). Araçtan inince yavaşça susar.
+- **Scooter:** sürerken ince elektrik vınlaması.
+- Tüm sesler kodla üretiliyor (yeni ses dosyası yok); Esc ayarlarındaki efekt sesi düzeyine uyar.
+- **Kapatma:** `world3d/move_sounds.gd` başındaki `const ENABLED: bool = true` → `false`.
+- Riskler: düşük-orta. Yeni dosya `world3d/move_sounds.gd`, `world3d.gd`'ye 3 satır. Motor sesi AudioStreamGenerator ile her kare dolduruluyor; cızırtı ya da kesik ses olursa bildir (tampon 0.15 sn).
+
 ## v18 — 30.11.2026 (test bekliyor)
 - **Yağmur görünümü:** yağmurlu günde (günlerin ~%30'u) zemin yavaş yavaş ıslanır: asfalt ve kaldırım koyulaşır, yer yer gökyüzünü yansıtan su birikintileri çıkar. Gece birikintilerde lamba ışığı parlar.
 - Gökyüzü griye döner, güneş zayıflar, sis koyulaşır; duvar ve çatılar da hafif koyu görünür.

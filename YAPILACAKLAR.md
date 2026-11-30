@@ -6,7 +6,6 @@ Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alı
 _(boş)_
 
 ## SIRADAKİ
-7. **Adım ve motor sesleri:** `Sfx` ile yürürken adım sesi (zemine göre: kaldırım/çim), araçta hıza göre perdesi değişen motor uğultusu (AudioStreamGenerator ya da mevcut sfx'ten).
 8. **Pazar yeri 3D:** Pazar venue'lerinde hafta sonu tenteli tezgâh sıraları ve kalabalık (props_mesh.stall + yoğun yaya).
 9. **Minimap rota çizgisi:** Görev hedefine giden yürünebilir yolu (karo ızgarasında A*) minimapte sarı çizgi olarak göster; her 1 sn yeniden hesapla.
 10. **Performans:** Uzak şehir parçaları için basit LOD (pencere detayı yok, birleşik bloklar), MultiMesh'lerde `visibility_range_end`. (FPS sayacı v9'da yapıldı; F3 ile ölçerek ilerle.)
@@ -32,3 +31,4 @@ _(boş)_
 - v16: Ayarlar (Esc: fare hassasiyeti, ana/efekt sesi, gölge, sis, görüş mesafesi; user://ayarlar.cfg).
 - v17: Dükkân tabelaları (mekân adları zemin kat cephesinde, kategori renginde kutu).
 - v18: Yağmur görünümü (ıslak zemin + birikinti, gri gök, şemsiyeli yayalar).
+- v19: Adım sesleri (zemine göre) ve hıza göre motor uğultusu, scooter vınlaması.
