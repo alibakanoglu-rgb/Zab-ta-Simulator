@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v96 — 01.12.2026 (test bekliyor)
+- **Balat evleri yenilendi (Ö3, referans görsellerden):** eski evlerin (Balat, Fener, tarihi yarımada) duvarları artık doygun, hafif solmuş Balat renklerinde — terrakota, hardal, gök mavisi, çam yeşili, gri-mavi, turkuaz, somon.
+- **Koyu ahşap cumbalar:** eski evlerin çoğunda cephenin ortasından 0.8 m taşan ahşap cumba var; ya çatıya kadar çıkıyor (üstünde küçük kiremit sundurma) ya da 1-2 kat sürüp üstünde saksılı, ferforje korkuluklu bir balkon oluyor. Altında üçgen oymalı ahşap payandalar, katlar arasında ahşap bantlar. Bazı cumbalar duvar rengine boyalı. Gece cumba pencerelerinde ışık yanar.
+- **Zemin kat elle çizildi:** taş subasman, krem söveli ahşap çift kanat kapı ve camlı tepe penceresi (bazısında kapı lambası), iki pencere ve önlerinde Balat'ın **göbekli (dışa bombeli) demir parmaklıkları**; bazı evlerde bir pencerenin yerinde gri kepenkli küçük dükkân.
+- Üst katlarda krem kat silmeleri, tuğla bacalar daha sık. Apartman cumbalarının altına da payanda eklendi.
+- **Kapatma:** `world3d/cumba3d.gd` `const ENABLED: bool = true` → `false` (v31 eski ev görünümü).
+- Riskler: düşük-orta. Çatıya kadar çıkan cumbanın kiremit sundurması saçağın içinden hafifçe taşabilir; eski evlerin zemin kat pencereleri gece ışık yakmaz; köşe evlerde iki cephede de kapı olur.
+
 ## v95 — 01.12.2026 (test bekliyor)
 - **Otobüsün içi (Ö2b):** cadde otobüsüne binince orta kapının önünde ayakta, kayışa tutunmuş olarak içeriden bakarsın (yukarı bakınca kendi kolunu görürsün). Fareyle etrafa bak, V ile dışarıdan kamera.
 - **Belediye otobüsü ayrıntıları:** sarı dikey direkler ve kırmızı durak düğmeleri, tavan boruları ve sallanan kayışlar, mavi plastik koltuklar (çoğu dolu), orta kapı karşısında tekerlekli sandalye alanı, arkada basamaklı yüksek bölüm, cam bölmeli şoför kabini, ön kapıda yanıp sönen kart okuyucu, pencere üstünde parodi reklamlar (Trendoş, Doyurgan, Turkcel, Cıvıl).

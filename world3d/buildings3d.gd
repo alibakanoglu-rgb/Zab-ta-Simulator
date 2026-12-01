@@ -61,6 +61,7 @@ var _fl = null
 const SEMT = preload("res://world3d/semt3d.gd")      # v48 H10 semt kimlikleri (SEMT.ENABLED)
 const PC = preload("res://world3d/parcels3d.gd")      # v35 H1b parseller, köşe pahı, duvar reklamı (PC.ENABLED)
 const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c sabit bina tabanı + istinat kaidesi (KD.ENABLED)
+const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
 var _pdir: int = 0             # parsel eşinin yönü (parcels3d.partner_dir)
@@ -287,7 +288,7 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 	var wa: float = A_APT
 	match k:
 		OLD:
-			wall = OLD_PAL[(g + tx) % OLD_PAL.size()]
+			wall = CB.wall_color(g, tx) if CB.ENABLED else OLD_PAL[(g + tx) % OLD_PAL.size()]
 			wa = A_OLD
 		STONE:
 			wall = STONE_PAL[g % STONE_PAL.size()]
@@ -455,6 +456,7 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			cu1 = _pc.ub(s, 4.5)
 			_fb(st, s, cu0, cu1, 0.0, 0.9, gh, ctop, _wa(roof, 1.0), wall, true)
 			_fb(sd, s, cu0 - 0.15, cu1 + 0.15, 0.0, 1.05, ctop, ctop + 0.12, trim, _dk(trim, 0.85), true)
+			CB.apt_brackets(self, sd, s, cu0, cu1, 0.9, gh)
 		elif r < 0.88:
 			var full: bool = rng.randf() < 0.45
 			var u0: float = _pc.ua(s, 0.3 if full else 1.5)
@@ -529,14 +531,26 @@ func _old(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			continue
 		e[s] = od + 0.45
 		o[s] = od
+		var ck: int = CB.plan(self, n)                 # v96: cumba kaç kat (0 yok)
+		var cz0: float = CB.U0 if ck > 0 else 9.0
+		var cz1: float = CB.U1 if ck > 0 else -9.0
 		if FL.ENABLED:
-			_fl.side(sd, s, OLD, gh, fh, n, h, 0, 9.0, -9.0, false, od)
+			_fl.side(sd, s, OLD, gh, fh, n, h, 0, cz0, cz1, false, od)
 		if s >= 2:
 			any_ns = true
+		if CB.ENABLED:
+			CB.ground(self, st, sd, s, gh, wall)
+			CB.bands(self, sd, s, gh, fh, n, od)
+			if ck > 0:
+				CB.cumba(self, st, sd, s, gh, fh, n, h, od, ck, wall)
 		if not cikma:
-			_fq(st, s, 0.0, TILE, 0.0, 0.0, h, wall)
+			if CB.ENABLED:
+				_fq(st, s, 0.0, TILE, 0.0, gh, h, wall)
+			else:
+				_fq(st, s, 0.0, TILE, 0.0, 0.0, h, wall)
 			continue
-		_fq(st, s, 0.0, TILE, 0.0, 0.0, gh, wall)
+		if not CB.ENABLED:
+			_fq(st, s, 0.0, TILE, 0.0, 0.0, gh, wall)
 		_fq(st, s, 0.0, TILE, od, gh, h, wall)
 		# çıkmanın alt yüzü ve iki ucu
 		var under: Color = _wa(_dk(wall, 0.6), 1.0)
@@ -551,7 +565,7 @@ func _old(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 	var tile: Color = _wa(TILE_PAL[rng.randi() % 3], A_TILE)
 	var end: Color = _wa(wall, A_BLANK)
 	_gable(st, h, 1.7, e, o, any_ns, tile, end)
-	if rng.randf() < 0.35:
+	if rng.randf() < (0.65 if CB.ENABLED else 0.35):
 		# tuğla baca
 		var bx: float = _x0 + 1.0 + rng.randf() * 3.5
 		var bz: float = _z0 + 1.0 + rng.randf() * 3.5
