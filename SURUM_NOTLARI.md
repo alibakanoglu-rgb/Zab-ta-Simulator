@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v72 — 01.12.2026 (test bekliyor)
+- **Eminönü meydanı (U3f):** Eminönü'nün kıyısı artık geniş bir taş meydan: Kennedy Caddesi'nin deniz tarafında rıhtım boyunca yürüyüş alanı, yol tarafında Yeni Camii'ye açılan büyük meydan. Eminönü İskelesi yeni kıyı çizgisine taşındı (vapurlar oraya yanaşıyor).
+- **Yeni Camii ve Mısır Çarşısı:** meydanın güneyinde büyük, iki minareli Yeni Camii; batısında Mısır Çarşısı (haritada ve mekân listesinde).
+- **Güvercinler:** cami ve büyük meydan önlerinde (Yeni Camii, Sultanahmet, Süleymaniye, Taksim...) güvercin sürüleri. Yerde gagalayıp dolaşıyorlar; yanlarına yürüyünce (araçla daha uzaktan) hep birlikte havalanıp meydanın üstünde tur atıyor, sen uzaklaşınca yerlerine konuyorlar.
+- **Yemci:** her sürünün yanında şemsiyeli küçük yem tezgâhı ve taburede oturan yemci amca.
+- **Kapatma:** güvercinler `world3d/guvercin3d.gd` → `const ENABLED: bool = true` → `false`. Meydan: `tools/regions/istanbul.json` içindeki `plazas` silinip `python3 tools/tilegen.py istanbul` çalıştırılırsa eski hâline döner.
+- Riskler: düşük-orta. Godot'ta denenmedi. Caminin avlusu meydana taşarsa birkaç güvercin avlu zemininin altında kalabilir. Güvercinler kaldırım yüksekliğini bilmez, birkaç santim gömülebilir.
+
 ## v71 — 01.12.2026 (test bekliyor)
 - **Vapur salonu (U3e):** yolcu vapurlarında artık 1. kattaki kapalı salona inilebiliyor. Kıç güvertesinin **sol arka köşesinde** "SALON · AŞAĞI" tabelalı merdiven ağzı var; oraya yürüyüp W ile in.
 - **İçeride:** ortada kırmızı yolluklu koridor, iki yanda ahşap sıralar ve oturan yolcular (gazete okuyan amca, elinde çay tutan, telefona bakan genç, kucağında poşetle teyze), pencere bandından deniz ve karşı kıyı görünüyor, tavanda floresanlar ve turuncu can yeleği dolapları, önde gidilecek iskelenin adı yazıyor.

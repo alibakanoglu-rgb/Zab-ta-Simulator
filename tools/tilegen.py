@@ -112,6 +112,13 @@ for v in V:
         d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=PLAZA)
         d.ellipse([x - 1.6, y - 1.6, x + 1.6, y + 1.6], fill=LANDMARK)
 T = np.array(img)
+# v72 U3f: elle çizilen kıyı meydanları (bölge dosyası "plazas": çokgen listesi, karo koordinatı). Rıhtım kenarı kalır.
+if REG.get('plazas'):
+    pm = Image.new('L', (W, H)); dpm = ImageDraw.Draw(pm)
+    for poly in REG['plazas']:
+        dpm.polygon([tuple(q) for q in poly], fill=255)
+    pm = np.array(pm) > 0
+    T[pm & land & ~np.isin(T, [QUAY, ROAD, RAIL, BRIDGE, LANDMARK, STAND, PITCH])] = PLAZA
 T[~land & (T != BRIDGE)] = WATER
 # kumsal kenarı rıhtım değil kum olsun
 
