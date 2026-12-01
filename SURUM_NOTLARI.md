@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v66 — 01.12.2026 (test bekliyor)
+- **Vapurda gezinme (U3b):** vapura binince artık kıç güvertesine çakılı değilsin; WASD ile güvertede yürüyebilirsin (Shift: hızlı yürüme). Vapur dönerken sen de onunla dönüyorsun.
+- **Merdiven ve üst güverte:** kıç güvertesinin sağ arka köşesinde basamaklı bir merdiven var; W ile çıkınca tahta zeminli üst güvertedesin. Bacanın etrafından dolaşılıyor, korkuluktan düşülmüyor.
+- **Banklara otur:** bir bankın boş yarısına yaklaşınca "E: banka otur" çıkıyor. Otururken enerji yavaşça doluyor; yürümeye başlayınca kalkıyorsun ("Yerin hemen bir teyze tarafından kapıldı").
+- **Yere göre E menüsü:** çaycı kıç güvertesinde (çay/simit orada), kemancı üst güvertede korkuluğun yanında, açık keman kutusuyla — bahşiş için yanına gitmek lazım. Üst güvertede "Boğaz'ın fotoğrafını çek" seçeneği var.
+- **İskele mekânları kıyıda:** Karaköy, Kadıköy ve Beşiktaş iskele mekânları artık vapurun yanaştığı iskele köprüsünün hemen kara tarafında (eskiden 200-500 m içerideydi). Haritadaki iskele işareti de oraya taşındı.
+- **Kapatma:** güvertede yürüme `world/vapur_hatti.gd` → `const DECK_WALK: bool = true` → `false` (eski sabit kıç güvertesi). Bütün vapur binme sistemi yine `const ENABLED`. Mekân taşıması veri değişikliği (`data/venues.json` id 123, 220, 209).
+- Riskler: orta-düşük. Godot'ta denenmedi. Kamera üst güvertede baca/köprü üstüne girebilir. Üst güvertedeki oturan yolcularla aynı banka oturursan iç içe görünebilirsin. Vapur dalgada yattığında oyuncu güverteden birkaç cm yüksek/alçak görünebilir. Kabataş (T1 son durağı) ve Eminönü taşınmadı.
+
 ## v65 — 01.12.2026 (test bekliyor)
 - **Dolmuşa el kaldır (U4a):** caddede kaldırımda dururken sana doğru gelen bir dolmuş 50 m içindeyse ekranda "Dolmuş geliyor — E: el kaldır (25 ₺)" çıkıyor (başka bir etkileşim yazısı yoksa). E'ye basınca dolmuş yanına gelip duruyor, biniyorsun; para "elden ele" şoföre ulaşıyor.
 - **Yolculuk:** kamera dolmuşta, fareyle etrafa bakabilirsin; ara sıra dolmuş anı ("Abla biraz sıkışalım…", "Müsait bir yerde!" diyen yolcu, radyoda arabesk). Hat sonunda dolmuş dönüp devam ediyor.

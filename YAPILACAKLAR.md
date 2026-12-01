@@ -15,7 +15,7 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U3b. Vapurda gezinme ve iskele mekânları:** güvertede yürüyebilme (yerel koordinatta hareket, salon içi banklar), iskele mekânlarını (Kadıköy, Karaköy, Beşiktaş) yeni yüzer iskelelerin kıyı ucuna taşıma (tilegen + landmark_detail3d iskele binası), Eminönü'ne su kenarı. Araba vapuru (Harem–Sirkeci parodisi) ile zabıta aracını karşıya geçirme.
+**U3c. Araba vapuru ve Eminönü:** araba vapuru (Harem–Sirkeci parodisi) ile zabıta aracını karşıya geçirme (`tools/vapur_rota.py` LINES'a yeni hat + `vapur_hatti` araçla binme, araç güvertede taşınsın); Eminönü'nün yanında harita suyu yok — `tools/tilegen.py`/bölge maskesinde Haliç ağzına su kenarı açılması gerekiyor (dikkat: tilegen tüm tiles.png'yi yeniden üretir, sonra `vapur_rota.py --yaz`). Salon içi (1. kat kapalı salon, iç banklar) hâlâ yok — gövde kutusu dolu, iç yüzler çizilmiyor.
 **U4. Otobüs ve metrobüs:** (v44 durak otobüsü `world/durak_otobusu.gd` hazır: oyuncu da E ile binebilsin — otobüs bir sonraki durağa kadar yolu izlesin) metrobüs hattı (ayrık yol + duraklar). (Dolmuş v65'te bitti; eksik: el kaldırınca dolmuşun yavaşlayarak yanaşması.)
 **U5. Taksi çağırma:** telefon "BiTaksim" parodisi uygulaması, taksi gelir, oyuncu biner, fiyat pazarlığı/yol tarifi mizahı.
 **U6. Araç çeşitliliği:** kurye motosikleti, kamyonet, çöp kamyonu, ambulans/itfaiye (parodi adlarla), servis minibüsü, simitçi arabası; trafik yoğunluğu saate göre.
@@ -33,6 +33,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v66: U3b vapur güvertesinde yürüme (`vapur_hatti.deck_move/deck_h`, `DECK_WALK`), kıç→üst güverte merdiveni, banka oturma (enerji), kemancı üst güvertede, yere göre E menüsü; Karaköy/Kadıköy/Beşiktaş iskele mekânları kıyıya taşındı. Kalan: U3c (araba vapuru, Eminönü suyu, salon içi).
 - v65: U4a dolmuş (`world/dolmus.gd`: yaklaşan DOLMUS_SRC aracına E ile el kaldırma, vehicles "hold" ile durma, oyuncu gizli yolculuk, E "İnecek var!"; `vehicles.ignore_focus` dolmuştayken araçlar oyuncu için durmaz; main `_interact` sonunda, HUD başka yazı yoksa).
 - v64: U3 vapur (`tools/vapur_rota.py` su rotaları + routes "uc/uc_ad/inis", `world/vapur_hatti.gd` iskelede yanaşma/kalkış manevrası + binme + güverte menüsü, `world3d/vapur3d.gd` yüzer iskele, güverte, martılar; vehicles.pose_of "face"). Kalan: vapurda yürünemiyor (oyuncu kıç güvertesinde sabit), iskele mekânları kıyıdan uzak.
 - v63: U2 yer altı hat girişleri ve tünel geçiş ekranı (`world3d/metro_giris3d.gd`, main `_open_transit` → `ride`). Kalan: istasyon içi (peron, yürüyen merdiven) gerçek iniş yok — ekranla geçiliyor.

@@ -859,7 +859,9 @@ func _physics_process(delta: float) -> void:
 	if not busy:
 		if car.driving:
 			_drive(delta)
-		elif tram.riding or vapur.riding or dolmus.riding:
+		elif vapur.riding:
+			vapur.deck_move(delta)                 # v66 U3b: güvertede yürünür (world/vapur_hatti.gd DECK_WALK)
+		elif tram.riding or dolmus.riding:
 			last_move = Vector2.ZERO               # v55: tramvayda yürünmez, konumu tramvay verir
 		else:
 			_move(delta)

@@ -8,6 +8,9 @@ extends Node
 #  - İskelede E → sefer menüsü. Bilet basılır, vapur gelir, yanaşınca binilir. Yolculukta oyuncu kıç
 #    güvertesinde durur (world3d/vapur3d.gd), kamera serbest. E: çay, simit, martıya simit, kemancıya bahşiş,
 #    kestirme. Ara sıra güverte anı (transit.json "vapur_anlar"). Vapur yanaşınca E ile inilir.
+#  - v66 U3b: güvertede yürünür (DECK_WALK). Oyuncunun vapura göre yerel konumu `deck` (m; x sancak, z kıça
+#    doğru, world3d/vapur3d.gd gövde ekseni). Kıç güvertesi (y 3.02) → sağdaki merdiven → üst güverte (y 4.8).
+#    Banklara oturulur (enerji yavaşça dolar), kemancı üst güvertede, çaycı kıçta; E menüsü bulunduğun yere göre.
 # KAPATMA: ENABLED = false → vapurlar v63'teki gibi iskelede beklemeden döner, binilmez (menüde yalnız eski
 #   "ışınlanma" seferi). Yeni su rotaları routes.json'da kalır (eski çizgiler binaların üstünden geçiyordu).
 
@@ -21,6 +24,21 @@ const APPROACH_PX: float = 1500.0          # bilet basılınca vapur bu kadar ge
 const NEAR_PX: float = 104.0               # iniş noktasına bu kadar yakınken iskeledesin (13 m)
 const FAR_PX: float = 300.0
 const SOZ_T: float = 24.0                  # güverte anı aralığı
+const DECK_WALK: bool = true               # v66: false → oyuncu eskisi gibi kıç güvertesinde sabit durur
+const DECK_Y: float = 3.02                 # kıç güvertesi (vapur3d.DECK_Y ile aynı)
+const TOP_Y: float = 4.8                   # üst güverte
+const START: Vector3 = Vector3(1.4, 3.02, 15.2)
+const KEMANCI: Vector3 = Vector3(-2.6, 0.0, 11.6)
+# oturulacak yerler: [x, z, yükseklik, bakış z (+1 kıça, -1 pruvaya)] — NPC'ler bankın öbür yarısında
+const SEATS: Array = [[-1.85, 13.42, 3.02, 1.0], [1.75, 13.42, 3.02, 1.0],
+	[-1.25, 3.0, 4.8, -1.0], [2.15, 3.0, 4.8, -1.0], [-2.15, 5.5, 4.8, -1.0], [1.25, 5.5, 4.8, -1.0],
+	[-1.25, 8.0, 4.8, -1.0], [2.15, 8.0, 4.8, -1.0], [-2.15, 10.5, 4.8, -1.0], [1.25, 10.5, 4.8, -1.0]]
+const FOTO: Array = [
+	"Boğaz'ın fotoğrafını çektin. Kadrajda üç vapur, iki martı, bir köprü ve parmağın var.",
+	"Panorama çekerken martı da seninle döndü. Fotoğrafta dört kanatlı bir martı var.",
+	"Fotoğraf güzel çıktı. Paylaşmak için 'manzara harika, iş güç bitmez' yazdın, sildin, tekrar yazdın.",
+	"Arka planda Kız Kulesi, ön planda bir amcanın kasketi. Amca da poz verdi.",
+]
 const FALLBACK_ANLAR: Array = [
 	"Çaycı \"Çaaay, taze çaaay!\" diye geçti. Bardaklar tepside dans ediyor.",
 	"Bir martı kıç güvertedeki amcanın simidini havada kaptı. Amca martıyı alkışladı.",
@@ -49,6 +67,10 @@ var _soz_t: float = 0.0
 var _fare: int = 30
 var _arrived_ann: int = -1
 var gull_feed: int = 0                      # vapur3d bunu izler: arttıkça bir martı kıça dalar
+var deck: Vector3 = START                   # v66: vapura göre yerel konum (m); y = güverte yüksekliği
+var deck_face: Vector2 = Vector2(0.0, 1.0)  # yerel bakış (x, z): başta köpük izine (kıça) bakar
+var sitting: bool = false
+var _rest_t: float = 0.0
 
 
 func setup(m) -> void:
@@ -141,9 +163,18 @@ func _process(delta: float) -> void:
 			_dock(_veh, int(t["end"]), t)
 	if riding:
 		var pose: Array = tr.pose_of(_veh)
-		main.player.position = pose[0]
-		main.heading = -(pose[1] as Vector2)        # kıç güvertesinde, köpük izine bakar
-		main.last_move = Vector2.ZERO
+		var fw: Vector2 = (pose[1] as Vector2).normalized()
+		var rt: Vector2 = Vector2(-fw.y, fw.x)
+		var dd: Vector3 = deck if DECK_WALK else START
+		main.player.position = (pose[0] as Vector2) + (fw * -dd.z + rt * dd.x) * 8.0
+		var hf: Vector2 = fw * -deck_face.y + rt * deck_face.x
+		if hf.length() > 0.01:
+			main.heading = hf
+		if sitting:
+			_rest_t += delta
+			if _rest_t > 12.0:
+				_rest_t = 0.0
+				Game.eat(0, 1)                      # bankta dinlenmek: 12 sn'de 1 enerji
 		_soz_t -= delta
 		if _soz_t <= 0.0:
 			_soz_t = SOZ_T
@@ -159,6 +190,87 @@ func _process(delta: float) -> void:
 				main._on_toast("Vapur %s iskelesine yanaştı. Halatlar bağlandı — E ile in." % String(terms[ti]["name"]))
 		elif float(_veh.get("hold", 0.0)) <= 0.0 and _arrived_ann >= 0 and not _veh.has("face"):
 			_arrived_ann = -1
+
+
+# ---------- v66 U3b: güvertede yürüme ----------
+# Yerel (x, z) noktasındaki güverte yüksekliği; -1 = yürünmez.
+static func deck_h(x: float, z: float) -> float:
+	if x >= 2.75 and x <= 3.55 and z >= 12.9 and z <= 15.7:
+		var f: float = clampf((15.45 - z) / 2.35, 0.0, 1.0)    # sağdaki merdiven: kıçtan üst güverteye
+		return lerpf(DECK_Y, TOP_Y, f)
+	if x >= -3.6 and x <= 3.6 and z >= 13.18 and z <= 15.75:
+		return DECK_Y
+	if x >= -3.1 and x <= 3.1 and z >= -0.4 and z <= 12.95:
+		if absf(x) < 0.95 and z > 0.7 and z < 3.3:
+			return -1.0                                        # baca
+		return TOP_Y
+	return -1.0
+
+
+func deck_zone() -> String:
+	if deck.x >= 2.75 and deck.z >= 12.9 and deck.y > DECK_Y + 0.2 and deck.y < TOP_Y - 0.2:
+		return "Merdiven"
+	return "Üst güverte" if deck.y > TOP_Y - 0.3 else "Kıç güvertesi"
+
+
+# main._physics_process çağırır (vapurdayken _move yerine). WASD kameraya göre, güverte sınırında kayar.
+func deck_move(delta: float) -> void:
+	main.last_move = Vector2.ZERO
+	if not DECK_WALK or not riding or _veh.is_empty():
+		return
+	var w3 = main.w3d
+	var fwd_in: float = float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)) - float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))
+	var side_in: float = float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
+	var dir: Vector2 = w3.forward_px() * fwd_in + w3.right_px() * side_in
+	if dir == Vector2.ZERO:
+		return
+	if sitting:
+		sitting = false
+		main._on_toast("Banktan kalktın. Yerin hemen bir teyze tarafından kapıldı.")
+	var pose: Array = main.traffic.pose_of(_veh)
+	var fw: Vector2 = (pose[1] as Vector2).normalized()
+	var rt: Vector2 = Vector2(-fw.y, fw.x)
+	var ld: Vector2 = Vector2(dir.dot(rt), -dir.dot(fw)).normalized()    # yerel (x, z)
+	main.last_move = dir
+	deck_face = ld
+	var spd: float = 3.2 if not Input.is_key_pressed(KEY_SHIFT) else 5.0   # güvertede koşulmaz, hızlı yürünür
+	var st: Vector2 = ld * spd * delta
+	for cand in [st, Vector2(st.x, 0.0), Vector2(0.0, st.y)]:
+		var nx: float = deck.x + (cand as Vector2).x
+		var nz: float = deck.z + (cand as Vector2).y
+		var h: float = deck_h(nx, nz)
+		if h >= 0.0 and absf(h - deck.y) < 0.4:
+			deck = Vector3(nx, h, nz)
+			return
+
+
+func _near_seat() -> int:
+	for i in SEATS.size():
+		var s0: Array = SEATS[i]
+		if absf(float(s0[2]) - deck.y) < 0.3 and Vector2(deck.x - float(s0[0]), deck.z - float(s0[1])).length() < 1.1:
+			return i
+	return -1
+
+
+func _near_kemanci() -> bool:
+	return deck.y > TOP_Y - 0.3 and Vector2(deck.x - KEMANCI.x, deck.z - KEMANCI.z).length() < 2.4
+
+
+func _sit(i: int) -> void:
+	var s0: Array = SEATS[i]
+	deck = Vector3(float(s0[0]), float(s0[2]), float(s0[1]))
+	deck_face = Vector2(0.0, float(s0[3]))
+	sitting = true
+	_rest_t = 0.0
+	var lines: Array = ["Banka oturdun. Yanındaki amca hemen \"Nerelisin?\" diye başladı.",
+		"Oturdun. Rüzgâr, çay kokusu, motor uğultusu: İstanbul'un en ucuz terapisi.",
+		"Banka oturdun; yanındaki öğrenci kulaklığını çıkarıp martıları dinlemeye başladı."]
+	main._on_toast(String(lines[randi() % lines.size()]) + " (Otururken enerji yavaşça dolar; yürüyünce kalkarsın.)")
+
+
+func _foto() -> void:
+	Game.stat("fotograf")
+	main._on_toast(String(FOTO[randi() % FOTO.size()]))
 
 
 # Her vapur: iskeleye yaklaşırken yavaşla, uca varınca yanaş, kalkışta geri çık ve dön.
@@ -321,11 +433,14 @@ func _board() -> void:
 	riding = true
 	_soz_t = 9.0
 	_arrived_ann = int(_veh.get("at_end", -1))
+	deck = START
+	deck_face = Vector2(0.0, 1.0)
+	sitting = false
 	if main.on_scooter:
 		main._toggle_scooter()
 	Sfx.play("korna", -4.0, 0.42)
 	var o: Dictionary = _other(_board_t)
-	main._on_toast("Vapura bindin: %s. Kıç güvertesindesin; E ile çay, simit, martı. Martılar seni izliyor." % String(o["name"]))
+	main._on_toast("Vapura bindin: %s. Kıç güvertesindesin; WASD ile güvertede gezebilirsin (sağdaki merdiven üst güverteye çıkar). E: çay, simit, martı, bank." % String(o["name"]))
 
 
 # E tuşu. true = tuş kullanıldı.
@@ -348,15 +463,42 @@ func key_e() -> bool:
 	if float(_veh.get("hold", 0.0)) > 0.0 and at >= 0:
 		_leave(at)
 		return true
-	var opts2: Array = [
-		{"t": "Çay al (15 ₺) — ince belli bardak, tabak titriyor", "cb": _cay},
-		{"t": "Simit al (20 ₺) — elindeki simit: %d" % simit, "cb": _simit},
-		{"t": "Martıya simit at", "cb": _feed},
-		{"t": "Kemancıya bahşiş (10 ₺)", "cb": _kemanci},
-		{"t": "Kestir (iskeleye kadar uyu, 10 dk geçer)", "cb": _nap},
-	]
-	main.menu.open("Kıç güvertesi", opts2)
+	var opts2: Array = []
+	var zone: String = deck_zone() if DECK_WALK else "Kıç güvertesi"
+	var top: bool = zone == "Üst güverte"
+	if DECK_WALK:
+		var si: int = _near_seat()
+		if sitting:
+			opts2.append({"t": "Banktan kalk", "cb": _stand})
+		elif si >= 0:
+			opts2.append({"t": "Banka otur (enerji yavaşça dolar)", "cb": _sit.bind(si)})
+	if not top:
+		opts2.append({"t": "Çay al (15 ₺) — ince belli bardak, tabak titriyor", "cb": _cay})
+		opts2.append({"t": "Simit al (20 ₺) — elindeki simit: %d" % simit, "cb": _simit})
+	else:
+		opts2.append({"t": "Çay (çaycı aşağıda, kıç güvertesinde dolaşıyor)", "cb": _cay_uzak})
+		opts2.append({"t": "Boğaz manzarasının fotoğrafını çek", "cb": _foto})
+	opts2.append({"t": "Martıya simit at", "cb": _feed})
+	if not DECK_WALK or _near_kemanci():
+		opts2.append({"t": "Kemancıya bahşiş (10 ₺)", "cb": _kemanci})
+	else:
+		opts2.append({"t": "Kemancı (üst güvertede çalıyor — sağdaki merdivenden çık)", "cb": _kemanci_uzak})
+	opts2.append({"t": "Kestir (iskeleye kadar uyu, 10 dk geçer)", "cb": _nap})
+	main.menu.open(zone, opts2)
 	return true
+
+
+func _stand() -> void:
+	sitting = false
+	main._on_toast("Kalktın. Bank sıcak kaldı, martı hemen kondu.")
+
+
+func _cay_uzak() -> void:
+	main._on_toast("Çaycı aşağıda, kıç güvertesinde. \"Çaaay!\" sesi merdivenden yukarı geliyor.")
+
+
+func _kemanci_uzak() -> void:
+	main._on_toast("Keman sesi üst güverteden geliyor. Kıç güvertesinin sağındaki merdivenden çık, kemancı korkuluğun yanında.")
 
 
 func _cay() -> void:
@@ -427,6 +569,7 @@ func _leave(e: int) -> void:
 		main.player.position = base
 	main.heading = t["bow"]
 	riding = false
+	sitting = false
 	_veh["speed"] = float(_veh.get("base_speed", 70.0))
 	_veh = {}
 	var anlar: Array = main.transit.get("anlar", [])
@@ -458,4 +601,15 @@ func hud_prompt() -> Dictionary:
 	var dv: float = float(_veh["dir"])
 	var dest: int = _term_of(int(_veh["path"]), 1 if dv > 0.0 else 0)
 	var dn: String = String(terms[dest]["name"]) if dest >= 0 else "?"
-	return {"prompt": "Vapur → " + dn, "prompt_sub": "Kıç güvertesi · E: çay, simit, martı · simit: %d" % simit, "prompt_key": "E"}
+	var zn: String = deck_zone() if DECK_WALK else "Kıç güvertesi"
+	var sub: String = "%s · E: çay, simit, martı · simit: %d" % [zn, simit]
+	if DECK_WALK:
+		if sitting:
+			sub = "%s · bankta oturuyorsun (enerji dolar) · E: menü" % zn
+		elif _near_seat() >= 0:
+			sub = "%s · E: banka otur" % zn
+		elif _near_kemanci():
+			sub = "%s · kemancı burada · E: bahşiş" % zn
+		elif zn == "Kıç güvertesi" and deck.x > 2.2 and deck.z > 14.6:
+			sub = "%s · merdiven: W ile üst güverteye çık" % zn
+	return {"prompt": "Vapur → " + dn, "prompt_sub": sub, "prompt_key": "E"}

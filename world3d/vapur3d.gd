@@ -6,12 +6,14 @@ extends Node3D
 #    güvertede oturan yolcular, can simitleri, bordada vapur adı, kıçta bayrak, seyir fenerleri (iskele kırmızı,
 #    sancak yeşil), tepside çay taşıyan çaycı, yanaşınca inen iskele tahtası.
 #  * Martı sürüsü en yakın vapurun kıçını izler; güvertede simit atınca bir martı kıça dalar.
-#  * Oyuncu vapurdayken kıç güvertesinde durur (world3d._update_player → place_player).
+#  * Oyuncu vapurdayken güvertede (world3d._update_player → place_player; v66: yerel konum vapur_hatti.deck).
+#  * v66 U3b: kıç güvertesinden üst güverteye sağda merdiven, üst güvertede kemancı.
 # KAPATMA: ENABLED = false → iskele, güverte ve martı katmanı çizilmez (vapur gövdesi ve binme yine çalışır;
 #   binmeyi kapatmak için world/vapur_hatti.gd ENABLED).
 
 const ENABLED: bool = true
 const VM = preload("res://world3d/vehicle_mesh.gd")
+const VH = preload("res://world/vapur_hatti.gd")
 const TR = preload("res://world3d/terrain3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const POOL: int = 5
@@ -19,6 +21,7 @@ const RANGE_M: float = 240.0
 const GULLS: int = 9
 const BOW_M: float = 18.8                   # vapur merkezinden pruva ucuna
 const DECK_Y: float = 3.02                  # kıç güvertesi (1. kat tavanı)
+const TOP_Y: float = 4.8                    # üst güverte (2. kat tavanı)
 const NAMES: Array = ["MARTI KAPTAN", "SİMİTÇİ REİS", "ÇAY OCAĞI", "MODA RÜZGÂRI", "KUZGUNCUK", "BOĞAZ YOLCUSU", "İNCE BELLİ"]
 const WATER_Y: float = -0.7
 
@@ -123,23 +126,44 @@ func _make_slot(i: int) -> Array:
 	_rail_x(st, 3.95, DECK_Y, 13.0, 16.0, rail)
 	_rail_z(st, 16.0, DECK_Y, -3.95, 3.95, rail)
 	VM.box(st, Vector3(0, DECK_Y + 0.01, 14.5), Vector3(7.9, 0.02, 3.0), _c(0.42, 0.44, 0.46))     # güverte zemini
-	for bx in [-2.2, 2.2]:
-		VM.box(st, Vector3(float(bx), DECK_Y + 0.45, 13.35), Vector3(2.2, 0.08, 0.45), wood)        # sırtı salona dayalı bank
-		VM.box(st, Vector3(float(bx), DECK_Y + 0.75, 13.12), Vector3(2.2, 0.5, 0.06), wood)
+	for bx in [-2.3, 1.3]:
+		VM.box(st, Vector3(float(bx), DECK_Y + 0.45, 13.35), Vector3(1.9, 0.08, 0.45), wood)        # sırtı salona dayalı bank
+		VM.box(st, Vector3(float(bx), DECK_Y + 0.75, 13.12), Vector3(1.9, 0.5, 0.06), wood)
 		VM.box(st, Vector3(float(bx), DECK_Y + 0.22, 13.35), Vector3(0.1, 0.44, 0.4), rail)
+	# v66: kıçtan üst güverteye merdiven (sağda, x 2.75..3.55; alt basamak z 15.45, üst z 13.1)
+	var steps: int = 8
+	for k in steps:
+		var f: float = (float(k) + 0.5) / float(steps)
+		var zz: float = lerpf(15.45, 13.1, f)
+		VM.box(st, Vector3(3.15, lerpf(DECK_Y, TOP_Y, f) - 0.04, zz), Vector3(0.8, 0.08, 2.35 / float(steps) + 0.04), _c(0.35, 0.37, 0.4))
+	for sx in [2.72, 3.58]:
+		for k2 in 3:
+			var f2: float = float(k2) / 2.0
+			VM.box(st, Vector3(float(sx), lerpf(DECK_Y, TOP_Y, f2) + 0.5, lerpf(15.45, 13.1, f2)), Vector3(0.05, 1.0, 0.05), rail)
+		# eğimli küpeşte: kısa parçalarla
+		for k3 in 6:
+			var f3: float = (float(k3) + 0.5) / 6.0
+			VM.box(st, Vector3(float(sx), lerpf(DECK_Y, TOP_Y, f3) + 0.95, lerpf(15.45, 13.1, f3)), Vector3(0.06, 0.06, 0.45), rail)
 	_rng.seed = 640 + i
 	# korkulukta ayakta martı seyreden yolcular
 	for k in 3:
-		var px: float = _rng.randf_range(-3.2, 3.2)
+		var px: float = _rng.randf_range(-3.2, 2.3)          # v66: sağda merdiven ağzı boş kalsın
 		_person(st, Vector3(px, DECK_Y, 15.55), false, shirts[_rng.randi() % shirts.size()], hairs[_rng.randi() % hairs.size()])
 	for k in 2:
-		_person(st, Vector3(-2.2 + float(k) * 4.4 + _rng.randf_range(-0.5, 0.5), DECK_Y + 0.05, 13.45), true,
+		_person(st, Vector3((-2.75 if k == 0 else 0.85) + _rng.randf_range(-0.15, 0.15), DECK_Y + 0.05, 13.45), true,
 			shirts[_rng.randi() % shirts.size()], hairs[_rng.randi() % hairs.size()], 1.0)
 	# üst güverte: 2. kat tavanı (y 4.8), köprü üstünün arkası
-	var top: float = 4.8
+	var top: float = TOP_Y
 	_rail_x(st, -3.4, top, -0.6, 13.0, rail)
-	_rail_x(st, 3.4, top, -0.6, 13.0, rail)
-	_rail_z(st, 13.0, top, -3.4, 3.4, rail)
+	_rail_x(st, 3.4, top, -0.6, 12.85, rail)
+	_rail_z(st, 13.0, top, -3.4, 2.65, rail)                # v66: sağ uçta merdiven ağzı
+	VM.box(st, Vector3(0, top + 0.01, 6.2), Vector3(6.7, 0.02, 13.4), _c(0.62, 0.5, 0.36))     # üst güverte tahta zemin
+	# kemancı: korkuluğa yakın, keman omzunda
+	var kp: Vector3 = Vector3(-2.6, top, 11.6)
+	_person(st, kp, false, _c(0.18, 0.18, 0.2), _c(0.15, 0.12, 0.1))
+	VM.box(st, kp + Vector3(0.18, 1.42, -0.2), Vector3(0.16, 0.06, 0.5), _c(0.55, 0.25, 0.1))   # keman
+	VM.box(st, kp + Vector3(-0.15, 1.45, -0.3), Vector3(0.02, 0.02, 0.6), _c(0.85, 0.8, 0.7))    # yay
+	VM.box(st, kp + Vector3(0.35, 0.12, 0.0), Vector3(0.6, 0.12, 0.3), _c(0.3, 0.12, 0.1))      # açık keman kutusu (bahşiş)
 	for rz in [3.0, 5.5, 8.0, 10.5]:
 		for sx in [-1.0, 1.0]:
 			VM.box(st, Vector3(float(sx) * 1.7, top + 0.42, float(rz)), Vector3(2.2, 0.08, 0.45), wood)
@@ -471,5 +495,10 @@ func place_player(pr: Node3D) -> bool:
 	var pose: Array = _wd.main.traffic.pose_of(vl._veh)
 	var w: Vector3 = _wd.p3(pose[0], WATER_Y)
 	var b: Basis = TR.tilt(w, _wd.yaw_of(pose[1]), 2.0)
-	pr.position = w + b * Vector3(1.4, DECK_Y, 15.2)
+	var dk: Vector3 = Vector3(1.4, DECK_Y, 15.2)
+	if VH.DECK_WALK:
+		dk = vl.deck
+		if bool(vl.sitting):
+			dk.y -= 0.42                         # bankta otururken alçal
+	pr.position = w + b * dk
 	return true
