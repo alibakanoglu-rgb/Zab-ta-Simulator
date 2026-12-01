@@ -12,7 +12,6 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### FAZ 1 — HARİTA (öncelik)
-**H5c. Konteyner/çöp görevi:** v42 kayıtlarını kullanarak konteyner çevresine taşan çöp / moloz işgali denetimi (E ile tutanak), durakta bekleyenlere U4 otobüsü gelince binme.
 **H6. Arazi ve yokuşlar:** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel.
 **H8b. Gece ayrıntısı:** v39 sonrası — vitrin ışığının kaldırıma düşen sıcak yansıması (shader'da zemin katı önü), refüj (v36) direklerine de ışık havuzu, neon tabela titremesi, uzak siluette pencere ışığı yoğunluğunun saate göre azalması (gece 2'de çoğu karanlık).
 **H9. Simge yapılar detayı:** cami (ana kubbe + yarım kubbeler + şadırvan + minare şerefesi), Galata Kulesi, köprü (Galata köprüsü iki katlı, oltacılar), vapur iskelesi binası, saat kulesi. `landmarks.gd` yükseltmesi.
@@ -23,7 +22,7 @@ _(boş)_
 **U1. Binilebilir toplu taşıma:** `transit.json` hatlarını 3D'de görünür yap: tramvay (T1) rayda gerçek sefer, durak platformu + İstanbulkard turnikesi; oyuncu durakta E ile biner, araç içinden kamera, durakta iner.
 **U2. Metro ve Marmaray:** yer altı giriş yapıları (merdiven + M tabelası), içeride kısa "tünel geçişi" ekranı ve sonraki istasyondan çıkış.
 **U3. Vapur:** iskele, binme, Boğaz'da gerçek hareket eden vapur (güverte, çay-simit, martı); yolculukta anlık mizah (`anlar`).
-**U4. Otobüs, metrobüs ve dolmuş:** metrobüs hattı (ayrık yol + duraklar), dolmuşa el kaldırınca durma, "inecek var!" (E).
+**U4. Otobüs, metrobüs ve dolmuş:** (v44 durak otobüsü `world/durak_otobusu.gd` hazır: oyuncu da E ile binebilsin) metrobüs hattı (ayrık yol + duraklar), dolmuşa el kaldırınca durma, "inecek var!" (E).
 **U5. Taksi çağırma:** telefon "BiTaksim" parodisi uygulaması, taksi gelir, oyuncu biner, fiyat pazarlığı/yol tarifi mizahı.
 **U6. Araç çeşitliliği:** kurye motosikleti, kamyonet, çöp kamyonu, ambulans/itfaiye (parodi adlarla), servis minibüsü, simitçi arabası; trafik yoğunluğu saate göre.
 
@@ -40,6 +39,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v44: H5c konteyner denetimi (`world/cop_denetimi.gd`: taşan çöp / moloz / eski eşya yığınları + E menüsü) ve durağa yanaşan otobüs (`world/durak_otobusu.gd`: bekleyenler biner, trafik arkasında bekler; `vehicles.obstacles`).
 - v43: H7b kıyı hayatı (`world3d/shore_life3d.gd`: oltacı + kova, simit atan yolcu + martılar, bank + amca, çay bahçesi, uzak tanker/şilep, vapur köpük izi).
 - v42: H5b sokak eşyası etkileşimi (`world/furniture_life.gd`: katı eşyalar Game "esya" kapsülleri, kedi/köpek sevme + miyav, durakta bekleyen yayalar).
 - v41: H4c refüj çarpışması (`Game.set_solids`/`solid_at` kapsül ızgarası; medians3d `SOLID`; main._fits + player_car._fits_at).

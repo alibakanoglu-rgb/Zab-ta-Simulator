@@ -194,6 +194,11 @@ func _container(sd: SurfaceTool, u0: float) -> void:
 	var body: Color = Color(0.22, 0.4, 0.26) if rng.randf() < 0.6 else Color(0.46, 0.48, 0.5)
 	_b(sd, 1.55, 2.35, u0, u0 + 1.3, 0.12, 1.1, body, body.darkened(0.12))
 	_solid(1.55, 2.35, u0, u0 + 1.3)
+	if _reg:
+		var cp: Vector2 = _w(1.95, u0 + 0.65)
+		var co: Vector3 = _out()
+		var cu: Vector2 = _w(0.0, 1.0) - _w(0.0, 0.0)
+		FLIFE.add_container(cp.x, cp.y, co.x, co.z, cu.x, cu.y)      # v44 H5c çöp denetimi
 	_b(sd, 1.52, 2.38, u0 - 0.03, u0 + 1.33, 1.1, 1.18, body.darkened(0.2), body.darkened(0.25))
 	for wv in [0.15, 1.15]:
 		_b(sd, 1.6, 1.7, u0 + float(wv) - 0.05, u0 + float(wv) + 0.05, 0.0, 0.14, Color(0.1, 0.1, 0.1), Color(0.1, 0.1, 0.1))

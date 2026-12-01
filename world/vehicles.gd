@@ -12,6 +12,7 @@ var lights                 # world/traffic_lights.gd (main bağlar; yoksa ışı
 var crossings              # world/crosswalks.gd (yaya geçidi)
 const PULL_PX: float = 12.0   # sirende sağa çekilme (≈1.5 m)
 var siren                  # world/siren.gd: açıkken öndeki araçlar sağa çekilip durur
+var obstacles: Array = []   # v44: duran otobüs gibi geçici engeller (px noktaları); öndeki araç durur (world/durak_otobusu.gd yazar)
 var paths: Array = []      # {pts: PackedVector2Array, cum: PackedFloat32Array, len, kind}
 var vehicles: Array = []   # {path, s, dir, speed, src: Rect2, lane, wait, honk_cd}
 var _rng := RandomNumberGenerator.new()
@@ -115,6 +116,13 @@ func _process(delta: float) -> void:
 			if blocked and float(v["honk_cd"]) <= 0.0:
 				v["honk_cd"] = 4.0
 				honk.emit(pos, KORNA[_rng.randi() % KORNA.size()])
+		if not blocked and not obstacles.is_empty() and String(p["kind"]) != "vapur" and String(p["kind"]) != "tram":
+			for ob in obstacles:
+				var orel: Vector2 = Vector2(ob) - pos
+				var oah: float = orel.dot(dir)
+				if oah > 0.0 and oah < 56.0 and absf(orel.dot(Vector2(-dir.y, dir.x))) < 18.0:
+					blocked = true
+					break
 		var pull_to: float = 0.0
 		if siren != null and bool(siren.on) and String(p["kind"]) != "vapur" and pos.distance_to(siren.main.car.position) < 300.0:
 			var cfw: Vector2 = Vector2.UP.rotated(float(siren.main.car.rotation))

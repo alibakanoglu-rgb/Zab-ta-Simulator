@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v44 — 01.12.2026 (test bekliyor)
+- **Konteyner çevresi denetimi (H5c):** her gün bazı çöp konteynerlerinin dibinde ihlal olur: **taşan çöp** (poşetler, ezik koli, sızıntı lekesi), **moloz dökümü** (beyaz çuvallar, kırık fayans, dayalı eski kapı) ya da **eski eşya** (kanepe/buzdolabı + dayalı yatak). 30 m içinden turuncu **"!"** görünür.
+- Yanına git, **E** → menü: apartmana tutanak, Temizlik İşleri'ni çağır, kendin topla, kapı kapı sahibini ara, eşya alım hattı, ya da eski koltukta bir dakika dinlen. Çözülen yığın o gün kaybolur; günün 5. konteynerinde mahalle sana "Çöp Şerifi" der.
+- **Durağa otobüs gelir:** çevrendeki bir durağa arada bir belediye otobüsü yavaşlayarak yanaşır (önünde hat tabelası), kapılarını açar, durakta bekleyenler kapıya yürüyüp **biner**, kapılar kapanır, otobüs kalkar. Yakındaysan şoförün/yolcunun lafı balonda çıkar.
+- Otobüs dururken **arkasındaki trafik bekler** (korna dahil) ve içinden yürüyemezsin.
+- **Kapatma:** çöp → `world/cop_denetimi.gd`, otobüs → `world/durak_otobusu.gd` → `const ENABLED: bool = true` → `false`.
+- Riskler: orta. Otobüs yanlış şeritte/kaldırımda görünürse `durak_otobusu.gd` `LANE_M` (2.0) değerini değiştir; ters yöne gidiyorsa `_try_spawn` içindeki `d` işaretini çevir. Yığınlar konteynerden kopuk duruyorsa bildir.
+
 ## v43 — 01.12.2026 (test bekliyor)
 - **Kıyı hayatı (H7b):** rıhtımda **oltacılar** (eğik olta, suya inen misina, mavi/turuncu kova, tabure); denize bakan **banklar**, bazılarında kasketli, tespihli amca; arada bir **çay bahçesi** (masa, tabure, kırmızı-beyaz şemsiye, ince belli bardaklar).
 - **Martıya simit atan yolcu:** elinde simit, kolu uzanmış; martılar onun önünde alçaktan dönüyor.

@@ -31,6 +31,7 @@ const DOG_LINES: Array = [
 static var pending: Array = []              # Game'e henüz yazılmamış kapsüller [a, b, r]
 static var animals: Array = []              # [p: Vector2, kopek: bool]
 static var stops: Array = []                # [p: Vector2, out: Vector2 (yola doğru birim), along: Vector2]
+static var containers: Array = []           # v44 H5c: [p: Vector2 (merkez), out: Vector2, along: Vector2] (world/cop_denetimi.gd okur)
 static var seen: Dictionary = {}            # Vector3i(tx, ty, s) → true (parça yeniden kurulunca çift kayıt olmasın)
 static var dirty: bool = false              # bölge değişti: Game'deki eski kapsüller ve bekleyenler silinsin
 
@@ -39,12 +40,14 @@ var _tick: float = 0.0
 var _waiters: Dictionary = {}               # durak indeksi → Array[Dictionary] (yaya sözlükleri)
 var _pet_today: int = 0
 var _pet_day: int = -1
+var hold: Dictionary = {}                   # v44: durak indeksi → saniye (otobüs yanaştı: yeni bekleyen çağrılmaz)
 
 
 static func reset() -> void:
 	pending = []
 	animals = []
 	stops = []
+	containers = []
 	seen = {}
 	dirty = true
 
@@ -81,6 +84,10 @@ static func add_animal(x: float, z: float, kopek: bool) -> void:
 	animals.append([Vector2(x, z) * PX, kopek])
 
 
+static func add_container(x: float, z: float, ox: float, oz: float, ux: float, uz: float) -> void:
+	containers.append([Vector2(x, z) * PX, Vector2(ox, oz), Vector2(ux, uz)])
+
+
 static func add_stop(x: float, z: float, ox: float, oz: float, ux: float, uz: float) -> void:
 	stops.append([Vector2(x, z) * PX, Vector2(ox, oz), Vector2(ux, uz)])
 
@@ -97,6 +104,10 @@ func _process(delta: float) -> void:
 	if Game.paused:
 		return
 	_move_waiters(delta)
+	for hk in hold.keys():
+		hold[hk] = float(hold[hk]) - delta
+		if float(hold[hk]) <= 0.0:
+			hold.erase(hk)
 	_tick -= delta
 	if _tick > 0.0:
 		return
@@ -113,6 +124,7 @@ func on_region() -> void:
 			pd.erase("wait")
 			pd.erase("yaw")
 	_waiters = {}
+	hold = {}
 	Game.set_solids("esya", [])
 
 
@@ -185,6 +197,8 @@ func _fill_stops() -> void:
 		var sp: Vector2 = st[0]
 		if absf(sp.x - me.x) > STOP_NEAR or absf(sp.y - me.y) > STOP_NEAR:
 			continue
+		if hold.has(i):
+			continue
 		var arr: Array = _waiters.get(i, [])
 		if arr.size() >= _target_count(i):
 			continue
@@ -236,6 +250,9 @@ func _move_waiters(delta: float) -> void:
 				if dv.length() < 2.0:
 					pd["p"] = to
 					pd["v"] = Vector2.ZERO
+					if bool(w.get("board", false)):
+						_vanish(pd)                 # v44: otobüse bindi
+						continue
 					w["here"] = true
 					if si < stops.size():
 						var st: Array = stops[si]
@@ -259,6 +276,46 @@ func _move_waiters(delta: float) -> void:
 			_waiters.erase(si)
 		else:
 			_waiters[si] = keep
+
+
+# v44 H5c: otobüs (world/durak_otobusu.gd) yanaştı: bekleyenler kapıya yürür ve biner. Binen sayısını döndürür.
+func board_stop(si: int, door: Vector2, secs: float) -> int:
+	hold[si] = secs
+	var arr: Array = _waiters.get(si, [])
+	var n: int = 0
+	for ped in arr:
+		var pd: Dictionary = ped
+		if not pd.has("wait"):
+			continue
+		var w: Dictionary = pd["wait"]
+		w["to"] = door + Vector2(randf_range(-3.0, 3.0), randf_range(-3.0, 3.0))
+		w["here"] = false
+		w["board"] = true
+		pd.erase("yaw")
+		n += 1
+	return n
+
+
+# Binen yaya şehrin uzak bir durağında "iner" (sahneden kaybolur, yaya sayısı sabit kalır).
+func _vanish(pd: Dictionary) -> void:
+	pd.erase("wait")
+	pd.erase("yaw")
+	var me: Vector2 = main.player.position
+	var far: Array = []
+	for st in stops:
+		var sp: Vector2 = st[0]
+		if sp.distance_to(me) > STOP_FAR * 1.2:
+			far.append(sp)
+	if not far.is_empty():
+		var tp: Vector2 = far[randi() % far.size()]
+		if Game.is_land(tp):
+			pd["p"] = tp
+	elif not Game.venues.is_empty():
+		var tv: Vector2 = Game.venue_pos(Game.venues[randi() % Game.venues.size()])
+		if Game.is_land(tv) and tv.distance_to(me) > STOP_FAR:
+			pd["p"] = tv
+	pd["v"] = Vector2.from_angle(randf() * TAU) * 12.0
+	pd["t"] = randf_range(2.0, 5.0)
 
 
 func _release(pd: Dictionary) -> void:

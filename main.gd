@@ -34,6 +34,8 @@ var siren = preload("res://world/siren.gd").new()        # G: siren (kapatmak: w
 var crossings = preload("res://world/crosswalks.gd").new()   # yaya geçitleri (kapatmak: crosswalks.gd ENABLED)
 var settings = preload("res://ui/settings.gd").new()   # ayarlar (kapatmak: settings.gd ENABLED)
 var flife = preload("res://world/furniture_life.gd").new()   # v42 sokak eşyası: katı eşya, kedi sevme, durak (ENABLED)
+var copd = preload("res://world/cop_denetimi.gd").new()   # v44 H5c konteyner çevresi denetimi (ENABLED)
+var bus_stop = preload("res://world/durak_otobusu.gd").new()   # v44 H5c durağa yanaşan otobüs (ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
 const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
@@ -137,6 +139,10 @@ func _build_world() -> void:
 	add_child(w3d)
 	w3d.setup(self)
 	add_child(siren)                     # w3d'den sonra: tepe lambasını onun üstüne yazar
+	add_child(copd)
+	copd.setup(self)
+	add_child(bus_stop)
+	bus_stop.setup(self)
 	siren.setup(self)
 	traffic.siren = siren
 
@@ -345,6 +351,8 @@ func _interact() -> void:
 		return
 	if flife.try_pet(pos):
 		return                                 # v42: 1.5 m içinde sokak kedisi / köpeği varsa sev
+	if copd.interact(pos):
+		return                                 # v44: taşan konteyner / moloz / eski eşya denetimi
 	var v: Dictionary = Game.nearest_venue(pos, NEAR_DIST)
 	if not v.is_empty():
 		var id = int(v["id"])
@@ -996,6 +1004,10 @@ func _update_hud() -> void:
 		elif npcs.find_near(player.position, 40.0) >= 0:
 			st["prompt"] = "Vatandaş"
 			st["prompt_sub"] = "E ile laf at"
+	if not car.driving:
+		var cpp: Dictionary = copd.hud_prompt(player.position)
+		if not cpp.is_empty():
+			st.merge(cpp, true)
 	var sp: Dictionary = street.hud_prompt(player.position)
 	if not sp.is_empty():
 		st.merge(sp, true)
