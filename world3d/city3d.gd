@@ -56,6 +56,8 @@ var _outer: MeshInstance3D
 const FLife = preload("res://world3d/facade_life3d.gd")   # v32 cephe hayatı (gece kepenk)
 const Bld = preload("res://world3d/buildings3d.gd")   # v31 tipolojili binalar (Bld.ENABLED ile kapanır)
 var _bld = null
+const WT = preload("res://world3d/water3d.gd")         # v38 su, rıhtım, tekne, martı (WT.ENABLED)
+var _wt = null
 const SF = preload("res://world3d/street_furniture3d.gd")   # v37 sokak mobilyası (SF.ENABLED)
 var _sf = null
 const MD = preload("res://world3d/medians3d.gd")       # v36 refüj + kaldırım rampaları (MD.ENABLED)
@@ -67,6 +69,10 @@ func _init() -> void:
 	_bld = Bld.new(self, FACADE, PAL)
 	_sg = SG.new(self)
 	_sf = SF.new(self)
+	if WT.ENABLED:
+		_wt = WT.new()
+		_wt.city = self
+		add_child(_wt)
 
 
 func _ready() -> void:
@@ -90,6 +96,8 @@ func rebuild() -> void:
 	_w = img.get_width()
 	_h = img.get_height()
 	_bld.reset(_w, _h)
+	if _wt != null:
+		_wt.reset()
 	_build_outer_sea()
 
 
@@ -106,6 +114,9 @@ func _build_outer_sea() -> void:
 	m.roughness = 0.35
 	_outer.material_override = m
 	_outer.position = Vector3(_w * TILE_M / 2.0, WATER_Y - 0.05, _h * TILE_M / 2.0)
+	if _wt != null:
+		_outer.material_override = _wt.material          # v38: tüm deniz tek dalgalı düzlem
+		_outer.position.y = WATER_Y
 	add_child(_outer)
 
 
@@ -361,7 +372,8 @@ func _build_chunk(k: Vector2i) -> void:
 			gc.a = 1.0                                     # "* n" alfayı da küçültüyordu (lamba sanılıp gece parlıyordu)
 			if _sg.cobble(t, sty):
 				gc = Color(0.46, 0.43, 0.40, SG.A_COBBLE)      # arnavut kaldırımı (shader deseni)
-			_top(st, x0, z0, x1, z1, y, gc)
+			if not (t == WATER and _wt != null):
+				_top(st, x0, z0, x1, z1, y, gc)
 			if t == WATER:
 				# kıyı duvarı: suyun yanındaki karaya doğru taş yüz
 				for s in 4:
@@ -370,6 +382,8 @@ func _build_chunk(k: Vector2i) -> void:
 					if nt != WATER and nt != BRIDGE:
 						_side(st, x0, z0, x1, z1, WATER_Y, WALK_Y, s, Color(0.55, 0.53, 0.50))
 				continue
+			if t == QUAY and _wt != null:
+				_wt.quay(sd, tx, ty)                       # v38 granit kenar, baba, usturmaça, tekne
 			if t == STREET or t == ROAD:
 				# kaldırım: binaya bakan kenarda 1.4 m genişlik, 0.15 m yükseklik
 				for s in 4:

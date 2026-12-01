@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v38 — 01.12.2026 (test bekliyor)
+- **Su (H7):** Boğaz ve Haliç artık düz mavi karo değil: dalgalanan yüzey, güneşte parıltı, ufka doğru gökyüzü yansıması; kıyıya yakın su daha açık ve bulanık, rıhtım dibinde çırpınan **köpük**. Yağmurda deniz daha dalgalı.
+- **Gece:** kıyı ışıklarının suda titreyen sarı yansımaları.
+- **Rıhtım:** suya bakan kenarda granit kenar taşı, demir **babalar**, kıyı duvarında eski **lastik usturmaçalar**.
+- Rıhtıma halatla bağlı **balıkçı tekneleri** (beyaz gövde, mavi bant, küçük kaptan köşkü) dalgada sallanıyor.
+- Su üstünde daire çizip kanat çırpan **martılar**.
+- **Kapatma:** `world3d/water3d.gd` içindeki `const ENABLED: bool = true` → `false` (eski düz su karoları; tekne ve martı yok).
+- Riskler: orta. Yeni su shader'ı (`water.gdshader`) Godot'ta ilk kez derleniyor; derleme hatası olursa su görünmez/pembe olur → ENABLED=false ile eski suya dön ve hatayı bildir. Su artık tek büyük düzlem (haritanın altında); kara karolarının üstü onu örter.
+
 ## v37 — 01.12.2026 (test bekliyor)
 - **Sokak mobilyası (H5):** kaldırımlar artık boş değil: taşan poşetli **çöp konteynerleri**, kenar mahallede **beton elektrik direkleri** (travers, izolatör, trafo kutusu, binalara sarkan abone kabloları), caddelerde **otobüs durakları** (cam arka, bank, gece yanan reklam panosu, sarı-lacivert tabela).
 - **Büfe** (gazete standı, gece yanan vitrin), **ATM köşkü** (banka renkli başlık, yanan ekran), **çay ocağı köşesi** (alçak masa, tabureler, demlik, ince belli bardaklar, mavi tüp).
