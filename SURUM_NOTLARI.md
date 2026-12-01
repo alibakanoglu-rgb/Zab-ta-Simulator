@@ -2,6 +2,11 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v117 — 02.12.2026 (test bekliyor)
+- **Son çakışma artıkları temizlendi (Ö4-kalan):** cadde uçlarında ve Kadıköy D-100 metrobüs kesitinin iki ucunda araç gövdesinin hâlâ değdiği 7 bina karosu yola çevrildi. `tools/yol_kontrol.py` raporu artık **0 ihlal, 0 çakışan hat, 0 ışıksız kesişme** veriyor (v113'te 28.465 ihlal noktası vardı).
+- Geri alma: yalnız veri (`data/tiles.png`, `mapview.png`, `height.png` v116'dan).
+- Riskler: çok düşük (7 karo, hat uçlarında).
+
 ## v116 — 02.12.2026 (test bekliyor)
 - **Park etmiş arabaların içinden trafik geçmiyor (Ö4c):** cadde kenarına dik park etmiş arabalar dar caddelerde trafik şeridine taşıyordu; hareketli araç park arabanın içinden geçiyordu. Artık her park yeri cadde eksenine uzaklığıyla denetleniyor: şeride taşıyan dik park **paralel parka**, o da sığmıyorsa kaldırımda **motosiklete** dönüyor. Örnek ölçümde cadde kenarı park yerlerinin ~%17'si paralele, ~%21'i motosiklete döndü; geniş caddelerde dik park aynen duruyor.
 - **Gece park eden araçlar binaya gömülmüyor:** gece kaldırıma yanaşan arabanın (22:00–06:30) gövdesi ve 1,5 m kaldırım payı yol üstünde kalmıyorsa o yere park etmiyor, uygun bir sonraki yeri arıyor.

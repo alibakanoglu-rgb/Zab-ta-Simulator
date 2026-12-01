@@ -322,6 +322,13 @@ for i in range(len(rs)):
                     print('  kavşak açıldı: %s × %s karo (%d, %d) %s → yol' % (rs[i]['id'], rs[j]['id'], hx, hy, AD[int(T2[hy, hx])]))
                     T2[hy, hx] = ROAD
                 sub[sub == RAIL] = ROAD
+# v117: uç artıkları — kalan gövde ihlali bina/kilitli karodaysa (hat uçları, D-100 yan şeritleri) o karo yol olur
+for r in roads(R):
+    lanes = MB_LANES if r['k'] == 'metrobus' else [LANE]
+    body = CAR if r['k'] == 'metrobus' else BUS
+    for q, t in sweep(r['pts'], body, lanes, T2, r['k'] == 'kopru'):
+        if t in (BUILD, LOCKED):
+            T2[int(q[1] // WORLD), int(q[0] // WORLD)] = ROAD
 changed = T2 != T
 V = json.load(open('data/venues.json'))
 for v in V:
