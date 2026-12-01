@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v106 — 01.12.2026 (test bekliyor)
+- **Metrobüsün içi (Ö2c):** metrobüse binince artık içeridesin: ön bölümde orta kapının arkasında ayakta, direğe tutunuyorsun. Fareyle etrafa bak; V ile içeriden ↔ dışarıdan kamera.
+- **Körük gerçekten dönüyor:** virajda ve istasyona girerken şerit değiştirirken arka bölüm körük ekseninde döner, kauçuk kıvrımlar dönüşü paylaşır, ortada döner tabla. Körükte duran yolcular da sallanır.
+- **Hep kalabalık:** 15 ayakta yolcu, sabah 07-10 ve akşam 17-20 arası 24 (sardalye kutusu). Frende herkes öne-arkaya eğilir. Az koltuk, sarı direkler, tavan boruları ve askı kayışları, kırmızı koltuklar.
+- **Kapılar perona göre:** istasyonda yalnız ada perona bakan taraftaki üç kapı açılır. Ön üstte turuncu LED: "SIRADAKİ: …", istasyonda istasyon adı. Ara sıra parodi anons ve yolcu halleri, parodi reklam şeridi (Trendoş, Turkcel, Doyurgan, Cıvıl).
+- **Kapatma:** `world3d/metrobus_ici3d.gd` `const ENABLED: bool = true` → `false` (eski dışarıdan kamera).
+- Riskler: orta-düşük. Körük açısı aracın yön değişiminden hesaplanır; yön sıçrarsa (hat ucunda dönüş) arka bölüm bir an fazla dönebilir (en çok 0.32 rad). Peron tarafı istasyon merkezine göre seçilir; hat uçlarında yanlış taraf açılırsa bildir.
+
 ## v105 — 01.12.2026 (test bekliyor)
 - **C tuşu = bakış açısı (Ö0):** 3. kişi → 1. kişi → sinematik → 3. kişi döngüsü; geçişte kısa karartma ve "Bakış: …" bildirimi.
 - **1. kişi:** oyuncunun gözünden (1.62 m), gövde görünmez, fareyle doğrudan bakış, yürürken hafif sağa-sola sallanma. Scooter'da da çalışır.

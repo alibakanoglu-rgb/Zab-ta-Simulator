@@ -12,7 +12,7 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### ÖNE ÇEKİLENLER (kullanıcı isteği 01.12 — FAZ 2'nin kalanından ÖNCE, sırayla)
-**Ö2c. Taksi ve metrobüs içi:** v94/v95 düzeniyle (`dolmus_ici3d.gd`, `otobus_ici3d.gd`: hidden_vehicle + cam_on/camera + V) BiTaksim (not: `taksi.gd` state 3 şu an yolculuk EKRANI, gerçek sürüş yok — önce taksinin yol ağında gerçekten gitmesi gerekir (`taksi_rota.gd` BFS yeniden kullanılabilir); sonra arka koltuk, taksimetre ekranı, şoför sohbeti, tespih, futbol takımı atkısı — parodi renkler) ve metrobüs (`metrobus.gd`, körüklü gövde 18.5 m, körük dönerken iç kıvrım, tıklım tıklım). Ayrı dosyalar, `ENABLED`. Otobüs içi kapılar durağın tarafına göre açılsın (otobus_kapi3d `face`).
+**Ö2c. Taksi içi (metrobüs içi v106'da bitti):** v94/v95/v106 düzeniyle (`dolmus_ici3d.gd`, `otobus_ici3d.gd`, `metrobus_ici3d.gd`: hidden_vehicle + cam_on/camera + V) BiTaksim (not: `taksi.gd` state 3 şu an yolculuk EKRANI, gerçek sürüş yok — önce taksinin yol ağında gerçekten gitmesi gerekir (`taksi_rota.gd` BFS yeniden kullanılabilir); sonra arka koltuk, taksimetre ekranı, şoför sohbeti, tespih, futbol takımı atkısı — parodi renkler). Ayrı dosya, `ENABLED`. Otobüs içi kapılar durağın tarafına göre açılsın (otobus_kapi3d `face`; metrobus_ici3d `_platform_side` örneği).
 
 ### FAZ 1 — HARİTA (öncelik)
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
@@ -37,6 +37,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v106: Ö2c metrobüs içi (`world3d/metrobus_ici3d.gd` ENABLED): dönen körük + döner tabla, kalabalık, perona göre kapı, LED, anons; metrobus_kapi3d siluetleri binilen araçta gizli.
 - v105: Ö0 bakış açısı (`world3d/bakis3d.gd` ENABLED; C tuşu): 1. kişi (yürüyüş/scooter + sürücü gözü), sinematik (4 çekim, 10-20 sn), 0.4 sn karartma.
 - v104: Ö3b köşe artıkları (`world3d/kose3d.gd` ENABLED): Moda/Beşiktaş kavisli köşe balkonu, Üsküdar köşe cumbası, çınar sırası, mavi branda tezgâh (semtler.json `kavisli_kose`, `cinar`, `branda`).
 - v103: Ö3-8 Eminönü çarşı zemin katı (`world3d/carsi3d.gd` ENABLED; semtler.json `carsi`). GOZLEM.md 8 maddenin hepsi uygulandı.

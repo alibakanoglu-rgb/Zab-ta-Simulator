@@ -380,6 +380,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_on_toast(w3d.dolmus_ici.toggle_cam())   # v94: dolmuşta içeriden / dışarıdan
 			elif otobus.riding and w3d.otobus_ici != null and w3d.otobus_ici.ENABLED:
 				_on_toast(w3d.otobus_ici.toggle_cam())   # v95: otobüste içeriden / dışarıdan
+			elif metrobus.riding and w3d.metrobus_ici != null and w3d.metrobus_ici.ENABLED:
+				_on_toast(w3d.metrobus_ici.toggle_cam())   # v106: metrobüste içeriden / dışarıdan
 		KEY_G:
 			if car.driving and siren.ENABLED:
 				_on_toast(siren.toggle())

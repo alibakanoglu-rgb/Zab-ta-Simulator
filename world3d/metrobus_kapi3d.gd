@@ -251,6 +251,7 @@ func _process(delta: float) -> void:
 	_lamp_mat.emission_energy_multiplier = lerpf(0.0, 2.4, float(_wd.night_k))
 	var cands: Array = []
 	var now: Dictionary = {}
+	var inside_v: Dictionary = _wd.metrobus_ici.hidden_vehicle() if _wd.metrobus_ici != null else {}   # v106
 	for v in tr.vehicles:
 		if int(v["path"]) != int(mb._pi):
 			continue
@@ -272,7 +273,7 @@ func _process(delta: float) -> void:
 					doors.append(Vector2(dl.x, dl.z))
 				now[key] = {"doors": doors, "el": MB.DWELL - hold}
 		var d: float = w.distance_to(me)
-		if d < RANGE_M:
+		if d < RANGE_M and not (not inside_v.is_empty() and is_same(v, inside_v)):
 			cands.append([d, bxf, hold, face])
 	cands.sort_custom(func(a, b): return float(a[0]) < float(b[0]))
 	for i in _slots.size():
