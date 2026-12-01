@@ -10,6 +10,11 @@ var map_rect := Rect2()
 const SCOOTER_PINS: bool = true   # v111 Ö1b: çevredeki kiralık scooter'lar + "senin" scooter'ın (false: çizilmez)
 const SC_COLS: Array = [Color(0.15, 0.68, 0.38), Color(0.96, 0.5, 0.1)]
 var scooters: Array = []          # main doldurur (world/scooter_agi.gd parked)
+# v120 Ö6 katmanlar (ui/harita_modu.gd yazar; kapalıyken hepsi açık kalır)
+var show_venues: bool = true
+var show_transit: bool = true
+var show_roads: bool = true
+var show_task: bool = true
 
 
 func _to_screen_px(p: Vector2) -> Vector2:
@@ -20,6 +25,11 @@ func _to_screen_px(p: Vector2) -> Vector2:
 func _draw() -> void:
 	var font = ThemeDB.fallback_font
 	for r in routes:
+		var rk: String = String(r["k"])
+		if (rk == "yol" or rk == "kopru") and not show_roads:
+			continue
+		if (rk == "ray" or rk == "vapur" or rk == "metrobus" or rk == "dis") and not show_transit:
+			continue
 		var pts = PackedVector2Array()
 		for q in r["pts"]:
 			pts.append(_to_screen_px(Vector2(float(q[0]), float(q[1]))))
@@ -29,7 +39,7 @@ func _draw() -> void:
 			draw_polyline(pts, col, maxf(2.0, float(r["w"]) * 0.6), true)
 	for v in venues:
 		var tier = int(v["t"])
-		if tier > level:
+		if tier > level or not show_venues:
 			continue
 		var p = map_rect.position + Vector2(float(v["x"]) / 100.0 * map_rect.size.x, float(v["y"]) / 100.0 * map_rect.size.y)
 		var rad = 9.0 if tier == 1 else (6.0 if tier == 2 else 4.0)
@@ -56,7 +66,7 @@ func _draw() -> void:
 		draw_circle(tp, 15.0, Color.BLACK)
 		draw_circle(tp, 12.0, Color("ffd54a"))
 		draw_string(font, tp + Vector2(16, -10), "HEDEF", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("ffd54a"))
-	if not Game.ihbar.is_empty():
+	if not Game.ihbar.is_empty() and show_task:
 		var ipos = _to_screen_px(Game.pos_of(int(Game.ihbar["id"])) / Game.WORLD_SCALE)
 		draw_circle(ipos, 13.0, Color.BLACK)
 		draw_circle(ipos, 10.0, Color("f0813a"))

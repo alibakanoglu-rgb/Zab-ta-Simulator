@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v120 — 02.12.2026 (test bekliyor)
+- **Yeni harita modu (Ö6, M / Tab):** harita artık oyuncunun çevresine yakınlaşmış açılıyor ve fare serbest. **Fare tekerleği** imlecin altındaki noktaya doğru yakınlaştırır/uzaklaştırır (1×–12×; + / − ya da E / Q da olur), **sağ tık basılı sürükle** ya da WASD/oklar kaydırır, **Boşluk** seni ortalar.
+- **Sol tık = hedef:** haritada bir yere ya da mekânın üstüne tıkla → hedef konur; minimapte yürüme yolu çizilir, 3D'de hedef işareti çıkar. Hedefin üstüne tekrar tıklamak ya da **0** hedefi kaldırır. Sol üstte "HEDEF: Mısır Çarşısı · 420 m".
+- **Katmanlar (1-6):** mekânlar, toplu taşıma hatları (tramvay, vapur, metrobüs), caddeler, scooter'lar, görev/ihbar/hedef, semt adları — sol kenardaki listeden açık/kapalı görünür.
+- **Ada göre ayrıntı:** uzaktan semt adları büyük (EMİNÖNÜ, MODA, MECİDİYEKÖY…); yakınlaşınca cadde ve hat adları yol boyunca, daha da yakınlaşınca küçük mekânların adları. İmlecin altındaki mekânın adı ve semti görünür.
+- **Arama:** **F** (ya da /) → mekân adını yaz (Türkçe harfsiz yazmak yeter: "misir" → Mısır Çarşısı), ↑↓ seç, **Enter** hedef yapar ve haritayı oraya götürür.
+- Oyuncunun baktığı yöne dönen mavi ok, kuzey işareti ve ölçek çubuğu (50 m – 2 km).
+- **Kapatma:** `ui/harita_modu.gd` → `const ENABLED: bool = true` satırını `false` yap (v119'daki sabit harita döner).
+- Riskler: orta. Harita açıkken fare imleci görünür; kapatınca kamera yeniden fareyi yakalar. Haritada E/Q/F/1-6 tuşları harita için çalışır (oyundaki anlamları harita kapalıyken aynen duruyor).
+
 ## v119 — 02.12.2026 (test bekliyor)
 - **Telefonda Martaş uygulaması (Ö5e):** P → yeşil "Ma" simgesi. Çevredeki en yakın 6 kiralık scooter listelenir: marka, şarj, uzaklık, yön (ör. "kuzeydoğu yönünde"), ücret. **1-6** ile birini seçince scooter **5 oyun dakikası rezerve** edilir ve hedef olarak işaretlenir: minimapte ve haritada yürüme yolu çizilir. **0** rezervasyonu iptal eder.
 - **Rezerve scooter kaybolmaz:** uzaklaşınca yeniden doğmaz, başkası almaz; başında "REZERVE · 120 m · 4 dk" yazısı ve yerde parlayan halka uzaktan görünür. Süre dolarsa kırgın bir bildirim gelir ("Scooter'ınız sizi bekledi, siz gelmediniz.").

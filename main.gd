@@ -22,6 +22,7 @@ var phone = preload("res://ui/phone.gd").new()
 var pazar = preload("res://ui/pazar_panel.gd").new()
 var minimap = preload("res://ui/minimap.gd").new()
 var map_pins = preload("res://ui/map_pins.gd").new()
+var harita_modu = preload("res://ui/harita_modu.gd").new()   # v120 Ö6 GTA tarzı harita modu (ENABLED)
 var menu = preload("res://ui/menu_panel.gd").new()
 var stall = preload("res://ui/stall_game.gd").new()
 var title = preload("res://ui/title_screen.gd").new()
@@ -262,6 +263,12 @@ func _build_ui() -> void:
 	hint.position = Vector2(16, 10)
 	hint.add_theme_font_size_override("font_size", 20)
 	map_layer.add_child(hint)
+	if harita_modu.ENABLED:
+		hint.visible = false                    # v120: ipuçları harita modunun altında
+		map_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		map_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		harita_modu.main = self
+		map_layer.add_child(harita_modu)
 
 
 func _layout_map() -> void:
@@ -370,6 +377,8 @@ func _on_key(k: int) -> void:
 		phone.handle_key(k)
 		return
 	if map_open:
+		if harita_modu.ENABLED and harita_modu.handle_key(k):
+			return                                 # v120: harita modu (yakınlaştır, kaydır, katman, ara)
 		if k == KEY_M or k == KEY_TAB or k == KEY_ESCAPE:
 			_toggle_map()
 		elif k >= KEY_1 and k <= KEY_3:
@@ -433,7 +442,10 @@ func _toggle_map() -> void:
 	map_open = not map_open
 	map_layer.visible = map_open
 	if map_open:
-		_layout_map()
+		if harita_modu.ENABLED:
+			harita_modu.open()
+		else:
+			_layout_map()
 
 
 # E tuşu: en anlamlı etkileşimi seç.
@@ -961,7 +973,7 @@ func _physics_process(delta: float) -> void:
 	_update_daylight()
 	_ambient_gulls(delta)
 	# fare: oyun sırasında yakalı (kamera), başlık/duraklatma ekranında serbest
-	var want_capture: bool = not title.active
+	var want_capture: bool = not title.active and not (map_open and harita_modu.ENABLED)   # v120: haritada fare serbest
 	if want_capture and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif not want_capture and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
