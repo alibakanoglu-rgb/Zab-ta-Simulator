@@ -257,8 +257,8 @@ func _stopped_vehicle_near(home: Vector2) -> int:
 	var idx: int = -1
 	for vi in vs.size():
 		var v: Dictionary = vs[vi]
-		if not bool(v.get("stopped", false)):
-			continue
+		if not bool(v.get("stopped", false)) or bool(v.get("park", false)):
+			continue                           # v91: park etmiş (boş) araca satıcı gitmez
 		var vp: Vector2 = main.traffic.position_of(v)
 		var d: float = vp.distance_to(home)
 		if d < best:

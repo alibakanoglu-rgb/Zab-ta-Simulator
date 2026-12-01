@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v91 — 01.12.2026 (test bekliyor)
+- **Gece trafiği seyrelir (U6b):** saat 22'den sonra cadde arabalarının bir kısmı kaldırım kenarına yanaşıp park eder, farları söner; 01:00-05:00 arası arabaların yarıya yakını park hâlinde, sokaklar sakinleşir. Sabah 06:30'dan sonra birer birer çıkıp trafiğe karışırlar.
+- Park edenler kavşağa, yaya geçidine, otobüs durağına ve birbirine çok yakın durmaz; gözünün önünde aniden durmazlar (en az 60 m uzakta park ederler).
+- Park etmiş araç şeridi tıkamaz: arkadakiler takılmadan yanından geçer, sana korna çalmaz, satıcılar boş arabanın camına gitmez.
+- **Çarpışma boyu türe göre:** sürerken motosikletli kuryeye artık daha yakından geçebilirsin; otobüs, metrobüs, itfaiye ve çöp kamyonu daha uzun gövdeyle çarpışır.
+- **Kapatma:** `world/gece_trafik.gd` `const ENABLED: bool = true` → `false` (çarpışma boyu değişikliği `main.gd` `_drive` içinde, ayrı kapatma yok).
+- Riskler: orta-düşük. Çok geniş caddelerde park aracı kaldırıma biraz taşmış görünebilir; bölge değişince park edenler sıfırlanıp yarım dakikada yeniden dağılır.
+
 ## v90 — 01.12.2026 (test bekliyor)
 - **Cadde duraklarında artık insanlar bekliyor (U4c):** gündüz her camlı cadde durağında 1-3 kişi bekler; sabah ve akşam iş saatinde kalabalık artar, gece durak boşalır.
 - **Bekleyenler gerçek otobüse biner:** trafikteki otobüs durağa yanaşıp kapılarını açınca bekleyenler ön kapıya yürüyüp biner; en uzaktaki yolcu yetişene kadar otobüs birkaç saniye fazladan bekler (arkadaki trafik de bekler).

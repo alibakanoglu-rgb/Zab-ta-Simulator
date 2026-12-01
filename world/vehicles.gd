@@ -135,7 +135,8 @@ func _process(delta: float) -> void:
 		# önünde oyuncu var mı (sadece kara araçları durur)
 		var blocked = false
 		var mbk: bool = String(p["kind"]) == "metrobus"     # v80: metrobüs bariyerli yolda; ışık, geçit, oyuncu/siren engeli yok
-		if focus and not ignore_focus and String(p["kind"]) != "vapur" and not mbk and pos.distance_to(fp) < 200.0:
+		var parked: bool = bool(v.get("park", false))   # v91: gece kaldırıma park etti (world/gece_trafik.gd)
+		if focus and not ignore_focus and not parked and String(p["kind"]) != "vapur" and not mbk and pos.distance_to(fp) < 200.0:
 			var rel = fp - pos
 			var ahead = rel.dot(dir)
 			var side = absf(rel.dot(Vector2(-dir.y, dir.x)))
@@ -155,6 +156,9 @@ func _process(delta: float) -> void:
 			v["hold"] = hold - delta           # v55: T1 durakta bekleme (world/tramvay.gd)
 			blocked = true
 		var pull_to: float = KERB_PULL if bool(v.get("kerb", false)) else 0.0   # v82: el kaldırılan taksi kaldırıma yanaşır (world/taksi_el.gd)
+		if parked:
+			blocked = true
+			pull_to = KERB_PULL
 		if siren != null and bool(siren.on) and String(p["kind"]) != "vapur" and not mbk and pos.distance_to(siren.main.car.position) < 300.0:
 			var cfw: Vector2 = Vector2.UP.rotated(float(siren.main.car.rotation))
 			var rel2: Vector2 = pos - Vector2(siren.main.car.position)
@@ -179,8 +183,8 @@ func _process(delta: float) -> void:
 			var my_dir: float = float(v["dir"])
 			var gap_need: float = 168.0 if mbk else 52.0   # v80: körüklü metrobüs 18.5 m
 			for o in by_path[int(v["path"]) * 2 + (1 if my_dir > 0.0 else 0)]:
-				if is_same(o, v):
-					continue
+				if is_same(o, v) or bool(o.get("park", false)):
+					continue                   # v91: park etmiş araç kaldırım kenarında, şeridi kapatmaz
 				if is_acil and not bool(o.get("acil", false)):
 					continue                   # v85: acil araç kenara çekilenleri ortadan sollar
 				var gap: float = (float(o["s"]) - my_s) * my_dir
@@ -225,8 +229,8 @@ func _draw() -> void:
 # Bir aracın dünyadaki anlık konumu (oyuncu aracıyla çarpışma için).
 func position_of(v: Dictionary) -> Vector2:
 	var p: Dictionary = paths[int(v["path"])]
-	if bool(p.get("mb", false)) or String(p["kind"]) == "metrobus":
-		return pose_of(v)[0]                  # v80: D-100 şeritleri eksenden uzak, şeritli konum
+	if bool(p.get("mb", false)) or String(p["kind"]) == "metrobus" or bool(v.get("park", false)):
+		return pose_of(v)[0]                  # v91: park eden araç kaldırım kenarında                  # v80: D-100 şeritleri eksenden uzak, şeritli konum
 	var smp = _sample(p, float(v["s"]))
 	return smp[0]
 

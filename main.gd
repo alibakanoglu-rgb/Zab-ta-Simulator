@@ -42,6 +42,7 @@ var vapur = preload("res://world/vapur_hatti.gd").new()   # v64 U3 binilebilir v
 var dolmus = preload("res://world/dolmus.gd").new()   # v65 U4a dolmuşa el kaldırma (ENABLED)
 var otobus = preload("res://world/otobus_hatti.gd").new()   # v67 U4 cadde durakları, binilebilir otobüs (ENABLED)
 var durak_bin = preload("res://world/durak_binis.gd").new()   # v90 U4c durakta bekleyenler cadde otobüsüne biner (ENABLED)
+var gece_tr = preload("res://world/gece_trafik.gd").new()   # v91 U6b gece park eden araçlar (ENABLED)
 var metrobus = preload("res://world/metrobus.gd").new()   # v80 U4b metrobüs koridoru, üst geçitli istasyonlar (ENABLED)
 var ust_gecit = preload("res://world/ust_gecit.gd").new()   # v87 U4c-b metrobüs üst geçidinde yürüme (ENABLED)
 var simit = preload("res://world/simit_arabasi.gd").new()   # v88 U6b kaldırımda itilen simitçi arabaları (ENABLED)
@@ -165,6 +166,8 @@ func _build_world() -> void:
 	otobus.setup(self)
 	add_child(durak_bin)
 	durak_bin.setup(self)
+	add_child(gece_tr)
+	gece_tr.setup(self)
 	add_child(metrobus)
 	metrobus.setup(self)
 	add_child(ust_gecit)
@@ -995,9 +998,18 @@ func _drive(delta: float) -> void:
 	heading = Vector2.UP.rotated(car.rotation)
 	if absf(car.speed) < 120.0:
 		return
-	for v in traffic.vehicles:
+	var vks: Array = w3d._veh_kind if w3d != null else []
+	for vi in traffic.vehicles.size():
+		var v: Dictionary = traffic.vehicles[vi]
 		var tp: Vector2 = traffic.position_of(v)
-		if tp.distance_to(car.position) < 34.0:
+		var hit_r: float = 34.0
+		if vks.size() == traffic.vehicles.size():
+			var vk: String = String((vks[vi] as Array)[0])
+			if vk == "kurye":
+				hit_r = 20.0                        # v91: motosiklet ince
+			elif vk == "bus" or vk == "metrobus" or vk == "itfaiye" or vk == "cop":
+				hit_r = 44.0                        # uzun gövde
+		if tp.distance_to(car.position) < hit_r:
 			car.speed = -car.speed * 0.4
 			bubbles.say(tp, CAR_LINES_TRAFFIC[randi() % CAR_LINES_TRAFFIC.size()])
 			Sfx.play("korna", -6.0, 0.9)

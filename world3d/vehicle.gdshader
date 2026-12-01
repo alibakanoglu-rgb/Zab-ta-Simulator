@@ -7,9 +7,12 @@ uniform float night = 0.0;
 uniform vec3 body_fallback = vec3(0.95);   // tek başına MeshInstance (oyuncu aracı) için
 varying vec3 col;
 varying float kind;
+varying float lit;
 
 void vertex() {
 	kind = COLOR.a;
+	// v91: INSTANCE_CUSTOM.a 0.5-0.85 = park etmiş araç, farlar sönük (world/gece_trafik.gd)
+	lit = (INSTANCE_CUSTOM.a > 0.5 && INSTANCE_CUSTOM.a < 0.85) ? 0.0 : 1.0;
 	if (COLOR.a < 0.25) {
 		col = INSTANCE_CUSTOM.a > 0.5 ? INSTANCE_CUSTOM.rgb : body_fallback;
 	} else {
@@ -30,6 +33,6 @@ void fragment() {
 			float on = step(0.5, fract(TIME * 2.4 + ph));
 			e = 0.12 + on * (2.2 + night * 3.0);
 		}
-		EMISSION = col * e;
+		EMISSION = col * mix(0.04, e, lit);
 	}
 }
