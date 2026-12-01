@@ -188,6 +188,14 @@
    "hedef": 10
   },
   {
+   "id": "scooter_10",
+   "ad": "Kaldırımın Efendisi",
+   "acik": "Martaş ya da BinBen scooter'ı 10 kez kirala.",
+   "tur": "stat",
+   "anahtar": "scooter_kirala",
+   "hedef": 10
+  },
+  {
    "id": "final",
    "ad": "Ben Demiştim",
    "acik": "Ahmet ile Zeynep'in düğününe katıl.",

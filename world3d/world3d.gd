@@ -577,7 +577,7 @@ func _update_player(delta: float) -> void:
 	var freq: float = 13.0 if running else 9.0
 	var bob: float = absf(sin(_walk_phase)) * (0.06 if running else 0.03) if moving else 0.0
 	var riding: bool = bool(main.on_scooter)
-	scooter.visible = riding
+	scooter.visible = riding and not preload("res://world/scooter_agi.gd").ENABLED   # v93: yeni scooter modeli scooter3d.gd
 	if riding:
 		bob = 0.12                              # scooter destesinin üstünde dur, zıplama yok
 		moving = false

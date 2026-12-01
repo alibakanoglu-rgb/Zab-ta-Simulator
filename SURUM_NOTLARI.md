@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v93 — 01.12.2026 (test bekliyor)
+- **Kiralık scooter ağı (Ö1):** artık istasyon aramana gerek yok. Kaldırımlarda, meydanlarda, iskele/durak önlerinde etrafında ~30 yeşil **Martaş** ve turuncu **BinBen** scooter park etmiş duruyor. Yanına gidince "F: kirala (açılış 15 ₺, dk 4 ₺, şarj %xx)"; üstünde marka + şarj yazısı çıkar.
+- **Sürerken HUD:** marka, geçen dakika, biriken ücret ve şarj. Şarj %10'un altına inince "yavaş mod", biterse scooter durur; bakiyen ücreti karşılamazsa firma kilitler. F ile inersin.
+- **Bıraktığın yerde kalır:** F ile bırakınca scooter tam orada park eder, sonra dönüp yine binebilirsin. Cadde ortası, yaya geçidi, durak önü, tramvay rayı ya da köprüde bırakmaya kalkarsan uyarı gelir; 4 sn içinde tekrar F ile zorla bırakırsan bir meslektaşın görüp 250 ₺ ceza yazabilir ("Abi sen de mi?").
+- **Sokak mizahı:** bazı scooter'lar yere yatırılmış (F ile kaldırırsın, Vicdan +1), bazıları rıhtımdan denize atılmış (F: firmaya bildir), gidonlarına martılar konmuş (yaklaşınca havalanır). Kaldırımda **ikili binen gençler** gezer: E ile durdur → uyar / 500 ₺ ceza / kask sor.
+- **Telefon > Harita:** yakındaki kiralık scooter'lar yeşil/turuncu noktalarla, en yakınının uzaklığı yazılı. Gece sürerken scooter'ın farı yolu aydınlatır. Yeni başarım: "Kaldırımın Efendisi" (10 kiralama).
+- **Kapatma:** `world/scooter_agi.gd` `const ENABLED: bool = true` → `false` (eski davranış: yalnız scooter mekânında F). Yalnız 3D görünüm için `world3d/scooter3d.gd` ENABLED.
+- Riskler: orta. Kaydederken/yüklerken ve dolmuş/otobüs/taksi/araca binerken scooter ücreti kesilip bırakılır. Uzaklaşınca (325 m) scooter'lar yakına yeniden dağılır, senin bıraktığın da dahil. Dar ara sokaklarda kaldırım şeridi bina dibine çok yakın düşebilir.
+
 ## v92 — 01.12.2026 (test edildi ✓ 01.12, sorun yok)
 - **Haliç'e kendi vapuru (U3m-b):** Haliç hatlarındaki vapurlar artık Boğaz vapurunun kopyası değil; daha kısa (~27 m) ve dar "Haliç tipi" gövde: lacivert alt gövde, mavi şerit, beyaz-mavi baca, kısa üst kat ve küçük köprü üstü, pruvada babalar.
 - Bordada "HALİÇ", "AYVANSARAY", "FENER", "HASKÖY", "SÜTLÜCE" gibi adlar yazar.

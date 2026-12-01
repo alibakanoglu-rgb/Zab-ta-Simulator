@@ -8,6 +8,7 @@ extends RefCounted
 const ENABLED: bool = true
 const S = preload("res://ui/style.gd")
 const Cats = preload("res://cats.gd")
+const SA = preload("res://world/scooter_agi.gd")   # v93: kiralık scooter noktaları
 const SPAN_TILES: Vector2 = Vector2(60.0, 40.0)
 const MAP_SIZE: Vector2 = Vector2(300.0, 200.0)
 const CAT_NAMES: Dictionary = {"yemek": "Yemek", "kahve": "Kahve/Çay", "market": "Market", "avm": "AVM",
@@ -71,6 +72,18 @@ static func render(content: VBoxContainer, player_pos: Vector2, waypoint, row_fn
 		num.add_theme_constant_override("outline_size", 4)
 		num.position = vp + Vector2(5, -16)
 		holder.add_child(num)
+	var sc_txt: String = ""
+	if SA.ENABLED:
+		var free: Array = SA.nearest_free(player_pos, 12)
+		for e in free:
+			var sc: Dictionary = e[1]
+			var sp: Vector2 = (Vector2(sc["p"]) / Game.WORLD_SCALE - origin) * k
+			if sp.x < 3.0 or sp.y < 3.0 or sp.x > MAP_SIZE.x - 3.0 or sp.y > MAP_SIZE.y - 3.0:
+				continue
+			_dot(holder, sp, 3.0, SA.BRAND_COL[int(sc["brand"])])
+		if not free.is_empty():
+			var e0: Dictionary = free[0][1]
+			sc_txt = " · en yakını %d m (%s)" % [int(float(free[0][0]) / 8.0), String(SA.BRAND[int(e0["brand"])])]
 	if waypoint != null:
 		var wp: Vector2 = waypoint
 		var wpm: Vector2 = ((wp / Game.WORLD_SCALE - origin) * k).clamp(Vector2(6, 6), MAP_SIZE - Vector2(6, 6))
@@ -80,6 +93,11 @@ static func render(content: VBoxContainer, player_pos: Vector2, waypoint, row_fn
 	var hl: Label = S.label(hint, 12, S.MUTED, "SemiBold")
 	hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(hl)
+	if sc_txt != "":
+		var sl: Label = S.label("Yeşil/turuncu nokta: kiralık scooter" + sc_txt, 11, Color(0.55, 0.85, 0.6), "SemiBold")
+		sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		content.add_child(sl)
 	for i2 in near.size():
 		var v2: Dictionary = near[i2][1]
 		var dm: int = int(float(near[i2][0]) / 8.0)

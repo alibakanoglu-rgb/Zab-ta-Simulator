@@ -49,6 +49,7 @@ var simit = preload("res://world/simit_arabasi.gd").new()   # v88 U6b kaldırım
 var kuruyemis = preload("res://world/kuruyemis.gd").new()   # v82 U3m-c Yemiş kuruyemişçileri E menüsü (ENABLED)
 var acil_arac = preload("res://world/acil_arac.gd").new()   # v85 U6b ambulans/itfaiye sireni ve yol verme (ENABLED)
 var taksi = preload("res://world/taksi.gd").new()   # v69 U5 BiTaksim: telefondan taksi (ENABLED)
+var scooter_agi = preload("res://world/scooter_agi.gd").new()   # v93 Ö1 Martaş/BinBen kiralık scooter ağı (ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
 const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
@@ -182,6 +183,8 @@ func _build_world() -> void:
 	taksi.setup(self)
 	phone.taxi_cb = taksi.call_taxi
 	phone.taxi_info = taksi.app_info   # v86 U5c BiTaksim uygulaması
+	add_child(scooter_agi)
+	scooter_agi.setup(self)
 	siren.setup(self)
 	traffic.siren = siren
 
@@ -359,7 +362,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif player.position.distance_to(car.position) < 80.0:
 				_enter_car()
 			else:
-				_toggle_scooter()
+				_toggle_scooter(false)
 		KEY_F3:
 			hud.toggle_fps()
 		KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12:
@@ -409,6 +412,8 @@ func _interact() -> void:
 		return                                 # v75: Mısır Çarşısı kapısı (gir/çık) ve içerideki dükkânlar
 	if simit.key_e():
 		return                                 # v88: simitçi arabası (al / ruhsat)
+	if scooter_agi.key_e():
+		return                                 # v93: ikili binen gençleri denetle
 	var pos = player.position
 	if street.interact(pos):
 		return
@@ -564,6 +569,7 @@ func _on_car_crash(p: Vector2, text: String, hard: bool) -> void:
 
 # Bölüm geçişi: kahramanı evine ışınla, sprite'ı değiştir, başlık kartı göster.
 func _on_chapter(n: int, cfg: Dictionary) -> void:
+	scooter_agi.cancel()                       # v93: kiralık scooter ücretsiz bırakılır
 	on_scooter = false
 	body.set_character(Game.hero_sprite)
 	_place_player(_start_position())
@@ -856,7 +862,11 @@ func _try_sleep() -> void:
 	_on_toast("Günaydın! %d. gün, %s. Telefona bakmayı unutma." % [Game.day, Game.weekday_name()])
 
 
-func _toggle_scooter() -> void:
+# force: binerken/kaydederken çağrılır (yasak yer uyarısı yok). F tuşu force = false ile çağırır.
+func _toggle_scooter(force: bool = true) -> void:
+	if scooter_agi.ENABLED:
+		scooter_agi.toggle(force)              # v93: kiralık scooter ağı
+		return
 	if on_scooter:
 		on_scooter = false
 		body.set_scooter(false)
@@ -876,12 +886,16 @@ func _toggle_scooter() -> void:
 
 
 func _save() -> void:
+	if on_scooter:
+		_toggle_scooter()                      # v93: kaydederken scooter bırakılır, ücret kesilir
 	Game.player_pos = player.position
 	Game.save_game()
 
 
 func _load() -> void:
 	Sfx.ambience(true)
+	if on_scooter:
+		_toggle_scooter()                      # v93: yüklemeden önce sürüş biter, ücret kesilir
 	if Game.load_game():
 		# Eski sürüm kaydı ya da bina içine düşen konum: eve ışınla.
 		body.set_character(Game.hero_sprite)
@@ -935,7 +949,7 @@ func _move(delta: float) -> void:
 	var tired: float = 0.65 if Game.energy < 15 else 1.0
 	var spd: float = WALK_SPEED
 	if on_scooter:
-		spd = SCOOTER_SPEED
+		spd = SCOOTER_SPEED * scooter_agi.speed_factor()   # v93: şarj azsa yavaş, bitince durur
 	elif Input.is_key_pressed(KEY_SHIFT) and Game.energy > 5:
 		spd = RUN_SPEED
 		_run_tired += delta
@@ -1097,6 +1111,9 @@ func _update_hud() -> void:
 		elif npcs.find_near(player.position, 40.0) >= 0:
 			st["prompt"] = "Vatandaş"
 			st["prompt_sub"] = "E ile laf at"
+	var scp: Dictionary = scooter_agi.hud_prompt()
+	if not scp.is_empty():
+		st.merge(scp, true)                    # v93: kiralık scooter (yakında / sürüşte)
 	if not car.driving:
 		var cpp: Dictionary = copd.hud_prompt(player.position)
 		if not cpp.is_empty():
