@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v71 — 01.12.2026 (test bekliyor)
+- **Vapur salonu (U3e):** yolcu vapurlarında artık 1. kattaki kapalı salona inilebiliyor. Kıç güvertesinin **sol arka köşesinde** "SALON · AŞAĞI" tabelalı merdiven ağzı var; oraya yürüyüp W ile in.
+- **İçeride:** ortada kırmızı yolluklu koridor, iki yanda ahşap sıralar ve oturan yolcular (gazete okuyan amca, elinde çay tutan, telefona bakan genç, kucağında poşetle teyze), pencere bandından deniz ve karşı kıyı görünüyor, tavanda floresanlar ve turuncu can yeleği dolapları, önde gidilecek iskelenin adı yazıyor.
+- **Çay ocağı:** ön sol köşede semaver, tavşan kanı çaylar, tost makinesi ve ocakçı; koridorda tepsiyle gidip gelen çaycı. Salonda E: **çay (15 ₺)**, **kaşarlı tost + ayran (45 ₺, daha çok enerji)**, simit, cam kenarından denize bakma. Boş sıralara oturabilirsin (6 yer).
+- Salondayken kamera içeride kalıyor ve vapurun dış gövdesi gizleniyor; merdivenden yukarı çıkınca normale dönüyor. Kıçtaki sol bank merdivene yer açmak için biraz sağa kaydı.
+- **Kapatma:** salonu tamamen kapatmak için `world/vapur_hatti.gd` → `const SALON: bool = true` → `false`. Yalnız çizimi kapatmak için `world3d/vapur_salon3d.gd` → `ENABLED`.
+- Riskler: orta. Godot'ta denenmedi. Salon tavanı 2.5 m; kamera dar yerde oyuncuya çok yaklaşabilir (fare tekerleğiyle uzaklaştır). Merdivende inerken kamera bir an gövdenin içinden geçebilir. Araba vapurunda salon yok.
+
 ## v70 — 01.12.2026 (test bekliyor)
 - **Haliç ağzı açıldı (U3d):** Galata Köprüsü artık gerçekten suyun üstünde. Karaköy ile Eminönü arasındaki kara parçası kalktı; Haliç, köprünün altından Boğaz'a ve Marmara'ya bağlanıyor. Köprüde iki katlı balık lokantaları ve oltacılar bu yeni köprüye taşındı; T1 tramvayı da köprünün üstünden geçiyor.
 - **Eminönü iskelesi kıyıda:** Eminönü İskelesi köprünün güney ayağının doğusunda, Haliç ağzına bakan rıhtımda. Atakan Fast Food'un iskele şubesi de yanına taşındı.

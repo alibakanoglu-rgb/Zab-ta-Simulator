@@ -173,6 +173,9 @@ func setup(m) -> void:
 	vapur3d = preload("res://world3d/vapur3d.gd").new()   # v64 U3 vapur iskeleleri, güverte, martılar (ENABLED)
 	add_child(vapur3d)
 	vapur3d.setup(self)
+	vapur_salon = preload("res://world3d/vapur_salon3d.gd").new()   # v71 U3e vapur salonu (ENABLED; VH.SALON)
+	add_child(vapur_salon)
+	vapur_salon.setup(self)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()
@@ -617,6 +620,12 @@ func _update_camera(delta: float) -> void:
 			use = maxf(1.2, dist * f - 0.8)
 			break
 	var pos: Vector3 = target + dir * use
+	if vapur_salon != null and vapur_salon.inside():
+		pos = vapur_salon.cam_fix(pos)        # v71: salonun içinde kal, gecikmesiz (vapur hızla gidiyor)
+		cam.global_position = pos
+		if pos.distance_to(target) > 0.2:
+			cam.look_at(target, Vector3.UP)
+		return
 	if _clock < 0.2 or _cam_snap:
 		cam.global_position = pos             # ilk karede / mod değişiminde doğrudan yerine otur
 		_cam_snap = false
@@ -630,6 +639,7 @@ var _cam_snap: bool = false
 var seyir3d = null                    # v58 seyir terasları
 var metro_giris = null                # v63 yer altı hat girişleri (main._open_transit ride() çağırır)
 var vapur3d = null                    # v64 vapur iskeleleri + güverte (oyuncuyu güverteye koyar)
+var vapur_salon = null                # v71 vapur salonu (içerideyken gövdeyi gizler, kamerayı içeride tutar)
 
 
 # Kaput üstü kamera: aracın ön camının biraz üstünden, aracın baktığı yöne.
@@ -750,6 +760,9 @@ func _update_vehicles() -> void:
 				var bc: Color = _veh_kind[slots[n]][1]
 				mm.set_instance_custom_data(n, Color(bc.r, bc.g, bc.b, 1.0))
 	var me: Vector3 = p3(main.player.position, 0.0)
+	var hide_v: Dictionary = {}
+	if vapur_salon != null:
+		hide_v = vapur_salon.hidden_vehicle()   # v71: salondayken bindiğin vapurun dış gövdesi çizilmez
 	for k in VEH_KINDS:
 		var mm2: MultiMesh = (veh_mms[k] as MultiMeshInstance3D).multimesh
 		var slots2: Array = _veh_slots[k]
@@ -758,6 +771,9 @@ func _update_vehicles() -> void:
 			var pose: Array = main.traffic.pose_of(vs[slots2[n]])
 			var w: Vector3 = p3(pose[0], y)
 			if w.distance_to(me) > CULL_M * 1.5:
+				mm2.set_instance_transform(n, _hidden())
+				continue
+			if not hide_v.is_empty() and is_same(vs[slots2[n]], hide_v):
 				mm2.set_instance_transform(n, _hidden())
 				continue
 			mm2.set_instance_transform(n, Transform3D(TR.tilt(w, yaw_of(pose[1]), 2.0), w))   # v56: yokuşa yatık

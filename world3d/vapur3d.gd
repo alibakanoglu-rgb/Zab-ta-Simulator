@@ -126,7 +126,7 @@ func _make_slot(i: int) -> Array:
 	_rail_x(st, 3.95, DECK_Y, 13.0, 16.0, rail)
 	_rail_z(st, 16.0, DECK_Y, -3.95, 3.95, rail)
 	VM.box(st, Vector3(0, DECK_Y + 0.01, 14.5), Vector3(7.9, 0.02, 3.0), _c(0.42, 0.44, 0.46))     # güverte zemini
-	for bx in [-2.3, 1.3]:
+	for bx in ([-1.7, 1.3] if VH.SALON else [-2.3, 1.3]):        # v71: solda salon merdiveni ağzı (x -3.55..-2.75)
 		VM.box(st, Vector3(float(bx), DECK_Y + 0.45, 13.35), Vector3(1.9, 0.08, 0.45), wood)        # sırtı salona dayalı bank
 		VM.box(st, Vector3(float(bx), DECK_Y + 0.75, 13.12), Vector3(1.9, 0.5, 0.06), wood)
 		VM.box(st, Vector3(float(bx), DECK_Y + 0.22, 13.35), Vector3(0.1, 0.44, 0.4), rail)
@@ -147,10 +147,10 @@ func _make_slot(i: int) -> Array:
 	_rng.seed = 640 + i
 	# korkulukta ayakta martı seyreden yolcular
 	for k in 3:
-		var px: float = _rng.randf_range(-3.2, 2.3)          # v66: sağda merdiven ağzı boş kalsın
+		var px: float = _rng.randf_range(-2.5 if VH.SALON else -3.2, 2.3)   # v66: sağda, v71: solda merdiven ağzı boş
 		_person(st, Vector3(px, DECK_Y, 15.55), false, shirts[_rng.randi() % shirts.size()], hairs[_rng.randi() % hairs.size()])
 	for k in 2:
-		_person(st, Vector3((-2.75 if k == 0 else 0.85) + _rng.randf_range(-0.15, 0.15), DECK_Y + 0.05, 13.45), true,
+		_person(st, Vector3(((-2.2 if VH.SALON else -2.75) if k == 0 else 0.85) + _rng.randf_range(-0.15, 0.15), DECK_Y + 0.05, 13.45), true,
 			shirts[_rng.randi() % shirts.size()], hairs[_rng.randi() % hairs.size()], 1.0)
 	# üst güverte: 2. kat tavanı (y 4.8), köprü üstünün arkası
 	var top: float = TOP_Y

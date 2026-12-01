@@ -15,7 +15,6 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U3e. Vapur salonu:** salon içi (1. kat kapalı salon, iç banklar, çay ocağı) hâlâ yok — gövde kutusu dolu, iç yüzler çizilmiyor; güverteden salona kapıdan girilebilsin.
 **U3f. Eminönü meydanı:** Eminönü rıhtımı 1 karo; Yeni Cami önü meydanı, Mısır Çarşısı girişi ve balık-ekmek tekneleri (Sallantı) için kıyıda geniş meydan (`tilegen` mekân etrafı PLAZA) ve Haliç tarafında Yemiş iskelesi.
 **U4b. Metrobüs:** ayrık metrobüs yolu (yol ortasında bariyerli şerit, `routes.json` yeni k="metrobus" + `tools/` ile çizim), orta refüjde üst geçitli istasyonlar, körüklü metrobüs aracı (vehicle_mesh), `world/otobus_hatti.gd` düzeniyle binme. Ayrıca: v44 `durak_otobusu.gd` (sokak durağına gelen tek otobüs) ile v67 cadde otobüsleri birleştirilebilir; traffic otobüslerinde kapı açılması yok.
 **U5b. Taksi sokakta:** trafikteki sarı taksilere (world3d `_vehicle_kind` "taxi") el kaldırarak binme (dolmuş düzeni), taksinin yol ağı üzerinde köşe dönerek gelmesi; telefonda BiTaksim'in kendi uygulama simgesi (telefon 10 uygulama sınırı: 1-9,0 tuşları — ana ekranı sayfalı yapmak gerekir).
@@ -34,6 +33,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v71: U3e vapur salonu (`world3d/vapur_salon3d.gd` ENABLED + `vapur_hatti.SALON`, `SALON_Y`; `deck_h(x, z, cy)` çok katlı; world3d `cam_fix`/`hidden_vehicle` kancaları; çay ocağı, tost, 6 oturma yeri). Kalan: salonda NPC replikleri, gece salon ışığı dışarıdan pencerelerde görünmüyor (gövde camı sabit renk).
 - v70: U3d Haliç ağzı (`tools/kaynak/land.png` iki oyuk: Galata altı + Tophane önü şeridi; tilegen/arazi_uret/vapur_rota yeniden), Eminönü İskelesi (20) ve Atakan (279) kıyıya, `vapur7` Eminönü–Kadıköy, `vapur8` Eminönü–Üsküdar, `vapur6` Sirkeci ucu Sirkeci'ye; `bridge_life3d` Galata kümesi `kopru1` ortasından. Kalan: U3e salon, U3f Eminönü meydanı.
 - v69: U5 BiTaksim (`world/taksi.gd`): telefon Harita + T ile çağırma, taksinin gelişi, pazarlık menüsü, taksi içi yolculuk ekranı. Kalan: U5b sokakta el kaldırma.
 - v68: U3c araba vapuru Harem–Sirkeci (`vapur6` "araba", `VM.car_ferry`, `vapur_hatti` with_car/car_boat/CAR_FERRY), araçla binip inme. Kalan: U3d (Eminönü suyu, salon içi).

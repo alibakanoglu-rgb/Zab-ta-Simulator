@@ -13,6 +13,8 @@ extends Node
 #    Banklara oturulur (enerji yavaşça dolar), kemancı üst güvertede, çaycı kıçta; E menüsü bulunduğun yere göre.
 #  - v68 U3c: araba vapuru (routes "araba": Harem–Sirkeci). Zabıta aracıyla iskeleye gelip E → aracı vapura sür;
 #    araç güvertede (yerel x -1.6, z 2) taşınır, karşıda E ile aracınla inersin. CAR_FERRY = false → araçla binilmez.
+#  - v71 U3e: 1. kat kapalı salon (y SALON_Y). Kıç güvertesinin solundaki merdivenden inilir; ahşap sıralar, çay
+#    ocağı, tost. Çizim world3d/vapur_salon3d.gd. SALON = false → salon kapanır (merdiven yürünmez).
 # KAPATMA: ENABLED = false → vapurlar v63'teki gibi iskelede beklemeden döner, binilmez (menüde yalnız eski
 #   "ışınlanma" seferi). Yeni su rotaları routes.json'da kalır (eski çizgiler binaların üstünden geçiyordu).
 
@@ -33,12 +35,18 @@ const CAR_LIFT: float = 0.59               # su seviyesine göre araç güvertes
 const DECK_WALK: bool = true               # v66: false → oyuncu eskisi gibi kıç güvertesinde sabit durur
 const DECK_Y: float = 3.02                 # kıç güvertesi (vapur3d.DECK_Y ile aynı)
 const TOP_Y: float = 4.8                   # üst güverte
+const SALON: bool = true                   # v71 U3e: kapalı salon (false → v70 gibi yalnız güverteler)
+const SALON_Y: float = 0.45                # salon döşemesi (su hattının 0.45 m üstü)
 const START: Vector3 = Vector3(1.4, 3.02, 15.2)
 const KEMANCI: Vector3 = Vector3(-2.6, 0.0, 11.6)
 # oturulacak yerler: [x, z, yükseklik, bakış z (+1 kıça, -1 pruvaya)] — NPC'ler bankın öbür yarısında
-const SEATS: Array = [[-1.85, 13.42, 3.02, 1.0], [1.75, 13.42, 3.02, 1.0],
+# v71: kıçtaki sol bank salon merdiveni için sağa kaydı (vapur3d); son 6 yer salon sıraları
+#   (sıra z = -11.5 + i * 1.75; vapur_salon3d bu yerlere yolcu oturtmaz).
+const SEATS: Array = [[-1.25, 13.42, 3.02, 1.0], [1.75, 13.42, 3.02, 1.0],
 	[-1.25, 3.0, 4.8, -1.0], [2.15, 3.0, 4.8, -1.0], [-2.15, 5.5, 4.8, -1.0], [1.25, 5.5, 4.8, -1.0],
-	[-1.25, 8.0, 4.8, -1.0], [2.15, 8.0, 4.8, -1.0], [-2.15, 10.5, 4.8, -1.0], [1.25, 10.5, 4.8, -1.0]]
+	[-1.25, 8.0, 4.8, -1.0], [2.15, 8.0, 4.8, -1.0], [-2.15, 10.5, 4.8, -1.0], [1.25, 10.5, 4.8, -1.0],
+	[1.3, -9.75, 0.45, -1.0], [-1.4, -6.25, 0.45, -1.0], [1.6, -2.75, 0.45, -1.0], [-2.6, 0.75, 0.45, -1.0],
+	[2.2, 4.25, 0.45, -1.0], [-1.6, 7.75, 0.45, -1.0]]
 const FOTO: Array = [
 	"Boğaz'ın fotoğrafını çektin. Kadrajda üç vapur, iki martı, bir köprü ve parmağın var.",
 	"Panorama çekerken martı da seninle döndü. Fotoğrafta dört kanatlı bir martı var.",
@@ -210,7 +218,20 @@ func _process(delta: float) -> void:
 
 # ---------- v66 U3b: güvertede yürüme ----------
 # Yerel (x, z) noktasındaki güverte yüksekliği; -1 = yürünmez.
-static func deck_h(x: float, z: float) -> float:
+# cy: oyuncunun şimdiki yüksekliği. Salon güvertelerin altında: aynı (x, z)'de birden çok kat varsa cy'ye en yakını.
+static func deck_h(x: float, z: float, cy: float = 99.0) -> float:
+	if SALON and x >= -3.55 and x <= -2.75 and z >= 12.9 and z <= 15.7:
+		var fs: float = clampf((15.45 - z) / 2.55, 0.0, 1.0)    # soldaki merdiven: kıçtan salona iner
+		return lerpf(DECK_Y, SALON_Y, fs)
+	var up: float = _deck_h_up(x, z)
+	if SALON and x >= -3.35 and x <= 3.35 and z >= -14.4 and z <= 15.1:
+		if x > -0.8 or z > -13.6:                               # ön sol köşe: çay ocağı tezgâhı
+			if up < 0.0 or absf(SALON_Y - cy) < absf(up - cy):
+				return SALON_Y
+	return up
+
+
+static func _deck_h_up(x: float, z: float) -> float:
 	if x >= 2.75 and x <= 3.55 and z >= 12.9 and z <= 15.7:
 		var f: float = clampf((15.45 - z) / 2.35, 0.0, 1.0)    # sağdaki merdiven: kıçtan üst güverteye
 		return lerpf(DECK_Y, TOP_Y, f)
@@ -228,6 +249,8 @@ func deck_zone() -> String:
 		return "Araç güvertesi"
 	if deck.x >= 2.75 and deck.z >= 12.9 and deck.y > DECK_Y + 0.2 and deck.y < TOP_Y - 0.2:
 		return "Merdiven"
+	if SALON and deck.y < DECK_Y - 0.2:
+		return "Salon" if deck.y < SALON_Y + 0.2 else "Salon merdiveni"
 	return "Üst güverte" if deck.y > TOP_Y - 0.3 else "Kıç güvertesi"
 
 
@@ -256,7 +279,7 @@ func deck_move(delta: float) -> void:
 	for cand in [st, Vector2(st.x, 0.0), Vector2(0.0, st.y)]:
 		var nx: float = deck.x + (cand as Vector2).x
 		var nz: float = deck.z + (cand as Vector2).y
-		var h: float = deck_h(nx, nz)
+		var h: float = deck_h(nx, nz, deck.y)
 		if car_boat:
 			h = 1.29 if nx >= -4.0 and nx <= 2.4 and nz >= -16.5 and nz <= 16.5 else -1.0   # açık araç güvertesi
 		if h >= 0.0 and absf(h - deck.y) < 0.4:
@@ -525,19 +548,26 @@ func key_e() -> bool:
 	var opts2: Array = []
 	var zone: String = deck_zone() if DECK_WALK else "Kıç güvertesi"
 	var top: bool = zone == "Üst güverte"
+	var salon: bool = zone == "Salon" or zone == "Salon merdiveni"
 	if DECK_WALK:
 		var si: int = _near_seat()
 		if sitting:
 			opts2.append({"t": "Banktan kalk", "cb": _stand})
 		elif si >= 0:
 			opts2.append({"t": "Banka otur (enerji yavaşça dolar)", "cb": _sit.bind(si)})
-	if not top:
+	if salon:
+		opts2.append({"t": "Çay ocağından çay al (15 ₺) — tavşan kanı, iki şeker", "cb": _cay_salon})
+		opts2.append({"t": "Kaşarlı tost + ayran (45 ₺) — vapur tostu, ezik ama sıcak", "cb": _tost})
+		opts2.append({"t": "Simit al (20 ₺) — elindeki simit: %d" % simit, "cb": _simit})
+		opts2.append({"t": "Cam kenarından denize bak", "cb": _cam_kenari})
+	elif not top:
 		opts2.append({"t": "Çay al (15 ₺) — ince belli bardak, tabak titriyor", "cb": _cay})
 		opts2.append({"t": "Simit al (20 ₺) — elindeki simit: %d" % simit, "cb": _simit})
 	else:
 		opts2.append({"t": "Çay (çaycı aşağıda, kıç güvertesinde dolaşıyor)", "cb": _cay_uzak})
 		opts2.append({"t": "Boğaz manzarasının fotoğrafını çek", "cb": _foto})
-	opts2.append({"t": "Martıya simit at", "cb": _feed})
+	if not salon:
+		opts2.append({"t": "Martıya simit at", "cb": _feed})
 	if not DECK_WALK or _near_kemanci():
 		opts2.append({"t": "Kemancıya bahşiş (10 ₺)", "cb": _kemanci})
 	else:
@@ -550,6 +580,32 @@ func key_e() -> bool:
 func _stand() -> void:
 	sitting = false
 	main._on_toast("Kalktın. Bank sıcak kaldı, martı hemen kondu.")
+
+
+func _cay_salon() -> void:
+	if Game.money < 15:
+		main._on_toast("Çaycı: \"Sonra verirsin abi\" demedi. Para yok, çay yok.")
+		return
+	Game.eat(15, 6)
+	var l: Array = ["Çaycı tepsiyi sıraların arasından hiçbir yere değdirmeden getirdi. Ustalık bu.",
+		"Çay ocağında demlik hiç boşalmıyor. Bardağı aldın, tabakta iki küp şeker zıplıyor.",
+		"Yandaki teyze \"Oğlum bir de bana\" dedi, çaycı duymadı, sen uzattın. Sevap hanesine yazıldı."]
+	main._on_toast(String(l[randi() % l.size()]) + " (+enerji)")
+
+
+func _tost() -> void:
+	if Game.money < 45:
+		main._on_toast("Tostçu: \"45 lira abi.\" Cebinde 45 lira yok. Tost kokusu içinde kaldın.")
+		return
+	Game.eat(45, 16)
+	main._on_toast("Vapur tostu: kaşarı kenardan taşmış, ekmeğin bir yüzü yanık. Ayranla İstanbul'un en iyi tostu oldu. (+enerji)")
+
+
+func _cam_kenari() -> void:
+	var l: Array = ["Cama yaslandın. Dalgalar camın yarısına kadar vuruyor, motor ayağının altında uğulduyor.",
+		"Pencereden martılar yan yana uçuyor; biri camdan içeri, senin simidine bakıyor.",
+		"Karşı kıyının ışıkları cama yansıyor. Arka sırada biri \"Ne güzel şehir be\" dedi, kimse itiraz etmedi."]
+	main._on_toast(String(l[randi() % l.size()]))
 
 
 func _cay_uzak() -> void:
@@ -703,4 +759,8 @@ func hud_prompt() -> Dictionary:
 			sub = "%s · kemancı burada · E: bahşiş" % zn
 		elif zn == "Kıç güvertesi" and deck.x > 2.2 and deck.z > 14.6:
 			sub = "%s · merdiven: W ile üst güverteye çık" % zn
+		elif SALON and zn == "Kıç güvertesi" and deck.x < -2.2 and deck.z > 14.6:
+			sub = "%s · merdiven: W ile salona in" % zn
+		elif zn == "Salon":
+			sub = "Salon · E: çay ocağı, tost, simit · merdiven arkada solda"
 	return {"prompt": "Vapur → " + dn, "prompt_sub": sub, "prompt_key": "E"}
