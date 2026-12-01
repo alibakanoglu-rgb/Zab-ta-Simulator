@@ -195,8 +195,8 @@ func _rebuild() -> void:
 	var sts: Dictionary = {}
 	for pi in paths.size():
 		var p: Dictionary = paths[pi]
-		if String(p["kind"]) != "yol":
-			continue
+		if String(p["kind"]) != "yol" or bool(p.get("mb", false)):
+			continue                                            # v80: D-100 koridorunun ortası metrobüs yolu (world/metrobus.gd)
 		_path(sts, grid, pi, p)
 	if SOLID:
 		Game.set_solids("refuj", _caps)

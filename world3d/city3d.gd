@@ -67,6 +67,7 @@ const BR = preload("res://world3d/bridge_life3d.gd")      # v52 köprü hayatı:
 var _br = null
 const TR = preload("res://world3d/terrain3d.gd")          # v56 H6b tepeler ve merdivenli sokaklar (TR.ENABLED)
 const KD = preload("res://world3d/kaide3d.gd")            # v60 H6c sabit bina tabanı (KD.ENABLED)
+const MBX = preload("res://world/metrobus.gd")            # v80 U4b: D-100 koridorunda rastgele zebra/rögar çizilmez
 
 
 func _init() -> void:
@@ -439,9 +440,10 @@ func _build_chunk(k: Vector2i) -> void:
 				var sax: int = TR.stair_axis(tx, ty)
 				if sax > 0:
 					TR.stairs(self, sd, tx, ty, sax)           # v56 merdivenli yokuş sokağı
-			if (t == STREET or t == ROAD) and SG.ENABLED:
+			var mb_cor: bool = t == ROAD and MBX.in_corridor(tx, ty)
+			if (t == STREET or t == ROAD) and SG.ENABLED and not mb_cor:
 				_sg.tile(sd, tx, ty, t)
-			if t == ROAD:
+			if t == ROAD and not mb_cor:
 				# yol çizgisi: tek yönlü uzanan yolda kesik beyaz şerit
 				var hz2: bool = _is_road(t_at(tx - 1, ty)) and _is_road(t_at(tx + 1, ty))
 				var vt2: bool = _is_road(t_at(tx, ty - 1)) and _is_road(t_at(tx, ty + 1))

@@ -126,6 +126,44 @@ static func bus() -> ArrayMesh:
 	return st.commit()
 
 
+# v80 U4b: Körüklü metrobüs (18.5 m): iki gövde, ortada koyu körük, sol ve sağda geniş kapılar, kırmızı alt bant,
+# turuncu LED hat tabelası "34". Ön -Z.
+static func metrobus() -> ArrayMesh:
+	var st: SurfaceTool = _begin()
+	var w: float = 2.55
+	var white: Color = Color(0.94, 0.94, 0.93, 0.5)
+	var red: Color = Color(0.8, 0.12, 0.14, 0.5)
+	var bellow: Color = Color(0.13, 0.13, 0.14, 0.5)
+	# ön gövde z -9.25..0.3, arka gövde z 1.5..9.25, körük z 0.3..1.5
+	for part in [[-9.25, 0.3], [1.5, 9.25]]:
+		var z0: float = float(part[0])
+		var z1: float = float(part[1])
+		var zc: float = (z0 + z1) * 0.5
+		var ln: float = z1 - z0
+		box(st, Vector3(0, 0.8, zc), Vector3(w, 1.0, ln), white)
+		box(st, Vector3(0, 0.45, zc), Vector3(w + 0.01, 0.28, ln), red)
+		box(st, Vector3(0, 2.0, zc), Vector3(w, 1.4, ln - 0.1), GLASS)
+		box(st, Vector3(0, 2.95, zc), Vector3(w, 0.5, ln), white)
+		var n: int = int(ln / 1.6)
+		for i in n + 1:
+			box(st, Vector3(0, 2.0, z0 + 0.05 + float(i) * (ln - 0.1) / float(n)), Vector3(w + 0.01, 1.4, 0.1), white)
+		box(st, Vector3(0, 3.3, zc), Vector3(1.7, 0.22, ln * 0.5), Color(0.82, 0.82, 0.82, 0.5))   # klima
+	for i in 6:
+		var zb: float = 0.35 + float(i) * 0.22
+		box(st, Vector3(0, 1.75, zb), Vector3(w - 0.1, 2.9, 0.12), bellow)                     # körük kıvrımları
+	box(st, Vector3(0, 1.75, 0.9), Vector3(w - 0.25, 2.8, 1.2), Color(0.2, 0.2, 0.21, 0.5))
+	for sx in [-1.0, 1.0]:
+		for zd in [-6.6, -1.6, 4.2]:
+			box(st, Vector3(sx * (w * 0.5 + 0.006), 1.5, float(zd)), Vector3(0.01, 2.3, 1.3), Color(0.18, 0.22, 0.26, 0.5))   # kapılar
+	box(st, Vector3(0, 2.85, -9.26), Vector3(1.8, 0.28, 0.04), Color(1.0, 0.6, 0.1, 1.0))    # hat tabelası
+	box(st, Vector3(0, 1.9, -9.27), Vector3(w - 0.2, 1.3, 0.02), GLASS)                       # ön cam
+	for sx2 in [-0.95, 0.95]:
+		box(st, Vector3(sx2, 0.7, -9.27), Vector3(0.36, 0.16, 0.04), HEAD)
+		box(st, Vector3(sx2, 0.9, 9.27), Vector3(0.18, 0.4, 0.04), TAIL)
+	_wheels(st, w / 2.0 - 0.1, [-7.4, -2.2, 6.9], 0.5)
+	return st.commit()
+
+
 # Tramvay: uzun, beyaz-turkuaz modern (T1) ya da kırmızı-krem nostaljik (İstiklal).
 static func tram(nostalji: bool) -> ArrayMesh:
 	var st: SurfaceTool = _begin()

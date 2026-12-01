@@ -1387,5 +1387,63 @@
 ]
 ],
 "halic": true
+},
+{
+"id": "mb1",
+"n": "34 Metrobüs: Söğütlüçeşme–Altunizade (D-100 kesiti)",
+"k": "metrobus",
+"c": "#d81e2a",
+"w": 6,
+"pts": [
+[
+1262,
+450
+],
+[
+1271,
+405
+],
+[
+1282,
+355
+],
+[
+1296,
+305
+],
+[
+1312,
+262
+],
+[
+1324,
+236
+]
+],
+"d": "Yol ortasında bariyerli metrobüs şeridi. Peronlara üst geçitten inilir; dört şeritli D-100 trafiği iki yanda akar.",
+"dash": false,
+"lbl": null,
+"duraklar": [
+[
+"Söğütlüçeşme",
+0.07
+],
+[
+"Fikirtepe",
+0.3
+],
+[
+"Uzunçayır",
+0.52
+],
+[
+"Acıbadem",
+0.74
+],
+[
+"Altunizade",
+0.93
+]
+]
 }
 ]

@@ -26,6 +26,8 @@ const TRAM_SRC := Rect2(60, 48, 29, 150)
 const NOSTALJI_SRC := Rect2(92, 48, 27, 71)
 const VAPUR_SRC := Rect2(124, 48, 57, 151)
 const ARABA_VAPUR_SRC := Rect2(124, 48, 57, 150)   # v68: araba vapuru (2D'de vapurla aynı görünür, 3D'de açık güverte)
+const METROBUS_SRC := Rect2(28, 48, 29, 98)         # v80 U4b: körüklü metrobüs (2D'de otobüs gibi, 3D'de VM.metrobus)
+const MB_CAR_LANES: Array = [75.0, 103.0]           # v80: D-100 koridorunda bariyer dışındaki iki araç şeridi (px, eksenden)
 const KORNA := ["DIIIT!", "Çeksene abi!", "Yol ver kardeşim!", "Zabıta bile olsan çekil!", "BİİİP!"]
 
 
@@ -50,19 +52,34 @@ func rebuild() -> void:
 		for i in range(1, pts.size()):
 			cum.append(cum[i - 1] + pts[i - 1].distance_to(pts[i]))
 		paths.append({"pts": pts, "cum": cum, "len": cum[cum.size() - 1], "kind": k, "id": id, "araba": bool(r.get("araba", false))})
+		if k == "metrobus":
+			# v80 U4b: aynı eksende bariyerin dışında iki şeritli araç trafiği (ayrı yollar: kuyruklar karışmasın)
+			for li in MB_CAR_LANES.size():
+				paths.append({"pts": pts, "cum": cum, "len": cum[cum.size() - 1], "kind": "yol", "id": "%s_y%d" % [id, li + 1],
+					"araba": false, "mb": true, "lane": float(MB_CAR_LANES[li])})
 	for pi in paths.size():
 		var p: Dictionary = paths[pi]
 		match String(p["kind"]):
+			"metrobus":
+				for j in 4:
+					_add(pi, METROBUS_SRC, 92.0, 16.0)   # şeridi world/metrobus.gd her kare ayarlar
 			"yol", "kopru":
-				var n = int(float(p["len"]) / 900.0) + 2   # yol uzunluğuna göre araç sayısı
-				for j in n:
-					var src: Rect2 = CAR_SRC[_rng.randi() % CAR_SRC.size()]
-					var roll = _rng.randf()
-					if roll < 0.12:
-						src = DOLMUS_SRC
-					elif roll < 0.2:
-						src = BUS_SRC
-					_add(pi, src, _rng.randf_range(55.0, 90.0), 14.0)
+				if bool(p.get("mb", false)):
+					for j in int(float(p["len"]) / 700.0) + 2:
+						var src2: Rect2 = CAR_SRC[_rng.randi() % CAR_SRC.size()]
+						if _rng.randf() < 0.1:
+							src2 = DOLMUS_SRC
+						_add(pi, src2, _rng.randf_range(70.0, 110.0), float(p["lane"]))
+				else:
+					var n = int(float(p["len"]) / 900.0) + 2   # yol uzunluğuna göre araç sayısı
+					for j in n:
+						var src: Rect2 = CAR_SRC[_rng.randi() % CAR_SRC.size()]
+						var roll = _rng.randf()
+						if roll < 0.12:
+							src = DOLMUS_SRC
+						elif roll < 0.2:
+							src = BUS_SRC
+						_add(pi, src, _rng.randf_range(55.0, 90.0), 14.0)
 			"ray":
 				var tram_src = TRAM_SRC if String(p["id"]) == "ray1" else NOSTALJI_SRC
 				_add(pi, tram_src, 60.0, 0.0)
@@ -110,7 +127,8 @@ func _process(delta: float) -> void:
 		v["honk_cd"] = maxf(0.0, float(v["honk_cd"]) - delta)
 		# önünde oyuncu var mı (sadece kara araçları durur)
 		var blocked = false
-		if focus and not ignore_focus and String(p["kind"]) != "vapur" and pos.distance_to(fp) < 200.0:
+		var mbk: bool = String(p["kind"]) == "metrobus"     # v80: metrobüs bariyerli yolda; ışık, geçit, oyuncu/siren engeli yok
+		if focus and not ignore_focus and String(p["kind"]) != "vapur" and not mbk and pos.distance_to(fp) < 200.0:
 			var rel = fp - pos
 			var ahead = rel.dot(dir)
 			var side = absf(rel.dot(Vector2(-dir.y, dir.x)))
@@ -118,7 +136,7 @@ func _process(delta: float) -> void:
 			if blocked and float(v["honk_cd"]) <= 0.0:
 				v["honk_cd"] = 4.0
 				honk.emit(pos, KORNA[_rng.randi() % KORNA.size()])
-		if not blocked and not obstacles.is_empty() and String(p["kind"]) != "vapur" and String(p["kind"]) != "tram":
+		if not blocked and not obstacles.is_empty() and String(p["kind"]) != "vapur" and String(p["kind"]) != "tram" and not mbk:
 			for ob in obstacles:
 				var orel: Vector2 = Vector2(ob) - pos
 				var oah: float = orel.dot(dir)
@@ -130,7 +148,7 @@ func _process(delta: float) -> void:
 			v["hold"] = hold - delta           # v55: T1 durakta bekleme (world/tramvay.gd)
 			blocked = true
 		var pull_to: float = 0.0
-		if siren != null and bool(siren.on) and String(p["kind"]) != "vapur" and pos.distance_to(siren.main.car.position) < 300.0:
+		if siren != null and bool(siren.on) and String(p["kind"]) != "vapur" and not mbk and pos.distance_to(siren.main.car.position) < 300.0:
 			var cfw: Vector2 = Vector2.UP.rotated(float(siren.main.car.rotation))
 			var rel2: Vector2 = pos - Vector2(siren.main.car.position)
 			var ah2: float = rel2.dot(cfw)
@@ -139,18 +157,19 @@ func _process(delta: float) -> void:
 				if String(p["kind"]) != "tram":
 					pull_to = 1.0
 		v["pull"] = move_toward(float(v.get("pull", 0.0)), pull_to, delta * 1.2)
-		if not blocked and lights != null and String(p["kind"]) != "vapur" and lights.must_stop(pos, dir):
+		if not blocked and lights != null and String(p["kind"]) != "vapur" and not mbk and lights.must_stop(pos, dir):
 			blocked = true                     # kırmızı/sarı ışık
-		if not blocked and crossings != null and String(p["kind"]) != "vapur" and crossings.must_yield(pos, dir):
+		if not blocked and crossings != null and String(p["kind"]) != "vapur" and not mbk and crossings.must_yield(pos, dir):
 			blocked = true                     # geçitte yaya var
 		if not blocked and String(p["kind"]) != "vapur":
 			var my_s: float = float(v["s"])
 			var my_dir: float = float(v["dir"])
+			var gap_need: float = 168.0 if mbk else 52.0   # v80: körüklü metrobüs 18.5 m
 			for o in by_path[int(v["path"]) * 2 + (1 if my_dir > 0.0 else 0)]:
 				if is_same(o, v):
 					continue
 				var gap: float = (float(o["s"]) - my_s) * my_dir
-				if gap > 0.0 and gap < 52.0 and (bool(o.get("stopped", false)) or float(o["speed"]) <= float(v["speed"])):
+				if gap > 0.0 and gap < gap_need and (bool(o.get("stopped", false)) or float(o["speed"]) <= float(v["speed"])):
 					blocked = true
 					break
 		v["stopped"] = blocked
@@ -191,6 +210,8 @@ func _draw() -> void:
 # Bir aracın dünyadaki anlık konumu (oyuncu aracıyla çarpışma için).
 func position_of(v: Dictionary) -> Vector2:
 	var p: Dictionary = paths[int(v["path"])]
+	if bool(p.get("mb", false)) or String(p["kind"]) == "metrobus":
+		return pose_of(v)[0]                  # v80: D-100 şeritleri eksenden uzak, şeritli konum
 	var smp = _sample(p, float(v["s"]))
 	return smp[0]
 

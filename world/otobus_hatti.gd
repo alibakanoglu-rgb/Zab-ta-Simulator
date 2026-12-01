@@ -71,8 +71,8 @@ func _ensure() -> void:
 	by_path = {}
 	for pi in tr.paths.size():
 		var p: Dictionary = tr.paths[pi]
-		if String(p["kind"]) != "yol":
-			continue
+		if String(p["kind"]) != "yol" or bool(p.get("mb", false)):
+			continue                                # v80: D-100 araç şeritlerinde cadde durağı yok
 		var ln: float = float(p["len"])
 		var code: String = String(KODLAR[pi % KODLAR.size()])
 		var lst: Array = []

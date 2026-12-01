@@ -68,6 +68,8 @@ for r in R:
     pts = [tuple(p) for p in r['pts']]
     if r['k'] in ('yol', 'kopru'):
         d.line(pts, fill=ROAD, width=3 if r['k'] == 'yol' else 3, joint='curve')
+    elif r['k'] == 'metrobus':
+        d.line(pts, fill=ROAD, width=7, joint='curve')   # v80 U4b D-100 koridoru (tools/metrobus_yol.py MB_W)
 T = np.array(img)
 # su üstündeki yol = köprü
 br = (T == ROAD) & ~land; T[br] = BRIDGE

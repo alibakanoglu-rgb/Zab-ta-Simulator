@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v80 — 01.12.2026 (test bekliyor)
+- **Metrobüs (U4b):** Anadolu yakasında yeni bir D-100 kesiti: **Söğütlüçeşme–Fikirtepe–Uzunçayır–Acıbadem–Altunizade** (~1.3 km, Bahariye kavşağından kuzeye). 42 m genişliğinde otoyol: ortada beton New Jersey bariyerli, kırmızı asfaltlı metrobüs yolu; iki yanda ikişer şeritli araç trafiği, kesik şerit çizgileri, bariyer üstünde yeşil tel çit, ortada iki kollu yüksek aydınlatma direkleri (gece yanar).
+- **Körüklü metrobüsler:** 18.5 m, iki gövde + körük, iki yanda kapılar, "34" LED tabela. İstasyonlar arasında şeritler ortaya yakın akar, istasyona gelirken ada peronun iki yanına açılır, hat uçlarında ortada birleşip geri döner. Her istasyonda 9 sn durur.
+- **Üst geçitli istasyonlar:** ada peron (sarı kabartma şerit, bank, kart dolum makinesi, kırmızı alınlı saçak ve ışık bandı, "M FİKİRTEPE" levhaları), yolun iki yanındaki merdiven kulelerinden çıkılan camlı, çatılı üst geçit, perona inen orta merdiven, turnikeler; üst geçidin alnında istasyon adı ve parodi reklamlar (Turkcel, Trendoş, Doyurgan, Cıvıl).
+- **Nasıl binilir:** yan merdivenin dibinde **E** → "Turnikeden geç, perona in (27 ₺)" ya da "karşıya geç" (yol bariyerli; karşı kaldırıma ancak üst geçitten geçilir). Peronda **E** → yön seç (Altunizade / Söğütlüçeşme) ve bekle; metrobüs gelince binersin, yolculukta sonraki istasyon yazar, istasyonda **E** ile inersin. Peronda zemin 35 cm yüksek.
+- **Kapatma:** `world/metrobus.gd` → `const ENABLED: bool = true` → `false` (istasyon, bariyer, çarpışma kalkar; metrobüsler ortada durmadan gider). Yolu da tamamen kaldırmak için `data/routes.json`'dan `"mb1"` kaydını sil ve `data/tiles.png`'yi v79'dan geri al.
+- Test: Kadıköy'e vapurla geç, telefon Harita'dan "Kadıköy Şifa Hastanesi"ni işaretle (koridorun güney ucu, Bahariye kavşağı) ya da taksiyle git; koridor oradan kuzeye uzanır. Riskler: orta. Godot'ta denenmedi; peron/merdiven yokuşta biraz gömülebilir, şehir mobilyası koridor kenarında merdiven dibine denk gelebilir, metrobüs şeritleri yol çizgisine göre birkaç cm kayabilir.
+
 ## v79 — 01.12.2026 (test bekliyor)
 - **Sokakta taksiye el kaldır (U5b):** caddenin kenarında dururken sana doğru gelen trafikteki sarı taksi 60 m içindeyse ekranda "Taksi geliyor — E: el kaldır" yazar. **E** → "Taksiii!": taksi yavaşlayarak yanına gelip durur.
 - Durunca şoför camı indirir: **"Nereye abi?"** — haritadaki işaretin (varsa), Ev ve şehrin bilinen yerleri (Eminönü, Karaköy, Kabataş, Beşiktaş, Kadıköy, Üsküdar iskeleleri). Seçince telefondaki BiTaksim'in pazarlık menüsü (taksimetre / pazarlık / "kısa yoldan gidelim") ve taksi içi yolculuk ekranı aynen gelir.

@@ -10,7 +10,7 @@ const PT = preload("res://world3d/people_types.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const PM = preload("res://world3d/props_mesh.gd")
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler (TR.ENABLED)
-const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur", "araba_vapur"]
+const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur", "araba_vapur", "metrobus"]
 const PX_PER_M: float = 8.0
 const WATER_Y: float = -0.7
 const CULL_M: float = 170.0
@@ -253,7 +253,7 @@ func _build_vehicle_meshes() -> void:
 	veh_mat = ShaderMaterial.new()
 	veh_mat.shader = preload("res://world3d/vehicle.gdshader")
 	var meshes: Dictionary = {"car": VM.sedan(), "classic": VM.sedan(false, true), "taxi": VM.sedan(true),
-		"dolmus": VM.dolmus(), "bus": VM.bus(), "tram": VM.tram(false), "nostalji": VM.tram(true), "vapur": VM.ferry(), "araba_vapur": VM.car_ferry()}
+		"dolmus": VM.dolmus(), "bus": VM.bus(), "tram": VM.tram(false), "nostalji": VM.tram(true), "vapur": VM.ferry(), "araba_vapur": VM.car_ferry(), "metrobus": VM.metrobus()}
 	for k in VEH_KINDS:
 		var mm: MultiMesh = MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -557,7 +557,7 @@ func _update_daylight() -> void:
 
 func _update_player(delta: float) -> void:
 	var driving: bool = bool(main.car.driving)
-	player_root.visible = not driving and not bool(main.tram.riding) and not bool(main.dolmus.riding) and not bool(main.otobus.riding)     # v55: tramvayda, v65 dolmuşta oyuncu görünmez
+	player_root.visible = not driving and not bool(main.tram.riding) and not bool(main.dolmus.riding) and not bool(main.otobus.riding) and not bool(main.metrobus.riding)     # v55: tramvayda, v65 dolmuşta, v80 metrobüste oyuncu görünmez
 	var ppx: Vector2 = main.player.position
 	var moving: bool = main.last_move.length() > 0.01
 	var running: bool = Input.is_key_pressed(KEY_SHIFT)
@@ -571,6 +571,7 @@ func _update_player(delta: float) -> void:
 	player_root.position = p3(ppx, bob)
 	if carsi != null and carsi.inside:
 		player_root.position.y = float(carsi.floor_y) + bob    # v75: çarşı içi döşemesi
+	player_root.position.y += float(main.metrobus.plat_y())    # v80: metrobüs peronu zeminden 35 cm yüksek
 	if player_body:
 		# iskelet gelene kadar basit yürüme hissi: öne eğilme + yana salınım
 		var lean: float = (0.1 if running else 0.03) if moving else 0.0
@@ -756,6 +757,8 @@ func _vehicle_kind(v: Dictionary, i: int) -> Array:
 		return ["araba_vapur", Color.WHITE]      # v68 U3c
 	if src == Veh.BUS_SRC:
 		return ["bus", Color.WHITE]
+	if src == Veh.METROBUS_SRC:
+		return ["metrobus", Color.WHITE]          # v80 U4b
 	if src == Veh.DOLMUS_SRC:
 		return ["dolmus", Color.WHITE]
 	var h: int = absi(hash(i * 31 + 7))
