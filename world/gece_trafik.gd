@@ -11,6 +11,7 @@ extends Node
 
 const ENABLED: bool = true
 const Veh = preload("res://world/vehicles.gd")
+const PY = preload("res://world3d/park_yer.gd")   # v116 Ö4c (PY.ENABLED: gövde denetimi)
 const KINDS: Array = ["car", "classic", "kamyonet", "servis"]
 const PARK_MIN_PX: float = 480.0            # oyuncuya 60 m'den yakında park etmeye başlamaz
 const UNPARK_MIN_PX: float = 320.0          # 40 m'den yakında park yerinden çıkmaz
@@ -151,6 +152,14 @@ func _spot_ok(v: Dictionary, smp: Array) -> bool:
 			return false                            # yol bitiyor / köprü
 		if Game.tile_type(q + curb * PROBE_PX) == 5 or Game.tile_type(q - curb * PROBE_PX) == 5:
 			return false                            # yan yol var: kavşak ya da çok geniş meydan
+	if PY.ENABLED:
+		# v116 Ö4c: park eden aracın gerçek gövdesi (kaldırıma yanaşmış konum, 4.5×1.9 m) ve kaldırım payı (1.5 m)
+		# yol karosunda kalmalı: dar caddede araç bina cephesine gömülmesin
+		var cen: Vector2 = ax + curb * (float(v["lane"]) + Veh.KERB_PULL * Veh.PULL_PX)
+		for fl in [-18.0, 0.0, 18.0]:
+			for fw in [-8.0, 8.0, 20.0]:
+				if Game.tile_type(cen + dir * float(fl) + curb * float(fw)) != 5:
+					return false
 	var cw = main.traffic.crossings
 	if cw != null:
 		for c in cw.crossings:

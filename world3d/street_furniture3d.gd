@@ -20,6 +20,7 @@ const WALK_Y: float = 0.15                           # kaldırım üstü
 const FLIFE = preload("res://world/furniture_life.gd")
 const KO = preload("res://world3d/kose3d.gd")       # v104 Ö3b (KO.ENABLED)
 const BB = preload("res://world3d/babalar3d.gd")    # v97 Ö3-2 kaldırım babaları (BB.ENABLED)
+const PY = preload("res://world3d/park_yer.gd")     # v116 Ö4c park şeride taşmasın (PY.ENABLED)
 
 var city                                             # city3d.gd
 var _cfg: Array = []                                 # stil → {yogunluk, kedi_ek, agirlik}
@@ -140,12 +141,13 @@ func strip(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int, t: int, s: int, s
 			"bariyer":
 				_barrier(sd, t == T_ROAD)
 			"arac":
-				if park_lines:
+				var two: bool = rng.randf() < 0.6
+				if park_lines and _park_ok(1.5, 5.8, 0.95, 2.7):
 					_car(sd, true, 0.6)
-					if rng.randf() < 0.6:
+					if two and _park_ok(1.5, 5.8, 3.45, 5.2):
 						_car(sd, true, 3.1)
-				elif wide:
-					_car(sd, false, 0.0)
+				elif (wide or park_lines) and _park_ok(1.55, 3.3, 0.8, 5.1):
+					_car(sd, false, 0.0)               # v116: dik park şeride taşıyorsa paralel park
 				else:
 					_moto(sd, u0)
 			"motor":
@@ -178,6 +180,11 @@ func _pick(w) -> String:
 
 
 # v42: (c0..c1, u0..u1) dikdörtgenini katı engel olarak kaydet.
+# v116 Ö4c: park alanı (şerit koordinatı) trafik şeridinden uzak mı (world3d/park_yer.gd)?
+func _park_ok(c0: float, c1: float, u0: float, u1: float) -> bool:
+	return PY.rect_clear_m(_w(c0, u0), _w(c1, u1))
+
+
 func _solid(c0: float, c1: float, u0: float, u1: float) -> void:
 	if not _reg:
 		return

@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v116 — 02.12.2026 (test bekliyor)
+- **Park etmiş arabaların içinden trafik geçmiyor (Ö4c):** cadde kenarına dik park etmiş arabalar dar caddelerde trafik şeridine taşıyordu; hareketli araç park arabanın içinden geçiyordu. Artık her park yeri cadde eksenine uzaklığıyla denetleniyor: şeride taşıyan dik park **paralel parka**, o da sığmıyorsa kaldırımda **motosiklete** dönüyor. Örnek ölçümde cadde kenarı park yerlerinin ~%17'si paralele, ~%21'i motosiklete döndü; geniş caddelerde dik park aynen duruyor.
+- **Gece park eden araçlar binaya gömülmüyor:** gece kaldırıma yanaşan arabanın (22:00–06:30) gövdesi ve 1,5 m kaldırım payı yol üstünde kalmıyorsa o yere park etmiyor, uygun bir sonraki yeri arıyor.
+- **Kapatma:** `world3d/park_yer.gd` → `const ENABLED: bool = true` satırını `false` yap (gündüz ve gece park denetimi birlikte kapanır).
+- Riskler: düşük. Kenar mobilyası rastgeleliği biraz değişti: bazı sokaklarda eşyaların yeri (kedi, konteyner) öncekinden farklı olabilir. Gece park eden araç sayısı dar caddelerde azalabilir.
+
 ## v115 — 02.12.2026 (test bekliyor)
 - **Kavşakta araçlar birbirinin içinden geçmiyor (Ö4d):** iki caddenin kesiştiği her kavşakta (trafik ışığı olan yerler) artık "kavşak kilidi" var. Kavşağın içinde bir caddenin aracı varken öbür caddeden gelen araç çizgide bekliyor; boşalınca sırayla geçiyor. Aynı caddenin iki yönü yine birlikte akar.
 - **Neden gerekliydi:** ışıklar yalnız yöne bakıyordu (kuzey-güney / doğu-batı). Dar açıyla kesişen iki cadde (ör. Taksim yokuşu ile Halaskargazi) aynı anda yeşil yanabiliyordu; ışık değişirken içeride kalan araçla karşı yolun ilk aracı da iç içe geçiyordu.
