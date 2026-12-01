@@ -15,7 +15,6 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U2. Metro ve Marmaray:** yer altı giriş yapıları (merdiven + M tabelası), içeride kısa "tünel geçişi" ekranı ve sonraki istasyondan çıkış.
 **U3. Vapur:** iskele, binme, Boğaz'da gerçek hareket eden vapur (güverte, çay-simit, martı); yolculukta anlık mizah (`anlar`).
 **U4. Otobüs, metrobüs ve dolmuş:** (v44 durak otobüsü `world/durak_otobusu.gd` hazır: oyuncu da E ile binebilsin) metrobüs hattı (ayrık yol + duraklar), dolmuşa el kaldırınca durma, "inecek var!" (E).
 **U5. Taksi çağırma:** telefon "BiTaksim" parodisi uygulaması, taksi gelir, oyuncu biner, fiyat pazarlığı/yol tarifi mizahı.
@@ -34,6 +33,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v63: U2 yer altı hat girişleri ve tünel geçiş ekranı (`world3d/metro_giris3d.gd`, main `_open_transit` → `ride`). Kalan: istasyon içi (peron, yürüyen merdiven) gerçek iniş yok — ekranla geçiliyor.
 - v62: U1b T1 durak mekânları raya taşındı (tilegen), `world3d/tram_kapi3d.gd` yolcu siluetleri + durakta açılan kapılar.
 - v61: H6c Antalya falezi (`tools/arazi_uret.py` CLIFF + `kaide3d.cliff/_rock_face/cliff_rail`, shader traverten deseni).
 - v60: H6c istinat kaidesi (`world3d/kaide3d.gd`: parsel başına sabit taban UV2 ile shader'a, moloz taş kaide, giriş basamakları, kalkan duvarı/tabela taban uyumu).

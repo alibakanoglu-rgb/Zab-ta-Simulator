@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v63 — 01.12.2026 (test bekliyor)
+- **Metro, füniküler, Tünel ve Marmaray girişleri (U2):** Yenikapı, Vezneciler, Şişhane, Taksim, Kabataş, Karaköy Tünel, Beyoğlu Tünel ve Sirkeci Marmaray duraklarında sokakta yer altına inen giriş var: merdiven ağzı, iki yanda taş korkuluk, cam saçak, hat renginde direk (kırmızı **M**, yeşil **F**, kahverengi **T**, lacivert **MARMARAY**) ve istasyon adı.
+- **Tünel geçişi:** bu hatlarla yolculukta (E → durak menüsü) ekran kararıyor, vagon penceresinden karanlık tünel ve geçen ışıklar akıyor, "Sonraki istasyon: …" ve bir vagon anonsu ("Yürüyen merdivende sağda durulur. Herkes solda durdu.") çıkıyor; ekran açılınca varış istasyonunun girişindesin.
+- Tramvay ve vapur yolculukları eskisi gibi (T1 gerçek sefer v55).
+- **Kapatma:** `world3d/metro_giris3d.gd` → `const ENABLED: bool = true` → `false` (girişler kurulmaz, yolculuk anında olur).
+- Riskler: düşük-orta. Godot'ta denenmedi. Giriş yapısı durak karosunun ortasına kurulur; dar meydancıkta komşu binanın kaidesine/dükkân tentesine değebilir. Tünel ekranındayken oyuncu yürüyebilir (2.8 sn; varışta konum zaten yenilenir).
+
 ## v62 — 01.12.2026 (test bekliyor)
 - **T1 durakları rayın başında (U1b):** Karaköy, Sirkeci, Sultanahmet, Aksaray ve Çapa durakları artık raydan 250-400 m uzakta değil, peronun hemen yanında. Haritada (M) ve E menüsünde durak noktası perona gidiyor.
 - **Tramvayda yolcular:** yakındaki T1 tramvaylarının camlarında oturan yolcular (telefona bakan da var), kapı önlerinde ayakta tutunanlar ve sarı tutunma direkleri görünüyor.

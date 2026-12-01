@@ -612,7 +612,10 @@ func _open_transit(station: int) -> bool:
 			var mins = n_stop * int(line["dk"])
 			var fare = int(line["ucret"])
 			var label = "%s → %s  (%d dk, %d ₺)" % [line["n"], Game.by_id[dest]["n"], mins, fare]
-			opts.append({"t": label, "cb": _travel.bind(dest, mins, fare)})
+			var cb: Callable = _travel.bind(dest, mins, fare)
+			if w3d.metro_giris != null and w3d.metro_giris.underground(String(line["n"])):
+				cb = w3d.metro_giris.ride.bind(String(line["n"]), String(Game.by_id[dest]["n"]), fare, cb)   # v63 tünel ekranı
+			opts.append({"t": label, "cb": cb})
 	if opts.is_empty():
 		return false
 	menu.open("Nereye gidiyoruz? (İstanbulkard bakiyesi = cebindeki para)", opts)

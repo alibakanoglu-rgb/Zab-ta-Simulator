@@ -167,6 +167,9 @@ func setup(m) -> void:
 	var tram_det = preload("res://world3d/tram_kapi3d.gd").new()   # v62 U1b T1 yolcu siluetleri ve açılan kapılar (ENABLED)
 	add_child(tram_det)
 	tram_det.setup(self)
+	metro_giris = preload("res://world3d/metro_giris3d.gd").new()   # v63 U2 metro/Marmaray girişleri + tünel ekranı (ENABLED)
+	add_child(metro_giris)
+	metro_giris.setup(self)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()
@@ -620,6 +623,7 @@ func _update_camera(delta: float) -> void:
 
 var _cam_snap: bool = false
 var seyir3d = null                    # v58 seyir terasları
+var metro_giris = null                # v63 yer altı hat girişleri (main._open_transit ride() çağırır)
 
 
 # Kaput üstü kamera: aracın ön camının biraz üstünden, aracın baktığı yöne.
