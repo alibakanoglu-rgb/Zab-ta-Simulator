@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v83 — 01.12.2026 (test bekliyor)
+- **Metrobüs tıklım tıklım (U4c-a):** yakındaki metrobüslerin camlarında ayakta sıkışmış kalabalık, cam kenarında oturanlar (bazısı telefonda), tavanda sarı tutunma kayışları. Gece tavan lambası şeridi yanar.
+- **Kapılar açılıyor:** istasyonda yalnız **perona bakan** taraftaki 3 çift kapı kayarak açılır; kapı boşluğunda içerisi ve kapıya yığılmış yolcular görünür, kalkmadan kapanır.
+- **Peron kalabalığı (U4c-d):** ada peronlarda sarı çizginin gerisinde yola bakıp bekleyen yolcular (uç istasyonlarda daha kalabalık). Metrobüs gelince önce inenler çıkıp orta merdivenden üst geçide tırmanır, sonra bekleyenler en yakın kapıya koşturur; kapı kapanırken yetişemeyen peronda kalır. Boşalan peron, üst geçitten inenlerle yavaş yavaş dolar.
+- Sen de perondaysan arada bir laf: "Arkadaşlar ilerleyin, içerisi bomboş!" vb.
+- **Kapatma:** `world3d/metrobus_kapi3d.gd` `const ENABLED: bool = true` → `false` (eski düz gövde, boş peron).
+- Riskler: orta. Kapı tarafı metrobüsün istasyon eksenine göre konumundan hesaplanır; yanlış tarafta açılırsa ekran görüntüsü at. Peron yolcuları yalnız görsel (çarpışma yok, içinden geçebilirsin).
+
 ## v82 — 01.12.2026 (test bekliyor)
 - **Yemiş kuruyemişçileri (U3m-c):** Yemiş İskelesi'nin yanındaki üç kuruyemiş tezgâhına ~15 m yaklaşınca "E: kuruyemiş al". Menüde kavrulmuş fındık, Antep fıstığı, leblebi-üzüm, vapur için karışık çerez külahı (enerji verir, biraz zaman geçer), **tadımlık iste** (bazen bir tutam fındık, bazen "tadımlık bitti") ve zabıta işi olarak **fiyat etiketi denetimi** (günde bir kez amir +1).
 - **El kaldırılan taksi kaldırıma yanaşır (U5c'nin bir parçası):** taksi yavaşlarken şeridin ortasında değil, yolun sağına ~2,5 m çekilerek durur; bıraktığında yavaşça şeride döner.
