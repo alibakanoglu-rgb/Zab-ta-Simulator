@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v49 — 01.12.2026 (test bekliyor)
+- **Diğer şehirlerin semtleri (H11):** v48 semt tablosu Antalya, Bodrum ve Adana'ya da genişledi (26 semt).
+- **Antalya:** Kaleiçi alçak taş ve cumbalı evler (sıcak taş renkleri); Lara ve Konyaaltı'nda 7-11 katlı **beyaz otel blokları** ve plazalar; Kepez'de kaçak katlı kenar mahalle; Kalekapısı'nda yoğun çarşı.
+- **Bodrum:** bütün semtler **bembeyaz** alçak kübik evler; Kale önü ve Çarşı'da arada eski taş evler.
+- **Adana:** Ziyapaşa ve Reşatbey'de geniş bulvar boyunca 6-10 katlı apartmanlar; Kazancılar ve Tepebağ'da taş konaklı eski çarşı dokusu.
+- **Kapatma:** v48 ile aynı: `world3d/semt3d.gd` → `ENABLED = false`; ya da `data/semtler.json`'dan ilgili şehri sil.
+- Riskler: düşük. Şehirlerarası yolculukla (gar/otogar) bölge değiştirip bak.
+
 ## v48 — 01.12.2026 (test bekliyor)
 - **Semt kimlikleri (H10):** İstanbul'un 23 semtine ayrı karakter (`data/semtler.json`): bina tipi karışımı, apartman kat sayısı, plaza olasılığı ve duvar paleti.
 - Örnekler: **Balat** renkli cumbalı alçak evler; **Süleymaniye / Sultanahmet** ahşap evli alçak siluet (camiler öne çıkar); **Aksaray-Laleli** 6-8 katlı otel/tekstil apartmanları; **İstiklal / Karaköy** taş cepheler; **Taksim / Bahariye** yüksek bloklar ve plazalar; **Moda / Cihangir** pastel apartmanlar; **Tarlabaşı** yorgun taş ev + kaçak kat; **Fenerbahçe** alçak bahçeli apartmanlar.
