@@ -27,6 +27,7 @@ const NOSTALJI_SRC := Rect2(92, 48, 27, 71)
 const VAPUR_SRC := Rect2(124, 48, 57, 151)
 const ARABA_VAPUR_SRC := Rect2(124, 48, 57, 150)   # v68: araba vapuru (2D'de vapurla aynı görünür, 3D'de açık güverte)
 const METROBUS_SRC := Rect2(28, 48, 29, 98)         # v80 U4b: körüklü metrobüs (2D'de otobüs gibi, 3D'de VM.metrobus)
+const KERB_PULL: float = 1.7                       # v82: kaldırıma yanaşma (PULL_PX katı, ≈2.5 m)
 const MB_CAR_LANES: Array = [75.0, 103.0]           # v80: D-100 koridorunda bariyer dışındaki iki araç şeridi (px, eksenden)
 const KORNA := ["DIIIT!", "Çeksene abi!", "Yol ver kardeşim!", "Zabıta bile olsan çekil!", "BİİİP!"]
 
@@ -147,7 +148,7 @@ func _process(delta: float) -> void:
 		if hold > 0.0:
 			v["hold"] = hold - delta           # v55: T1 durakta bekleme (world/tramvay.gd)
 			blocked = true
-		var pull_to: float = 0.0
+		var pull_to: float = KERB_PULL if bool(v.get("kerb", false)) else 0.0   # v82: el kaldırılan taksi kaldırıma yanaşır (world/taksi_el.gd)
 		if siren != null and bool(siren.on) and String(p["kind"]) != "vapur" and not mbk and pos.distance_to(siren.main.car.position) < 300.0:
 			var cfw: Vector2 = Vector2.UP.rotated(float(siren.main.car.rotation))
 			var rel2: Vector2 = pos - Vector2(siren.main.car.position)

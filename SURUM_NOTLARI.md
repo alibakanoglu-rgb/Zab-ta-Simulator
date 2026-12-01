@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v82 — 01.12.2026 (test bekliyor)
+- **Yemiş kuruyemişçileri (U3m-c):** Yemiş İskelesi'nin yanındaki üç kuruyemiş tezgâhına ~15 m yaklaşınca "E: kuruyemiş al". Menüde kavrulmuş fındık, Antep fıstığı, leblebi-üzüm, vapur için karışık çerez külahı (enerji verir, biraz zaman geçer), **tadımlık iste** (bazen bir tutam fındık, bazen "tadımlık bitti") ve zabıta işi olarak **fiyat etiketi denetimi** (günde bir kez amir +1).
+- **El kaldırılan taksi kaldırıma yanaşır (U5c'nin bir parçası):** taksi yavaşlarken şeridin ortasında değil, yolun sağına ~2,5 m çekilerek durur; bıraktığında yavaşça şeride döner.
+- **Kapatma:** kuruyemiş → `world/kuruyemis.gd` `const ENABLED: bool = true` → `false`; taksi yanaşması → `world/taksi_el.gd` `const KERB: bool = true` → `false`.
+- Riskler: düşük. Tezgâh konumu iskelenin "pier" kaydından hesaplanır; ipucu çıkmazsa tezgâha biraz daha yaklaş.
+
 ## v81 — 01.12.2026 (test bekliyor)
 - **Haliç Metro Köprüsü (U3m-a):** Haliç'in ortasında suda duran 3-4 karoluk anlamsız "köprü parçaları" kalktı (su oldu; vapurlar serbest). Yerine M2 metrosunun gerçek köprüsü: suyun 13 m üstünde iki hatlı beyaz tabliye, iki adet 64 m'lik H-pilon ve yelpaze askı halatları, suya inen ayaklar (Haliç vapuru rotalarından uzak tutulur), katener direkleri ve rayları, iki uçta kıyıda yeşil çatılı tünel ağzı (M2 yer altına girer).
 - Arada bir **gümüş-yeşil M2 treni** tünelden çıkıp köprüden geçer, öbür uçta tünele girer; bir süre sonra karşı hattan geri gelir (2,5 dakikalık tur).

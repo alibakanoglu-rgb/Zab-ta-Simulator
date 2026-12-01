@@ -42,6 +42,7 @@ var vapur = preload("res://world/vapur_hatti.gd").new()   # v64 U3 binilebilir v
 var dolmus = preload("res://world/dolmus.gd").new()   # v65 U4a dolmuşa el kaldırma (ENABLED)
 var otobus = preload("res://world/otobus_hatti.gd").new()   # v67 U4 cadde durakları, binilebilir otobüs (ENABLED)
 var metrobus = preload("res://world/metrobus.gd").new()   # v80 U4b metrobüs koridoru, üst geçitli istasyonlar (ENABLED)
+var kuruyemis = preload("res://world/kuruyemis.gd").new()   # v82 U3m-c Yemiş kuruyemişçileri E menüsü (ENABLED)
 var taksi = preload("res://world/taksi.gd").new()   # v69 U5 BiTaksim: telefondan taksi (ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
@@ -160,6 +161,8 @@ func _build_world() -> void:
 	otobus.setup(self)
 	add_child(metrobus)
 	metrobus.setup(self)
+	add_child(kuruyemis)
+	kuruyemis.setup(self)
 	add_child(taksi)
 	taksi.setup(self)
 	phone.taxi_cb = taksi.call_taxi
@@ -380,6 +383,8 @@ func _interact() -> void:
 		return                                 # v67: durakta otobüs bekle / otobüste durak isteği, in
 	if metrobus.key_e():
 		return                                 # v80: metrobüs üst geçidi / peron / yolculuk
+	if kuruyemis.key_e():
+		return                                 # v82: Yemiş kuruyemişçileri
 	if taksi.key_e():
 		return                                 # v69: gelen BiTaksim'e bin (pazarlık)
 	if w3d.carsi != null and w3d.carsi.key_e():
@@ -1082,6 +1087,9 @@ func _update_hud() -> void:
 	var mpp: Dictionary = metrobus.hud_prompt()
 	if not mpp.is_empty():
 		st.merge(mpp, true)                    # v80: metrobüs üst geçidi / peron / yolculuk
+	var kyp: Dictionary = kuruyemis.hud_prompt()
+	if not kyp.is_empty():
+		st.merge(kyp, true)                    # v82: Yemiş kuruyemişçileri
 	if w3d.carsi != null:
 		var cpp2: Dictionary = w3d.carsi.hud_prompt()
 		if not cpp2.is_empty():

@@ -9,6 +9,7 @@ extends Node
 # KAPATMA: ENABLED = false → sokaktaki taksiler el kaldırınca durmaz (yalnız telefondan BiTaksim).
 
 const ENABLED: bool = true
+const KERB: bool = true                         # v82 U5c: false → taksi şeritte durur (v79 davranışı)
 const HAIL_PX: float = 480.0                # en fazla bu kadar geriden (60 m)
 const SIDE_PX: float = 72.0                 # oyuncu yola bu kadar yakın olmalı (9 m)
 const WAIT_T: float = 40.0                  # menü açıkken taksi en çok bu kadar bekler
@@ -119,6 +120,7 @@ func _release(msg: String) -> void:
 	if _v.has("base_speed"):
 		_v["speed"] = float(_v["base_speed"])
 	_v["hold"] = 0.0
+	_v.erase("kerb")
 	_v = {}
 	state = 0
 	if msg != "":
@@ -174,6 +176,8 @@ func key_e() -> bool:
 	_v = a[0]
 	_t = 0.0
 	state = 1
+	if KERB:
+		_v["kerb"] = true                          # v82 U5c: vehicles yavaşça sağa, kaldırıma yanaşır
 	Game.stat("taksi_el")
 	_main()._on_toast("El kaldırdın: \"Taksiii!\" Sarı taksi selektör yaptı, sağa yanaşıyor.")
 	return true
