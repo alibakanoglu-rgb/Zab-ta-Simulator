@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v110 — 01.12.2026 (test bekliyor)
+- **Sokakta durdurduğun taksi artık trafiği tıkamıyor (Ö2e):** v108-v109'da el kaldırıp bindiğin trafik taksisi yolculuk boyunca kalkış yerinde gizli bekletiliyordu; arkasındaki araçlar orada kuyruk oluyordu. Şimdi bindiğin an o taksi kendi hattında senden en az 250 m uzak bir noktaya geçip yoluna devam ediyor; senin taksin (BiTaksim gövdesi) aynı yerden kalkıyor, geçiş görünmüyor.
+- Hat çok kısaysa (uzak nokta yoksa) eski davranış: taksi kalkışta gizli bekler, varınca serbest kalır.
+- **Kapatma:** `world/taksi_surus.gd` içindeki `_send_far(el)` satırını sil (ya da tüm sürüş için `ENABLED = false`).
+- Riskler: düşük. Araç silinmiyor (renk/tür dizideki sıraya bağlı), yalnız hat üstündeki yeri değişiyor.
+
 ## v109 — 01.12.2026 (test bekliyor)
 - **Taksi kırmızıda duruyor (Ö2d):** BiTaksim artık trafik ışıklarına uyuyor: kırmızıda durma çizgisinde fren yapıp bekliyor (taksimetre beklerken de işliyor), yeşilde kalkıyor. Sarıya hızlı yakalanırsa şoför "Sarıda geçeriz abi, sarı yeşilin akrabası" deyip geçiyor. Kırmızıda beklerken ara sıra şoför/sokak lafı ("Bu ışık 3 dakika abi, belediye ayarlamış").
 - Işıkta beklemek artık "sıkıştık, sollayalım" sayılmıyor (v108'de 5 sn bekleyince kornaya basıp sollayabilirdi). ×3 hızda fren mesafesi de üçe katlanıyor, çizgiyi geçmiyor.

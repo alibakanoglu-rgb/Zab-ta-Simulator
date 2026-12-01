@@ -12,7 +12,7 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### ÖNE ÇEKİLENLER (kullanıcı isteği 01.12 — FAZ 2'nin kalanından ÖNCE, sırayla)
-**Ö2e. Taksi son rötuşlar (v109'dan kalanlar):** sokakta durdurulan taksi bekletilip gizlenmek yerine yolculuk başında trafikten çıkarılıp varışta geri katılsın (şu an kalkış yerinde gizli bekliyor, arkası birikebilir); taksi kavşakta dönerken ışığı dönülen yönün eksenine göre okusun; 3D'de kaldırım tarafı (`vehicles.pose_of` şerit işareti) ile taksi iç mekânı ve iniş tarafı aynı mı — test gözlemiyle doğrula.
+_(Ö0–Ö2e bitti, v105–v110.)_
 
 ### FAZ 1 — HARİTA (öncelik)
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
@@ -29,6 +29,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 **F3. Pazar esnafıyla yüz yüze:** v20 tezgâhındaki esnafa yaklaşıp E'ye basınca o tezgâhın `pazar.json` kaydıyla denetim açılsın (şu an pazar denetimi mekân noktasından açılıyor).
 
 ## BEKLEYEN (kullanıcı gerektirir)
+- **Taksi testi (v108-v110):** kavşakta dönerken ışığı düz yönün eksenine göre okuyabilir; 3D'de kaldırım tarafı (`vehicles.pose_of` şerit işareti) ile taksi iç mekânı/iniş tarafı ve otobüs sol kapısı doğru mu — test gözlemiyle düzeltilir.
 - **Ö3c. Semt köşe/ağaç gözlemi (v104 testinden sonra):** çınar tacının balkonla iç içe geçmesi ve Moda FPS'i test geri bildirimiyle ayarlanır; gerçek Street View gelirse kavisli balkon yarıçapı ve çınar aralığı düzeltilir. Ö3 (GOZLEM.md 8 madde + Ö3b artıkları) v96–v104 arasında bitti.
 - Sokak hayatı karakter çizimleri: her tipin 1. çeşidi geldi (`art/concept/dilenci_1`, `su_satan_cocuk_1`, `mendil_satan_kadin_1`, 01.12). Kullanıcı tip başına 3 çeşit daha üretecek (`_2.._4`). F1 karakter fabrikası bunları tarif olarak kullanır.
 - Diğer karakter modelleri (Hunyuan3D, hy3d.tencent.ai — kullanıcının e-posta girişi lazım). Çizimler `art/concept/`.
@@ -37,6 +38,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v110: Ö2e sokakta durdurulan trafik taksisi binince hattında ≥250 m uzağa alınıp serbest bırakılır (`taksi_surus._send_far`; silinmez çünkü araç türü dizi sırasına bağlı).
 - v109: Ö2d taksi kırmızıda durur (`taksi_surus._light_stop`: fren mesafesi içinde 2 m adımla `lights.must_stop`, ×3 hızda mesafe ×3; sarıda hızlıysa geçer, ışıkta bekleme sollama sayılmaz) + otobüs içi sol orta kapı (`otobus_ici3d.gd` LEFT_DOOR, `_stop_face` = otobus_kapi3d face hesabı, `_left_segs`).
 - v108: Ö2c taksi gerçekten gidiyor + taksi içi (`world/taksi_surus.gd` ENABLED: state 5, A* rota `world/taksi_arama.gd` (cadde 1/ray 1,6/sokak 2,5/meydan 3,5; kare başına 5 ms; RDP sadeleştirme + 3,5 m pah `taksi_rota._shape`), viraj/varış/öndeki araç freni, sollama, taksimetre (km + bekleme), E menüsü (×3 hız, in, uyuyakal), yol yoksa eski ekran; `world3d/taksi_ici3d.gd` ENABLED: arka koltuk kamerası, taksimetre/radyo/navigasyon Label3D, atkı, tespih, dönen direksiyon ve şoför başı). Sokakta durdurulan taksi yolculukta gizli bekletilir (`taksi.hidden_vehicle`).
 - v107: ACİL tramvay/vapur binalardan geçiyordu (`tools/ray_yol.py --yaz` tek sefer: ray1/6/7 + vapur köşeleri fillet (Bezier, T1 R 3.5 karo), simge yapı köşesi iç tarafa `avoid_landmarks`, koridor karo merkezi eğriye ≤1.6 karo → BUILD→PLAZA, eğrinin geçtiği karolar RAIL; routes "kurp": true bayrağı; tilegen aynı koridoru çizer; arazi_uret yeniden. 3D: `world3d/tramvay3d.gd` ENABLED 4 modül + 3 körük, `span_xf/module_xf/body_point`, `hide_v`; world3d "tram" MultiMesh gizli; tram_kapi3d modül kökleri; `world3d/ray3d.gd` ENABLED raylar path üstünde (ray1 ±14 px çift hat), city3d karo rayı kapalı; vehicles ray1 lane 14; tramvay.gd PLAT_OFF 1.5, inişte önce sağ. `data/arac_ici.json` + `world3d/arac_ici.gd` iç mekân kancası). Kök neden: (1) ray 1 karo genişlikte çizilmiş, PIL çizgisi oyundaki hattan yarım karo kayık → hat karo sınırında, yarısı binada; (2) 30 m tek parça gövde kurpta dönmüyordu; (3) 3D raylar karo başına düz çubuktu.

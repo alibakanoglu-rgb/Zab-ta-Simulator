@@ -105,6 +105,7 @@ func start(price: int, mins: int, pre: String, fx: int, mk: float) -> bool:
 		var pose: Array = m.traffic.pose_of(el._v)
 		_start = pose[0]
 		_sdir = pose[1]
+		_send_far(el)                           # v110: trafikteki taksi kendi hattında uzağa geçer (yerini BiTaksim gövdesi alır)
 	else:
 		_start = taksi._b
 		_sdir = taksi._d
@@ -133,6 +134,31 @@ func start(price: int, mins: int, pre: String, fx: int, mk: float) -> bool:
 	radio_i = _rng.randi() % 6
 	m._on_toast(pre + "Arka koltuğa geçtin. Şoför navigasyona adresi harf harf yazıyor: \"%s...\"" % taksi.dest_name)
 	return true
+
+
+# v110 Ö2e: sokakta durdurulan trafik taksisi, hattı üzerinde oyuncudan ≥250 m uzak bir noktaya alınıp serbest
+# bırakılır (silinmez: araç türü dizideki sıraya göre seçiliyor). Uygun nokta yoksa eskisi gibi kalkışta gizli bekler.
+func _send_far(el) -> void:
+	var m = _main()
+	var vv: Dictionary = el._v
+	var pth: Dictionary = m.traffic.paths[int(vv["path"])]
+	var ln: float = float(pth.get("len", 0.0))
+	if ln <= 0.0:
+		return
+	var s0: float = float(vv["s"])
+	var best_s: float = s0
+	var best_d: float = 0.0
+	for f in [0.25, 0.5, 0.75]:
+		vv["s"] = fmod(s0 + ln * float(f), ln)
+		var dd: float = Vector2(m.traffic.position_of(vv)).distance_to(_start)
+		if dd > best_d:
+			best_d = dd
+			best_s = float(vv["s"])
+	if best_d < 2000.0:
+		vv["s"] = s0
+		return
+	vv["s"] = best_s
+	el._release("")
 
 
 func _begin_drive() -> void:
