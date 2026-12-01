@@ -43,6 +43,7 @@ var dolmus = preload("res://world/dolmus.gd").new()   # v65 U4a dolmuşa el kald
 var otobus = preload("res://world/otobus_hatti.gd").new()   # v67 U4 cadde durakları, binilebilir otobüs (ENABLED)
 var metrobus = preload("res://world/metrobus.gd").new()   # v80 U4b metrobüs koridoru, üst geçitli istasyonlar (ENABLED)
 var ust_gecit = preload("res://world/ust_gecit.gd").new()   # v87 U4c-b metrobüs üst geçidinde yürüme (ENABLED)
+var simit = preload("res://world/simit_arabasi.gd").new()   # v88 U6b kaldırımda itilen simitçi arabaları (ENABLED)
 var kuruyemis = preload("res://world/kuruyemis.gd").new()   # v82 U3m-c Yemiş kuruyemişçileri E menüsü (ENABLED)
 var acil_arac = preload("res://world/acil_arac.gd").new()   # v85 U6b ambulans/itfaiye sireni ve yol verme (ENABLED)
 var taksi = preload("res://world/taksi.gd").new()   # v69 U5 BiTaksim: telefondan taksi (ENABLED)
@@ -165,6 +166,8 @@ func _build_world() -> void:
 	metrobus.setup(self)
 	add_child(ust_gecit)
 	ust_gecit.setup(self)
+	add_child(simit)
+	simit.setup(self)
 	add_child(kuruyemis)
 	kuruyemis.setup(self)
 	add_child(acil_arac)
@@ -398,6 +401,8 @@ func _interact() -> void:
 		return                                 # v69: gelen BiTaksim'e bin (pazarlık)
 	if w3d.carsi != null and w3d.carsi.key_e():
 		return                                 # v75: Mısır Çarşısı kapısı (gir/çık) ve içerideki dükkânlar
+	if simit.key_e():
+		return                                 # v88: simitçi arabası (al / ruhsat)
 	var pos = player.position
 	if street.interact(pos):
 		return
@@ -1102,6 +1107,10 @@ func _update_hud() -> void:
 	var ugp: Dictionary = ust_gecit.hud_prompt()
 	if not ugp.is_empty():
 		st.merge(ugp, true)                    # v87: üst geçitte yürürken
+	if String(st.get("prompt", "")) == "":
+		var sap: Dictionary = simit.hud_prompt()
+		if not sap.is_empty():
+			st.merge(sap, true)                # v88: simitçi arabası (başka yazı yoksa)
 	var kyp: Dictionary = kuruyemis.hud_prompt()
 	if not kyp.is_empty():
 		st.merge(kyp, true)                    # v82: Yemiş kuruyemişçileri

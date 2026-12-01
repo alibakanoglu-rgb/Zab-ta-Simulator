@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v88 — 01.12.2026 (test bekliyor)
+- **Simitçi arabaları (U6b):** gündüz (06:00-21:00) çevrende 5 kırmızı camlı simit arabası kaldırımda itiliyor: vitrinde üst üste simitler, açma tepsisi, iki bisiklet tekerleği, bazılarında kırmızı-beyaz şemsiye, arkada önlüklü simitçi.
+- Arabalar binaya bakan kaldırım şeridini izler: köşede döner, bina bitince ucundan dolaşır, çıkmazda geri döner. Arada durup "Simiiit! Taze simiiit!" diye bağırır; önünü kesersen bekler ("Pardon abi, bir müsaade").
+- **E:** simit (15 ₺, enerji +4), açma (20 ₺, enerji +5) ya da **ruhsatına bak** — ruhsatsızsa: uyar / el koy (amir +2, vicdan −2) / görmezden gelip simit al.
+- **Kapatma:** `world/simit_arabasi.gd` `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Arabalar çarpışmasız (içinden geçebilirsin); köşe dönüşünde bir an yola taşabilir. Uzaklaşınca yakınına yeniden doğar — bazen gözünün önünde belirebilir.
+
 ## v87 — 01.12.2026 (test bekliyor)
 - **Metrobüs üst geçidi artık gerçekten yürünüyor (U4c-b):** yan merdiven kulesine doğru yürüyünce basamakları tek tek çıkarsın; döşemede yolun üstünden karşıya geçer, öbür kuleden inersin. Işınlanma yok (eski E menüsü yedek olarak duruyor).
 - **Turnike:** döşemenin ortasından perona inen merdivene girerken kart basılır (27 ₺). Perondan merdivenle çıkan zaten içeride sayılır, karşı kaldırıma ücretsiz iner.
