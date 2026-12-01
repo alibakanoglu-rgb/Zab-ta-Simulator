@@ -329,6 +329,17 @@ func _process(delta: float) -> void:
 		_label.visible = false
 	# v118 Ö5b: 45 m içindeki en yakın kiralanabilir scooter: yerde nabız gibi atan halka + başında F yazısı
 	var si: int = agi._seen_i
+	var rz: bool = false
+	var rzd: Dictionary = agi.rez_dict()
+	if not rzd.is_empty() and not agi.riding():
+		var ri: int = -1
+		for rk in parked.size():
+			if is_same(parked[rk], rzd):
+				ri = rk
+				break
+		if ri >= 0 and ri != near:
+			si = ri                                       # v119: rezerve scooter, uzakta da işaretli
+			rz = true
 	if si >= 0 and si < parked.size() and not bool(parked[si]["gone"]):
 		var cs: Dictionary = parked[si]
 		var gp: Vector3 = _ground(Vector2(cs["p"]), bool(cs["side"]))
@@ -345,6 +356,9 @@ func _process(delta: float) -> void:
 		if si == near:
 			_f_lab.text = "[F]  KİRALA"
 			_f_lab.font_size = 44
+		elif rz:
+			_f_lab.text = "REZERVE · %d m · %d dk" % [int(dm2 / 8.0), agi.rez_mins()]
+			_f_lab.font_size = 38
 		else:
 			_f_lab.text = "%s · %d m" % [NAMES[int(cs["brand"])], int(dm2 / 8.0)]
 			_f_lab.font_size = 34

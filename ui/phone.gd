@@ -12,6 +12,7 @@ var chat_key: String = ""
 var abisor_answer: String = ""
 var shop_msg: String = ""
 const MapApp = preload("res://ui/phone_map_app.gd")
+const SA = preload("res://world/scooter_agi.gd")   # v119 Ö5e Martaş uygulaması (SA.ENABLED)
 var apps: Array = []                 # APPS + (varsa) Harita
 var player_pos: Vector2 = Vector2.ZERO   # main her kare yazar
 var waypoint = null                  # Harita'da işaretlenen hedef (Vector2) ya da null
@@ -58,6 +59,8 @@ func _init() -> void:   # düğümler oluşturulur oluşturulmaz hazır (sahneye
 	if MapApp.ENABLED:
 		apps.append(["harita", "Harita", "H", Color(0.18, 0.55, 0.42)])
 	apps.append(["bitaksim", "BiTaksim", "Bi", Color(0.98, 0.78, 0.1)])   # v86 U5c
+	if SA.ENABLED:
+		apps.append(["martas", "Martaş", "Ma", Color(0.15, 0.68, 0.38)])   # v119 Ö5e scooter bul + rezerve et
 	_frame = PanelContainer.new()
 	var fsb: StyleBoxFlat = S.box(Color(0.03, 0.03, 0.04), 46, 12, Color(0.25, 0.26, 0.3), 3)
 	fsb.shadow_size = 18
@@ -193,6 +196,8 @@ func handle_key(k: int) -> void:
 					screen = String(apps[ai][0])
 					abisor_answer = ""
 					shop_msg = ""
+		"martas":
+			_martas_key(k, n)
 		"bitaksim":
 			_bitaksim_key(n)
 			if screen == "__kapat":
@@ -352,6 +357,8 @@ func _render() -> void:
 	match screen:
 		"home":
 			_render_home()
+		"martas":
+			_render_martas()
 		"bitaksim":
 			_render_bitaksim()
 		"harita":
@@ -621,3 +628,54 @@ func _skor_text() -> String:
 				t += "%s - %s\n" % [m[0], m[1]]
 		t += "\n"
 	return t
+
+
+# ---------- v119 Ö5e: Martaş (kiralık scooter) ----------
+const YON8: Array = ["doğu", "kuzeydoğu", "kuzey", "kuzeybatı", "batı", "güneybatı", "güney", "güneydoğu"]
+
+
+func _martas_key(k: int, n: int) -> void:
+	if k == KEY_0:
+		if not SA.rez.is_empty():
+			SA.unreserve()
+			if waypoint_name.begins_with("Martaş"):
+				waypoint = null
+				waypoint_name = ""
+			shop_msg = "Rezervasyon iptal edildi. Scooter rahatladı."
+		return
+	var free: Array = SA.nearest_free(player_pos, 6)
+	if n < 0 or n >= free.size():
+		return
+	var c: Dictionary = free[n][1]
+	SA.reserve(c)
+	waypoint = Vector2(c["p"])
+	waypoint_name = "Martaş scooter'ı (rezerve)" if int(c["brand"]) == 0 else "BinBen scooter'ı (rezerve)"
+	shop_msg = "%s %d dakika senin. Haritada ve minimapte yol çizildi; halka ve yazı başında." % [String(SA.BRAND[int(c["brand"])]), SA.REZ_MIN]
+	Sfx.play("tik", -6.0)
+
+
+func _render_martas() -> void:
+	_set_header("Martaş", _app("martas")[3])
+	_foot.text = "1-6 rezerve et + yol çiz  ·  0 iptal  ·  Geri Sil geri"
+	if shop_msg != "":
+		_content.add_child(S.wrap(S.label(shop_msg, 13, S.ACCENT, "SemiBold"), 300))
+	if not SA.rez.is_empty():
+		var rp2: Vector2 = SA.rez["p"]
+		var rl: String = "REZERVE: %s · %d m · %d dk kaldı (0: iptal)" % [String(SA.BRAND[int(SA.rez["brand"])]),
+			int(rp2.distance_to(player_pos) / 8.0), SA.rez_left()]
+		_content.add_child(S.wrap(S.label(rl, 14, Color(0.55, 0.95, 0.65), "Bold"), 300))
+	var free: Array = SA.nearest_free(player_pos, 6)
+	if free.is_empty():
+		_content.add_child(S.wrap(S.label("Çevrede kiralık scooter görünmüyor. Biraz yürü, uygulama \"Bölgeye scooter dağıtılıyor\" diyor.", 14, S.MUTED, "Medium"), 300))
+		return
+	for i in free.size():
+		var c: Dictionary = free[i][1]
+		var d: float = float(free[i][0])
+		var away: Vector2 = Vector2(c["p"]) - player_pos
+		var oi: int = int(round(fposmod(atan2(-away.y, away.x), TAU) / (TAU / 8.0))) % 8
+		var nm: String = String(SA.BRAND[int(c["brand"])])
+		if is_same(c, SA.rez):
+			nm += "  · REZERVE"
+		var sub: String = "Şarj %%%d  ·  %s yönünde  ·  açılış %d ₺, dk %d ₺" % [int(c["charge"]), String(YON8[oi]), SA.OPEN_FEE, SA.MIN_FEE]
+		_row(i + 1, nm, sub, "%d m" % int(d / 8.0), nm)
+	_content.add_child(S.wrap(S.label("İpucu: scooter'a binince W gaz, S fren; hızlıyken kaldırımda yayalara dikkat.", 12, S.MUTED, "Medium"), 300))

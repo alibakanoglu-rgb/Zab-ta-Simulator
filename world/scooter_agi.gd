@@ -47,6 +47,9 @@ const PAIR_LINES: Array = ["Kanka yokuşta in, it biraz!", "Abi kenara, frenimiz
 	"Tek kişilik mi? Biz tek kişiyiz zaten, kafa olarak.", "Ayağını çek kanka, tekerleğe değiyor!"]
 const GULL_LINES: Array = ["Martı scooter'ı kiralamış, süre işliyor.", "Gidondaki martı sana ters ters baktı ve uçtu."]
 
+const REZ_MIN: int = 5                       # v119 Ö5e: telefondan rezervasyon (oyun dakikası, ücretsiz)
+static var rez: Dictionary = {}               # v119: rezerve edilen scooter (parked içindeki sözlüğün kendisi)
+static var rez_until: int = 0
 static var parked: Array = []                # {p, yaw, brand, charge, st (0 dik, 1 yatık, 2 denizde), gull, fly, gone, mine, side, fixed}
 var main = null
 var ride: Dictionary = {}                    # {brand, charge, start, slot, stop}
@@ -81,6 +84,31 @@ func setup(m) -> void:
 
 func list() -> Array:
 	return parked
+
+
+# v119 Ö5e: telefon Martaş uygulaması — scooter REZ_MIN oyun dakikası tutulur (yeniden doğmaz, başkası almaz).
+static func reserve(c: Dictionary) -> void:
+	rez = c
+	rez_until = int(Game.day) * 1440 + int(Game.minute) + REZ_MIN
+
+
+# Örnek üzerinden okuma (world3d/scooter3d.gd: static üyeye örnekten erişmeden).
+func rez_dict() -> Dictionary:
+	return rez
+
+
+func rez_mins() -> int:
+	return rez_left()
+
+
+static func unreserve() -> void:
+	rez = {}
+
+
+static func rez_left() -> int:
+	if rez.is_empty():
+		return 0
+	return maxi(0, rez_until - (int(Game.day) * 1440 + int(Game.minute)))
 
 
 func riding() -> bool:
@@ -253,6 +281,7 @@ func _process(delta: float) -> void:
 		for c0 in parked:
 			c0["gone"] = true
 			c0["mine"] = false
+		rez = {}
 		_mine_i = -1
 		for pr in pairs:
 			pr["gone"] = true
@@ -268,7 +297,7 @@ func _process(delta: float) -> void:
 			_rr = (_rr + 1) % N
 			var c2: Dictionary = parked[_rr]
 			if bool(c2["gone"]) or Vector2(c2["p"]).distance_to(pp) > FAR_PX:
-				if not (ride.has("slot") and int(ride["slot"]) == _rr) and _rr != _mine_i:
+				if not (ride.has("slot") and int(ride["slot"]) == _rr) and _rr != _mine_i and not is_same(c2, rez):
 					if not _spawn(c2, pp, 14, 32):
 						c2["gone"] = true
 	_warn_t = maxf(0.0, _warn_t - delta)
@@ -298,6 +327,12 @@ func _process(delta: float) -> void:
 		if not busy and d < best_s and int(c["st"]) == 0 and float(c["charge"]) >= 5.0:
 			best_s = d
 			_seen_i = i
+	if not rez.is_empty():
+		if bool(rez["gone"]) or int(rez["st"]) != 0:
+			rez = {}
+		elif _now() >= rez_until:
+			rez = {}
+			main._on_toast("Martaş: \"Rezervasyon süreniz doldu. Scooter'ınız sizi bekledi, siz gelmediniz.\" Kırgın bir bildirim.")
 	if riding():
 		_update_ride(delta)
 	_update_mine(pp)
@@ -449,6 +484,8 @@ func _rent(i: int, kask: bool) -> void:
 	var c: Dictionary = parked[i]
 	if bool(c["gone"]) or int(c["st"]) != 0:
 		return
+	if is_same(c, rez):
+		rez = {}                                        # v119: rezerve ettiğin scooter'a bindin
 	if _mine_i >= 0:
 		parked[_mine_i]["mine"] = false
 		_mine_i = -1

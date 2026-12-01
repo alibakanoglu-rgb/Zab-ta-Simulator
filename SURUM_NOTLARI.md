@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v119 — 02.12.2026 (test bekliyor)
+- **Telefonda Martaş uygulaması (Ö5e):** P → yeşil "Ma" simgesi. Çevredeki en yakın 6 kiralık scooter listelenir: marka, şarj, uzaklık, yön (ör. "kuzeydoğu yönünde"), ücret. **1-6** ile birini seçince scooter **5 oyun dakikası rezerve** edilir ve hedef olarak işaretlenir: minimapte ve haritada yürüme yolu çizilir. **0** rezervasyonu iptal eder.
+- **Rezerve scooter kaybolmaz:** uzaklaşınca yeniden doğmaz, başkası almaz; başında "REZERVE · 120 m · 4 dk" yazısı ve yerde parlayan halka uzaktan görünür. Süre dolarsa kırgın bir bildirim gelir ("Scooter'ınız sizi bekledi, siz gelmediniz.").
+- Binince rezervasyon kendiliğinden kapanır.
+- **Kapatma:** uygulama scooter ağıyla birlikte (`world/scooter_agi.gd` `ENABLED`); yalnız rezervasyonu kapatmak için `REZ_MIN` değerini 0 yap (hemen düşer).
+- Riskler: düşük. Telefon ana ekranında bir uygulama daha var (sayfa çevirme 0 tuşu).
+
 ## v118 — 02.12.2026 (test bekliyor)
 - **Scooter'ı bulmak kolay (Ö5b):** 45 m içindeki en yakın kiralanabilir scooter'ın altında marka renginde **nabız gibi atan bir halka**, üstünde binaların arkasından da görünen "MARTAŞ · 23 m" yazısı var. Yanına (4,5 m) gelince yazı **"[F] KİRALA"** olur.
 - **Gerçek sürüş hissi (Ö5c):** scooter artık yürüyüşün hızlı hâli değil. W'ye basınca ~1,8 sn'de tam hıza (32 km/s) çıkar, bırakınca süzülerek yavaşlar; kameranın tersine (S) basınca **fren** yapar. Yön anında dönmez: hızlıyken geniş, yavaşken dar döner ve virajda **içe yatar**. Yokuş yukarı yavaşlar.
