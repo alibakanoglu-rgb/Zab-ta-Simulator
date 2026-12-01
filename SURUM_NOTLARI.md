@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v37 — 01.12.2026 (test bekliyor)
+- **Sokak mobilyası (H5):** kaldırımlar artık boş değil: taşan poşetli **çöp konteynerleri**, kenar mahallede **beton elektrik direkleri** (travers, izolatör, trafo kutusu, binalara sarkan abone kabloları), caddelerde **otobüs durakları** (cam arka, bank, gece yanan reklam panosu, sarı-lacivert tabela).
+- **Büfe** (gazete standı, gece yanan vitrin), **ATM köşkü** (banka renkli başlık, yanan ekran), **çay ocağı köşesi** (alçak masa, tabureler, demlik, ince belli bardaklar, mavi tüp).
+- Caddede turuncu-beyaz **delineatörler**, sokakta gri **yaya bariyeri**; park çizgili yerlerde dik, geniş sokaklarda kaldırıma paralel **park etmiş arabalar**, kaldırımda **motosikletler** (kimisinin arkasında kırmızı kurye kutusu).
+- **Sokak kedileri** (oturan ve güneşlenen), mama ve su kapları, arada bir tahta kedi evi; kulağında sarı belediye küpesiyle yatan **sokak köpekleri**. Sevgiyle.
+- Semt başına yoğunluk ve eşya ağırlıkları `data/sokak_esyasi.json`'da (ör. Beyoğlu'nda direk yok, kenar mahallede çok).
+- **Kapatma:** `world3d/street_furniture3d.gd` içindeki `const ENABLED: bool = true` → `false`.
+- Riskler: düşük-orta. Hepsi görsel (çarpışma yok; yayalar ve oyuncu içinden geçebilir). Küçükler 150 m'de kaybolur; parça başına üçgen sayısı artar, FPS'i F3 ile kontrol et.
+
 ## v36 — 01.12.2026 (test bekliyor)
 - **Refüj (H4b):** geniş caddelerin ortasında bordürlü refüj: çoğunda Türkiye usulü **siyah-sarı boyalı bordür**, kiminde granit; çim, şimşir çalıları, **alt yarısı kireç badanalı genç ağaçlar** ve iki şeridin üstüne kol uzatan **çift kollu aydınlatma direkleri** (gece yanar).
 - Refüj araçların izlediği yol çizgisinin tam ortasında: trafik içinden geçmez. Kavşakta, yaya geçidinde, tramvay/başka hatla çakışan yerde, keskin dönemeçte ve araçların geri döndüğü hat uçlarında kesilir.

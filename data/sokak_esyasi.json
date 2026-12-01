@@ -1,0 +1,11 @@
+{
+	"_aciklama": "v37 H5 sokak mobilyası: semt stili (tiles.png B kanalı) başına kaldırım şeridi doluluk oranı ve eşya ağırlıkları. yogunluk = bir karo kaldırımında eşya olma olasılığı; kedi_ek = ayrıca kedi (+mama kabı) olasılığı. Eşyalar: konteyner, direk (beton elektrik direği + kablolar), durak (yalnız caddede), bufe, atm, cay (çay ocağı köşesi), bariyer, arac (park etmiş araba), motor, kedi, kopek.",
+	"stiller": [
+		{"stil": 0, "ad": "tarihi yarımada", "yogunluk": 0.5, "kedi_ek": 0.22, "agirlik": {"konteyner": 3, "direk": 2, "durak": 1, "bufe": 2, "atm": 1, "cay": 3, "bariyer": 1, "arac": 3, "motor": 3, "kedi": 4, "kopek": 1}},
+		{"stil": 1, "ad": "Beyoğlu", "yogunluk": 0.55, "kedi_ek": 0.2, "agirlik": {"konteyner": 3, "direk": 0, "durak": 1, "bufe": 3, "atm": 3, "cay": 2, "bariyer": 2, "arac": 2, "motor": 4, "kedi": 4, "kopek": 1}},
+		{"stil": 2, "ad": "Kadıköy", "yogunluk": 0.5, "kedi_ek": 0.25, "agirlik": {"konteyner": 3, "direk": 1, "durak": 2, "bufe": 2, "atm": 2, "cay": 2, "bariyer": 1, "arac": 4, "motor": 3, "kedi": 5, "kopek": 2}},
+		{"stil": 3, "ad": "kenar mahalle", "yogunluk": 0.5, "kedi_ek": 0.15, "agirlik": {"konteyner": 4, "direk": 5, "durak": 1, "bufe": 2, "atm": 0, "cay": 3, "bariyer": 0, "arac": 4, "motor": 2, "kedi": 3, "kopek": 3}},
+		{"stil": 4, "ad": "Ege kasabası", "yogunluk": 0.35, "kedi_ek": 0.2, "agirlik": {"konteyner": 2, "direk": 2, "durak": 1, "bufe": 2, "atm": 1, "cay": 2, "bariyer": 0, "arac": 3, "motor": 4, "kedi": 5, "kopek": 2}},
+		{"stil": 5, "ad": "güney apartmanları", "yogunluk": 0.45, "kedi_ek": 0.12, "agirlik": {"konteyner": 3, "direk": 3, "durak": 2, "bufe": 2, "atm": 2, "cay": 2, "bariyer": 1, "arac": 5, "motor": 3, "kedi": 3, "kopek": 2}}
+	]
+}

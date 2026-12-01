@@ -56,6 +56,8 @@ var _outer: MeshInstance3D
 const FLife = preload("res://world3d/facade_life3d.gd")   # v32 cephe hayatı (gece kepenk)
 const Bld = preload("res://world3d/buildings3d.gd")   # v31 tipolojili binalar (Bld.ENABLED ile kapanır)
 var _bld = null
+const SF = preload("res://world3d/street_furniture3d.gd")   # v37 sokak mobilyası (SF.ENABLED)
+var _sf = null
 const MD = preload("res://world3d/medians3d.gd")       # v36 refüj + kaldırım rampaları (MD.ENABLED)
 const SG = preload("res://world3d/street_ground3d.gd")    # v34 sokak zemini (SG.ENABLED ile kapanır)
 var _sg = null
@@ -64,6 +66,7 @@ var _sg = null
 func _init() -> void:
 	_bld = Bld.new(self, FACADE, PAL)
 	_sg = SG.new(self)
+	_sf = SF.new(self)
 
 
 func _ready() -> void:
@@ -390,6 +393,8 @@ func _build_chunk(k: Vector2i) -> void:
 							_sg.curb(sd, sx0, sz0, sx1, sz1, s)
 						if MD.ENABLED:
 							MD.ramps(self, sd, tx, ty, s, sx0, sz0, sx1, sz1)
+						if SF.ENABLED:
+							_sf.strip(st, sd, tx, ty, t, s, sty)
 						if (tx * 7 + ty * 3) % 4 == 0:
 							_lamp(st, sx0, sz0, sx1, sz1, s)
 			if (t == STREET or t == ROAD) and SG.ENABLED:

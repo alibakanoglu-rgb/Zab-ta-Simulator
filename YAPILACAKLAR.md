@@ -14,7 +14,7 @@ _(boş)_
 ### FAZ 1 — HARİTA (öncelik)
 **H1c. Parsel ince ayarı (v35 sonrası):** taş apartman köşe pahına köşegen korniş; 3 karoluk parseller (geniş apartman); köşe pahında zemin kat köşe dükkânı kapısı.
 **H4c. Refüj çarpışması:** v36 refüjü yalnız görsel; oyuncunun aracı ve yürürken refüj/ağaç/direk engel olsun (`Game.set_blockers` benzeri ince şerit engeli ya da araç fiziğinde refüj çizgisine yakınlık kontrolü).
-**H5. Sokak mobilyası:** elektrik direği + kablo, çöp konteyneri (taşan poşet), otobüs durağı (reklam panolu), büfe, ATM, çay ocağı, demir bariyer/delineatör, park halindeki araç ve motosikletler, sokak kedisi/köpeği (sevgiyle), mama kabı. Veri güdümlü: `data/sokak_esyasi.json` yoğunluk tablosu (semt başına).
+**H5b. Sokak mobilyası etkileşimi:** v37 eşyaları yalnız görsel. Konteyner/büfe/durak/park araba için 2D engel (`Game.set_blockers`), kediye yaklaşınca E ile "sev" (miyav, küçük moral), durakta otobüs bekleyen yayalar; konteyner etrafına işgal/çöp denetimi görevi bağlanabilir.
 **H6. Arazi ve yokuşlar:** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel.
 **H7. Su ve kıyı:** Boğaz/Haliç suyu shader (dalga, güneş yansıması, gece ışık yansıması), rıhtım kenarı taş + baba + halat, iskeleye bağlı tekneler, martılar.
 **H8. Atmosfer ve ışık:** WorldEnvironment ayarı (ton eşleme ACES, SSAO, glow), gün doğumu/batımı renk geçişi, gecede vitrin ve pencere ışık çeşitliliği, sokak lambası ışık havuzları; ayarlar menüsüne "grafik kalitesi" (Düşük/Orta/Yüksek).
@@ -43,6 +43,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v37: H5 sokak mobilyası (`world3d/street_furniture3d.gd` + `data/sokak_esyasi.json`: konteyner, beton direk + kablo, durak, büfe, ATM, çay ocağı, bariyer, park araba/motor, kedi, köpek, mama kabı).
 - v36: H4b refüj ve rampalar (`world3d/medians3d.gd`: yol çizgisi ortasında siyah-sarı/granit bordürlü refüj, kireçli ağaç, çift kollu direk, şimşir; kaldırım ucu rampası + sarı kabartmalı yüzey, köşede kaldırım dönüşü).
 - v35: H1b bina parselleri (`world3d/parcels3d.gd`: 2 karoluk parsel birleştirme + mahyalı kırma çatı, köşe pahı + üçgen köşe balkonu, kalkan duvarına boyalı parodi reklam `data/duvar_reklamlari.json`).
 - v1–v8: 3D şehir, Inter font + yeni arayüz, akıllı telefon, bildirim kartları, başlangıç noktası düzeltmesi, simge yapılar, semt cepheleri, Hunyuan zabıta modeli + iskeletsiz yürüme, prosedürel yayalar ve araçlar, sokak lambaları, yol şeritleri, işgal eşyaları, dönen minimap, trafik sırası, korna, kaldırımda yürüyen yayalar.
