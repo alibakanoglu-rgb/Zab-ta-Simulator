@@ -159,6 +159,43 @@ B[-25:, :] = 0
 B[:, :25] = 0
 B[:, -25:] = 0
 
+# 7) seyir terasları (v58): suya bakan yüksek yaya noktaları → <bölge>/seyir.json
+semt = json.load(open('data/semtler.json')).get(REGION, {})
+def semt_ad(x, y):
+	for k, v in semt.items():
+		r = v.get('rect')
+		if r and r[0] <= x < r[2] and r[1] <= y < r[3]:
+			return v.get('ad', k)
+	return ''
+dw, (iy, ix) = ndimage.distance_transform_edt(T != WATER, return_indices=True)
+cand = np.isin(T, [STREET, PLAZA, PARK]) & ~road_near & (dw <= 70) & (dw >= 8) & (B == 0)
+cand[:30, :] = False
+cand[-30:, :] = False
+cand[:, :30] = False
+cand[:, -30:] = False
+cand &= h >= max(6.0, 0.4 * float(h.max()))
+in_semt = np.zeros((H, W), bool)
+for v in semt.values():
+	r = v.get('rect')
+	if r:
+		in_semt[r[1]:r[3], r[0]:r[2]] = True
+score = np.where(cand, h - 0.2 * dw + np.where(in_semt, 10.0, 0.0), -1e9)
+picks = []
+order = np.argsort(score, axis=None)[::-1]
+for flat in order[:20000]:
+	y0, x0 = divmod(int(flat), W)
+	if score[y0, x0] < -1e8 or len(picks) >= 7:
+		break
+	if any((x0 - px) ** 2 + (y0 - py) ** 2 < 70 ** 2 for (px, py, _, _) in picks):
+		continue
+	dx = float(ix[y0, x0] - x0)
+	dy = float(iy[y0, x0] - y0)
+	n = max(1e-6, (dx * dx + dy * dy) ** 0.5)
+	picks.append((x0, y0, round(dx / n, 3), round(dy / n, 3)))
+seyir = [{'x': int(px), 'y': int(py), 'dir': [fx, fy], 'h': round(float(h[py, px]), 1), 'semt': semt_ad(px, py)} for (px, py, fx, fy) in picks]
+json.dump(seyir, open(RDIR + '/seyir.json', 'w'), ensure_ascii=False, indent=1)
+print('seyir terası', len(seyir), [s_['semt'] for s_ in seyir])
+
 cm = np.clip(np.round(h * 100.0), 0, 65535).astype(np.int32)
 out = np.zeros((H, W, 3), np.uint8)
 out[:, :, 0] = (cm >> 8).astype(np.uint8)

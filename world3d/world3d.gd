@@ -161,6 +161,9 @@ func setup(m) -> void:
 	var night_det = preload("res://world3d/night_detail3d.gd").new()   # v46 H8b vitrin ışığı, neon titremesi, simge aydınlatma (ENABLED)
 	add_child(night_det)
 	night_det.setup(self)
+	seyir3d = preload("res://world3d/seyir3d.gd").new()   # v58 H6c tepelerde seyir terasları (seyir3d.gd ENABLED)
+	add_child(seyir3d)
+	seyir3d.setup(self)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()
@@ -481,6 +484,8 @@ func region_changed() -> void:
 		shop_signs.reset()
 	if pazar3d != null:
 		pazar3d.reset()
+	if seyir3d != null:
+		seyir3d.rebuild()
 
 
 # ---------- her kare ----------
@@ -611,6 +616,7 @@ func _update_camera(delta: float) -> void:
 
 
 var _cam_snap: bool = false
+var seyir3d = null                    # v58 seyir terasları
 
 
 # Kaput üstü kamera: aracın ön camının biraz üstünden, aracın baktığı yöne.

@@ -12,7 +12,7 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### FAZ 1 — HARİTA (öncelik)
-**H6c. Yokuş ince ayarı (v56 test edilince):** eğimli parselde bina tabanına taş istinat kaidesi (yokuş aşağı tarafta 0.5-2 m kaide, kat sıraları yatay kalsın diye shader'a bina başına sabit taban yüksekliği); yokuş yukarı yürürken/sürerken hafif yavaşlama (2D hız çarpanı `TR.at_px` farkıyla); tepeden Boğaz manzarası noktaları (bank + dürbün, "manzara" anı). v56'da görülen gömülme/havada kalma hatalarını düzelt. Antalya falezi için dik kaya duvarı (kıyı karosunda yüksek taş yüz; şu an %11 iniş).
+**H6c. Yokuş ince ayarı (v56 test edilince):** eğimli parselde bina tabanına taş istinat kaidesi (yokuş aşağı tarafta 0.5-2 m kaide, kat sıraları yatay kalsın diye shader'a bina başına sabit taban yüksekliği); yokuş yukarı yürürken/sürerken hafif yavaşlama (2D hız çarpanı `TR.at_px` farkıyla); v56'da görülen gömülme/havada kalma hatalarını düzelt. Antalya falezi için dik kaya duvarı (kıyı karosunda yüksek taş yüz; şu an %11 iniş).
 
 ### FAZ 2 — ULAŞIM (harita bitince)
 **U1b. T1 durak yerleri:** Karaköy, Sirkeci, Sultanahmet, Aksaray, Çapa T1 durak mekânları `ray1` güzergâhından 250-360 m uzak (v55 peronu rayın en yakın noktasına kurar). Durak mekânlarının x,y'sini raya taşı ya da `data/routes.json` ray1 noktalarını düzelt; sonra `tools/tilegen.py` (deterministik). Ayrıca tramvay içi görünüm (oturan yolcular, tutunma direkleri) ve kapı açılma animasyonu.
@@ -35,6 +35,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v58: H6c seyir terasları (`world3d/seyir3d.gd`; yerler `tools/arazi_uret.py` → `<bölge>/seyir.json`; yaklaşınca manzara anı).
 - v57: H6d Bodrum, Antalya, Adana yükseklik haritaları (`tools/arazi_uret.py <bölge>`; kenar 25 karoda merdiven yok).
 - v56: H6b arazi ve yokuşlar (`world3d/terrain3d.gd` + `data/height.png` ← `tools/arazi_uret.py`; city.gdshader köşe yükseltme, `p3()` ve katman katman `TR.at`, araç yunuslama, merdivenli yaya sokakları, simge terasları, kıyı/iskele/köprü 0 m).
 - v55: U1 binilebilir T1 (`world/tramvay.gd`: ray1 duraklara izdüşüm, `vehicles.gd` "hold" ile 7 sn durak bekleme, peronda E ile bekle-bin, yolculukta oyuncu gizli + kamera tramvayda, durakta E ile in; 3D peron + turnike + tabela; main `_open_transit` menü satırı).

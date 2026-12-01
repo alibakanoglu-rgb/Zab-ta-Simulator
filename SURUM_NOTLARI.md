@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v58 — 01.12.2026 (test bekliyor)
+- **Seyir terasları (H6c'nin ilk parçası):** tepelerde, denize bakan yaya noktalarında küçük teraslar: taş zemin, denize bakan demir korkuluk, iki ahşap bank, **jetonlu dürbün** ve "Seyir Terası · semt adı" tabelası.
+- İstanbul'da 7 tane (Tarlabaşı sırtı, Taksim, İstiklal-Tünel, Süleymaniye, Yamaçtepe, Üsküdar...), Bodrum ve Antalya'da 7'şer, Adana'da 2 (Tepebağ höyüğü, baraj kıyısı). Yerler yükseklik haritasından otomatik seçilir (yüksek + suya 50-420 m + araç yolu değil).
+- Terasa yürüyünce kısa bir **manzara anı** çıkar ("Dürbüne jeton attın. Karşı apartmanın balkonundan bir teyze de sana bakıyor."); aynı terasta 3 dakikada bir.
+- **Kapatma:** `world3d/seyir3d.gd` → `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Teras 6x4 m; dar sokakta yan binanın duvarına biraz girebilir.
+
 ## v57 — 01.12.2026 (test bekliyor)
 - **Diğer şehirlerin arazisi (H6d):** v56'daki tepeler artık Bodrum, Antalya ve Adana'da da var.
   - **Bodrum:** beyaz evler koylardan yamaca amfi tiyatro gibi tırmanıyor (arka tepeler ~45 m); Yel Değirmenleri sırtı Gümbet ile Bodrum koyunu ayırıyor; kale burnu ve çarşı alçakta, plajlar deniz seviyesinde. Dar yokuşlarda merdivenli sokaklar.
