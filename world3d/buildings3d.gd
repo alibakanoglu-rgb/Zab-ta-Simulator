@@ -253,7 +253,7 @@ func build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 		ax = an.x
 		ay = an.y
 		_pdir = _pc.partner_dir(tx, ty)
-	_part = ax != tx or ay != ty
+	_part = (not _pc.door_tile(tx, ty)) if PC.ENABLED else false     # v40: üçlü parselde giriş ortada
 	_ah = city._hash(ax + 5, ay + 9)
 	rng.seed = ax * 92821 + ay * 68917 + 7
 	var k: int = kind_of(tx, ty)
@@ -450,6 +450,9 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			_fl.side(sd, s, APT, gh, fh, n, wt, sty, nz.x, nz.y, entrance, 0.0)
 			entrance = false
 	_pc.corner_balconies(sd, gh, fh, n, slab)
+	_pc.corner_shop(st, sd, gh, wall, _wa(GLASS_PAL[0], A_GLASS))
+	if not hip:
+		_pc.diag_band(sd, h - 0.1, h + 0.06, 0.12, trim, _dk(trim, 0.85), true)
 	if hip:
 		var tcol: Color = _wa(TILE_PAL[int(_ah * 3.0) % 3], A_TILE)
 		if _pdir > 0:
@@ -569,6 +572,9 @@ func _stone(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 				_fb(sd, s, cu - 0.55, cu + 0.55, 0.0, 0.38, wb - 0.14, wb, slab, _dk(slab, 0.85), true)
 				_rail(sd, s, cu - 0.5, cu + 0.5, 0.36, wb, wb + 0.85)
 	_pc.corner_balconies(sd, gh, fh, n, slab)
+	_pc.corner_shop(st, sd, gh, wall, _wa(GLASS_PAL[0], A_GLASS))
+	_pc.diag_band(st, h - 0.75, h - 0.42, 0.55, light, _dk(light, 0.88), true)      # v40: köşegen korniş
+	_pc.diag_band(sd, h - 0.98, h - 0.75, 0.28, _dk(light, 0.95), _dk(light, 0.8), true)
 	_pc.top(st, h - 0.3, roof)
 	_parapet_back(st, street, h, wall)
 	# bacalar (Beyoğlu çatıları)

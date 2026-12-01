@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v40 — 01.12.2026 (test bekliyor)
+- **Geniş apartmanlar (H1c):** sokak cephesinde bazen **üç karoluk (18 m) apartman**: tek renk, tek kat sayısı, balkonlar bir uçtan öbür uca, apartman kapısı ortada; kiremit çatılıysa mahya üç karo boyunca uzanır. Diğerleri v35'teki gibi 2 karoluk ya da tek.
+- **Köşe dükkânı:** pahlı köşeli binalarda artık zemin kat da pahlı: köşede bir **taşıyıcı sütun**, köşegen yüzde **cam kapı** (gece içi ışık yanar), önünde mermer basamak; taş binalarda kapı üstünde renkli tabela zemini. Tenteler ve apartman kapısı köşenin önünü kapatmıyor.
+- **Taş apartman köşe kornişi:** Beyoğlu taş binalarının büyük kornişi artık köşegen yüzde de devam ediyor (yanlardakiyle gönye birleşiyor); apartmanlarda çatı silmesi de köşeden dönüyor.
+- Düzeltme: pahlı köşede havada asılı duran yağmur borusu ve cephe kablosu artık köşeye taşmıyor.
+- **Kapatma:** `world3d/parcels3d.gd` → `const WIDE_P: float = 0.35` → `0.0` yalnız geniş parselleri kapatır; `const CORNER_SHOP: bool = true` → `false` köşe dükkânını kapatır (v39 görünümü); `ENABLED = false` tüm parsel sistemini kapatır.
+- Riskler: düşük. Çarpışma değişmedi (2D karo kare); köşe dükkânının girintisine yürünemez, köşe sütunu çarpışma köşesinde durur.
+
 ## v39 — 01.12.2026 (test bekliyor)
 - **Atmosfer (H8):** sinematik ton eşleme (ACES), biraz daha canlı renkler; sabah güneşi pembe-turuncu, akşamüstü **altın saat** (güneş, gök ufku ve sis ısınır).
 - **Gece sokak lambaları gerçekten aydınlatıyor:** oyuncuya en yakın lambaların altında kaldırımda sarı **ışık havuzları** (Orta: 8, Yüksek: 16 lamba).

@@ -12,7 +12,6 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### FAZ 1 — HARİTA (öncelik)
-**H1c. Parsel ince ayarı (v35 sonrası):** taş apartman köşe pahına köşegen korniş; 3 karoluk parseller (geniş apartman); köşe pahında zemin kat köşe dükkânı kapısı.
 **H4c. Refüj çarpışması:** v36 refüjü yalnız görsel; oyuncunun aracı ve yürürken refüj/ağaç/direk engel olsun (`Game.set_blockers` benzeri ince şerit engeli ya da araç fiziğinde refüj çizgisine yakınlık kontrolü).
 **H5b. Sokak mobilyası etkileşimi:** v37 eşyaları yalnız görsel. Konteyner/büfe/durak/park araba için 2D engel (`Game.set_blockers`), kediye yaklaşınca E ile "sev" (miyav, küçük moral), durakta otobüs bekleyen yayalar; konteyner etrafına işgal/çöp denetimi görevi bağlanabilir.
 **H6. Arazi ve yokuşlar:** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel.
@@ -43,6 +42,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v40: H1c parsel ince ayarı (`parcels3d.gd`: 3 karoluk geniş apartman + ortada giriş, köşe dükkânı sütun + cam kapı, taş binada köşegen korniş; köşede boru/kablo/tente düzeltmesi).
 - v39: H8 atmosfer ve ışık (`world3d/atmosphere3d.gd`: ACES + renk düzeltme, sabah/akşam altın saat, gece en yakın lambalara OmniLight havuzu, Esc → G grafik kalitesi Düşük/Orta/Yüksek: glow, SSAO, FXAA/MSAA, gölge mesafesi).
 - v38: H7 su ve kıyı (`world3d/water3d.gd` + `water.gdshader` + `gull.gdshader`: dalgalı deniz, kıyı köpüğü, gece yansıması, granit rıhtım + baba + usturmaça + halat, sallanan balıkçı tekneleri, martılar).
 - v37: H5 sokak mobilyası (`world3d/street_furniture3d.gd` + `data/sokak_esyasi.json`: konteyner, beton direk + kablo, durak, büfe, ATM, çay ocağı, bariyer, park araba/motor, kedi, köpek, mama kabı).

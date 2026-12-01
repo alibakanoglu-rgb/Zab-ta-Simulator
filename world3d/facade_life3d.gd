@@ -73,11 +73,12 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 	# yağmur borusu ve cephe boyunca telefon kablosu
 	if dd < 0.01 and rng.randf() < 0.5:
 		var pu: float = 0.08 if rng.randf() < 0.5 else 5.8
-		b._fb(sd, s, pu, pu + 0.11, 0.0, 0.11, 0.0, h - 0.1, grey, grey, false)
+		if pu > b._pc.lo(s) and pu < b._pc.hi(s):            # v40: pahlı köşede boru havada kalmasın
+			b._fb(sd, s, pu, pu + 0.11, 0.0, 0.11, 0.0, h - 0.1, grey, grey, false)
 	if rng.randf() < 0.65:
 		var cy: float = gh + 0.3 + rng.randf() * 0.4
-		var a0: Vector3 = b._p(s, 0.0, dd + 0.06, cy)
-		var a1: Vector3 = b._p(s, 6.0, dd + 0.06, cy - 0.05)
+		var a0: Vector3 = b._p(s, b._pc.lo(s), dd + 0.06, cy)
+		var a1: Vector3 = b._p(s, b._pc.hi(s), dd + 0.06, cy - 0.05)
 		_line(sd, a0, a1, 0.03, CABLE)
 	# pencere başına: klima dış ünitesi ya da çiçeklik
 	var m: float = 2.0 if (k == 2 or k == 3) else 1.5
@@ -105,6 +106,8 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 		for j in 2:
 			if entrance and j == 1:
 				continue
+			if (j == 0 and b._pc.lo(s) > 0.0) or (j == 1 and b._pc.hi(s) < 6.0):
+				continue                                    # v40: köşe dükkânının önü açık kalır
 			if rng.randf() < 0.5:
 				var u0: float = 0.25 + 3.0 * float(j)
 				var ac: Color = AWNING[rng.randi() % AWNING.size()]
@@ -114,15 +117,16 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 				b._fq(sd, s, u0, u0 + 2.5, 1.3, low - 0.25, low, b._dk(ac, 0.8))
 	# apartman girişi: kapı, saçak, lamba, kapı numarası, zil paneli
 	if entrance:
+		var eo: float = -2.6 if b._pc.hi(s) < 6.0 else 0.0          # v40: köşe dükkânı sağdaysa giriş sola kayar
 		var door: Color = Color(0.32, 0.22, 0.15) if rng.randf() < 0.5 else Color(0.55, 0.57, 0.6)
-		b._fq(sd, s, 3.4, 4.5, 0.03, 0.0, 2.3, Color(0.85, 0.84, 0.8))
-		b._fq(sd, s, 3.5, 4.4, 0.05, 0.0, 2.2, door)
-		b._fq(sd, s, 3.6, 4.3, 0.06, 1.2, 2.05, Color(0.2, 0.26, 0.3))
-		b._fb(sd, s, 3.2, 4.7, 0.0, 0.7, 2.45, 2.57, Color(0.8, 0.8, 0.78), Color(0.7, 0.7, 0.68), true)
-		b._fb(sd, s, 3.9, 4.0, 0.0, 0.14, 2.3, 2.42, Color(1.0, 0.9, 0.6, 0.9), Color(1.0, 0.9, 0.6, 0.9), true)
-		b._fq(sd, s, 4.62, 4.92, 0.03, 2.1, 2.3, Color(0.95, 0.95, 0.95))
-		b._fq(sd, s, 4.64, 4.9, 0.04, 2.12, 2.28, Color(0.1, 0.25, 0.6))
-		b._fq(sd, s, 4.65, 4.83, 0.03, 1.2, 1.5, Color(0.75, 0.75, 0.73))
+		b._fq(sd, s, eo + 3.4, eo + 4.5, 0.03, 0.0, 2.3, Color(0.85, 0.84, 0.8))
+		b._fq(sd, s, eo + 3.5, eo + 4.4, 0.05, 0.0, 2.2, door)
+		b._fq(sd, s, eo + 3.6, eo + 4.3, 0.06, 1.2, 2.05, Color(0.2, 0.26, 0.3))
+		b._fb(sd, s, eo + 3.2, eo + 4.7, 0.0, 0.7, 2.45, 2.57, Color(0.8, 0.8, 0.78), Color(0.7, 0.7, 0.68), true)
+		b._fb(sd, s, eo + 3.9, eo + 4.0, 0.0, 0.14, 2.3, 2.42, Color(1.0, 0.9, 0.6, 0.9), Color(1.0, 0.9, 0.6, 0.9), true)
+		b._fq(sd, s, eo + 4.62, eo + 4.92, 0.03, 2.1, 2.3, Color(0.95, 0.95, 0.95))
+		b._fq(sd, s, eo + 4.64, eo + 4.9, 0.04, 2.12, 2.28, Color(0.1, 0.25, 0.6))
+		b._fq(sd, s, eo + 4.65, eo + 4.83, 0.03, 1.2, 1.5, Color(0.75, 0.75, 0.73))
 	# sokağın karşısına: elektrik kablosu / çamaşır ipi (yalnız doğu ve güney cepheden, çift çizilmesin)
 	if s == 1 or s == 3:
 		_across(sd, s, gh, fh, n, h, sty, dd)
