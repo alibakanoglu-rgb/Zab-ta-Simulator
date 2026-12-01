@@ -64,6 +64,7 @@ const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c sabit bina taban�
 const TA = preload("res://world3d/tas_apartman3d.gd")  # v98 Ö3 Beyoğlu taş apartmanı balkonları, köşe kuşağı (TA.ENABLED)
 const YP = preload("res://world3d/yipranma3d.gd")    # v99 Ö3 Tarlabaşı yıpranması (YP.ENABLED)
 const MO = preload("res://world3d/moda3d.gd")        # v100 Ö3 Kadıköy/Moda apartmanı (MO.ENABLED)
+const KB = preload("res://world3d/kapali_balkon3d.gd")  # v101 Ö3 Beşiktaş kapalı cam balkon (KB.ENABLED)
 const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
@@ -73,6 +74,7 @@ var _x0: float = 0.0           # işlenen karonun köşesi
 var _z0: float = 0.0
 var _kb: float = 0.0           # v60: bu karonun sabit taban yüksekliği (kaide3d)
 var _moda: bool = false        # v100: Moda apartmanı (moda3d; yatay pencere, orta balkon, kafe)
+var _kp: float = 0.25          # v101: kapalı balkon olasılığı (kapali_balkon3d)
 var _worn: bool = false        # v99: yıpranmış cephe (yipranma3d; facade_life çamaşır sıklığı)
 
 
@@ -315,6 +317,7 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 				wall = pal[(g / 5 + ax + ay * 3) % pal.size()]
 	wall = _wa(wall * (0.95 + 0.08 * city._hash(ax, ay)), wa)
 	_worn = YP.is_worn(self, k, ax, ay)
+	_kp = KB.closed_p(ax, ay)
 	_moda = (not _worn) and MO.is_moda(self, k, ax, ay)
 	if _moda:
 		wall = MO.wall(self, ax, ay)
@@ -478,9 +481,12 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			cu1 = u1
 			for i in n:
 				var yb: float = gh + float(i) * fh
-				if rng.randf() < (0.0 if _moda else 0.25):
+				if rng.randf() < (0.0 if _moda else _kp):
 					# kapalı balkon (camekân): pencereli kutu
-					_fb(st, s, u0, u1, 0.0, 1.0, yb, yb + fh - 0.05, slab, wall, true)
+					if KB.ENABLED:
+						KB.draw(self, st, sd, s, u0, u1, yb, fh, wall, slab)
+					else:
+						_fb(st, s, u0, u1, 0.0, 1.0, yb, yb + fh - 0.05, slab, wall, true)
 				else:
 					_fb(st, s, u0, u1, 0.0, 1.05, yb, yb + 0.15, slab, _dk(slab, 0.9), true)
 					_rail(sd, s, u0 + 0.05, u1 - 0.05, 1.0, yb + 0.15, yb + 1.1)

@@ -806,6 +806,7 @@
    "plaza": 0.06,
    "palet": "sicak",
    "tabela": 1.5,
+   "kapali_balkon": 0.6,
    "not": "Çarşı, öğrenci, yoğun apartman",
    "ad": "Beşiktaş",
    "rect": [
@@ -898,6 +899,7 @@
    "palet": "krem",
    "tabela": 1.3,
    "moda_cephe": 0.55,
+   "kapali_balkon": 0.45,
    "not": "Cadde boyu yüksek apartman/site",
    "ad": "Bahariye-Caddebostan",
    "rect": [

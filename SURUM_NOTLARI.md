@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v101 — 01.12.2026 (test bekliyor)
+- **Kapalı cam balkonlar (Ö3, Beşiktaş referansı):** "camekânla kapatılmış" balkonlar artık duvar renkli kutu değil — alt yarısı sıvalı parapet, üstü boydan koyu cam, beyaz PVC kayıtlar (dikey bölmeler + vasistas hizasında yatay kayıt), üstte sıvalı kuşak; camların ardında tül perde, yarıya inmiş storlar, arada açık bir kanat.
+- **Beşiktaş'ta çok, Bahariye'de sık:** Beşiktaş'ta balkonların %60'ı, Bahariye-Caddebostan'da %45'i kapatılmış; diğer semtlerde eskisi gibi %25. Oran `data/semtler.json` içindeki `"kapali_balkon"` alanından.
+- **Kapatma:** `world3d/kapali_balkon3d.gd` `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Kapalı balkon gece içeriden ışık yakmaz; perdeler gündüz de aynı görünür.
+
 ## v100 — 01.12.2026 (test bekliyor)
 - **Kadıköy/Moda apartmanları (Ö3, referans görsellerden):** Moda, Fenerbahçe, Bahariye, Kadıköy Çarşı ve Yeldeğirmeni'nde apartmanların bir kısmı artık 1950-70 Moda apartmanı: pastel düz sıva (hardal, krem, açık mavi, bej, adaçayı, gül kurusu).
 - **Yatay geniş pencereler:** 3 m'lik, üç bölmeli beyaz doğramalı pencereler; her pencerenin üstünde beyaz dış sarmal panjur kutusu, panjurların bir kısmı yarıya ya da sonuna kadar inik.
