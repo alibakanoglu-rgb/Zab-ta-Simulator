@@ -43,6 +43,7 @@ var dolmus = preload("res://world/dolmus.gd").new()   # v65 U4a dolmuşa el kald
 var otobus = preload("res://world/otobus_hatti.gd").new()   # v67 U4 cadde durakları, binilebilir otobüs (ENABLED)
 var metrobus = preload("res://world/metrobus.gd").new()   # v80 U4b metrobüs koridoru, üst geçitli istasyonlar (ENABLED)
 var kuruyemis = preload("res://world/kuruyemis.gd").new()   # v82 U3m-c Yemiş kuruyemişçileri E menüsü (ENABLED)
+var acil_arac = preload("res://world/acil_arac.gd").new()   # v85 U6b ambulans/itfaiye sireni ve yol verme (ENABLED)
 var taksi = preload("res://world/taksi.gd").new()   # v69 U5 BiTaksim: telefondan taksi (ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
@@ -163,6 +164,8 @@ func _build_world() -> void:
 	metrobus.setup(self)
 	add_child(kuruyemis)
 	kuruyemis.setup(self)
+	add_child(acil_arac)
+	acil_arac.setup(self)
 	add_child(taksi)
 	taksi.setup(self)
 	phone.taxi_cb = taksi.call_taxi

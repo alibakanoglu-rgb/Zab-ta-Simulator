@@ -47,6 +47,8 @@ static func pick(v: Dictionary, h: int) -> Array:
 	if not v.has("ac_sp"):
 		v["ac_sp"] = true                                   # hız çarpanı bir kez (pick sık çağrılır)
 		v["speed"] = float(v["speed"]) * float(SPEED[k])
+		if k == "ambulans" or k == "itfaiye":
+			v["acil"] = true                                # v85: world/acil_arac.gd yol verme + siren
 	return [k, c]
 
 

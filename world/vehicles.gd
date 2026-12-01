@@ -29,6 +29,7 @@ const ARABA_VAPUR_SRC := Rect2(124, 48, 57, 150)   # v68: araba vapuru (2D'de va
 const METROBUS_SRC := Rect2(28, 48, 29, 98)         # v80 U4b: körüklü metrobüs (2D'de otobüs gibi, 3D'de VM.metrobus)
 const KERB_PULL: float = 1.7                       # v82: kaldırıma yanaşma (PULL_PX katı, ≈2.5 m)
 const MB_CAR_LANES: Array = [75.0, 103.0]           # v80: D-100 koridorunda bariyer dışındaki iki araç şeridi (px, eksenden)
+const AA = preload("res://world/acil_arac.gd")      # v85 U6b ambulans/itfaiyeye yol verme (ENABLED)
 const KORNA := ["DIIIT!", "Çeksene abi!", "Yol ver kardeşim!", "Zabıta bile olsan çekil!", "BİİİP!"]
 
 
@@ -119,12 +120,17 @@ func _process(delta: float) -> void:
 		if not by_path.has(key):
 			by_path[key] = []
 		(by_path[key] as Array).append(v0)
+	var acil: Array = []
+	for v1 in vehicles:
+		if bool(v1.get("acil", false)):
+			acil.append(v1)
 	for v in vehicles:
 		var p: Dictionary = paths[int(v["path"])]
 		var smp = _sample(p, float(v["s"]))
 		var pos: Vector2 = smp[0]
 		var sd: Vector2 = smp[1]
 		var dir: Vector2 = sd * float(v["dir"])
+		var is_acil: bool = bool(v.get("acil", false))
 		v["honk_cd"] = maxf(0.0, float(v["honk_cd"]) - delta)
 		# önünde oyuncu var mı (sadece kara araçları durur)
 		var blocked = false
@@ -157,8 +163,14 @@ func _process(delta: float) -> void:
 				blocked = true                 # siren: öndeki araç sağa çekilip durur
 				if String(p["kind"]) != "tram":
 					pull_to = 1.0
+		var yl: Array = AA.yield_for(v, String(p["kind"]), acil) if not mbk else []
+		if not yl.is_empty():
+			if bool(yl[0]):
+				blocked = true                 # v85: arkadan gelen ambulansa/itfaiyeye yol ver
+			if float(yl[1]) > pull_to or is_acil:
+				pull_to = float(yl[1])
 		v["pull"] = move_toward(float(v.get("pull", 0.0)), pull_to, delta * 1.2)
-		if not blocked and lights != null and String(p["kind"]) != "vapur" and not mbk and lights.must_stop(pos, dir):
+		if not blocked and lights != null and String(p["kind"]) != "vapur" and not mbk and not is_acil and lights.must_stop(pos, dir):
 			blocked = true                     # kırmızı/sarı ışık
 		if not blocked and crossings != null and String(p["kind"]) != "vapur" and not mbk and crossings.must_yield(pos, dir):
 			blocked = true                     # geçitte yaya var
@@ -169,6 +181,8 @@ func _process(delta: float) -> void:
 			for o in by_path[int(v["path"]) * 2 + (1 if my_dir > 0.0 else 0)]:
 				if is_same(o, v):
 					continue
+				if is_acil and not bool(o.get("acil", false)):
+					continue                   # v85: acil araç kenara çekilenleri ortadan sollar
 				var gap: float = (float(o["s"]) - my_s) * my_dir
 				if gap > 0.0 and gap < gap_need and (bool(o.get("stopped", false)) or float(o["speed"]) <= float(v["speed"])):
 					blocked = true

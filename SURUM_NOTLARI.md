@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v85 — 01.12.2026 (test bekliyor)
+- **Ambulansa yol ver (U6b):** trafikteki ambulans ve itfaiye artık gerçekten "acil": önündeki ~30 m içindeki araçlar sağa çekilip durur, acil araç şeridin ortasından sollayarak geçer, kırmızı ışıkta beklemez (sana ve yaya geçidindeki yayaya yine durur).
+- **Siren sesi:** yakından geçen ambulans/itfaiyeden iki tonlu (hi-lo) siren duyulur; uzaklaştıkça kısılır, ~140 m'de susar.
+- Yanından geçerse arada bir laf: "Çakarı gören herkes bir anda örnek sürücü oldu. 10 saniyeliğine."
+- **Kapatma:** `world/acil_arac.gd` `const ENABLED: bool = true` → `false` (yol verme ve ses kapanır; araçlar yine görünür).
+- Riskler: düşük-orta. Acil araç kenara çekilen araçların içinden geçmez, yanından geçer; dar köprülerde üst üste biniyormuş gibi görünürse ekran görüntüsü at.
+
 ## v84 — 01.12.2026 (test bekliyor)
 - **Trafik artık sadece sedan değil (U6):** sıradan arabaların bir kısmı yerine kasklı kurye ve kırmızı "Doyurgan" kutulu **kurye motosikletleri** (en sık), turuncu "Trendoş Kargo" bantlı **panel kamyonetler**, önünde sarı SERVİS levhası yanan **servis minibüsleri**, yeşil sıkıştırıcılı, arkasında basamakta turuncu yelekli görevli taşıyan **çöp kamyonları**, **112 ambulanslar** ve tavanında merdiven olan **itfaiye araçları**.
 - Ambulans ve itfaiyenin tavan çakarları kırmızı-mavi yanıp söner, çöp kamyonunda turuncu döner lamba; gece daha parlak.
