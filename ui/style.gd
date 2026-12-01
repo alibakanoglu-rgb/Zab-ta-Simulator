@@ -87,3 +87,31 @@ static func clear(n: Node) -> void:
 	for c in n.get_children():
 		n.remove_child(c)
 		c.queue_free()
+
+
+# v121 Ö7: bir satırı fareyle tıklanabilir yapar. Satır tıklanınca cb (ertelenmiş) çağrılır; üstüne gelince hafif
+# parlar. Çocuklar fareyi yutmasın diye IGNORE olur. KAPATMA: CLICK_ROWS = false.
+const CLICK_ROWS: bool = true
+
+
+static func clickable(row: Control, cb: Callable) -> void:
+	if not CLICK_ROWS:
+		return
+	_ignore_children(row)
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	row.mouse_entered.connect(func() -> void: row.modulate = Color(1.18, 1.18, 1.1))
+	row.mouse_exited.connect(func() -> void: row.modulate = Color.WHITE)
+	var on_in: Callable = func(ev: InputEvent) -> void:
+		var mb = ev as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			row.accept_event()
+			cb.call_deferred()
+	row.gui_input.connect(on_in)
+
+
+static func _ignore_children(n: Node) -> void:
+	for c in n.get_children():
+		if c is Control:
+			(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ignore_children(c)

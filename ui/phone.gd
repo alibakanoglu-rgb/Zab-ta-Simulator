@@ -325,6 +325,8 @@ func _row(key: int, title: String, sub: String, right: String = "", avatar: Stri
 		var kc: PanelContainer = S.keycap(str(key))
 		kc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(kc)
+	if key >= 1 and key <= 10:
+		S.clickable(p, handle_key.bind(KEY_1 + key - 1 if key < 10 else KEY_0))   # v121 Ö7: fareyle seç
 
 
 func _bubble(who: String, text: String, mine: bool = false) -> void:
@@ -569,6 +571,8 @@ func _render_home() -> void:
 			name_l.text += "  (%d)" % unread
 			name_l.add_theme_color_override("font_color", Color(0.45, 0.9, 0.55))
 		grid.add_child(cell)
+		var hk: int = i - home_page * PAGE + 1
+		S.clickable(cell, handle_key.bind(KEY_1 + hk - 1))   # v121 Ö7: uygulamaya tıkla
 	if pages > 1:
 		var pl: Label = S.label("0  diğer sayfa  (%d/%d)" % [home_page + 1, pages], 13, S.MUTED, "SemiBold")
 		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

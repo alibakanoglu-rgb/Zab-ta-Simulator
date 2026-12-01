@@ -15,7 +15,7 @@ _(boş)_
 
 ### ÖNE ÇEKİLENLER-2 (kullanıcı isteği 01.12 akşam — bunlar bitince karakterlere geçilecek; sırayla)
 **Ö5. Scooter gerçekten kullanılabilsin (kullanıcı: "artık kullanılabilsin").** v112'de F menzili 4.5 m; v118'de (b) halka + "[F] KİRALA" yazısı, (c) sürüş hissi (`world/scooter_surus.gd`), (d) yaya/araç/duvar çarpışması, v119'da (e) Martaş uygulaması + 5 dk rezervasyon bitti. Kalan: (a) kullanıcıdan hangi adımda takıldığı öğrenilecek (BEKLEYEN'e bakın); test geri bildirimine göre sürüş sabitleri (`scooter_surus.gd` ACCEL/TURN) ayarlanır.
-**Ö7. Fare tuşları ve bakış (v112'de başlandı):** sol tık = E, sağ tık = Q, araçta korna/kamera; V = 1./3. kişi. Kalan: sağ tık basılı tutunca omuz üstü yakın kamera (nişan/odak: baktığın kişi/esnaf vurgulanır, sol tık onunla etkileşim), menüler fareyle seçilebilsin (menü açıkken fare görünür + satıra tıklama).
+**Ö7. Fare tuşları ve bakış (v112'de başlandı; v121'de menü/telefon satırları fareyle seçiliyor — `S.clickable`):** sol tık = E, sağ tık = Q, araçta korna/kamera; V = 1./3. kişi. Kalan: sağ tık basılı tutunca omuz üstü yakın kamera (nişan/odak: baktığın kişi/esnaf vurgulanır, sol tık onunla etkileşim). Pazar/tezgâh (`ui/pazar*`, `stall`) ve diyalog seçenekleri de `S.clickable` ile tıklanabilir yapılabilir.
 
 (Ö0–Ö2e bitti, v105–v110; Ö1b v111.)
 
@@ -44,6 +44,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v121: Ö7 kısmi: menü (menu_panel) ve telefon (`_row`, ana ekran simgeleri) satırları fareyle seçiliyor (`ui/style.gd` `clickable`, CLICK_ROWS); menü/telefon açıkken fare serbest.
 - v120: Ö6 harita modu (`ui/harita_modu.gd` ENABLED): tekerlek yakınlaştırma, sağ sürükle kaydırma, sol tık hedef (phone.waypoint → route_line + 3D işaret), 1-6 katman (map_pins show_*), semt/cadde/mekân adları zoom'a göre, yön oku, kuzey, ölçek, F ile mekân arama (Türkçe harf katlama).
 - v119: Ö5e telefon Martaş uygulaması (ui/phone.gd `martas`): en yakın 6 scooter, 1-6 rezerve (5 oyun dk, `scooter_agi.rez`) + waypoint/rota, 0 iptal; rezerve scooter yeniden doğmaz, 3D'de "REZERVE" yazısı.
 - v118: Ö5b-d scooter: 45 m halka + `[F] KİRALA` (scooter3d `_ring`, `_f_lab`; scooter_agi `_seen_i`), sürüş hissi `world/scooter_surus.gd` ENABLED (momentum, fren, viraj yatışı, kaldırım sarsıntısı, yaya/araç/duvar düşmesi).

@@ -52,7 +52,8 @@ func _render() -> void:
 		h.add_child(kc)
 		h.add_child(S.wrap(S.label(String(_opts[i]["t"]), 17, S.TEXT, "SemiBold"), 500))
 		_box.add_child(row)
-	var hint: String = "Esc ile kapat"
+		S.clickable(row, handle_key.bind(KEY_1 + i - start))   # v121 Ö7: fareyle seç
+	var hint: String = "1-9 ya da tıkla  ·  Esc / sağ tık kapat"
 	if _opts.size() > PER_PAGE:
 		hint = "N sonraki sayfa  ·  " + hint
 	_box.add_child(S.label(hint, 13, S.MUTED, "SemiBold"))

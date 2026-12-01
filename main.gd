@@ -974,6 +974,8 @@ func _physics_process(delta: float) -> void:
 	_ambient_gulls(delta)
 	# fare: oyun sırasında yakalı (kamera), başlık/duraklatma ekranında serbest
 	var want_capture: bool = not title.active and not (map_open and harita_modu.ENABLED)   # v120: haritada fare serbest
+	if MOUSE_BUTTONS and preload("res://ui/style.gd").CLICK_ROWS and (menu.active or phone.active):
+		want_capture = false                   # v121 Ö7: menü/telefon satırları fareyle seçilir
 	if want_capture and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif not want_capture and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:

@@ -2,6 +2,11 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v121 — 02.12.2026 (test bekliyor)
+- **Menüler ve telefon fareyle (Ö7):** seçenek menüsü (yemek, ulaşım, kask seçimi, taksi…) ya da telefon açıkken fare imleci görünür; satırın üstüne gelince parlar, **sol tık seçer** (1-9 tuşları da çalışmaya devam ediyor). Telefonda ana ekrandaki uygulama simgelerine ve listelerdeki satırlara (Harita hedefleri, Martaş scooter'ları, Doyurgan, Trendoş, sohbetler…) tıklanabilir. **Sağ tık** menüyü/telefonu kapatır.
+- **Kapatma:** `ui/style.gd` → `const CLICK_ROWS: bool = true` satırını `false` yap (fare yine yakalı kalır, yalnız tuşlar).
+- Riskler: düşük. Menü/telefon açılınca imleç ekranın ortasında belirir; kapatınca kamera yeniden fareyi yakalar.
+
 ## v120 — 02.12.2026 (test bekliyor)
 - **Yeni harita modu (Ö6, M / Tab):** harita artık oyuncunun çevresine yakınlaşmış açılıyor ve fare serbest. **Fare tekerleği** imlecin altındaki noktaya doğru yakınlaştırır/uzaklaştırır (1×–12×; + / − ya da E / Q da olur), **sağ tık basılı sürükle** ya da WASD/oklar kaydırır, **Boşluk** seni ortalar.
 - **Sol tık = hedef:** haritada bir yere ya da mekânın üstüne tıkla → hedef konur; minimapte yürüme yolu çizilir, 3D'de hedef işareti çıkar. Hedefin üstüne tekrar tıklamak ya da **0** hedefi kaldırır. Sol üstte "HEDEF: Mısır Çarşısı · 420 m".
