@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v98 — 01.12.2026 (test bekliyor)
+- **Beyoğlu/Cihangir taş apartmanları (Ö3, referans görsellerden):** cephenin ortasındaki pencere aksında artık her katta gerçek bir balkon var — 0.9 m dışa çıkan döşeme, ferforje korkuluk ve altında iki taş konsol (payanda). Diğer pencerelerde ara sıra sığ Fransız balkonu (en çok birinci katta).
+- **Köşe binalar:** pahlı köşede 1. ve 2. katta köşeyi dolaşıp iki sokağa da taşan dökme demir balkon kuşağı; üst katlarda köşegen yüzde konsollu küçük balkonlar.
+- **Köşe kulesi başlığı:** köşe binanın çatısında, köşegen yüzde kornişin üstüne yükselen taş atika ve koyu madalyon penceresi — sokaktan bakınca köşe binayı belli eder.
+- **Bodrum ışıklıkları:** kaldırım hizasında parmaklıklı dar bodrum pencereleri.
+- **Kapatma:** `world3d/tas_apartman3d.gd` `const ENABLED: bool = true` → `false` (eski Fransız balkonlar ve üçgen köşe balkonları).
+- Riskler: düşük-orta. Köşe kuşağının uç korkuluğu ile cephedeki klima/tabela nadiren iç içe geçebilir; iki karoluk parselde orta aks balkonu cephe ortasında değil giriş karosunun ortasında durur.
+
 ## v97 — 01.12.2026 (test bekliyor)
 - **Sokak babaları (Ö3, referans görsellerden):** eski semtlerin kaldırımlarında, bordürün hemen içinde 1.5 m arayla dizili babalar — arabalar kaldırıma çıkamasın diye.
 - **Semte göre tip:** Balat/Fatih'te kubbe başlı beton babalar (dipleri kirli, arada bir tanesi sökülmüş), Beyoğlu'nda beton ve siyah dökme demir karışık, Kadıköy/Moda'da halka bantlı topuzlu siyah demir babalar; Ege kasabasında ve güney apartmanlarında seyrek, kenar mahallede hiç yok.

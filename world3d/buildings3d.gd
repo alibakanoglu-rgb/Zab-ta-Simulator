@@ -61,6 +61,7 @@ var _fl = null
 const SEMT = preload("res://world3d/semt3d.gd")      # v48 H10 semt kimlikleri (SEMT.ENABLED)
 const PC = preload("res://world3d/parcels3d.gd")      # v35 H1b parseller, köşe pahı, duvar reklamı (PC.ENABLED)
 const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c sabit bina tabanı + istinat kaidesi (KD.ENABLED)
+const TA = preload("res://world3d/tas_apartman3d.gd")  # v98 Ö3 Beyoğlu taş apartmanı balkonları, köşe kuşağı (TA.ENABLED)
 const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
@@ -597,6 +598,10 @@ func _stone(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 		if FL.ENABLED:
 			var nz: Vector2 = _pc.no_zone(s, sc0 if cumba else 9.0, sc1 if cumba else -9.0)
 			_fl.side(sd, s, STONE, gh, fh, n, h - 1.0, 1, nz.x, nz.y, s == _first(street) and not _part, 0.0)
+		if TA.ENABLED:
+			TA.floors(self, sd, s, gh, fh, n, ul, uh, cumba, not _part, slab)
+			TA.lightwells(self, sd, s, ul, uh, s == _first(street) and not _part)
+			continue
 		for i in n:
 			if cumba and i > 0:
 				break
@@ -611,7 +616,11 @@ func _stone(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 					continue
 				_fb(sd, s, cu - 0.55, cu + 0.55, 0.0, 0.38, wb - 0.14, wb, slab, _dk(slab, 0.85), true)
 				_rail(sd, s, cu - 0.5, cu + 0.5, 0.36, wb, wb + 0.85)
-	_pc.corner_balconies(sd, gh, fh, n, slab)
+	if TA.ENABLED:
+		TA.corner(self, sd, gh, fh, n, slab)
+		TA.crown(self, st, h, light)
+	else:
+		_pc.corner_balconies(sd, gh, fh, n, slab)
 	_pc.corner_shop(st, sd, gh, wall, _wa(GLASS_PAL[0], A_GLASS))
 	_pc.diag_band(st, h - 0.75, h - 0.42, 0.55, light, _dk(light, 0.88), true)      # v40: köşegen korniş
 	_pc.diag_band(sd, h - 0.98, h - 0.75, 0.28, _dk(light, 0.95), _dk(light, 0.8), true)
