@@ -21,6 +21,7 @@ const SC3 = preload("res://world3d/scooter3d.gd")
 const FL = preload("res://world/furniture_life.gd")
 const N: int = 32                            # çevredeki park scooter sayısı
 const N_PAIR: int = 2                        # ikili binen genç çifti
+const SEEN_PX: float = 360.0                # v118 Ö5b: 45 m içindeki en yakın scooter işaretlenir
 const NEAR_F: float = 36.0                   # F menzili (4.5 m; v112: 2 m çok dardı, scooter bulunamıyordu)
 const FAR_PX: float = 2600.0                 # bu kadar uzaklaşan scooter oyuncunun çevresine yeniden doğar (325 m)
 const OPEN_FEE: int = 15
@@ -57,6 +58,7 @@ var _region: String = "?"
 var _fresh: bool = true
 var _rr: int = 0
 var _near_i: int = -1
+var _seen_i: int = -1                         # v118 Ö5b: SEEN_PX içindeki en yakın kiralanabilir scooter (3D halka + F)
 var _near_pair: int = -1
 var _warn_t: float = 0.0
 var _warn_p: Vector2 = Vector2.ZERO
@@ -272,7 +274,9 @@ func _process(delta: float) -> void:
 	_warn_t = maxf(0.0, _warn_t - delta)
 	# en yakın scooter, martı kaçışı
 	_near_i = -1
+	_seen_i = -1
 	var best: float = NEAR_F
+	var best_s: float = SEEN_PX
 	var busy: bool = bool(main.car.driving) or main.on_scooter
 	for i in N:
 		var c: Dictionary = parked[i]
@@ -291,6 +295,9 @@ func _process(delta: float) -> void:
 		if not busy and d < best:
 			best = d
 			_near_i = i
+		if not busy and d < best_s and int(c["st"]) == 0 and float(c["charge"]) >= 5.0:
+			best_s = d
+			_seen_i = i
 	if riding():
 		_update_ride(delta)
 	_update_mine(pp)
@@ -524,6 +531,8 @@ func hud_prompt() -> Dictionary:
 	if not ENABLED or main == null or bool(main.car.driving):
 		return {}
 	if riding():
+		if main.scooter_surus.ENABLED and main.scooter_surus.fallen():
+			return {"prompt": "Düştün!", "prompt_sub": "Toparlanıyorsun… (hızlıyken yayaya, arabaya, duvara dikkat)", "prompt_key": "!"}
 		var b: String = BRAND[int(ride["brand"])]
 		var mins: int = (Game.minute - int(ride["start"]) + 1440) % 1440
 		var sub: String = "Şarj %%%d · F: bırak (kaldırıma park et)" % int(ride["charge"])

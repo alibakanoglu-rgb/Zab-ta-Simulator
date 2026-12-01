@@ -622,6 +622,12 @@ func _update_player(delta: float) -> void:
 	var hd: Vector2 = main.heading
 	if hd.length() > 0.01:
 		player_root.rotation.y = lerp_angle(player_root.rotation.y, yaw_of(hd), clampf(delta * 12.0, 0.0, 1.0))
+	# v118 Ö5c: scooter virajda içe yatar, kaldırımda sarsılır, düşünce devrilir (world/scooter_surus.gd)
+	var ssr = main.scooter_surus
+	var want_roll: float = -float(ssr.lean) if riding and ssr.ENABLED else 0.0
+	player_root.rotation.z = lerpf(player_root.rotation.z, want_roll, clampf(delta * 12.0, 0.0, 1.0))
+	if riding and ssr.ENABLED:
+		player_root.position.y += float(ssr.bump)
 	if vapur3d != null:
 		vapur3d.place_player(player_root)      # v64: vapurdayken kıç güvertesinde
 

@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v118 — 02.12.2026 (test bekliyor)
+- **Scooter'ı bulmak kolay (Ö5b):** 45 m içindeki en yakın kiralanabilir scooter'ın altında marka renginde **nabız gibi atan bir halka**, üstünde binaların arkasından da görünen "MARTAŞ · 23 m" yazısı var. Yanına (4,5 m) gelince yazı **"[F] KİRALA"** olur.
+- **Gerçek sürüş hissi (Ö5c):** scooter artık yürüyüşün hızlı hâli değil. W'ye basınca ~1,8 sn'de tam hıza (32 km/s) çıkar, bırakınca süzülerek yavaşlar; kameranın tersine (S) basınca **fren** yapar. Yön anında dönmez: hızlıyken geniş, yavaşken dar döner ve virajda **içe yatar**. Yokuş yukarı yavaşlar.
+- **Kaldırım sarsıntısı:** hızlıyken kaldırıma çıkıp inerken scooter sarsılır, "tık" sesi gelir ve biraz yavaşlar.
+- **Düşme:** hızlıyken (5 m/s üstü) **yayaya** çarparsan ikiniz de düşersiniz (yaya laf atar, Vicdan -1); **trafikteki araca** sürtersen korna ve yere kapaklanma; **duvara/direğe** hızlı girersen devrilirsin. Yerde 1,8 sn kalırsın (HUD: "Düştün!"), sonra devam. Yavaşken yayaları yine kibarca yana itersin.
+- **Kapatma:** sürüş hissi `world/scooter_surus.gd` → `const ENABLED: bool = true` satırını `false` yap (eski anında hız döner). Halka ve yazı `world3d/scooter3d.gd` içinde (scooter ağıyla birlikte kapanır: `world/scooter_agi.gd` `ENABLED`).
+- Riskler: orta. Sürüş artık momentumlu; dar sokakta dönmek ilk başta zor gelebilir (dururken yön anında döner). Trafik çarpışması araç gövdesine göre (4,5×1,9 m) hesaplanıyor; tramvaya da çarpılabiliyor.
+
 ## v117 — 02.12.2026 (test bekliyor)
 - **Son çakışma artıkları temizlendi (Ö4-kalan):** cadde uçlarında ve Kadıköy D-100 metrobüs kesitinin iki ucunda araç gövdesinin hâlâ değdiği 7 bina karosu yola çevrildi. `tools/yol_kontrol.py` raporu artık **0 ihlal, 0 çakışan hat, 0 ışıksız kesişme** veriyor (v113'te 28.465 ihlal noktası vardı).
 - Geri alma: yalnız veri (`data/tiles.png`, `mapview.png`, `height.png` v116'dan).

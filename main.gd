@@ -51,6 +51,7 @@ var kuruyemis = preload("res://world/kuruyemis.gd").new()   # v82 U3m-c Yemiş k
 var acil_arac = preload("res://world/acil_arac.gd").new()   # v85 U6b ambulans/itfaiye sireni ve yol verme (ENABLED)
 var taksi = preload("res://world/taksi.gd").new()   # v69 U5 BiTaksim: telefondan taksi (ENABLED)
 var scooter_agi = preload("res://world/scooter_agi.gd").new()   # v93 Ö1 Martaş/BinBen kiralık scooter ağı (ENABLED)
+var scooter_surus = preload("res://world/scooter_surus.gd").new()   # v118 Ö5c sürüş hissi (ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
 const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
@@ -186,6 +187,7 @@ func _build_world() -> void:
 	phone.taxi_info = taksi.app_info   # v86 U5c BiTaksim uygulaması
 	add_child(scooter_agi)
 	scooter_agi.setup(self)
+	scooter_surus.main = self
 	siren.setup(self)
 	traffic.siren = siren
 
@@ -990,6 +992,9 @@ func _move(delta: float) -> void:
 	var side_in: float = float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
 	# yön kameraya göre: W kameranın baktığı yöne yürür
 	var dir: Vector2 = w3d.forward_px() * fwd_in + w3d.right_px() * side_in
+	if on_scooter and scooter_surus.ENABLED:
+		scooter_surus.move(delta, dir)         # v118 Ö5c: hızlanma, fren, viraj, sarsıntı, düşme
+		return
 	last_move = dir
 	if dir == Vector2.ZERO:
 		return

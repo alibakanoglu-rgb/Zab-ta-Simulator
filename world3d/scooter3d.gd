@@ -34,6 +34,9 @@ var _mine_lab: Label3D                     # v111: "SENİN SCOOTER'IN" (uzaktan 
 var _helmet: MeshInstance3D                # v111: kasklı sürüşte oyuncunun başında
 var _helmet_mat: StandardMaterial3D
 var _t: float = 0.0
+var _ring: MeshInstance3D                  # v118 Ö5b: yakındaki kiralanabilir scooter'ın yerde parlayan halkası
+var _ring_mat: StandardMaterial3D
+var _f_lab: Label3D                        # v118 Ö5b: "[F] KİRALA" / "MARTAŞ · 23 m" (binaların arkasından da)
 var _hide_xf: Transform3D = Transform3D(Basis.IDENTITY.scaled(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -60.0, 0.0))
 
 
@@ -168,6 +171,33 @@ func _build() -> void:
 	_mine_lab.outline_modulate = Color(0.0, 0.0, 0.0, 0.9)
 	_mine_lab.visible = false
 	add_child(_mine_lab)
+	_ring_mat = StandardMaterial3D.new()
+	_ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_ring_mat.albedo_color = Color(0.3, 1.0, 0.55, 0.8)
+	var tm: TorusMesh = TorusMesh.new()
+	tm.inner_radius = 0.62
+	tm.outer_radius = 0.74
+	tm.rings = 24
+	tm.ring_segments = 4
+	_ring = MeshInstance3D.new()
+	_ring.mesh = tm
+	_ring.material_override = _ring_mat
+	_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_ring.scale = Vector3(1.0, 0.15, 1.0)
+	_ring.visible = false
+	add_child(_ring)
+	_f_lab = Label3D.new()
+	_f_lab.font = FONT
+	_f_lab.font_size = 36
+	_f_lab.pixel_size = 0.0009
+	_f_lab.fixed_size = true
+	_f_lab.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_f_lab.no_depth_test = true
+	_f_lab.outline_size = 9
+	_f_lab.outline_modulate = Color(0.0, 0.0, 0.0, 0.9)
+	_f_lab.visible = false
+	add_child(_f_lab)
 	# sürülen scooter: oyuncu kökünün çocuğu, eski world3d scooter'ının yerine
 	_rider = MeshInstance3D.new()
 	_rider.mesh = _meshes[0]
@@ -297,6 +327,31 @@ func _process(delta: float) -> void:
 		_label.modulate = COLS[bn].lightened(0.35)
 	else:
 		_label.visible = false
+	# v118 Ö5b: 45 m içindeki en yakın kiralanabilir scooter: yerde nabız gibi atan halka + başında F yazısı
+	var si: int = agi._seen_i
+	if si >= 0 and si < parked.size() and not bool(parked[si]["gone"]):
+		var cs: Dictionary = parked[si]
+		var gp: Vector3 = _ground(Vector2(cs["p"]), bool(cs["side"]))
+		var pulse: float = 0.5 + 0.5 * sin(_t * 4.0)
+		var bcol: Color = COLS[int(cs["brand"])]
+		_ring.visible = true
+		_ring.position = gp + Vector3(0.0, 0.04, 0.0)
+		var rs: float = 0.9 + 0.18 * pulse
+		_ring.scale = Vector3(rs, 0.15, rs)
+		_ring_mat.albedo_color = Color(bcol.r, bcol.g, bcol.b, 0.45 + 0.4 * pulse).lightened(0.25)
+		var dm2: float = Vector2(cs["p"]).distance_to(agi.main.player.position)
+		_f_lab.visible = true
+		_f_lab.position = gp + Vector3(0.0, 1.95 + 0.08 * pulse, 0.0)
+		if si == near:
+			_f_lab.text = "[F]  KİRALA"
+			_f_lab.font_size = 44
+		else:
+			_f_lab.text = "%s · %d m" % [NAMES[int(cs["brand"])], int(dm2 / 8.0)]
+			_f_lab.font_size = 34
+		_f_lab.modulate = bcol.lightened(0.5)
+	else:
+		_ring.visible = false
+		_f_lab.visible = false
 	# sürülen scooter
 	var riding: bool = bool(agi.main.on_scooter) and agi.riding()
 	_rider.visible = riding
