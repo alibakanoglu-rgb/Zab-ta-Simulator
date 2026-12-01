@@ -5,6 +5,7 @@ extends Node3D
 # - Rıhtım (QUAY karoları): suya bakan kenarda granit kenar taşı, demir babalar, duvarda lastik usturmaça,
 #   babadan tekneye halat. Teknelerin yeri rıhtım karosundan hesaplanır, MultiMesh ile dalgada sallanır.
 # - Martılar: oyuncunun yakınındaki su üstünde daire çizip kanat çırpar.
+# v43: kıyı hayatı (oltacı, simitçi-martı, bank, çay bahçesi, uzak gemiler, vapur köpük izi) → shore_life3d.gd (SL.ENABLED).
 # KAPATMA: ENABLED = false → v37 görünümü (düz renkli su karoları, tekne ve martı yok).
 
 const ENABLED: bool = true
@@ -16,6 +17,7 @@ const BOAT_P: float = 0.2
 const BOAT_MAX: int = 120
 const BOAT_R: float = 260.0
 const GULLS: int = 22
+const SL = preload("res://world3d/shore_life3d.gd")
 const GRANITE: Color = Color(0.78, 0.76, 0.72)
 const IRON: Color = Color(0.1, 0.1, 0.11)
 
@@ -65,12 +67,17 @@ func _init() -> void:
 	gmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(gmi)
 	_rng.seed = 4242
+	if SL.ENABLED:
+		var sl = SL.new()
+		sl.wt = self
+		add_child(sl)
 
 
 # Bölge değişince: kara/su dokusu yenilenir, tekne listesi boşalır (parçalar kurulurken yeniden dolar).
 func reset() -> void:
 	_boats.clear()
 	_near.clear()
+	SL.reset()
 	_boat_mm.visible_instance_count = 0
 	_gull.clear()
 	_gull_seed_at = Vector3(1e9, 0, 0)
@@ -195,7 +202,9 @@ func quay(sd: SurfaceTool, tx: int, ty: int) -> void:
 			# eski lastik usturmaça: kıyı duvarında
 			var ut: float = 2.4 + city._hash(tx, ty + s) * 1.2
 			_bx(sd, _w(-0.18, ut, -0.62), _w(0.0, ut + 0.6, -0.1), Color(0.07, 0.07, 0.07))
-		if city._hash(tx * 7 + s, ty + 29) < BOAT_P:
+		var boat: bool = city._hash(tx * 7 + s, ty + 29) < BOAT_P
+		SL.decorate(self, sd, tx, ty, s, boat)
+		if boat:
 			var ctr: Vector3 = _w(-2.0, 3.0, WATER_Y)
 			var along: Vector3 = _w(0.0, 1.0, 0.0) - _w(0.0, 0.0, 0.0)
 			var yaw: float = atan2(-along.z, along.x)
@@ -255,8 +264,20 @@ func _gulls(f: Vector3) -> void:
 	if _gull_seed_at.distance_to(f) > 140.0:
 		_gull_seed_at = f
 		_gull.clear()
+		var fd: Array = []
+		for e in SL.feeders:
+			var fp: Vector3 = e
+			if fp.distance_to(f) < 170.0 and fd.size() < 3:
+				fd.append(fp)
 		for i in GULLS:
 			var found: Array = []
+			if i < fd.size() * 3:
+				# v43: simit atanın önünde alçaktan dönen martılar
+				var fc: Vector3 = fd[i / 3]
+				found = [fc, _rng.randf_range(1.8, 4.0), _rng.randf_range(0.5, 0.9) * (1.0 if i % 2 == 0 else -1.0),
+					_rng.randf() * TAU, _rng.randf_range(2.5, 5.0)]
+				_gull.append(found)
+				continue
 			for _tries in 14:
 				var p: Vector3 = f + Vector3(_rng.randf_range(-160.0, 160.0), 0.0, _rng.randf_range(-160.0, 160.0))
 				if city.t_at(int(floor(p.x / 6.0)), int(floor(p.z / 6.0))) == WATER:

@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v43 — 01.12.2026 (test bekliyor)
+- **Kıyı hayatı (H7b):** rıhtımda **oltacılar** (eğik olta, suya inen misina, mavi/turuncu kova, tabure); denize bakan **banklar**, bazılarında kasketli, tespihli amca; arada bir **çay bahçesi** (masa, tabure, kırmızı-beyaz şemsiye, ince belli bardaklar).
+- **Martıya simit atan yolcu:** elinde simit, kolu uzanmış; martılar onun önünde alçaktan dönüyor.
+- **Uzakta geçen gemiler:** 300-600 m açıkta yavaşça ilerleyen **tanker** ve renkli konteyner yüklü **şilep** siluetleri (kıyıya yaklaşınca dönüp açılırlar).
+- **Vapur köpük izi:** hareket eden vapurun arkasında V biçiminde beyaz iz, uca doğru solar.
+- **Kapatma:** `world3d/shore_life3d.gd` → `const ENABLED: bool = true` → `false` (v42 kıyısı).
+- Riskler: düşük. Köpük izi vapur modelinin içinden başlıyorsa ya da yanlış yöne uzuyorsa `_update_wakes` içindeki `back * 9.0` değerini değiştir / bildir.
+
 ## v42 — 01.12.2026 (test bekliyor)
 - **Sokak eşyaları katı (H5b):** çöp konteyneri, büfe, ATM, elektrik direği, park etmiş araba ve motosiklet, durağın arka camı ve reklam panosu artık içinden geçilmiyor — yürürken de zabıta aracıyla da. Durağın çatısının altından yürünebilir.
 - **Kedi sev:** sokak kedisinin (ya da kulağı küpeli köpeğin) yanına git, **E** → miyav sesi + komik bir satır. Günün ilk 3 sevgisi **+2 enerji**, günün ilki **+1 vicdan**.

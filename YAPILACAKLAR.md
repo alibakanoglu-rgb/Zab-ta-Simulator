@@ -14,7 +14,6 @@ _(boş)_
 ### FAZ 1 — HARİTA (öncelik)
 **H5c. Konteyner/çöp görevi:** v42 kayıtlarını kullanarak konteyner çevresine taşan çöp / moloz işgali denetimi (E ile tutanak), durakta bekleyenlere U4 otobüsü gelince binme.
 **H6. Arazi ve yokuşlar:** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel.
-**H7b. Kıyı hayatı:** v38 sonrası — rıhtımda oltacılar ve kova, kıyıda bank + çay bahçesi, martıya simit atan yolcu, uzakta geçen tanker/şilep silueti, vapur arkasında köpük izi.
 **H8b. Gece ayrıntısı:** v39 sonrası — vitrin ışığının kaldırıma düşen sıcak yansıması (shader'da zemin katı önü), refüj (v36) direklerine de ışık havuzu, neon tabela titremesi, uzak siluette pencere ışığı yoğunluğunun saate göre azalması (gece 2'de çoğu karanlık).
 **H9. Simge yapılar detayı:** cami (ana kubbe + yarım kubbeler + şadırvan + minare şerefesi), Galata Kulesi, köprü (Galata köprüsü iki katlı, oltacılar), vapur iskelesi binası, saat kulesi. `landmarks.gd` yükseltmesi.
 **H10. Semt kimlikleri:** Beyoğlu, Fatih/Balat, Kadıköy, Beşiktaş, Üsküdar, varoş — her biri için tipoloji oranı, renk paleti, tabela yoğunluğu, sokak genişliği hissi tablo halinde (`data/semtler.json`).
@@ -41,6 +40,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v43: H7b kıyı hayatı (`world3d/shore_life3d.gd`: oltacı + kova, simit atan yolcu + martılar, bank + amca, çay bahçesi, uzak tanker/şilep, vapur köpük izi).
 - v42: H5b sokak eşyası etkileşimi (`world/furniture_life.gd`: katı eşyalar Game "esya" kapsülleri, kedi/köpek sevme + miyav, durakta bekleyen yayalar).
 - v41: H4c refüj çarpışması (`Game.set_solids`/`solid_at` kapsül ızgarası; medians3d `SOLID`; main._fits + player_car._fits_at).
 - v40: H1c parsel ince ayarı (`parcels3d.gd`: 3 karoluk geniş apartman + ortada giriş, köşe dükkânı sütun + cam kapı, taş binada köşegen korniş; köşede boru/kablo/tente düzeltmesi).
