@@ -37,6 +37,7 @@ const DECK_Y: float = 3.02                 # kıç güvertesi (vapur3d.DECK_Y il
 const TOP_Y: float = 4.8                   # üst güverte
 const SALON: bool = true                   # v71 U3e: kapalı salon (false → v70 gibi yalnız güverteler)
 const SALON_Y: float = 0.45                # salon döşemesi (su hattının 0.45 m üstü)
+const HALIC: bool = true                   # v78 U3j: Haliç hattı (routes "halic"): kendi güverte anları + aktarma ipucu
 const START: Vector3 = Vector3(1.4, 3.02, 15.2)
 const KEMANCI: Vector3 = Vector3(-2.6, 0.0, 11.6)
 # oturulacak yerler: [x, z, yükseklik, bakış z (+1 kıça, -1 pruvaya)] — NPC'ler bankın öbür yarısında
@@ -136,7 +137,25 @@ func _ensure() -> void:
 			var nm: String = String(names[e]) if names.size() == 2 else String(p["id"])
 			var ven: int = int(ucs[e]) if ucs.size() == 2 else -1
 			terms.append({"pi": pi, "end": e, "s": 0.0 if e == 0 else float(p["len"]), "name": nm, "venue": ven,
-				"dock": dock, "bow": bow, "land": land, "line": String(r.get("n", "Vapur")), "car": bool(r.get("araba", false))})
+				"dock": dock, "bow": bow, "land": land, "line": String(r.get("n", "Vapur")), "car": bool(r.get("araba", false)),
+				"halic": HALIC and bool(r.get("halic", false))})
+
+
+# v78 U3j: Haliç hattı zikzak bacaklardan oluşur (vapur köprü altından geçemez). Yanaşılan iskeleden kalkan
+# başka Haliç bacağı varsa aktarma ipucu.
+func _aktarma(ti: int) -> String:
+	if not HALIC or not bool(terms[ti].get("halic", false)):
+		return ""
+	var ven: int = int(terms[ti]["venue"])
+	var out: PackedStringArray = PackedStringArray()
+	for i in terms.size():
+		if i == ti or int(terms[i]["pi"]) == int(terms[ti]["pi"]) or not bool(terms[i].get("halic", false)):
+			continue
+		if ven >= 0 and int(terms[i]["venue"]) == ven:
+			out.append(String(_other(i)["name"]))
+	if out.is_empty():
+		return " Haliç hattının uç durağı; dönüş aynı vapurla."
+	return " Aktarma: aynı iskeleden %s vapuru kalkıyor (iskelede E)." % ", ".join(out)
 
 
 func _term_of(pi: int, end: int) -> int:
@@ -202,7 +221,10 @@ func _process(delta: float) -> void:
 		_soz_t -= delta
 		if _soz_t <= 0.0:
 			_soz_t = SOZ_T
-			var an: Array = main.transit.get("vapur_anlar", FALLBACK_ANLAR)
+			var an_key: String = "vapur_anlar"
+			if _board_t >= 0 and _board_t < terms.size() and bool(terms[_board_t].get("halic", false)) and main.transit.has("halic_anlar"):
+				an_key = "halic_anlar"                  # v78: Haliç hattında Haliç'e özgü anlar
+			var an: Array = main.transit.get(an_key, FALLBACK_ANLAR)
 			if not an.is_empty():
 				main._on_toast(String(an[randi() % an.size()]))
 		var at: int = int(_veh.get("at_end", -1))
@@ -211,7 +233,7 @@ func _process(delta: float) -> void:
 			var ti: int = _term_of(int(_veh["path"]), at)
 			if ti >= 0:
 				Sfx.play("korna", -4.0, 0.42)
-				main._on_toast("Vapur %s iskelesine yanaştı. Halatlar bağlandı — E ile in." % String(terms[ti]["name"]))
+				main._on_toast("Vapur %s iskelesine yanaştı. Halatlar bağlandı — E ile in.%s" % [String(terms[ti]["name"]), _aktarma(ti)])
 		elif float(_veh.get("hold", 0.0)) <= 0.0 and _arrived_ann >= 0 and not _veh.has("face"):
 			_arrived_ann = -1
 

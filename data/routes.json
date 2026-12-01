@@ -1199,5 +1199,193 @@
 240.5
 ]
 ]
+},
+{
+"id": "vapur9",
+"n": "Haliç Hattı: Yemiş–Kasımpaşa",
+"k": "vapur",
+"c": "#3ac0ff",
+"w": 3,
+"pts": [
+[
+648.76,
+390.45
+],
+[
+652.5,
+386.5
+],
+[
+656.5,
+299.5
+],
+[
+658.49,
+293.27
+]
+],
+"d": "Kuruyemiş kokusundan tersane duvarına: Haliç'in iki yakası arası beş dakika.",
+"dash": true,
+"lbl": null,
+"uc": [
+356,
+357
+],
+"uc_ad": [
+"Yemiş",
+"Kasımpaşa"
+],
+"inis": [
+[
+644.5,
+394.5
+],
+[
+660.5,
+287.5
+]
+],
+"halic": true
+},
+{
+"id": "vapur10",
+"n": "Haliç Hattı: Kasımpaşa–Balat",
+"k": "vapur",
+"c": "#3ac0ff",
+"w": 3,
+"pts": [
+[
+656.88,
+292.84
+],
+[
+652.5,
+297.5
+],
+[
+595.5,
+326.5
+],
+[
+591.01,
+330.65
+]
+],
+"d": "Haliç'i çaprazlama geçen kısa sefer. Renkli evler pencereden el sallar.",
+"dash": true,
+"lbl": null,
+"uc": [
+357,
+358
+],
+"uc_ad": [
+"Kasımpaşa",
+"Balat"
+],
+"inis": [
+[
+660.5,
+287.5
+],
+[
+586.5,
+335.5
+]
+],
+"halic": true
+},
+{
+"id": "vapur11",
+"n": "Haliç Hattı: Balat–Hasköy",
+"k": "vapur",
+"c": "#3ac0ff",
+"w": 3,
+"pts": [
+[
+592.19,
+331.82
+],
+[
+597.5,
+328.5
+],
+[
+606.5,
+268.5
+],
+[
+609.7,
+263.07
+]
+],
+"d": "Balat'ın fotoğrafçılarını Hasköy'ün müzelerine taşıyan sakin bacak.",
+"dash": true,
+"lbl": null,
+"uc": [
+358,
+359
+],
+"uc_ad": [
+"Balat",
+"Hasköy"
+],
+"inis": [
+[
+586.5,
+335.5
+],
+[
+613.5,
+257.5
+]
+],
+"halic": true
+},
+{
+"id": "vapur12",
+"n": "Haliç Hattı: Hasköy–Ayvansaray",
+"k": "vapur",
+"c": "#3ac0ff",
+"w": 3,
+"pts": [
+[
+608.38,
+262.06
+],
+[
+604.5,
+266.5
+],
+[
+568.5,
+294.5
+],
+[
+565.2,
+299.7
+]
+],
+"d": "Hattın son bacağı: surların dibinde oltacılar, çay ocağı, sabırlı kaptan.",
+"dash": true,
+"lbl": null,
+"uc": [
+359,
+360
+],
+"uc_ad": [
+"Hasköy",
+"Ayvansaray"
+],
+"inis": [
+[
+613.5,
+257.5
+],
+[
+562.5,
+305.5
+]
+],
+"halic": true
 }
 ]

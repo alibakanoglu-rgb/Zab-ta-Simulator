@@ -144,6 +144,13 @@ LINES = {
         'vapur6': ([1150, 300], [770, 428], ['Harem', 'Sirkeci'], 'Araba Vapuru: Harem–Sirkeci', 'Arabanla karşıya geç: güvertede park, cama gelen çay, kornasız yarım saat.'),
         'vapur7': (20, 220, ['Eminönü', 'Kadıköy'], 'Vapur: Eminönü–Kadıköy', 'Mısır Çarşısı kokusundan Moda rüzgârına: Tarihi Yarımada\'nın klasik hattı.'),
         'vapur8': (20, 351, ['Eminönü', 'Üsküdar'], 'Vapur: Eminönü–Üsküdar', 'Galata Köprüsü\'nün altından çıkıp Kız Kulesi\'ne selam veren kısa sefer.'),
+        # v78 U3j: Haliç hattı. Unkapanı hizasındaki kara dili su yapıldı (tools/kaynak/land.png), Galata Köprüsü'nün
+        # batısındaki Haliç tek gövde. Vapur köprü altından geçemediği için hat, köprüler arasındaki havzada zikzak
+        # aktarmalı dört bacak: Yemiş–Kasımpaşa–Balat–Hasköy–Ayvansaray (routes "halic": true).
+        'vapur9': (356, 357, ['Yemiş', 'Kasımpaşa'], 'Haliç Hattı: Yemiş–Kasımpaşa', 'Kuruyemiş kokusundan tersane duvarına: Haliç\'in iki yakası arası beş dakika.'),
+        'vapur10': (357, 358, ['Kasımpaşa', 'Balat'], 'Haliç Hattı: Kasımpaşa–Balat', 'Haliç\'i çaprazlama geçen kısa sefer. Renkli evler pencereden el sallar.'),
+        'vapur11': (358, 359, ['Balat', 'Hasköy'], 'Haliç Hattı: Balat–Hasköy', 'Balat\'ın fotoğrafçılarını Hasköy\'ün müzelerine taşıyan sakin bacak.'),
+        'vapur12': (359, 360, ['Hasköy', 'Ayvansaray'], 'Haliç Hattı: Hasköy–Ayvansaray', 'Hattın son bacağı: surların dibinde oltacılar, çay ocağı, sabırlı kaptan.'),
     },
     'bodrum': {
         'b_vapur1': ([70, 290], [336, 384], ['Gümbet', 'Kale']),
@@ -154,6 +161,9 @@ LINES = {
     },
 }
 Vd = {v['id']: v for v in V}
+PIER_USE = {}
+PIER_REACH = 34.5                                    # m: 17 m yarım vapur + 15.7 m iskele + pay
+HALIC = ('vapur9', 'vapur10', 'vapur11', 'vapur12')    # v78: Haliç hattı bacakları (güverte anları ayrı)
 sz = ndimage.sum(np.ones_like(water), lab, range(1, n + 1))
 BIG = [i + 1 for i, s in enumerate(sz) if s > 3000]
 
@@ -193,6 +203,28 @@ for rid, cfg in LINES.get(REGION, {}).items():
         if best is None or cost < best[0]:
             best = (cost, e0, l0, e1, l1)
     _, e0, l0, e1, l1 = best
+    # v78: kıyıya kazıklı iskele kurulan mekânda ("pier": kök m, yön; tools/iskele_yerlestir.py) vapur iskelenin
+    # ucuna, eksenine hizalı yanaşır: merkez kökten PIER_REACH m açıkta, pruva dubaya değer; iniş mekân noktası.
+    exact = [None, None]
+    for k, a in enumerate((cfg[0], cfg[1])):
+        if isinstance(a, int) and 'pier' in Vd[a]:
+            rx, rz, yaw = Vd[a]['pier']
+            ex, ez = (rx + math.sin(yaw) * PIER_REACH) / 6.0, (rz + math.cos(yaw) * PIER_REACH) / 6.0
+            if PIER_USE.get(a, 0) > 0:
+                # iskelenin ikinci hattı: dubanın yanına, eksene paralel 10 m yana kayık ikinci yanaşma yeri
+                cands = []
+                for sg in (-1.0, 1.0):
+                    qx, qz = ex + sg * math.cos(yaw) * 10.0 / 6.0, ez - sg * math.sin(yaw) * 10.0 / 6.0
+                    cands.append((dw[int(qz), int(qx)], qx, qz))
+                _, ex, ez = max(cands)
+            PIER_USE[a] = PIER_USE.get(a, 0) + 1
+            exact[k] = [round(ex, 2), round(ez, 2)]
+            ei = (int(ex), int(ez))
+            li = (int(apos(a)[0]), int(apos(a)[1]))
+            if k == 0:
+                e0, l0 = ei, li
+            else:
+                e1, l1 = ei, li
     USED.append(e0)
     USED.append(e1)
     a0 = approach(e0, l0)
@@ -207,11 +239,17 @@ for rid, cfg in LINES.get(REGION, {}).items():
     for q in pts:
         if not dd or dd[-1] != q:
             dd.append(q)
+    if exact[0]:
+        dd[0] = exact[0]
+    if exact[1]:
+        dd[-1] = exact[1]
     L = sum(math.hypot(dd[i + 1][0] - dd[i][0], dd[i + 1][1] - dd[i][1]) for i in range(len(dd) - 1))
     r['pts'] = dd
     r['uc'] = [cfg[0] if isinstance(cfg[0], int) else -1, cfg[1] if isinstance(cfg[1], int) else -1]
     r['uc_ad'] = cfg[2]
     r['inis'] = [[l0[0] + 0.5, l0[1] + 0.5], [l1[0] + 0.5, l1[1] + 0.5]]
+    if rid in HALIC:
+        r['halic'] = True
     print('%s %s: %d nokta, %.0f karo (%.1f km), iskele yürüyüşü %.0f karo' % (rid, r['n'], len(dd), L, L * 6 / 1000, best[0]))
     changed += 1
     dr.line([(q[0] * 2, q[1] * 2) for q in dd], fill=(255, 0, 255), width=3)

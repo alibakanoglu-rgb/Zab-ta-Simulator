@@ -6,6 +6,7 @@ const STONE: Color = Color(0.86, 0.82, 0.74)
 const LEAD: Color = Color(0.52, 0.58, 0.63)      # kurşun kubbe rengi
 const LD = preload("res://world3d/landmark_detail3d.gd")   # v47 H9 ayrıntılı simge yapılar (LD.ENABLED)
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
+const HI = preload("res://world3d/halic_iskele3d.gd")  # v78 U3j Haliç iskeleleri
 var hands: Array = []                              # v47: saat kulesi akrep/yelkovan [[akrep, yelkovan], ...]
 var _clock_min: int = -1
 
@@ -32,7 +33,10 @@ func rebuild() -> void:
 		elif LD.ENABLED and n.contains("Sarayı"):
 			LD.palace(self, p)
 		elif LD.ENABLED and n.contains("İskelesi"):
-			LD.ferry_pier(self, p, n)
+			if HI.is_halic(n):
+				HI.build(self, p, n, v)                             # v78 U3j küçük Haliç iskelesi (HI.ENABLED)
+			else:
+				LD.ferry_pier(self, p, n)
 		elif n.contains("Camii") or n.begins_with("Ayasofya"):
 			var k: float = 1.0 if tier == 1 else 0.55
 			var col: Color = Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE

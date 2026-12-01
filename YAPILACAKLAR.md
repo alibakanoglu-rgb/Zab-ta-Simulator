@@ -15,9 +15,9 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U3j. Yemiş iskelesi (Haliç):** Eminönü'nün Haliç tarafında (Galata Köprüsü'nün batısı) küçük iskele + Haliç vapuru hattı (Yemiş–Kasımpaşa–Hasköy–Ayvansaray, `tools/vapur_rota.py`, routes "vapur9"). v76 gözlemi (data/tiles.png): köprünün batısında su var (karo x≈614-700, y≈300-400), ama x≈650-657 / y≈345-372 arasında tür 3 (bina) bir kara dili suyu bölüyor gibi; önce `ndimage.label` ile suyun tek parça olduğunu doğrula, gerekirse `tools/kaynak/land.png`'de Unkapanı hizasını su/köprü yap ve `tools/tilegen.py istanbul` + `vapur_rota.py --yaz`.
 **U4b. Metrobüs:** ayrık metrobüs yolu (yol ortasında bariyerli şerit, `routes.json` yeni k="metrobus" + `tools/` ile çizim), orta refüjde üst geçitli istasyonlar, körüklü metrobüs aracı (vehicle_mesh), `world/otobus_hatti.gd` düzeniyle binme. Ayrıca: v44 `durak_otobusu.gd` (sokak durağına gelen tek otobüs) ile v67 cadde otobüsleri birleştirilebilir; traffic otobüslerinde kapı açılması yok.
 **U5b. Taksi sokakta:** trafikteki sarı taksilere (world3d `_vehicle_kind` "taxi") el kaldırarak binme (dolmuş düzeni), taksinin yol ağı üzerinde köşe dönerek gelmesi; telefonda BiTaksim'in kendi uygulama simgesi (telefon 10 uygulama sınırı: 1-9,0 tuşları — ana ekranı sayfalı yapmak gerekir).
+**U3m. Haliç ayrıntıları:** (a) Haliç'te `data/tiles.png` karo ≈(558,297) ve ≈(643,279) civarında suyun ortasında 2-3 karoluk sahipsiz köprü parçaları var (M2/yol çizgisi artığı?) — kaldır ya da gerçek Haliç Metro Köprüsü'ne dönüştür. (b) Haliç vapuru Boğaz vapurunun aynısı; daha küçük "Haliç tipi" gövde (vapur3d) düşünülebilir. (c) Yemiş kuruyemişçilerinden alışveriş (E menüsü).
 **U6. Araç çeşitliliği:** kurye motosikleti, kamyonet, çöp kamyonu, ambulans/itfaiye (parodi adlarla), servis minibüsü, simitçi arabası; trafik yoğunluğu saate göre.
 
 ### FAZ 3 — SONRASI
@@ -33,6 +33,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v78: U3j Haliç hattı (`land.png` Unkapanı kara dili su; venues 356-360 + "pier" `tools/iskele_yerlestir.py`; `world3d/halic_iskele3d.gd` ENABLED; routes vapur9-12 "halic"; `vapur_hatti.HALIC` halic_anlar + `_aktarma`).
 - v77: U3l çarşı köşe nişi çay ocağı (`carsi_ici3d._tea_nooks`: kesiksiz iç karonun iç olmayan köşegen çeyreği, `_blocks` ile katı tezgâh, `_shops` k=5 → `_tea_menu`).
 - v76: U3k çarşı kalabalığı (`carsi_ici3d.gd` `_make_crowd/_step_walkers`: PT.build tipleri, karo komşuluğu `_adj` ortak kenar noktasından iki bacaklı yürüyüş, CROWD=26; esnaf SELLER_VAR=7 MultiMesh). Kalan: U3l köşe nişi.
 - v75: U3i `world3d/carsi_ici3d.gd` (ENABLED; eminonu3d `bz_tiles/bz_gate_*/bz_node` verisinden iç koridor, `fits()` main `_fits`'e, `floor_y` world3d `_update_player`'a, `cam_fix` `_update_camera`'ya bağlı; dükkân menüsü tadım/alışveriş/etiket denetimi) + eminonu3d tekneye E sipariş (`key_e/hud_prompt`) + achievements `guvercin_10/50`. Kalan: U3j Yemiş iskelesi, U3k çarşı kalabalığı.

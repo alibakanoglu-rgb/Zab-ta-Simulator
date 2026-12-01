@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v78 — 01.12.2026 (test bekliyor)
+- **Haliç vapuru (U3j):** Galata Köprüsü'nün batısındaki Haliç artık tek parça su: Unkapanı hizasında Haliç'i bölen, üstünde bina olan garip kara dili kaldırıldı. Haliç'te dört bacaklı zikzak hat: **Yemiş → Kasımpaşa → Balat → Hasköy → Ayvansaray**. Her bacakta bir vapur gidip geliyor; iskelede **E** ile sefer seç, aynı turnike/bilet (30 ₺), güverte, çay-simit, salon — hepsi Boğaz vapuru gibi.
+- **Küçük Haliç iskeleleri:** büyük saat kuleli Boğaz iskelesi yerine kazıklar üstünde suya taşan tek katlı ahşap köşk (krem tahta, yeşil pervaz, kiremit çatı), suya bakan sundurma ve banklar, korkuluklu iskele köprüsü, lastik usturmaçalı yüzer duba, babalar, can simidi, gece yanan iki duba feneri. Ad tabelası hem karadan hem vapurdan okunur.
+- **Yemiş iskelesinin yanında kuruyemişçiler:** kazıklı güvertede üç tenteli tezgâh, çuvallarda fındık, fıstık, kayısı, leblebi tepeleri ve satıcılar.
+- Vapur iskelenin ekseninden gelip pruvasını dubaya yanaştırıyor; aynı iskeleyi kullanan ikinci hat dubanın yanına yanaşıyor. Ara iskeleye varınca **aktarma** bildirimi ("aynı iskeleden Balat vapuru kalkıyor"). Haliç bacaklarında güverte anları Haliç'e özgü (durgun su, Balat'ın renkli evleri, kürekçiler, fındık ikram eden yolcu...).
+- **Kapatma:** iskele görünümü `world3d/halic_iskele3d.gd` → `const ENABLED: bool = true` → `false` (Haliç iskeleleri büyük iskele binasıyla çizilir). Haliç anları ve aktarma ipucu `world/vapur_hatti.gd` → `const HALIC: bool = true` → `false`. Hatların kendisi veridir (`data/routes.json` vapur9-12).
+- Riskler: orta. Godot'ta denenmedi. Haliç havzası küçük (~700 m), bacaklar 30-60 sn sürüyor; iki bacağın rotası kesişiyor, vapurlar nadiren birbirinin içinden geçebilir. Kara dili kalktığı için Galata Köprüsü'nün batısındaki eski yürüme kestirmesi yok (Haliç'in batı ucundaki köprü duruyor). Kasımpaşa ve Hasköy'ün ikinci yanaşma yeri iskele ekseninden ~15° açılı.
+
 ## v77 — 01.12.2026 (test bekliyor)
 - **Çarşıda çay ocağı (U3l):** Mısır Çarşısı'nın L koridorunun dönüş köşesindeki boş nişte artık Kadir Usta'nın çay ocağı var: L tezgâh, pirinç semaver, tezgâhta dizili ince belli bardaklar, önünde iki tabure, üstünde "ÇAY OCAĞI" levhası ve sıcak lamba.
 - Nişin önünde **E**: ince belli çay (20 ₺), çay + simit (45 ₺) ya da **esnafa çay ısmarla** (120 ₺, koridordan "Eksik olma!" sesleri).
