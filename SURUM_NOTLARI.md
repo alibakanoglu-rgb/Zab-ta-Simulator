@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v89 — 01.12.2026 (test bekliyor)
+- **Cadde otobüsleri artık dolu ve kapılı (U4c-e):** yakındaki otobüslerin camlarında pencere kenarında oturanlar (bazısı telefonda), orta kapı önünde boruya tutunan ayaktakiler, ön camda şoför; gece tavan lambası yanar.
+- **Durakta kapılar açılır:** otobüs durağa yanaşınca durağa bakan yandaki ön ve orta kapının kanatları önce dışa çıkar, sonra yana kayar; boşlukta sarı direk, basamak, ön kapıda kart okuyucu ve kapıdaki yolcu görünür. Kalkmadan önce kapanır.
+- **İnen yolcular:** kapı açılınca orta kapıdan 1-3 kişi iner, kaldırıma çıkıp yürüyerek uzaklaşır.
+- **Kapatma:** `world3d/otobus_kapi3d.gd` `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Yalnız görsel; otobüs mantığına dokunmaz. Yokuşta kapı kanatları gövdeden birkaç cm kayık görünebilir; inen yolcu bir durak direğinin içinden geçebilir.
+
 ## v88 — 01.12.2026 (test bekliyor)
 - **Simitçi arabaları (U6b):** gündüz (06:00-21:00) çevrende 5 kırmızı camlı simit arabası kaldırımda itiliyor: vitrinde üst üste simitler, açma tepsisi, iki bisiklet tekerleği, bazılarında kırmızı-beyaz şemsiye, arkada önlüklü simitçi.
 - Arabalar binaya bakan kaldırım şeridini izler: köşede döner, bina bitince ucundan dolaşır, çıkmazda geri döner. Arada durup "Simiiit! Taze simiiit!" diye bağırır; önünü kesersen bekler ("Pardon abi, bir müsaade").

@@ -15,7 +15,7 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U4c. Metrobüs ayrıntıları:** ((a), (d) v83'te, (b) v87'de bitti.) (c) Avrupa yakasına ikinci kesit (Zincirlikuyu–Mecidiyeköy) — haritanın kuzeyi su, yer açmak gerekir; (e) v44 `durak_otobusu.gd` ile v67 cadde otobüsleri birleştirilebilir; traffic otobüslerinde kapı açılması yok.
+**U4c. Metrobüs ayrıntıları:** ((a), (d) v83'te, (b) v87'de bitti.) (c) Avrupa yakasına ikinci kesit (Zincirlikuyu–Mecidiyeköy) — haritanın kuzeyi su, yer açmak gerekir; (e) kapı + yolcu v89'da bitti; kalan: v44 `durak_otobusu.gd` ile v67 cadde otobüsleri birleştirilebilir (iki ayrı durak sistemi), duraktaki bekleyen yayalar (furniture_life "wait") v67 otobüsüne binmiyor.
 **U3m. Haliç ayrıntıları:** (a) ve (c) bitti (v81, v82). (b) Haliç vapuru Boğaz vapurunun aynısı; daha küçük "Haliç tipi" gövde (vapur3d) — dikkat: güverte yürüme (`vapur_hatti.deck_h`), salon ve `place_player` gövde ölçülerine bağlı; ayrı ölçü tablosu gerekir.
 **U6b. Araç çeşitliliği devamı:** (v84'te kurye, kamyonet, servis, çöp, ambulans, itfaiye; v88'de simitçi arabası geldi.) Kalan: trafik yoğunluğu saate göre (gece araçların bir kısmı kaldırıma park — dikkat: main.gd:980, crosswalks, street_life, taksi_el trafiği okuyor); 2D çarpışma boyu türe göre (motosiklet ince).
 
@@ -32,6 +32,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v89: U4c-e otobüs kapıları (`world3d/otobus_kapi3d.gd` ENABLED, w3d çocuğu: BUS_SRC araçlarına 3 havuz yolcu/lamba/kapı katmanı, `bus_at` durağın `p` noktasına göre yan, inen yolcu MultiMesh 8 kişi; araca `uid` anahtarı yazar).
 - v88: U6b simitçi arabaları (`world/simit_arabasi.gd` ENABLED: kaldırım şeridi karo/yan/yön durum makinesi `_plan` — düz, iç köşe, dış köşe, geri dönüş; PT.build(7) MultiMesh simitçi; E menüsü al/ruhsat; gündüz 06-21).
 - v87: U4c-b üst geçitte yürüme (`world/ust_gecit.gd` ENABLED: istasyon yerel bantları yan merdiven/döşeme/orta merdiven, main `_fits` kancası, world3d `lift()` + `cam_fix`, turnike `paid`, `deck_props` metrobus `_build_station`'dan; dolmus `ignore_focus` + `ust_gecit.on`; başarım `ust_gecit_10`).
 - v86: U5c BiTaksim uygulaması (phone `home_page`/PAGE=9, 0 sayfa çevirir; `taxi_info` = taksi.app_info; `_render_bitaksim/_bitaksim_key`) + yol ağında geliş (`world/taksi_rota.gd` ENABLED: karo BFS 7-14, köşe pahı, sağ şerit; taksi `_route/_rlen/_rs`).
