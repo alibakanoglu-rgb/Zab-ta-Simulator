@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v46 — 01.12.2026 (test bekliyor)
+- **Vitrin ışığı (H8b):** gece dükkân tabelalarının önünde kaldırıma sıcak, turuncu bir ışık lekesi düşer; yağmurda ıslak zeminde biraz daha parlar.
+- **Neon titremesi:** bazı dükkânların tabelası (hep aynı dükkânlar) arada bir kısa kısa söner-yanar, yazısı da onunla birlikte.
+- **Simge yapılar gece aydınlatılır:** cami kubbe ve minareleri, Galata Kulesi, saat kulesi, saray, gar... gece altın sarısı projektör ışığıyla parlar; uzaktan da seçilir.
+- **Refüj direkleri de yanar:** geniş caddelerin ortasındaki çift kollu direkler artık gece yola gerçek ışık havuzu düşürür (sokak lambalarıyla aynı havuzdan, grafik kalitesine göre).
+- **Kapatma:** `world3d/night_detail3d.gd` → `const ENABLED: bool = true` → `false`; refüj ışığı ayrıca `world3d/atmosphere3d.gd` → `MED_LIGHTS`.
+- Riskler: düşük. Işık lekesi binanın içine ya da ters yöne (yola değil binaya) düşüyorsa bildir; simge yapılar gündüz parlak görünürse (olmamalı) `_update_landmarks` içindeki 0.55'i düşür.
+
 ## v45 — 01.12.2026 (test bekliyor)
 - **Uzak şehir silueti (H6a):** artık görüş mesafesinin ötesi boş deniz değil; bütün haritanın kaba bir kopyası (36 m'lik hücrelerde apartman kütleleri, plazalar, zemin rengi) sis içinde siluet olarak görünür. Kıyıdan karşı yakaya, köprüden şehre bakınca fark edilir.
 - **Gece pencereleri:** uzak binalarda pencereler gece yanar; oran saate göre değişir (akşam 18-22 çoğu yanık, gece 2'de çok azı, sabaha karşı yeniden artar).

@@ -14,6 +14,7 @@ const POOL: Array = [0, 8, 16]               # kaliteye göre lamba ışığı s
 const SHADOW_M: Array = [80.0, 140.0, 220.0]
 const QNAME: Array = ["Düşük", "Orta", "Yüksek"]
 const LAMP_COL: Color = Color(1.0, 0.82, 0.58)
+const MED_LIGHTS: bool = true                # v46 H8b: refüj direklerine de ışık (false: yalnız sokak lambaları)
 
 var w                                        # world3d.gd
 var quality: int = 1
@@ -142,6 +143,12 @@ func _update_lamps() -> void:
 					3:
 						p.z = float(ty) * 6.0 + 4.1
 				found.append([cp.distance_squared_to(p), p])
+	if MED_LIGHTS:
+		for mp in preload("res://world3d/medians3d.gd").lamps:
+			var mv: Vector3 = mp
+			var md: float = cp.distance_squared_to(mv)
+			if md < 3600.0:
+				found.append([md, mv])          # v46 H8b: refüj direkleri de ışık havuzu verir (60 m içi)
 	found.sort_custom(func(a, b) -> bool: return float(a[0]) < float(b[0]))
 	for i in _lights.size():
 		var l3: OmniLight3D = _lights[i]

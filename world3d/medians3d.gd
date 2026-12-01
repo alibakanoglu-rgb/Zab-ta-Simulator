@@ -48,6 +48,7 @@ var _caps: Array = []                 # v41: [a, b, r] piksel kapsülleri (Game.
 var _ca: Vector2 = Vector2.ZERO
 var _cb: Vector2 = Vector2.ZERO
 var _has: bool = false
+static var lamps: Array = []          # v46 H8b: refüj direği tepe noktaları (Vector3, metre) → atmosphere3d ışık havuzu
 
 
 func setup(w) -> void:
@@ -166,6 +167,7 @@ func _rebuild() -> void:
 		_root = null
 	_caps = []
 	_has = false
+	lamps = []
 	Game.set_solids("refuj", [])
 	var mat = w3d.city.material
 	if mat == null:
@@ -360,6 +362,7 @@ func _tree(st: SurfaceTool, c: Vector3, f: Vector3, r: Vector3, idx: int) -> voi
 # Çift kollu refüj aydınlatma direği: kollar iki yöndeki şeritlerin üstüne uzanır.
 func _lamp(st: SurfaceTool, c: Vector3, f: Vector3, r: Vector3) -> void:
 	var y: float = CURB_H
+	lamps.append(c + Vector3(0.0, 7.2, 0.0))
 	_obox(st, c, f, r, 0.16, 0.16, y, y + 0.5, POLE.darkened(0.2), POLE.darkened(0.2))
 	_obox(st, c, f, r, 0.07, 0.07, y + 0.5, 8.0, POLE, POLE)
 	_obox(st, c, r, f, 2.3, 0.05, 7.78, 7.88, POLE, POLE)
