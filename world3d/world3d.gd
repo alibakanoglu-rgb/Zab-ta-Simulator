@@ -49,6 +49,7 @@ var car_root: Node3D
 var car_light: MeshInstance3D
 var car_beam: SpotLight3D
 var night_k: float = 0.0
+var atmo = null                    # v39 atmosphere3d.gd (ton eşleme, altın saat, lamba ışıkları, grafik kalitesi)
 var ped_mms: Array = []            # yaya tipi varyantı → MultiMeshInstance3D (people_types.gd)
 var _ped_look: Array = []
 var _ped_slot: PackedInt32Array = PackedInt32Array()
@@ -148,6 +149,9 @@ func setup(m) -> void:
 	pazar3d = preload("res://world3d/pazar3d.gd").new()   # hafta sonu pazar tezgâhları ve kalabalık
 	add_child(pazar3d)
 	pazar3d.setup(self)
+	atmo = preload("res://world3d/atmosphere3d.gd").new()   # v39 atmosfer ve ışık (ENABLED ile kapanır)
+	add_child(atmo)
+	atmo.setup(self)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()
@@ -512,6 +516,8 @@ func _update_daylight() -> void:
 	city.material.set_shader_parameter("night", 1.0 - day)
 	veh_mat.set_shader_parameter("night", 1.0 - day)
 	night_k = 1.0 - day
+	if atmo != null:
+		atmo.update(h, elev, day)
 
 
 func _update_player(delta: float) -> void:

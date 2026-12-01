@@ -14,6 +14,7 @@ var fx_db: float = 0.0            # -30 .. +6
 var shadows: bool = true
 var fog: bool = true
 var view: int = 5                 # city3d parça yarıçapı 3-6
+var quality: int = 1              # v39 grafik kalitesi: 0 Düşük, 1 Orta, 2 Yüksek (atmosphere3d.gd)
 
 
 func setup(m) -> void:
@@ -28,6 +29,7 @@ func setup(m) -> void:
 		shadows = bool(cf.get_value(SECTION, "golge", shadows))
 		fog = bool(cf.get_value(SECTION, "sis", fog))
 		view = clampi(int(cf.get_value(SECTION, "gorus", view)), 3, 6)
+		quality = clampi(int(cf.get_value(SECTION, "grafik", quality)), 0, 2)
 	else:
 		master_db = AudioServer.get_bus_volume_db(0)
 	apply()
@@ -47,6 +49,8 @@ func apply() -> void:
 			w.env.fog_enabled = fog
 		if w.city != null:
 			w.city.view = view
+		if w.atmo != null:
+			w.atmo.set_quality(quality)
 
 
 func save() -> void:
@@ -57,6 +61,7 @@ func save() -> void:
 	cf.set_value(SECTION, "golge", shadows)
 	cf.set_value(SECTION, "sis", fog)
 	cf.set_value(SECTION, "gorus", view)
+	cf.set_value(SECTION, "grafik", quality)
 	cf.save(PATH)
 
 
@@ -65,7 +70,8 @@ func text() -> String:
 	if not ENABLED:
 		return ""
 	return ("AYARLAR\n1/2: fare hassasiyeti  %.1fx\n3/4: ana ses  %d dB      5/6: efekt sesi  %d dB\n" % [mouse, int(master_db), int(fx_db)]) + \
-		("7: gölge  %s      8: sis  %s      9/0: görüş mesafesi  %d (%d m)\n" % ["açık" if shadows else "kapalı", "açık" if fog else "kapalı", view, view * 96])
+		("7: gölge  %s      8: sis  %s      9/0: görüş mesafesi  %d (%d m)\n" % ["açık" if shadows else "kapalı", "açık" if fog else "kapalı", view, view * 96]) + \
+		("G: grafik kalitesi  %s\n" % ["Düşük", "Orta", "Yüksek"][quality])
 
 
 # Tuşu işlediyse true döner (title_screen yeniden çizer).
@@ -93,6 +99,8 @@ func key(k: int) -> bool:
 			view = maxi(3, view - 1)
 		KEY_0:
 			view = mini(6, view + 1)
+		KEY_G:
+			quality = (quality + 1) % 3
 		_:
 			return false
 	apply()

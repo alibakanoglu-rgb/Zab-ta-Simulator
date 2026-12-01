@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v39 — 01.12.2026 (test bekliyor)
+- **Atmosfer (H8):** sinematik ton eşleme (ACES), biraz daha canlı renkler; sabah güneşi pembe-turuncu, akşamüstü **altın saat** (güneş, gök ufku ve sis ısınır).
+- **Gece sokak lambaları gerçekten aydınlatıyor:** oyuncuya en yakın lambaların altında kaldırımda sarı **ışık havuzları** (Orta: 8, Yüksek: 16 lamba).
+- **Grafik kalitesi:** Esc menüsünde **G** tuşu → Düşük / Orta / Yüksek. Düşük: glow yok, lamba ışığı yok, kısa gölge mesafesi (zayıf bilgisayar). Yüksek: SSAO (köşe ve bina diplerinde yumuşak gölge), 2x MSAA, uzun gölge. Ayar `user://ayarlar.cfg`'ye kaydedilir.
+- **Kapatma:** `world3d/atmosphere3d.gd` içindeki `const ENABLED: bool = true` → `false` (v38 ışığı).
+- Riskler: düşük-orta. Yüksek kalite FPS düşürebilir (SSAO + MSAA); F3 ile bak. Gece pozlaması biraz artırıldı; çok aydınlık gelirse `update()` içindeki `tonemap_exposure` değerini düşür.
+
 ## v38 — 01.12.2026 (test bekliyor)
 - **Su (H7):** Boğaz ve Haliç artık düz mavi karo değil: dalgalanan yüzey, güneşte parıltı, ufka doğru gökyüzü yansıması; kıyıya yakın su daha açık ve bulanık, rıhtım dibinde çırpınan **köpük**. Yağmurda deniz daha dalgalı.
 - **Gece:** kıyı ışıklarının suda titreyen sarı yansımaları.

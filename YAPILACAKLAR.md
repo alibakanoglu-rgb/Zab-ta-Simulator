@@ -17,7 +17,7 @@ _(boş)_
 **H5b. Sokak mobilyası etkileşimi:** v37 eşyaları yalnız görsel. Konteyner/büfe/durak/park araba için 2D engel (`Game.set_blockers`), kediye yaklaşınca E ile "sev" (miyav, küçük moral), durakta otobüs bekleyen yayalar; konteyner etrafına işgal/çöp denetimi görevi bağlanabilir.
 **H6. Arazi ve yokuşlar:** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel.
 **H7b. Kıyı hayatı:** v38 sonrası — rıhtımda oltacılar ve kova, kıyıda bank + çay bahçesi, martıya simit atan yolcu, uzakta geçen tanker/şilep silueti, vapur arkasında köpük izi.
-**H8. Atmosfer ve ışık:** WorldEnvironment ayarı (ton eşleme ACES, SSAO, glow), gün doğumu/batımı renk geçişi, gecede vitrin ve pencere ışık çeşitliliği, sokak lambası ışık havuzları; ayarlar menüsüne "grafik kalitesi" (Düşük/Orta/Yüksek).
+**H8b. Gece ayrıntısı:** v39 sonrası — vitrin ışığının kaldırıma düşen sıcak yansıması (shader'da zemin katı önü), refüj (v36) direklerine de ışık havuzu, neon tabela titremesi, uzak siluette pencere ışığı yoğunluğunun saate göre azalması (gece 2'de çoğu karanlık).
 **H9. Simge yapılar detayı:** cami (ana kubbe + yarım kubbeler + şadırvan + minare şerefesi), Galata Kulesi, köprü (Galata köprüsü iki katlı, oltacılar), vapur iskelesi binası, saat kulesi. `landmarks.gd` yükseltmesi.
 **H10. Semt kimlikleri:** Beyoğlu, Fatih/Balat, Kadıköy, Beşiktaş, Üsküdar, varoş — her biri için tipoloji oranı, renk paleti, tabela yoğunluğu, sokak genişliği hissi tablo halinde (`data/semtler.json`).
 **H11. Diğer bölgeler:** aynı kit Antalya (Kaleiçi taş ev, beyaz otel blokları), Bodrum (beyaz kübik evler, mavi pancur), Adana (geniş cadde, betonarme, balkon gölgelikleri) için semt tablosu.
@@ -43,6 +43,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v39: H8 atmosfer ve ışık (`world3d/atmosphere3d.gd`: ACES + renk düzeltme, sabah/akşam altın saat, gece en yakın lambalara OmniLight havuzu, Esc → G grafik kalitesi Düşük/Orta/Yüksek: glow, SSAO, FXAA/MSAA, gölge mesafesi).
 - v38: H7 su ve kıyı (`world3d/water3d.gd` + `water.gdshader` + `gull.gdshader`: dalgalı deniz, kıyı köpüğü, gece yansıması, granit rıhtım + baba + usturmaça + halat, sallanan balıkçı tekneleri, martılar).
 - v37: H5 sokak mobilyası (`world3d/street_furniture3d.gd` + `data/sokak_esyasi.json`: konteyner, beton direk + kablo, durak, büfe, ATM, çay ocağı, bariyer, park araba/motor, kedi, köpek, mama kabı).
 - v36: H4b refüj ve rampalar (`world3d/medians3d.gd`: yol çizgisi ortasında siyah-sarı/granit bordürlü refüj, kireçli ağaç, çift kollu direk, şimşir; kaldırım ucu rampası + sarı kabartmalı yüzey, köşede kaldırım dönüşü).
