@@ -12,8 +12,8 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### ÖNE ÇEKİLENLER (kullanıcı isteği 01.12 — FAZ 2'nin kalanından ÖNCE, sırayla)
+**Ö3. Bina tasarımı — REFERANSLAR GELDİ (01.12): `art/referans/` 7 semt + `art/referans/GOZLEM.md` (ölçü, renk kodu, uygulama sırası). GOZLEM.md sonundaki sıraya göre her oturumda 1-2 madde uygula.** Eski not: Kullanıcı semt semt fotoğraf yollayacak → `art/referans/<semt>/`. Gelince her semt için biçim/oran/renk gözlemi yap (pencere oranı, kat yüksekliği, cumba, balkon korkuluğu, zemin kat dükkân, sıva rengi, çatı) ve `buildings3d.gd` / `parcels3d.gd` / `facade_life3d.gd` / `data/semtler.json`'a uygula; ilk semt için bir iş, sonra semt başına bir iş. Fotoğraflar oyuna doku olarak KONMAZ. Fotoğraf yoksa bu işi atla, sıradakine geç.
 **Ö2c. Taksi ve metrobüs içi:** v94/v95 düzeniyle (`dolmus_ici3d.gd`, `otobus_ici3d.gd`: hidden_vehicle + cam_on/camera + V) BiTaksim (not: `taksi.gd` state 3 şu an yolculuk EKRANI, gerçek sürüş yok — önce taksinin yol ağında gerçekten gitmesi gerekir (`taksi_rota.gd` BFS yeniden kullanılabilir); sonra arka koltuk, taksimetre ekranı, şoför sohbeti, tespih, futbol takımı atkısı — parodi renkler) ve metrobüs (`metrobus.gd`, körüklü gövde 18.5 m, körük dönerken iç kıvrım, tıklım tıklım). Ayrı dosyalar, `ENABLED`. Otobüs içi kapılar durağın tarafına göre açılsın (otobus_kapi3d `face`).
-**Ö3. Bina tasarımı (Street View fotoğrafları gelince):** Kullanıcı semt semt fotoğraf yollayacak → `art/referans/<semt>/`. Gelince her semt için biçim/oran/renk gözlemi yap (pencere oranı, kat yüksekliği, cumba, balkon korkuluğu, zemin kat dükkân, sıva rengi, çatı) ve `buildings3d.gd` / `parcels3d.gd` / `facade_life3d.gd` / `data/semtler.json`'a uygula; ilk semt için bir iş, sonra semt başına bir iş. Fotoğraflar oyuna doku olarak KONMAZ. Fotoğraf yoksa bu işi atla, sıradakine geç.
 
 ### FAZ 1 — HARİTA (öncelik)
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
@@ -32,7 +32,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 ## BEKLEYEN (kullanıcı gerektirir)
 - Sokak hayatı karakter çizimleri (dilenci, su satan çocuk, mendil satan kadın): kullanıcı Gemini'de üretecek → `art/concept/`.
 - Diğer karakter modelleri (Hunyuan3D, hy3d.tencent.ai — kullanıcının e-posta girişi lazım). Çizimler `art/concept/`.
-- **Street View referansları:** kullanıcı semt başına 3-5 ekran görüntüsü alıp `art/referans/<semt>/` klasörüne koyabilir (her biri <1 MB). Yalnızca gözlem için, oyuna konmaz. **01.12: kullanıcı yollayacağını söyledi (Ö3 bekliyor).**
+- **Street View referansları:** kullanıcı semt başına 3-5 ekran görüntüsü alıp `art/referans/<semt>/` klasörüne koyabilir (her biri <1 MB). Yalnızca gözlem için, oyuna konmaz. **01.12: 7 semt Gemini referansı geldi (balat, cihangir, tarlabasi, moda, uskudar, eminonu, besiktas). Gerçek Street View gelirse aynı klasörlere eklenir.**
 - **GitHub Models iş akışı:** `.github/workflows/model-onerileri.yml` her gün 10:40'da NPC replik önerisi üretir. İlk denemeyi kullanıcı GitHub > Actions > "Model önerileri" > **Run workflow** ile elle başlatabilir; hata verirse ekran görüntüsü at. Gemini bağlanınca aynı düzenle ikinci bir öneri iş akışı eklenecek.
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
