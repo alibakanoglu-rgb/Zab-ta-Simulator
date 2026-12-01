@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v53 — 01.12.2026 (test bekliyor)
+- **Esnaf tabelaları (H10c):** apartman ve taş binaların zemin kat dükkânlarının üstünde renkli kutu tabelalar ve dükkân adları ("Öz Bereket Tuhafiye", "Telefoncu Memo", "Dönerci Başkan", "Köfteci Yusuf'un Komşusu"...). Balkon ya da cumba varsa tabela korkuluğun önüne asılır. Yazılar gece de okunur.
+- Sade cephelerde bazen **yana çıkan bayrak tabela** (KUAFÖR, DÖNER, ÇAY...) ve birinci kata asılmış **vinil afiş** ("KAPANIYORUZ! (2009'DAN BERİ)", "YENİ SEZON GELDİ (GEÇEN SEZON)"); apartman pencerelerinde **KİRALIK / SATILIK** levhaları.
+- **Yoğunluk semte göre:** İstiklal, Aksaray, Eminönü, Kadıköy çarşı tabela dolu; Süleymaniye, Fenerbahçe, Tarlabaşı sakin (`data/semtler.json` `tabela` çarpanı).
+- **Yeni semtler:** Anadolu yakasının kuzeyinde **Üsküdar** (ahşap ev + apartman karışımı, sıcak renkler) ve batı ucunda **Yamaçtepe** (gecekondudan apartmanlaşmış, kaçak katlı, beton gri). Semt adı girişte sağ altta çıkar.
+- **Kapatma:** `world3d/esnaf_tabela3d.gd` → `const ENABLED: bool = true` → `false`. Yeni semtler: `data/semtler.json`'dan `uskudar`, `uskudar_sahil`, `yamactepe` kayıtlarını sil.
+- Riskler: düşük-orta. Yazılar 55 m içinde görünür; FPS düşerse `LABEL_M` (55) küçültülür ya da `BASE_P` azaltılır. Tabela balkonla çakışırsa ekran görüntüsü at.
+
 ## v52 — 01.12.2026 (test bekliyor)
 - **İki katlı Galata köprüsü (H9b):** Eminönü ile Karaköy iskeleleri arasındaki köprünün iki yanında suyun hemen üstünde **balık lokantası sırası**: çizgili tenteler, beyaz örtülü masalar, yemek yiyenler, tezgâh, ışıklı tabelalar ("Hamsi Sarayı", "İstavrit Kardeşler", "Balık Ekmek Plus"...). Gece tente altındaki ışık şeridi yanar.
 - Lokantaların üstünde korkuluklu **üst kat**: sıra sıra **oltacılar** (olta, misina, kova) ve köprü fenerleri. Uzaktan bakınca köprü iki katlı görünür.

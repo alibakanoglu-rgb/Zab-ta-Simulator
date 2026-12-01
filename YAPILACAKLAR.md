@@ -13,7 +13,7 @@ _(boş)_
 
 ### FAZ 1 — HARİTA (öncelik)
 **H6b. Arazi ve yokuşlar (H6a uzak siluet v45'te bitti):** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel. _(01.12 notu: her 3D katman (city3d, buildings, sokak eşyası, yaya, araç, su) y=0 varsayıyor; Godot'ta denenmeden tek oturumda güvenle yapılamadığı için v44-46 test edilene kadar H9'a geçildi. Öneri: önce `terrain.gd` + `Game.ground_y(p)` + yalnız oyuncu/kamera, sonra katman katman.)_
-**H10c. Semt kimliği 2. adım:** `data/semtler.json` `tabela` çarpanını shop_signs3d/cephe tabelalarına bağla; Üsküdar ve varoş (gecekondu → apartmanlaşmış) semtleri haritada yok — `tools/zones.json`'a alan eklenip tilegen ile üretilmeli; (semt adı gösterimi v50'de yapıldı).
+**H10d. Üsküdar simgeleri:** Üsküdar semt tablosu v53'te eklendi (Anadolu yakası kuzeyi, rect 1150-1300 × 212-330); simge yapılar yok: Kız Kulesi (suda küçük ada + kule), Mihrimah Sultan Camii, Üsküdar İskelesi. `data/venues.json`'a yeni kimlikle eklenip `python3 tools/tilegen.py` çalıştırılmalı (v53'te denendi: tilegen bugünkü tiles.png'yi birebir üretiyor, ama venue eklemek rng sırasını değiştirebilir — önce/sonra fark sayısına bak).
 
 ### FAZ 2 — ULAŞIM (harita bitince)
 **U1. Binilebilir toplu taşıma:** `transit.json` hatlarını 3D'de görünür yap: tramvay (T1) rayda gerçek sefer, durak platformu + İstanbulkard turnikesi; oyuncu durakta E ile biner, araç içinden kamera, durakta iner.
@@ -36,6 +36,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v53: H10c esnaf tabelaları (`world3d/esnaf_tabela3d.gd`, facade_life3d.side'dan; semt `tabela` çarpanı semt3d'ye eklendi; yazılar parsels3d.ads → Label3D, girişte 6./7. alan = görünürlük/shaded). Üsküdar (2 dikdörtgen) ve Yamaçtepe semt tabloları (alan zaten yapılıydı, tilegen gerekmedi).
 - v52: H9b köprü ve iskele hayatı (`world3d/bridge_life3d.gd`: Eminönü–Karaköy iskelelerinin ortasına en yakın köprü kümesi iki katlı — alt kat balık lokantaları, üst kat oltacı + fener; diğer köprülerde oltacı ve fener; `landmark_detail3d`: iskele önü turnike + simitçi `PIER_FRONT`, cami avlusu en açık yöne `ORIENT`).
 - v51: H11b bölgesel cephe (`world3d/region_facade3d.gd`: Bodrum pancur + begonvil, Adana balkon gölgelik bezi + sık klima, Antalya otel cam korkuluk; facade_life3d'den çağrılır). Antalya otel havuzu yapılmadı (parsel/avlu verisi yok).
 - v50: H10b semt adı (`ui/semt_adi.gd`: semte girince sağ altta ad + not, 30 sn tekrar engeli).

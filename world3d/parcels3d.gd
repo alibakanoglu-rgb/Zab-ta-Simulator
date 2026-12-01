@@ -481,9 +481,9 @@ func make_labels(parent: Node3D) -> void:
 		l.pixel_size = float(a[3])
 		l.modulate = a[4]
 		l.outline_size = 0
-		l.shaded = true
+		l.shaded = bool(a[6]) if a.size() > 6 else true            # v53: esnaf tabelası gece de okunur
 		l.double_sided = false
-		l.visibility_range_end = 260.0
+		l.visibility_range_end = float(a[5]) if a.size() > 5 else 260.0
 		var nrm: Vector3 = a[1]
 		var pos: Vector3 = a[0]
 		l.transform = Transform3D(Basis.looking_at(-nrm, Vector3.UP), pos)

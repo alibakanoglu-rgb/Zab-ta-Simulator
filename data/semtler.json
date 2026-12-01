@@ -1,5 +1,5 @@
 {
- "_aciklama": "v48 H10 semt kimlikleri. rect: karo (x0,y0,x1,y1). mix: bina tipi birikimli olasılık (eski/apartman/tas/kacak/plaza). kat: apartman [taban üst kat, aralık]. plaza: 3x3 hücrenin plaza olma olasılığı. palet: apartman duvar renkleri. tabela: tabela yoğunluğu çarpanı (ileride). world3d/semt3d.gd okur.",
+ "_aciklama": "v48 H10 semt kimlikleri. rect: karo (x0,y0,x1,y1). mix: bina tipi birikimli olasılık (eski/apartman/tas/kacak/plaza). kat: apartman [taban üst kat, aralık]. plaza: 3x3 hücrenin plaza olma olasılığı. palet: apartman duvar renkleri. tabela: esnaf tabelası yoğunluğu çarpanı (v53, world3d/esnaf_tabela3d.gd). world3d/semt3d.gd okur.",
  "paletler": {
   "pastel": [
    [
@@ -954,6 +954,95 @@
     445,
     1230,
     525
+   ]
+  },
+  "uskudar": {
+   "mix": [
+    [
+     "eski",
+     0.35
+    ],
+    [
+     "apartman",
+     0.88
+    ],
+    [
+     "tas",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "sicak",
+   "tabela": 1.1,
+   "not": "Ahşap konaklar, çarşı camisi, iskelede simit-çay. Avrupa'ya karşıdan bakmanın en güzel yeri.",
+   "ad": "Üsküdar",
+   "rect": [
+    1150,
+    212,
+    1300,
+    272
+   ]
+  },
+  "uskudar_sahil": {
+   "mix": [
+    [
+     "eski",
+     0.35
+    ],
+    [
+     "apartman",
+     0.88
+    ],
+    [
+     "tas",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "sicak",
+   "tabela": 1.1,
+   "not": "Ahşap konaklar, çarşı camisi, iskelede simit-çay. Avrupa'ya karşıdan bakmanın en güzel yeri.",
+   "ad": "Üsküdar",
+   "rect": [
+    1115,
+    272,
+    1185,
+    330
+   ]
+  },
+  "yamactepe": {
+   "mix": [
+    [
+     "kacak",
+     0.55
+    ],
+    [
+     "apartman",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    3
+   ],
+   "plaza": 0.0,
+   "palet": "beton",
+   "tabela": 0.8,
+   "not": "Gecekondudan apartmana: her kat başka yıl, başka usta. Komşuluk hâlâ gecekondu sıcaklığında.",
+   "ad": "Yamaçtepe",
+   "rect": [
+    150,
+    250,
+    220,
+    430
    ]
   }
  },

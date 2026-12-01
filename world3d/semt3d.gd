@@ -44,7 +44,7 @@ static func _load() -> void:
 			pal.append(Color(float(ca[0]), float(ca[1]), float(ca[2])))
 		var kat: Array = e.get("kat", [])
 		_list.append([Rect2i(int(r[0]), int(r[1]), int(r[2]) - int(r[0]), int(r[3]) - int(r[1])),
-			{"mix": mix, "kat": kat, "plaza": float(e.get("plaza", -1.0)), "palet": pal, "ad": String(e.get("ad", "")), "not": String(e.get("not", ""))}])
+			{"mix": mix, "kat": kat, "plaza": float(e.get("plaza", -1.0)), "palet": pal, "ad": String(e.get("ad", "")), "not": String(e.get("not", "")), "tabela": float(e.get("tabela", 1.0))}])
 
 
 # Karonun semt kaydı ({} = tablo yok).
