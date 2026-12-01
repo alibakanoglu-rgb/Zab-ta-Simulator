@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v77 — 01.12.2026 (test bekliyor)
+- **Çarşıda çay ocağı (U3l):** Mısır Çarşısı'nın L koridorunun dönüş köşesindeki boş nişte artık Kadir Usta'nın çay ocağı var: L tezgâh, pirinç semaver, tezgâhta dizili ince belli bardaklar, önünde iki tabure, üstünde "ÇAY OCAĞI" levhası ve sıcak lamba.
+- Nişin önünde **E**: ince belli çay (20 ₺), çay + simit (45 ₺) ya da **esnafa çay ısmarla** (120 ₺, koridordan "Eksik olma!" sesleri).
+- Tezgâh katı: içinden geçilmiyor; gezinen kalabalık da tezgâhın önünde hedef seçmiyor.
+- **Kapatma:** v75 ile aynı (`world3d/carsi_ici3d.gd` → `ENABLED`).
+- Riskler: düşük. Godot'ta denenmedi. Gezinen biri köşeden geçerken nadiren tezgâhın ucundan geçebilir.
+
 ## v76 — 01.12.2026 (test bekliyor)
 - **Mısır Çarşısı'nın içi kalabalık (U3k):** koridorda 26 kişi geziniyor: başörtülü teyzeler, kasketli amcalar, sırt çantalı gençler, fotoğraf makineli turistler. Yürürken kolları-bacakları sallanıyor, dükkân önlerinde durup tezgâha dönüp bakıyor, sonra L koridorun başka bir köşesine yürüyorlar.
 - Dükkân tezgâhlarının arkasındaki kutu esnaflar yerine sokaktaki gibi beyaz önlüklü esnaf modelleri.

@@ -12,6 +12,7 @@ extends Node3D
 #  * v76 U3k: koridorda gezinen kalabalık (people.gdshader yaya modelleri: teyze, amca, genç, turist), karodan
 #    komşu karoya ortak kenar üzerinden yürür (her bacak tek dikdörtgen içinde kalır, duvara girmez), dükkân
 #    önlerinde durup bakar; tezgâh arkalarında beyaz önlüklü esnaf modeli. Yalnız içerideyken güncellenir.
+#  * v77 U3l: L dönüşündeki köşe nişinde çay ocağı (semaver, ince belli bardaklar, tabureler, çaycı); E ile çay.
 #  * Dükkân önünde E: tadım (günde bir, bedava), alışveriş, fiyat etiketi denetimi (zabıta işi, Game.stat "uyari").
 # KAPATMA: ENABLED = false → çarşıya girilmez, dış bina eskisi gibi (eminonu3d).
 
@@ -70,6 +71,7 @@ var _adj: Dictionary = {}                   # Vector2i → [[komşu karo, ortak 
 var _walkers: Array = []                    # {"p", "t", "prev", "way", "pause", "spd", "dir", "v", "slot", "sd"}
 var _sellers: Array = []                    # [Vector3, yaw]
 var _ppl: Dictionary = {}                   # tip → MultiMesh
+var _blocks: Array = []                     # yürünmez Rect2 (metre): çay ocağı tezgâhı
 
 
 func setup(wd) -> void:
@@ -154,6 +156,9 @@ func fits(p: Vector2) -> bool:
 	for o in [Vector2(-0.3, -0.3), Vector2(0.3, -0.3), Vector2(-0.3, 0.3), Vector2(0.3, 0.3)]:
 		if not _in_rects(pm + (o as Vector2), 0.0):
 			return false
+		for bk in _blocks:
+			if (bk as Rect2).has_point(pm + (o as Vector2)):
+				return false
 	return true
 
 
@@ -183,6 +188,7 @@ func _build(em) -> void:
 	_sellers.clear()
 	_ppl.clear()
 	_adj.clear()
+	_blocks.clear()
 	_trect = {}
 	_ok = false
 	inside = false
@@ -422,6 +428,7 @@ func _build(em) -> void:
 	lbl.position = Vector3(lp.x, fy + DOOR_H + 0.25, lp.y)
 	lbl.rotation.y = atan2(-_gate_out.x, -_gate_out.y)
 	_root.add_child(lbl)
+	_tea_nooks(st, gl, inner, trect, lights)
 	var mi: MeshInstance3D = MeshInstance3D.new()
 	mi.mesh = st.commit()
 	mi.material_override = _mat
@@ -535,12 +542,104 @@ func _shop(st: SurfaceTool, gl: SurfaceTool, base: Vector2, ax: Vector2, ov: Vec
 	_root.add_child(lb)
 
 
+# ---------- köşe nişi çay ocağı (v77 U3l) ----------
+# Dört komşusu da iç karo olan (kesiksiz) karonun, köşegen komşusu iç olmayan çeyreği: iki dükkân şeridinin
+# bölmeleri arasında kalan boş niş. Köşeye L tezgâh, semaver, bardaklar, çaycı; önüne iki tabure.
+func _tea_nooks(st: SurfaceTool, gl: SurfaceTool, inner: Dictionary, trect: Dictionary, lights: Array) -> void:
+	var fy: float = floor_y
+	var wood: Color = Color(0.45, 0.28, 0.15)
+	var brass: Color = Color(0.85, 0.65, 0.25)
+	var n: int = 0
+	for k in trect.keys():
+		var t: Vector2i = k
+		var full: bool = true
+		for o in NB:
+			if not inner.has(t + (o as Vector2i)):
+				full = false
+		if not full:
+			continue
+		for dg in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
+			var dd: Vector2i = dg
+			if inner.has(t + dd) or n >= 2:
+				continue
+			n += 1
+			var d: Vector2 = Vector2(dd)
+			var c: Vector2 = (Vector2(t) + Vector2(0.5, 0.5) + d * 0.5) * 6.0      # karo köşesi (nişin dip köşesi)
+			var blk: Rect2 = Rect2(c, Vector2.ZERO).expand(c - d * 1.4)
+			_blocks.append(blk)
+			# L tezgâh: köşeden 0.8-1.4 m uzakta, iki kol
+			var t0: Vector2 = c - d * 1.4
+			var t1: Vector2 = c - Vector2(d.x * 0.8, d.y * 1.4)
+			var t2: Vector2 = c - Vector2(d.x * 1.4, d.y * 0.8)
+			var ra: Rect2 = Rect2(t0, Vector2.ZERO).expand(c - Vector2(d.x * 0.8, 0.0))
+			var rb: Rect2 = Rect2(t0, Vector2.ZERO).expand(c - Vector2(0.0, d.y * 0.8))
+			for rr in [ra, rb]:
+				var r: Rect2 = rr
+				_lb(st, r.position.x, fy, r.position.y, r.end.x, fy + 0.95, r.end.y, wood)
+				_lb(st, r.position.x - 0.03, fy + 0.95, r.position.y - 0.03, r.end.x + 0.03, fy + 1.0, r.end.y + 0.03, Color(0.82, 0.8, 0.76))
+			# semaver: üst üste daralan pirinç kutular + baca
+			var sv: Vector2 = (t1 + t2) * 0.5
+			var rs: Array = [0.2, 0.17, 0.12, 0.07, 0.04]
+			for j in rs.size():
+				var r2: float = float(rs[j])
+				_lb(st, sv.x - r2, fy + 1.0 + float(j) * 0.12, sv.y - r2, sv.x + r2, fy + 1.12 + float(j) * 0.12, sv.y + r2, brass)
+			# ince belli bardaklar (kırmızı çay) tezgâh boyunca
+			for g in 5:
+				var gp: Vector2 = t0.lerp(c - Vector2(d.x * 0.85, d.y * 1.1), float(g) / 4.0) if g < 3 else t0.lerp(c - Vector2(d.x * 1.1, d.y * 0.85), float(g - 2) / 3.0)
+				_lb(st, gp.x - 0.035, fy + 1.0, gp.y - 0.035, gp.x + 0.035, fy + 1.11, gp.y + 0.035, Color(0.62, 0.12, 0.06))
+				_lb(st, gp.x - 0.06, fy + 1.0, gp.y - 0.06, gp.x + 0.06, fy + 1.005, gp.y + 0.06, Color(0.9, 0.9, 0.92))
+			# tabureler ve duvarda "ÇAY OCAĞI" levhası, tepede lamba
+			for sg in [Vector2(-2.2, -1.2), Vector2(-1.2, -2.2)]:
+				var sp: Vector2 = c + Vector2(d.x * (sg as Vector2).x, d.y * (sg as Vector2).y)
+				_lb(st, sp.x - 0.18, fy, sp.y - 0.18, sp.x + 0.18, fy + 0.42, sp.y + 0.18, Color(0.2, 0.42, 0.75))
+			var lp: Vector2 = c - d * 0.7
+			_lb(gl, lp.x - 0.15, fy + 2.5, lp.y - 0.15, lp.x + 0.15, fy + 2.8, lp.y + 0.15, Color(1.0, 0.8, 0.45))
+			lights.append(Vector3(lp.x, fy + 2.4, lp.y))
+			var lbl: Label3D = Label3D.new()
+			lbl.text = "ÇAY OCAĞI"
+			lbl.font = FONT
+			lbl.font_size = 48
+			lbl.pixel_size = 0.005
+			lbl.modulate = Color(0.98, 0.85, 0.45)
+			lbl.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+			lbl.position = Vector3(lp.x, fy + 3.1, lp.y)
+			_root.add_child(lbl)
+			# çaycı: köşede, tezgâhın arkasında, nişe bakar
+			var cp: Vector2 = c - d * 0.45
+			_sellers.append([Vector3(cp.x, fy, cp.y), atan2(d.x, d.y)])
+			_shops.append({"p": c - d * 2.1, "n": "Çay Ocağı Kadir Usta", "k": 5})
+
+
+func _tea_menu() -> void:
+	var m = _wd.main
+	m.menu.open("Çay Ocağı Kadir Usta — Enerji: %d/100   Cüzdan: %s ₺" % [Game.energy, Game.fmt(Game.money)], [
+		{"t": "İnce belli çay — 20 ₺ (enerji +4, 5 dk)", "cb": m._buy.bind("Tavşan kanı çay geldi. Esnaflar \"afiyet olsun zabıta bey\" dedi, sen de bir an çarşılı oldun", 20, 4, 5)},
+		{"t": "Çay + simit — 45 ₺ (enerji +12, 10 dk)", "cb": m._buy.bind("Çayın yanına simit. Taburede oturdun, çarşının uğultusunu dinledin", 45, 12, 10)},
+		{"t": "Esnafa çay ısmarla — 120 ₺ (tüm koridor sana dua eder)", "cb": _tea_treat}])
+
+
+func _tea_treat() -> void:
+	if Game.money < 120:
+		Game.toast.emit("Kadir Usta: \"Cebin yetmiyor abi, niyetin yeter. Bir dahakine.\"")
+		return
+	Game.eat(120, 2)
+	Game.toast.emit("Kadir Usta tepsiyi doldurup koridora çıktı: \"Zabıta beyden!\" Dükkânlardan \"Eksik olma!\" sesleri yükseldi.")
+
+
 # ---------- kalabalık (v76 U3k) ----------
 func _rand_in(r: Rect2) -> Vector2:
 	var g: Rect2 = r.grow(-0.6)
 	if g.size.x <= 0.0 or g.size.y <= 0.0:
 		return r.get_center()
-	return Vector2(_rng.randf_range(g.position.x, g.end.x), _rng.randf_range(g.position.y, g.end.y))
+	for _i in 6:
+		var q: Vector2 = Vector2(_rng.randf_range(g.position.x, g.end.x), _rng.randf_range(g.position.y, g.end.y))
+		var ok: bool = true
+		for bk in _blocks:
+			if (bk as Rect2).grow(0.5).has_point(q):
+				ok = false
+		if ok:
+			return q
+	return r.get_center()
 
 
 func _make_crowd() -> void:
@@ -697,6 +796,9 @@ func key_e() -> bool:
 	var sh: Dictionary = _near_shop(pm)
 	if sh.is_empty():
 		return false
+	if int(sh["k"]) == 5:
+		_tea_menu()
+		return true
 	_shop_menu(sh)
 	return true
 
@@ -762,6 +864,8 @@ func _shop_call(pm: Vector2) -> void:
 			best = s
 	if best.is_empty():
 		return
+	if int(best["k"]) >= CALLS.size():
+		return
 	var cl: Array = CALLS[int(best["k"])]
 	var p: Vector2 = best["p"]
 	_wd.main.bubbles.say(p * PX + Vector2(0.0, 40.0), String(cl[_rng.randi() % cl.size()]))
@@ -779,5 +883,7 @@ func hud_prompt() -> Dictionary:
 		return {"prompt": "Mısır Çarşısı kapısı", "prompt_sub": "E: dışarı çık", "prompt_key": "E"}
 	var sh: Dictionary = _near_shop(pm)
 	if not sh.is_empty():
+		if int(sh["k"]) == 5:
+			return {"prompt": String(sh["n"]), "prompt_sub": "E: çay iç · esnafa çay ısmarla", "prompt_key": "E"}
 		return {"prompt": String(sh["n"]), "prompt_sub": "E: tadım · alışveriş · etiket denetimi", "prompt_key": "E"}
 	return {}
