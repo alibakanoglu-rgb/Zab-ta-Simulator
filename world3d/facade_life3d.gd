@@ -9,6 +9,7 @@ extends RefCounted
 # KAPATMA: ENABLED = false → cephe eşyaları çizilmez, gece kepenk inmez.
 
 const ENABLED: bool = true
+const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c giriş basamakları
 const RF = preload("res://world3d/region_facade3d.gd")   # v51 H11b bölgesel cephe (RF.ENABLED)
 const ET = preload("res://world3d/esnaf_tabela3d.gd")    # v53 H10c esnaf tabelaları (ET.ENABLED)
 
@@ -121,6 +122,7 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 	if entrance:
 		var eo: float = -2.6 if b._pc.hi(s) < 6.0 else 0.0          # v40: köşe dükkânı sağdaysa giriş sola kayar
 		var door: Color = Color(0.32, 0.22, 0.15) if rng.randf() < 0.5 else Color(0.55, 0.57, 0.6)
+		KD.steps(b, sd, s, eo + 3.3, eo + 4.6)                    # v60: kaide yüksekse kapı önüne basamak
 		b._fq(sd, s, eo + 3.4, eo + 4.5, 0.03, 0.0, 2.3, Color(0.85, 0.84, 0.8))
 		b._fq(sd, s, eo + 3.5, eo + 4.4, 0.05, 0.0, 2.2, door)
 		b._fq(sd, s, eo + 3.6, eo + 4.3, 0.06, 1.2, 2.05, Color(0.2, 0.26, 0.3))

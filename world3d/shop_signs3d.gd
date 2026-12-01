@@ -10,6 +10,7 @@ const STANDS: bool = true                        # v30: cephe yoksa (tek katlı 
 const Cats = preload("res://cats.gd")
 const PX_PER_M: float = 8.0
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
+const KD = preload("res://world3d/kaide3d.gd")       # v60: cephedeki tabela bina tabanına oturur
 const TILE_PX: float = 48.0
 const TILE_M: float = 6.0
 const POOL: int = 18
@@ -212,7 +213,7 @@ func _process(delta: float) -> void:
 			var leg: MeshInstance3D = legs[li]
 			leg.visible = stand
 			leg.position = Vector3((w * 0.5 - 0.12) * (-1.0 if li == 0 else 1.0), -STAND_Y * 0.5, 0.0)
-		root.position = p + Vector3(0.0, TR.at(p.x, p.z), 0.0)       # v56: yokuşta cepheyle birlikte
+		root.position = p + Vector3(0.0, KD.facade_y(p.x, p.z), 0.0)   # v60: cephe tabanıyla birlikte
 		root.rotation = Vector3(0.0, float(pl[1]), 0.0)
 		root.visible = true
 	for j in range(k, _slots.size()):

@@ -66,6 +66,7 @@ var _sg = null
 const BR = preload("res://world3d/bridge_life3d.gd")      # v52 köprü hayatı: iki katlı Galata, oltacılar (BR.ENABLED)
 var _br = null
 const TR = preload("res://world3d/terrain3d.gd")          # v56 H6b tepeler ve merdivenli sokaklar (TR.ENABLED)
+const KD = preload("res://world3d/kaide3d.gd")            # v60 H6c sabit bina tabanı (KD.ENABLED)
 
 
 func _init() -> void:
@@ -173,7 +174,7 @@ func height_at_px(p: Vector2) -> float:
 
 # v56: binanın çatısının dünyadaki yüksekliği (zemin + bina). Kamera çarpışması bunu kullanır.
 func top_at_px(p: Vector2) -> float:
-	return height_at_px(p) + TR.at_px(p)
+	return height_at_px(p) + KD.facade_px(p)                 # v60: bina karosunda parsel tabanı
 
 
 func _process(_d: float) -> void:
@@ -336,6 +337,10 @@ func _build_chunk(k: Vector2i) -> void:
 		sdet = SurfaceTool.new()
 		sdet.begin(Mesh.PRIMITIVE_TRIANGLES)
 		sd = sdet
+	if KD.on():
+		st.set_uv2(Vector2.ZERO)                     # v60: UV2 biçimi ilk köşeden önce açılsın (kaide3d)
+		if sdet != null:
+			sdet.set_uv2(Vector2.ZERO)
 	var nb: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
 	if Bld.ENABLED:
 		_bld.ads_begin()

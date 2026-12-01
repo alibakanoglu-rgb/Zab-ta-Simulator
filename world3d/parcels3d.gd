@@ -487,5 +487,7 @@ func make_labels(parent: Node3D) -> void:
 		var nrm: Vector3 = a[1]
 		var pos: Vector3 = a[0]
 		l.transform = Transform3D(Basis.looking_at(-nrm, Vector3.UP), pos)
+		if a.size() > 7 and bool(a[7]):
+			l.set_meta("arazi", true)                # v60: bina tabanı zaten eklendi (kaide3d.tile_end)
 		parent.add_child(l)
 	ads.clear()

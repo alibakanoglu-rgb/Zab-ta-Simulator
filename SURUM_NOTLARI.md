@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v60 — 01.12.2026 (test bekliyor)
+- **Binalar yokuşta dik duruyor (H6c):** eskiden yokuştaki binanın her köşesi ayrı yükseliyordu; duvarlar eğime yatıyor, pencere sıraları yokuşla birlikte eğri gidiyordu. Artık her bina (parsel) tek bir tabana oturuyor: **kat sıraları, balkonlar ve dükkân bantları yatay**.
+- **Taş istinat kaidesi:** yokuş aşağı taraftaki boşluğu kesme taştan bir kaide dolduruyor (0-2 m, üstünde açık renk başlık taşı, dipte nem lekesi). Cihangir, Galata, Balat sokaklarında binalar artık "basamak basamak" sıralanıyor.
+- **Giriş basamakları:** apartman kapısı kaidenin üstünde kalıyorsa kapının önünde taş basamaklar var.
+- Yokuşta yan yana iki bina farklı yükseklikte oturuyorsa aradaki sağır kalkan duvarı doğru boyda çiziliyor; duvar reklamları, esnaf tabelaları ve dükkân tabelaları binayla birlikte yükseliyor.
+- Düz yerlerde (ve Bodrum/Antalya/Adana'nın düz kesimlerinde) hiçbir şey değişmedi.
+- **Kapatma:** `world3d/kaide3d.gd` → `const ENABLED: bool = true` → `false` (v59 görünümüne döner). Kaide yüksekliği sınırı: `MAX_KAIDE`.
+- Riskler: orta. Godot'ta denenmedi. Bakılacaklar: yokuşta bina dibinde aralık ya da kaidenin kaldırımı örtmesi, tabelaların cepheden kopması, gece kaide rengi. Yokuş yukarı tarafta 2 m'den dik parsellerde zemin kat biraz toprağa gömülür (bilerek: Cihangir'deki yarı bodrum). Köşe dükkânlarına basamak yok.
+
 ## v59 — 01.12.2026 (test bekliyor)
 - **Yokuş hissi:** yokuş yukarı yürürken/koşarken yavaşlıyorsun (%11 eğimde ~%28 yavaş), inerken biraz hızlanıyorsun. Scooter da aynı.
 - Zabıta aracı yokuşta gaz verirken zorlanıyor, inişte kendiliğinden hızlanıyor (yerçekimi bileşeni). Dururken araç kaymaz.

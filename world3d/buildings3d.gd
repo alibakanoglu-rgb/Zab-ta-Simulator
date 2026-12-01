@@ -60,12 +60,14 @@ const FL = preload("res://world3d/facade_life3d.gd")   # v32 cephe hayatı (FL.E
 var _fl = null
 const SEMT = preload("res://world3d/semt3d.gd")      # v48 H10 semt kimlikleri (SEMT.ENABLED)
 const PC = preload("res://world3d/parcels3d.gd")      # v35 H1b parseller, köşe pahı, duvar reklamı (PC.ENABLED)
+const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c sabit bina tabanı + istinat kaidesi (KD.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
 var _pdir: int = 0             # parsel eşinin yönü (parcels3d.partner_dir)
 var _ah: float = 0.0           # parsel başına sabit rastgele sayı (iki yarı aynı kiremidi seçsin)
 var _x0: float = 0.0           # işlenen karonun köşesi
 var _z0: float = 0.0
+var _kb: float = 0.0           # v60: bu karonun sabit taban yüksekliği (kaide3d)
 
 
 func _init(c, facade: Array, pal: Array) -> void:
@@ -82,6 +84,7 @@ func reset(w: int, h: int) -> void:
 	_type.resize(w * h)
 	_type.fill(255)
 	_pc.reset(w, h)
+	KD.reset(city, _pc, w, h)
 
 
 # Karonun bina tipi (önbellekli; aynı karo her zaman aynı tipi alır).
@@ -252,6 +255,13 @@ func _rail(s2: SurfaceTool, s: int, u0: float, u1: float, d: float, y0: float, y
 # --- ana giriş: bir bina karosu ---
 # st = ana mesh (gölgeli), sd = ayrıntı mesh'i (150 m ötesinde çizilmez, gölgesiz)
 func build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
+	var a0: int = _pc.ads.size()
+	_kb = KD.tile_begin(st, sd, tx, ty)             # v60: bütün karo tek tabanla kalkar (kaide3d)
+	_build_tile(st, sd, tx, ty)
+	KD.tile_end(st, sd, _pc.ads, a0, _kb)
+
+
+func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 	_x0 = float(tx) * TILE
 	_z0 = float(ty) * TILE
 	var ax: int = tx
@@ -311,14 +321,17 @@ func build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 	for s in 4:
 		var nv: Vector2i = NB[s]
 		var nt: int = city.t_at(tx + nv.x, ty + nv.y)
+		var off: float = KD.offset(tx, ty, tx + nv.x, ty + nv.y, _kb)   # v60: komşu tabanı farkı
 		if city._is_build(nt):
-			var nh: float = city.height_at(tx + nv.x, ty + nv.y)
+			var nh: float = city.height_at(tx + nv.x, ty + nv.y) + off
 			if nh < pw_top:
-				city._side(st, _x0, _z0, _x0 + TILE, _z0 + TILE, nh, pw_top, s, blank)
+				city._side(st, _x0, _z0, _x0 + TILE, _z0 + TILE, maxf(nh, 0.0), pw_top, s, blank)
 				if PC.ENABLED and k != PLAZA:
-					_pc.maybe_ad(st, tx, ty, s, nh, pw_top)
+					_pc.maybe_ad(st, tx, ty, s, maxf(nh, 0.0), pw_top)
 		else:
 			street[s] = true
+		if KD.needs(self, s, _kb, off, street[s]):
+			KD.plinth(self, st, s, _kb)                   # v60: yokuş aşağı tarafta istinat kaidesi
 	match k:
 		OLD:
 			_old(st, sd, street, gh, fh, n, h, wall)

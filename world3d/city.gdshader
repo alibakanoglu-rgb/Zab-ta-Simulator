@@ -29,7 +29,8 @@ void vertex() {
 	// wpos düz zemine göre kalır: pencere katları ve dükkân bandı yokuşta da sokak seviyesinden sayılır.
 	arazi_y = 0.0;
 	if (arazi_on > 0.5) {
-		arazi_y = textureLod(arazi_tex, wpos.xz / arazi_boyut, 0.0).r;
+		// v60 H6c: bina köşeleri (UV2.y = 1) parsel başına sabit tabanla kalkar (kaide3d.gd): kat sıraları yatay
+		arazi_y = UV2.y > 0.5 ? UV2.x : textureLod(arazi_tex, wpos.xz / arazi_boyut, 0.0).r;
 		VERTEX.y += arazi_y;
 	}
 }
@@ -54,7 +55,7 @@ void fragment() {
 	float along = abs(wnrm.x) > 0.5 ? wpos.z : wpos.x;
 	bool vert = abs(wnrm.y) < 0.5;
 	// köşe alfası = yüzey türü (buildings3d.gd): 0 apartman, 1 eski ev, 2 taş apartman, 3 tuğla,
-	// 4 cam plaza, 5 sağır kalkan duvarı, 6 demir korkuluk, 7 kiremit, 8 sokak lambası, 9 düz
+	// 4 cam plaza, 5 sağır kalkan duvarı, 6 demir korkuluk, 7 kiremit, 8 sokak lambası, 9 düz, 10 arnavut kaldırımı, 11 istinat kaidesi (v60)
 	int kind = 9;
 	if (a < 0.10) { kind = 4; }
 	else if (a < 0.20) { kind = 1; }
@@ -65,7 +66,8 @@ void fragment() {
 	else if (a < 0.75) { kind = 6; }
 	else if (a < 0.85) { kind = 7; }
 	else if (a < 0.95) { kind = 8; }
-	else if (a < 0.985) { kind = 10; }
+	else if (a < 0.975) { kind = 10; }
+	else if (a < 0.985) { kind = 11; }
 	bool wall = kind <= 5 && vert;
 	if (kind == 6) {
 		// korkuluk: COLOR.r demir tonu, COLOR.b = üst kenar (mod 4 m) / 4; aralar delinir
@@ -225,6 +227,20 @@ void fragment() {
 		} else {
 			c *= 1.0 - 0.25 * smoothstep(0.2, 0.47, length(cf));
 		}
+	}
+	// v60 H6c istinat kaidesi: sıraları kayan düzensiz kesme taş, koyu derz, dipte nem lekesi
+	if (kind == 11 && vert) {
+		float row = floor(wpos.y / 0.34);
+		float bl = 0.55 + 0.5 * rnd(vec2(row, 4.1));
+		float q = along / bl + rnd(vec2(row, 9.3));
+		float fq = fract(q);
+		float fr = fract(wpos.y / 0.34);
+		c *= 0.82 + 0.3 * rnd(vec2(floor(q), row));
+		if (near_detail && (fq < 0.05 || fr < 0.09)) {
+			c *= 0.6;
+		}
+		c *= 0.75 + 0.25 * smoothstep(-1.8, -0.2, wpos.y);
+		rough = 0.97;
 	}
 	// H3 malzeme katmanı (yakın mesafe)
 	if (doku > 0.5 && near_detail) {
