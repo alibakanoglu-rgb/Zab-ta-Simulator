@@ -878,6 +878,7 @@ func _move(delta: float) -> void:
 		if _run_tired > 20.0:                  # 20 sn koşu = 1 enerji
 			_run_tired = 0.0
 			Game.energy = maxi(0, Game.energy - 1)
+	spd *= preload("res://world3d/terrain3d.gd").walk_factor(player.position, dir)   # v59: yokuş yukarı yavaş
 	var step: Vector2 = dir.normalized() * spd * tired * delta
 	# Eksen eksen dene: duvara çarpınca kayarak ilerler.
 	var p: Vector2 = player.position

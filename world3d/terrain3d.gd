@@ -11,6 +11,7 @@ extends RefCounted
 const ENABLED: bool = true
 const STAIRS: bool = true                # merdivenli yaya sokakları (yalnız görüntü)
 const TILE_M: float = 6.0
+const SLOPE_SPEED: bool = true           # v59: yokuşta yürüyüş/araç hızı etkilenir (kapatmak: false)
 
 static var _w: int = 0
 static var _h: int = 0
@@ -91,6 +92,22 @@ static func at(x: float, z: float) -> float:
 # 2D dünya pikselinden (8 px = 1 m) zemin yüksekliği.
 static func at_px(p: Vector2) -> float:
 	return at(p.x / 8.0, p.y / 8.0)
+
+
+# v59: 2D yönde eğim (yükselme / yatay mesafe; + yokuş yukarı). p: dünya pikseli, d: yön.
+static func grade_px(p: Vector2, d: Vector2) -> float:
+	if _w == 0 or not SLOPE_SPEED or d.length() < 0.001:
+		return 0.0
+	var dn: Vector2 = d.normalized()
+	return (at_px(p + dn * 16.0) - at_px(p - dn * 16.0)) / 4.0
+
+
+# v59: yaya hızı çarpanı: yokuş yukarı yavaşlar (%11'de ~%72), aşağı biraz hızlanır.
+static func walk_factor(p: Vector2, d: Vector2) -> float:
+	var g: float = grade_px(p, d)
+	if g > 0.0:
+		return clampf(1.0 - 2.5 * g, 0.7, 1.0)
+	return clampf(1.0 - 0.8 * g, 1.0, 1.1)
 
 
 # Konuma ve baş açısına göre eğime yatık dönüş (araçlar: burun yokuşa kalkar). Model -Z'ye bakar.

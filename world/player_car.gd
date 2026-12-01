@@ -63,6 +63,9 @@ func drive(delta: float) -> void:
 		speed -= (BRAKE if speed > 0.0 else ACCEL * 0.6) * delta
 	else:
 		speed = move_toward(speed, 0.0, FRICTION * delta)
+	# v59: yokuşta yerçekimi bileşeni (9.81 m/s² x eğim; 8 px = 1 m). Dururken sürtünme tutar, araç kaymaz.
+	if absf(speed) > 1.0 or gas > 0.0 or rev > 0.0:
+		speed -= preload("res://world3d/terrain3d.gd").grade_px(position, Vector2.UP.rotated(rotation)) * 78.5 * delta
 	speed = clampf(speed, REVERSE_MAX, MAX_SPEED)
 	# hız arttıkça direksiyon etkisi artar, durağanken dönmez
 	var turn_k = clampf(absf(speed) / 60.0, 0.0, 1.0) * signf(speed)

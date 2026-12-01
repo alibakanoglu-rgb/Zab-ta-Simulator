@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v59 — 01.12.2026 (test bekliyor)
+- **Yokuş hissi:** yokuş yukarı yürürken/koşarken yavaşlıyorsun (%11 eğimde ~%28 yavaş), inerken biraz hızlanıyorsun. Scooter da aynı.
+- Zabıta aracı yokuşta gaz verirken zorlanıyor, inişte kendiliğinden hızlanıyor (yerçekimi bileşeni). Dururken araç kaymaz.
+- **Kapatma:** `world3d/terrain3d.gd` → `const SLOPE_SPEED: bool = true` → `false` (yalnız hız etkisi kapanır, tepeler kalır).
+- Riskler: düşük. Kenar durum: arazi kapalıysa (ENABLED=false) etki yok.
+
 ## v58 — 01.12.2026 (test bekliyor)
 - **Seyir terasları (H6c'nin ilk parçası):** tepelerde, denize bakan yaya noktalarında küçük teraslar: taş zemin, denize bakan demir korkuluk, iki ahşap bank, **jetonlu dürbün** ve "Seyir Terası · semt adı" tabelası.
 - İstanbul'da 7 tane (Tarlabaşı sırtı, Taksim, İstiklal-Tünel, Süleymaniye, Yamaçtepe, Üsküdar...), Bodrum ve Antalya'da 7'şer, Adana'da 2 (Tepebağ höyüğü, baraj kıyısı). Yerler yükseklik haritasından otomatik seçilir (yüksek + suya 50-420 m + araç yolu değil).
