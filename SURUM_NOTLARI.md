@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v70 — 01.12.2026 (test bekliyor)
+- **Haliç ağzı açıldı (U3d):** Galata Köprüsü artık gerçekten suyun üstünde. Karaköy ile Eminönü arasındaki kara parçası kalktı; Haliç, köprünün altından Boğaz'a ve Marmara'ya bağlanıyor. Köprüde iki katlı balık lokantaları ve oltacılar bu yeni köprüye taşındı; T1 tramvayı da köprünün üstünden geçiyor.
+- **Eminönü iskelesi kıyıda:** Eminönü İskelesi köprünün güney ayağının doğusunda, Haliç ağzına bakan rıhtımda. Atakan Fast Food'un iskele şubesi de yanına taşındı.
+- **İki yeni vapur hattı:** **Eminönü–Kadıköy** ve **Eminönü–Üsküdar**. Eminönü'nde yüzer iskeleye vapur yanaşıyor, binip karşıya geçebilirsin (eski "ışınlanma" menü seferi de duruyor).
+- **Boğaz ile Marmara birleşti:** Karaköy–Tophane önündeki ince kara şeridinde vapurların geçeceği bir boğaz açıldı.
+- **Araba vapuru Sirkeci'de:** Harem–Sirkeci araba vapurunun Avrupa ucu Karaköy'den gerçek yerine, Sirkeci Garı'nın kuzeyindeki kıyıya taşındı.
+- **Kapatma:** bu bir harita verisi değişikliği, tek satırlık anahtar yok. Köprü lokantaları için `world3d/bridge_life3d.gd` → `ENABLED`; yeni hatlar sorun çıkarırsa `data/routes.json` içinden `vapur7`/`vapur8` kayıtları silinir. Haritanın tamamen eski hâli: `git checkout c531a9c -- tools/kaynak/land.png data/tiles.png data/mapview.png data/height.png data/venues.json data/routes.json`.
+- Riskler: orta. Godot'ta denenmedi. Eminönü rıhtımı yalnız 1 karo genişlikte (arkasında Kennedy Caddesi); iskele köprüsü yola taşabilir. Yükseklik haritası yeniden üretildi (Galata/Eminönü çevresinde birkaç metre fark). Galata Köprüsü çapraz olduğu için lokanta sırası basamaklı görünebilir.
+
 ## v69 — 01.12.2026 (test bekliyor)
 - **BiTaksim (U5):** telefonda (P) Harita uygulamasında 1-9 ile bir hedef işaretle, sonra **T** → "BiTaksim ile taksi çağır". Telefon kapanır, şoför ve plaka bilgisi gelir ("Recep, 4.2 ★"), tahmini ücret yazar.
 - **Taksi geliyor:** en yakın caddeden (45 m içinde) sarı, tepesinde "BiTaksim" lambası olan taksi yolda yavaşlayarak gelip duruyor; HUD kaç metre kaldığını gösteriyor. 90 sn binmezsen şoför iptal ediyor.

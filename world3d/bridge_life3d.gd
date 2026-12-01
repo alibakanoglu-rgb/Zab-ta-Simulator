@@ -109,10 +109,20 @@ func _find_galata() -> void:
 	if Game.region != "istanbul":
 		return
 	var pts: Array = []
-	for v in Game.venues:
-		var n: String = String(v["n"])
-		if n == "Eminönü İskelesi" or n == "Karaköy İskelesi":
-			pts.append(Game.venue_pos(v) / Game.WORLD_SCALE)
+	# v70 U3d: Galata Köprüsü artık Haliç ağzının üstünde; routes "kopru1" orta noktası doğrudan köprüdür.
+	# (İki iskelenin ortası, Eminönü iskelesi taşınınca Sirkeci'deki kıyı köprüsüne daha yakın düşüyordu.)
+	for r in Game.routes:
+		if String(r.get("id", "")) == "kopru1":
+			var rp: Array = r.get("pts", [])
+			if rp.size() >= 2:
+				var a: Array = rp[rp.size() / 2]
+				var b: Array = rp[(rp.size() - 1) / 2]
+				pts.append(Vector2((float(a[0]) + float(b[0])) * 0.5, (float(a[1]) + float(b[1])) * 0.5))
+	if pts.is_empty():
+		for v in Game.venues:
+			var n: String = String(v["n"])
+			if n == "Eminönü İskelesi" or n == "Karaköy İskelesi":
+				pts.append(Game.venue_pos(v) / Game.WORLD_SCALE)
 	if pts.is_empty():
 		return
 	var m: Vector2 = Vector2.ZERO

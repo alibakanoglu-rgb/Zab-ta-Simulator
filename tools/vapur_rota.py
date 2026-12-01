@@ -132,16 +132,18 @@ def approach(e, l):
 # Su gövdeleri köprülerle ayrık; her hat iki ucunun da yakın olduğu gövdeyi seçer (yürüme mesafesi toplamı en az).
 LINES = {
     'istanbul': {
-        # Eminönü mekânının yakınında yürünür kıyılı su yok (haritada iç kesimde): gerçek hat Karaköy'den kalkar,
-        # Eminönü'ne menüdeki eski "ışınlanma" seferi kalır.
+        # v70 U3d: Haliç ağzı açıldı (tools/kaynak/land.png), Galata Köprüsü artık suyun üstünde; Eminönü iskelesi
+        # köprünün güney ayağının doğusunda, Haliç ağzı kıyısında (Marmara gövdesi).
         'vapur1': (123, 220, ['Karaköy', 'Kadıköy'], 'Vapur: Karaköy–Kadıköy', 'Simit, çay, martı. Kent Hatları\'nın en kalabalık yaka değişimi.'),
         'vapur2': (123, [1065, 540], ['Karaköy', 'Moda']),
         'vapur3': (178, 220, ['Kabataş', 'Kadıköy']),
         'vapur4': (209, 351, ['Beşiktaş', 'Üsküdar'], 'Vapur: Beşiktaş–Üsküdar', 'Boğaz\'ın iki yakası arasında en kısa çay molası.'),
         'vapur5': (351, 123, ['Üsküdar', 'Karaköy'], 'Vapur: Üsküdar–Karaköy', 'Kız Kulesi\'nin önünden geçen hat. Martılar bu hatta daha cesur.'),
         # v68 U3c: araba vapuru (Harem–Sirkeci parodisi). Harem: Üsküdar ile Kadıköy arası Anadolu kıyısı; Sirkeci
-        # yanında harita suyu yok, Avrupa ucu Karaköy'ün batısındaki en yakın kıyı. Rota "araba" bayrağı alır.
-        'vapur6': ([1150, 300], [745, 352], ['Harem', 'Sirkeci'], 'Araba Vapuru: Harem–Sirkeci', 'Arabanla karşıya geç: güvertede park, cama gelen çay, kornasız yarım saat.'),
+        # v70: Haliç ağzı açılınca Avrupa ucu gerçek yerine, Sirkeci Garı'nın kuzeyindeki kıyıya taşındı. Rota "araba" bayrağı alır.
+        'vapur6': ([1150, 300], [770, 428], ['Harem', 'Sirkeci'], 'Araba Vapuru: Harem–Sirkeci', 'Arabanla karşıya geç: güvertede park, cama gelen çay, kornasız yarım saat.'),
+        'vapur7': (20, 220, ['Eminönü', 'Kadıköy'], 'Vapur: Eminönü–Kadıköy', 'Mısır Çarşısı kokusundan Moda rüzgârına: Tarihi Yarımada\'nın klasik hattı.'),
+        'vapur8': (20, 351, ['Eminönü', 'Üsküdar'], 'Vapur: Eminönü–Üsküdar', 'Galata Köprüsü\'nün altından çıkıp Kız Kulesi\'ne selam veren kısa sefer.'),
     },
     'bodrum': {
         'b_vapur1': ([70, 290], [336, 384], ['Gümbet', 'Kale']),
