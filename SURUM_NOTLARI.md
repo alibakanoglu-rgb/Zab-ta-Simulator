@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v68 — 01.12.2026 (test bekliyor)
+- **Araba vapuru (U3c):** yeni hat **Araba Vapuru: Harem–Sirkeci**. Harem iskelesi Üsküdar ile Kadıköy arasındaki Anadolu kıyısında, Sirkeci iskelesi Karaköy iskelesinin hemen batısında (haritada Sirkeci'nin yanında su olmadığı için). Haritada (M) açık mavi kesikli çizgi.
+- **Aracınla karşıya geç:** zabıta aracıyla araba vapuru iskelesine yaklaş, "E: aracı vapura sür (60 ₺)". Vapur yanaşınca araç rampadan güverteye çıkıyor, yolculuk boyunca aracın güvertede park hâlinde vapurla birlikte gidiyor. E: cama gelen çaycı, kestir. Karşıda yanaşınca E → aracınla rampadan inersin.
+- **Yeni gemi:** araba vapuru yolcu vapurundan farklı: lacivert alçak gövde, açık araç güvertesi ve sarı şerit çizgileri, iki uçta rampa, sancak tarafında köprü üstü ve sarı baca, güvertede park etmiş arabalar. İskele saçağında "HAREM · ARABA VAPURU" yazıyor.
+- Yaya olarak da binilebilir (30 ₺): açık araç güvertesinde arabaların arasında yürüyebilirsin.
+- **Kapatma:** araçla binme `world/vapur_hatti.gd` → `const CAR_FERRY: bool = true` → `false`. Hat tamamen kalksın istenirse `data/routes.json` içindeki `vapur6` kaydı silinir.
+- Riskler: orta. Godot'ta denenmedi. Harem iskelesi Harem semtinden ~150 m kuzeyde; Sirkeci iskelesi Karaköy vapur iskelesine yakın, iki ponton yan yana görünebilir. Araç vapurda hafif dalga yatışını izlemez (dümdüz durur). İnerken araç kıyıdaki dar yere sığmazsa iskele noktasına konur.
+
 ## v67 — 01.12.2026 (test bekliyor)
 - **Cadde durakları (U4):** Sahil Yolu, Ordu Caddesi, Tarlabaşı, Boğaz hattı, Kadıköy ve Bağdat Caddesi gibi ana caddelerde her iki yönde yaklaşık 400 metrede bir otobüs durağı var: camlı arka pano, bank, beyaz saçak, mavi "OTOBÜS" direği, hat kodu (28T, 34S, EM1…) ve durak adı (yakındaki mekândan ya da "Kadıköy Çeşme" gibi). Gece saçak ışığı yanıyor.
 - **Otobüsler durakta duruyor:** trafikteki belediye otobüsleri durağa yaklaşınca yavaşlıyor, 7 sn durup kalkıyor; arkadaki arabalar bekliyor (evet, korna da çalıyorlar).

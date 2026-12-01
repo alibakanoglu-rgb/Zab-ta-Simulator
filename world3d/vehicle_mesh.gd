@@ -163,6 +163,44 @@ static func ferry() -> ArrayMesh:
 	return st.commit()
 
 
+# v68 U3c araba vapuru: çift başlı, açık araç güvertesi (y 1.25), iki uçta rampa, sancakta köprü üstü ve baca,
+# güvertede park etmiş arabalar. Su hattı y=0, pruva -Z. Oyuncu aracı iskele tarafında (x -1.6, z 2) durur.
+static func car_ferry() -> ArrayMesh:
+	var st: SurfaceTool = _begin()
+	var hull: Color = Color(0.12, 0.2, 0.34, 0.5)
+	var deck: Color = Color(0.32, 0.33, 0.35, 0.5)
+	var yel: Color = Color(0.95, 0.78, 0.15, 0.5)
+	var red: Color = Color(0.7, 0.12, 0.1, 0.5)
+	box(st, Vector3(0, 0.45, 0), Vector3(9.0, 1.6, 36.0), hull)
+	box(st, Vector3(0, -0.2, 0), Vector3(8.6, 0.3, 37.0), red)                                 # su hattı boyası
+	box(st, Vector3(0, 1.27, 0), Vector3(8.6, 0.04, 35.6), deck)                               # araç güvertesi
+	for lx in [-3.1, 0.0, 3.1]:
+		box(st, Vector3(float(lx), 1.3, 0), Vector3(0.1, 0.01, 30.0), yel)                     # şerit çizgileri
+	for sx in [-1.0, 1.0]:
+		box(st, Vector3(float(sx) * 4.4, 1.75, 0), Vector3(0.2, 1.0, 35.0), WHITE)             # küpeşte duvarı
+	for ez in [-1.0, 1.0]:
+		box(st, Vector3(0, 1.1, float(ez) * 18.9), Vector3(6.5, 0.12, 2.0), Color(0.5, 0.5, 0.52, 0.5))   # rampa
+		box(st, Vector3(0, 1.9, float(ez) * 17.6), Vector3(6.5, 0.08, 0.08), yel)             # rampa zinciri
+	# sancakta köprü üstü, yolcu salonu ve baca
+	box(st, Vector3(3.6, 2.6, 0), Vector3(1.6, 2.6, 12.0), WHITE)
+	box(st, Vector3(3.6, 2.8, 0), Vector3(1.62, 0.6, 11.0), GLASS)
+	box(st, Vector3(3.2, 4.4, 0), Vector3(2.4, 1.0, 5.0), WHITE)
+	box(st, Vector3(3.2, 4.5, 0), Vector3(2.42, 0.45, 4.6), GLASS)
+	box(st, Vector3(3.6, 5.6, 3.5), Vector3(1.2, 1.6, 1.6), yel)
+	box(st, Vector3(3.6, 6.5, 3.5), Vector3(1.22, 0.3, 1.62), Color(0.06, 0.06, 0.06, 0.5))
+	# park etmiş arabalar (sabit süs; oyuncu aracı iskele tarafında boş şeride girer)
+	var cars: Array = [[1.4, -11.0, Color(0.75, 0.1, 0.1, 0.5)], [1.4, -5.0, Color(0.9, 0.9, 0.88, 0.5)],
+		[1.4, 7.0, Color(0.15, 0.3, 0.6, 0.5)], [-1.6, -12.0, Color(0.95, 0.78, 0.1, 0.5)], [-1.6, -6.0, Color(0.2, 0.2, 0.22, 0.5)],
+		[-1.6, 10.0, Color(0.3, 0.5, 0.3, 0.5)], [1.4, 12.5, Color(0.85, 0.85, 0.8, 0.5)]]
+	for c in cars:
+		var ca: Array = c
+		var cx: float = float(ca[0])
+		var cz: float = float(ca[1])
+		box(st, Vector3(cx, 1.75, cz), Vector3(1.75, 0.8, 4.2), ca[2])
+		box(st, Vector3(cx, 2.4, cz + 0.2), Vector3(1.55, 0.55, 2.3), GLASS)
+	return st.commit()
+
+
 # Zabıta pikabı: beyaz, lacivert yan şerit, turuncu-mavi tepe lambası, brandalı kasa.
 static func pickup() -> ArrayMesh:
 	var st: SurfaceTool = _begin()

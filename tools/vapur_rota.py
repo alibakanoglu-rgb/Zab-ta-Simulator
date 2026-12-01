@@ -139,6 +139,9 @@ LINES = {
         'vapur3': (178, 220, ['Kabataş', 'Kadıköy']),
         'vapur4': (209, 351, ['Beşiktaş', 'Üsküdar'], 'Vapur: Beşiktaş–Üsküdar', 'Boğaz\'ın iki yakası arasında en kısa çay molası.'),
         'vapur5': (351, 123, ['Üsküdar', 'Karaköy'], 'Vapur: Üsküdar–Karaköy', 'Kız Kulesi\'nin önünden geçen hat. Martılar bu hatta daha cesur.'),
+        # v68 U3c: araba vapuru (Harem–Sirkeci parodisi). Harem: Üsküdar ile Kadıköy arası Anadolu kıyısı; Sirkeci
+        # yanında harita suyu yok, Avrupa ucu Karaköy'ün batısındaki en yakın kıyı. Rota "araba" bayrağı alır.
+        'vapur6': ([1150, 300], [745, 352], ['Harem', 'Sirkeci'], 'Araba Vapuru: Harem–Sirkeci', 'Arabanla karşıya geç: güvertede park, cama gelen çay, kornasız yarım saat.'),
     },
     'bodrum': {
         'b_vapur1': ([70, 290], [336, 384], ['Gümbet', 'Kale']),

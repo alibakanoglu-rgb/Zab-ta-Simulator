@@ -862,10 +862,10 @@ func _physics_process(delta: float) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var busy: bool = title.active or map_open or dialogue.active or phone.active or pazar.active or menu.active or stall.active
 	if not busy:
-		if car.driving:
+		if vapur.riding:
+			vapur.deck_move(delta)                 # v66 U3b: güvertede yürünür; v68 araba vapurunda araç güvertede durur
+		elif car.driving:
 			_drive(delta)
-		elif vapur.riding:
-			vapur.deck_move(delta)                 # v66 U3b: güvertede yürünür (world/vapur_hatti.gd DECK_WALK)
 		elif tram.riding or dolmus.riding or otobus.riding:
 			last_move = Vector2.ZERO               # v55: tramvayda yürünmez, konumu tramvay verir
 		else:

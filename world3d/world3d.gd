@@ -10,7 +10,7 @@ const PT = preload("res://world3d/people_types.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const PM = preload("res://world3d/props_mesh.gd")
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler (TR.ENABLED)
-const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur"]
+const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur", "araba_vapur"]
 const PX_PER_M: float = 8.0
 const WATER_Y: float = -0.7
 const CULL_M: float = 170.0
@@ -241,7 +241,7 @@ func _build_vehicle_meshes() -> void:
 	veh_mat = ShaderMaterial.new()
 	veh_mat.shader = preload("res://world3d/vehicle.gdshader")
 	var meshes: Dictionary = {"car": VM.sedan(), "classic": VM.sedan(false, true), "taxi": VM.sedan(true),
-		"dolmus": VM.dolmus(), "bus": VM.bus(), "tram": VM.tram(false), "nostalji": VM.tram(true), "vapur": VM.ferry()}
+		"dolmus": VM.dolmus(), "bus": VM.bus(), "tram": VM.tram(false), "nostalji": VM.tram(true), "vapur": VM.ferry(), "araba_vapur": VM.car_ferry()}
 	for k in VEH_KINDS:
 		var mm: MultiMesh = MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -577,7 +577,7 @@ func _update_player(delta: float) -> void:
 
 func _update_car() -> void:
 	var cp: Vector2 = main.car.position
-	car_root.position = p3(cp, 0.0)
+	car_root.position = p3(cp, float(main.vapur.car_lift()))     # v68: araba vapurunda güverte yüksekliği
 	car_root.rotation.y = -float(main.car.rotation)
 	car_root.rotation.x = TR.pitch(car_root.position, car_root.rotation.y, 1.9)   # v56: yokuşta burun kalkar
 	var blink: bool = int(_clock * 4.0) % 2 == 0
@@ -718,6 +718,8 @@ func _vehicle_kind(v: Dictionary, i: int) -> Array:
 		return ["nostalji", Color.WHITE]
 	if src == Veh.VAPUR_SRC:
 		return ["vapur", Color.WHITE]
+	if src == Veh.ARABA_VAPUR_SRC:
+		return ["araba_vapur", Color.WHITE]      # v68 U3c
 	if src == Veh.BUS_SRC:
 		return ["bus", Color.WHITE]
 	if src == Veh.DOLMUS_SRC:
@@ -751,7 +753,7 @@ func _update_vehicles() -> void:
 	for k in VEH_KINDS:
 		var mm2: MultiMesh = (veh_mms[k] as MultiMeshInstance3D).multimesh
 		var slots2: Array = _veh_slots[k]
-		var y: float = WATER_Y if k == "vapur" else 0.0
+		var y: float = WATER_Y if k == "vapur" or k == "araba_vapur" else 0.0
 		for n in slots2.size():
 			var pose: Array = main.traffic.pose_of(vs[slots2[n]])
 			var w: Vector3 = p3(pose[0], y)

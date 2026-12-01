@@ -1012,5 +1012,68 @@
 342.5
 ]
 ]
+},
+{
+"id": "vapur6",
+"n": "Araba Vapuru: Harem–Sirkeci",
+"k": "vapur",
+"c": "#3ac0ff",
+"w": 3,
+"pts": [
+[
+1137.5,
+273.5
+],
+[
+1137.5,
+267.5
+],
+[
+1072.5,
+318.5
+],
+[
+981.5,
+332.5
+],
+[
+966.5,
+323.5
+],
+[
+911.5,
+350.5
+],
+[
+787.5,
+349.5
+],
+[
+786.5,
+344.5
+]
+],
+"d": "Arabanla karşıya geç: güvertede park, cama gelen çay, kornasız yarım saat.",
+"dash": true,
+"lbl": null,
+"uc": [
+-1,
+-1
+],
+"uc_ad": [
+"Harem",
+"Sirkeci"
+],
+"inis": [
+[
+1137.5,
+278.5
+],
+[
+785.5,
+340.5
+]
+],
+"araba": true
 }
 ]

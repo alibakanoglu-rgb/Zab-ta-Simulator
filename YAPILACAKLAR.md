@@ -15,7 +15,7 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U3c. Araba vapuru ve Eminönü:** araba vapuru (Harem–Sirkeci parodisi) ile zabıta aracını karşıya geçirme (`tools/vapur_rota.py` LINES'a yeni hat + `vapur_hatti` araçla binme, araç güvertede taşınsın); Eminönü'nün yanında harita suyu yok — `tools/tilegen.py`/bölge maskesinde Haliç ağzına su kenarı açılması gerekiyor (dikkat: tilegen tüm tiles.png'yi yeniden üretir, sonra `vapur_rota.py --yaz`). Salon içi (1. kat kapalı salon, iç banklar) hâlâ yok — gövde kutusu dolu, iç yüzler çizilmiyor.
+**U3d. Eminönü suyu ve vapur salonu:** Eminönü'nün yanında harita suyu yok — `tools/tilegen.py`/bölge maskesinde Haliç ağzına su kenarı açılması gerekiyor (dikkat: tilegen tüm tiles.png'yi yeniden üretir, sonra `vapur_rota.py --yaz`). Salon içi (1. kat kapalı salon, iç banklar) hâlâ yok — gövde kutusu dolu, iç yüzler çizilmiyor.
 **U4b. Metrobüs:** ayrık metrobüs yolu (yol ortasında bariyerli şerit, `routes.json` yeni k="metrobus" + `tools/` ile çizim), orta refüjde üst geçitli istasyonlar, körüklü metrobüs aracı (vehicle_mesh), `world/otobus_hatti.gd` düzeniyle binme. Ayrıca: v44 `durak_otobusu.gd` (sokak durağına gelen tek otobüs) ile v67 cadde otobüsleri birleştirilebilir; traffic otobüslerinde kapı açılması yok.
 **U5. Taksi çağırma:** telefon "BiTaksim" parodisi uygulaması, taksi gelir, oyuncu biner, fiyat pazarlığı/yol tarifi mizahı.
 **U6. Araç çeşitliliği:** kurye motosikleti, kamyonet, çöp kamyonu, ambulans/itfaiye (parodi adlarla), servis minibüsü, simitçi arabası; trafik yoğunluğu saate göre.
@@ -33,6 +33,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v68: U3c araba vapuru Harem–Sirkeci (`vapur6` "araba", `VM.car_ferry`, `vapur_hatti` with_car/car_boat/CAR_FERRY), araçla binip inme. Kalan: U3d (Eminönü suyu, salon içi).
 - v67: U4 cadde otobüs durakları + binilebilir otobüs (`world/otobus_hatti.gd`), otobüsler durakta duruyor, durak isteği; dolmuş yavaşlayarak yanaşıyor. Kalan: U4b metrobüs.
 - v66: U3b vapur güvertesinde yürüme (`vapur_hatti.deck_move/deck_h`, `DECK_WALK`), kıç→üst güverte merdiveni, banka oturma (enerji), kemancı üst güvertede, yere göre E menüsü; Karaköy/Kadıköy/Beşiktaş iskele mekânları kıyıya taşındı. Kalan: U3c (araba vapuru, Eminönü suyu, salon içi).
 - v65: U4a dolmuş (`world/dolmus.gd`: yaklaşan DOLMUS_SRC aracına E ile el kaldırma, vehicles "hold" ile durma, oyuncu gizli yolculuk, E "İnecek var!"; `vehicles.ignore_focus` dolmuştayken araçlar oyuncu için durmaz; main `_interact` sonunda, HUD başka yazı yoksa).

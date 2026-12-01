@@ -11,6 +11,8 @@ extends Node
 #  - v66 U3b: güvertede yürünür (DECK_WALK). Oyuncunun vapura göre yerel konumu `deck` (m; x sancak, z kıça
 #    doğru, world3d/vapur3d.gd gövde ekseni). Kıç güvertesi (y 3.02) → sağdaki merdiven → üst güverte (y 4.8).
 #    Banklara oturulur (enerji yavaşça dolar), kemancı üst güvertede, çaycı kıçta; E menüsü bulunduğun yere göre.
+#  - v68 U3c: araba vapuru (routes "araba": Harem–Sirkeci). Zabıta aracıyla iskeleye gelip E → aracı vapura sür;
+#    araç güvertede (yerel x -1.6, z 2) taşınır, karşıda E ile aracınla inersin. CAR_FERRY = false → araçla binilmez.
 # KAPATMA: ENABLED = false → vapurlar v63'teki gibi iskelede beklemeden döner, binilmez (menüde yalnız eski
 #   "ışınlanma" seferi). Yeni su rotaları routes.json'da kalır (eski çizgiler binaların üstünden geçiyordu).
 
@@ -24,6 +26,10 @@ const APPROACH_PX: float = 1500.0          # bilet basılınca vapur bu kadar ge
 const NEAR_PX: float = 104.0               # iniş noktasına bu kadar yakınken iskeledesin (13 m)
 const FAR_PX: float = 300.0
 const SOZ_T: float = 24.0                  # güverte anı aralığı
+const CAR_FERRY: bool = true              # v68: araba vapuruna araçla binme
+const CAR_FARE: int = 60
+const CAR_SLOT: Vector2 = Vector2(-1.6, 2.0)   # araç güvertesinde oyuncu aracının yeri (yerel x, z)
+const CAR_LIFT: float = 0.59               # su seviyesine göre araç güvertesi (WATER_Y -0.7 + 1.29)
 const DECK_WALK: bool = true               # v66: false → oyuncu eskisi gibi kıç güvertesinde sabit durur
 const DECK_Y: float = 3.02                 # kıç güvertesi (vapur3d.DECK_Y ile aynı)
 const TOP_Y: float = 4.8                   # üst güverte
@@ -70,6 +76,8 @@ var gull_feed: int = 0                      # vapur3d bunu izler: arttıkça bir
 var deck: Vector3 = START                   # v66: vapura göre yerel konum (m); y = güverte yüksekliği
 var deck_face: Vector2 = Vector2(0.0, 1.0)  # yerel bakış (x, z): başta köpük izine (kıça) bakar
 var sitting: bool = false
+var with_car: bool = false                  # v68: araba vapurunda aracınla
+var car_boat: bool = false                  # v68: binilen vapur araba vapuru (yaya da olabilir: açık araç güvertesi)
 var _rest_t: float = 0.0
 
 
@@ -120,7 +128,7 @@ func _ensure() -> void:
 			var nm: String = String(names[e]) if names.size() == 2 else String(p["id"])
 			var ven: int = int(ucs[e]) if ucs.size() == 2 else -1
 			terms.append({"pi": pi, "end": e, "s": 0.0 if e == 0 else float(p["len"]), "name": nm, "venue": ven,
-				"dock": dock, "bow": bow, "land": land, "line": String(r.get("n", "Vapur"))})
+				"dock": dock, "bow": bow, "land": land, "line": String(r.get("n", "Vapur")), "car": bool(r.get("araba", false))})
 
 
 func _term_of(pi: int, end: int) -> int:
@@ -166,8 +174,16 @@ func _process(delta: float) -> void:
 		var fw: Vector2 = (pose[1] as Vector2).normalized()
 		var rt: Vector2 = Vector2(-fw.y, fw.x)
 		var dd: Vector3 = deck if DECK_WALK else START
+		if with_car:
+			var cp: Vector2 = (pose[0] as Vector2) + (fw * -CAR_SLOT.y + rt * CAR_SLOT.x) * 8.0
+			main.car.position = cp
+			main.car.rotation = atan2(fw.x, -fw.y)
+			main.car.speed = 0.0
+			dd = Vector3(CAR_SLOT.x, CAR_LIFT, CAR_SLOT.y)
 		main.player.position = (pose[0] as Vector2) + (fw * -dd.z + rt * dd.x) * 8.0
 		var hf: Vector2 = fw * -deck_face.y + rt * deck_face.x
+		if with_car:
+			hf = fw
 		if hf.length() > 0.01:
 			main.heading = hf
 		if sitting:
@@ -208,6 +224,8 @@ static func deck_h(x: float, z: float) -> float:
 
 
 func deck_zone() -> String:
+	if car_boat:
+		return "Araç güvertesi"
 	if deck.x >= 2.75 and deck.z >= 12.9 and deck.y > DECK_Y + 0.2 and deck.y < TOP_Y - 0.2:
 		return "Merdiven"
 	return "Üst güverte" if deck.y > TOP_Y - 0.3 else "Kıç güvertesi"
@@ -216,7 +234,7 @@ func deck_zone() -> String:
 # main._physics_process çağırır (vapurdayken _move yerine). WASD kameraya göre, güverte sınırında kayar.
 func deck_move(delta: float) -> void:
 	main.last_move = Vector2.ZERO
-	if not DECK_WALK or not riding or _veh.is_empty():
+	if not DECK_WALK or not riding or _veh.is_empty() or with_car:
 		return
 	var w3 = main.w3d
 	var fwd_in: float = float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)) - float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))
@@ -239,6 +257,8 @@ func deck_move(delta: float) -> void:
 		var nx: float = deck.x + (cand as Vector2).x
 		var nz: float = deck.z + (cand as Vector2).y
 		var h: float = deck_h(nx, nz)
+		if car_boat:
+			h = 1.29 if nx >= -4.0 and nx <= 2.4 and nz >= -16.5 and nz <= 16.5 else -1.0   # açık araç güvertesi
 		if h >= 0.0 and absf(h - deck.y) < 0.4:
 			deck = Vector3(nx, h, nz)
 			return
@@ -330,10 +350,20 @@ func _seg_dir(p: Dictionary, s: float) -> Vector2:
 	return smp[1]
 
 
+# world3d._update_car: araba vapurunda araç güverte yüksekliğinde çizilsin
+func car_lift() -> float:
+	return CAR_LIFT if riding and with_car else 0.0
+
+
 func _near_term() -> int:
 	var best: int = -1
 	var bd: float = NEAR_PX
+	var car_only: bool = bool(main.car.driving)
+	if car_only:
+		bd = NEAR_PX * 2.2                       # araçla iskele ağzına yaklaşmak yeter
 	for i in terms.size():
+		if car_only and not (CAR_FERRY and bool(terms[i]["car"])):
+			continue
 		var d: float = main.player.position.distance_to(terms[i]["land"])
 		if d < bd:
 			bd = d
@@ -380,10 +410,13 @@ func go_or_wait(ti: int) -> void:
 func wait_for(ti: int) -> void:
 	if riding or waiting:
 		return
-	if main.car.driving:
-		main._on_toast("Zabıta aracıyla vapura binilmez (araba vapuru başka iskelede). Önce araçtan in.")
+	var t0: Dictionary = terms[ti]
+	var car_in: bool = bool(main.car.driving)
+	if car_in and not (CAR_FERRY and bool(t0["car"])):
+		main._on_toast("Zabıta aracıyla yolcu vapuruna binilmez. Araba vapuru Harem–Sirkeci hattında; ya da araçtan in.")
 		return
-	if Game.money < _fare:
+	var fare: int = CAR_FARE if car_in else _fare
+	if Game.money < fare:
 		main._on_toast("Bakiye yetersiz. Turnike seni reddetti; martılar bile güldü.")
 		return
 	var t: Dictionary = terms[ti]
@@ -401,8 +434,8 @@ func wait_for(ti: int) -> void:
 	if best.is_empty():
 		main._on_toast("Bu hatta bugün sefer yok. Kaptan çay molasında.")
 		return
-	Game.money -= _fare
-	Game.stat("harcama", _fare)
+	Game.money -= fare
+	Game.stat("harcama", fare)
 	Game.stat("yolculuk")
 	_veh = best
 	_board_t = ti
@@ -425,7 +458,10 @@ func wait_for(ti: int) -> void:
 	_veh.erase("face0")
 	_veh.erase("turn_t")
 	_veh.erase("at_end")
-	main._on_toast("Turnikeden geçtin (%d ₺). %s vapuru yaklaşıyor; iskele köprüsünde bekle." % [_fare, String(_other(ti)["name"])])
+	if car_in:
+		main._on_toast("Gişeye araç bileti kestin (%d ₺). %s araba vapuru yaklaşıyor; aracınla iskelede bekle, motoru kapatma." % [fare, String(_other(ti)["name"])])
+	else:
+		main._on_toast("Turnikeden geçtin (%d ₺). %s vapuru yaklaşıyor; iskele köprüsünde bekle." % [fare, String(_other(ti)["name"])])
 
 
 func _board() -> void:
@@ -436,10 +472,17 @@ func _board() -> void:
 	deck = START
 	deck_face = Vector2(0.0, 1.0)
 	sitting = false
+	car_boat = bool(terms[_board_t]["car"])
+	with_car = CAR_FERRY and bool(main.car.driving) and car_boat
+	if car_boat:
+		deck = Vector3(-3.3, 1.29, 4.0)          # araç güvertesinin iskele kenarı, arabaların yanı
 	if main.on_scooter:
 		main._toggle_scooter()
 	Sfx.play("korna", -4.0, 0.42)
 	var o: Dictionary = _other(_board_t)
+	if with_car:
+		main._on_toast("Aracını rampadan araba vapuruna sürdün: %s. Görevli el işaretiyle park ettirdi (\"Gel gel gel… dur!\"). Yolculukta E: çay, kestir. Yanaşınca E ile aracınla in." % String(o["name"]))
+		return
 	main._on_toast("Vapura bindin: %s. Kıç güvertesindesin; WASD ile güvertede gezebilirsin (sağdaki merdiven üst güverteye çıkar). E: çay, simit, martı, bank." % String(o["name"]))
 
 
@@ -448,7 +491,7 @@ func key_e() -> bool:
 	if not ENABLED:
 		return false
 	if not riding:
-		if waiting or main.car.driving:
+		if waiting or (main.car.driving and not CAR_FERRY):
 			return false
 		var ni: int = _near_term()
 		if ni < 0:
@@ -456,12 +499,28 @@ func key_e() -> bool:
 		var opts: Array = []
 		for i in _departures(ni):
 			var o: Dictionary = _other(i)
-			opts.append({"t": "%s → %s  (gerçek sefer, %d ₺)" % [String(terms[i]["name"]), String(o["name"]), _fare], "cb": wait_for.bind(i)})
+			if main.car.driving and not bool(terms[i]["car"]):
+				continue
+			var fr: int = CAR_FARE if main.car.driving else _fare
+			var kind: String = "araba vapuru" if bool(terms[i]["car"]) else "gerçek sefer"
+			opts.append({"t": "%s → %s  (%s, %d ₺)" % [String(terms[i]["name"]), String(o["name"]), kind, fr], "cb": wait_for.bind(i)})
 		main.menu.open("%s vapur iskelesi — nereye?" % String(terms[ni]["name"]), opts)
 		return true
 	var at: int = int(_veh.get("at_end", -1))
 	if float(_veh.get("hold", 0.0)) > 0.0 and at >= 0:
 		_leave(at)
+		return true
+	if car_boat and not with_car:
+		main.menu.open("Araba vapuru — araç güvertesi", [
+			{"t": "Çay al (15 ₺) — çaycı arabaların arasında dolaşıyor", "cb": _cay},
+			{"t": "Simit al (20 ₺) — elindeki simit: %d" % simit, "cb": _simit},
+			{"t": "Martıya simit at", "cb": _feed},
+			{"t": "Kestir (iskeleye kadar, bir kamyonetin gölgesinde)", "cb": _nap}])
+		return true
+	if with_car:
+		main.menu.open("Araba vapuru — aracındasın", [
+			{"t": "Çay al (15 ₺) — çaycı cama geldi, tepsiyi kapıya dayadı", "cb": _cay},
+			{"t": "Kestir (iskeleye kadar, koltuğu yatır)", "cb": _nap}])
 		return true
 	var opts2: Array = []
 	var zone: String = deck_zone() if DECK_WALK else "Kıç güvertesi"
@@ -558,6 +617,9 @@ func _leave(e: int) -> void:
 		return
 	var t: Dictionary = terms[ti]
 	var base: Vector2 = t["land"]
+	if with_car:
+		_leave_car(t)
+		return
 	var placed: bool = false
 	for r in [0.0, 16.0, 32.0, 56.0, 90.0, 140.0, 220.0]:
 		for a in 12:
@@ -577,6 +639,29 @@ func _leave(e: int) -> void:
 	main._on_toast("İndin: %s iskelesi. %s" % [String(t["name"]), an])
 
 
+func _leave_car(t: Dictionary) -> void:
+	var bow: Vector2 = t["bow"]
+	var rot: float = atan2(bow.x, -bow.y)                 # burun karaya
+	var base: Vector2 = t["land"]
+	var placed: bool = false
+	for r in [0.0, 24.0, 48.0, 80.0, 120.0, 170.0, 240.0]:
+		for a in 12:
+			var q: Vector2 = base + bow * float(r) * 0.5 + Vector2.from_angle(float(a) * TAU / 12.0) * float(r)
+			if not placed and main.car._fits_at(q, rot):
+				main.car.position = q
+				placed = true
+	if not placed:
+		main.car.position = base
+	main.car.rotation = rot
+	main.car.speed = 0.0
+	main.player.position = main.car.position
+	riding = false
+	with_car = false
+	_veh["speed"] = float(_veh.get("base_speed", 70.0))
+	_veh = {}
+	main._on_toast("Rampa indi, aracınla %s tarafına çıktın. Arkandaki kamyonet şimdiden korna çalıyor." % String(t["name"]))
+
+
 func _yon(v: Vector2) -> String:
 	var a: float = rad_to_deg(atan2(-v.y, v.x))
 	var names: Array = ["doğu", "kuzeydoğu", "kuzey", "kuzeybatı", "batı", "güneybatı", "güney", "güneydoğu"]
@@ -589,8 +674,12 @@ func hud_prompt() -> Dictionary:
 	if waiting:
 		return {"prompt": "Vapur bekleniyor", "prompt_sub": "İskele köprüsünde kal · vapur yanaşınca binersin"}
 	if not riding:
+		if main.car.driving and not CAR_FERRY:
+			return {}
 		var ni: int = _near_term()
 		if ni >= 0:
+			if main.car.driving:
+				return {"prompt": "%s araba vapuru iskelesi" % String(terms[ni]["name"]), "prompt_sub": "E: aracı vapura sür (%d ₺)" % CAR_FARE, "prompt_key": "E"}
 			return {"prompt": "%s vapur iskelesi" % String(terms[ni]["name"]), "prompt_sub": "E: sefer seç (%d ₺)" % _fare, "prompt_key": "E"}
 		return {}
 	var at: int = int(_veh.get("at_end", -1)) if float(_veh.get("hold", 0.0)) > 0.0 else -1
@@ -601,6 +690,8 @@ func hud_prompt() -> Dictionary:
 	var dv: float = float(_veh["dir"])
 	var dest: int = _term_of(int(_veh["path"]), 1 if dv > 0.0 else 0)
 	var dn: String = String(terms[dest]["name"]) if dest >= 0 else "?"
+	if with_car:
+		return {"prompt": "Araba vapuru → " + dn, "prompt_sub": "Aracındasın, güvertede park · E: çay, kestir", "prompt_key": "E"}
 	var zn: String = deck_zone() if DECK_WALK else "Kıç güvertesi"
 	var sub: String = "%s · E: çay, simit, martı · simit: %d" % [zn, simit]
 	if DECK_WALK:

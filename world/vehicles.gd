@@ -25,6 +25,7 @@ const BUS_SRC := Rect2(28, 48, 29, 97)
 const TRAM_SRC := Rect2(60, 48, 29, 150)
 const NOSTALJI_SRC := Rect2(92, 48, 27, 71)
 const VAPUR_SRC := Rect2(124, 48, 57, 151)
+const ARABA_VAPUR_SRC := Rect2(124, 48, 57, 150)   # v68: araba vapuru (2D'de vapurla aynı görünür, 3D'de açık güverte)
 const KORNA := ["DIIIT!", "Çeksene abi!", "Yol ver kardeşim!", "Zabıta bile olsan çekil!", "BİİİP!"]
 
 
@@ -48,7 +49,7 @@ func rebuild() -> void:
 		var cum = PackedFloat32Array([0.0])
 		for i in range(1, pts.size()):
 			cum.append(cum[i - 1] + pts[i - 1].distance_to(pts[i]))
-		paths.append({"pts": pts, "cum": cum, "len": cum[cum.size() - 1], "kind": k, "id": id})
+		paths.append({"pts": pts, "cum": cum, "len": cum[cum.size() - 1], "kind": k, "id": id, "araba": bool(r.get("araba", false))})
 	for pi in paths.size():
 		var p: Dictionary = paths[pi]
 		match String(p["kind"]):
@@ -68,7 +69,7 @@ func rebuild() -> void:
 				if String(p["id"]) == "ray1":
 					_add(pi, tram_src, 60.0, 0.0)
 			"vapur":
-				_add(pi, VAPUR_SRC, 70.0, 0.0)
+				_add(pi, ARABA_VAPUR_SRC if bool(p.get("araba", false)) else VAPUR_SRC, 62.0 if bool(p.get("araba", false)) else 70.0, 0.0)
 
 
 func _add(path_i: int, src: Rect2, speed: float, lane: float) -> void:

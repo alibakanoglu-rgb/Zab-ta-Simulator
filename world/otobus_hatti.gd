@@ -361,6 +361,8 @@ func _summon(si: int) -> Dictionary:
 		for v2 in tr.vehicles:
 			if int(v2["path"]) == pi and Rect2(v2["src"]) != Veh.DOLMUS_SRC and tr.position_of(v2).distance_to(main.player.position) > 900.0:
 				v2["src"] = Veh.BUS_SRC
+				if main.w3d != null:
+					main.w3d._veh_kind.clear()             # 3D araç türü önbelleği yenilensin (araba → otobüs)
 				best = v2
 				bd = 1e18
 				break

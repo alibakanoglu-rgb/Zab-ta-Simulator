@@ -374,7 +374,7 @@ func _build_docks(terms: Array) -> void:
 		# iskele adı saçak alnında, iki yüzde
 		for fz in [0.43, 5.37]:
 			var lab: Label3D = Label3D.new()
-			lab.text = "%s  ·  VAPUR İSKELESİ" % String(t["name"]).to_upper()
+			lab.text = "%s  ·  %s" % [String(t["name"]).to_upper(), "ARABA VAPURU" if bool(t.get("car", false)) else "VAPUR İSKELESİ"]
 			lab.font = FONT
 			lab.font_size = 48
 			lab.pixel_size = 0.006
@@ -408,8 +408,8 @@ func _process(delta: float) -> void:
 	var cands: Array = []
 	for v in tr.vehicles:
 		var p: Dictionary = tr.paths[int(v["path"])]
-		if String(p["kind"]) != "vapur":
-			continue
+		if String(p["kind"]) != "vapur" or bool(p.get("araba", false)):
+			continue                               # v68: araba vapurunda yolcu güvertesi katmanı yok (açık araç güvertesi)
 		var pose: Array = tr.pose_of(v)
 		var w: Vector3 = _wd.p3(pose[0], WATER_Y)
 		var d: float = w.distance_to(me)
