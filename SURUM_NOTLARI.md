@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v84 — 01.12.2026 (test bekliyor)
+- **Trafik artık sadece sedan değil (U6):** sıradan arabaların bir kısmı yerine kasklı kurye ve kırmızı "Doyurgan" kutulu **kurye motosikletleri** (en sık), turuncu "Trendoş Kargo" bantlı **panel kamyonetler**, önünde sarı SERVİS levhası yanan **servis minibüsleri**, yeşil sıkıştırıcılı, arkasında basamakta turuncu yelekli görevli taşıyan **çöp kamyonları**, **112 ambulanslar** ve tavanında merdiven olan **itfaiye araçları**.
+- Ambulans ve itfaiyenin tavan çakarları kırmızı-mavi yanıp söner, çöp kamyonunda turuncu döner lamba; gece daha parlak.
+- Hızlar türüne göre: kurye ve ambulans hızlı, çöp kamyonu ağır — arkasında doğal kuyruk oluşur.
+- **Kapatma:** `world3d/arac_cesit.gd` `const ENABLED: bool = true` → `false` (herkes yine sedan/taksi).
+- Riskler: düşük. Yalnız 3D görünüm ve bir kerelik hız çarpanı; 2D'de çarpışma boyu hâlâ sedan kadar (motosiklet de araba kadar yer kaplar).
+
 ## v83 — 01.12.2026 (test bekliyor)
 - **Metrobüs tıklım tıklım (U4c-a):** yakındaki metrobüslerin camlarında ayakta sıkışmış kalabalık, cam kenarında oturanlar (bazısı telefonda), tavanda sarı tutunma kayışları. Gece tavan lambası şeridi yanar.
 - **Kapılar açılıyor:** istasyonda yalnız **perona bakan** taraftaki 3 çift kapı kayarak açılır; kapı boşluğunda içerisi ve kapıya yığılmış yolcular görünür, kalkmadan kapanır.

@@ -9,8 +9,10 @@ const PeopleMesh = preload("res://world3d/people_mesh.gd")
 const PT = preload("res://world3d/people_types.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const PM = preload("res://world3d/props_mesh.gd")
+const AC = preload("res://world3d/arac_cesit.gd")     # v84 U6 araç çeşitliliği
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler (TR.ENABLED)
-const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur", "araba_vapur", "metrobus"]
+const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur", "araba_vapur", "metrobus",
+	"kurye", "kamyonet", "servis", "cop", "ambulans", "itfaiye"]   # v84 U6: son altısı world3d/arac_cesit.gd (ENABLED)
 const PX_PER_M: float = 8.0
 const WATER_Y: float = -0.7
 const CULL_M: float = 170.0
@@ -260,6 +262,7 @@ func _build_vehicle_meshes() -> void:
 	veh_mat.shader = preload("res://world3d/vehicle.gdshader")
 	var meshes: Dictionary = {"car": VM.sedan(), "classic": VM.sedan(false, true), "taxi": VM.sedan(true),
 		"dolmus": VM.dolmus(), "bus": VM.bus(), "tram": VM.tram(false), "nostalji": VM.tram(true), "vapur": VM.ferry(), "araba_vapur": VM.car_ferry(), "metrobus": VM.metrobus()}
+	meshes.merge(AC.meshes())
 	for k in VEH_KINDS:
 		var mm: MultiMesh = MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -770,6 +773,9 @@ func _vehicle_kind(v: Dictionary, i: int) -> Array:
 	var h: int = absi(hash(i * 31 + 7))
 	if h % 4 == 0:
 		return ["taxi", Color(0.98, 0.78, 0.1)]       # İstanbul trafiğinde her dört araçtan biri taksi
+	var ek: Array = AC.pick(v, h)
+	if not ek.is_empty():
+		return ek                                     # v84 U6: kurye, kamyonet, servis, çöp, ambulans, itfaiye
 	var c: Color = CAR_COLORS[(h / 4) % CAR_COLORS.size()]
 	return ["classic" if h % 7 == 1 else "car", c]
 
