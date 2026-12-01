@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v41 — 01.12.2026 (test bekliyor)
+- **Refüj artık katı (H4c):** geniş caddelerin ortasındaki refüjden (ağacı, direği, çalısıyla) ne yürüyerek ne de zabıta aracıyla geçilebiliyor. Karşıya geçmek için yaya geçidini, U dönüşü için kavşağı kullan — tıpkı gerçek hayattaki gibi.
+- Hızla refüje bindirirsen araç seker ve tanıdık "Duvar kazandı" esprisi gelir.
+- Refüj sonradan kurulduğunda (bölge yüklenirken) içinde kalırsan sıkışmazsın: dışarı çıkış hareketine izin verilir.
+- Altyapı: `Game.set_solids(anahtar, kapsüller)` / `Game.solid_at(p, pad)` — ince engeller için genel ızgara; H5b'de konteyner, büfe, durak da buraya bağlanacak. Yaya/araç doğma ve rota hesapları (is_land) değişmedi.
+- **Kapatma:** `world3d/medians3d.gd` → `const SOLID: bool = true` → `false` (refüj yalnız görsel, v40 davranışı).
+- Riskler: düşük. Dar bir yerde refüjle bina arasında araç sıkışırsa SOLID=false yap ve yerini bildir.
+
 ## v40 — 01.12.2026 (test bekliyor)
 - **Geniş apartmanlar (H1c):** sokak cephesinde bazen **üç karoluk (18 m) apartman**: tek renk, tek kat sayısı, balkonlar bir uçtan öbür uca, apartman kapısı ortada; kiremit çatılıysa mahya üç karo boyunca uzanır. Diğerleri v35'teki gibi 2 karoluk ya da tek.
 - **Köşe dükkânı:** pahlı köşeli binalarda artık zemin kat da pahlı: köşede bir **taşıyıcı sütun**, köşegen yüzde **cam kapı** (gece içi ışık yanar), önünde mermer basamak; taş binalarda kapı üstünde renkli tabela zemini. Tenteler ve apartman kapısı köşenin önünü kapatmıyor.

@@ -35,7 +35,20 @@ func _fits_at(p: Vector2, rot: float) -> bool:
 		var cv: Vector2 = c
 		if not Game.is_land(p + cv.rotated(rot)):
 			return false
+	# v41: refüj gibi ince engeller; araç zaten içindeyse (engel sonradan kurulduysa) çıkabilsin
+	if not Game.solid_sets.is_empty() and _solid_at(p, rot) and not _solid_at(position, rotation):
+		return false
 	return true
+
+
+# Aracın gövdesi: uzun ekseni boyunca 4 nokta, her biri 7 px (yarım genişlik) yarıçaplı.
+func _solid_at(p: Vector2, rot: float) -> bool:
+	var ax: Vector2 = Vector2.UP.rotated(rot)
+	for t in [-13.0, -4.5, 4.5, 13.0]:
+		var tf: float = t
+		if Game.solid_at(p + ax * tf, 7.0):
+			return true
+	return false
 
 
 # Sürüş: girdiyi okuyup aracı hareket ettirir. Çarpışmada sinyal verir.

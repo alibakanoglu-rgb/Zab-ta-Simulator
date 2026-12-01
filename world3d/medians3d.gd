@@ -7,9 +7,12 @@ extends Node3D
 # kireçlenmiş ağaçlar, çift kollu aydınlatma direkleri, şimşir çalıları.
 # Rampa: kaldırım şeridi bittiği yerde 1.2 m eğimli iniş + sarı hissedilebilir (kabartmalı) yüzey;
 # blok köşesinde kaldırım köşeyi döner, rampalar iki yöne iner. city3d._build_chunk çağırır (ramps).
-# KAPATMA: ENABLED = false → refüj ve rampa yok (v35 görünümü).
+# v41 H4c: refüj katı: her düz refüj parçası Game.set_solids("refuj") kapsülü olur; oyuncu yürürken ve
+# sürerken refüjden (ve üstündeki ağaç/direkten) geçemez. Trafik ve yayalar etkilenmez (zaten geçmezler / geçitten geçerler).
+# KAPATMA: ENABLED = false → refüj ve rampa yok (v35 görünümü). SOLID = false → refüj yalnız görsel (v40).
 
 const ENABLED: bool = true
+const SOLID: bool = true              # v41: refüj oyuncuya engel
 const PX: float = 8.0                 # 8 px = 1 m
 const HALF_W: float = 0.4             # refüj yarı genişliği (m)
 const CURB_H: float = 0.18
@@ -41,6 +44,10 @@ var w3d                               # world3d.gd
 var _key: String = ""
 var _wait: float = -1.0
 var _root: Node3D = null
+var _caps: Array = []                 # v41: [a, b, r] piksel kapsülleri (Game.set_solids)
+var _ca: Vector2 = Vector2.ZERO
+var _cb: Vector2 = Vector2.ZERO
+var _has: bool = false
 
 
 func setup(w) -> void:
@@ -147,10 +154,19 @@ func _cell(sts: Dictionary, p: Vector3) -> Array:
 	return pair
 
 
+func _flush() -> void:
+	if _has:
+		_caps.append([_ca, _cb, HALF_W * PX])
+	_has = false
+
+
 func _rebuild() -> void:
 	if _root != null:
 		_root.queue_free()
 		_root = null
+	_caps = []
+	_has = false
+	Game.set_solids("refuj", [])
 	var mat = w3d.city.material
 	if mat == null:
 		return
@@ -179,6 +195,9 @@ func _rebuild() -> void:
 		if String(p["kind"]) != "yol":
 			continue
 		_path(sts, grid, pi, p)
+	if SOLID:
+		Game.set_solids("refuj", _caps)
+	_caps = []
 	if sts.is_empty():
 		return
 	_root = Node3D.new()
@@ -254,6 +273,7 @@ func _path(sts: Dictionary, grid: Dictionary, pi: int, p: Dictionary) -> void:
 			var p0: Vector3 = Vector3((a2.x + fwd2.x * s0) / PX, 0.0, (a2.y + fwd2.y * s0) / PX)
 			var p1: Vector3 = p0 + f3 * (PIECE_PX / PX)
 			if not ok:
+				_flush()
 				if prev_ok:
 					_cap(sts, end_p, end_f, end_r, stripes)
 				prev_ok = false
@@ -262,11 +282,18 @@ func _path(sts: Dictionary, grid: Dictionary, pi: int, p: Dictionary) -> void:
 			if not prev_ok:
 				_cap(sts, p0, -f3, -r3, stripes)
 			_piece(sts, p0, p1, f3, r3, stripes, piece, run)
+			var q0: Vector2 = a2 + fwd2 * s0
+			if not _has:
+				_ca = q0
+				_has = true
+			_cb = q0 + fwd2 * PIECE_PX
 			prev_ok = true
 			run += 1
 			end_p = p1
 			end_f = f3
 			end_r = r3
+		_flush()                              # dönemeçte yeni kapsül
+	_flush()
 	if prev_ok:
 		_cap(sts, end_p, end_f, end_r, stripes)
 

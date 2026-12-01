@@ -10,6 +10,7 @@ const NEAR_DIST := 110.0
 const FEET := [Vector2(-3, -3), Vector2(3, -3), Vector2(-3, 3), Vector2(3, 3)]   # gövde kutusu (≈0.75 m)
 
 var player := Node2D.new()
+var _ignore_solid: bool = false          # v41: yürürken ince engel denetimini bu adım için atla
 var body = preload("res://world/player_sprite.gd").new()
 var cam := Camera2D.new()
 var patrol = preload("res://world/patrol.gd").new()
@@ -853,12 +854,14 @@ func _move(delta: float) -> void:
 	var step: Vector2 = dir.normalized() * spd * tired * delta
 	# Eksen eksen dene: duvara çarpınca kayarak ilerler.
 	var p: Vector2 = player.position
+	_ignore_solid = Game.solid_at(p, 3.0)      # v41: engelin içinde kaldıysa (sonradan kuruldu) çıkabilsin
 	if _fits(p + step):
 		p += step
 	elif _fits(p + Vector2(step.x, 0)):
 		p.x += step.x
 	elif _fits(p + Vector2(0, step.y)):
 		p.y += step.y
+	_ignore_solid = false
 	player.position = p
 	_push_peds(p)
 
@@ -926,6 +929,8 @@ func _fits(p: Vector2) -> bool:
 	for o in FEET:
 		if not Game.is_land(p + o):
 			return false
+	if not _ignore_solid and Game.solid_at(p, 3.0):
+		return false                           # v41: refüj vb. ince engel
 	return true
 
 

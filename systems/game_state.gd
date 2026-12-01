@@ -22,6 +22,9 @@ var by_id: Dictionary = {}
 var land: Image
 var blocked_rects: Array = []            # set_blockers() ile
 var blocked_bounds: Rect2 = Rect2()
+var solid_sets: Dictionary = {}          # v41: ince katı engeller, anahtar → [[a: Vector2, b: Vector2, r: float], ...] (set_solids)
+var _solid_grid: Dictionary = {}         # Vector2i(64 px hücre) → kapsül listesi
+const SOLID_CELL: float = 64.0
 var map_size := Vector2(1408, 768)        # karo sayısı (bölgeye göre)
 var world_size := map_size * WORLD_SCALE
 var regions: Dictionary = {}
@@ -157,6 +160,66 @@ func set_blockers(rects: Array) -> void:
 	for i in rects.size():
 		var r: Rect2 = rects[i]
 		blocked_bounds = r if i == 0 else blocked_bounds.merge(r)
+
+
+# v41: ince katı engeller (refüj, ileride sokak eşyası): her biri a-b doğru parçası çevresinde r yarıçaplı kapsül
+# (dünya pikseli). Yalnız oyuncunun yürüme/sürüş denetimi kullanır (main._fits, player_car._fits_at);
+# is_land'e girmez, yani yaya/araç doğma ve rota hesapları değişmez. Boş liste o anahtarı siler.
+func set_solids(key: String, caps: Array) -> void:
+	if caps.is_empty():
+		solid_sets.erase(key)
+	else:
+		solid_sets[key] = caps
+	_solid_grid = {}
+	for k in solid_sets:
+		var arr: Array = solid_sets[k]
+		for e in arr:
+			var c: Array = e
+			var a: Vector2 = c[0]
+			var b: Vector2 = c[1]
+			var r: float = float(c[2])
+			var gx0: int = int(floor((minf(a.x, b.x) - r) / SOLID_CELL))
+			var gx1: int = int(floor((maxf(a.x, b.x) + r) / SOLID_CELL))
+			var gy0: int = int(floor((minf(a.y, b.y) - r) / SOLID_CELL))
+			var gy1: int = int(floor((maxf(a.y, b.y) + r) / SOLID_CELL))
+			if (gx1 - gx0 + 1) * (gy1 - gy0 + 1) > 400:
+				continue                         # bozuk/aşırı uzun kayıt: ızgarayı şişirmesin
+			for gy in range(gy0, gy1 + 1):
+				for gx in range(gx0, gx1 + 1):
+					var gk: Vector2i = Vector2i(gx, gy)
+					if not _solid_grid.has(gk):
+						_solid_grid[gk] = []
+					var lst: Array = _solid_grid[gk]
+					lst.append(c)
+
+
+# p noktası (pad yarıçaplı daire) bir engel kapsülüne değiyor mu?
+func solid_at(p: Vector2, pad: float) -> bool:
+	if _solid_grid.is_empty():
+		return false
+	var gx0: int = int(floor((p.x - pad) / SOLID_CELL))
+	var gx1: int = int(floor((p.x + pad) / SOLID_CELL))
+	var gy0: int = int(floor((p.y - pad) / SOLID_CELL))
+	var gy1: int = int(floor((p.y + pad) / SOLID_CELL))
+	for gy in range(gy0, gy1 + 1):
+		for gx in range(gx0, gx1 + 1):
+			var gk: Vector2i = Vector2i(gx, gy)
+			if not _solid_grid.has(gk):
+				continue
+			var lst: Array = _solid_grid[gk]
+			for e in lst:
+				var c: Array = e
+				var a: Vector2 = c[0]
+				var b: Vector2 = c[1]
+				var rr: float = float(c[2]) + pad
+				var ab: Vector2 = b - a
+				var l2: float = ab.length_squared()
+				var t: float = 0.0
+				if l2 > 0.0001:
+					t = clampf((p - a).dot(ab) / l2, 0.0, 1.0)
+				if p.distance_squared_to(a + ab * t) < rr * rr:
+					return true
+	return false
 
 
 func nearest_venue(p: Vector2, max_d: float, filter: Callable = Callable()) -> Dictionary:
