@@ -373,6 +373,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_V:
 			if car.driving:
 				_on_toast(w3d.cycle_car_cam())
+			elif dolmus.riding and w3d.dolmus_ici != null and w3d.dolmus_ici.ENABLED:
+				_on_toast(w3d.dolmus_ici.toggle_cam())   # v94: dolmuşta içeriden / dışarıdan
 		KEY_G:
 			if car.driving and siren.ENABLED:
 				_on_toast(siren.toggle())

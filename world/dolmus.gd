@@ -166,7 +166,7 @@ func hud_prompt() -> Dictionary:
 		return {}
 	if riding:
 		var sub: String = "E: \"İnecek var!\"" if _stop_t < 0.0 else "Şoför kenara yanaşıyor…"
-		return {"prompt": "Dolmuş", "prompt_sub": sub + " · fareyle etrafa bak", "prompt_key": "E"}
+		return {"prompt": "Dolmuş", "prompt_sub": sub + " · V: içeriden/dışarıdan · fareyle bak", "prompt_key": "E"}
 	if not _hail.is_empty():
 		return {"prompt": "Dolmuş yanaşıyor", "prompt_sub": "Kaldırımda bekle"}
 	if main.car.driving or main.tram.riding or main.vapur.riding:
