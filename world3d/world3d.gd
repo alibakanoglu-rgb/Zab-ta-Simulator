@@ -133,6 +133,9 @@ func setup(m) -> void:
 	var zebra3d = preload("res://world3d/crosswalks3d.gd").new()   # yaya geçidi çizgileri
 	add_child(zebra3d)
 	zebra3d.setup(m)
+	var med3d = preload("res://world3d/medians3d.gd").new()   # v36 geniş caddelerde refüj
+	add_child(med3d)
+	med3d.setup(self)
 	shop_signs = preload("res://world3d/shop_signs3d.gd").new()   # dükkân cephe tabelaları
 	add_child(shop_signs)
 	shop_signs.setup(m, city)

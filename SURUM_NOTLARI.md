@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v36 — 01.12.2026 (test bekliyor)
+- **Refüj (H4b):** geniş caddelerin ortasında bordürlü refüj: çoğunda Türkiye usulü **siyah-sarı boyalı bordür**, kiminde granit; çim, şimşir çalıları, **alt yarısı kireç badanalı genç ağaçlar** ve iki şeridin üstüne kol uzatan **çift kollu aydınlatma direkleri** (gece yanar).
+- Refüj araçların izlediği yol çizgisinin tam ortasında: trafik içinden geçmez. Kavşakta, yaya geçidinde, tramvay/başka hatla çakışan yerde, keskin dönemeçte ve araçların geri döndüğü hat uçlarında kesilir.
+- **Kaldırım rampaları:** kaldırım şeridinin bittiği yerde eğimli iniş ve **sarı kabartmalı (hissedilebilir) yüzey**; blok köşelerinde kaldırım artık köşeyi dönüyor, rampalar iki yöne iniyor.
+- **Kapatma:** `world3d/medians3d.gd` içindeki `const ENABLED: bool = true` → `false` (refüj ve rampa yok).
+- Riskler: orta-düşük. Refüj yalnız görsel (oyuncunun aracı içinden geçebilir). Bölge değişiminden 0.5 sn sonra bir kez kurulur (kısa takılma olabilir). Ağaç tepeleri 3.5 m'den başlar, otobüs 3.2 m.
+
 ## v35 — 01.12.2026 (test bekliyor)
 - **Bina parselleri (H1b):** sokak boyunca yan yana iki karo artık çoğu zaman tek bina: aynı renk, aynı kat sayısı, tek apartman kapısı. Kırma çatılar sıra sıra piramit yerine iki karoya yayılan **mahyalı çatı** oldu.
 - **Köşe binaları:** iki sokağın kesiştiği köşelerde üst katlar **pahlı** (köşegen cephe), her katta köşeyi dolduran **üçgen köşe balkonu** ve demir korkuluk, en üstte saçak. Zemin kat kare kaldı (köşe dükkânı, çarpışma değişmedi).
