@@ -11,7 +11,8 @@ const VM = preload("res://world3d/vehicle_mesh.gd")
 const PM = preload("res://world3d/props_mesh.gd")
 const AC = preload("res://world3d/arac_cesit.gd")     # v84 U6 araç çeşitliliği
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler (TR.ENABLED)
-const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur", "araba_vapur", "metrobus",
+const HV = preload("res://world3d/halic_vapur3d.gd")  # v92 U3m-b Haliç tipi vapur (HV.ENABLED)
+const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur", "araba_vapur", "metrobus", "halic_vapur",
 	"kurye", "kamyonet", "servis", "cop", "ambulans", "itfaiye"]   # v84 U6: son altısı world3d/arac_cesit.gd (ENABLED)
 const PX_PER_M: float = 8.0
 const WATER_Y: float = -0.7
@@ -264,7 +265,7 @@ func _build_vehicle_meshes() -> void:
 	veh_mat = ShaderMaterial.new()
 	veh_mat.shader = preload("res://world3d/vehicle.gdshader")
 	var meshes: Dictionary = {"car": VM.sedan(), "classic": VM.sedan(false, true), "taxi": VM.sedan(true),
-		"dolmus": VM.dolmus(), "bus": VM.bus(), "tram": VM.tram(false), "nostalji": VM.tram(true), "vapur": VM.ferry(), "araba_vapur": VM.car_ferry(), "metrobus": VM.metrobus()}
+		"dolmus": VM.dolmus(), "bus": VM.bus(), "tram": VM.tram(false), "nostalji": VM.tram(true), "vapur": VM.ferry(), "araba_vapur": VM.car_ferry(), "metrobus": VM.metrobus(), "halic_vapur": HV.mesh()}
 	meshes.merge(AC.meshes())
 	for k in VEH_KINDS:
 		var mm: MultiMesh = MultiMesh.new()
@@ -766,6 +767,8 @@ func _vehicle_kind(v: Dictionary, i: int) -> Array:
 	if src == Veh.NOSTALJI_SRC:
 		return ["nostalji", Color.WHITE]
 	if src == Veh.VAPUR_SRC:
+		if HV.is_halic(main.traffic, v):
+			return ["halic_vapur", Color.WHITE]   # v92 U3m-b
 		return ["vapur", Color.WHITE]
 	if src == Veh.ARABA_VAPUR_SRC:
 		return ["araba_vapur", Color.WHITE]      # v68 U3c
@@ -810,7 +813,7 @@ func _update_vehicles() -> void:
 	for k in VEH_KINDS:
 		var mm2: MultiMesh = (veh_mms[k] as MultiMeshInstance3D).multimesh
 		var slots2: Array = _veh_slots[k]
-		var y: float = WATER_Y if k == "vapur" or k == "araba_vapur" else 0.0
+		var y: float = WATER_Y if k == "vapur" or k == "araba_vapur" or k == "halic_vapur" else 0.0
 		for n in slots2.size():
 			var pose: Array = main.traffic.pose_of(vs[slots2[n]])
 			var w: Vector3 = p3(pose[0], y)
@@ -820,7 +823,10 @@ func _update_vehicles() -> void:
 			if not hide_v.is_empty() and is_same(vs[slots2[n]], hide_v):
 				mm2.set_instance_transform(n, _hidden())
 				continue
-			mm2.set_instance_transform(n, Transform3D(TR.tilt(w, yaw_of(pose[1]), 2.0), w))   # v56: yokuşa yatık
+			var vxf: Transform3D = Transform3D(TR.tilt(w, yaw_of(pose[1]), 2.0), w)   # v56: yokuşa yatık
+			if k == "halic_vapur":
+				vxf = HV.xf(vxf)                      # v92: pruva ucu sabit, kısa ve dar gövde
+			mm2.set_instance_transform(n, vxf)
 
 
 func _update_items() -> void:

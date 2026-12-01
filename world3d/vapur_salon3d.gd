@@ -14,6 +14,7 @@ const ENABLED: bool = true
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const VH = preload("res://world/vapur_hatti.gd")
 const TR = preload("res://world3d/terrain3d.gd")
+const HV = preload("res://world3d/halic_vapur3d.gd")   # v92: Haliç tipinde salon da ölçeklenir
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const WATER_Y: float = -0.7
 const FLOOR: float = 0.45                   # VH.SALON_Y
@@ -303,7 +304,7 @@ func _ship_xf() -> Transform3D:
 	var vl = _vl()
 	var pose: Array = _wd.main.traffic.pose_of(vl._veh)
 	var w: Vector3 = _wd.p3(pose[0], WATER_Y)
-	return Transform3D(TR.tilt(w, _wd.yaw_of(pose[1]), 2.0), w)
+	return HV.ship_xf(_wd.main.traffic, vl._veh, Transform3D(TR.tilt(w, _wd.yaw_of(pose[1]), 2.0), w))
 
 
 # Oyuncu salonda mı (merdivenin alt yarısı dahil): gövde gizlenir, kamera içeride.

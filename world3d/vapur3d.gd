@@ -15,6 +15,7 @@ const ENABLED: bool = true
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const VH = preload("res://world/vapur_hatti.gd")
 const TR = preload("res://world3d/terrain3d.gd")
+const HV = preload("res://world3d/halic_vapur3d.gd")   # v92: Haliç tipi gövde ölçeği
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const POOL: int = 5
 const RANGE_M: float = 240.0
@@ -426,8 +427,10 @@ func _process(delta: float) -> void:
 		var w2: Vector3 = c[1]
 		var v2: Dictionary = c[3]
 		root.visible = true
-		root.transform = Transform3D(TR.tilt(w2, _wd.yaw_of(c[2]), 2.0), w2)
+		root.transform = HV.ship_xf(tr, v2, Transform3D(TR.tilt(w2, _wd.yaw_of(c[2]), 2.0), w2))
 		var nm: String = NAMES[int(v2["path"]) % NAMES.size()]
+		if HV.is_halic(tr, v2):
+			nm = String(HV.NAMES[int(v2["path"]) % HV.NAMES.size()])
 		for lab in sl[1]:
 			if (lab as Label3D).text != nm:
 				(lab as Label3D).text = nm
@@ -456,7 +459,7 @@ func _update_gulls(cands: Array, delta: float) -> void:
 				c0 = c
 	var w: Vector3 = c0[1]
 	var basis: Basis = Basis(Vector3.UP, _wd.yaw_of(c0[2]))
-	var stern: Vector3 = w + basis * Vector3(0.0, 0.0, 22.0)
+	var stern: Vector3 = w + basis * Vector3(0.0, 0.0, HV.plan_z(_wd.main.traffic, c0[3], 22.0))
 	if int(vl.gull_feed) != _feed_seen:
 		_feed_seen = int(vl.gull_feed)
 		_dive_t = 0.0
@@ -500,5 +503,5 @@ func place_player(pr: Node3D) -> bool:
 		dk = vl.deck
 		if bool(vl.sitting):
 			dk.y -= 0.42                         # bankta otururken alçal
-	pr.position = w + b * dk
+	pr.position = HV.ship_xf(_wd.main.traffic, vl._veh, Transform3D(b, w)) * dk   # v92: Haliç tipinde plan × ölçek
 	return true

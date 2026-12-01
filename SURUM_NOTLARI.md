@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v92 — 01.12.2026 (test bekliyor)
+- **Haliç'e kendi vapuru (U3m-b):** Haliç hatlarındaki vapurlar artık Boğaz vapurunun kopyası değil; daha kısa (~27 m) ve dar "Haliç tipi" gövde: lacivert alt gövde, mavi şerit, beyaz-mavi baca, kısa üst kat ve küçük köprü üstü, pruvada babalar.
+- Bordada "HALİÇ", "AYVANSARAY", "FENER", "HASKÖY", "SÜTLÜCE" gibi adlar yazar.
+- Güvertede yürüme, merdivenler, salon, banklar, kemancı ve çaycı aynen çalışır — hepsi küçük gövdeye sığacak biçimde ölçeklenir; iskeleye yanaşma ve iskele tahtası pruva ucuna göre hizalı kalır.
+- **Kapatma:** `world3d/halic_vapur3d.gd` `const ENABLED: bool = true` → `false` (Haliç vapurları yine Boğaz vapuru boyunda).
+- Riskler: orta. Küçük gövdede güverte yolcuları, banklar ve salon sıraları %15-25 daralmış görünür (insan modelleri de biraz incelir; oyuncu değişmez). Güvertede ileri-geri yürüme hissi biraz yavaşlar. Gece seyir fenerleri ölçekle birlikte içeri kayar.
+
 ## v91 — 01.12.2026 (test bekliyor)
 - **Gece trafiği seyrelir (U6b):** saat 22'den sonra cadde arabalarının bir kısmı kaldırım kenarına yanaşıp park eder, farları söner; 01:00-05:00 arası arabaların yarıya yakını park hâlinde, sokaklar sakinleşir. Sabah 06:30'dan sonra birer birer çıkıp trafiğe karışırlar.
 - Park edenler kavşağa, yaya geçidine, otobüs durağına ve birbirine çok yakın durmaz; gözünün önünde aniden durmazlar (en az 60 m uzakta park ederler).

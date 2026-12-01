@@ -16,7 +16,6 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
 **U4c. Metrobüs ayrıntıları:** ((a), (d) v83'te, (b) v87'de bitti.) (c) Avrupa yakasına ikinci kesit (Zincirlikuyu–Mecidiyeköy) — haritanın kuzeyi su, yer açmak gerekir; (e) kapı + yolcu v89'da, durak birleştirme + biniş v90'da bitti. Kalan yalnız (c).
-**U3m. Haliç ayrıntıları:** (a) ve (c) bitti (v81, v82). (b) Haliç vapuru Boğaz vapurunun aynısı; daha küçük "Haliç tipi" gövde (vapur3d) — dikkat: güverte yürüme (`vapur_hatti.deck_h`), salon ve `place_player` gövde ölçülerine bağlı; ayrı ölçü tablosu gerekir.
 **U6b. Araç çeşitliliği devamı:** (v84'te kurye, kamyonet, servis, çöp, ambulans, itfaiye; v88'de simitçi arabası geldi.) Gece park + çarpışma boyu v91'de bitti. Kalan: park etmiş araçlarda 3D'de iç ışık/alarm ışığı yok; gündüz de ara sokaklarda kalıcı park araçları (street_furniture3d park araba statik) ile trafik araçları üst üste binebilir — gözlem gerekirse.
 
 ### FAZ 3 — SONRASI
@@ -32,6 +31,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v92: U3m-b Haliç tipi vapur (`world3d/halic_vapur3d.gd` ENABLED: pruva ucu etrafında KX 0.86 × KZ 0.74 yatay ölçek `xf/ship_xf`, plan koordinatları değişmez; world3d tür "halic_vapur" + HV.mesh; vapur3d slot kökü, place_player, martı `plan_z`; vapur_salon3d `_ship_xf`; vehicles paths "halic").
 - v91: U6b gece park (`world/gece_trafik.gd` ENABLED: `park_frac(saat)` en çok %45, araç başına sabit `_roll`; `_spot_ok` yan yol/geçit/durak/aralık; vehicles.gd `park` bayrağı → blocked + KERB_PULL, gap döngüsü atlar, korna yok, position_of kaldırım; vehicle.gdshader INSTANCE_CUSTOM.a 0.5-0.85 far sönük; street_life atlar) + main `_drive` türe göre çarpışma yarıçapı.
 - v90: U4c durakta biniş (`world/durak_binis.gd` ENABLED: v67 durakları FLIFE.stops'a 4 alanlı ayna, 25 m içindeki sokak durakları `FLIFE.v67_of` ile bağlı → v44 atlar; araç "bus_at"+"hold" kenarında `flife.board_stop` ön kapıya, hold en uzak yolcuya göre +≤9 sn; `FLIFE.gen` reset sayacı).
 - v89: U4c-e otobüs kapıları (`world3d/otobus_kapi3d.gd` ENABLED, w3d çocuğu: BUS_SRC araçlarına 3 havuz yolcu/lamba/kapı katmanı, `bus_at` durağın `p` noktasına göre yan, inen yolcu MultiMesh 8 kişi; araca `uid` anahtarı yazar).

@@ -53,7 +53,8 @@ func rebuild() -> void:
 		var cum = PackedFloat32Array([0.0])
 		for i in range(1, pts.size()):
 			cum.append(cum[i - 1] + pts[i - 1].distance_to(pts[i]))
-		paths.append({"pts": pts, "cum": cum, "len": cum[cum.size() - 1], "kind": k, "id": id, "araba": bool(r.get("araba", false))})
+		paths.append({"pts": pts, "cum": cum, "len": cum[cum.size() - 1], "kind": k, "id": id, "araba": bool(r.get("araba", false)),
+			"halic": bool(r.get("halic", false))})   # v92: Haliç tipi küçük vapur (world3d/halic_vapur3d.gd)
 		if k == "metrobus":
 			# v80 U4b: aynı eksende bariyerin dışında iki şeritli araç trafiği (ayrı yollar: kuyruklar karışmasın)
 			for li in MB_CAR_LANES.size():
