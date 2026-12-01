@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v45 — 01.12.2026 (test bekliyor)
+- **Uzak şehir silueti (H6a):** artık görüş mesafesinin ötesi boş deniz değil; bütün haritanın kaba bir kopyası (36 m'lik hücrelerde apartman kütleleri, plazalar, zemin rengi) sis içinde siluet olarak görünür. Kıyıdan karşı yakaya, köprüden şehre bakınca fark edilir.
+- **Gece pencereleri:** uzak binalarda pencereler gece yanar; oran saate göre değişir (akşam 18-22 çoğu yanık, gece 2'de çok azı, sabaha karşı yeniden artar).
+- Sis biraz inceltildi (0.0035 → 0.0026), uzak siluet seçilsin diye. Ayarlardan sisi kapatınca bütün şehir görünür.
+- Harita açılışta (ve bölge değişince) oyuncuya yakın bloklardan başlayarak birkaç saniyede parça parça kurulur.
+- **Kapatma:** `world3d/far_city3d.gd` → `const ENABLED: bool = true` → `false` (v44 görünümü, sis de eski haline döner).
+- Riskler: orta. Yakın şehirle uzak siluet arasında üst üste binen kutu ya da boşluk görürsen ekran görüntüsü at; bölge açılışında kısa takılma olursa `BLOCK` (24) değerini 16 yap. Gerçek yokuşlu arazi (H6b) sonraki iş.
+
 ## v44 — 01.12.2026 (test bekliyor)
 - **Konteyner çevresi denetimi (H5c):** her gün bazı çöp konteynerlerinin dibinde ihlal olur: **taşan çöp** (poşetler, ezik koli, sızıntı lekesi), **moloz dökümü** (beyaz çuvallar, kırık fayans, dayalı eski kapı) ya da **eski eşya** (kanepe/buzdolabı + dayalı yatak). 30 m içinden turuncu **"!"** görünür.
 - Yanına git, **E** → menü: apartmana tutanak, Temizlik İşleri'ni çağır, kendin topla, kapı kapı sahibini ara, eşya alım hattı, ya da eski koltukta bir dakika dinlen. Çözülen yığın o gün kaybolur; günün 5. konteynerinde mahalle sana "Çöp Şerifi" der.
