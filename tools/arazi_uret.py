@@ -52,6 +52,13 @@ HILLS = {
 		(390, 320, 14, 12), (225, 80, 10, 40), (300, 200, 4, 120),
 	],
 }
+# v61 H6c falez: bu kıyı kesiminde kara suya dik yarla iner (kıyı bandı 0 m'ye çekilmez).
+# x0..x1 karo aralığı, (hx, hy, hr) limanın çevresi falez değil (Kaleiçi limana basamaklanır), top = yar yüksekliği (m).
+# Çıktıda: falezin dibindeki ilk su karoları (water1) yar tepesinin yüksekliğini taşır; 3D (kaide3d.cliff) bunu
+# görünce o su karosunun kara tarafına dik kaya yüzü çizer, kara karosu da kenarına kadar düz kalır.
+CLIFF = {
+	'antalya': {'x0': 272, 'x1': 540, 'hx': 422, 'hy': 291, 'hr': 24, 'top': 32.0},
+}.get(REGION)
 BASE = {'istanbul': 22.0, 'bodrum': 30.0, 'antalya': 28.0, 'adana': 4.0}.get(REGION, 12.0)   # kontrol noktası olmayan kara
 NOISE_M = {'adana': 1.2, 'bodrum': 6.0}.get(REGION, 4.0)
 
@@ -68,6 +75,7 @@ rng = np.random.default_rng(56)
 noise = ndimage.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 22.0 if W > 1000 else 14.0)
 noise = noise / (np.abs(noise).max() + 1e-6) * NOISE_M
 h = np.maximum(h + noise, 0.0)
+h_raw = h.copy()
 # kıyıdan içeri yavaş yükselsin: suya uzaklıkla (karo) yumuşak çarpan
 dist = ndimage.distance_transform_edt(T != WATER).astype(np.float32)
 f = np.clip((dist - 3.0) / 55.0, 0.0, 1.0)
@@ -75,13 +83,41 @@ h = h * (f * f * (3.0 - 2.0 * f))
 
 # 2) sabit sıfırlar: su, iskele, köprü, kum + suya 3 karo yakın kıyı bandı
 water = T == WATER
-pin0 = water | (T == QUAY) | (T == BRIDGE) | (T == SAND)
-pin0 |= ndimage.binary_dilation(water, iterations=3)
+EIGHT = np.ones((3, 3), bool)
+cliff_land = np.zeros((H, W), bool)
+water1 = np.zeros((H, W), bool)
+fix = np.zeros((H, W), bool)
+ciy = cix = None
+if CLIFF:
+	c = CLIFF
+	land0 = ~water
+	coast = land0 & ndimage.binary_dilation(water, structure=EIGHT)
+	dh = np.sqrt((xx - c['hx']) ** 2 + (yy - c['hy']) ** 2)
+	tz = np.minimum(np.minimum(xx - c['x0'], c['x1'] - xx), dh - c['hr']) / 14.0
+	tz = np.clip(tz, 0.0, 1.0)
+	tz = tz * tz * (3.0 - 2.0 * tz)
+	top = c['top'] * tz
+	soft = np.isin(T, [SAND, BRIDGE])                 # rıhtım (QUAY) yar tepesinde gezinti yolu olur
+	cliff_land = coast & ~soft & (top > 4.0) & ~ndimage.binary_dilation(soft, structure=EIGHT, iterations=2)
+	other = coast & ~cliff_land
+	water1 = water & ndimage.binary_dilation(cliff_land, structure=EIGHT) & ~ndimage.binary_dilation(other, structure=EIGHT)
+	# yar tepesine kadar şehir düzlüğü: kıyı çarpanı burada uygulanmaz
+	dcl = ndimage.distance_transform_edt(~cliff_land).astype(np.float32)
+	wz = np.clip(1.0 - dcl / 60.0, 0.0, 1.0) * tz
+	wz = wz * wz * (3.0 - 2.0 * wz)
+	h = h * (1.0 - wz) + np.maximum(h_raw, top - 0.5 * dcl) * wz      # yar kenarından içeri hafif iner (%8)
+	_, (ciy, cix) = ndimage.distance_transform_edt(~cliff_land, return_indices=True)
+	fix = water1
+	h[fix] = h[ciy, cix][fix]
+cliffreg = ndimage.binary_dilation(cliff_land, structure=EIGHT, iterations=4) & ~water
+pin0 = (water & ~water1) | (T == QUAY) | (T == BRIDGE) | (T == SAND)
+pin0 |= ndimage.binary_dilation(water & ~water1, iterations=3) & ~cliffreg & ~water1
 # harita kenarı da 0: dışarıdaki sonsuz deniz düzlemiyle arada boşluk kalmasın
 pin0[:4, :] = True
 pin0[-4:, :] = True
 pin0[:, :4] = True
 pin0[:, -4:] = True
+pin0 &= ~(fix | cliff_land)                   # v61 falez: yar tepesi ve dibi sıfıra çekilmez
 h[pin0] = 0.0
 
 # vapur iskeleleri deniz seviyesinde: çevreleri de 0 (iskele binası kıyıda havada kalmasın)
@@ -100,6 +136,8 @@ def limit(h):
 		m = ndimage.minimum_filter(h, size=3, mode='nearest')
 		nh = np.minimum(h, m + step)
 		nh[pin0] = 0.0
+		if CLIFF:
+			nh[fix] = nh[ciy, cix][fix]      # v61 falez: yarın dibindeki su karosu yar tepesini taşır
 		if np.abs(nh - h).max() < 1e-3:
 			return nh
 		h = nh
@@ -133,6 +171,8 @@ h = h * (1.0 - flat_w) + flat_v * flat_w
 # 5) hafif yumuşatma, sonra kıyı sıfırlarını ve eğim sınırını yeniden uygula
 h = ndimage.gaussian_filter(h, 1.2)
 h[pin0] = 0.0
+if CLIFF:
+	h[fix] = h[ciy, cix][fix]
 h = limit(h)
 
 # 6) merdivenli sokaklar: yaya sokağı (STREET), araç yoluna değmiyor, ekseni boyunca eğim yüksek

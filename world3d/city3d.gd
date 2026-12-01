@@ -385,6 +385,8 @@ func _build_chunk(k: Vector2i) -> void:
 					var tank: Color = Color(0.9, 0.9, 0.88) if sty == 5 else Color(0.6, 0.6, 0.62)
 					_box(sd, cx, cz, cx + 1.2, cz + 0.9, h, h + 0.9, tank, _dim(tank, 0.85))
 				continue
+			if t == WATER and KD.cliff(self, st, tx, ty, _wt == null):
+				continue                                   # v61 falez: dibi denizde dik kaya yüzü
 			var y: float = WALK_Y
 			if t == WATER:
 				y = WATER_Y
@@ -402,7 +404,9 @@ func _build_chunk(k: Vector2i) -> void:
 					if nt != WATER and nt != BRIDGE:
 						_side(st, x0, z0, x1, z1, WATER_Y, WALK_Y, s, Color(0.55, 0.53, 0.50))
 				continue
-			if t == QUAY and _wt != null:
+			if t == QUAY and KD.cliff_top(tx, ty):
+				KD.cliff_rail(self, sd, tx, ty)            # v61: yar tepesinde gezinti yolu korkuluğu
+			elif t == QUAY and _wt != null:
 				_wt.quay(sd, tx, ty)                       # v38 granit kenar, baba, usturmaça, tekne
 			if t == STREET or t == ROAD:
 				# kaldırım: binaya bakan kenarda 1.4 m genişlik, 0.15 m yükseklik

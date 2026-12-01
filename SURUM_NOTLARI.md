@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v61 — 01.12.2026 (test bekliyor)
+- **Antalya falezi (H6c):** Konyaaltı ile Kaleiçi arasında ve Kaleiçi'nin doğusunda (Karaalioğlu Parkı önü) şehir artık denize yumuşak bir yamaçla inmiyor: kıyı **12-27 m'lik dik kaya yarıyla** bitiyor. Kaya sarımsı traverten: katman katman, çatlaklı, dibi denizde ıslak ve koyu, yer yer yeşillik.
+- Yarın tepesindeki kıyı yolu bir **seyir gezintisi**: denize bakan kenarda demir korkuluk (babalar ve bağlı tekneler yalnız deniz seviyesindeki rıhtımlarda kaldı). Seyir terasları da yeni yükseklikle yeniden seçildi ("Karaalioğlu Parkı", "Müze ve Falez").
+- Kaleiçi limanının çevresi ve Konyaaltı/Lara plajları eskisi gibi deniz seviyesinde; şehir oralara %11'lik yokuşlarla iniyor.
+- **Kapatma:** `world3d/kaide3d.gd` → `const CLIFF: bool = true` → `false` (kaya yüzü çizilmez). Tam geri dönüş için `data/antalya/height.png` ve `seyir.json` dosyalarını v60'tan geri al.
+- Riskler: orta. Godot'ta denenmedi. Bakılacaklar: yarın üst kenarı ile zemin arasında aralık, falezin uçlarında havada kalan eski kıyı duvarı parçası, kayanın gece görünümü. `CLIFF = false` yapılırsa yükseklik verisi yine yüksek kalır ve kıyı duvarı havada görünebilir.
+
 ## v60 — 01.12.2026 (test bekliyor)
 - **Binalar yokuşta dik duruyor (H6c):** eskiden yokuştaki binanın her köşesi ayrı yükseliyordu; duvarlar eğime yatıyor, pencere sıraları yokuşla birlikte eğri gidiyordu. Artık her bina (parsel) tek bir tabana oturuyor: **kat sıraları, balkonlar ve dükkân bantları yatay**.
 - **Taş istinat kaidesi:** yokuş aşağı taraftaki boşluğu kesme taştan bir kaide dolduruyor (0-2 m, üstünde açık renk başlık taşı, dipte nem lekesi). Cihangir, Galata, Balat sokaklarında binalar artık "basamak basamak" sıralanıyor.

@@ -222,3 +222,133 @@ static func steps(b, sd: SurfaceTool, s: int, u0: float, u1: float) -> void:
 		var d1: float = LEDGE + tread * float(n - i)
 		var y1: float = -hh + rise * float(i + 1)
 		b._fb(sd, s, u0, u1, 0.0, d1, -hh - DIP, y1, stone, side, false)
+
+
+# --- v61 H6c falez (Antalya): yarın dibindeki su karosu yükseklik haritasında yar tepesini taşır
+# (tools/arazi_uret.py CLIFF). Böyle bir su karosunda kara tarafına dibi denizde, tepesi yar kenarında
+# dik kaya yüzü çizilir; köşeler UV2 = (0, 1) ile mutlak yükseklikte (tepe dokusu eklenmez).
+const CLIFF: bool = true              # kapatmak: false (yar yerine eski kıyı duvarı; yükseklik verisi kalır)
+const CLIFF_MIN: float = 1.5          # su karosu merkezinde bundan yüksek zemin = falez dibi
+const ROCK: Color = Color(0.76, 0.62, 0.44, A_KAIDE)   # traverten: sarımsı bej (shader kaya deseni r-b farkından anlar)
+const NB4: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+
+
+static func cliff_water(tx: int, ty: int) -> bool:
+	if not CLIFF or not on():
+		return false
+	return TR.at((float(tx) + 0.5) * TR.TILE_M, (float(ty) + 0.5) * TR.TILE_M) > CLIFF_MIN
+
+
+# Rıhtım karosu yar tepesinde mi (o zaman babalar/tekne yerine korkuluk).
+static func cliff_top(tx: int, ty: int) -> bool:
+	if not CLIFF or not on():
+		return false
+	for nv in NB4:
+		var v: Vector2i = nv
+		if _city.t_at(tx + v.x, ty + v.y) == _city.WATER and cliff_water(tx + v.x, ty + v.y):
+			return true
+	return false
+
+
+# Falez su karosu: kaya yüzleri (+ water3d kapalıysa deniz yüzü). true dönerse city3d karoyu bitmiş sayar.
+static func cliff(city, st: SurfaceTool, tx: int, ty: int, draw_sea: bool) -> bool:
+	if not cliff_water(tx, ty):
+		return false
+	var x0: float = float(tx) * TR.TILE_M
+	var z0: float = float(ty) * TR.TILE_M
+	st.set_uv2(Vector2(0.0, 1.0))                    # mutlak yükseklik
+	if draw_sea:
+		city._quad(st, Vector3(x0, city.WATER_Y, z0), Vector3(x0 + TR.TILE_M, city.WATER_Y, z0),
+			Vector3(x0 + TR.TILE_M, city.WATER_Y, z0 + TR.TILE_M), Vector3(x0, city.WATER_Y, z0 + TR.TILE_M), Vector3.UP, Color(0.15, 0.3, 0.45))
+	for s in 4:
+		var v: Vector2i = NB4[s]
+		var nt: int = city.t_at(tx + v.x, ty + v.y)
+		if nt == city.WATER or nt == city.BRIDGE:
+			continue
+		_rock_face(city, st, x0, z0, s)
+	st.set_uv2(Vector2.ZERO)
+	return true
+
+
+# Kenar s (0 batı, 1 doğu, 2 kuzey, 3 güney) boyunca 4 sütun x 3 sıra kaya yüzü. Üst sıra tam yar kenarında
+# (zeminle aralık kalmasın); aşağı indikçe denize doğru düzensiz taşar (döküntü eteği). Ofset dünya
+# konumundan karılır: komşu karonun yüzüyle köşeler aynı yere düşer.
+static func _rock_face(city, st: SurfaceTool, x0: float, z0: float, s: int) -> void:
+	var e0: Vector3
+	var e1: Vector3
+	match s:
+		0:
+			e0 = Vector3(x0, 0, z0)
+			e1 = Vector3(x0, 0, z0 + TR.TILE_M)
+		1:
+			e0 = Vector3(x0 + TR.TILE_M, 0, z0)
+			e1 = Vector3(x0 + TR.TILE_M, 0, z0 + TR.TILE_M)
+		2:
+			e0 = Vector3(x0, 0, z0)
+			e1 = Vector3(x0 + TR.TILE_M, 0, z0)
+		_:
+			e0 = Vector3(x0, 0, z0 + TR.TILE_M)
+			e1 = Vector3(x0 + TR.TILE_M, 0, z0 + TR.TILE_M)
+	var out: Vector3 = -(NRM[s] as Vector3)          # su karosunun içine (denize) doğru
+	var rows: Array = [1.0, 0.55, 0.0]                # yükseklik oranı: tepe, orta, dip
+	var grid: Array = []
+	for r in 3:
+		var line: Array = []
+		for k in 5:
+			var p: Vector3 = e0.lerp(e1, float(k) / 4.0)
+			var top: float = TR.at(p.x, p.z)
+			var y: float = lerpf(city.WATER_Y - 3.0, top, float(rows[r]))
+			var hz: float = city._hash(int(round(p.x * 4.0)) + r * 131, int(round(p.z * 4.0)) + 17)
+			var o: float = 0.0
+			if r == 1:
+				o = 0.25 + 0.9 * hz
+			elif r == 2:
+				o = 0.9 + 1.0 * hz
+			line.append(p + out * o + Vector3(0.0, y, 0.0))
+		grid.append(line)
+	for r2 in 2:
+		var a: Array = grid[r2]
+		var b2: Array = grid[r2 + 1]
+		for k2 in 4:
+			var p00: Vector3 = a[k2]
+			var p01: Vector3 = a[k2 + 1]
+			var p10: Vector3 = b2[k2]
+			var p11: Vector3 = b2[k2 + 1]
+			var n: Vector3 = (p01 - p00).cross(p10 - p00).normalized()
+			if n.dot(out) < 0.0:
+				n = -n
+			city._quad(st, p10, p11, p01, p00, n, ROCK)
+
+
+# Yar tepesindeki rıhtım: denize bakan kenarlarda demir korkuluk (sd: ayrıntı mesh'i, tepe dokusuyla kalkar).
+static func cliff_rail(city, sd: SurfaceTool, tx: int, ty: int) -> void:
+	var x0: float = float(tx) * TR.TILE_M
+	var z0: float = float(ty) * TR.TILE_M
+	var iron: Color = Color(0.16, 0.17, 0.18)
+	for s in 4:
+		var v: Vector2i = NB4[s]
+		if not (city.t_at(tx + v.x, ty + v.y) == city.WATER and cliff_water(tx + v.x, ty + v.y)):
+			continue
+		var ax: bool = s >= 2                        # kenar x boyunca mı
+		var c: float = 0.0
+		match s:
+			0:
+				c = x0 + 0.25
+			1:
+				c = x0 + TR.TILE_M - 0.25
+			2:
+				c = z0 + 0.25
+			_:
+				c = z0 + TR.TILE_M - 0.25
+		for k in 5:
+			var u: float = 0.1 + float(k) * 1.45
+			if ax:
+				city._box(sd, x0 + u - 0.04, c - 0.04, x0 + u + 0.04, c + 0.04, 0.0, 1.0, iron, iron)
+			else:
+				city._box(sd, c - 0.04, z0 + u - 0.04, c + 0.04, z0 + u + 0.04, 0.0, 1.0, iron, iron)
+		for yy in [0.45, 0.98]:
+			var y: float = yy
+			if ax:
+				city._box(sd, x0, c - 0.03, x0 + TR.TILE_M, c + 0.03, y, y + 0.05, iron, iron)
+			else:
+				city._box(sd, c - 0.03, z0, c + 0.03, z0 + TR.TILE_M, y, y + 0.05, iron, iron)

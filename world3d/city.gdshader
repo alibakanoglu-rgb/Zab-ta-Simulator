@@ -229,7 +229,21 @@ void fragment() {
 		}
 	}
 	// v60 H6c istinat kaidesi: sıraları kayan düzensiz kesme taş, koyu derz, dipte nem lekesi
-	if (kind == 11 && vert) {
+	if (kind == 11 && COLOR.r - COLOR.b > 0.2) {
+		// v61 falez kayası (traverten): yatay katmanlar, düşey çatlak gölgeleri, denize yakın koyu ıslak bant
+		float strat = floor(wpos.y / 1.3 + 0.3 * sin(along * 0.21));
+		c *= 0.78 + 0.32 * rnd(vec2(strat, floor(along / 2.3)));
+		float crack = fract(along / 3.7 + 0.15 * sin(wpos.y * 0.4));
+		if (near_detail && crack < 0.04) {
+			c *= 0.62;
+		}
+		if (near_detail && fract(wpos.y / 1.3 + 0.3 * sin(along * 0.21)) < 0.06) {
+			c *= 0.8;
+		}
+		c *= mix(0.55, 1.0, smoothstep(-0.5, 1.6, wpos.y));
+		c = mix(c, vec3(0.32, 0.4, 0.3), 0.25 * (1.0 - smoothstep(0.0, 0.6, abs(fract(along / 9.0) - 0.5))) * step(4.0, wpos.y));   // yer yer yosun/çalı
+		rough = 0.98;
+	} else if (kind == 11 && vert) {
 		float row = floor(wpos.y / 0.34);
 		float bl = 0.55 + 0.5 * rnd(vec2(row, 4.1));
 		float q = along / bl + rnd(vec2(row, 9.3));

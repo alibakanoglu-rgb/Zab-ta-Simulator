@@ -12,7 +12,7 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### FAZ 1 — HARİTA (öncelik)
-**H6c. Yokuş ince ayarı (kalan):** Antalya falezi için dik kaya duvarı (kıyı karosunda yüksek taş yüz; şu an %11 iniş).
+_(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
 **U1b. T1 durak yerleri:** Karaköy, Sirkeci, Sultanahmet, Aksaray, Çapa T1 durak mekânları `ray1` güzergâhından 250-360 m uzak (v55 peronu rayın en yakın noktasına kurar). Durak mekânlarının x,y'sini raya taşı ya da `data/routes.json` ray1 noktalarını düzelt; sonra `tools/tilegen.py` (deterministik). Ayrıca tramvay içi görünüm (oturan yolcular, tutunma direkleri) ve kapı açılma animasyonu.
@@ -35,6 +35,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v61: H6c Antalya falezi (`tools/arazi_uret.py` CLIFF + `kaide3d.cliff/_rock_face/cliff_rail`, shader traverten deseni).
 - v60: H6c istinat kaidesi (`world3d/kaide3d.gd`: parsel başına sabit taban UV2 ile shader'a, moloz taş kaide, giriş basamakları, kalkan duvarı/tabela taban uyumu).
 - v59: H6c yokuşta hız (`terrain3d.walk_factor` main yürüyüşünde, `grade_px` player_car sürüşünde; `SLOPE_SPEED`).
 - v58: H6c seyir terasları (`world3d/seyir3d.gd`; yerler `tools/arazi_uret.py` → `<bölge>/seyir.json`; yaklaşınca manzara anı).
