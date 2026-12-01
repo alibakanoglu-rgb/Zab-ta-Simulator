@@ -18,6 +18,7 @@ const CAT_COLS: Array = [Color(0.86, 0.52, 0.22), Color(0.12, 0.12, 0.12), Color
 const LIT: Color = Color(1.0, 0.95, 0.82, 0.9)      # alfa 0.9: gece yanan yüzey (shader lamba türü)
 const WALK_Y: float = 0.15                           # kaldırım üstü
 const FLIFE = preload("res://world/furniture_life.gd")
+const KO = preload("res://world3d/kose3d.gd")       # v104 Ö3b (KO.ENABLED)
 const BB = preload("res://world3d/babalar3d.gd")    # v97 Ö3-2 kaldırım babaları (BB.ENABLED)
 
 var city                                             # city3d.gd
@@ -156,6 +157,7 @@ func strip(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int, t: int, s: int, s
 	if rng.randf() < float(cfg.get("kedi_ek", 0.15)):
 		_cats(sd, 0.7 if u0 > 2.0 else 3.6, 1 + rng.randi() % 2)
 	BB.strip(self, sd, tx, ty, t, sty, kind, u0, lamp)
+	KO.strip(self, st, sd, tx, ty, t, kind, u0, lamp)          # v104 çınar sırası, mavi branda tezgâh
 
 
 func _pick(w) -> String:

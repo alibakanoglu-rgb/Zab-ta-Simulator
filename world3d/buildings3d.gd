@@ -67,6 +67,7 @@ const MO = preload("res://world3d/moda3d.gd")        # v100 Ö3 Kadıköy/Moda a
 const KB = preload("res://world3d/kapali_balkon3d.gd")  # v101 Ö3 Beşiktaş kapalı cam balkon (KB.ENABLED)
 const AE = preload("res://world3d/ahsap_ev3d.gd")    # v102 Ö3 Üsküdar ahşap evi (AE.ENABLED)
 const CS = preload("res://world3d/carsi3d.gd")       # v103 Ö3 Eminönü çarşı zemin katı (CS.ENABLED)
+const KO = preload("res://world3d/kose3d.gd")        # v104 Ö3b kavisli köşe balkonu, Üsküdar köşe cumbası (KO.ENABLED)
 const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
@@ -80,6 +81,7 @@ var _kp: float = 0.25          # v101: kapalı balkon olasılığı (kapali_balk
 var _wood: bool = false        # v102: Üsküdar ahşap evi (ahsap_ev3d)
 var _wood_ax: int = 0
 var _wood_ay: int = 0
+var _round: bool = false       # v104: pahlı köşede kavisli balkon (kose3d)
 var _carsi: bool = false       # v103: çarşı dükkânı zemin katı (carsi3d)
 var _worn: bool = false        # v99: yıpranmış cephe (yipranma3d; facade_life çamaşır sıklığı)
 
@@ -339,6 +341,7 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 	_moda = (not _worn) and MO.is_moda(self, k, ax, ay)
 	if _moda:
 		wall = MO.wall(self, ax, ay)
+	_round = KO.is_round(city, ax, ay)
 	if _worn:
 		wall = YP.wall(wall, k)
 	var blank: Color = _wa(Color(wall.r, wall.g, wall.b).lerp(Color(0.70, 0.68, 0.64), 0.55), A_BLANK)
@@ -514,7 +517,10 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			var nz: Vector2 = _pc.no_zone(s, cu0, cu1)
 			_fl.side(sd, s, APT, gh, fh, n, wt, sty, nz.x, nz.y, entrance, 0.0)
 			entrance = false
-	_pc.corner_balconies(sd, gh, fh, n, slab)
+	if _round and _pc.on:
+		KO.round_balconies(self, sd, gh, fh, n, slab, _moda)
+	else:
+		_pc.corner_balconies(sd, gh, fh, n, slab)
 	_pc.corner_shop(st, sd, gh, wall, _wa(GLASS_PAL[0], A_GLASS))
 	if not hip:
 		_pc.diag_band(sd, h - 0.1, h + 0.06, 0.12, trim, _dk(trim, 0.85), true)
@@ -599,6 +605,8 @@ func _old(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 		for u in [0.4, 2.9, 5.4]:
 			var uf: float = u
 			_fb(sd, s, uf, uf + 0.2, 0.0, od, gh - 0.55, gh, wood, wood, true)
+	if _wood and KO.ENABLED:
+		KO.wood_corner(self, st, sd, street, gh, fh, n, h, od, wall)
 	var tile: Color = _wa(TILE_PAL[rng.randi() % 3], A_TILE)
 	var end: Color = _wa(wall, A_BLANK)
 	if _wood:

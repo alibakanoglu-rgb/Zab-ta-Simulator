@@ -1,5 +1,5 @@
 {
- "_aciklama": "v48 H10 semt kimlikleri. rect: karo (x0,y0,x1,y1). mix: bina tipi birikimli olasılık (eski/apartman/tas/kacak/plaza). kat: apartman [taban üst kat, aralık]. plaza: 3x3 hücrenin plaza olma olasılığı. palet: apartman duvar renkleri. tabela: esnaf tabelası yoğunluğu çarpanı (v53, world3d/esnaf_tabela3d.gd). world3d/semt3d.gd okur.",
+ "_aciklama": "v48 H10 semt kimlikleri. rect: karo (x0,y0,x1,y1). mix: bina tipi birikimli olasılık (eski/apartman/tas/kacak/plaza). kat: apartman [taban üst kat, aralık]. plaza: 3x3 hücrenin plaza olma olasılığı. palet: apartman duvar renkleri. tabela: esnaf tabelası yoğunluğu çarpanı (v53, world3d/esnaf_tabela3d.gd). world3d/semt3d.gd okur. v104: kavisli_kose (pahlı köşede kavisli balkon olasılığı), cinar (kaldırım çınarı yoğunluğu), branda (mavi branda tezgâh) — world3d/kose3d.gd.",
  "paletler": {
   "pastel": [
    [
@@ -818,7 +818,10 @@
     120,
     1110,
     235
-   ]
+   ],
+   "cinar": 0.2,
+   "kavisli_kose": 0.85,
+   "branda": 0.3
   },
   "kadikoy": {
    "mix": [
@@ -851,7 +854,10 @@
     330,
     1215,
     455
-   ]
+   ],
+   "cinar": 0.25,
+   "kavisli_kose": 0.45,
+   "branda": 0.12
   },
   "moda": {
    "mix": [
@@ -883,7 +889,9 @@
     270,
     1295,
     385
-   ]
+   ],
+   "cinar": 0.55,
+   "kavisli_kose": 0.9
   },
   "bahariye": {
    "mix": [
@@ -912,7 +920,9 @@
     420,
     1345,
     525
-   ]
+   ],
+   "cinar": 0.6,
+   "kavisli_kose": 0.6
   },
   "fenerbahce": {
    "mix": [
@@ -936,7 +946,9 @@
     555,
     1265,
     650
-   ]
+   ],
+   "cinar": 0.5,
+   "kavisli_kose": 0.7
   },
   "yeldegirmeni": {
    "mix": [
@@ -968,7 +980,9 @@
     445,
     1230,
     525
-   ]
+   ],
+   "cinar": 0.3,
+   "kavisli_kose": 0.3
   },
   "uskudar": {
    "mix": [

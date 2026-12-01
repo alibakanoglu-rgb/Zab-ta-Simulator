@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v104 — 01.12.2026 (test bekliyor)
+- **Kavisli köşe balkonları (Ö3b):** Moda, Fenerbahçe, Bahariye, Kadıköy ve Beşiktaş'ta köşesi pahlı apartmanların köşe balkonu artık üçgen değil; köşeyi yumuşakça dönen çeyrek daire balkon dizisi, iki cephedeki balkona bağlanıyor. Moda'da ince ferforje + bembeyaz döşeme altı, Beşiktaş'ta çoğunlukla dolu beyaz parapet; bazı katlarda saksı.
+- **Üsküdar köşe cumbası:** köşedeki ahşap evlerin çoğunda köşeyi 45° kesen, iki sokağa birden taşan ahşap cumba — üç yüzünde beyaz çerçeveli pencere, altında oymalı payandalar.
+- **Çınar sırası:** Moda, Bahariye ve Fenerbahçe caddelerinde (Kadıköy ve Beşiktaş'ta seyrek) kaldırımda ağaç çukuru, alacalı çınar gövdesi ve yola doğru taşan topak yeşil taç. Ağaç gövdesine çarpılır.
+- **Mavi branda tezgâh:** Beşiktaş ve Kadıköy çarşısında boş kaldırımlarda manav tezgâhı: meyve kasaları, mavi branda sundurma, malın yarısı brandayla örtülü, kartondan fiyat tabelası.
+- Oranlar `data/semtler.json`: `"kavisli_kose"`, `"cinar"`, `"branda"`.
+- **Kapatma:** `world3d/kose3d.gd` `const ENABLED: bool = true` → `false` (hepsi birden v103 görünümüne döner).
+- Riskler: orta-düşük. Çınar tacı balkon/cumba ile hafifçe iç içe geçebilir; ağaçlar ana mesh'te (gölge atar), Moda'da sahne üçgen sayısı biraz artar — FPS düşerse `data/semtler.json` içindeki `cinar` değerlerini küçült.
+
 ## v103 — 01.12.2026 (test bekliyor)
 - **Eminönü çarşısı (Ö3, referans görsellerden):** Eminönü, Sirkeci, Aksaray, Kadıköy Çarşı ve Beşiktaş'ta dükkânlı binaların zemin katında artık kesintisiz tente dizisi var — bordo, bej, koyu yeşil, cephe boyunca boşluksuz ve daha derin.
 - **Dükkân önüne taşan mal:** koli yığınları, üstü renkli mallarla dolu sergi tezgâhları (bazısı mavi brandayla örtülü), kova/çuval sıraları; tentelerin kenarından sarkan renkli tekstil.
