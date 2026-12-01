@@ -58,6 +58,7 @@ var _h: int = 0
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 const FL = preload("res://world3d/facade_life3d.gd")   # v32 cephe hayatı (FL.ENABLED ile kapanır)
 var _fl = null
+const SEMT = preload("res://world3d/semt3d.gd")      # v48 H10 semt kimlikleri (SEMT.ENABLED)
 const PC = preload("res://world3d/parcels3d.gd")      # v35 H1b parseller, köşe pahı, duvar reklamı (PC.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
@@ -103,6 +104,9 @@ func kind_of(tx: int, ty: int) -> int:
 func _pick(tx: int, ty: int) -> int:
 	var sty: int = city._st(tx, ty)
 	var pp: float = PLAZA_P[sty]
+	var sm: Dictionary = SEMT.at(tx, ty)
+	if not sm.is_empty() and float(sm["plaza"]) >= 0.0:
+		pp = float(sm["plaza"])
 	if pp > 0.0:
 		var cx: int = tx / 3
 		var cy: int = ty / 3
@@ -110,6 +114,8 @@ func _pick(tx: int, ty: int) -> int:
 			return PLAZA
 	var r: float = city._hash(tx + 101, ty + 37)
 	var mix: Array = MIX[sty]
+	if not sm.is_empty() and not (sm["mix"] as Array).is_empty():
+		mix = sm["mix"]
 	for e in mix:
 		var ea: Array = e
 		if r < float(ea[1]):
@@ -142,6 +148,9 @@ func _floors(k: int, tx: int, ty: int) -> int:
 		PLAZA:
 			return 8 + int(city._hash((tx / 3) * 5 + 3, (ty / 3) * 11 + 7) * 9.0)
 	var af: Array = APT_FLOORS[city._st(tx, ty)]
+	var sm: Dictionary = SEMT.at(tx, ty)
+	if not sm.is_empty() and (sm["kat"] as Array).size() == 2 and int(sm["kat"][1]) > 0:
+		af = sm["kat"]
 	return int(af[0]) + g % int(af[1])
 
 
@@ -284,6 +293,10 @@ func build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 			wa = A_GLASS
 		_:
 			wall = _facade[sty * 5 + (g / 5) % 5]
+			var sm: Dictionary = SEMT.at(ax, ay)
+			if not sm.is_empty() and not (sm["palet"] as Array).is_empty():
+				var pal: Array = sm["palet"]
+				wall = pal[(g / 5 + ax + ay * 3) % pal.size()]
 	wall = _wa(wall * (0.95 + 0.08 * city._hash(ax, ay)), wa)
 	var blank: Color = _wa(Color(wall.r, wall.g, wall.b).lerp(Color(0.70, 0.68, 0.64), 0.55), A_BLANK)
 	if k == PLAZA:

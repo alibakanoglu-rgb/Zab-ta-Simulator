@@ -1,0 +1,60 @@
+extends RefCounted
+# v48 H10: Semt kimlikleri. data/semtler.json'daki semt dikdörtgenleri (karo) için bina tipi karışımı, apartman kat
+# sayısı, plaza olasılığı ve apartman duvar paleti verir; buildings3d.gd bunları tiles.png'nin kaba stilinin önüne koyar.
+# Böylece Balat renkli cumbalı ve alçak, Aksaray yüksek otel apartmanı, İstiklal taş cepheli, Moda pastel, Bahariye
+# yüksek site, Tarlabaşı yorgun taş ev + kaçak kat olur. Tablo olmayan bölge/yer: eski davranış.
+# KAPATMA: ENABLED = false → v47 bina dağılımı.
+
+const ENABLED: bool = true
+const KIND: Dictionary = {"apartman": 0, "eski": 1, "tas": 2, "kacak": 3, "plaza": 4}   # buildings3d APT/OLD/STONE/KACAK/PLAZA
+
+static var _region: String = "?"
+static var _list: Array = []                 # [Rect2i, {"mix": Array, "kat": Array, "plaza": float, "palet": Array}]
+static var _all: Dictionary = {}
+
+
+static func _load() -> void:
+	if _region == Game.region:
+		return
+	_region = Game.region
+	_list = []
+	if _all.is_empty():
+		var f: FileAccess = FileAccess.open("res://data/semtler.json", FileAccess.READ)
+		if f == null:
+			return
+		var d = JSON.parse_string(f.get_as_text())
+		if d is Dictionary:
+			_all = d
+	var reg = _all.get(Game.region, null)
+	if not (reg is Dictionary):
+		return
+	var pals: Dictionary = _all.get("paletler", {})
+	for key in reg:
+		var e: Dictionary = reg[key]
+		var r: Array = e.get("rect", [])
+		if r.size() < 4:
+			continue
+		var mix: Array = []
+		for m in e.get("mix", []):
+			var ma: Array = m
+			mix.append([int(KIND.get(String(ma[0]), 0)), float(ma[1])])
+		var pal: Array = []
+		for c in pals.get(String(e.get("palet", "")), []):
+			var ca: Array = c
+			pal.append(Color(float(ca[0]), float(ca[1]), float(ca[2])))
+		var kat: Array = e.get("kat", [])
+		_list.append([Rect2i(int(r[0]), int(r[1]), int(r[2]) - int(r[0]), int(r[3]) - int(r[1])),
+			{"mix": mix, "kat": kat, "plaza": float(e.get("plaza", -1.0)), "palet": pal, "ad": String(e.get("ad", ""))}])
+
+
+# Karonun semt kaydı ({} = tablo yok).
+static func at(tx: int, ty: int) -> Dictionary:
+	if not ENABLED:
+		return {}
+	_load()
+	var p: Vector2i = Vector2i(tx, ty)
+	for e in _list:
+		var ea: Array = e
+		if (ea[0] as Rect2i).has_point(p):
+			return ea[1]
+	return {}

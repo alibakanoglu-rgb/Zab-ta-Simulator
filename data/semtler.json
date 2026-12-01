@@ -1,0 +1,867 @@
+{
+ "_aciklama": "v48 H10 semt kimlikleri. rect: karo (x0,y0,x1,y1). mix: bina tipi birikimli olasılık (eski/apartman/tas/kacak/plaza). kat: apartman [taban üst kat, aralık]. plaza: 3x3 hücrenin plaza olma olasılığı. palet: apartman duvar renkleri. tabela: tabela yoğunluğu çarpanı (ileride). world3d/semt3d.gd okur.",
+ "paletler": {
+  "pastel": [
+   [
+    0.93,
+    0.84,
+    0.7
+   ],
+   [
+    0.89,
+    0.74,
+    0.66
+   ],
+   [
+    0.8,
+    0.84,
+    0.74
+   ],
+   [
+    0.94,
+    0.88,
+    0.76
+   ],
+   [
+    0.84,
+    0.78,
+    0.86
+   ]
+  ],
+  "krem": [
+   [
+    0.9,
+    0.86,
+    0.76
+   ],
+   [
+    0.86,
+    0.82,
+    0.72
+   ],
+   [
+    0.82,
+    0.8,
+    0.75
+   ],
+   [
+    0.92,
+    0.89,
+    0.8
+   ],
+   [
+    0.78,
+    0.76,
+    0.72
+   ]
+  ],
+  "balat": [
+   [
+    0.82,
+    0.34,
+    0.3
+   ],
+   [
+    0.95,
+    0.78,
+    0.36
+   ],
+   [
+    0.42,
+    0.62,
+    0.76
+   ],
+   [
+    0.54,
+    0.7,
+    0.48
+   ],
+   [
+    0.93,
+    0.6,
+    0.46
+   ],
+   [
+    0.7,
+    0.46,
+    0.66
+   ]
+  ],
+  "beton": [
+   [
+    0.74,
+    0.73,
+    0.7
+   ],
+   [
+    0.7,
+    0.69,
+    0.66
+   ],
+   [
+    0.8,
+    0.78,
+    0.72
+   ],
+   [
+    0.66,
+    0.66,
+    0.66
+   ],
+   [
+    0.84,
+    0.8,
+    0.7
+   ]
+  ],
+  "sicak": [
+   [
+    0.92,
+    0.8,
+    0.62
+   ],
+   [
+    0.88,
+    0.7,
+    0.56
+   ],
+   [
+    0.94,
+    0.86,
+    0.7
+   ],
+   [
+    0.84,
+    0.66,
+    0.52
+   ],
+   [
+    0.9,
+    0.76,
+    0.66
+   ]
+  ],
+  "kadikoy": [
+   [
+    0.92,
+    0.86,
+    0.74
+   ],
+   [
+    0.82,
+    0.66,
+    0.58
+   ],
+   [
+    0.7,
+    0.76,
+    0.8
+   ],
+   [
+    0.9,
+    0.78,
+    0.52
+   ],
+   [
+    0.76,
+    0.82,
+    0.7
+   ]
+  ]
+ },
+ "istanbul": {
+  "eminonu": {
+   "mix": [
+    [
+     "tas",
+     0.4
+    ],
+    [
+     "apartman",
+     0.85
+    ],
+    [
+     "eski",
+     0.95
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    3
+   ],
+   "plaza": 0.0,
+   "palet": "krem",
+   "tabela": 1.6,
+   "not": "Han ve iş hanı dokusu, yoğun tabela, toptancı",
+   "ad": "Eminönü",
+   "rect": [
+    570,
+    380,
+    740,
+    490
+   ]
+  },
+  "sirkeci": {
+   "mix": [
+    [
+     "tas",
+     0.5
+    ],
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "eski",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    3
+   ],
+   "plaza": 0.0,
+   "palet": "krem",
+   "tabela": 1.4,
+   "not": "Otel ve han cepheleri",
+   "ad": "Sirkeci",
+   "rect": [
+    660,
+    430,
+    790,
+    510
+   ]
+  },
+  "sultanahmet": {
+   "mix": [
+    [
+     "eski",
+     0.6
+    ],
+    [
+     "tas",
+     0.8
+    ],
+    [
+     "apartman",
+     1.0
+    ]
+   ],
+   "kat": [
+    2,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "sicak",
+   "tabela": 1.0,
+   "not": "Ahşap konak otelleri, alçak siluet (camiler öne çıksın)",
+   "ad": "Sultanahmet",
+   "rect": [
+    650,
+    500,
+    790,
+    575
+   ]
+  },
+  "beyazit": {
+   "mix": [
+    [
+     "tas",
+     0.35
+    ],
+    [
+     "apartman",
+     0.85
+    ],
+    [
+     "eski",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    3
+   ],
+   "plaza": 0.0,
+   "palet": "krem",
+   "tabela": 1.5,
+   "not": "Kapalıçarşı çevresi hanlar",
+   "ad": "Beyazıt",
+   "rect": [
+    420,
+    420,
+    570,
+    500
+   ]
+  },
+  "suleymaniye": {
+   "mix": [
+    [
+     "eski",
+     0.65
+    ],
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    2,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "sicak",
+   "tabela": 0.6,
+   "not": "Ahşap evler, yokuş, sakin",
+   "ad": "Süleymaniye-Vefa",
+   "rect": [
+    430,
+    330,
+    570,
+    415
+   ]
+  },
+  "aksaray": {
+   "mix": [
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "tas",
+     0.95
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    5,
+    3
+   ],
+   "plaza": 0.06,
+   "palet": "beton",
+   "tabela": 1.7,
+   "not": "Otel ve tekstil apartmanları, yüksek ve sık tabela",
+   "ad": "Aksaray-Laleli",
+   "rect": [
+    300,
+    430,
+    425,
+    545
+   ]
+  },
+  "kumkapi": {
+   "mix": [
+    [
+     "apartman",
+     0.75
+    ],
+    [
+     "eski",
+     0.9
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "sicak",
+   "tabela": 1.2,
+   "not": "Meyhane sokakları, eski Rum evleri",
+   "ad": "Kumkapı-Yenikapı",
+   "rect": [
+    445,
+    505,
+    640,
+    580
+   ]
+  },
+  "balat": {
+   "mix": [
+    [
+     "eski",
+     0.72
+    ],
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    2,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "balat",
+   "tabela": 0.8,
+   "not": "Renkli cumbalı evler, dar sokak",
+   "ad": "Fener-Balat",
+   "rect": [
+    320,
+    295,
+    420,
+    385
+   ]
+  },
+  "capa": {
+   "mix": [
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    4,
+    3
+   ],
+   "plaza": 0.03,
+   "palet": "beton",
+   "tabela": 1.0,
+   "not": "Ara sokak apartmanları, hastane çevresi",
+   "ad": "Çapa-Şehremini",
+   "rect": [
+    225,
+    400,
+    320,
+    520
+   ]
+  },
+  "samatya": {
+   "mix": [
+    [
+     "apartman",
+     0.7
+    ],
+    [
+     "eski",
+     0.9
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "pastel",
+   "tabela": 0.9,
+   "not": "Sahil mahallesi, eski ev + apartman",
+   "ad": "Samatya-Yedikule",
+   "rect": [
+    200,
+    505,
+    330,
+    585
+   ]
+  },
+  "edirnekapi": {
+   "mix": [
+    [
+     "apartman",
+     0.6
+    ],
+    [
+     "kacak",
+     0.85
+    ],
+    [
+     "eski",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "beton",
+   "tabela": 0.8,
+   "not": "Surlar dibi, kenar dokusu",
+   "ad": "Edirnekapı-Karagümrük",
+   "rect": [
+    220,
+    300,
+    320,
+    400
+   ]
+  },
+  "karakoy": {
+   "mix": [
+    [
+     "tas",
+     0.72
+    ],
+    [
+     "apartman",
+     0.95
+    ],
+    [
+     "plaza",
+     1.0
+    ]
+   ],
+   "kat": [
+    4,
+    2
+   ],
+   "plaza": 0.04,
+   "palet": "krem",
+   "tabela": 1.3,
+   "not": "Banka hanları, taş bina, kafe",
+   "ad": "Karaköy-Galata",
+   "rect": [
+    660,
+    280,
+    830,
+    365
+   ]
+  },
+  "istiklal": {
+   "mix": [
+    [
+     "tas",
+     0.82
+    ],
+    [
+     "apartman",
+     1.0
+    ]
+   ],
+   "kat": [
+    4,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "krem",
+   "tabela": 2.0,
+   "not": "Pasajlar, taş cepheler, çok tabela",
+   "ad": "İstiklal-Tünel",
+   "rect": [
+    690,
+    190,
+    840,
+    300
+   ]
+  },
+  "taksim": {
+   "mix": [
+    [
+     "apartman",
+     0.75
+    ],
+    [
+     "tas",
+     0.92
+    ],
+    [
+     "plaza",
+     1.0
+    ]
+   ],
+   "kat": [
+    6,
+    4
+   ],
+   "plaza": 0.15,
+   "palet": "beton",
+   "tabela": 1.6,
+   "not": "Oteller, yüksek bloklar",
+   "ad": "Taksim",
+   "rect": [
+    770,
+    80,
+    920,
+    175
+   ]
+  },
+  "cihangir": {
+   "mix": [
+    [
+     "tas",
+     0.5
+    ],
+    [
+     "apartman",
+     1.0
+    ]
+   ],
+   "kat": [
+    4,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "pastel",
+   "tabela": 0.9,
+   "not": "Pastel apartmanlar, kafe, kedi",
+   "ad": "Cihangir-Kabataş",
+   "rect": [
+    840,
+    185,
+    960,
+    300
+   ]
+  },
+  "tarlabasi": {
+   "mix": [
+    [
+     "tas",
+     0.5
+    ],
+    [
+     "kacak",
+     0.75
+    ],
+    [
+     "apartman",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "beton",
+   "tabela": 0.7,
+   "not": "Yorgun taş evler, çamaşır ipleri",
+   "ad": "Tarlabaşı-Dolapdere",
+   "rect": [
+    745,
+    140,
+    845,
+    225
+   ]
+  },
+  "kasimpasa": {
+   "mix": [
+    [
+     "apartman",
+     0.6
+    ],
+    [
+     "kacak",
+     0.9
+    ],
+    [
+     "eski",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    3
+   ],
+   "plaza": 0.0,
+   "palet": "beton",
+   "tabela": 0.9,
+   "not": "Mahalle dokusu, yokuş",
+   "ad": "Kasımpaşa-Tepebaşı",
+   "rect": [
+    655,
+    185,
+    745,
+    265
+   ]
+  },
+  "besiktas": {
+   "mix": [
+    [
+     "apartman",
+     0.88
+    ],
+    [
+     "tas",
+     0.96
+    ],
+    [
+     "plaza",
+     1.0
+    ]
+   ],
+   "kat": [
+    5,
+    3
+   ],
+   "plaza": 0.06,
+   "palet": "sicak",
+   "tabela": 1.5,
+   "not": "Çarşı, öğrenci, yoğun apartman",
+   "ad": "Beşiktaş",
+   "rect": [
+    990,
+    120,
+    1110,
+    235
+   ]
+  },
+  "kadikoy": {
+   "mix": [
+    [
+     "apartman",
+     0.6
+    ],
+    [
+     "tas",
+     0.8
+    ],
+    [
+     "eski",
+     1.0
+    ]
+   ],
+   "kat": [
+    4,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "kadikoy",
+   "tabela": 1.7,
+   "not": "Çarşı, balıkçılar, dar sokaklar",
+   "ad": "Kadıköy Çarşı",
+   "rect": [
+    1100,
+    330,
+    1215,
+    455
+   ]
+  },
+  "moda": {
+   "mix": [
+    [
+     "tas",
+     0.4
+    ],
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "eski",
+     1.0
+    ]
+   ],
+   "kat": [
+    4,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "pastel",
+   "tabela": 1.0,
+   "not": "Pastel Art Deco apartmanlar",
+   "ad": "Moda",
+   "rect": [
+    1185,
+    270,
+    1295,
+    385
+   ]
+  },
+  "bahariye": {
+   "mix": [
+    [
+     "apartman",
+     0.95
+    ],
+    [
+     "plaza",
+     1.0
+    ]
+   ],
+   "kat": [
+    6,
+    4
+   ],
+   "plaza": 0.1,
+   "palet": "krem",
+   "tabela": 1.3,
+   "not": "Cadde boyu yüksek apartman/site",
+   "ad": "Bahariye-Caddebostan",
+   "rect": [
+    1225,
+    420,
+    1345,
+    525
+   ]
+  },
+  "fenerbahce": {
+   "mix": [
+    [
+     "apartman",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    2
+   ],
+   "plaza": 0.02,
+   "palet": "pastel",
+   "tabela": 0.6,
+   "not": "Bahçeli, alçak apartmanlar",
+   "ad": "Fenerbahçe",
+   "rect": [
+    1160,
+    555,
+    1265,
+    650
+   ]
+  },
+  "yeldegirmeni": {
+   "mix": [
+    [
+     "tas",
+     0.45
+    ],
+    [
+     "apartman",
+     0.95
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    4,
+    1
+   ],
+   "plaza": 0.0,
+   "palet": "kadikoy",
+   "tabela": 1.0,
+   "not": "Eski taş apartmanlar, duvar resimleri",
+   "ad": "Yeldeğirmeni",
+   "rect": [
+    1125,
+    445,
+    1230,
+    525
+   ]
+  }
+ }
+}

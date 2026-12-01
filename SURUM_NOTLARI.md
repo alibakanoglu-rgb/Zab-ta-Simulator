@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v48 — 01.12.2026 (test bekliyor)
+- **Semt kimlikleri (H10):** İstanbul'un 23 semtine ayrı karakter (`data/semtler.json`): bina tipi karışımı, apartman kat sayısı, plaza olasılığı ve duvar paleti.
+- Örnekler: **Balat** renkli cumbalı alçak evler; **Süleymaniye / Sultanahmet** ahşap evli alçak siluet (camiler öne çıkar); **Aksaray-Laleli** 6-8 katlı otel/tekstil apartmanları; **İstiklal / Karaköy** taş cepheler; **Taksim / Bahariye** yüksek bloklar ve plazalar; **Moda / Cihangir** pastel apartmanlar; **Tarlabaşı** yorgun taş ev + kaçak kat; **Fenerbahçe** alçak bahçeli apartmanlar.
+- Uzak siluet de (v45) bu yüksekliklerle kurulur; semtler uzaktan da ayırt edilir.
+- **Kapatma:** `world3d/semt3d.gd` → `const ENABLED: bool = true` → `false` (v47 bina dağılımı). Tabloyu kod yazmadan `data/semtler.json`'dan değiştirebilirsin.
+- Riskler: düşük. Bir semt fazla yüksek/alçak ya da renk tuhaf görünürse semtin `kat` / `palet` satırını söyle.
+
 ## v47 — 01.12.2026 (test bekliyor)
 - **Selatin camileri (H9):** köşe payanda kuleleri, pencereli kubbe kasnağı, ana kubbe + altın alem, yarım kubbeler ve yanlarında küçük eksedra kubbeleri. Önde **revaklı avlu** (kubbecik sırası, taç kapı) ve ortasında **sekizgen şadırvan**. Minareler artık **şerefeli** (büyük camilerde 3 şerefe, mukarnaslı), kurşun külah + alem; Sultanahmet 6, Süleymaniye 4 minareli (avlu köşelerindekiler daha kısa).
 - **Galata Kulesi:** taş bantlar, pencere halkaları, kemerli seyir galerisi ve korkuluk, sivri külah + alem.
