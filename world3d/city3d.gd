@@ -61,6 +61,7 @@ var _wt = null
 const SF = preload("res://world3d/street_furniture3d.gd")   # v37 sokak mobilyası (SF.ENABLED)
 var _sf = null
 const MD = preload("res://world3d/medians3d.gd")       # v36 refüj + kaldırım rampaları (MD.ENABLED)
+const RY = preload("res://world3d/ray3d.gd")              # v107 ACİL: raylar hat eğrisinde (RY.ENABLED)
 const SG = preload("res://world3d/street_ground3d.gd")    # v34 sokak zemini (SG.ENABLED ile kapanır)
 var _sg = null
 const BR = preload("res://world3d/bridge_life3d.gd")      # v52 köprü hayatı: iki katlı Galata, oltacılar (BR.ENABLED)
@@ -497,8 +498,8 @@ func _build_chunk(k: Vector2i) -> void:
 					_box(sd, bx, z0 + 4.85, bx + 1.8, z0 + 4.95, 0.48, 0.9, wood, _dim(wood, 0.8))
 					_box(sd, bx + 0.1, z0 + 4.5, bx + 0.2, z0 + 4.8, 0.0, 0.4, iron, iron)
 					_box(sd, bx + 1.6, z0 + 4.5, bx + 1.7, z0 + 4.8, 0.0, 0.4, iron, iron)
-			if t == RAIL:
-				# raylar: iki ince metal çizgi (yöne bakmadan her iki eksende)
+			if t == RAIL and not RY.ENABLED:
+				# raylar: iki ince metal çizgi (yöne bakmadan her iki eksende); v107'den beri world3d/ray3d.gd çizer
 				var hz: bool = t_at(tx - 1, ty) == RAIL or t_at(tx + 1, ty) == RAIL
 				if hz:
 					_box(sd, x0, z0 + 2.2, x1, z0 + 2.4, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))

@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v107 — 01.12.2026 (test bekliyor) — ACİL düzeltme
+- **Tramvay artık binaların içinden geçmiyor:** T1, İstiklal ve Moda tramvay hatlarının köşeleri yumuşak kurplara (yay) çevrildi. Ray boyunca ~19 m genişliğinde taş döşemeli bir koridor açıldı; hattın üstündeki ve dibindeki binalar kaldırıldı. Sirkeci Garı ile Sultanahmet köşesinde hat yapının önünden dolaşıyor, içinden geçmiyor.
+- **T1 kıvrılıyor:** 30 m'lik tek parça kutu yerine 4 modüllü, körüklü Citadis tarzı tramvay geldi. Her modül rayın üstüne ayrı oturuyor, virajda gerçekten bükülüyor. Kabinlerde eğik ön cam, hat göstergesi (gece yanar), ön farlar / arka stoplar; orta modüllerde pantograf; her modülde bir çift kapı. Yolcular ve açılan kapılar da modülle birlikte dönüyor.
+- **Çift hat:** T1 iki rayda gidiyor (yöne göre sağdaki), iki tramvay artık birbirinin içinden geçmiyor. Peronlar raydan biraz dışarı alındı; inince yolculuk yönünün sağındaki perona iniyorsun.
+- **Raylar eğriyi izliyor:** eskiden karo başına düz çubuktu (çaprazda merdiven gibi). Şimdi koyu granit ray yatağına gömülü, oluklu iki çelik ray; yokuşta zemine oturur.
+- **Vapurlar:** Karaköy ve Moda iskelelerinde gövde rıhtıma/binaya taşıyordu; iskele noktası suya doğru geri çekildi, hat köşeleri yumuşatıldı.
+- **İç mekânlar için hazırlık:** `data/arac_ici.json` (T1, nostaljik tramvay, vapur, Haliç vapuru: zemin, tavan, kapılar, koltuk blokları, ayakta alanlar, sürücü yeri, merdivenler) + `world3d/arac_ici.gd` (plan noktasını dünyaya çeviren kanca). İç mekânlar sonraki işlerde bu planla dolacak.
+- **Kapatma:** eklemli gövde `world3d/tramvay3d.gd`, yeni raylar `world3d/ray3d.gd` → `const ENABLED: bool = true` → `false`. Hat eğrileri ve koridor veri değişikliği (routes.json / tiles.png); geri almak için git'te v106 veri dosyaları.
+- Riskler: orta. Koridor açılırken T1 boyunca ~1500 bina karosu meydana döndü (sokak görünümü değişti); bazı dükkân tabelaları komşu binası gittiği için başka cepheye geçebilir. Yokuşta modüller arasında küçük açı kırılmaları görünebilir. Hat uçlarında dönüşte arka modüller ray ucunun biraz ötesine uzanır.
+
 ## v106 — 01.12.2026 (test bekliyor)
 - **Metrobüsün içi (Ö2c):** metrobüse binince artık içeridesin: ön bölümde orta kapının arkasında ayakta, direğe tutunuyorsun. Fareyle etrafa bak; V ile içeriden ↔ dışarıdan kamera.
 - **Körük gerçekten dönüyor:** virajda ve istasyona girerken şerit değiştirirken arka bölüm körük ekseninde döner, kauçuk kıvrımlar dönüşü paylaşır, ortada döner tabla. Körükte duran yolcular da sallanır.

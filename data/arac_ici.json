@@ -1,0 +1,385 @@
+{
+ "_aciklama": "v107 ACİL: araç iç mekân planları (sonra detaylanacak iç mekânlar için yer ayırma). Birim metre, aracın YEREL ekseni: x sağ (+) / sol (-), y yukarı (zemin/su hattı 0), z kıça doğru (+), ön/pruva -Z. Okuyan: world3d/arac_ici.gd (dünyaya çevirme kancaları). Mesh değil; bu alanlara koltuk, direk, tutamak, yolcu yerleştirilecek. Var olan iç mekânlar: dolmuş (v94 dolmus_ici3d), otobüs (v95 otobus_ici3d), metrobüs (v106), vapur salonu (v71 vapur_salon3d).",
+ "tramvay_t1": {
+  "ad": "T1 Citadis (eklemli, 4 modül)",
+  "govde": "world3d/tramvay3d.gd MODS",
+  "uzunluk": 30.0,
+  "dis_genislik": 2.65,
+  "ic_yari_genislik": 1.18,
+  "zemin_y": 0.35,
+  "tavan_y": 2.6,
+  "cam_alt_y": 1.6,
+  "cam_ust_y": 2.78,
+  "moduller": [
+   {
+    "z0": -15.0,
+    "z1": -7.6,
+    "tur": "on_kabin"
+   },
+   {
+    "z0": -7.4,
+    "z1": -0.1,
+    "tur": "yolcu"
+   },
+   {
+    "z0": 0.1,
+    "z1": 7.4,
+    "tur": "yolcu"
+   },
+   {
+    "z0": 7.6,
+    "z1": 15.0,
+    "tur": "arka_kabin"
+   }
+  ],
+  "korukler": [
+   {
+    "z": -7.5,
+    "yari_boy": 0.6
+   },
+   {
+    "z": 0.0,
+    "yari_boy": 0.6
+   },
+   {
+    "z": 7.5,
+    "yari_boy": 0.6
+   }
+  ],
+  "surucu": [
+   {
+    "z0": -15.0,
+    "z1": -13.3,
+    "bakis": "-z"
+   },
+   {
+    "z0": 13.3,
+    "z1": 15.0,
+    "bakis": "+z"
+   }
+  ],
+  "kapilar": [
+   {
+    "z": -10.5,
+    "yan": [
+     -1,
+     1
+    ],
+    "yari_genislik": 0.6
+   },
+   {
+    "z": -3.5,
+    "yan": [
+     -1,
+     1
+    ],
+    "yari_genislik": 0.6
+   },
+   {
+    "z": 3.5,
+    "yan": [
+     -1,
+     1
+    ],
+    "yari_genislik": 0.6
+   },
+   {
+    "z": 10.5,
+    "yan": [
+     -1,
+     1
+    ],
+    "yari_genislik": 0.6
+   }
+  ],
+  "koltuk_bloklari": [
+   {
+    "z0": -13.1,
+    "z1": -11.4,
+    "yan": [
+     -1,
+     1
+    ],
+    "duzen": "karsilikli_2li"
+   },
+   {
+    "z0": -9.6,
+    "z1": -7.8,
+    "yan": [
+     -1,
+     1
+    ],
+    "duzen": "karsilikli_2li"
+   },
+   {
+    "z0": -7.2,
+    "z1": -4.4,
+    "yan": [
+     -1,
+     1
+    ],
+    "duzen": "karsilikli_2li"
+   },
+   {
+    "z0": -2.6,
+    "z1": -0.3,
+    "yan": [
+     -1,
+     1
+    ],
+    "duzen": "karsilikli_2li"
+   },
+   {
+    "z0": 0.3,
+    "z1": 2.6,
+    "yan": [
+     -1,
+     1
+    ],
+    "duzen": "karsilikli_2li"
+   },
+   {
+    "z0": 4.4,
+    "z1": 7.2,
+    "yan": [
+     -1,
+     1
+    ],
+    "duzen": "karsilikli_2li"
+   },
+   {
+    "z0": 7.8,
+    "z1": 9.6,
+    "yan": [
+     -1,
+     1
+    ],
+    "duzen": "karsilikli_2li"
+   },
+   {
+    "z0": 11.4,
+    "z1": 13.1,
+    "yan": [
+     -1,
+     1
+    ],
+    "duzen": "karsilikli_2li"
+   }
+  ],
+  "koltuk": {
+   "x_ic": 0.3,
+   "x_dis": 1.15,
+   "oturak_y": 0.8,
+   "sirt_y": 1.35,
+   "aralik": 0.85
+  },
+  "ayakta": [
+   {
+    "z0": -11.5,
+    "z1": -9.5
+   },
+   {
+    "z0": -8.2,
+    "z1": -6.8
+   },
+   {
+    "z0": -4.5,
+    "z1": -2.5
+   },
+   {
+    "z0": -0.7,
+    "z1": 0.7
+   },
+   {
+    "z0": 2.5,
+    "z1": 4.5
+   },
+   {
+    "z0": 6.8,
+    "z1": 8.2
+   },
+   {
+    "z0": 9.5,
+    "z1": 11.5
+   }
+  ],
+  "direkler": {
+   "kapi_kenari_z": 0.75,
+   "x": 0.9,
+   "tavan_tutamagi_y": 2.3,
+   "tavan_tutamagi_x": 0.55
+  },
+  "tekerlekli_sandalye": [
+   {
+    "z0": -2.6,
+    "z1": -0.9,
+    "yan": 1
+   },
+   {
+    "z0": 0.9,
+    "z1": 2.6,
+    "yan": -1
+   }
+  ]
+ },
+ "tramvay_nostaljik": {
+  "ad": "T2/T3 nostaljik tramvay (tek gövde)",
+  "govde": "world3d/vehicle_mesh.gd tram(true)",
+  "uzunluk": 10.0,
+  "dis_genislik": 2.4,
+  "ic_yari_genislik": 1.05,
+  "zemin_y": 0.65,
+  "tavan_y": 2.75,
+  "cam_alt_y": 1.55,
+  "cam_ust_y": 2.75,
+  "surucu": [
+   {
+    "z0": -5.0,
+    "z1": -4.1,
+    "bakis": "-z"
+   },
+   {
+    "z0": 4.1,
+    "z1": 5.0,
+    "bakis": "+z"
+   }
+  ],
+  "kapilar": [
+   {
+    "z": -3.6,
+    "yan": [
+     1
+    ],
+    "yari_genislik": 0.45,
+    "basamak_y": 0.3
+   },
+   {
+    "z": 3.6,
+    "yan": [
+     1
+    ],
+    "yari_genislik": 0.45,
+    "basamak_y": 0.3
+   }
+  ],
+  "koltuk_bloklari": [
+   {
+    "z0": -3.0,
+    "z1": 3.0,
+    "yan": [
+     -1,
+     1
+    ],
+    "duzen": "boyuna_ahsap_sira"
+   }
+  ],
+  "koltuk": {
+   "x_ic": 0.55,
+   "x_dis": 1.0,
+   "oturak_y": 1.1,
+   "sirt_y": 1.6
+  },
+  "ayakta": [
+   {
+    "z0": -3.0,
+    "z1": 3.0,
+    "x0": -0.5,
+    "x1": 0.5
+   }
+  ]
+ },
+ "vapur": {
+  "ad": "Boğaz vapuru (yolcu)",
+  "plan": "world/vapur_hatti.gd deck_h (güverte yürüme) + world3d/vapur_salon3d.gd",
+  "uzunluk": 34.0,
+  "dis_genislik": 8.0,
+  "pruva_z": -18.8,
+  "katlar": [
+   {
+    "ad": "salon",
+    "y": 0.45,
+    "x0": -3.35,
+    "x1": 3.35,
+    "z0": -14.4,
+    "z1": 15.1,
+    "tavan_y": 2.95,
+    "not": "sıralar z -11.5'ten 1.75 m arayla 13 sıra; ön sol köşe (x<-0.8, z<-13.6) çay ocağı"
+   },
+   {
+    "ad": "kic_guvertesi",
+    "y": 3.02,
+    "x0": -3.6,
+    "x1": 3.6,
+    "z0": 13.18,
+    "z1": 15.75
+   },
+   {
+    "ad": "ust_guverte",
+    "y": 4.8,
+    "x0": -3.1,
+    "x1": 3.1,
+    "z0": -0.4,
+    "z1": 12.95,
+    "bosluk": [
+     {
+      "x0": -0.95,
+      "x1": 0.95,
+      "z0": 0.7,
+      "z1": 3.3,
+      "ad": "baca"
+     }
+    ]
+   }
+  ],
+  "merdivenler": [
+   {
+    "ad": "kic→ust",
+    "x0": 2.75,
+    "x1": 3.55,
+    "z0": 12.9,
+    "z1": 15.7,
+    "y0": 3.02,
+    "y1": 4.8
+   },
+   {
+    "ad": "kic→salon",
+    "x0": -3.55,
+    "x1": -2.75,
+    "z0": 12.9,
+    "z1": 15.7,
+    "y0": 3.02,
+    "y1": 0.45
+   }
+  ],
+  "bos_alan": [
+   {
+    "ad": "alt_guverte_on",
+    "y": 3.02,
+    "x0": -3.6,
+    "x1": 3.6,
+    "z0": -16.0,
+    "z1": -11.5,
+    "not": "pruva açık güvertesi (henüz yürünmüyor)"
+   },
+   {
+    "ad": "kaptan_kosku",
+    "y": 4.8,
+    "x0": -2.0,
+    "x1": 2.0,
+    "z0": -5.0,
+    "z1": -1.0
+   }
+  ]
+ },
+ "halic_vapur": {
+  "ad": "Haliç tipi vapur",
+  "plan": "vapur",
+  "olcek": [
+   0.86,
+   1.0,
+   0.74
+  ],
+  "olcek_merkezi_z": -18.8,
+  "not": "Plan koordinatları vapur ile aynı; dünyaya çevirirken world3d/halic_vapur3d.gd ship_xf uygulanır."
+ }
+}

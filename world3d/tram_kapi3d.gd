@@ -4,6 +4,8 @@ extends Node3D
 #   * Durakta (vehicles "hold") 4 çift kapı açılır: kanatlar yana kayar, arkada iç görünüm (koyu boşluk,
 #     sarı direk, gri zemin, kapıda bekleyen yolcu). Kalkmadan önce kapanır.
 # Tramvay gövdesi MultiMesh'te (world3d VEH_KINDS "tram"); bu katman aynı dönüşümü (TR.tilt) kullanır.
+# v107: gövde eklemli (world3d/tramvay3d.gd) → yolcular, iç ve kapılar modül modül ayrı köklerde; her kök kendi
+# modülünün dönüşümünü alır (TV3.module_xf), kurpta gövdeyle birlikte kıvrılır.
 # KAPATMA: ENABLED = false → tramvaylar v61'deki gibi düz gövde.
 
 const ENABLED: bool = true
@@ -17,12 +19,14 @@ const DOOR_Y1: float = 2.75
 const OPEN_T: float = 0.7                    # açılma/kapanma süresi (sn)
 const TV = preload("res://world/tramvay.gd")
 const TR = preload("res://world3d/terrain3d.gd")
+const TV3 = preload("res://world3d/tramvay3d.gd")
 
 var _wd = null
 var _slots: Array = []                       # [kök, iç görünüm MeshInstance3D, kanatlar Array]
 var _mat: StandardMaterial3D
 var _leaf_mesh: BoxMesh
 var _leaf_mat: StandardMaterial3D
+var _zoff: float = 0.0                       # v107: mesh kurulurken modül merkezi (gövde planı z → modül yereli)
 
 
 func setup(wd) -> void:
@@ -44,34 +48,48 @@ func setup(wd) -> void:
 		var root: Node3D = Node3D.new()
 		root.visible = false
 		add_child(root)
-		var pas: MeshInstance3D = MeshInstance3D.new()
-		pas.mesh = _passengers(i)
-		pas.material_override = _mat
-		pas.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		root.add_child(pas)
-		var inner: MeshInstance3D = MeshInstance3D.new()
-		inner.mesh = _inside(i)
-		inner.material_override = _mat
-		inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		inner.visible = false
-		root.add_child(inner)
-		var leaves: Array = []
-		for side in [-1.0, 1.0]:
-			for dz in DOORS:
-				for half in [-1.0, 1.0]:
-					var lf: MeshInstance3D = MeshInstance3D.new()
-					lf.mesh = _leaf_mesh
-					lf.material_override = _leaf_mat
-					lf.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-					lf.visible = false
-					lf.set_meta("k", Vector3(float(side), float(dz), float(half)))
-					root.add_child(lf)
-					leaves.append(lf)
-		_slots.append([root, inner, leaves])
+		var mods: Array = []                     # [modül kökü, iç MeshInstance3D, kanatlar]
+		for mi in TV3.MODS.size():
+			var md: Array = TV3.MODS[mi]
+			var za: float = float(md[0])
+			var zb: float = float(md[1])
+			_zoff = (za + zb) * 0.5
+			var mr: Node3D = Node3D.new()
+			root.add_child(mr)
+			var pas: MeshInstance3D = MeshInstance3D.new()
+			pas.mesh = _passengers(i * 7 + mi, za, zb)
+			pas.material_override = _mat
+			pas.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mr.add_child(pas)
+			var inner: MeshInstance3D = MeshInstance3D.new()
+			inner.mesh = _inside(i * 7 + mi, za, zb)
+			inner.material_override = _mat
+			inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			inner.visible = false
+			mr.add_child(inner)
+			var leaves: Array = []
+			for side in [-1.0, 1.0]:
+				for dz in DOORS:
+					if float(dz) < za or float(dz) > zb:
+						continue
+					for half in [-1.0, 1.0]:
+						var lf: MeshInstance3D = MeshInstance3D.new()
+						lf.mesh = _leaf_mesh
+						lf.material_override = _leaf_mat
+						lf.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+						lf.visible = false
+						lf.set_meta("k", Vector3(float(side), float(dz) - _zoff, float(half)))
+						mr.add_child(lf)
+						leaves.append(lf)
+			mods.append([mr, inner, leaves])
+		_zoff = 0.0
+		_slots.append([root, mods])
 
 
 func _quad(st: SurfaceTool, side: float, z0: float, z1: float, y0: float, y1: float, out: float, col: Color) -> void:
 	var x: float = side * (W * 0.5 + out)
+	z0 -= _zoff
+	z1 -= _zoff
 	st.set_color(col)
 	st.set_normal(Vector3(side, 0.0, 0.0))
 	st.add_vertex(Vector3(x, y0, z0))
@@ -83,7 +101,7 @@ func _quad(st: SurfaceTool, side: float, z0: float, z1: float, y0: float, y1: fl
 
 
 # Cam bandında (y 1.6-2.8) yolcu siluetleri: camın hemen önünde boyanmış koyu-renkli şekiller.
-func _passengers(seed_i: int) -> ArrayMesh:
+func _passengers(seed_i: int, za: float, zb: float) -> ArrayMesh:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 4111 + seed_i * 97
 	var st: SurfaceTool = SurfaceTool.new()
@@ -93,8 +111,8 @@ func _passengers(seed_i: int) -> ArrayMesh:
 	var hair: Color = Color(0.1, 0.08, 0.07)
 	var pole: Color = Color(0.85, 0.7, 0.1)
 	for side in [-1.0, 1.0]:
-		var z: float = -14.2
-		while z < 14.0:
+		var z: float = maxf(-14.2, za + 0.15)
+		while z < minf(14.0, zb - 0.55):
 			var near_door: bool = false
 			for dz in DOORS:
 				if absf(z - float(dz)) < HALF + 0.35:
@@ -126,13 +144,15 @@ func _passengers(seed_i: int) -> ArrayMesh:
 
 
 # Kapı boşluğundan görünen iç: koyu boşluk, gri zemin, sarı direk, kapıda yolcu (yalnız kapı açıkken).
-func _inside(seed_i: int) -> ArrayMesh:
+func _inside(seed_i: int, za: float, zb: float) -> ArrayMesh:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 733 + seed_i * 31
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for side in [-1.0, 1.0]:
 		for dz in DOORS:
+			if float(dz) < za or float(dz) > zb:
+				continue
 			var zc: float = float(dz)
 			_quad(st, side, zc - HALF, zc + HALF, DOOR_Y0, DOOR_Y1, 0.02, Color(0.1, 0.11, 0.12))
 			_quad(st, side, zc - HALF, zc + HALF, DOOR_Y0, DOOR_Y0 + 0.12, 0.024, Color(0.45, 0.45, 0.43))   # zemin
@@ -166,7 +186,7 @@ func _process(_d: float) -> void:
 		var w: Vector3 = _wd.p3(pose[0], 0.0)
 		var d: float = w.distance_to(me)
 		if d < RANGE_M:
-			cands.append([d, w, pose[1], float(v.get("hold", 0.0))])
+			cands.append([d, v, float(v.get("hold", 0.0))])
 	cands.sort_custom(func(a, b): return float(a[0]) < float(b[0]))
 	for i in _slots.size():
 		var sl: Array = _slots[i]
@@ -175,20 +195,22 @@ func _process(_d: float) -> void:
 			root.visible = false
 			continue
 		var c: Array = cands[i]
-		var w2: Vector3 = c[1]
-		var dir: Vector2 = c[2]
+		var v2: Dictionary = c[1]
 		root.visible = true
-		root.transform = Transform3D(TR.tilt(w2, _wd.yaw_of(dir), 2.0), w2)
-		var hold: float = c[3]
+		var hold: float = c[2]
 		var op: float = 0.0
 		if hold > 0.0:
 			op = clampf((TV.DWELL - hold) / OPEN_T, 0.0, 1.0) * clampf((hold - 0.3) / OPEN_T, 0.0, 1.0)
-		(sl[1] as MeshInstance3D).visible = op > 0.0
-		for lf in sl[2]:
-			var m: MeshInstance3D = lf
-			m.visible = op > 0.0
-			if op <= 0.0:
-				continue
-			var k: Vector3 = m.get_meta("k")
-			var slide: float = HALF * 0.5 + op * (HALF - 0.08)
-			m.position = Vector3(k.x * (W * 0.5 + 0.06), (DOOR_Y0 + DOOR_Y1) * 0.5, k.y + k.z * slide)
+		var mods: Array = sl[1]
+		for mi in mods.size():
+			var md: Array = mods[mi]
+			(md[0] as Node3D).transform = TV3.module_xf(_wd, tr, v2, mi)   # v107: modül kendi kurp konumunda
+			(md[1] as MeshInstance3D).visible = op > 0.0
+			for lf in md[2]:
+				var m: MeshInstance3D = lf
+				m.visible = op > 0.0
+				if op <= 0.0:
+					continue
+				var k: Vector3 = m.get_meta("k")
+				var slide: float = HALF * 0.5 + op * (HALF - 0.08)
+				m.position = Vector3(k.x * (W * 0.5 + 0.06), (DOOR_Y0 + DOOR_Y1) * 0.5, k.y + k.z * slide)

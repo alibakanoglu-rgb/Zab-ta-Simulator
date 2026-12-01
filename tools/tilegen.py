@@ -74,11 +74,25 @@ T = np.array(img)
 # su üstündeki yol = köprü
 br = (T == ROAD) & ~land; T[br] = BRIDGE
 img = Image.fromarray(T); d = ImageDraw.Draw(img)
+T = np.array(img)
+# v104: tramvay rayı eğrinin geçtiği karolara (karo i = [i, i+1), PIL çizgisi yarım karo kayıyordu) ve çevresinde
+# ~19 m koridor: koridordaki bina karoları meydan olur (tramvay binaların içinden geçmesin). tools/ray_yol.py ile aynı.
+from scipy.spatial import cKDTree
 for r in R:
     if r['k'] == 'ray' and not r.get('dash') and r['id'] != 'ray2':
-        pts = [tuple(p) for p in r['pts']]
-        d.line(pts, fill=RAIL, width=1)
-T = np.array(img)
+        P = [np.array(q, float) for q in r['pts']]
+        dd = []
+        for a0, b0 in zip(P[:-1], P[1:]):
+            nn = max(1, int(np.linalg.norm(b0 - a0) / 0.1))
+            dd += [a0 + (b0 - a0) * (k / nn) for k in range(nn)]
+        dd.append(P[-1]); dd = np.array(dd)
+        x0, x1 = max(0, int(dd[:, 0].min()) - 3), min(W, int(dd[:, 0].max()) + 4)
+        y0, y1 = max(0, int(dd[:, 1].min()) - 3), min(H, int(dd[:, 1].max()) + 4)
+        gy, gx = np.mgrid[y0:y1, x0:x1]
+        dist, _ = cKDTree(dd).query(np.stack([gx.ravel() + 0.5, gy.ravel() + 0.5], 1))
+        sub = T[y0:y1, x0:x1]
+        sub[((dist <= 1.6).reshape(gy.shape)) & (sub == BUILD)] = PLAZA
+        T[np.clip(np.floor(dd[:, 1]).astype(int), 0, H - 1), np.clip(np.floor(dd[:, 0]).astype(int), 0, W - 1)] = RAIL
 T[(T == RAIL) & ~land] = BRIDGE
 # M2 metrosu yer altında; sadece Haliç Metro Köprüsü (su üstü kısmı) görünür
 m2 = Image.new('L', (W, H)); dm2 = ImageDraw.Draw(m2)

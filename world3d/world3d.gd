@@ -11,6 +11,7 @@ const VM = preload("res://world3d/vehicle_mesh.gd")
 const PM = preload("res://world3d/props_mesh.gd")
 const AC = preload("res://world3d/arac_cesit.gd")     # v84 U6 araç çeşitliliği
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler (TR.ENABLED)
+const TV3 = preload("res://world3d/tramvay3d.gd")     # v107 ACİL eklemli T1 (TV3.ENABLED)
 const HV = preload("res://world3d/halic_vapur3d.gd")  # v92 U3m-b Haliç tipi vapur (HV.ENABLED)
 const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur", "araba_vapur", "metrobus", "halic_vapur",
 	"kurye", "kamyonet", "servis", "cop", "ambulans", "itfaiye"]   # v84 U6: son altısı world3d/arac_cesit.gd (ENABLED)
@@ -167,6 +168,12 @@ func setup(m) -> void:
 	seyir3d = preload("res://world3d/seyir3d.gd").new()   # v58 H6c tepelerde seyir terasları (seyir3d.gd ENABLED)
 	add_child(seyir3d)
 	seyir3d.setup(self)
+	tram3d = preload("res://world3d/tramvay3d.gd").new()   # v107 ACİL eklemli T1 gövdesi, kurpta kıvrılır (ENABLED)
+	add_child(tram3d)
+	tram3d.setup(self)
+	var rails = preload("res://world3d/ray3d.gd").new()   # v107 ACİL raylar hat eğrisini izler (ENABLED)
+	add_child(rails)
+	rails.setup(self)
 	var tram_det = preload("res://world3d/tram_kapi3d.gd").new()   # v62 U1b T1 yolcu siluetleri ve açılan kapılar (ENABLED)
 	add_child(tram_det)
 	tram_det.setup(self)
@@ -702,6 +709,7 @@ func _update_camera(delta: float) -> void:
 var _cam_snap: bool = false
 var seyir3d = null                    # v58 seyir terasları
 var metro_giris = null                # v63 yer altı hat girişleri (main._open_transit ride() çağırır)
+var tram3d = null                     # v107 eklemli T1 (world3d/tramvay3d.gd; hide_v iç mekân kancası)
 var vapur3d = null                    # v64 vapur iskeleleri + güverte (oyuncuyu güverteye koyar)
 var eminonu = null                    # v73 Eminönü (v75: tekneye E ile sipariş, çarşı tabanı)
 var carsi = null                      # v75 Mısır Çarşısı içi (içerideyken kamera/zemin/yürünür alan)
@@ -850,6 +858,9 @@ func _update_vehicles() -> void:
 	for k in VEH_KINDS:
 		var mm2: MultiMesh = (veh_mms[k] as MultiMeshInstance3D).multimesh
 		var slots2: Array = _veh_slots[k]
+		if k == "tram" and TV3.ENABLED:
+			mm2.visible_instance_count = 0      # v107: T1 eklemli gövdeyle çizilir (world3d/tramvay3d.gd)
+			continue
 		var y: float = WATER_Y if k == "vapur" or k == "araba_vapur" or k == "halic_vapur" else 0.0
 		for n in slots2.size():
 			var pose: Array = main.traffic.pose_of(vs[slots2[n]])

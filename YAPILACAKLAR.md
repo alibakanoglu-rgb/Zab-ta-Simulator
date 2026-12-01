@@ -3,7 +3,7 @@
 Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alır. Sırayı değiştirmek ya da iş eklemek için bu dosyayı düzenle.
 
 ## ACİL (kullanıcının bildirdiği hatalar — önce bunlar)
-- **[SOHBET OTURUMU ŞU AN ÇALIŞIYOR — otomatik oturum bu maddeye dokunmasın, SIRADAKİ'ye geçsin; `data/routes.json`, `data/tiles.png`, `world3d/world3d.gd` tramvay kısmı, `world3d/tram_kapi3d.gd`, `world/tramvay.gd` düzenleniyor] 01.12 (kullanıcı, büyük sorun): Tramvay ve vapur binaların içinden geçiyor.** Tramvaylar kıvrımlarda yumuşak dönmüyor, ray düz/keskin köşelerle çiziliyor, bina duvarına girip çıkıyor (ekran görüntüsü: T1 yakını, BÜFE 24 tabelalı cephe). Vapurlarda da gövde/güverte binaların içinden geçiyor. İSTENEN: (1) tramvay rayının köşeleri yumuşak eğrilerle (kurp) kurulsun ve yol/kaldırım/bina ile çakışmasın; (2) vapur hatlarının kıyıya yakın bölümleri binaya girmesin (iskele ve kıyı karoları kontrol); (3) tramvay ve vapur gövdesi kendi hattında kalsın. Ayrıca: **araçların iç mekânları sonradan detaylanacak → tramvay ve vapur için iç alan (koltuk/kapı/tutamak yerleri) için yer ve kanca hazırla** (yerel koordinatlarda sabit "iç_alan" tanımı, mesh değil). Ayrıntı için `docs/3d-prototip-durumu.md` (tramvay, vapur bölümleri).
+_(boş)_
 
 ## SIRADAKİ
 
@@ -37,6 +37,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v107: ACİL tramvay/vapur binalardan geçiyordu (`tools/ray_yol.py --yaz` tek sefer: ray1/6/7 + vapur köşeleri fillet (Bezier, T1 R 3.5 karo), simge yapı köşesi iç tarafa `avoid_landmarks`, koridor karo merkezi eğriye ≤1.6 karo → BUILD→PLAZA, eğrinin geçtiği karolar RAIL; routes "kurp": true bayrağı; tilegen aynı koridoru çizer; arazi_uret yeniden. 3D: `world3d/tramvay3d.gd` ENABLED 4 modül + 3 körük, `span_xf/module_xf/body_point`, `hide_v`; world3d "tram" MultiMesh gizli; tram_kapi3d modül kökleri; `world3d/ray3d.gd` ENABLED raylar path üstünde (ray1 ±14 px çift hat), city3d karo rayı kapalı; vehicles ray1 lane 14; tramvay.gd PLAT_OFF 1.5, inişte önce sağ. `data/arac_ici.json` + `world3d/arac_ici.gd` iç mekân kancası). Kök neden: (1) ray 1 karo genişlikte çizilmiş, PIL çizgisi oyundaki hattan yarım karo kayık → hat karo sınırında, yarısı binada; (2) 30 m tek parça gövde kurpta dönmüyordu; (3) 3D raylar karo başına düz çubuktu.
 - v106: Ö2c metrobüs içi (`world3d/metrobus_ici3d.gd` ENABLED): dönen körük + döner tabla, kalabalık, perona göre kapı, LED, anons; metrobus_kapi3d siluetleri binilen araçta gizli.
 - v105: Ö0 bakış açısı (`world3d/bakis3d.gd` ENABLED; C tuşu): 1. kişi (yürüyüş/scooter + sürücü gözü), sinematik (4 çekim, 10-20 sn), 0.4 sn karartma.
 - v104: Ö3b köşe artıkları (`world3d/kose3d.gd` ENABLED): Moda/Beşiktaş kavisli köşe balkonu, Üsküdar köşe cumbası, çınar sırası, mavi branda tezgâh (semtler.json `kavisli_kose`, `cinar`, `branda`).

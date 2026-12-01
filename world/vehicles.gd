@@ -85,9 +85,10 @@ func rebuild() -> void:
 						_add(pi, src, _rng.randf_range(55.0, 90.0), 14.0)
 			"ray":
 				var tram_src = TRAM_SRC if String(p["id"]) == "ray1" else NOSTALJI_SRC
-				_add(pi, tram_src, 60.0, 0.0)
+				var tl: float = 14.0 if String(p["id"]) == "ray1" else 0.0   # v107: T1 çift hat, yöne göre sağ ray (world3d/ray3d.gd)
+				_add(pi, tram_src, 60.0, tl)
 				if String(p["id"]) == "ray1":
-					_add(pi, tram_src, 60.0, 0.0)
+					_add(pi, tram_src, 60.0, tl)
 			"vapur":
 				_add(pi, ARABA_VAPUR_SRC if bool(p.get("araba", false)) else VAPUR_SRC, 62.0 if bool(p.get("araba", false)) else 70.0, 0.0)
 

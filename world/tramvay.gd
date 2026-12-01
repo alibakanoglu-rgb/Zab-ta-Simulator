@@ -12,6 +12,7 @@ const ENABLED: bool = true
 const LINE_NAME: String = "T1 Tramvay"
 const PATH_ID: String = "ray1"
 const DWELL: float = 7.0
+const PLAT_OFF: float = 1.5                # v107: çift hat (raylar eksenden ±1.75 m) → peronlar 1.5 m dışarıda
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const APPROACH_PX: float = 900.0            # bekleme başlayınca tramvay bu kadar geriden gelir (~15 sn)
 const MAX_PROJ_PX: float = 3400.0           # durak mekânı raya en fazla bu kadar uzak (harita taslak: bazı duraklar raydan uzak)
@@ -236,7 +237,7 @@ func key_e() -> bool:
 	var lat: Vector2 = Vector2(-dir.y, dir.x)
 	var placed: bool = false
 	for r in [24.0, 32.0, 44.0, 60.0, 90.0, 130.0]:
-		for sg in [1.0, -1.0]:
+		for sg in [-1.0, 1.0]:                      # v107: önce sağ (çift hatta peron yolculuk yönünün sağında)
 			var q: Vector2 = pos + lat * float(r) * float(sg)
 			if not placed and main._fits(q):
 				main.player.position = q
@@ -347,21 +348,21 @@ func _build_platforms() -> void:
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for sg in [-1.0, 1.0]:
 			var g: float = float(sg)
-			_box(st, Vector3(g * 2.9, 0.15, 0), Vector3(2.4, 0.3, 22.0), concrete)               # peron
-			_box(st, Vector3(g * 1.85, 0.305, 0), Vector3(0.3, 0.012, 22.0), yellow)            # kabartmalı şerit
+			_box(st, Vector3(g * (2.9 + PLAT_OFF), 0.15, 0), Vector3(2.4, 0.3, 22.0), concrete)               # peron
+			_box(st, Vector3(g * (1.85 + PLAT_OFF), 0.305, 0), Vector3(0.3, 0.012, 22.0), yellow)            # kabartmalı şerit
 			for zp in [-6.0, -2.0, 2.0, 6.0]:
-				_box(st, Vector3(g * 3.75, 1.75, float(zp)), Vector3(0.12, 2.9, 0.12), steel)    # saçak direği
-			_box(st, Vector3(g * 3.0, 3.25, 0), Vector3(2.7, 0.12, 14.0), glass)                 # cam saçak
-			_box(st, Vector3(g * 1.72, 3.12, 0), Vector3(0.06, 0.36, 14.0), navy)                # saçak alnı (tabela)
-			_box(st, Vector3(g * 4.02, 1.3, 0), Vector3(0.05, 2.0, 9.0), glass)                  # rüzgârlık
-			_box(st, Vector3(g * 3.6, 0.52, 0.0), Vector3(0.45, 0.06, 2.4), wood)                # bank
-			_box(st, Vector3(g * 3.6, 0.41, -1.0), Vector3(0.4, 0.22, 0.08), steel)
-			_box(st, Vector3(g * 3.6, 0.41, 1.0), Vector3(0.4, 0.22, 0.08), steel)
+				_box(st, Vector3(g * (3.75 + PLAT_OFF), 1.75, float(zp)), Vector3(0.12, 2.9, 0.12), steel)    # saçak direği
+			_box(st, Vector3(g * (3.0 + PLAT_OFF), 3.25, 0), Vector3(2.7, 0.12, 14.0), glass)                 # cam saçak
+			_box(st, Vector3(g * (1.72 + PLAT_OFF), 3.12, 0), Vector3(0.06, 0.36, 14.0), navy)                # saçak alnı (tabela)
+			_box(st, Vector3(g * (4.02 + PLAT_OFF), 1.3, 0), Vector3(0.05, 2.0, 9.0), glass)                  # rüzgârlık
+			_box(st, Vector3(g * (3.6 + PLAT_OFF), 0.52, 0.0), Vector3(0.45, 0.06, 2.4), wood)                # bank
+			_box(st, Vector3(g * (3.6 + PLAT_OFF), 0.41, -1.0), Vector3(0.4, 0.22, 0.08), steel)
+			_box(st, Vector3(g * (3.6 + PLAT_OFF), 0.41, 1.0), Vector3(0.4, 0.22, 0.08), steel)
 			for tx in [2.3, 2.9, 3.5]:
-				_box(st, Vector3(g * float(tx), 0.8, 10.4), Vector3(0.24, 1.0, 0.8), steel)      # turnike
-				_box(st, Vector3(g * float(tx), 1.33, 10.15), Vector3(0.2, 0.07, 0.25), yellow)  # kart okuyucu
-			_box(st, Vector3(g * 3.6, 1.15, -10.2), Vector3(0.7, 1.7, 0.5), navy)               # kart dolum makinesi
-			_box(st, Vector3(g * 3.6, 1.45, -10.46), Vector3(0.45, 0.4, 0.02), Color(0.3, 0.75, 0.9))
+				_box(st, Vector3(g * (float(tx) + PLAT_OFF), 0.8, 10.4), Vector3(0.24, 1.0, 0.8), steel)      # turnike
+				_box(st, Vector3(g * (float(tx) + PLAT_OFF), 1.33, 10.15), Vector3(0.2, 0.07, 0.25), yellow)  # kart okuyucu
+			_box(st, Vector3(g * (3.6 + PLAT_OFF), 1.15, -10.2), Vector3(0.7, 1.7, 0.5), navy)               # kart dolum makinesi
+			_box(st, Vector3(g * (3.6 + PLAT_OFF), 1.45, -10.46), Vector3(0.45, 0.4, 0.02), Color(0.3, 0.75, 0.9))
 		node.mesh = st.commit()
 		node.material_override = mat
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -378,6 +379,6 @@ func _build_platforms() -> void:
 			lab.outline_size = 0
 			lab.double_sided = false
 			lab.visibility_range_end = 120.0
-			lab.position = Vector3(g2 * 1.68, 3.12, 0.0)
+			lab.position = Vector3(g2 * (1.68 + PLAT_OFF), 3.12, 0.0)
 			lab.rotation.y = -g2 * PI / 2.0
 			node.add_child(lab)
