@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v94 — 01.12.2026 (test bekliyor)
+- **Dolmuşun içindesin (Ö2):** dolmuşa binince kamera artık senin koltuğunda — ikinci sırada, koridor yanında oturuyorsun; aşağı bakınca lacivert üniformalı gövdeni ve dizlerini görürsün. Fareyle etrafa bakarsın, dolmuş dönünce bakışın da onunla döner.
+- **İçeride ne var:** bıyıklı şoför elleri direksiyonda, dikiz aynasında viraja göre sallanan kırmızı tespih + nazar boncuğu, torpidoda dantel örtü ve mendil kutusu, kayan yazılı radyo ("ARABESK FM · Batsın bu dünyaaa", "TRAFİK RADYO · E-5 kilit..."), arkaya bakan ilk sırada gazeteli amca ve teyze (sana bakıyorlar), kapı yanında tavandaki tutamağa tutunup sallanan ayaktaki yolcular, dolu arka sıra.
+- **Para elden ele:** bindiğinde paran yolcuların elinden geçerek şoföre gider; yolculuk boyunca ara sıra arkadan para gelir ("İki tam bir öğrenci!").
+- **V tuşu:** içeriden ↔ dışarıdan kamera. İçeriden bakarken dolmuşun dış gövdesi gizlenir, camlardan şehir görünür. Gece tavan lambası yanar.
+- **Kapatma:** `world3d/dolmus_ici3d.gd` `const ENABLED: bool = true` → `false` (eski dışarıdan yolculuk). Binince dışarıdan başlamak için aynı dosyada `DEFAULT_IN = false`.
+- Riskler: orta-düşük. Yokuşta gövde eğikken bakış yatay kalır (hafif kayma hissi). İnerken kamera bir kare koltukta kalıp oyuncunun arkasına zıplar. Çok yakındaki bina duvarları camdan içeri girmiş gibi görünebilir.
+
 ## v93 — 01.12.2026 (test bekliyor)
 - **Kiralık scooter ağı (Ö1):** artık istasyon aramana gerek yok. Kaldırımlarda, meydanlarda, iskele/durak önlerinde etrafında ~30 yeşil **Martaş** ve turuncu **BinBen** scooter park etmiş duruyor. Yanına gidince "F: kirala (açılış 15 ₺, dk 4 ₺, şarj %xx)"; üstünde marka + şarj yazısı çıkar.
 - **Sürerken HUD:** marka, geçen dakika, biriken ücret ve şarj. Şarj %10'un altına inince "yavaş mod", biterse scooter durur; bakiyen ücreti karşılamazsa firma kilitler. F ile inersin.
