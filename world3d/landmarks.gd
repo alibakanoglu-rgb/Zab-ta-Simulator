@@ -21,6 +21,8 @@ func rebuild() -> void:
 		var p: Vector3 = Vector3(pv.x / 8.0, 0.0, pv.y / 8.0)
 		if LD.ENABLED and (n.contains("Camii") or n.begins_with("Ayasofya")):
 			LD.mosque(self, p, 1.0 if tier == 1 else 0.55, Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE, tier, n)
+		elif LD.ENABLED and n == "Kız Kulesi":
+			LD.maiden_tower(self, p)
 		elif LD.ENABLED and n.contains("Galata Kulesi"):
 			LD.galata(self, p)
 		elif LD.ENABLED and n.contains("Saat Kulesi"):

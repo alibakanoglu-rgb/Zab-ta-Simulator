@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v54 — 01.12.2026 (test bekliyor)
+- **Üsküdar simgeleri (H10d):** Anadolu yakasının kuzeyinde, Üsküdar semtinin kıyısında üç yeni yer:
+  - **Üsküdar İskelesi:** vapur iskelesi binası (v52'deki turnike sırası ve simitçiyle birlikte).
+  - **Mihrimah Sultan Camii:** iskelenin hemen arkasında, meydanlı, **iki minareli** cami (diğer büyük selatinlerden farklı olarak tek şerefe).
+  - **Kız Kulesi:** kıyıdan ~120 m açıkta kayalık ada üstünde taş yapı, kare gövdeli kule, seyir galerisi, gece yanan fener odası, kurşun külah ve bayrak. Yürüyerek ulaşılamaz (manzara için).
+- Harita (`data/tiles.png`) bu üç mekân için yeniden üretildi: yalnız Üsküdar kıyısında 62 karo değişti (camii meydanı), başka yer değişmedi.
+- **Kapatma:** Kız Kulesi ve cami biçimi `world3d/landmark_detail3d.gd` `ENABLED` ile (v47 ile ortak); mekânları kaldırmak için `data/venues.json`'dan 351-353 kimliklerini silip `python3 tools/tilegen.py` çalıştır.
+- Riskler: düşük. Telefon haritasında Kız Kulesi "ulaşılamayan" mekân; rota çizgisi oraya kıyıya kadar gider.
+
 ## v53 — 01.12.2026 (test bekliyor)
 - **Esnaf tabelaları (H10c):** apartman ve taş binaların zemin kat dükkânlarının üstünde renkli kutu tabelalar ve dükkân adları ("Öz Bereket Tuhafiye", "Telefoncu Memo", "Dönerci Başkan", "Köfteci Yusuf'un Komşusu"...). Balkon ya da cumba varsa tabela korkuluğun önüne asılır. Yazılar gece de okunur.
 - Sade cephelerde bazen **yana çıkan bayrak tabela** (KUAFÖR, DÖNER, ÇAY...) ve birinci kata asılmış **vinil afiş** ("KAPANIYORUZ! (2009'DAN BERİ)", "YENİ SEZON GELDİ (GEÇEN SEZON)"); apartman pencerelerinde **KİRALIK / SATILIK** levhaları.

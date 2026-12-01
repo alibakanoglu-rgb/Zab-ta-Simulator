@@ -141,6 +141,9 @@ static func _mosque_body(L, p: Vector3, k: float, col: Color, tier: int, n: Stri
 	var mr: float = 0.9 * maxf(k, 0.7)
 	var mh: float = 34.0 * k + 6.0
 	var ser: int = 3 if tier == 1 else 1
+	var twin: bool = n.contains("Mihrimah")                # v54: iki minareli, tek şerefeli iskele camisi
+	if twin:
+		ser = 1
 	var f: Vector3 = Vector3(0, 0, -1)
 	var court: bool = not n.begins_with("Ayasofya")
 	if n.begins_with("Ayasofya"):
@@ -148,10 +151,12 @@ static func _mosque_body(L, p: Vector3, k: float, col: Color, tier: int, n: Stri
 			minaret(L, p + (c2 as Vector3) * (w * 0.62), mh, mr, Color(0.86, 0.8, 0.72) if (c2 as Vector3).x > 0.0 else col, 1)
 	else:
 		var main_n: int = 4 if n.begins_with("Sultanahmet") else 2
+		if twin:
+			main_n = 2
 		var corners: Array = [Vector3(1, 0, -1), Vector3(-1, 0, -1), Vector3(1, 0, 1), Vector3(-1, 0, 1)]
 		for i in main_n:
 			minaret(L, p + (corners[i] as Vector3) * (w * 0.56), mh, mr, col, ser)
-		if tier == 1:
+		if tier == 1 and not twin:
 			for s2 in [-1.0, 1.0]:                          # avlunun uzak köşelerinde daha kısa minareler
 				minaret(L, p + f * (w * 1.52) + Vector3(w * 0.52 * float(s2), 0, 0), mh * 0.8, mr * 0.95, col, 2)
 	if court:
@@ -187,6 +192,43 @@ static func _courtyard(L, c: Vector3, w: float, k: float, col: Color) -> void:
 	L._add(L._cyl(3.0 * k, 3.0 * k, 0.35 * k, 8), c + Vector3(0, 2.75 * k, 0), col.darkened(0.1))
 	L._add(L._dome(2.0 * k), c + Vector3(0, 2.9 * k, 0), LEAD)
 	_alem(L, c + Vector3(0, 2.9 * k + 2.0 * k, 0), 0.6 * k)
+
+
+# v54 H10d: Kız Kulesi. Suyun ortasında kayalık ada, taş rıhtımlı platform, alçak taş yapı, kare gövdeli kule,
+# üstte seyir korkuluğu + fener odası (gece yanar, birleştirilmez: "keep") + kurşun külah + bayrak direği.
+static func maiden_tower(L, p: Vector3) -> void:
+	var stone: Color = Color(0.86, 0.83, 0.76)
+	var rock: Color = Color(0.4, 0.38, 0.35)
+	var b: Vector3 = Vector3(p.x, -0.7, p.z)
+	for r in [[Vector3(0, 0, 0), 10.0], [Vector3(-6, 0, 3), 6.0], [Vector3(5, 0, -4), 5.5], [Vector3(2, 0, 6), 4.5]]:
+		var ra: Array = r
+		var rr: float = float(ra[1])
+		L._add(L._cyl(rr * 0.82, rr, 1.8, 9), b + (ra[0] as Vector3) + Vector3(0, 0.5, 0), rock)
+	L._add(L._box(Vector3(19.0, 0.8, 12.0)), b + Vector3(0, 1.75, 0), stone.darkened(0.12))              # rıhtım platformu
+	L._add(L._box(Vector3(13.0, 4.2, 8.0)), b + Vector3(-1.5, 4.25, 0), stone)                           # alçak taş yapı
+	L._add(L._box(Vector3(13.4, 0.35, 8.4)), b + Vector3(-1.5, 6.5, 0), stone.darkened(0.08))            # saçak
+	for i in 5:
+		L._add(L._box(Vector3(1.0, 1.6, 0.1)), b + Vector3(-6.5 + float(i) * 2.5, 4.4, 4.03), DARK)
+		L._add(L._box(Vector3(1.0, 1.6, 0.1)), b + Vector3(-6.5 + float(i) * 2.5, 4.4, -4.03), DARK)
+	var t: Vector3 = b + Vector3(3.0, 0, 0)
+	L._add(L._box(Vector3(5.2, 15.0, 5.2)), t + Vector3(0, 9.5, 0), stone)                               # kule gövdesi
+	L._add(L._box(Vector3(5.8, 0.4, 5.8)), t + Vector3(0, 12.0, 0), stone.darkened(0.1))                 # kat silmesi
+	for sd in [Vector3(0, 0, 2.63), Vector3(0, 0, -2.63), Vector3(2.63, 0, 0), Vector3(-2.63, 0, 0)]:
+		var w: MeshInstance3D = L._add(L._box(Vector3(0.9, 2.0, 0.1)), t + (sd as Vector3) + Vector3(0, 14.5, 0), DARK)
+		if absf((sd as Vector3).x) > 0.1:
+			w.rotation.y = PI / 2.0
+	L._add(L._cyl(3.4, 3.4, 0.3, 12), t + Vector3(0, 17.15, 0), stone.darkened(0.1))                     # seyir galerisi
+	L._add(L._cyl(3.3, 3.3, 0.9, 12), t + Vector3(0, 17.75, 0), Color(0.2, 0.22, 0.24))                  # korkuluk
+	L._add(L._cyl(1.9, 2.0, 2.4, 12), t + Vector3(0, 18.5, 0), stone)                                    # fener gövdesi
+	var lamp: MeshInstance3D = L._add(L._cyl(1.6, 1.6, 1.5, 12), t + Vector3(0, 20.4, 0), Color(1.0, 0.92, 0.7))
+	var lm: StandardMaterial3D = lamp.material_override as StandardMaterial3D
+	lm.emission_enabled = true
+	lm.emission = Color(1.0, 0.85, 0.55)
+	lm.emission_energy_multiplier = 1.5
+	lamp.set_meta("keep", true)                                 # _merge emisyonu silmesin
+	L._add(L._cyl(0.0, 2.1, 3.2, 12), t + Vector3(0, 22.75, 0), LEAD)                                    # kurşun külah
+	L._add(L._cyl(0.05, 0.05, 3.0, 4), t + Vector3(0, 25.8, 0), DARK)                                     # bayrak direği
+	L._add(L._box(Vector3(0.05, 0.7, 1.1)), t + Vector3(0, 26.8, 0.55), Color(0.85, 0.1, 0.12))
 
 
 # Galata Kulesi.
