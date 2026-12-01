@@ -174,23 +174,38 @@ func set_solids(key: String, caps: Array) -> void:
 	for k in solid_sets:
 		var arr: Array = solid_sets[k]
 		for e in arr:
-			var c: Array = e
-			var a: Vector2 = c[0]
-			var b: Vector2 = c[1]
-			var r: float = float(c[2])
-			var gx0: int = int(floor((minf(a.x, b.x) - r) / SOLID_CELL))
-			var gx1: int = int(floor((maxf(a.x, b.x) + r) / SOLID_CELL))
-			var gy0: int = int(floor((minf(a.y, b.y) - r) / SOLID_CELL))
-			var gy1: int = int(floor((maxf(a.y, b.y) + r) / SOLID_CELL))
-			if (gx1 - gx0 + 1) * (gy1 - gy0 + 1) > 400:
-				continue                         # bozuk/aşırı uzun kayıt: ızgarayı şişirmesin
-			for gy in range(gy0, gy1 + 1):
-				for gx in range(gx0, gx1 + 1):
-					var gk: Vector2i = Vector2i(gx, gy)
-					if not _solid_grid.has(gk):
-						_solid_grid[gk] = []
-					var lst: Array = _solid_grid[gk]
-					lst.append(c)
+			_grid_put(e)
+
+
+# v42: var olan kümeye kapsül ekle (ızgarayı baştan kurmadan; sokak eşyası parça parça kurulur).
+func add_solids(key: String, caps: Array) -> void:
+	if caps.is_empty():
+		return
+	var arr: Array = solid_sets.get(key, [])
+	arr.append_array(caps)
+	solid_sets[key] = arr
+	for e in caps:
+		_grid_put(e)
+
+
+func _grid_put(e) -> void:
+	var c: Array = e
+	var a: Vector2 = c[0]
+	var b: Vector2 = c[1]
+	var r: float = float(c[2])
+	var gx0: int = int(floor((minf(a.x, b.x) - r) / SOLID_CELL))
+	var gx1: int = int(floor((maxf(a.x, b.x) + r) / SOLID_CELL))
+	var gy0: int = int(floor((minf(a.y, b.y) - r) / SOLID_CELL))
+	var gy1: int = int(floor((maxf(a.y, b.y) + r) / SOLID_CELL))
+	if (gx1 - gx0 + 1) * (gy1 - gy0 + 1) > 400:
+		return                                   # bozuk/aşırı uzun kayıt: ızgarayı şişirmesin
+	for gy in range(gy0, gy1 + 1):
+		for gx in range(gx0, gx1 + 1):
+			var gk: Vector2i = Vector2i(gx, gy)
+			if not _solid_grid.has(gk):
+				_solid_grid[gk] = []
+			var lst: Array = _solid_grid[gk]
+			lst.append(c)
 
 
 # p noktası (pad yarıçaplı daire) bir engel kapsülüne değiyor mu?

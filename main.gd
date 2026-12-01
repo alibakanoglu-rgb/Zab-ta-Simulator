@@ -33,6 +33,7 @@ var red_fine = preload("res://world/red_light_fine.gd").new()
 var siren = preload("res://world/siren.gd").new()        # G: siren (kapatmak: world/siren.gd ENABLED)
 var crossings = preload("res://world/crosswalks.gd").new()   # yaya geçitleri (kapatmak: crosswalks.gd ENABLED)
 var settings = preload("res://ui/settings.gd").new()   # ayarlar (kapatmak: settings.gd ENABLED)
+var flife = preload("res://world/furniture_life.gd").new()   # v42 sokak eşyası: katı eşya, kedi sevme, durak (ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
 const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
@@ -114,6 +115,8 @@ func _build_world() -> void:
 	car.crash.connect(_on_car_crash)
 	street.main = self
 	add_child(street)
+	flife.main = self
+	add_child(flife)
 	_park_car()
 
 	player.add_child(body)
@@ -340,6 +343,8 @@ func _interact() -> void:
 	var pos = player.position
 	if street.interact(pos):
 		return
+	if flife.try_pet(pos):
+		return                                 # v42: 1.5 m içinde sokak kedisi / köpeği varsa sev
 	var v: Dictionary = Game.nearest_venue(pos, NEAR_DIST)
 	if not v.is_empty():
 		var id = int(v["id"])

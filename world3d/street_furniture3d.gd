@@ -4,7 +4,8 @@ extends RefCounted
 # çöp konteyneri (taşan poşetler), beton elektrik direği + kablolar, otobüs durağı (ışıklı reklam panolu),
 # büfe, ATM, çay ocağı köşesi, bariyer/delineatör, park etmiş araba ve motosiklet, kedi, köpek, mama kabı.
 # Küçük eşyalar ayrıntı mesh'ine (sd: 150 m, gölgesiz), direk ana mesh'e (st) gider.
-# Hepsi görsel; çarpışma yok. KAPATMA: ENABLED = false.
+# v42: katı eşyalar, kedi/köpek ve durak world/furniture_life.gd'ye kaydedilir (FLIFE.ENABLED).
+# KAPATMA: ENABLED = false.
 
 const ENABLED: bool = true
 const T_STREET: int = 1
@@ -16,6 +17,7 @@ const CAR_COLS: Array = [Color(0.92, 0.92, 0.9), Color(0.15, 0.15, 0.16), Color(
 const CAT_COLS: Array = [Color(0.86, 0.52, 0.22), Color(0.12, 0.12, 0.12), Color(0.92, 0.91, 0.88), Color(0.5, 0.5, 0.52), Color(0.62, 0.5, 0.38)]
 const LIT: Color = Color(1.0, 0.95, 0.82, 0.9)      # alfa 0.9: gece yanan yüzey (shader lamba türü)
 const WALK_Y: float = 0.15                           # kaldırım üstü
+const FLIFE = preload("res://world/furniture_life.gd")
 
 var city                                             # city3d.gd
 var _cfg: Array = []                                 # stil → {yogunluk, kedi_ek, agirlik}
@@ -23,6 +25,7 @@ var _s: int = 0
 var _x0: float = 0.0
 var _z0: float = 0.0
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _reg: bool = false                               # v42: bu şerit furniture_life'a kaydedilsin mi
 
 
 func _init(c) -> void:
@@ -104,6 +107,7 @@ func strip(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int, t: int, s: int, s
 	_x0 = float(tx) * 6.0
 	_z0 = float(ty) * 6.0
 	rng.seed = tx * 7919 + ty * 104729 + s * 31 + 5
+	_reg = not FLIFE.begin_strip(tx, ty, s)
 	var cfg: Dictionary = _cfg[clampi(sty, 0, 5)]
 	var lamp: bool = (tx * 7 + ty * 3) % 4 == 0                 # city3d lambası şeridin ortasında (u = 3)
 	var slot_b: bool = rng.randf() < 0.5
@@ -168,11 +172,28 @@ func _pick(w) -> String:
 	return "kedi"
 
 
+# v42: (c0..c1, u0..u1) dikdörtgenini katı engel olarak kaydet.
+func _solid(c0: float, c1: float, u0: float, u1: float) -> void:
+	if not _reg:
+		return
+	var a: Vector2 = _w(c0, u0)
+	var b: Vector2 = _w(c1, u1)
+	FLIFE.add_rect(a.x, a.y, b.x, b.y)
+
+
+func _animal(c: float, u: float, dog: bool) -> void:
+	if not _reg:
+		return
+	var p: Vector2 = _w(c, u)
+	FLIFE.add_animal(p.x, p.y, dog)
+
+
 # --- eşyalar ---
 # Çöp konteyneri: bordürün hemen önünde, yolda; kapağın üstünde ve dibinde poşetler.
 func _container(sd: SurfaceTool, u0: float) -> void:
 	var body: Color = Color(0.22, 0.4, 0.26) if rng.randf() < 0.6 else Color(0.46, 0.48, 0.5)
 	_b(sd, 1.55, 2.35, u0, u0 + 1.3, 0.12, 1.1, body, body.darkened(0.12))
+	_solid(1.55, 2.35, u0, u0 + 1.3)
 	_b(sd, 1.52, 2.38, u0 - 0.03, u0 + 1.33, 1.1, 1.18, body.darkened(0.2), body.darkened(0.25))
 	for wv in [0.15, 1.15]:
 		_b(sd, 1.6, 1.7, u0 + float(wv) - 0.05, u0 + float(wv) + 0.05, 0.0, 0.14, Color(0.1, 0.1, 0.1), Color(0.1, 0.1, 0.1))
@@ -193,6 +214,7 @@ func _pole(st: SurfaceTool, sd: SurfaceTool, lamp: bool) -> void:
 	var u: float = 3.7 if lamp else 3.0
 	var conc: Color = Color(0.64, 0.63, 0.6)
 	_b(st, 1.12, 1.32, u - 0.1, u + 0.1, WALK_Y, 9.0, conc, conc.darkened(0.08))
+	_solid(1.12, 1.32, u - 0.1, u + 0.1)
 	_b(st, 1.18, 1.26, u - 1.1, u + 1.1, 8.4, 8.52, Color(0.35, 0.35, 0.36), Color(0.3, 0.3, 0.31))
 	for du in [-0.95, -0.35, 0.35, 0.95]:
 		_b(sd, 1.19, 1.25, u + float(du) - 0.03, u + float(du) + 0.03, 8.52, 8.68, Color(0.85, 0.85, 0.82), Color(0.78, 0.78, 0.75))
@@ -226,6 +248,15 @@ func _stop(st: SurfaceTool, sd: SurfaceTool) -> void:
 	city._quad(sd, _v(0.3, 4.44, 0.5), _v(1.15, 4.44, 0.5), _v(1.15, 4.44, 2.2), _v(0.3, 4.44, 2.2), ud, LIT)
 	_b(sd, 1.26, 1.32, 0.45, 0.51, WALK_Y, 3.0, frame, frame)
 	_b(sd, 1.24, 1.34, 0.2, 0.76, 2.55, 2.95, Color(0.95, 0.76, 0.1), Color(0.12, 0.2, 0.4))
+	# v42: arka cam + reklam panosu + tabela direği katı (çatının altından yürünür); bekleme noktası bankın önü
+	_solid(0.12, 0.22, 1.0, 4.6)
+	_solid(0.25, 1.2, 4.42, 4.6)
+	_solid(1.24, 1.34, 0.43, 0.53)
+	if _reg:
+		var sp: Vector2 = _w(0.95, 2.45)
+		var o3: Vector3 = _out()
+		var ua: Vector2 = _w(0.0, 1.0) - _w(0.0, 0.0)
+		FLIFE.add_stop(sp.x, sp.y, o3.x, o3.z, ua.x, ua.y)
 
 
 # Büfe: renkli kulübe, saçak, gece yanan vitrin, gazete standı.
@@ -237,6 +268,8 @@ func _kiosk(sd: SurfaceTool, u0: float) -> void:
 	_face(sd, 1.26, u0 + 0.15, u0 + 1.25, 1.0, 2.1, LIT)
 	_b(sd, 1.25, 1.45, u0 + 0.1, u0 + 1.3, 0.95, 1.0, Color(0.85, 0.84, 0.8), Color(0.7, 0.7, 0.68))
 	_b(sd, 1.0, 1.35, u0 + 1.5, u0 + 1.85, WALK_Y, 1.1, Color(0.3, 0.3, 0.3), Color(0.25, 0.25, 0.25))
+	_solid(0.1, 1.25, u0, u0 + 1.4)
+	_solid(1.0, 1.35, u0 + 1.5, u0 + 1.85)
 	for i in 3:
 		var pc: Color = [Color(0.92, 0.9, 0.85), Color(0.85, 0.2, 0.2), Color(0.2, 0.4, 0.8)][i]
 		_face(sd, 1.36, u0 + 1.53, u0 + 1.82, 0.55 + float(i) * 0.18, 0.7 + float(i) * 0.18, pc)
@@ -247,6 +280,7 @@ func _atm(sd: SurfaceTool, u0: float) -> void:
 	var bank: Array = [Color(0.1, 0.45, 0.3), Color(0.55, 0.1, 0.18), Color(0.1, 0.3, 0.6), Color(0.85, 0.55, 0.1)]
 	var bc: Color = bank[rng.randi() % bank.size()]
 	_b(sd, 0.05, 0.75, u0 + 0.2, u0 + 1.0, WALK_Y, 1.95, Color(0.25, 0.26, 0.28), Color(0.22, 0.23, 0.25))
+	_solid(0.05, 0.75, u0 + 0.2, u0 + 1.0)
 	_b(sd, 0.03, 0.8, u0 + 0.17, u0 + 1.03, 1.95, 2.25, bc, bc.darkened(0.1))
 	_face(sd, 0.76, u0 + 0.38, u0 + 0.82, 1.2, 1.5, LIT)
 	_b(sd, 0.75, 0.9, u0 + 0.35, u0 + 0.85, 0.95, 1.0, Color(0.5, 0.5, 0.52), Color(0.4, 0.4, 0.42))
@@ -297,12 +331,14 @@ func _car(sd: SurfaceTool, perp: bool, us: float) -> void:
 		var ua: float = us + 0.35
 		var ub2: float = us + 2.1
 		_b(sd, 1.5, 5.8, ua, ub2, 0.28, 0.9, col, col.darkened(0.08))
+		_solid(1.5, 5.8, ua, ub2)
 		_b(sd, 2.6, 4.6, ua + 0.12, ub2 - 0.12, 0.9, 1.42, glass, glass)
 		_b(sd, 2.65, 4.55, ua + 0.14, ub2 - 0.14, 1.42, 1.48, col, col)
 		for c in [2.0, 5.2]:
 			_b(sd, float(c) - 0.3, float(c) + 0.3, ua - 0.02, ub2 + 0.02, 0.0, 0.6, dark, dark)
 		return
 	_b(sd, 1.55, 3.3, 0.8, 5.1, 0.28, 0.9, col, col.darkened(0.08))
+	_solid(1.55, 3.3, 0.8, 5.1)
 	_b(sd, 1.67, 3.18, 1.9, 3.9, 0.9, 1.42, glass, glass)
 	_b(sd, 1.69, 3.16, 1.95, 3.85, 1.42, 1.48, col, col)
 	for u in [1.4, 4.4]:
@@ -315,6 +351,7 @@ func _moto(sd: SurfaceTool, u0: float) -> void:
 	var col: Color = cols[rng.randi() % cols.size()]
 	var dark: Color = Color(0.07, 0.07, 0.07)
 	var c0: float = 0.55
+	_solid(c0 - 0.1, c0 + 0.18, u0 + 0.1, u0 + 1.8)
 	_b(sd, c0, c0 + 0.08, u0 + 0.1, u0 + 0.6, WALK_Y, WALK_Y + 0.55, dark, dark)
 	_b(sd, c0, c0 + 0.08, u0 + 1.3, u0 + 1.8, WALK_Y, WALK_Y + 0.55, dark, dark)
 	_b(sd, c0 - 0.1, c0 + 0.18, u0 + 0.45, u0 + 1.45, WALK_Y + 0.35, WALK_Y + 0.7, col, col.darkened(0.1))
@@ -327,6 +364,7 @@ func _moto(sd: SurfaceTool, u0: float) -> void:
 
 # Sokak kedileri (oturan / yatan) + mama ve su kabı; arada bir tahta kedi evi.
 func _cats(sd: SurfaceTool, u0: float, n: int) -> void:
+	_animal(0.5, u0 + 1.0, false)
 	for i in n:
 		var col: Color = CAT_COLS[rng.randi() % CAT_COLS.size()]
 		var c: float = 0.2 + rng.randf() * 0.7
@@ -360,6 +398,7 @@ func _dog(sd: SurfaceTool, u0: float) -> void:
 	var col: Color = Color(0.78, 0.66, 0.45) if rng.randf() < 0.6 else Color(0.18, 0.16, 0.14)
 	var c: float = 0.25
 	var u: float = u0 + 0.2
+	_animal(0.45, u0 + 0.8, true)
 	var y: float = WALK_Y
 	_b(sd, c, c + 0.36, u, u + 0.85, y, y + 0.28, col, col.darkened(0.1))
 	_b(sd, c + 0.04, c + 0.32, u + 0.85, u + 1.13, y, y + 0.24, col.lightened(0.05), col)

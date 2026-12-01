@@ -136,7 +136,7 @@ func _start_some() -> void:
 		var from_a: bool = randf() < 0.5
 		var start: Vector2 = c["a"] if from_a else c["b"]
 		var i: int = npcs.find_near(start, 90.0)
-		if i < 0 or npcs.peds[i].has("cross"):
+		if i < 0 or npcs.peds[i].has("cross") or npcs.peds[i].has("wait"):
 			continue
 		var ped: Dictionary = npcs.peds[i]
 		var p0: Vector2 = ped["p"]

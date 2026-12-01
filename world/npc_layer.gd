@@ -49,8 +49,8 @@ func _process(delta: float) -> void:
 		var pp: Vector2 = ped["p"]
 		if focus and (absf(pp.x - fp.x) > CULL or absf(pp.y - fp.y) > CULL):
 			continue
-		if ped.has("cross"):
-			continue                           # yaya geçidinden karşıya geçiyor (crosswalks.gd yürütür)
+		if ped.has("cross") or ped.has("wait"):
+			continue                           # v42 "wait": durakta bekliyor (furniture_life.gd yürütür); yaya geçidinden karşıya geçiyor (crosswalks.gd yürütür)
 		ped["t"] -= delta
 		if ped["t"] <= 0.0:
 			ped["t"] = _rng.randf_range(2.0, 6.0)

@@ -12,7 +12,7 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### FAZ 1 — HARİTA (öncelik)
-**H5b. Sokak mobilyası etkileşimi:** v37 eşyaları yalnız görsel. Konteyner/büfe/durak/park araba için 2D engel (`Game.set_blockers`), kediye yaklaşınca E ile "sev" (miyav, küçük moral), durakta otobüs bekleyen yayalar; konteyner etrafına işgal/çöp denetimi görevi bağlanabilir.
+**H5c. Konteyner/çöp görevi:** v42 kayıtlarını kullanarak konteyner çevresine taşan çöp / moloz işgali denetimi (E ile tutanak), durakta bekleyenlere U4 otobüsü gelince binme.
 **H6. Arazi ve yokuşlar:** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel.
 **H7b. Kıyı hayatı:** v38 sonrası — rıhtımda oltacılar ve kova, kıyıda bank + çay bahçesi, martıya simit atan yolcu, uzakta geçen tanker/şilep silueti, vapur arkasında köpük izi.
 **H8b. Gece ayrıntısı:** v39 sonrası — vitrin ışığının kaldırıma düşen sıcak yansıması (shader'da zemin katı önü), refüj (v36) direklerine de ışık havuzu, neon tabela titremesi, uzak siluette pencere ışığı yoğunluğunun saate göre azalması (gece 2'de çoğu karanlık).
@@ -41,6 +41,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v42: H5b sokak eşyası etkileşimi (`world/furniture_life.gd`: katı eşyalar Game "esya" kapsülleri, kedi/köpek sevme + miyav, durakta bekleyen yayalar).
 - v41: H4c refüj çarpışması (`Game.set_solids`/`solid_at` kapsül ızgarası; medians3d `SOLID`; main._fits + player_car._fits_at).
 - v40: H1c parsel ince ayarı (`parcels3d.gd`: 3 karoluk geniş apartman + ortada giriş, köşe dükkânı sütun + cam kapı, taş binada köşegen korniş; köşede boru/kablo/tente düzeltmesi).
 - v39: H8 atmosfer ve ışık (`world3d/atmosphere3d.gd`: ACES + renk düzeltme, sabah/akşam altın saat, gece en yakın lambalara OmniLight havuzu, Esc → G grafik kalitesi Düşük/Orta/Yüksek: glow, SSAO, FXAA/MSAA, gölge mesafesi).

@@ -96,6 +96,7 @@ func rebuild() -> void:
 	_w = img.get_width()
 	_h = img.get_height()
 	_bld.reset(_w, _h)
+	preload("res://world/furniture_life.gd").reset()          # v42: eşya kayıtları yeni bölge için sıfırlanır
 	if _wt != null:
 		_wt.reset()
 	_build_outer_sea()

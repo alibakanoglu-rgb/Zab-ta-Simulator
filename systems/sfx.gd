@@ -1,7 +1,7 @@
 extends Node
 # Autoload "Sfx": kısa efektleri havuzdaki oynatıcılarla çalar, şehir uğultusunu döngüde tutar.
 
-const SOUNDS := ["duduk", "topla", "para", "bildirim", "korna", "tramvay", "marti", "tik", "gunaydin"]
+const SOUNDS := ["duduk", "topla", "para", "bildirim", "korna", "tramvay", "marti", "tik", "gunaydin", "miyav"]
 var _streams: Dictionary = {}
 var _pool: Array = []
 var _next := 0

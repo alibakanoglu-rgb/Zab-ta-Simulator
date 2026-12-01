@@ -670,7 +670,7 @@ func _update_npcs() -> void:
 			continue
 		var v: Vector2 = peds[i]["v"]
 		var walking: bool = v.length() > 0.1
-		var b: Basis = Basis(Vector3.UP, yaw_of(v)) if walking else Basis(Vector3.UP, float(i))
+		var b: Basis = Basis(Vector3.UP, yaw_of(v)) if walking else Basis(Vector3.UP, float(peds[i].get("yaw", float(i))))   # v42: durakta yola dönük
 		var sc: float = PT.scale_of(_ped_var[i])
 		if sc != 1.0:
 			b = b.scaled(Vector3(sc, sc, sc))

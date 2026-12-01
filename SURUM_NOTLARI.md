@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v42 — 01.12.2026 (test bekliyor)
+- **Sokak eşyaları katı (H5b):** çöp konteyneri, büfe, ATM, elektrik direği, park etmiş araba ve motosiklet, durağın arka camı ve reklam panosu artık içinden geçilmiyor — yürürken de zabıta aracıyla da. Durağın çatısının altından yürünebilir.
+- **Kedi sev:** sokak kedisinin (ya da kulağı küpeli köpeğin) yanına git, **E** → miyav sesi + komik bir satır. Günün ilk 3 sevgisi **+2 enerji**, günün ilki **+1 vicdan**.
+- **Durakta bekleyenler:** çevrendeki otobüs duraklarına 1-3 yaya yürüyüp gelir, yola dönük bekler (işe gidiş/dönüş saatinde bir kişi fazla, gece boş); bir süre sonra "otobüs geldi" sayılıp dağılırlar.
+- Yeni ses: `sfx/miyav.wav` (kodla üretildi).
+- **Kapatma:** `world/furniture_life.gd` → `const ENABLED: bool = true` → `false` (eşyalar görünür ama katı değil, kedi sevilmez, durakta bekleyen olmaz).
+- Riskler: düşük-orta. Dar sokakta park araba + konteyner yolu kapatırsa araçla geçemeyebilirsin (gerçekçi ama sinir bozucu olabilir) — bildirirsen park aracı engelini kaldırırım. Bölge değiştirince eski eşya engelleri silinir; silinmezse bildir.
+
 ## v41 — 01.12.2026 (test bekliyor)
 - **Refüj artık katı (H4c):** geniş caddelerin ortasındaki refüjden (ağacı, direği, çalısıyla) ne yürüyerek ne de zabıta aracıyla geçilebiliyor. Karşıya geçmek için yaya geçidini, U dönüşü için kavşağı kullan — tıpkı gerçek hayattaki gibi.
 - Hızla refüje bindirirsen araç seker ve tanıdık "Duvar kazandı" esprisi gelir.
