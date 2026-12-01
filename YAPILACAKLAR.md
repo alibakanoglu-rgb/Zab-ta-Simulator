@@ -15,7 +15,6 @@ _(boş)_
 **H6b. Arazi ve yokuşlar (H6a uzak siluet v45'te bitti):** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel. _(01.12 notu: her 3D katman (city3d, buildings, sokak eşyası, yaya, araç, su) y=0 varsayıyor; Godot'ta denenmeden tek oturumda güvenle yapılamadığı için v44-46 test edilene kadar H9'a geçildi. Öneri: önce `terrain.gd` + `Game.ground_y(p)` + yalnız oyuncu/kamera, sonra katman katman.)_
 **H9b. Köprü ve iskele hayatı:** Galata köprüsü iki katlı (alt katta balık lokantaları, üstte oltacı sırası + korkuluk), iskele binasının önünde turnike ve simitçi; cami avlusunun yönü sokak dokusuna göre seçilsin (şimdi hep kuzey).
 **H10c. Semt kimliği 2. adım:** `data/semtler.json` `tabela` çarpanını shop_signs3d/cephe tabelalarına bağla; Üsküdar ve varoş (gecekondu → apartmanlaşmış) semtleri haritada yok — `tools/zones.json`'a alan eklenip tilegen ile üretilmeli; (semt adı gösterimi v50'de yapıldı).
-**H11b. Bölgesel cephe ayrıntısı:** Bodrum beyaz evlere mavi pancur + begonvil, Adana apartmanlarına balkon gölgelik bezi ve klima yoğunluğu, Antalya otellerine balkon camı + havuz; `semtler.json`'a "cephe" anahtarı, facade_life3d okur.
 
 ### FAZ 2 — ULAŞIM (harita bitince)
 **U1. Binilebilir toplu taşıma:** `transit.json` hatlarını 3D'de görünür yap: tramvay (T1) rayda gerçek sefer, durak platformu + İstanbulkard turnikesi; oyuncu durakta E ile biner, araç içinden kamera, durakta iner.
@@ -38,6 +37,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v51: H11b bölgesel cephe (`world3d/region_facade3d.gd`: Bodrum pancur + begonvil, Adana balkon gölgelik bezi + sık klima, Antalya otel cam korkuluk; facade_life3d'den çağrılır). Antalya otel havuzu yapılmadı (parsel/avlu verisi yok).
 - v50: H10b semt adı (`ui/semt_adi.gd`: semte girince sağ altta ad + not, 30 sn tekrar engeli).
 - v49: H11 Antalya (8), Bodrum (9), Adana (9) semt tabloları `data/semtler.json`'da (yeni paletler: beyaz, otel, tas_ev, adana).
 - v48: H10 semt kimlikleri (`data/semtler.json` 23 semt + `world3d/semt3d.gd`; buildings3d `_pick`/`_floors`/duvar paleti semt tablosunu kullanır).

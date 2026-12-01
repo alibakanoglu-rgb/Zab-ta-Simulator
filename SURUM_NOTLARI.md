@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v51 — 01.12.2026 (test bekliyor)
+- **Bodrum cepheleri (H11b):** beyaz evlerin pencere yanlarında **mavi (bazen yeşil) ahşap pancurlar**, cephe köşesinde yerden zemin kat üstüne tırmanan **mor-pembe begonvil**.
+- **Adana cepheleri:** balkonlarda **çizgili gölgelik bezleri** (yeşil, turuncu, mavi), pencerelerde klima dış ünitesi çok daha sık — Adana sıcağına uygun.
+- **Antalya otelleri:** Lara ve Konyaaltı'nda balkonlarda **cam korkuluk**.
+- İstanbul cepheleri değişmedi.
+- **Kapatma:** `world3d/region_facade3d.gd` → `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Pancurlar pencerelerle hizalı değilse (shader penceresiyle kayık) ekran görüntüsü at; `side()` içindeki 0.36/0.62 ve `0.3 * fh` değerleri ayarlanır.
+
 ## v50 — 01.12.2026 (test bekliyor)
 - **Semt adı (H10b):** yeni bir semte girince sağ altta büyük harflerle semt adı (ör. "Fener-Balat", "Kadıköy Çarşı", "Kaleiçi") ve altında kısa bir karakter notu belirir, 4-5 saniyede solar. Aynı semte 30 saniye içinde dönünce tekrar çıkmaz.
 - Dört şehrin 49 semtinde çalışır (`data/semtler.json`).

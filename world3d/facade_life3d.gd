@@ -9,6 +9,7 @@ extends RefCounted
 # KAPATMA: ENABLED = false → cephe eşyaları çizilmez, gece kepenk inmez.
 
 const ENABLED: bool = true
+const RF = preload("res://world3d/region_facade3d.gd")   # v51 H11b bölgesel cephe (RF.ENABLED)
 
 const CLOTHES: Array = [Color(0.95, 0.95, 0.93), Color(0.25, 0.4, 0.75), Color(0.8, 0.2, 0.2), Color(0.95, 0.8, 0.3),
 	Color(0.9, 0.6, 0.7), Color(0.15, 0.18, 0.3), Color(0.4, 0.65, 0.4), Color(0.6, 0.6, 0.62)]
@@ -92,7 +93,7 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 				continue
 			var r: float = rng.randf()
 			var ys: float = yb + sill * fh
-			if r < (0.05 if k == 1 else 0.13):
+			if r < RF.klima_p(b, k, 0.05 if k == 1 else 0.13):
 				var wc: Color = Color(0.9, 0.9, 0.88)
 				b._fb(sd, s, uc - 0.4, uc + 0.4, dd, dd + 0.32, ys - 0.75, ys - 0.2, wc, Color(0.8, 0.8, 0.78), true)
 				b._fq(sd, s, uc - 0.32, uc + 0.08, dd + 0.33, ys - 0.68, ys - 0.27, Color(0.25, 0.26, 0.27))
@@ -127,6 +128,7 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 		b._fq(sd, s, eo + 4.62, eo + 4.92, 0.03, 2.1, 2.3, Color(0.95, 0.95, 0.95))
 		b._fq(sd, s, eo + 4.64, eo + 4.9, 0.04, 2.12, 2.28, Color(0.1, 0.25, 0.6))
 		b._fq(sd, s, eo + 4.65, eo + 4.83, 0.03, 1.2, 1.5, Color(0.75, 0.75, 0.73))
+	RF.side(b, sd, s, k, gh, fh, n, cu0, cu1, dd)          # v51: Bodrum pancur + begonvil
 	# sokağın karşısına: elektrik kablosu / çamaşır ipi (yalnız doğu ve güney cepheden, çift çizilmesin)
 	if s == 1 or s == 3:
 		_across(sd, s, gh, fh, n, h, sty, dd)
@@ -184,3 +186,4 @@ func balcony(sd: SurfaceTool, s: int, u0: float, u1: float, yb: float) -> void:
 	elif rng.randf() < 0.12:
 		var dp: Vector3 = b._p(s, u0 + 0.4, 0.8, y)
 		b._dish(sd, dp.x, dp.y, dp.z)
+	RF.balcony(b, sd, s, u0, u1, yb)                      # v51: Adana gölgelik bezi, Antalya otel cam korkuluk
