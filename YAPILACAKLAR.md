@@ -15,7 +15,6 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U1b. T1 durak yerleri:** Karaköy, Sirkeci, Sultanahmet, Aksaray, Çapa T1 durak mekânları `ray1` güzergâhından 250-360 m uzak (v55 peronu rayın en yakın noktasına kurar). Durak mekânlarının x,y'sini raya taşı ya da `data/routes.json` ray1 noktalarını düzelt; sonra `tools/tilegen.py` (deterministik). Ayrıca tramvay içi görünüm (oturan yolcular, tutunma direkleri) ve kapı açılma animasyonu.
 **U2. Metro ve Marmaray:** yer altı giriş yapıları (merdiven + M tabelası), içeride kısa "tünel geçişi" ekranı ve sonraki istasyondan çıkış.
 **U3. Vapur:** iskele, binme, Boğaz'da gerçek hareket eden vapur (güverte, çay-simit, martı); yolculukta anlık mizah (`anlar`).
 **U4. Otobüs, metrobüs ve dolmuş:** (v44 durak otobüsü `world/durak_otobusu.gd` hazır: oyuncu da E ile binebilsin) metrobüs hattı (ayrık yol + duraklar), dolmuşa el kaldırınca durma, "inecek var!" (E).
@@ -35,6 +34,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v62: U1b T1 durak mekânları raya taşındı (tilegen), `world3d/tram_kapi3d.gd` yolcu siluetleri + durakta açılan kapılar.
 - v61: H6c Antalya falezi (`tools/arazi_uret.py` CLIFF + `kaide3d.cliff/_rock_face/cliff_rail`, shader traverten deseni).
 - v60: H6c istinat kaidesi (`world3d/kaide3d.gd`: parsel başına sabit taban UV2 ile shader'a, moloz taş kaide, giriş basamakları, kalkan duvarı/tabela taban uyumu).
 - v59: H6c yokuşta hız (`terrain3d.walk_factor` main yürüyüşünde, `grade_px` player_car sürüşünde; `SLOPE_SPEED`).

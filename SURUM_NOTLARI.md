@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v62 — 01.12.2026 (test bekliyor)
+- **T1 durakları rayın başında (U1b):** Karaköy, Sirkeci, Sultanahmet, Aksaray ve Çapa durakları artık raydan 250-400 m uzakta değil, peronun hemen yanında. Haritada (M) ve E menüsünde durak noktası perona gidiyor.
+- **Tramvayda yolcular:** yakındaki T1 tramvaylarının camlarında oturan yolcular (telefona bakan da var), kapı önlerinde ayakta tutunanlar ve sarı tutunma direkleri görünüyor.
+- **Kapılar açılıyor:** tramvay durağa girince dört çift kapı yana kayarak açılıyor, içeride sarı eşik, direk ve kapıda bekleyen yolcu görünüyor; kalkmadan önce kapanıyor.
+- Harita dosyası yeniden üretildi: yalnız eski durak noktalarındaki 8 karo değişti (başka yer değişmedi).
+- **Kapatma:** `world3d/tram_kapi3d.gd` → `const ENABLED: bool = true` → `false` (yolcular ve kapılar). Durak yerleri veri değişikliği: geri almak için `data/venues.json`, `tiles.png`, `mapview.png` v61'den.
+- Riskler: düşük-orta. Siluetler camın önüne boyanmış düz yüzeyler (çok yakından bakınca düz görünür). Kapı kanatları gövdenin dışından kayar (gerçekteki gibi "dışa açılır sürgülü"). Görevlerde/olaylarda bu durakların eski konumuna yazılmış bir yer varsa uzak kalabilir.
+
 ## v61 — 01.12.2026 (test bekliyor)
 - **Antalya falezi (H6c):** Konyaaltı ile Kaleiçi arasında ve Kaleiçi'nin doğusunda (Karaalioğlu Parkı önü) şehir artık denize yumuşak bir yamaçla inmiyor: kıyı **12-27 m'lik dik kaya yarıyla** bitiyor. Kaya sarımsı traverten: katman katman, çatlaklı, dibi denizde ıslak ve koyu, yer yer yeşillik.
 - Yarın tepesindeki kıyı yolu bir **seyir gezintisi**: denize bakan kenarda demir korkuluk (babalar ve bağlı tekneler yalnız deniz seviyesindeki rıhtımlarda kaldı). Seyir terasları da yeni yükseklikle yeniden seçildi ("Karaalioğlu Parkı", "Müze ve Falez").
