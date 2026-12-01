@@ -10,7 +10,11 @@ extends Node
 #  - İkili binen gençler kaldırım şeridinde scooter'la gezer; E ile durdurulup denetlenir.
 #  - Telefon Harita uygulaması en yakın scooter'ları gösterir (ui/phone_map_app.gd `parked` okur).
 #  - 3D: world3d/scooter3d.gd (park eden scooter'lar, martılar, gençler, sürülen scooter + gece farı).
+#  - v111 Ö1b: bıraktığın scooter 45 oyun dakikası "senin" kalır (uzaklaşınca yeniden doğmaz; 3D'de "SENİN SCOOTER'IN"
+#    işareti, M haritasında pin), sonra başkası kiralar. Kiralarken kask seçimi: kasklı (selfie onayı) / kasksız
+#    (yolda meslektaş görürse ceza). M haritasında çevredeki kiralık scooter'lar marka renginde nokta.
 # Kapatmak: ENABLED = false (eski davranış: yalnız scooter mekânı yanında F).
+# v111 parçaları: MINE_KEEP = false → "senin scooter'ın" yok; KASK = false → kask sorulmaz.
 
 const ENABLED: bool = true
 const SC3 = preload("res://world3d/scooter3d.gd")
@@ -23,6 +27,16 @@ const OPEN_FEE: int = 15
 const MIN_FEE: int = 4
 const DRAIN: float = 0.22                    # sürerken saniyede şarj kaybı (%)
 const FINE: int = 250
+const MINE_KEEP: bool = true                 # v111: bıraktığın scooter bir süre senin kalır
+const MINE_MIN: int = 45                     # oyun dakikası
+const MINE_FAR: float = 16000.0              # 2 km uzaklaşırsan bırakılır
+const KASK: bool = true                      # v111: kiralarken kask seçimi
+const KASK_FINE: int = 150
+const KASK_EVET: Array = ["Uygulama kask selfiesi istedi. Selfie'de kask var, yüz yok. \"Onaylandı.\"",
+	"Kaskı taktın. Saçın bozuldu ama kafan yerinde. Annen gurur duyardı.",
+	"Kask biraz küçük; gidonun aynasında kendine baktın: mantar gibi. Güvenli mantar."]
+const KASK_CEZA: Array = ["Kavşakta bir meslektaşın düdük çaldı: \"Abi kask nerede? Sen zabıtasın!\" Kasksız sürüş %d ₺. Amir -1.",
+	"Bir trafik ekibi el kaldırdı: \"Kafayı rüzgâra mı verdik?\" Kasksız scooter cezası %d ₺. Amir -1."]
 const PAIR_SPEED: float = 34.0               # px/sn (4.3 m/s)
 const PAIR_LANE: float = 16.0
 const SIDES: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
@@ -47,6 +61,7 @@ var _near_pair: int = -1
 var _warn_t: float = 0.0
 var _warn_p: Vector2 = Vector2.ZERO
 var _said_low: bool = false
+var _mine_i: int = -1                        # v111: "senin" scooter'ın sırası
 
 
 func setup(m) -> void:
@@ -202,6 +217,7 @@ func _try_spot(c: Dictionary, t: Vector2i) -> bool:
 
 
 func _spawn(c: Dictionary, around: Vector2, rmin: int, rmax: int) -> bool:
+	c["mine"] = false                           # v111: yeniden doğan scooter kimsenin değil
 	var ct: Vector2i = _tile_of(around)
 	for _k in 40:
 		var t: Vector2i
@@ -234,6 +250,8 @@ func _process(delta: float) -> void:
 		_fresh = true
 		for c0 in parked:
 			c0["gone"] = true
+			c0["mine"] = false
+		_mine_i = -1
 		for pr in pairs:
 			pr["gone"] = true
 	var pp: Vector2 = main.player.position
@@ -248,7 +266,7 @@ func _process(delta: float) -> void:
 			_rr = (_rr + 1) % N
 			var c2: Dictionary = parked[_rr]
 			if bool(c2["gone"]) or Vector2(c2["p"]).distance_to(pp) > FAR_PX:
-				if not (ride.has("slot") and int(ride["slot"]) == _rr):
+				if not (ride.has("slot") and int(ride["slot"]) == _rr) and _rr != _mine_i:
 					if not _spawn(c2, pp, 14, 32):
 						c2["gone"] = true
 	_warn_t = maxf(0.0, _warn_t - delta)
@@ -275,7 +293,38 @@ func _process(delta: float) -> void:
 			_near_i = i
 	if riding():
 		_update_ride(delta)
+	_update_mine(pp)
 	_update_pairs(delta, pp)
+
+
+func _now() -> int:
+	return int(Game.day) * 1440 + int(Game.minute)
+
+
+# v111: "senin" scooter'ın süresi dolunca ya da çok uzaklaşınca başkası kiralar.
+func _update_mine(pp: Vector2) -> void:
+	if _mine_i < 0:
+		return
+	var c: Dictionary = parked[_mine_i]
+	if not bool(c["mine"]) or bool(c["gone"]):
+		c["mine"] = false
+		_mine_i = -1
+		return
+	var d: float = Vector2(c["p"]).distance_to(pp)
+	var age: int = _now() - int(c.get("mine_t", 0))
+	if d > MINE_FAR or (age > MINE_MIN and d > 320.0):
+		c["mine"] = false
+		c["gone"] = true
+		_mine_i = -1
+		if d <= MINE_FAR:
+			main._on_toast("%s bildirimi: \"Bıraktığın scooter'ı başka biri kiraladı.\" Ayrılık zor; şarjı da %%%d'di." % [BRAND[int(c["brand"])], int(c["charge"])])
+
+
+# v111: haritada / 3D'de "senin" scooter'ın (yoksa boş).
+func mine() -> Dictionary:
+	if _mine_i < 0:
+		return {}
+	return parked[_mine_i]
 
 
 func _fee() -> int:
@@ -287,6 +336,13 @@ func _update_ride(delta: float) -> void:
 	if not main.on_scooter:
 		ride = {}                                       # başka bir yol (eski kod) scooter'ı kapattı
 		return
+	if KASK and not bool(ride.get("kask", true)) and float(ride.get("kask_t", -1.0)) > 0.0 and main.last_move.length() > 0.01:
+		ride["kask_t"] = float(ride["kask_t"]) - delta
+		if float(ride["kask_t"]) <= 0.0 and _rng.randf() < 0.35:
+			var fine: int = mini(KASK_FINE, maxi(Game.money, 0))
+			Game.money -= fine
+			Game.apply_fx({"amir": -1})
+			main._on_toast(String(KASK_CEZA[_rng.randi() % KASK_CEZA.size()]) % fine)
 	if main.last_move.length() > 0.01 and float(ride["charge"]) > 0.0:
 		ride["charge"] = maxf(0.0, float(ride["charge"]) - DRAIN * delta)
 	var ch: float = float(ride["charge"])
@@ -347,7 +403,33 @@ func toggle(force: bool) -> void:
 	if float(c["charge"]) < 5.0:
 		main._on_toast("Şarj %%%d. %s: \"Bu scooter şu an dinleniyor.\" Başkasını dene." % [int(c["charge"]), BRAND[int(c["brand"])]])
 		return
-	ride = {"brand": int(c["brand"]), "charge": float(c["charge"]), "start": Game.minute, "slot": _near_i, "stop": ""}
+	if KASK:
+		var i: int = _near_i
+		main.menu.open("%s — sürüş öncesi" % BRAND[int(c["brand"])], [
+			{"t": "Kaskı tak (uygulama selfie ister)", "cb": _rent.bind(i, true)},
+			{"t": "Kasksız sür (rüzgâr saçında, ceza riski %d ₺)" % KASK_FINE, "cb": _rent.bind(i, false)},
+			{"t": "Vazgeç", "cb": _no_rent},
+		])
+		return
+	_rent(_near_i, true)
+
+
+func _no_rent() -> void:
+	main._on_toast("Vazgeçtin. Scooter'ın ekranı \"Yakında görüşürüz\" dedi; tehdit gibiydi.")
+
+
+# Kiralama (v111: kask seçimi menüsünden).
+func _rent(i: int, kask: bool) -> void:
+	if i < 0 or i >= N or main.on_scooter or bool(main.car.driving):
+		return
+	var c: Dictionary = parked[i]
+	if bool(c["gone"]) or int(c["st"]) != 0:
+		return
+	if _mine_i >= 0:
+		parked[_mine_i]["mine"] = false
+		_mine_i = -1
+	ride = {"brand": int(c["brand"]), "charge": float(c["charge"]), "start": Game.minute, "slot": i, "stop": "",
+		"kask": kask, "kask_t": _rng.randf_range(35.0, 80.0)}
 	c["gone"] = true
 	c["gull"] = false
 	_said_low = false
@@ -357,7 +439,10 @@ func toggle(force: bool) -> void:
 	main.heading = Vector2.UP.rotated(-float(c["yaw"]))
 	Game.stat("scooter_kirala")
 	Sfx.play("tik", -6.0)
-	main._on_toast("%s kiralandı · şarj %%%d · açılış %d ₺, dakikası %d ₺. F: bırak." % [BRAND[int(c["brand"])], int(c["charge"]), OPEN_FEE, MIN_FEE])
+	var kt: String = ""
+	if KASK:
+		kt = " " + String(KASK_EVET[_rng.randi() % KASK_EVET.size()]) if kask else " Kasksız: rüzgâr saçında, risk ensende."
+	main._on_toast("%s kiralandı · şarj %%%d · açılış %d ₺, dakikası %d ₺. F: bırak.%s" % [BRAND[int(c["brand"])], int(c["charge"]), OPEN_FEE, MIN_FEE, kt])
 
 
 # Sürüşü bitir: ücret kesilir, scooter oyuncunun durduğu yerde kalır.
@@ -397,7 +482,11 @@ func _end(force: bool, charge_fee: bool) -> void:
 	c["gull"] = false
 	c["fly"] = 0.0
 	c["gone"] = false
-	c["mine"] = true
+	if _mine_i >= 0 and _mine_i != slot:
+		parked[_mine_i]["mine"] = false
+	c["mine"] = MINE_KEEP
+	c["mine_t"] = _now()
+	_mine_i = slot if MINE_KEEP else -1
 	c["side"] = on_sidewalk(p)
 	c["fixed"] = false
 	ride = {}
@@ -429,6 +518,8 @@ func hud_prompt() -> Dictionary:
 			sub = "Şarj %%%d · YAVAŞ MOD · F: bırak" % int(ride["charge"])
 		if _warn_t > 0.0:
 			sub = "Yasak yer! Tekrar F: yine de bırak (ceza riski)"
+		elif KASK and not bool(ride.get("kask", true)):
+			sub += " · kasksız!"
 		return {"prompt": "%s · %d dk · %d ₺" % [b, mins, _fee()], "prompt_sub": sub, "prompt_key": "F"}
 	if _near_i >= 0:
 		var c: Dictionary = parked[_near_i]

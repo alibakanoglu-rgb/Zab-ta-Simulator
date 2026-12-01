@@ -273,6 +273,7 @@ func _layout_map() -> void:
 	map_pins.map_rect = rect
 	map_pins.player_pct = player.position / Game.world_size * 100.0
 	map_pins.target = nav_target()
+	map_pins.scooters = scooter_agi.list() if scooter_agi.ENABLED else []   # v111 Ö1b
 	map_pins.queue_redraw()
 
 

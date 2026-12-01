@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v111 — 01.12.2026 (test bekliyor)
+- **Haritada scooter'lar (Ö1b):** M ile açılan büyük haritada çevrendeki kiralık scooter'lar marka renginde küçük noktalar (Martaş yeşil, BinBen turuncu).
+- **"Senin scooter'ın":** bıraktığın scooter 45 oyun dakikası senin kalır: uzaklaşsan da yeniden doğup kaybolmaz, üstünde binaların arkasından da görünen "SENİN SCOOTER'IN · 120 m" yazısı, haritada beyaz çerçeveli büyük pin. Süre dolunca (sen 40 m'den uzaktayken) başkası kiralar: "Bıraktığın scooter'ı başka biri kiraladı. Ayrılık zor." 2 km'den fazla uzaklaşırsan da bırakılır.
+- **Kask seçimi:** kiralarken menü: "Kaskı tak (uygulama selfie ister)" ya da "Kasksız sür". Kasklıyken başında marka renginde kask görünür ("Selfie'de kask var, yüz yok. Onaylandı."). Kasksızken yolda bir kez meslektaşın görebilir: %35 ihtimalle 150 ₺ ceza ve Amir -1 ("Abi kask nerede? Sen zabıtasın!"). HUD'da "kasksız!" uyarısı.
+- **Kapatma:** `world/scooter_agi.gd` → `MINE_KEEP = false` (senin scooter'ın yok), `KASK = false` (kask sorulmaz); harita noktaları `ui/map_pins.gd` → `SCOOTER_PINS = false`. Tüm ağ: `ENABLED = false`.
+- Riskler: düşük. Kask oyuncu başının (1.82 m) üstüne yarım küre; Elif'in at kuyruğu ya da kasket kaskın altından taşabilir. Scooter'lar yalnız çevrende (≈325 m) var olduğu için haritadaki noktalar da yakın çevreyle sınırlı.
+
 ## v110 — 01.12.2026 (test bekliyor)
 - **Sokakta durdurduğun taksi artık trafiği tıkamıyor (Ö2e):** v108-v109'da el kaldırıp bindiğin trafik taksisi yolculuk boyunca kalkış yerinde gizli bekletiliyordu; arkasındaki araçlar orada kuyruk oluyordu. Şimdi bindiğin an o taksi kendi hattında senden en az 250 m uzak bir noktaya geçip yoluna devam ediyor; senin taksin (BiTaksim gövdesi) aynı yerden kalkıyor, geçiş görünmüyor.
 - Hat çok kısaysa (uzak nokta yoksa) eski davranış: taksi kalkışta gizli bekler, varınca serbest kalır.

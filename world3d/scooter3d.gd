@@ -30,6 +30,9 @@ var _pair_roots: Array = []
 var _pair_mi: Array = []
 var _pair_mm: MultiMesh
 var _built: bool = false
+var _mine_lab: Label3D                     # v111: "SENİN SCOOTER'IN" (uzaktan da görünür)
+var _helmet: MeshInstance3D                # v111: kasklı sürüşte oyuncunun başında
+var _helmet_mat: StandardMaterial3D
 var _t: float = 0.0
 var _hide_xf: Transform3D = Transform3D(Basis.IDENTITY.scaled(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -60.0, 0.0))
 
@@ -154,6 +157,17 @@ func _build() -> void:
 	_label.no_depth_test = false
 	_label.visible = false
 	add_child(_label)
+	_mine_lab = Label3D.new()
+	_mine_lab.font = FONT
+	_mine_lab.font_size = 34
+	_mine_lab.pixel_size = 0.0009
+	_mine_lab.fixed_size = true
+	_mine_lab.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_mine_lab.no_depth_test = true
+	_mine_lab.outline_size = 8
+	_mine_lab.outline_modulate = Color(0.0, 0.0, 0.0, 0.9)
+	_mine_lab.visible = false
+	add_child(_mine_lab)
 	# sürülen scooter: oyuncu kökünün çocuğu, eski world3d scooter'ının yerine
 	_rider = MeshInstance3D.new()
 	_rider.mesh = _meshes[0]
@@ -182,6 +196,20 @@ func _build() -> void:
 	_beam.light_energy = 0.0
 	_beam.shadow_enabled = false
 	_rider.add_child(_beam)
+	var hm: SphereMesh = SphereMesh.new()
+	hm.radius = 0.245
+	hm.height = 0.25
+	hm.is_hemisphere = true
+	hm.radial_segments = 16
+	hm.rings = 6
+	_helmet_mat = StandardMaterial3D.new()
+	_helmet_mat.roughness = 0.35
+	_helmet = MeshInstance3D.new()
+	_helmet.mesh = hm
+	_helmet.material_override = _helmet_mat
+	_helmet.position = Vector3(0.0, 1.93, 0.01)        # oyuncu başı 1.82 (r 0.18); _rider -0.07'de
+	_helmet.visible = false
+	_rider.add_child(_helmet)
 	# ikili binen gençler
 	var pmat: ShaderMaterial = ShaderMaterial.new()
 	pmat.shader = preload("res://world3d/people.gdshader")
@@ -281,8 +309,21 @@ func _process(delta: float) -> void:
 		_beam.light_energy = 2.2 * nk
 		_beam.visible = nk > 0.15
 		_lamp_mat.emission_energy_multiplier = 0.4 + 3.0 * nk
+		_helmet.visible = agi.KASK and bool(agi.ride.get("kask", true))
+		_helmet_mat.albedo_color = COLS[rb].lightened(0.1)
 	else:
 		_beam.visible = false
+	# v111: "senin" scooter'ın işareti
+	var mc: Dictionary = agi.mine()
+	if not mc.is_empty() and not riding:
+		var mp: Vector3 = _ground(Vector2(mc["p"]), bool(mc["side"]))
+		var dm: float = Vector2(mc["p"]).distance_to(agi.main.player.position) / 8.0
+		_mine_lab.visible = dm > 5.0
+		_mine_lab.position = mp + Vector3(0.0, 2.1, 0.0)
+		_mine_lab.text = "SENİN SCOOTER'IN · %d m" % int(dm)
+		_mine_lab.modulate = COLS[int(mc["brand"])].lightened(0.45)
+	else:
+		_mine_lab.visible = false
 	# ikili binen gençler
 	for j in agi.pairs.size():
 		var pc: Dictionary = agi.pairs[j]

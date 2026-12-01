@@ -7,6 +7,9 @@ var level := 2
 var player_pct := Vector2.ZERO
 var target = null       # dünya koordinatı (Vector2) ya da null
 var map_rect := Rect2()
+const SCOOTER_PINS: bool = true   # v111 Ö1b: çevredeki kiralık scooter'lar + "senin" scooter'ın (false: çizilmez)
+const SC_COLS: Array = [Color(0.15, 0.68, 0.38), Color(0.96, 0.5, 0.1)]
+var scooters: Array = []          # main doldurur (world/scooter_agi.gd parked)
 
 
 func _to_screen_px(p: Vector2) -> Vector2:
@@ -34,6 +37,19 @@ func _draw() -> void:
 		draw_circle(p, rad, Cats.color_of(String(v["c"])))
 		if tier == 1:
 			draw_string(font, p + Vector2(rad + 5.0, 5.0), String(v["n"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
+	if SCOOTER_PINS:
+		for c in scooters:
+			if bool(c["gone"]) or int(c["st"]) != 0:
+				continue
+			var sp: Vector2 = _to_screen_px(Vector2(c["p"]) / Game.WORLD_SCALE)
+			var scol: Color = SC_COLS[int(c["brand"]) % 2]
+			if bool(c.get("mine", false)):
+				draw_circle(sp, 8.0, Color.WHITE)
+				draw_circle(sp, 6.0, scol)
+				draw_string(font, sp + Vector2(10, 5), "SCOOTER'IN", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
+			else:
+				draw_circle(sp, 3.5, Color(0, 0, 0, 0.6))
+				draw_circle(sp, 2.6, scol)
 	if target != null:
 		var tw: Vector2 = target
 		var tp = _to_screen_px(tw / Game.WORLD_SCALE)
