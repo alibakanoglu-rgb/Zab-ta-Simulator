@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v112 — 01.12.2026 (test bekliyor)
+- **Fare tuşları iş yapıyor:** yürürken **sol tık = E** (konuş, topla, bin, etkileşim), **sağ tık = Q** (sözlü uyarı). Araçta sol tık korna, sağ tık araç kamerası. Toplu taşımada sol tık in/durak isteği, sağ tık içeriden/dışarıdan kamera. Konuşmada sol tık ilerletir; menü, telefon ve harita açıkken sağ tık kapatır.
+- **V ile 1. kişi / 3. kişi:** yürürken ve scooterda V artık bakış açısını değiştirir (C sinematik için duruyor). Araçta V eskisi gibi araç kamerası.
+- **Scooter bulmak kolaylaştı:** F menzili 2 m'den 4.5 m'ye çıktı; yakında scooter yokken F'ye basınca "En yakın Martaş 60 m kuzeyde" der.
+- **Kapatma:** fare tuşları `main.gd` `const MOUSE_BUTTONS: bool = true` → `false`.
+- Riskler: düşük. Sağ tık yürürken artık sözlü uyarı yapıyor; yanlışlıkla basınca yakındaki seyyara uyarı gidebilir.
+
 ## v111 — 01.12.2026 (test bekliyor)
 - **Haritada scooter'lar (Ö1b):** M ile açılan büyük haritada çevrendeki kiralık scooter'lar marka renginde küçük noktalar (Martaş yeşil, BinBen turuncu).
 - **"Senin scooter'ın":** bıraktığın scooter 45 oyun dakikası senin kalır: uzaklaşsan da yeniden doğup kaybolmaz, üstünde binaların arkasından da görünen "SENİN SCOOTER'IN · 120 m" yazısı, haritada beyaz çerçeveli büyük pin. Süre dolunca (sen 40 m'den uzaktayken) başkası kiralar: "Bıraktığın scooter'ı başka biri kiraladı. Ayrılık zor." 2 km'den fazla uzaklaşırsan da bırakılır.

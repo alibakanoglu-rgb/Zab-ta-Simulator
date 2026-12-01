@@ -52,6 +52,17 @@ func setup(wd) -> void:
 
 
 # main C tuşu: sıradaki bakış; toast metnini döndürür.
+# v112: V tuşu (yürürken / scooterda): yalnız 1. kişi ↔ 3. kişi. Sinematikten V ile 3. kişiye döner.
+func toggle_fp() -> String:
+	if not ENABLED or _wd == null:
+		return ""
+	mode = 1 if mode != 1 else 0
+	_fade = FADE
+	_snap = true
+	_wd._cam_snap = true
+	return "Bakış: " + String(NAMES[mode]) + ("  (fareyle bak)" if mode == 1 else "") + "   (V: 1./3. kişi · C: sinematik)"
+
+
 func cycle() -> String:
 	if not ENABLED or _wd == null:
 		return ""

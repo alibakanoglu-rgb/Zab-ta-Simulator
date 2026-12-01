@@ -42,12 +42,12 @@ func _show_title() -> void:
 	if FileAccess.file_exists(Game.SAVE_PATH):
 		t += "2) Devam Et (kayıttan)\n"
 	t += "\n\n" + _help()
-	t += "\nTekerlek: kamera yakınlaştır   H: korna   V: araç kamerası   C: bakış (1. kişi / sinematik)   G: siren   F3: FPS sayacı\n\n3D Prototip v111 (Senin scooter'ın) • Harita taslak • Replikler taslak"
+	t += "\nTekerlek: kamera yakınlaştır   H: korna   V: 1./3. kişi (araçta: araç kamerası)   C: sinematik   G: siren   F3: FPS sayacı\n\n3D Prototip v112 (Fare tuşları) • Harita taslak • Replikler taslak"
 	_text.text = t
 
 
 func _help() -> String:
-	return "Fare: kamera   WASD: yürü   Shift: koş   E: etkileşim / topla / ye / bin   Q: sözlü uyarı\nF: araç/scooter   P: telefon   M/Tab: harita   K/L: kaydet/yükle   Esc: duraklat"
+	return "Fare: kamera · sol tık: E · sağ tık: Q (araçta korna / kamera)   WASD: yürü   Shift: koş   E: etkileşim / topla / ye / bin   Q: sözlü uyarı\nF: araç/scooter   P: telefon   M/Tab: harita   K/L: kaydet/yükle   Esc: duraklat"
 
 
 func open_pause() -> void:

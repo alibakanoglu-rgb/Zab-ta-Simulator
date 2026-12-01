@@ -21,7 +21,7 @@ const SC3 = preload("res://world3d/scooter3d.gd")
 const FL = preload("res://world/furniture_life.gd")
 const N: int = 32                            # çevredeki park scooter sayısı
 const N_PAIR: int = 2                        # ikili binen genç çifti
-const NEAR_F: float = 16.0                   # F menzili (2 m)
+const NEAR_F: float = 36.0                   # F menzili (4.5 m; v112: 2 m çok dardı, scooter bulunamıyordu)
 const FAR_PX: float = 2600.0                 # bu kadar uzaklaşan scooter oyuncunun çevresine yeniden doğar (325 m)
 const OPEN_FEE: int = 15
 const MIN_FEE: int = 4
@@ -378,7 +378,24 @@ func toggle(force: bool) -> void:
 		_end(force, true)
 		return
 	if _near_i < 0:
-		main._on_toast("Yakında kiralık scooter yok. Telefon > Harita'da yeşil/turuncu noktalar en yakınları.")
+		var pp: Vector2 = main.player.position
+		var bi: int = -1
+		var bd: float = 1e9
+		for i in N:
+			var c0: Dictionary = parked[i]
+			if bool(c0["gone"]) or int(c0["st"]) == 2:
+				continue
+			var d0: float = Vector2(c0["p"]).distance_to(pp)
+			if d0 < bd:
+				bd = d0
+				bi = i
+		if bi < 0:
+			main._on_toast("Yakında kiralık scooter yok. Telefon > Harita'da yeşil/turuncu noktalar en yakınları.")
+			return
+		var away: Vector2 = Vector2(parked[bi]["p"]) - pp
+		var names: Array = ["doğuda", "kuzeydoğuda", "kuzeyde", "kuzeybatıda", "batıda", "güneybatıda", "güneyde", "güneydoğuda"]
+		var oi: int = int(round(fposmod(atan2(-away.y, away.x), TAU) / (TAU / 8.0))) % 8
+		main._on_toast("En yakın %s %d m %s (M haritasında renkli nokta). Yanına gidip F'ye bas." % [BRAND[int(parked[bi]["brand"])], int(bd / 8.0), names[oi]])
 		return
 	var c: Dictionary = parked[_near_i]
 	var st: int = int(c["st"])

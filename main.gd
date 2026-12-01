@@ -6,6 +6,7 @@ extends Node2D
 const WALK_SPEED := 26.0       # 3.2 m/s (8 px = 1 m) — tempolu yürüyüş, GTA'daki gibi
 const RUN_SPEED := 64.0        # Shift: 8 m/s
 const SCOOTER_SPEED := 72.0    # 9 m/s
+const MOUSE_BUTTONS: bool = true   # v112: sol/sağ tık oyunda iş yapar (_mouse_button); false → yalnız klavye
 const NEAR_DIST := 110.0
 const FEET := [Vector2(-3, -3), Vector2(3, -3), Vector2(-3, 3), Vector2(3, 3)]   # gövde kutusu (≈0.75 m)
 
@@ -312,11 +313,41 @@ func _unhandled_input(event: InputEvent) -> void:
 			w3d.zoom(-0.8)
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			w3d.zoom(0.8)
+		elif mb.button_index == MOUSE_BUTTON_LEFT or mb.button_index == MOUSE_BUTTON_RIGHT:
+			_mouse_button(mb.button_index == MOUSE_BUTTON_LEFT)
 		return
 	var ev = event as InputEventKey
 	if ev == null or not ev.pressed or ev.echo:
 		return
-	var k: int = ev.keycode
+	_on_key(ev.keycode)
+
+
+# v112: fare tuşları. Yürürken sol tık = E (etkileşim/konuş/topla/bin), sağ tık = Q (sözlü uyarı).
+# Araçta sol = korna, sağ = araç kamerası; toplu taşımada sol = E (in / durak isteği), sağ = V (iç/dış kamera);
+# scooterda sağ = V (1./3. kişi). Panel açıkken: konuşmada sol tık ilerletir, sağ tık paneli/haritayı/telefonu kapatır.
+func _mouse_button(left: bool) -> void:
+	if not MOUSE_BUTTONS or title.active:
+		return
+	if dialogue.active:
+		if left:
+			dialogue.handle_key(KEY_E)
+		return
+	if pazar.active or stall.active or menu.active or phone.active or map_open:
+		if not left:
+			_on_key(KEY_ESCAPE)
+		return
+	if car.driving:
+		_on_key(KEY_H if left else KEY_V)
+	elif tram.riding or vapur.riding or dolmus.riding or otobus.riding or metrobus.riding or taksi.riding:
+		_on_key(KEY_E if left else KEY_V)
+	elif on_scooter:
+		if not left:
+			_on_key(KEY_V)
+	else:
+		_on_key(KEY_E if left else KEY_Q)
+
+
+func _on_key(k: int) -> void:
 	# Açık bir panel varsa girdi ona gider (öncelik sırası önemli).
 	if title.active:
 		title.handle_key(k)
@@ -385,6 +416,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_on_toast(w3d.metrobus_ici.toggle_cam())   # v106: metrobüste içeriden / dışarıdan
 			elif taksi.riding and w3d.taksi_ici != null and w3d.taksi_ici.ENABLED:
 				_on_toast(w3d.taksi_ici.toggle_cam())      # v108: takside arka koltuk / dışarıdan
+			elif not (tram.riding or vapur.riding or dolmus.riding or otobus.riding or metrobus.riding or taksi.riding) and w3d != null and w3d.bakis != null and w3d.bakis.ENABLED:
+				_on_toast(w3d.bakis.toggle_fp())          # v112: yürürken / scooterda 1. kişi ↔ 3. kişi
 		KEY_G:
 			if car.driving and siren.ENABLED:
 				_on_toast(siren.toggle())
