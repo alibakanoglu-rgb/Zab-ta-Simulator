@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v79 — 01.12.2026 (test bekliyor)
+- **Sokakta taksiye el kaldır (U5b):** caddenin kenarında dururken sana doğru gelen trafikteki sarı taksi 60 m içindeyse ekranda "Taksi geliyor — E: el kaldır" yazar. **E** → "Taksiii!": taksi yavaşlayarak yanına gelip durur.
+- Durunca şoför camı indirir: **"Nereye abi?"** — haritadaki işaretin (varsa), Ev ve şehrin bilinen yerleri (Eminönü, Karaköy, Kabataş, Beşiktaş, Kadıköy, Üsküdar iskeleleri). Seçince telefondaki BiTaksim'in pazarlık menüsü (taksimetre / pazarlık / "kısa yoldan gidelim") ve taksi içi yolculuk ekranı aynen gelir.
+- Çok kısa mesafede şoför söylenir; menüyü kapatırsan taksi 40 sn bekler (E ile menüyü tekrar aç), sonra korna seslerine dayanamayıp gider. Varışta taksi görünür şekilde uzaklaşır.
+- **Kapatma:** `world/taksi_el.gd` → `const ENABLED: bool = true` → `false` (yalnız telefondan BiTaksim kalır).
+- Riskler: düşük-orta. Godot'ta denenmedi. Taksi kaldırıma yanaşmaz, şeritte durur (arkasındaki araçlar bekler — gerçekçi). Durakta otobüs bekleme menüsü varsa E önce onu açar.
+
 ## v78 — 01.12.2026 (test bekliyor)
 - **Haliç vapuru (U3j):** Galata Köprüsü'nün batısındaki Haliç artık tek parça su: Unkapanı hizasında Haliç'i bölen, üstünde bina olan garip kara dili kaldırıldı. Haliç'te dört bacaklı zikzak hat: **Yemiş → Kasımpaşa → Balat → Hasköy → Ayvansaray**. Her bacakta bir vapur gidip geliyor; iskelede **E** ile sefer seç, aynı turnike/bilet (30 ₺), güverte, çay-simit, salon — hepsi Boğaz vapuru gibi.
 - **Küçük Haliç iskeleleri:** büyük saat kuleli Boğaz iskelesi yerine kazıklar üstünde suya taşan tek katlı ahşap köşk (krem tahta, yeşil pervaz, kiremit çatı), suya bakan sundurma ve banklar, korkuluklu iskele köprüsü, lastik usturmaçalı yüzer duba, babalar, can simidi, gece yanan iki duba feneri. Ad tabelası hem karadan hem vapurdan okunur.

@@ -5,6 +5,7 @@ extends Node
 #  - Taksiye yaklaşıp E → pazarlık menüsü: taksimetre, pazarlık, "kısa yol", vazgeç. Fiyat mesafeye göre
 #    (açılış OPEN ₺ + PER_KM ₺/km); şoför mizahı. Yolculuk: kararan ekranda taksi içi, taksimetre sayar, şoför laf
 #    atar; hedefin yanında inersin, saat ilerler.
+#  - v79 U5b: sokaktaki sarı taksilere el kaldırma → world/taksi_el.gd (kendi ENABLED'ı).
 # KAPATMA: ENABLED = false → telefonda T seçeneği çıkmaz, taksi gelmez.
 
 const ENABLED: bool = true
@@ -44,11 +45,35 @@ var _wait_t: float = 0.0
 var _t: float = 0.0
 var _price: int = 0
 var _mins: int = 0
+var el = null                               # v79 U5b: world/taksi_el.gd (sokakta el kaldırma)
 
 
 func setup(m) -> void:
 	main = m
 	taxi_cb = call_taxi
+	el = preload("res://world/taksi_el.gd").new()       # v79 U5b: sokakta el kaldırma (el.ENABLED)
+	add_child(el)
+	el.setup(self)
+
+
+# v79: mesafeye göre [ücret ₺, süre dk]
+func quote(from: Vector2, to: Vector2) -> Array:
+	var km: float = from.distance_to(to) / PX / 1000.0 * 1.35        # sokaklar dolambaçlı
+	return [OPEN + int(round(km * PER_KM)), maxi(4, int(round(km / 22.0 * 60.0)) + 3)]
+
+
+# v79 U5b: sokakta durdurulan taksi (taksi_el.gd) hedefi seçince aynı pazarlık menüsü. false = BiTaksim meşgul.
+func street_offer(to: Vector2, nm: String) -> bool:
+	if not ENABLED or state != 0:
+		return false
+	_make_node()
+	dest = to
+	dest_name = nm
+	var q: Array = quote(main.player.position, to)
+	_price = int(q[0])
+	_mins = int(q[1])
+	_offer_menu()
+	return true
 
 
 func _make_node() -> void:
@@ -144,9 +169,9 @@ func call_taxi() -> void:
 	_v = 11.0
 	dest = main.phone.waypoint
 	dest_name = String(main.phone.waypoint_name)
-	var km: float = me.distance_to(dest) / PX / 1000.0 * 1.35        # sokaklar dolambaçlı
-	_price = OPEN + int(round(km * PER_KM))
-	_mins = maxi(4, int(round(km / 22.0 * 60.0)) + 3)
+	var qt: Array = quote(me, dest)
+	_price = int(qt[0])
+	_mins = int(qt[1])
 	state = 1
 	_wait_t = 0.0
 	_node.visible = true
@@ -208,8 +233,15 @@ func _near() -> bool:
 
 
 func key_e() -> bool:
+	if ENABLED and main != null and state == 0 and el != null:
+		return el.key_e()
 	if not ENABLED or main == null or not _near():
 		return false
+	_offer_menu()
+	return true
+
+
+func _offer_menu() -> void:
 	var meter: int = _price
 	var offer: int = int(round(float(meter) * 0.7 / 5.0)) * 5
 	main.menu.open("BiTaksim — %s (tahmini %d ₺, ~%d dk)" % [dest_name, meter, _mins], [
@@ -218,7 +250,6 @@ func key_e() -> bool:
 		{"t": "\"Kısa yoldan gidelim, navigasyon bende\"", "cb": _go.bind(2)},
 		{"t": "Vazgeç (şoför bir şey demeyecek ama yüzü diyecek)", "cb": _cancel},
 	])
-	return true
 
 
 func _cancel() -> void:
@@ -305,6 +336,8 @@ func _arrive(price: int, mins: int, pre: String) -> void:
 			if fw > run:
 				run = fw
 				_d = dv
+		if _node != null:
+			_node.visible = true                    # v79: sokaktan binilen taksi de varışta görünüp uzaklaşsın
 		_drive_off()
 	else:
 		state = 0
@@ -313,6 +346,8 @@ func _arrive(price: int, mins: int, pre: String) -> void:
 
 
 func hud_prompt() -> Dictionary:
+	if ENABLED and main != null and state == 0 and el != null:
+		return el.hud_prompt()
 	if not ENABLED or main == null or state == 0:
 		return {}
 	if state == 1:
