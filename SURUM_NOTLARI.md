@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v90 — 01.12.2026 (test bekliyor)
+- **Cadde duraklarında artık insanlar bekliyor (U4c):** gündüz her camlı cadde durağında 1-3 kişi bekler; sabah ve akşam iş saatinde kalabalık artar, gece durak boşalır.
+- **Bekleyenler gerçek otobüse biner:** trafikteki otobüs durağa yanaşıp kapılarını açınca bekleyenler ön kapıya yürüyüp biner; en uzaktaki yolcu yetişene kadar otobüs birkaç saniye fazladan bekler (arkadaki trafik de bekler).
+- **İki durak sistemi birleşti:** cadde durağının 25 m yakınındaki eski sokak duraklarına artık "hayalet" otobüs gelmiyor; oradaki bekleyenler de hattın gerçek otobüsüne biner. Ara sokak duraklarına eski otobüs eskisi gibi gelir.
+- Yakındaysan ya da otobüsteysen ara sıra biniş anı ("Duraktan 3 kişi bindi; kart okuyucu 'Tekrar okutunuz' dedi...").
+- **Kapatma:** `world/durak_binis.gd` `const ENABLED: bool = true` → `false`.
+- Riskler: orta-düşük. Yolcu kapıya yürürken bir an yola iner; otobüs kalkarken geç kalan biri kapı noktasında kaybolabilir. Cadde durağıyla sokak durağı çok yakınsa ikisinin bekleyenleri aynı otobüse yürür.
+
 ## v89 — 01.12.2026 (test bekliyor)
 - **Cadde otobüsleri artık dolu ve kapılı (U4c-e):** yakındaki otobüslerin camlarında pencere kenarında oturanlar (bazısı telefonda), orta kapı önünde boruya tutunan ayaktakiler, ön camda şoför; gece tavan lambası yanar.
 - **Durakta kapılar açılır:** otobüs durağa yanaşınca durağa bakan yandaki ön ve orta kapının kanatları önce dışa çıkar, sonra yana kayar; boşlukta sarı direk, basamak, ön kapıda kart okuyucu ve kapıdaki yolcu görünür. Kalkmadan önce kapanır.

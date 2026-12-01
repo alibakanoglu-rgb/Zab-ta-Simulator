@@ -158,6 +158,8 @@ func _try_spawn() -> void:
 	var best: int = -1
 	var best_score: float = -1.0
 	for i in FLIFE.stops.size():
+		if FLIFE.v67_of.has(i):
+			continue                                    # v90: cadde durağına bağlı; gerçek otobüs gelir (durak_binis.gd)
 		var st: Array = FLIFE.stops[i]
 		var sp: Vector2 = st[0]
 		var dist: float = sp.distance_to(me) / PX

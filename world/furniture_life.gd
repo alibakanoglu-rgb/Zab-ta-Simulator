@@ -33,6 +33,8 @@ static var animals: Array = []              # [p: Vector2, kopek: bool]
 static var stops: Array = []                # [p: Vector2, out: Vector2 (yola doğru birim), along: Vector2]
 static var containers: Array = []           # v44 H5c: [p: Vector2 (merkez), out: Vector2, along: Vector2] (world/cop_denetimi.gd okur)
 static var seen: Dictionary = {}            # Vector3i(tx, ty, s) → true (parça yeniden kurulunca çift kayıt olmasın)
+static var v67_of: Dictionary = {}          # v90: durak indeksi → cadde durağı (world/durak_binis.gd yazar; v44 otobüsü bunlara gelmez)
+static var gen: int = 0                     # v90: reset sayacı (durak listesi yenilendi mi)
 static var dirty: bool = false              # bölge değişti: Game'deki eski kapsüller ve bekleyenler silinsin
 
 var main
@@ -47,6 +49,8 @@ static func reset() -> void:
 	pending = []
 	animals = []
 	stops = []
+	v67_of = {}
+	gen += 1
 	containers = []
 	seen = {}
 	dirty = true
