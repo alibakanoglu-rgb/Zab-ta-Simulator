@@ -7,6 +7,7 @@ extends Node3D
 # KAPATMA: ENABLED = false → v38 ışığı (Filmic, sabit glow, lamba ışığı yok).
 
 const ENABLED: bool = true
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const T_STREET: int = 1
 const T_ROAD: int = 5
 const NB: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
@@ -142,10 +143,12 @@ func _update_lamps() -> void:
 						p.z = float(ty) * 6.0 + 1.9
 					3:
 						p.z = float(ty) * 6.0 + 4.1
+				p.y += TR.at(p.x, p.z)                  # v56: lamba ışığı yokuşta direğin başında
 				found.append([cp.distance_squared_to(p), p])
 	if MED_LIGHTS:
 		for mp in preload("res://world3d/medians3d.gd").lamps:
 			var mv: Vector3 = mp
+			mv.y += TR.at(mv.x, mv.z)
 			var md: float = cp.distance_squared_to(mv)
 			if md < 3600.0:
 				found.append([md, mv])          # v46 H8b: refüj direkleri de ışık havuzu verir (60 m içi)

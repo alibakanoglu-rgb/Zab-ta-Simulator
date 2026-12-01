@@ -5,6 +5,7 @@ extends Node3D
 
 const TL = preload("res://world/traffic_lights.gd")
 const PX_PER_M: float = 8.0
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const LAMP_COLS: Array = [Color(0.2, 1.0, 0.35), Color(1.0, 0.75, 0.1), Color(1.0, 0.15, 0.1)]   # yeşil, sarı, kırmızı
 
 var main
@@ -60,7 +61,7 @@ func _rebuild() -> void:
 		for q in j["poles"]:
 			var qp: Vector2 = q
 			var root: Node3D = Node3D.new()
-			root.position = Vector3(qp.x / PX_PER_M, 0.0, qp.y / PX_PER_M)
+			root.position = Vector3(qp.x / PX_PER_M, TR.at(qp.x / PX_PER_M, qp.y / PX_PER_M), qp.y / PX_PER_M)   # v56 yokuş
 			add_child(root)
 			_poles.append(root)
 			_mi(root, Vector3(0.16, 3.6, 0.16), Vector3(0.0, 1.8, 0.0), _pole_mat)

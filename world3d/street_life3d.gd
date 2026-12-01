@@ -6,6 +6,7 @@ extends Node3D
 const SL = preload("res://world/street_life.gd")
 const PeopleMesh = preload("res://world3d/people_mesh.gd")
 const PX_PER_M: float = 8.0
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const CULL_M: float = 150.0
 const CHILD_SCALE: float = 0.72
 
@@ -195,6 +196,7 @@ func _process(_d: float) -> void:
 		var walking: bool = v.length() > 0.1
 		var sc: float = CHILD_SCALE if bool(k.get("child", false)) else 1.0
 		var b: Basis = Basis(Vector3.UP, atan2(-face.x, -face.y)).scaled(Vector3(sc, sc, sc))
+		w.y = TR.at(w.x, w.z)                                  # v56: yokuşta zemine otur
 		var t: Transform3D = Transform3D(b, w)
 		mm_on.set_instance_transform(i, t)
 		var cd: Color = mm_on.get_instance_custom_data(i)

@@ -11,6 +11,7 @@ const BLOCK: bool = true                             # v26: tezgâhlar katı (oy
 const PM = preload("res://world3d/props_mesh.gd")
 const PT = preload("res://world3d/people_types.gd")
 const PX_PER_M: float = 8.0
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const TILE_PX: float = 48.0
 const TILE_M: float = 6.0
 const MAX_TILES: int = 10
@@ -151,7 +152,7 @@ func _activate(vi: int) -> void:
 	mm.instance_count = st.size()
 	for i in st.size():
 		var s: Array = st[i]
-		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, float(s[1])), s[0]))
+		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, float(s[1])), _lift(s[0])))   # v56 yokuş
 		var tc: Color = s[2]
 		mm.set_instance_custom_data(i, Color(tc.r, tc.g, tc.b, 1.0))
 	var cr: Array = lay["crates"]
@@ -159,7 +160,7 @@ func _activate(vi: int) -> void:
 	mm2.instance_count = cr.size()
 	for j in cr.size():
 		var q: Array = cr[j]
-		mm2.set_instance_transform(j, Transform3D(Basis(Vector3.UP, float(q[1])), q[0]))
+		mm2.set_instance_transform(j, Transform3D(Basis(Vector3.UP, float(q[1])), _lift(q[0])))
 		mm2.set_instance_custom_data(j, Color(0.62, 0.45, 0.25, 1.0))
 	var counts: Dictionary = {}
 	for v in _ppl:
@@ -250,10 +251,15 @@ func _update_people() -> void:
 		var sc: float = PT.scale_of(pv)
 		if sc != 1.0:
 			b = b.scaled(Vector3(sc, sc, sc))
-		mm.set_instance_transform(slot, Transform3D(b, pos))
+		mm.set_instance_transform(slot, Transform3D(b, _lift(pos)))
 		var a: float = float(sd % 100) / 200.0 + (0.5 if walking else 0.0)
 		var th: int = (sd / 60) % 20
 		if (pv == 2 or pv == 3) and sd % 5 != 0:
 			th = 12 + th % 4                                 # teyze/amca: gri saç
 		mm.set_instance_custom_data(slot, Color(float(sd % 10) / 255.0, float((sd / 10) % 6) / 255.0,
 			float(th) / 255.0, a))
+
+
+# v56: tezgâh, kasa ve pazarcı yokuşta zemine otursun.
+static func _lift(v: Vector3) -> Vector3:
+	return Vector3(v.x, v.y + TR.at(v.x, v.z), v.z)

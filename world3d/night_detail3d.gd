@@ -9,6 +9,7 @@ extends Node3D
 
 const ENABLED: bool = true
 const POOLS: int = 24
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const FLOOD: Color = Color(1.0, 0.8, 0.5)
 
 var w                                       # world3d.gd
@@ -97,7 +98,7 @@ func _update_pools(show: bool) -> void:
 			continue                                  # ayaklı tabela: önünde vitrin yok
 		var yaw: float = root.rotation.y
 		var out: Vector3 = Vector3(sin(yaw), 0.0, cos(yaw))
-		var base: Vector3 = Vector3(root.position.x, 0.17, root.position.z) - out * 0.1
+		var base: Vector3 = Vector3(root.position.x, 0.17 + TR.at(root.position.x, root.position.z), root.position.z) - out * 0.1   # v56
 		var b: Basis = Basis(Vector3.UP, yaw)
 		_mm.set_instance_transform(n, Transform3D(b, base))
 		var lab: Label3D = slot[2]

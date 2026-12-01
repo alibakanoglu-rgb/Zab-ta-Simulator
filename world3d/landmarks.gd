@@ -5,6 +5,7 @@ extends Node3D
 const STONE: Color = Color(0.86, 0.82, 0.74)
 const LEAD: Color = Color(0.52, 0.58, 0.63)      # kurşun kubbe rengi
 const LD = preload("res://world3d/landmark_detail3d.gd")   # v47 H9 ayrıntılı simge yapılar (LD.ENABLED)
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 var hands: Array = []                              # v47: saat kulesi akrep/yelkovan [[akrep, yelkovan], ...]
 var _clock_min: int = -1
 
@@ -19,6 +20,7 @@ func rebuild() -> void:
 		var tier: int = int(v["t"])
 		var pv: Vector2 = Game.venue_pos(v)
 		var p: Vector3 = Vector3(pv.x / 8.0, 0.0, pv.y / 8.0)
+		p.y = TR.at(p.x, p.z)                                   # v56: tepe üstündeki terasına otur
 		if LD.ENABLED and (n.contains("Camii") or n.begins_with("Ayasofya")):
 			LD.mosque(self, p, 1.0 if tier == 1 else 0.55, Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE, tier, n)
 		elif LD.ENABLED and n == "Kız Kulesi":

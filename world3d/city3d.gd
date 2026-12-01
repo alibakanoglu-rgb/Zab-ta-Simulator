@@ -65,6 +65,7 @@ const SG = preload("res://world3d/street_ground3d.gd")    # v34 sokak zemini (SG
 var _sg = null
 const BR = preload("res://world3d/bridge_life3d.gd")      # v52 köprü hayatı: iki katlı Galata, oltacılar (BR.ENABLED)
 var _br = null
+const TR = preload("res://world3d/terrain3d.gd")          # v56 H6b tepeler ve merdivenli sokaklar (TR.ENABLED)
 
 
 func _init() -> void:
@@ -99,6 +100,8 @@ func rebuild() -> void:
 	_data = img.get_data()
 	_w = img.get_width()
 	_h = img.get_height()
+	TR.load_region()                                          # v56: bölgenin tepe haritası (yoksa düz)
+	TR.apply(material, _w, _h)
 	_bld.reset(_w, _h)
 	preload("res://world/furniture_life.gd").reset()          # v42: eşya kayıtları yeni bölge için sıfırlanır
 	if _wt != null:
@@ -166,6 +169,11 @@ func height_at(x: int, y: int) -> float:
 # Dünya pikselinden (2D mantık koordinatı) bina yüksekliği: kamera çarpışması için.
 func height_at_px(p: Vector2) -> float:
 	return height_at(int(floor(p.x / 48.0)), int(floor(p.y / 48.0)))
+
+
+# v56: binanın çatısının dünyadaki yüksekliği (zemin + bina). Kamera çarpışması bunu kullanır.
+func top_at_px(p: Vector2) -> float:
+	return height_at_px(p) + TR.at_px(p)
 
 
 func _process(_d: float) -> void:
@@ -418,6 +426,10 @@ func _build_chunk(k: Vector2i) -> void:
 							_sf.strip(st, sd, tx, ty, t, s, sty)
 						if (tx * 7 + ty * 3) % 4 == 0:
 							_lamp(st, sx0, sz0, sx1, sz1, s)
+			if t == STREET and TR.ENABLED:
+				var sax: int = TR.stair_axis(tx, ty)
+				if sax > 0:
+					TR.stairs(self, sd, tx, ty, sax)           # v56 merdivenli yokuş sokağı
 			if (t == STREET or t == ROAD) and SG.ENABLED:
 				_sg.tile(sd, tx, ty, t)
 			if t == ROAD:
@@ -493,6 +505,8 @@ func _build_chunk(k: Vector2i) -> void:
 		_br.flush(mi2)                            # v52 köprü lokanta tabelaları
 	if Bld.ENABLED:
 		_bld.flush_ads(mi2)                       # v35 kalkan duvarı reklam yazıları
+	TR.cull(mi2)                                  # v56: tepe yüksekliği sınır kutusunda yok
+	TR.lift_children(mi2)                         # v56: yazılar yokuşta zemine otursun
 	if sdet != null:
 		var arr: Array = sdet.commit_to_arrays()
 		var verts = arr[Mesh.ARRAY_VERTEX]
@@ -506,4 +520,5 @@ func _build_chunk(k: Vector2i) -> void:
 		dm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		dm.visibility_range_end = LOD_DETAIL_M
 		dm.visibility_range_end_margin = 20.0
+		TR.cull(dm)
 		mi2.add_child(dm)                         # parça silinince birlikte gider

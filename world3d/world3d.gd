@@ -9,6 +9,7 @@ const PeopleMesh = preload("res://world3d/people_mesh.gd")
 const PT = preload("res://world3d/people_types.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const PM = preload("res://world3d/props_mesh.gd")
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler (TR.ENABLED)
 const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur"]
 const PX_PER_M: float = 8.0
 const WATER_Y: float = -0.7
@@ -74,7 +75,9 @@ var _clock: float = 0.0
 
 
 static func p3(p: Vector2, y: float) -> Vector3:
-	return Vector3(p.x / PX_PER_M, y, p.y / PX_PER_M)
+	var x: float = p.x / PX_PER_M
+	var z: float = p.y / PX_PER_M
+	return Vector3(x, y + TR.at(x, z), z)                 # v56: yokuşta zemine otur
 
 
 # Yön vektöründen (2D piksel uzayı) 3D dönüş açısı: model -Z yönüne bakar.
@@ -560,6 +563,7 @@ func _update_car() -> void:
 	var cp: Vector2 = main.car.position
 	car_root.position = p3(cp, 0.0)
 	car_root.rotation.y = -float(main.car.rotation)
+	car_root.rotation.x = TR.pitch(car_root.position, car_root.rotation.y, 1.9)   # v56: yokuşta burun kalkar
 	var blink: bool = int(_clock * 4.0) % 2 == 0
 	var lm: StandardMaterial3D = car_light.material_override
 	var lc: Color = Color(1.0, 0.5, 0.1) if blink else Color(0.15, 0.35, 1.0)    # turuncu-mavi tepe lambası
@@ -592,7 +596,7 @@ func _update_camera(delta: float) -> void:
 	for i in range(1, 11):
 		var f: float = float(i) / 10.0
 		var q: Vector3 = target + dir * dist * f
-		var hq: float = city.height_at_px(Vector2(q.x * PX_PER_M, q.z * PX_PER_M))
+		var hq: float = city.top_at_px(Vector2(q.x * PX_PER_M, q.z * PX_PER_M))   # v56: tepe + bina
 		if hq > q.y - 0.3:
 			use = maxf(1.2, dist * f - 0.8)
 			break
@@ -735,7 +739,7 @@ func _update_vehicles() -> void:
 			if w.distance_to(me) > CULL_M * 1.5:
 				mm2.set_instance_transform(n, _hidden())
 				continue
-			mm2.set_instance_transform(n, Transform3D(Basis(Vector3.UP, yaw_of(pose[1])), w))
+			mm2.set_instance_transform(n, Transform3D(TR.tilt(w, yaw_of(pose[1]), 2.0), w))   # v56: yokuşa yatık
 
 
 func _update_items() -> void:

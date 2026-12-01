@@ -16,6 +16,7 @@ const SOLID: bool = true              # v41: refüj oyuncuya engel
 const PX: float = 8.0                 # 8 px = 1 m
 const HALF_W: float = 0.4             # refüj yarı genişliği (m)
 const CURB_H: float = 0.18
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const PIECE_PX: float = 8.0           # 1 m'lik parçalar (bordür boyası 1 m'de bir döner)
 const CELL_M: float = 96.0
 const MAIN_RANGE: float = 520.0
@@ -212,6 +213,7 @@ func _rebuild() -> void:
 		mi.material_override = mat
 		mi.visibility_range_end = MAIN_RANGE
 		mi.visibility_range_end_margin = 30.0
+		TR.cull(mi)                                             # v56: shader yokuşa kaldırır
 		_root.add_child(mi)
 		if bool(pair[2]):
 			var sd: SurfaceTool = pair[1]
@@ -221,6 +223,7 @@ func _rebuild() -> void:
 			dm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			dm.visibility_range_end = DET_RANGE
 			dm.visibility_range_end_margin = 20.0
+			TR.cull(dm)
 			_root.add_child(dm)
 
 

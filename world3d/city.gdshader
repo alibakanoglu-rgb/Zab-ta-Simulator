@@ -10,9 +10,13 @@ uniform sampler2D siva_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D tas_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D asfalt_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D grafiti_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D arazi_tex : filter_linear, repeat_disable;   // v56 H6b tepe yükseklikleri (terrain3d.gd)
+uniform float arazi_on = 0.0;
+uniform vec2 arazi_boyut = vec2(1.0, 1.0);
 uniform float kepenk = 0.0;              // v32: 1 ise gece dükkânların çoğu kepenk indirir (facade_life3d.gd)
 varying vec3 wpos;
 varying vec3 wnrm;
+varying float arazi_y;
 
 float rnd(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -21,6 +25,13 @@ float rnd(vec2 p) {
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
+	// v56: köşe, karo merkezlerinden çift doğrusal süzülen tepe yüksekliği kadar kalkar.
+	// wpos düz zemine göre kalır: pencere katları ve dükkân bandı yokuşta da sokak seviyesinden sayılır.
+	arazi_y = 0.0;
+	if (arazi_on > 0.5) {
+		arazi_y = textureLod(arazi_tex, wpos.xz / arazi_boyut, 0.0).r;
+		VERTEX.y += arazi_y;
+	}
 }
 
 // pencere maskesi: 0 dışarı, 1 pervaz, 2 cam. b = (x0, x1, y0, y1) birim hücre içinde
@@ -73,7 +84,7 @@ void fragment() {
 	}
 	// LOD: 280 m ötesinde pencere/vitrin deseni yok (uzakta titreşim yapar, boşuna hesaplanır);
 	// gece uzak duvarlar ortalama pencere ışığıyla hafif parlar.
-	float cam_d = length(wpos - CAMERA_POSITION_WORLD);
+	float cam_d = length(wpos + vec3(0.0, arazi_y, 0.0) - CAMERA_POSITION_WORLD);
 	bool near_detail = cam_d < 280.0;
 	if (wall && !near_detail) {
 		c = mix(c, vec3(0.30, 0.40, 0.50), kind == 4 ? 0.5 : 0.18);

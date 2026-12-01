@@ -12,6 +12,7 @@ const ENABLED: bool = true
 const LINE_NAME: String = "T1 Tramvay"
 const PATH_ID: String = "ray1"
 const DWELL: float = 7.0
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const APPROACH_PX: float = 900.0            # bekleme başlayınca tramvay bu kadar geriden gelir (~15 sn)
 const MAX_PROJ_PX: float = 3400.0           # durak mekânı raya en fazla bu kadar uzak (harita taslak: bazı duraklar raydan uzak)
 const NEAR_PX: float = 110.0                # peronda sayılma (E ile bekle-bin)
@@ -338,7 +339,10 @@ func _build_platforms() -> void:
 		var z3: Vector3 = Vector3(dir.x, 0.0, dir.y).normalized()
 		var x3: Vector3 = Vector3.UP.cross(z3).normalized()
 		var node: MeshInstance3D = MeshInstance3D.new()
-		node.transform = Transform3D(Basis(x3, Vector3.UP, z3), Vector3(pos.x / 8.0, 0.0, pos.y / 8.0))
+		# v56: peron yokuşta zemine oturur ve ray boyunca eğime yatar
+		var c3: Vector3 = Vector3(pos.x / 8.0, TR.at(pos.x / 8.0, pos.y / 8.0), pos.y / 8.0)
+		var slope: float = atan2(TR.at(c3.x + z3.x * 11.0, c3.z + z3.z * 11.0) - TR.at(c3.x - z3.x * 11.0, c3.z - z3.z * 11.0), 22.0)
+		node.transform = Transform3D(Basis(x3, Vector3.UP, z3).rotated(x3, -slope), c3)
 		var st: SurfaceTool = SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for sg in [-1.0, 1.0]:

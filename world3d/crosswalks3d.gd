@@ -4,6 +4,7 @@ extends Node3D
 
 const CW = preload("res://world/crosswalks.gd")
 const PX_PER_M: float = 8.0
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const STRIPE_LEN: float = 3.0        # araç yönünde şerit boyu (m)
 const STRIPE_W: float = 0.5
 const GAP: float = 1.0
@@ -33,8 +34,9 @@ static func _flat(st: SurfaceTool, c: Vector3, along: Vector3, across: Vector3) 
 	var n: Vector3 = Vector3.UP
 	# saat yönü fark etmesin diye iki yüz
 	for v in [a, b, d, a, d, e, a, d, b, a, e, d]:
+		var q: Vector3 = v
 		st.set_normal(n)
-		st.add_vertex(v)
+		st.add_vertex(Vector3(q.x, q.y + TR.at(q.x, q.z), q.z))   # v56: zebra yokuşu izler
 
 
 func _rebuild() -> void:

@@ -8,6 +8,7 @@ extends Node3D
 
 const ENABLED: bool = true
 const PX_PER_M: float = 8.0
+const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const PT = preload("res://world3d/people_types.gd")
 const CULL_M: float = 170.0
 const UMB_COLS: Array = [Color(0.08, 0.08, 0.1), Color(0.12, 0.16, 0.35), Color(0.6, 0.12, 0.12),
@@ -150,4 +151,4 @@ func _update_umbrellas(raining: bool) -> void:
 
 
 static func _p3(p: Vector2) -> Vector3:
-	return Vector3(p.x / PX_PER_M, 0.0, p.y / PX_PER_M)
+	return Vector3(p.x / PX_PER_M, TR.at(p.x / PX_PER_M, p.y / PX_PER_M), p.y / PX_PER_M)   # v56 yokuş

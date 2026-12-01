@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v56 — 01.12.2026 (test bekliyor)
+- **Yokuşlu İstanbul (H6b):** şehir artık dümdüz değil. Beyoğlu sırtı (İstiklal, Taksim), Cihangir'in Kabataş'a inen dik yamaçları, Galata yokuşu, tarihi yarımadanın tepeleri (Süleymaniye, Beyazıt, Edirnekapı, Çapa), Üsküdar ve Moda sırtları 10-40 m yükseliyor; kıyılar, rıhtımlar, köprüler ve iskeleler deniz seviyesinde kalıyor.
+- Sokaklar, kaldırımlar, binalar, lambalar, refüjler, zebra çizgileri, trafik ışıkları, dükkân tabelaları, pazar tezgâhları, yayalar, araçlar ve sen eğime oturuyorsun. **Arabalar yokuşta burnunu kaldırıyor**, tramvay peronları ray boyunca eğime yatıyor.
+- **Merdivenli sokaklar:** dik yaya sokaklarında (araç yoluna değmeyen) taş basamaklar ve iki yanda demir korkuluk — Cihangir, Galata, Balat havası. Basamaklar uzaktan (150 m+) çizilmez.
+- Camiler, kule ve saraylar tepede düz bir terasa oturuyor; binaların zemin kat dükkânları ve pencere sıraları yokuşta da sokak seviyesinden başlıyor. Gece lamba ışık havuzları direğin başında.
+- Yalnız görüntü: 2D oyun mantığı (yürüme, çarpışma, trafik) değişmedi. Bodrum, Antalya ve Adana şimdilik düz.
+- **Kapatma:** `world3d/terrain3d.gd` → `const ENABLED: bool = true` → `false` (her şey eski düz zemine döner). Yalnız basamaklar için `const STAIRS`.
+- Riskler: **yüksek** (her 3D katmana dokunuyor, Godot'ta denenmedi). Bakılacaklar: zeminin içine gömülen/havada kalan nesne var mı (özellikle simge yapıların kenarı, peron uçları), uzaktaki parçalar kameraya göre kayboluyor mu, bölge değişince (İstanbul ↔ Bodrum) zemin düzeliyor mu. Yükseklik haritası `python3 tools/arazi_uret.py` ile yeniden üretilir (deterministik).
+
 ## v55 — 01.12.2026 (test bekliyor)
 - **Binilebilir T1 tramvayı (U1):** T1 duraklarında rayın iki yanında **peron** var: sarı kabartmalı şerit, cam saçak, rüzgârlık, bank, "T1 · Eminönü" tabelası, **İstanbulkard turnikeleri** ve kart dolum makinesi.
 - Perona gelince HUD'da "T1 peronu" yazar: **E** → kart basılır (27 ₺), tramvay ~15 sn içinde gelip durur ve binersin. Durak mekânında E menüsünün başında da "T1 tramvayını bekle ve bin" var (peron uzaksa yönünü ve mesafesini söyler).

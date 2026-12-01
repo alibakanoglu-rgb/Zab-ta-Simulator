@@ -1,0 +1,152 @@
+# v56 H6b arazi: bölge yükseklik haritası üretir (deterministik).
+# Kullanım (proje kökünden): python3 tools/arazi_uret.py [bölge]   (varsayılan: istanbul)
+# Çıktı: <bölge dizini>/height.png  — RGB8, 1 piksel = 1 karo (6 m), karo merkezindeki yükseklik:
+#   R*256 + G = santimetre (0-655 m),  B = merdiven: 0 yok, 1 x ekseni boyunca, 2 z (y) ekseni boyunca.
+# Kurallar: su, iskele, köprü, kum ve suya 3 karo yakın kıyı bandı 0 m (rıhtımlar düz kalsın);
+# eğim en fazla MAX_GRADE (araba ve yaya için okunur yokuş); simge yapıların çevresi düzlenir (teras).
+import json, sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+REGION = sys.argv[1] if len(sys.argv) > 1 else 'istanbul'
+REGS = json.load(open('data/regions.json'))
+RDIR = REGS[REGION]['dir'].replace('res://', '')
+MAX_GRADE = 0.11            # 11 % (karo başına 0.66 m)
+STAIR_GRADE = 0.085         # yaya sokağında bu eğimin üstü merdivenli sokak olur
+TILE = 6.0
+
+a = np.array(Image.open(RDIR + '/tiles.png').convert('RGB'))
+T = a[:, :, 0].astype(np.int32)
+H, W = T.shape
+WATER, STREET, PLAZA, BUILD, PARK, ROAD, RAIL, BRIDGE, QUAY, LOCKED, STAND, LANDMARK, PITCH, SAND = range(14)
+
+# 1) tepe kontrol noktaları: (x, y karo, tepe m, yarıçap karo). Semt tablosunun dikdörtgenlerinden.
+HILLS = {
+	'istanbul': [
+		# Beyoğlu sırtı: İstiklal ve Taksim sırtta, Cihangir Kabataş'a dik iner, Galata yamacı Karaköy'e
+		(765, 245, 40, 70), (845, 128, 44, 80), (900, 228, 34, 45), (795, 183, 30, 45),
+		(700, 225, 14, 40), (745, 318, 20, 30), (1050, 150, 20, 60),
+		# tarihi yarımada: yedi tepe
+		(500, 372, 36, 45), (495, 462, 38, 50), (722, 537, 30, 45), (362, 488, 16, 45),
+		(272, 460, 34, 50), (270, 350, 46, 55), (372, 338, 24, 35), (540, 540, 10, 40),
+		(265, 548, 14, 40), (655, 435, 6, 30), (725, 470, 12, 30), (185, 340, 32, 60),
+		# Anadolu yakası
+		(1225, 242, 32, 60), (1150, 300, 12, 30), (1157, 392, 10, 45), (1240, 327, 18, 40),
+		(1285, 472, 14, 50), (1177, 485, 20, 35), (1212, 602, 6, 35),
+	],
+}
+BASE = {'istanbul': 22.0}.get(REGION, 12.0)   # kontrol noktası olmayan kara (dış mahalleler)
+
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+num = np.full((H, W), BASE * 0.15, np.float32)
+den = np.full((H, W), 0.15, np.float32)
+for (hx, hy, hp, hr) in HILLS.get(REGION, []):
+	w = np.exp(-((xx - hx) ** 2 + (yy - hy) ** 2) / (2.0 * hr * hr)).astype(np.float32)
+	num += w * hp
+	den += w
+h = num / den
+# alçak frekanslı tepecik gürültüsü (±4 m), deterministik
+rng = np.random.default_rng(56)
+noise = ndimage.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 22.0)
+noise = noise / (np.abs(noise).max() + 1e-6) * 4.0
+h = np.maximum(h + noise, 0.0)
+# kıyıdan içeri yavaş yükselsin: suya uzaklıkla (karo) yumuşak çarpan
+dist = ndimage.distance_transform_edt(T != WATER).astype(np.float32)
+f = np.clip((dist - 3.0) / 55.0, 0.0, 1.0)
+h = h * (f * f * (3.0 - 2.0 * f))
+
+# 2) sabit sıfırlar: su, iskele, köprü, kum + suya 3 karo yakın kıyı bandı
+water = T == WATER
+pin0 = water | (T == QUAY) | (T == BRIDGE) | (T == SAND)
+pin0 |= ndimage.binary_dilation(water, iterations=3)
+# harita kenarı da 0: dışarıdaki sonsuz deniz düzlemiyle arada boşluk kalmasın
+pin0[:4, :] = True
+pin0[-4:, :] = True
+pin0[:, :4] = True
+pin0[:, -4:] = True
+h[pin0] = 0.0
+
+# vapur iskeleleri deniz seviyesinde: çevreleri de 0 (iskele binası kıyıda havada kalmasın)
+yy0, xx0 = np.mgrid[0:H, 0:W]
+for v in json.load(open(RDIR + '/venues.json')):
+	if 'İskele' in v['n']:
+		cx = v['x'] / 100.0 * W
+		cy = v['y'] / 100.0 * H
+		pin0 |= (xx0 - cx) ** 2 + (yy0 - cy) ** 2 <= 7.0 ** 2
+h[pin0] = 0.0
+
+# 3) eğim sınırı: h <= komşu + adım (aşağıdan yukarı, sıfırlardan yayılır)
+step = MAX_GRADE * TILE
+def limit(h):
+	for _ in range(400):
+		m = ndimage.minimum_filter(h, size=3, mode='nearest')
+		nh = np.minimum(h, m + step)
+		nh[pin0] = 0.0
+		if np.abs(nh - h).max() < 1e-3:
+			return nh
+		h = nh
+	return h
+h = limit(h)
+
+# 4) simge yapıların çevresi düz teras (yumuşak geçiş)
+venues = json.load(open(RDIR + '/venues.json'))
+KEYS = ('Camii', 'Ayasofya', 'Kulesi', 'Sarayı', 'Garı', 'Kalesi', 'Anıtı', 'Hadrian', 'Yel Değirmen', 'Minare')
+flat_w = np.zeros((H, W), np.float32)
+flat_v = np.zeros((H, W), np.float32)
+for v in venues:
+	n = v['n']
+	if not any(k in n for k in KEYS):
+		continue
+	cx = v['x'] / 100.0 * W
+	cy = v['y'] / 100.0 * H
+	r = 9.0 if int(v['t']) == 1 else 5.0
+	d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+	core = d <= r
+	if not core.any():
+		continue
+	val = float(h[core].mean())
+	wgt = np.clip(1.0 - (d - r) / 7.0, 0.0, 1.0)
+	wgt = wgt * wgt * (3 - 2 * wgt)
+	upd = wgt > flat_w
+	flat_v[upd] = val
+	flat_w[upd] = wgt[upd]
+h = h * (1.0 - flat_w) + flat_v * flat_w
+
+# 5) hafif yumuşatma, sonra kıyı sıfırlarını ve eğim sınırını yeniden uygula
+h = ndimage.gaussian_filter(h, 1.2)
+h[pin0] = 0.0
+h = limit(h)
+
+# 6) merdivenli sokaklar: yaya sokağı (STREET), araç yoluna değmiyor, ekseni boyunca eğim yüksek
+B = np.zeros((H, W), np.uint8)
+road_near = ndimage.binary_dilation((T == ROAD) | (T == RAIL) | (T == BRIDGE), iterations=1)
+st = (T == STREET) & ~road_near
+L = np.roll(T, 1, 1) == STREET
+R = np.roll(T, -1, 1) == STREET
+U = np.roll(T, 1, 0) == STREET
+D = np.roll(T, -1, 0) == STREET
+gx = np.abs(np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * TILE)
+gy = np.abs(np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * TILE)
+along_x = st & L & R & ~U & ~D & (gx > STAIR_GRADE)
+along_y = st & U & D & ~L & ~R & (gy > STAIR_GRADE)
+B[along_x] = 1
+B[along_y] = 2
+# tek karoluk merdiven parçaları anlamsız: en az 2 karo ardışık olsun
+lone_x = along_x & ~np.roll(along_x, 1, 1) & ~np.roll(along_x, -1, 1)
+lone_y = along_y & ~np.roll(along_y, 1, 0) & ~np.roll(along_y, -1, 0)
+B[lone_x | lone_y] = 0
+
+cm = np.clip(np.round(h * 100.0), 0, 65535).astype(np.int32)
+out = np.zeros((H, W, 3), np.uint8)
+out[:, :, 0] = (cm >> 8).astype(np.uint8)
+out[:, :, 1] = (cm & 255).astype(np.uint8)
+out[:, :, 2] = B
+Image.fromarray(out, 'RGB').save(RDIR + '/height.png', optimize=True)
+
+land = ~water
+g = np.maximum(np.abs(np.diff(h, axis=1))[:-1, :], np.abs(np.diff(h, axis=0))[:, :-1]) / TILE
+print('bölge', REGION, 'boyut', W, H)
+print('en yüksek %.1f m, kara ortalaması %.1f m' % (h.max(), h[land].mean()))
+print('en dik eğim %%%.1f (sınır %%%.0f)' % (g.max() * 100, MAX_GRADE * 100))
+print('merdivenli karo', int((B > 0).sum()))
