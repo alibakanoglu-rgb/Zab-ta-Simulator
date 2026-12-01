@@ -164,6 +164,22 @@
    "anahtar": "bolge_adana"
   },
   {
+   "id": "guvercin_10",
+   "ad": "Güvercinlerin Muhtarı",
+   "acik": "Eminönü'de güvercinlere 10 tabak yem at.",
+   "tur": "stat",
+   "anahtar": "guvercin_yem",
+   "hedef": 10
+  },
+  {
+   "id": "guvercin_50",
+   "ad": "Kanatlı Seçmen",
+   "acik": "Güvercinlere 50 tabak yem at. Artık seni tanıyorlar.",
+   "tur": "stat",
+   "anahtar": "guvercin_yem",
+   "hedef": 50
+  },
+  {
    "id": "final",
    "ad": "Ben Demiştim",
    "acik": "Ahmet ile Zeynep'in düğününe katıl.",

@@ -29,6 +29,14 @@ var _smokes: Array = []
 var _boat_c: Vector3 = Vector3.ZERO
 var _t: float = 0.0
 var _chk: float = 0.0
+# v75 U3i: çarşı içi (world3d/carsi_ici3d.gd) bu verilerden kurulur; tekneye E ile sipariş
+var bz_tiles: Dictionary = {}               # Vector2i karo → true (LANDMARK taban)
+var bz_y0: float = 0.0
+var bz_gate_t: Vector2i = Vector2i.ZERO
+var bz_gate_o: Vector2i = Vector2i.ZERO
+var bz_node: Node3D = null                  # dış kütle (içerideyken gizlenir)
+var bz_ver: int = 0
+var boat_venue: Dictionary = {}
 
 
 func setup(wd) -> void:
@@ -62,11 +70,16 @@ func _rebuild() -> void:
 	add_child(_root)
 	_boats.clear()
 	_smokes.clear()
+	bz_tiles = {}
+	bz_node = null
+	boat_venue = {}
+	bz_ver += 1
 	for v in Game.venues:
 		var n: String = String(v["n"])
 		if n == "Mısır Çarşısı":
 			_bazaar(Game.venue_pos(v))
 		elif n.contains("Balık-Ekmek"):
+			boat_venue = v
 			_fish_boats(Game.venue_pos(v))
 
 
@@ -107,6 +120,9 @@ func _bazaar(vp: Vector2) -> void:
 	var sl: SurfaceTool = SurfaceTool.new()
 	sl.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var H: float = 9.0
+	bz_node = Node3D.new()
+	bz_node.name = "MisirCarsisi"
+	_root.add_child(bz_node)
 	# taç kapı: mekâna en yakın dış kenar
 	var gate_t: Vector2i = start
 	var gate_o: Vector2i = Vector2i.ZERO
@@ -161,7 +177,7 @@ func _bazaar(vp: Vector2) -> void:
 				lb.modulate = Color(0.95, 0.85, 0.5)
 				lb.position = Vector3(cx + ox * 1.6, y0 + 7.6, cz + oz * 1.6)
 				lb.rotation.y = atan2(ox, oz)
-				_root.add_child(lb)
+				bz_node.add_child(lb)
 				continue
 			# zemin: kemerli dükkân ağzı (koyu iç + sarı vitrin ışığı) + tente
 			_lb(st, cx - ux * 1.8 + ox * 0.0, y0, cz - uz * 1.8, cx + ux * 1.8 + ox * 0.06, y0 + 3.2, cz + uz * 1.8 + oz * 0.06, dark)
@@ -182,13 +198,17 @@ func _bazaar(vp: Vector2) -> void:
 	var mi: MeshInstance3D = MeshInstance3D.new()
 	mi.mesh = st.commit()
 	mi.material_override = _mat
-	_root.add_child(mi)
+	bz_node.add_child(mi)
 	var ml: MeshInstance3D = MeshInstance3D.new()
 	ml.mesh = sl.commit()
 	ml.material_override = _lamp_mat
 	ml.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ml.visibility_range_end = 220.0
-	_root.add_child(ml)
+	bz_node.add_child(ml)
+	bz_tiles = tiles
+	bz_y0 = y0
+	bz_gate_t = gate_t
+	bz_gate_o = gate_o
 
 
 # ---------- balık-ekmek tekneleri ----------
@@ -354,3 +374,39 @@ func _process(delta: float) -> void:
 		var near: bool = Vector2(me.x - _boat_c.x, me.z - _boat_c.z).length() < 160.0
 		for sp in _smokes:
 			(sp as CPUParticles3D).emitting = near
+
+
+# ---------- v75 U3i: tekneye E ile sipariş ----------
+func _near_boat() -> bool:
+	if not ENABLED or _wd == null or _wd.main == null or _boats.is_empty() or bool(_wd.main.car.driving):
+		return false
+	var me: Vector3 = _wd.p3(_wd.main.player.position, 0.0)
+	return Vector2(me.x - _boat_c.x, me.z - _boat_c.z).length() < 9.0
+
+
+func key_e() -> bool:
+	if not _near_boat():
+		return false
+	var m = _wd.main
+	var opts: Array = [
+		{"t": "Balık-ekmek (soğanlı, marullu) — 200 ₺ (enerji +40)", "cb": m._buy.bind("Balık-ekmeği aldın. Tekne sallandı, uskumru sallandı, sen sabit kaldın", 200, 40, 10)},
+		{"t": "Balık-ekmek + turşu suyu — 240 ₺ (enerji +46)", "cb": m._buy.bind("Balık-ekmeğin yanına acılı turşu suyu. Eminönü klasiği tamam", 240, 46, 12)},
+		{"t": "Sadece turşu suyu (acılı) — 40 ₺ (enerji +6)", "cb": m._buy.bind("Turşu suyunu dikmeden bir dikiş içtin. Gözün yaşardı, ruhun arındı", 40, 6, 3)},
+		{"t": "Usta ile laf at (bedava)", "cb": _boat_chat}]
+	m.menu.open("%s — Enerji: %d/100   Cüzdan: %s ₺" % [String(boat_venue.get("n", "Balık-ekmek teknesi")), Game.energy, Game.fmt(Game.money)], opts)
+	return true
+
+
+func _boat_chat() -> void:
+	var l: Array = ["Usta: \"Balık bugün sabah denizdeydi abi, şimdi ekmekte. Hayat hızlı.\"",
+		"Usta: \"Tekne sallanıyor diye şikâyet eden oldu, dedim denizde kara mı arıyorsun?\"",
+		"Usta: \"Zabıta abi, ruhsat duvarda asılı. Duvar da teknede, o yüzden biraz eğri.\"",
+		"Usta: \"Kılçık çıkarsa şans getirir derler. Ben demedim, derler.\"",
+		"Usta: \"Turistler fotoğraf çekiyor, ızgara poz veriyor. Ben çevirmekten yoruldum.\""]
+	Game.toast.emit(String(l[randi() % l.size()]))
+
+
+func hud_prompt() -> Dictionary:
+	if not _near_boat():
+		return {}
+	return {"prompt": String(boat_venue.get("n", "Balık-ekmek teknesi")), "prompt_sub": "E: sipariş ver (balık-ekmek, turşu suyu)", "prompt_key": "E"}

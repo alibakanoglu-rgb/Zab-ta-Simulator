@@ -377,6 +377,8 @@ func _interact() -> void:
 		return                                 # v67: durakta otobüs bekle / otobüste durak isteği, in
 	if taksi.key_e():
 		return                                 # v69: gelen BiTaksim'e bin (pazarlık)
+	if w3d.carsi != null and w3d.carsi.key_e():
+		return                                 # v75: Mısır Çarşısı kapısı (gir/çık) ve içerideki dükkânlar
 	var pos = player.position
 	if street.interact(pos):
 		return
@@ -384,6 +386,8 @@ func _interact() -> void:
 		return                                 # v42: 1.5 m içinde sokak kedisi / köpeği varsa sev
 	if copd.interact(pos):
 		return                                 # v44: taşan konteyner / moloz / eski eşya denetimi
+	if w3d.eminonu != null and w3d.eminonu.key_e():
+		return                                 # v75: balık-ekmek teknesine sipariş
 	var v: Dictionary = Game.nearest_venue(pos, NEAR_DIST)
 	if not v.is_empty():
 		var id = int(v["id"])
@@ -984,6 +988,8 @@ func _drive(delta: float) -> void:
 
 # Ayak hizasındaki kutunun dört köşesi de yürünebilir karoda mı?
 func _fits(p: Vector2) -> bool:
+	if w3d.carsi != null and w3d.carsi.inside:
+		return w3d.carsi.fits(p)               # v75: çarşı içinde yalnız koridor yürünür
 	for o in FEET:
 		if not Game.is_land(p + o):
 			return false
@@ -1068,6 +1074,14 @@ func _update_hud() -> void:
 	var opp: Dictionary = otobus.hud_prompt()
 	if not opp.is_empty():
 		st.merge(opp, true)                    # v67: otobüs durağı / yolculuk
+	if w3d.carsi != null:
+		var cpp2: Dictionary = w3d.carsi.hud_prompt()
+		if not cpp2.is_empty():
+			st.merge(cpp2, true)               # v75: çarşı kapısı / dükkân
+	if String(st.get("prompt", "")) == "" and w3d.eminonu != null:
+		var epp: Dictionary = w3d.eminonu.hud_prompt()
+		if not epp.is_empty():
+			st.merge(epp, true)                # v75: balık-ekmek teknesi
 	if String(st.get("prompt", "")) == "" and w3d.guvercin != null:
 		var gpp: Dictionary = w3d.guvercin.hud_prompt()
 		if not gpp.is_empty():

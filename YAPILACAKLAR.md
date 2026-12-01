@@ -15,7 +15,8 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U3i. Eminönü etkileşimleri (kalan):** balık-ekmek teknesine E ile sipariş (Sallantı mekân menüsü tekneye yakınken de açılsın), Mısır Çarşısı içi (kapalı çarşı koridoru, iki yanda baharatçılar, taç kapıdan girilir), Haliç tarafında Yemiş iskelesi. Başarım: `guvercin_yem` sayacı (achievements.json "stat").
+**U3j. Yemiş iskelesi (Haliç):** Eminönü'nün Haliç tarafında (Galata Köprüsü'nün batısı) küçük iskele + Haliç vapuru hattı (Yemiş–Kasımpaşa–Hasköy–Ayvansaray, `tools/vapur_rota.py`, routes "vapur9"); Haliç suyunun haritada köprünün batısına uzanıp uzanmadığını önce `tools/kaynak/land.png`'de kontrol et.
+**U3k. Çarşı içi kalabalığı:** `carsi_ici3d.gd` koridorunda yavaş yürüyen alışverişçi ve turist figürleri (people_mesh ile, koridor dikdörtgenleri içinde gidip gelen), köşe nişine çeşme ya da çay ocağı.
 **U4b. Metrobüs:** ayrık metrobüs yolu (yol ortasında bariyerli şerit, `routes.json` yeni k="metrobus" + `tools/` ile çizim), orta refüjde üst geçitli istasyonlar, körüklü metrobüs aracı (vehicle_mesh), `world/otobus_hatti.gd` düzeniyle binme. Ayrıca: v44 `durak_otobusu.gd` (sokak durağına gelen tek otobüs) ile v67 cadde otobüsleri birleştirilebilir; traffic otobüslerinde kapı açılması yok.
 **U5b. Taksi sokakta:** trafikteki sarı taksilere (world3d `_vehicle_kind` "taxi") el kaldırarak binme (dolmuş düzeni), taksinin yol ağı üzerinde köşe dönerek gelmesi; telefonda BiTaksim'in kendi uygulama simgesi (telefon 10 uygulama sınırı: 1-9,0 tuşları — ana ekranı sayfalı yapmak gerekir).
 **U6. Araç çeşitliliği:** kurye motosikleti, kamyonet, çöp kamyonu, ambulans/itfaiye (parodi adlarla), servis minibüsü, simitçi arabası; trafik yoğunluğu saate göre.
@@ -33,6 +34,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v75: U3i `world3d/carsi_ici3d.gd` (ENABLED; eminonu3d `bz_tiles/bz_gate_*/bz_node` verisinden iç koridor, `fits()` main `_fits`'e, `floor_y` world3d `_update_player`'a, `cam_fix` `_update_camera`'ya bağlı; dükkân menüsü tadım/alışveriş/etiket denetimi) + eminonu3d tekneye E sipariş (`key_e/hud_prompt`) + achievements `guvercin_10/50`. Kalan: U3j Yemiş iskelesi, U3k çarşı kalabalığı.
 - v74: U3h güvercin yemi (`guvercin3d.key_e/hud_prompt`, main `_interact` dolmuş öncesi + HUD boşsa; site "feed"/"fp" 15 sn toplanma, ürkme kapalı; `w3d.guvercin` üye oldu). Kalan: U3i.
 - v73: U3g `world3d/eminonu3d.gd` (Mısır Çarşısı: `landmark_polys` → LANDMARK taban, taşma doldurma ile karo başına kubbeli kütle + dış cephe; balık-ekmek tekneleri yalpalama + CPUParticles duman, rıhtım masaları). `tools/tilegen.py` bölge `landmark_polys`. Kalan: U3h etkileşimler.
 - v72: U3f Eminönü meydanı (`tools/tilegen.py` bölge `plazas` çokgenleri → PLAZA; land.png kıyı 4-8 karo geri dolduruldu; venues 354 Yeni Camii, 355 Mısır Çarşısı; iskele 20 yeni kıyıda) + `world3d/guvercin3d.gd` (cami/meydan güvercin sürüleri, ürkme-tur-konma, yemci tezgâhı). Kalan: U3g.

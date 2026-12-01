@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v75 — 01.12.2026 (test bekliyor)
+- **Mısır Çarşısı'nın içi (U3i):** taç kapının önünde "Mısır Çarşısı (taç kapı)" yazınca **E → içeri gir**. L biçimli kapalı çarşı koridoru: iki yanda dükkânlar, tezgâhlarda baharat tepeleri, lokum tepsileri, kuruyemiş sepetleri, kahve kavanozları; arka raflarda renkli kavanozlar, tavandan sarkan kurutulmuş biber ve patlıcan dizileri, rengârenk mozaik lambalar, yeşil levhalı yaldızlı tabelalar (Baharatçı Hilmi, Lokumcu Nazım Efendi, Kayısıcı Malatyalı Eşref...). Kademeli tonoz tavan, kırmızı-krem kemer bantları; gündüz tepe pencerelerinden ışık süzülüyor, içerisi sıcak lambalarla aydınlık.
+- Esnaf ara ara laf atıyor ("Gel abi, tadına bak, almasan da olur!"). Dükkânın önünde **E**: günde bir bedava tadımlık, alışveriş (baharat, lokum, kayısı-leblebi, kahve, nazarlık), **fiyat etiketi denetimi** (zabıta işi; eksik etiket çıkarsa sözlü uyarı sayılır) ve sohbet. Kapıya dönüp **E → dışarı çık**.
+- **Balık-ekmek teknesine sipariş:** teknelerin önündeki rıhtımda **E** → balık-ekmek, balık-ekmek + turşu suyu, sadece turşu suyu ya da ustayla laf atma.
+- **Başarımlar:** "Güvercinlerin Muhtarı" (10 tabak yem), "Kanatlı Seçmen" (50 tabak yem).
+- **Kapatma:** çarşı içi `world3d/carsi_ici3d.gd` → `const ENABLED: bool = true` → `false` (çarşıya girilmez, bina eskisi gibi dolu). Tekne siparişi `world3d/eminonu3d.gd` ENABLED ile birlikte kapanır.
+- Riskler: orta. Godot'ta denenmedi. İçeride kamera dar koridorda 3 m'ye kadar yaklaşıyor; köşe birleşiminde küçük bir boş köşe (niş) var. Kayıt çarşının içindeyken alınırsa yüklemede otomatik olarak içeride başlarsın. Haliç'teki Yemiş iskelesi bu sürüme sığmadı (U3j olarak listede).
+
 ## v74 — 01.12.2026 (test bekliyor)
 - **Güvercinlere yem (U3h):** cami/meydan sürülerinin yanındaki şemsiyeli yemciye yaklaş, ekranda "Güvercin yemcisi" yazınca **E → bir tabak yem (10 ₺)**; en çok 3 tabak taşıyabilirsin.
 - Elinde yem varken sürünün yanında (16 m) **E → yem at**: güvercinler 15 saniye boyunca ayağının dibine koşuşup gagalıyor, bu sürede senden ürkmüyorlar. Sonra yavaş yavaş eski yerlerine dağılıyorlar.

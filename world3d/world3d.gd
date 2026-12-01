@@ -179,9 +179,12 @@ func setup(m) -> void:
 	guvercin = preload("res://world3d/guvercin3d.gd").new()   # v72 U3f cami/meydan güvercinleri + yemci (ENABLED)
 	add_child(guvercin)
 	guvercin.setup(self)
-	var eminonu = preload("res://world3d/eminonu3d.gd").new()   # v73 U3g Mısır Çarşısı binası + balık-ekmek tekneleri (ENABLED)
+	eminonu = preload("res://world3d/eminonu3d.gd").new()   # v73 U3g Mısır Çarşısı binası + balık-ekmek tekneleri (ENABLED)
 	add_child(eminonu)
 	eminonu.setup(self)
+	carsi = preload("res://world3d/carsi_ici3d.gd").new()   # v75 U3i Mısır Çarşısı içi (ENABLED; eminonu'dan sonra)
+	add_child(carsi)
+	carsi.setup(self)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()
@@ -566,6 +569,8 @@ func _update_player(delta: float) -> void:
 		bob = 0.12                              # scooter destesinin üstünde dur, zıplama yok
 		moving = false
 	player_root.position = p3(ppx, bob)
+	if carsi != null and carsi.inside:
+		player_root.position.y = float(carsi.floor_y) + bob    # v75: çarşı içi döşemesi
 	if player_body:
 		# iskelet gelene kadar basit yürüme hissi: öne eğilme + yana salınım
 		var lean: float = (0.1 if running else 0.03) if moving else 0.0
@@ -626,6 +631,16 @@ func _update_camera(delta: float) -> void:
 			use = maxf(1.2, dist * f - 0.8)
 			break
 	var pos: Vector3 = target + dir * use
+	if carsi != null and carsi.inside:
+		pos = carsi.cam_fix(target + dir * dist, target)   # v75: kamera çarşı koridorunda, tonozun altında
+		if _cam_snap:
+			cam.global_position = pos
+			_cam_snap = false
+		else:
+			cam.global_position = cam.global_position.lerp(pos, clampf(delta * 12.0, 0.0, 1.0))
+		if cam.global_position.distance_to(target) > 0.2:
+			cam.look_at(target, Vector3.UP)
+		return
 	if vapur_salon != null and vapur_salon.inside():
 		pos = vapur_salon.cam_fix(pos)        # v71: salonun içinde kal, gecikmesiz (vapur hızla gidiyor)
 		cam.global_position = pos
@@ -645,6 +660,8 @@ var _cam_snap: bool = false
 var seyir3d = null                    # v58 seyir terasları
 var metro_giris = null                # v63 yer altı hat girişleri (main._open_transit ride() çağırır)
 var vapur3d = null                    # v64 vapur iskeleleri + güverte (oyuncuyu güverteye koyar)
+var eminonu = null                    # v73 Eminönü (v75: tekneye E ile sipariş, çarşı tabanı)
+var carsi = null                      # v75 Mısır Çarşısı içi (içerideyken kamera/zemin/yürünür alan)
 var guvercin = null                   # v72 güvercin sürüleri (v74: main E ile yem al / at)
 var vapur_salon = null                # v71 vapur salonu (içerideyken gövdeyi gizler, kamerayı içeride tutar)
 
