@@ -11,6 +11,7 @@ extends RefCounted
 const ENABLED: bool = true
 const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c giriş basamakları
 const RF = preload("res://world3d/region_facade3d.gd")   # v51 H11b bölgesel cephe (RF.ENABLED)
+const CS = preload("res://world3d/carsi3d.gd")         # v103 çarşı tente dizisi + dükkân önü (CS.ENABLED)
 const MO = preload("res://world3d/moda3d.gd")          # v100 Moda kafe tentesi + masalar (MO.ENABLED)
 const ET = preload("res://world3d/esnaf_tabela3d.gd")    # v53 H10c esnaf tabelaları (ET.ENABLED)
 
@@ -112,15 +113,21 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 				continue
 			if (j == 0 and b._pc.lo(s) > 0.0) or (j == 1 and b._pc.hi(s) < 6.0):
 				continue                                    # v40: köşe dükkânının önü açık kalır
-			if rng.randf() < 0.5:
-				var u0: float = 0.25 + 3.0 * float(j)
+			if rng.randf() < (0.95 if b._carsi else 0.5):
+				var u0: float = (0.03 if b._carsi else 0.25) + 3.0 * float(j)
+				var aw: float = 2.94 if b._carsi else 2.5        # v103 çarşıda tenteler boşluksuz
+				var ad: float = 1.5 if b._carsi else 1.3
 				var ac: Color = AWNING[rng.randi() % AWNING.size()]
 				if b._moda:
 					ac = MO.awning_color(b)                   # v100 Moda kafe tentesi
+				elif b._carsi:
+					ac = CS.awning_color(b)
 				var top: float = gh - 0.15
 				var low: float = gh - 0.75
-				b._q(sd, b._p(s, u0, 0.0, top), b._p(s, u0 + 2.5, 0.0, top), b._p(s, u0 + 2.5, 1.3, low), b._p(s, u0, 1.3, low), Vector3.UP, ac)
-				b._fq(sd, s, u0, u0 + 2.5, 1.3, low - 0.25, low, b._dk(ac, 0.8))
+				b._q(sd, b._p(s, u0, 0.0, top), b._p(s, u0 + aw, 0.0, top), b._p(s, u0 + aw, ad, low), b._p(s, u0, ad, low), Vector3.UP, ac)
+				b._fq(sd, s, u0, u0 + aw, ad, low - 0.25, low, b._dk(ac, 0.8))
+				if b._carsi:
+					CS.shop_front(b, sd, s, u0, gh)
 				if b._moda and rng.randf() < 0.7:
 					MO.cafe(b, sd, s, u0)
 	# apartman girişi: kapı, saçak, lamba, kapı numarası, zil paneli

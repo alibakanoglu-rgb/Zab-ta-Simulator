@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v103 — 01.12.2026 (test bekliyor)
+- **Eminönü çarşısı (Ö3, referans görsellerden):** Eminönü, Sirkeci, Aksaray, Kadıköy Çarşı ve Beşiktaş'ta dükkânlı binaların zemin katında artık kesintisiz tente dizisi var — bordo, bej, koyu yeşil, cephe boyunca boşluksuz ve daha derin.
+- **Dükkân önüne taşan mal:** koli yığınları, üstü renkli mallarla dolu sergi tezgâhları (bazısı mavi brandayla örtülü), kova/çuval sıraları; tentelerin kenarından sarkan renkli tekstil.
+- **Bayrak tabelalar:** tentenin üstünde sokağa dik çıkan renkli panolar.
+- Oran `data/semtler.json` içindeki `"carsi"` alanıyla (Eminönü 0.9, Sirkeci ve Aksaray 0.6, Kadıköy Çarşı 0.5, Beşiktaş 0.35).
+- **Kapatma:** `world3d/carsi3d.gd` `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Mallar ve tezgâhlar çarpışmaya kayıtlı değil (içinden geçilir); dar kaldırımda yayalar tezgâhın içinden yürüyebilir. Bayrak tabelada yazı yok.
+
 ## v102 — 01.12.2026 (test bekliyor)
 - **Üsküdar ahşap evleri (Ö3, referans görsellerden):** Üsküdar'ın iç mahallelerinde ve sahilinde eski evlerin çoğu artık alçak, yayvan ahşap ev: zemin kat kâgir (moloz taş ya da tuğla renginde düz duvar), üstte 1-2 kat.
 - **Yatay ahşap kaplama:** üst katlar kahve/okra tonlarında belirgin bindirme tahtalı (tahtadan tahtaya ton farkı); bazıları krem sıvalı. Pencerelerin yanında neredeyse hep açık ahşap kepenk (yeşil ya da kahve).

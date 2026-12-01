@@ -289,6 +289,7 @@
    "plaza": 0.0,
    "palet": "krem",
    "tabela": 1.6,
+   "carsi": 0.9,
    "not": "Han ve iş hanı dokusu, yoğun tabela, toptancı",
    "ad": "Eminönü",
    "rect": [
@@ -320,6 +321,7 @@
    "plaza": 0.0,
    "palet": "krem",
    "tabela": 1.4,
+   "carsi": 0.6,
    "not": "Otel ve han cepheleri",
    "ad": "Sirkeci",
    "rect": [
@@ -444,6 +446,7 @@
    "plaza": 0.06,
    "palet": "beton",
    "tabela": 1.7,
+   "carsi": 0.6,
    "not": "Otel ve tekstil apartmanları, yüksek ve sık tabela",
    "ad": "Aksaray-Laleli",
    "rect": [
@@ -807,6 +810,7 @@
    "palet": "sicak",
    "tabela": 1.5,
    "kapali_balkon": 0.6,
+   "carsi": 0.35,
    "not": "Çarşı, öğrenci, yoğun apartman",
    "ad": "Beşiktaş",
    "rect": [
@@ -839,6 +843,7 @@
    "palet": "kadikoy",
    "tabela": 1.7,
    "moda_cephe": 0.4,
+   "carsi": 0.5,
    "not": "Çarşı, balıkçılar, dar sokaklar",
    "ad": "Kadıköy Çarşı",
    "rect": [

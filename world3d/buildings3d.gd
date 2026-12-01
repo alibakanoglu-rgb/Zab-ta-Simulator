@@ -66,6 +66,7 @@ const YP = preload("res://world3d/yipranma3d.gd")    # v99 Ö3 Tarlabaşı yıpr
 const MO = preload("res://world3d/moda3d.gd")        # v100 Ö3 Kadıköy/Moda apartmanı (MO.ENABLED)
 const KB = preload("res://world3d/kapali_balkon3d.gd")  # v101 Ö3 Beşiktaş kapalı cam balkon (KB.ENABLED)
 const AE = preload("res://world3d/ahsap_ev3d.gd")    # v102 Ö3 Üsküdar ahşap evi (AE.ENABLED)
+const CS = preload("res://world3d/carsi3d.gd")       # v103 Ö3 Eminönü çarşı zemin katı (CS.ENABLED)
 const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
@@ -79,6 +80,7 @@ var _kp: float = 0.25          # v101: kapalı balkon olasılığı (kapali_balk
 var _wood: bool = false        # v102: Üsküdar ahşap evi (ahsap_ev3d)
 var _wood_ax: int = 0
 var _wood_ay: int = 0
+var _carsi: bool = false       # v103: çarşı dükkânı zemin katı (carsi3d)
 var _worn: bool = false        # v99: yıpranmış cephe (yipranma3d; facade_life çamaşır sıklığı)
 
 
@@ -333,6 +335,7 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 	wall = _wa(wall * (0.95 + 0.08 * city._hash(ax, ay)), wa)
 	_worn = YP.is_worn(self, k, ax, ay)
 	_kp = KB.closed_p(ax, ay)
+	_carsi = (not _moda) and CS.is_carsi(city, k, ax, ay)
 	_moda = (not _worn) and MO.is_moda(self, k, ax, ay)
 	if _moda:
 		wall = MO.wall(self, ax, ay)
