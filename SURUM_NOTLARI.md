@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v115 — 02.12.2026 (test bekliyor)
+- **Kavşakta araçlar birbirinin içinden geçmiyor (Ö4d):** iki caddenin kesiştiği her kavşakta (trafik ışığı olan yerler) artık "kavşak kilidi" var. Kavşağın içinde bir caddenin aracı varken öbür caddeden gelen araç çizgide bekliyor; boşalınca sırayla geçiyor. Aynı caddenin iki yönü yine birlikte akar.
+- **Neden gerekliydi:** ışıklar yalnız yöne bakıyordu (kuzey-güney / doğu-batı). Dar açıyla kesişen iki cadde (ör. Taksim yokuşu ile Halaskargazi) aynı anda yeşil yanabiliyordu; ışık değişirken içeride kalan araçla karşı yolun ilk aracı da iç içe geçiyordu.
+- **Sıra ve adalet:** bekleyen cadde boşalan kavşağa ilk girer (fermuar gibi). Kırmızıda ya da geçitte duran araç sıra almaz, yeşildeki caddeyi boşuna durdurmaz. Kavşağın içinde kuyrukta kalan araç (önü tıkalı) kavşağı tutmaya devam eder: "kavşağı kilitleme" İstanbul usulü gerçekçi.
+- Ambulans ve itfaiye kilide bakmaz; park etmiş araçlar ve metrobüs bariyerli yolu dahil değil.
+- **Kapatma:** `world/kavsak_kilit.gd` → `const ENABLED: bool = true` satırını `false` yap.
+- Riskler: düşük-orta. Yoğun kavşakta kısa beklemeler trafiği biraz yavaşlatabilir; bir araç kavşağın içinde takılı kalırsa (oyuncu önüne park ederse) öbür cadde de bekler — oyuncu çekilince açılır.
+
 ## v114 — 02.12.2026 (test bekliyor)
 - **Arabalar artık binaların içinden geçmiyor (Ö4a-b):** ana caddelerde ve köprülerde araç gövdesinin bina, simge yapı, tezgâh ya da denize taştığı nokta sayısı ölçüldü: **28.465 → 28** (kalanlar hat uçlarında tek tük köşe). Sebep: yollar haritaya yarım karo kayık çizilmişti; şerit yolun kenarına, yarısı binaya denk geliyordu. Yol bandı artık cadde ekseninin tam ortasında (~890 bina karosu yola döndü; Sahil Yolu'nun su üstündeki kısımlarında viyadük genişledi).
 - **Virajlarda ışınlanma yok:** caddelerin köşeleri 15 m yarıçaplı yumuşak kavisle çizildi; araçlar dönerken şerit değiştirip sıçramıyor, kavisi takip ediyor.

@@ -30,7 +30,12 @@ const METROBUS_SRC := Rect2(28, 48, 29, 98)         # v80 U4b: körüklü metrob
 const KERB_PULL: float = 1.7                       # v82: kaldırıma yanaşma (PULL_PX katı, ≈2.5 m)
 const MB_CAR_LANES: Array = [75.0, 103.0]           # v80: D-100 koridorunda bariyer dışındaki iki araç şeridi (px, eksenden)
 const AA = preload("res://world/acil_arac.gd")      # v85 U6b ambulans/itfaiyeye yol verme (ENABLED)
+var kilit = preload("res://world/kavsak_kilit.gd").new()   # v115 Ö4d kavşak kilidi (kavsak_kilit.gd ENABLED)
 const KORNA := ["DIIIT!", "Çeksene abi!", "Yol ver kardeşim!", "Zabıta bile olsan çekil!", "BİİİP!"]
+
+
+func _init() -> void:
+	kilit.vehicles = self
 
 
 func _ready() -> void:
@@ -41,6 +46,7 @@ func _ready() -> void:
 func rebuild() -> void:
 	paths.clear()
 	vehicles.clear()
+	kilit.reset()
 	_rng.seed = 21
 	for r in Game.routes:
 		var k = String(r["k"])
@@ -114,6 +120,7 @@ func _sample(p: Dictionary, s: float) -> Array:
 func _process(delta: float) -> void:
 	if Game.paused:
 		return
+	kilit.clock += delta
 	var fp = focus.position if focus else Vector2.ZERO
 	# aynı yolda aynı yöne giden araçlar: öndekine çarpmadan arkasında dursun (trafik sıkışması!)
 	var by_path: Dictionary = {}
@@ -180,6 +187,9 @@ func _process(delta: float) -> void:
 			blocked = true                     # kırmızı/sarı ışık
 		if not blocked and crossings != null and String(p["kind"]) != "vapur" and not mbk and crossings.must_yield(pos, dir):
 			blocked = true                     # geçitte yaya var
+		if not mbk and not parked and (String(p["kind"]) == "yol" or String(p["kind"]) == "kopru"):
+			if kilit.check(v, int(v["path"]), blocked):
+				blocked = true                 # v115: kavşağın içinde başka caddeden araç var
 		if not blocked and String(p["kind"]) != "vapur":
 			var my_s: float = float(v["s"])
 			var my_dir: float = float(v["dir"])
