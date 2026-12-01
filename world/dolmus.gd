@@ -71,13 +71,19 @@ func _process(delta: float) -> void:
 		var dir: Vector2 = pose[1]
 		var rel: Vector2 = main.player.position - pos
 		var ahead: float = rel.dot(dir)
+		if not _hail.has("base_speed"):
+			_hail["base_speed"] = float(_hail["speed"])
+		# v67: el kaldırınca dolmuş yavaşlayarak yanaşır (eskiden yanında birden duruyordu)
+		_hail["speed"] = float(_hail["base_speed"]) * clampf((ahead - 10.0) / 220.0, 0.22, 1.0)
 		if float(_hail.get("hold", 0.0)) <= 0.0 and ahead < 14.0 and ahead > -40.0:
 			_hail["hold"] = 3.0                           # yanına geldi, durdu
+			_hail["speed"] = float(_hail["base_speed"])
 			_board()
 		elif ahead < -60.0 or rel.length() > 700.0 or _hail_t > 25.0:
+			_hail["speed"] = float(_hail["base_speed"])
 			_hail = {}
 			main._on_toast("Dolmuş seni görmedi (ya da gördü, dolu olduğuna karar verdi). Bir sonrakine el kaldır.")
-	main.traffic.ignore_focus = riding
+	main.traffic.ignore_focus = riding or bool(main.otobus.riding)    # v67: otobüsteyken de
 	if riding:
 		var pose2: Array = main.traffic.pose_of(_veh)
 		main.player.position = pose2[0]
@@ -88,6 +94,9 @@ func _process(delta: float) -> void:
 			_soz_t = SOZ_T
 			main._on_toast(SOZLER[randi() % SOZLER.size()])
 		if _stop_t >= 0.0:
+			if not _veh.has("base_speed"):
+				_veh["base_speed"] = float(_veh["speed"])
+			_veh["speed"] = float(_veh["base_speed"]) * clampf(_stop_t / 1.6, 0.2, 1.0)   # v67: yavaşlayarak kenara
 			_stop_t -= delta
 			if _stop_t < 0.0:
 				_veh["hold"] = 3.0
@@ -114,6 +123,8 @@ func _board() -> void:
 
 
 func _leave() -> void:
+	if _veh.has("base_speed"):
+		_veh["speed"] = float(_veh["base_speed"])
 	var pose: Array = main.traffic.pose_of(_veh)
 	var pos: Vector2 = pose[0]
 	var dir: Vector2 = pose[1]

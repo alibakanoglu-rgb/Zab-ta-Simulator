@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v67 — 01.12.2026 (test bekliyor)
+- **Cadde durakları (U4):** Sahil Yolu, Ordu Caddesi, Tarlabaşı, Boğaz hattı, Kadıköy ve Bağdat Caddesi gibi ana caddelerde her iki yönde yaklaşık 400 metrede bir otobüs durağı var: camlı arka pano, bank, beyaz saçak, mavi "OTOBÜS" direği, hat kodu (28T, 34S, EM1…) ve durak adı (yakındaki mekândan ya da "Kadıköy Çeşme" gibi). Gece saçak ışığı yanıyor.
+- **Otobüsler durakta duruyor:** trafikteki belediye otobüsleri durağa yaklaşınca yavaşlıyor, 7 sn durup kalkıyor; arkadaki arabalar bekliyor (evet, korna da çalıyorlar).
+- **Otobüse bin:** durağın yanında "E: otobüs bekle (20 ₺)" çıkıyor. Bekle, otobüs gelip durunca binersin ("ŞehirKart'ı bastın: Dıt!"). Otobüs zaten duraktaysa E ile hemen binilir. Yolculukta "Sıradaki durak: …" anonsu ve ara sıra otobüs anı var.
+- **Durak isteği:** otobüsteyken E → "Dıt! Durak isteği yandı", bir sonraki durakta iniyorsun. Otobüs bir durakta dururken E'ye basarsan o durakta inersin.
+- **Dolmuş yanaşması:** el kaldırınca dolmuş artık yanında birden durmuyor, yavaşlayarak yanaşıyor; "İnecek var!" deyince de yavaşlayıp kenara çekiyor.
+- **Kapatma:** `world/otobus_hatti.gd` → `const ENABLED: bool = true` → `false` (durak, otobüs durması ve binme kapanır). Dolmuş yavaşlaması `world/dolmus.gd` içinde (dolmuş `ENABLED`).
+- Riskler: orta. Godot'ta denenmedi. Durak bazen kaldırımda bir sokak eşyasıyla ya da ağaçla iç içe görünebilir. Durakta duran otobüs arkasında kısa trafik sıkışması yapar. Durak 8 m çevresinde E önce otobüse gider (yakındaki dükkânla konuşmak için birkaç adım uzaklaş). Hat ucunda otobüs dönüp geri gelir (gerçek ring yok).
+
 ## v66 — 01.12.2026 (test bekliyor)
 - **Vapurda gezinme (U3b):** vapura binince artık kıç güvertesine çakılı değilsin; WASD ile güvertede yürüyebilirsin (Shift: hızlı yürüme). Vapur dönerken sen de onunla dönüyorsun.
 - **Merdiven ve üst güverte:** kıç güvertesinin sağ arka köşesinde basamaklı bir merdiven var; W ile çıkınca tahta zeminli üst güvertedesin. Bacanın etrafından dolaşılıyor, korkuluktan düşülmüyor.
