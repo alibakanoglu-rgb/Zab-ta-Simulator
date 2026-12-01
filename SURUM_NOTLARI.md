@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v47 — 01.12.2026 (test bekliyor)
+- **Selatin camileri (H9):** köşe payanda kuleleri, pencereli kubbe kasnağı, ana kubbe + altın alem, yarım kubbeler ve yanlarında küçük eksedra kubbeleri. Önde **revaklı avlu** (kubbecik sırası, taç kapı) ve ortasında **sekizgen şadırvan**. Minareler artık **şerefeli** (büyük camilerde 3 şerefe, mukarnaslı), kurşun külah + alem; Sultanahmet 6, Süleymaniye 4 minareli (avlu köşelerindekiler daha kısa).
+- **Galata Kulesi:** taş bantlar, pencere halkaları, kemerli seyir galerisi ve korkuluk, sivri külah + alem.
+- **Saat kulesi:** üç kademeli gövde, dört yüzünde **oyun saatini gösteren** akrep ve yelkovan.
+- **Vapur iskeleleri:** Eminönü, Karaköy, Kadıköy, Beşiktaş, Kabataş... suya uzanan iki katlı beyaz bekleme salonu, kırma çatı, saat kuleli giriş, büyük ad tabelası (ör. "KADIKÖY") ve iskele babaları.
+- **Saraylar:** uzun beyaz cephede pilastr dizisi ve pencereler, korniş, kubbeli tören salonu.
+- Yüzlerce küçük parça renk başına tek parçaya birleştiriliyor (FPS düşmesin).
+- **Kapatma:** `world3d/landmark_detail3d.gd` → `const ENABLED: bool = true` → `false` (v46 simge yapıları).
+- Riskler: orta. Cami avlusu (kuzeye 30 m) çevre binalarla iç içe geçebilir; iskele binası yanlış yöne (karaya) bakarsa ya da ad tabelası ters okunursa ekran görüntüsü at.
+
 ## v46 — 01.12.2026 (test bekliyor)
 - **Vitrin ışığı (H8b):** gece dükkân tabelalarının önünde kaldırıma sıcak, turuncu bir ışık lekesi düşer; yağmurda ıslak zeminde biraz daha parlar.
 - **Neon titremesi:** bazı dükkânların tabelası (hep aynı dükkânlar) arada bir kısa kısa söner-yanar, yazısı da onunla birlikte.

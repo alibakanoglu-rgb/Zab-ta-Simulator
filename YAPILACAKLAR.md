@@ -13,7 +13,7 @@ _(boş)_
 
 ### FAZ 1 — HARİTA (öncelik)
 **H6b. Arazi ve yokuşlar (H6a uzak siluet v45'te bitti):** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel. _(01.12 notu: her 3D katman (city3d, buildings, sokak eşyası, yaya, araç, su) y=0 varsayıyor; Godot'ta denenmeden tek oturumda güvenle yapılamadığı için v44-46 test edilene kadar H9'a geçildi. Öneri: önce `terrain.gd` + `Game.ground_y(p)` + yalnız oyuncu/kamera, sonra katman katman.)_
-**H9. Simge yapılar detayı:** cami (ana kubbe + yarım kubbeler + şadırvan + minare şerefesi), Galata Kulesi, köprü (Galata köprüsü iki katlı, oltacılar), vapur iskelesi binası, saat kulesi. `landmarks.gd` yükseltmesi.
+**H9b. Köprü ve iskele hayatı:** Galata köprüsü iki katlı (alt katta balık lokantaları, üstte oltacı sırası + korkuluk), iskele binasının önünde turnike ve simitçi; cami avlusunun yönü sokak dokusuna göre seçilsin (şimdi hep kuzey).
 **H10. Semt kimlikleri:** Beyoğlu, Fatih/Balat, Kadıköy, Beşiktaş, Üsküdar, varoş — her biri için tipoloji oranı, renk paleti, tabela yoğunluğu, sokak genişliği hissi tablo halinde (`data/semtler.json`).
 **H11. Diğer bölgeler:** aynı kit Antalya (Kaleiçi taş ev, beyaz otel blokları), Bodrum (beyaz kübik evler, mavi pancur), Adana (geniş cadde, betonarme, balkon gölgelikleri) için semt tablosu.
 
@@ -38,6 +38,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v47: H9 simge yapılar (`world3d/landmark_detail3d.gd`: selatin camisi + avlu + şadırvan + şerefeli minare, Galata Kulesi, oyun saatini gösteren saat kulesi, vapur iskelesi binası, saray cephesi; `landmarks._merge` renk başına birleştirme).
 - v46: H8b gece ayrıntısı (`world3d/night_detail3d.gd`: vitrin ışığı lekesi, neon titremesi, simge yapılara projektör; refüj direklerine ışık havuzu `atmosphere3d.MED_LIGHTS` + `medians3d.lamps`). (H6c gereksiz çıktı: simge yapılar zaten bütün haritada çiziliyor.)
 - v45: H6a uzak şehir silueti (`world3d/far_city3d.gd` + `far_city.gdshader`: bütün harita kaba LOD, yakın alan shader'da atılır, gece saate göre pencere ışığı, sis 0.0026).
 - v44: H5c konteyner denetimi (`world/cop_denetimi.gd`: taşan çöp / moloz / eski eşya yığınları + E menüsü) ve durağa yanaşan otobüs (`world/durak_otobusu.gd`: bekleyenler biner, trafik arkasında bekler; `vehicles.obstacles`).

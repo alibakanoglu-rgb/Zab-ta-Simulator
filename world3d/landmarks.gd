@@ -4,17 +4,32 @@ extends Node3D
 
 const STONE: Color = Color(0.86, 0.82, 0.74)
 const LEAD: Color = Color(0.52, 0.58, 0.63)      # kurşun kubbe rengi
+const LD = preload("res://world3d/landmark_detail3d.gd")   # v47 H9 ayrıntılı simge yapılar (LD.ENABLED)
+var hands: Array = []                              # v47: saat kulesi akrep/yelkovan [[akrep, yelkovan], ...]
+var _clock_min: int = -1
 
 
 func rebuild() -> void:
 	for c in get_children():
 		c.queue_free()
+	hands = []
+	_clock_min = -1
 	for v in Game.venues:
 		var n: String = String(v["n"])
 		var tier: int = int(v["t"])
 		var pv: Vector2 = Game.venue_pos(v)
 		var p: Vector3 = Vector3(pv.x / 8.0, 0.0, pv.y / 8.0)
-		if n.contains("Camii") or n.begins_with("Ayasofya"):
+		if LD.ENABLED and (n.contains("Camii") or n.begins_with("Ayasofya")):
+			LD.mosque(self, p, 1.0 if tier == 1 else 0.55, Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE, tier, n)
+		elif LD.ENABLED and n.contains("Galata Kulesi"):
+			LD.galata(self, p)
+		elif LD.ENABLED and n.contains("Saat Kulesi"):
+			LD.clock_tower(self, p, 30.0)
+		elif LD.ENABLED and n.contains("Sarayı"):
+			LD.palace(self, p)
+		elif LD.ENABLED and n.contains("İskelesi"):
+			LD.ferry_pier(self, p, n)
+		elif n.contains("Camii") or n.begins_with("Ayasofya"):
 			var k: float = 1.0 if tier == 1 else 0.55
 			var col: Color = Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE
 			_mosque(p, k, col, 2 if tier == 2 else 4)
@@ -37,6 +52,44 @@ func rebuild() -> void:
 				_windmill(p + Vector3(float(i) * 9.0 - 9.0, 0.0, float(i % 2) * 6.0))
 		elif n.contains("Cumhuriyet Anıtı") or n.contains("Hadrian"):
 			_monument(p, n.contains("Hadrian"))
+	if LD.ENABLED:
+		_merge()
+
+
+# v47: yüzlerce küçük parça (minare şerefesi, revak kubbeciği...) renk başına tek mesh'e birleştirilir → az çizim çağrısı.
+# Saat kolları ("keep" etiketi) dönebilsin diye ayrı kalır.
+func _merge() -> void:
+	var inv: Transform3D = global_transform.affine_inverse()
+	var groups: Dictionary = {}                    # Color → SurfaceTool
+	var done: Array = []
+	var stack: Array = get_children()
+	while not stack.is_empty():
+		var nd: Node = stack.pop_back()
+		if nd.is_queued_for_deletion() or nd.has_meta("keep"):
+			continue
+		for ch in nd.get_children():
+			stack.append(ch)
+		var mi: MeshInstance3D = nd as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		var m: StandardMaterial3D = mi.material_override as StandardMaterial3D
+		if m == null:
+			continue
+		var key: Color = m.albedo_color
+		if not groups.has(key):
+			var st0: SurfaceTool = SurfaceTool.new()
+			st0.begin(Mesh.PRIMITIVE_TRIANGLES)
+			groups[key] = st0
+		var st: SurfaceTool = groups[key]
+		st.append_from(mi.mesh, 0, inv * mi.global_transform)
+		done.append(mi)
+	for mi2 in done:
+		(mi2 as Node).queue_free()
+	for key2 in groups:
+		var out: MeshInstance3D = MeshInstance3D.new()
+		out.mesh = (groups[key2] as SurfaceTool).commit()
+		out.material_override = _mat(key2)
+		add_child(out)
 
 
 func _mat(c: Color) -> StandardMaterial3D:
@@ -156,3 +209,19 @@ func _monument(p: Vector3, gate: bool) -> void:
 	else:
 		_add(_box(Vector3(6.0, 2.0, 6.0)), p + Vector3(0, 1.0, 0), STONE)
 		_add(_box(Vector3(3.0, 10.0, 3.0)), p + Vector3(0, 7.0, 0), Color(0.78, 0.75, 0.68))
+
+
+# v47: saat kulesi kolları oyun saatini gösterir (dakikada bir güncellenir).
+func _process(_d: float) -> void:
+	if hands.is_empty():
+		return
+	var mins: int = int(Game.hour() * 60.0)
+	if mins == _clock_min:
+		return
+	_clock_min = mins
+	var hr: float = fmod(float(mins) / 60.0, 12.0)
+	var mn: float = float(mins % 60)
+	for hs in hands:
+		var ha: Array = hs
+		(ha[0] as Node3D).rotation.z = -hr / 12.0 * TAU
+		(ha[1] as Node3D).rotation.z = -mn / 60.0 * TAU
