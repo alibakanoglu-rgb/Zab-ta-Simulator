@@ -3,7 +3,7 @@
 Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alır. Sırayı değiştirmek ya da iş eklemek için bu dosyayı düzenle.
 
 ## ACİL (kullanıcının bildirdiği hatalar — önce bunlar)
-_(boş)_
+- **01.12 (kullanıcı, büyük sorun): Tramvay ve vapur binaların içinden geçiyor.** Tramvaylar kıvrımlarda yumuşak dönmüyor, ray düz/keskin köşelerle çiziliyor, bina duvarına girip çıkıyor (ekran görüntüsü: T1 yakını, BÜFE 24 tabelalı cephe). Vapurlarda da gövde/güverte binaların içinden geçiyor. İSTENEN: (1) tramvay rayının köşeleri yumuşak eğrilerle (kurp) kurulsun ve yol/kaldırım/bina ile çakışmasın; (2) vapur hatlarının kıyıya yakın bölümleri binaya girmesin (iskele ve kıyı karoları kontrol); (3) tramvay ve vapur gövdesi kendi hattında kalsın. Ayrıca: **araçların iç mekânları sonradan detaylanacak → tramvay ve vapur için iç alan (koltuk/kapı/tutamak yerleri) için yer ve kanca hazırla** (yerel koordinatlarda sabit "iç_alan" tanımı, mesh değil). Ayrıntı için `docs/3d-prototip-durumu.md` (tramvay, vapur bölümleri).
 
 ## SIRADAKİ
 
