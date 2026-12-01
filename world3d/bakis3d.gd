@@ -72,7 +72,7 @@ func cycle() -> String:
 
 func _riding() -> bool:
 	var m = _wd.main
-	return bool(m.tram.riding) or bool(m.dolmus.riding) or bool(m.otobus.riding) or bool(m.metrobus.riding)
+	return bool(m.tram.riding) or bool(m.dolmus.riding) or bool(m.otobus.riding) or bool(m.metrobus.riding) or bool(m.taksi.riding)
 
 
 func _tight() -> bool:

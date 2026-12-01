@@ -74,7 +74,12 @@ static func route(b: Vector2) -> PackedVector2Array:
 		if (m - a) != (c - m):
 			pts.append(_c(m))
 	pts.append(b)
-	# köşe pahı + sağ şerit
+	return _shape(pts, CUT)
+
+
+# Köşe pahı + sağ şerit (son nokta hariç). pts: px noktaları.
+static func _shape(pts: Array, cut: float) -> PackedVector2Array:
+	var out: PackedVector2Array = PackedVector2Array()
 	var res: Array = []
 	for i2 in pts.size():
 		var p: Vector2 = pts[i2]
@@ -85,8 +90,8 @@ static func route(b: Vector2) -> PackedVector2Array:
 		var pc: Vector2 = pts[i2 + 1]
 		var din: Vector2 = (p - pa).normalized()
 		var dout: Vector2 = (pc - p).normalized()
-		var cut_a: float = minf(CUT, p.distance_to(pa) * 0.4)
-		var cut_b: float = minf(CUT, p.distance_to(pc) * 0.4)
+		var cut_a: float = minf(cut, p.distance_to(pa) * 0.4)
+		var cut_b: float = minf(cut, p.distance_to(pc) * 0.4)
 		res.append(p - din * cut_a)
 		res.append(p + dout * cut_b)
 	for i3 in range(res.size() - 1):
@@ -95,6 +100,40 @@ static func route(b: Vector2) -> PackedVector2Array:
 		out.append(Vector2(res[i3]) + rn * RIGHT)
 	out.append(res[res.size() - 1])
 	return out
+
+
+# Ramer-Douglas-Peucker (yığınla): tol px'ten az sapan ara noktalar düşer.
+static func _simplify(pts: Array, tol: float) -> Array:
+	if pts.size() < 3:
+		return pts
+	var keep: Array = []
+	keep.resize(pts.size())
+	keep.fill(false)
+	keep[0] = true
+	keep[pts.size() - 1] = true
+	var stack: Array = [Vector2i(0, pts.size() - 1)]
+	while not stack.is_empty():
+		var seg: Vector2i = stack.pop_back()
+		var a: Vector2 = pts[seg.x]
+		var b: Vector2 = pts[seg.y]
+		var best: int = -1
+		var bd: float = tol
+		for i in range(seg.x + 1, seg.y):
+			var pq: Vector2 = pts[i]
+			var cp: Vector2 = Geometry2D.get_closest_point_to_segment(pq, a, b)
+			var d: float = cp.distance_to(pq)
+			if d > bd:
+				bd = d
+				best = i
+		if best >= 0:
+			keep[best] = true
+			stack.append(Vector2i(seg.x, best))
+			stack.append(Vector2i(best, seg.y))
+	var res: Array = []
+	for j in pts.size():
+		if bool(keep[j]):
+			res.append(pts[j])
+	return res
 
 
 # Yol üzerinde px uzaklığındaki nokta ve yön.

@@ -355,7 +355,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_Q:
 			_patrol_act(false)
 		KEY_F:
-			if tram.riding or vapur.riding or dolmus.riding or otobus.riding or metrobus.riding or ust_gecit.on:
+			if tram.riding or vapur.riding or dolmus.riding or otobus.riding or metrobus.riding or ust_gecit.on or taksi.riding:
 				return                             # v87: üst geçitteyken araç/scooter yok
 			if car.driving:
 				_exit_car()
@@ -382,6 +382,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_on_toast(w3d.otobus_ici.toggle_cam())   # v95: otobüste içeriden / dışarıdan
 			elif metrobus.riding and w3d.metrobus_ici != null and w3d.metrobus_ici.ENABLED:
 				_on_toast(w3d.metrobus_ici.toggle_cam())   # v106: metrobüste içeriden / dışarıdan
+			elif taksi.riding and w3d.taksi_ici != null and w3d.taksi_ici.ENABLED:
+				_on_toast(w3d.taksi_ici.toggle_cam())      # v108: takside arka koltuk / dışarıdan
 		KEY_G:
 			if car.driving and siren.ENABLED:
 				_on_toast(siren.toggle())
@@ -401,6 +403,9 @@ func _toggle_map() -> void:
 # E tuşu: en anlamlı etkileşimi seç.
 # Öncelik: pazar > durak/iskele > özel olaylar > ev > yakındaki işgal nesnesi > yemek/çay.
 func _interact() -> void:
+	if taksi.riding:
+		taksi.key_e()                          # v108: takside E = şoföre seslen (yoldaki duraklar karışmasın)
+		return
 	if tram.key_e():
 		return                                 # v55: tramvaydayken E = durakta in
 	if vapur.key_e():
@@ -931,7 +936,7 @@ func _physics_process(delta: float) -> void:
 			vapur.deck_move(delta)                 # v66 U3b: güvertede yürünür; v68 araba vapurunda araç güvertede durur
 		elif car.driving:
 			_drive(delta)
-		elif tram.riding or dolmus.riding or otobus.riding or metrobus.riding:
+		elif tram.riding or dolmus.riding or otobus.riding or metrobus.riding or taksi.riding:
 			last_move = Vector2.ZERO               # v55: tramvayda yürünmez, konumu tramvay verir
 		else:
 			_move(delta)

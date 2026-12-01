@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v108 — 01.12.2026 (test bekliyor)
+- **Taksi gerçekten gidiyor (Ö2c):** BiTaksim'le çağırdığın ya da sokakta el kaldırıp durdurduğun taksiye binip pazarlığı bitirince artık ekran kararmıyor: taksi yol ağında hedefe kadar sürüyor. Şoför önce navigasyona adresi "harf harf yazıyor" (rota hesaplanırken 1-3 sn), sonra caddeleri tercih ederek, sıkışınca ara sokağa dalarak gidiyor; virajlarda yavaşlıyor, öndeki trafiğe yaklaşınca fren yapıyor, 5 sn sıkışırsa korna çalıp sollıyor. Arkandaki araçlar da sana korna çalıyor.
+- **Arka koltuk:** sarı kaput ön camdan görünüyor; torpidoda kırmızı rakamlı taksimetre (gerçek mesafeyle sayar, trafikte beklerken de tıkır tıkır işler; pazarlıkta anlaştıysan "KAPALI" yanıp söner), kayan yazılı radyo, telefon tutucuda navigasyon ("120 m sonra sağa"), virajda dönen direksiyon, dikiz aynasında sallanan tespih + nazar boncuğu + çam ağacı koku, yolcu tarafında her yolculukta başka parodi takımın atkısı (Martıspor, Simitspor, Vapurspor, Çınarspor), ön koltuk arkalarında "Kapıyı yavaş kapatınız — buzdolabı değil" çıkartması. Kasketli, bıyıklı şoför laf atarken başını arkaya çeviriyor.
+- **E: şoföre seslen:** "Bas abi, acelem var" (×3 hız) / "Yavaş git", radyoyu değiştir, klima (bozuk), "Burada ineyim" (taksimetre ne gösteriyorsa), "Uyuyakal" (varışa atla, dakikalar saate eklenir). Para taksimetreye yetmezse şoför kenara çekip indiriyor.
+- **V:** arka koltuk ↔ dışarıdan kamera. Varınca kaldırım tarafına iniyorsun, taksi tepe lambasını yakıp uzaklaşıyor.
+- Karşı yakaya (yol bağlantısı olmayan yere) giderken eski kararan yolculuk ekranı açılır.
+- **Kapatma:** sürüş `world/taksi_surus.gd` → `const ENABLED: bool = true` → `false` (eski ışınlanan yolculuk ekranı). İç mekân `world3d/taksi_ici3d.gd` → `ENABLED = false` (takside dışarıdan kamera).
+- Riskler: orta. Rota karo ağında hesaplanır (cadde 1, sokak 2,5 maliyet); taksi trafik ışığına uymaz ve dar sokaklarda kaldırım kenarına yakın geçebilir. Rota ararken kare başına ~5 ms harcanır (en çok ~2-3 sn). Sokakta durdurulan taksi yolculuk boyunca kalkış yerinde gizli bekletilir; arkasındaki trafik orada birikebilir (sen uzaktayken). İç mekân ölçüleri VM.sedan'a göre; kamera başlıkların arasından bakar, çok uzun boylu görünürse `ME`/`camera` yüksekliğini bildir.
+
 ## v107 — 01.12.2026 (test bekliyor) — ACİL düzeltme
 - **Tramvay artık binaların içinden geçmiyor:** T1, İstiklal ve Moda tramvay hatlarının köşeleri yumuşak kurplara (yay) çevrildi. Ray boyunca ~19 m genişliğinde taş döşemeli bir koridor açıldı; hattın üstündeki ve dibindeki binalar kaldırıldı. Sirkeci Garı ile Sultanahmet köşesinde hat yapının önünden dolaşıyor, içinden geçmiyor.
 - **T1 kıvrılıyor:** 30 m'lik tek parça kutu yerine 4 modüllü, körüklü Citadis tarzı tramvay geldi. Her modül rayın üstüne ayrı oturuyor, virajda gerçekten bükülüyor. Kabinlerde eğik ön cam, hat göstergesi (gece yanar), ön farlar / arka stoplar; orta modüllerde pantograf; her modülde bir çift kapı. Yolcular ve açılan kapılar da modülle birlikte dönüyor.

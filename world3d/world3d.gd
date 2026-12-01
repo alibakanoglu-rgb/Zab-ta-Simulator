@@ -204,6 +204,9 @@ func setup(m) -> void:
 	metrobus_ici = preload("res://world3d/metrobus_ici3d.gd").new()   # v106 Ö2c körüklü metrobüsün içi (ENABLED)
 	add_child(metrobus_ici)
 	metrobus_ici.setup(self)
+	taksi_ici = preload("res://world3d/taksi_ici3d.gd").new()   # v108 Ö2c taksinin içi, arka koltuk kamerası (ENABLED)
+	add_child(taksi_ici)
+	taksi_ici.setup(self)
 	guvercin = preload("res://world3d/guvercin3d.gd").new()   # v72 U3f cami/meydan güvercinleri + yemci (ENABLED)
 	add_child(guvercin)
 	guvercin.setup(self)
@@ -589,7 +592,7 @@ func _update_daylight() -> void:
 
 func _update_player(delta: float) -> void:
 	var driving: bool = bool(main.car.driving)
-	player_root.visible = not driving and not bool(main.tram.riding) and not bool(main.dolmus.riding) and not bool(main.otobus.riding) and not bool(main.metrobus.riding)     # v55: tramvayda, v65 dolmuşta, v80 metrobüste oyuncu görünmez
+	player_root.visible = not driving and not bool(main.tram.riding) and not bool(main.dolmus.riding) and not bool(main.otobus.riding) and not bool(main.metrobus.riding) and not bool(main.taksi.riding)     # v108 takside; v55: tramvayda, v65 dolmuşta, v80 metrobüste oyuncu görünmez
 	var ppx: Vector2 = main.player.position
 	var moving: bool = main.last_move.length() > 0.01
 	var running: bool = Input.is_key_pressed(KEY_SHIFT)
@@ -664,6 +667,10 @@ func _update_camera(delta: float) -> void:
 		metrobus_ici.camera(cam)               # v106: metrobüste ayakta, direğe tutunmuş bakış
 		_cam_snap = true
 		return
+	if taksi_ici != null and taksi_ici.cam_on():
+		taksi_ici.camera(cam)                  # v108: takside arka sağ koltuk
+		_cam_snap = true
+		return
 	if driving:
 		target = car_root.position + Vector3(0.0, 1.6, 0.0)
 		dist = cam_dist + 3.5
@@ -714,6 +721,7 @@ var vapur3d = null                    # v64 vapur iskeleleri + güverte (oyuncuy
 var eminonu = null                    # v73 Eminönü (v75: tekneye E ile sipariş, çarşı tabanı)
 var carsi = null                      # v75 Mısır Çarşısı içi (içerideyken kamera/zemin/yürünür alan)
 var guvercin = null                   # v72 güvercin sürüleri (v74: main E ile yem al / at)
+var taksi_ici = null                 # v108 taksi içi (dolmus_ici ile aynı kancalar; gövde BiTaksim düğümü)
 var metrobus_ici = null               # v106 metrobüs içi (otobus_ici ile aynı kancalar)
 var otobus_ici = null                 # v95 otobüs içi (dolmus_ici ile aynı kancalar)
 var bakis = null                      # v105 bakış açısı: 3. kişi / 1. kişi / sinematik (C)
@@ -855,6 +863,8 @@ func _update_vehicles() -> void:
 		hide_v = otobus_ici.hidden_vehicle()    # v95: otobüste içeriden bakarken
 	if hide_v.is_empty() and metrobus_ici != null:
 		hide_v = metrobus_ici.hidden_vehicle()  # v106: metrobüste içeriden bakarken
+	if hide_v.is_empty():
+		hide_v = main.taksi.hidden_vehicle()    # v108: sokakta durdurulan taksi yolculuk boyunca kalkışta bekler, gizli
 	for k in VEH_KINDS:
 		var mm2: MultiMesh = (veh_mms[k] as MultiMeshInstance3D).multimesh
 		var slots2: Array = _veh_slots[k]

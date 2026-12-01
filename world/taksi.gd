@@ -6,6 +6,8 @@ extends Node
 #    (açılış OPEN ₺ + PER_KM ₺/km); şoför mizahı. Yolculuk: kararan ekranda taksi içi, taksimetre sayar, şoför laf
 #    atar; hedefin yanında inersin, saat ilerler.
 #  - v79 U5b: sokaktaki sarı taksilere el kaldırma → world/taksi_el.gd (kendi ENABLED'ı).
+#  - v108 Ö2c: yolculuk artık gerçek: taksi yol ağında hedefe sürer, oyuncu arka koltukta (state 5) →
+#    world/taksi_surus.gd (ENABLED; kapalıysa eski kararan ekran) + world3d/taksi_ici3d.gd (iç mekân, V).
 # KAPATMA: ENABLED = false → telefonda T seçeneği çıkmaz, taksi gelmez.
 
 const ENABLED: bool = true
@@ -31,7 +33,9 @@ const BOZUK: Array = [
 ]
 
 var main
-var state: int = 0                          # 0 yok, 1 geliyor, 2 bekliyor, 3 yolculuk ekranı, 4 gidiyor
+var state: int = 0                          # 0 yok, 1 geliyor, 2 bekliyor, 3 yolculuk ekranı, 4 gidiyor, 5 yolculuk (sürüş)
+var riding: bool = false                    # v108: oyuncu taksinin içinde (state 5)
+var surus = null                            # v108: world/taksi_surus.gd
 var dest: Vector2 = Vector2.ZERO
 var dest_name: String = ""
 var taxi_cb: Callable                       # phone.gd çağırır
@@ -58,6 +62,9 @@ func setup(m) -> void:
 	el = preload("res://world/taksi_el.gd").new()       # v79 U5b: sokakta el kaldırma (el.ENABLED)
 	add_child(el)
 	el.setup(self)
+	surus = preload("res://world/taksi_surus.gd").new()   # v108 Ö2c: gerçek yolculuk (surus.ENABLED)
+	surus.taksi = self
+	add_child(surus)
 
 
 # v79: mesafeye göre [ücret ₺, süre dk]
@@ -68,7 +75,7 @@ func quote(from: Vector2, to: Vector2) -> Array:
 
 # v86 U5c: telefondaki BiTaksim uygulaması için durum ve fiyat tahmini (wp: işaretli hedef ya da null).
 func app_info(wp) -> Dictionary:
-	var out: Dictionary = {"state": state if ENABLED else 0}
+	var out: Dictionary = {"state": (3 if state == 5 else state) if ENABLED else 0}   # v108: 5 = yolculuk (telefonda "Yolculuktasın")
 	if not ENABLED or main == null:
 		return out
 	if state == 1 or state == 2:
@@ -257,6 +264,8 @@ func _process(delta: float) -> void:
 			if _wait_t > 90.0:
 				main._on_toast("BiTaksim: \"Şoför 90 saniye bekledi ve iptal etti. İptal ücreti: kalbin kırıldı.\"")
 				_drive_off()
+		5:
+			surus.tick(delta)                  # v108: konum ve yönü sürüş verir
 		4:
 			_v = minf(12.0, _v + 2.0 * delta)
 			_s += _v * delta
@@ -264,8 +273,8 @@ func _process(delta: float) -> void:
 				state = 0
 				_node.visible = false
 	if _lamp != null:
-		_lamp.visible = state != 4 or int(_t * 2.0) % 2 == 0
-	if state != 0:
+		_lamp.visible = state != 5 and (state != 4 or int(_t * 2.0) % 2 == 0)   # v108: müşteri varken tepe lambası söner
+	if state != 0 and state != 5:
 		_place()
 
 
@@ -279,6 +288,9 @@ func _near() -> bool:
 
 
 func key_e() -> bool:
+	if ENABLED and main != null and state == 5:
+		surus.menu()                            # v108: yolculukta E = şoföre seslen
+		return true
 	if ENABLED and main != null and state == 0 and el != null:
 		return el.key_e()
 	if not ENABLED or main == null or not _near():
@@ -307,31 +319,45 @@ func _go(mode: int) -> void:
 	var price: int = _price
 	var mins: int = _mins
 	var pre: String = ""
+	var fx: int = -1                            # v108: pazarlıkta anlaşılan sabit fiyat
+	var mk: float = 1.0                         # v108: taksimetre katsayısı
 	match mode:
 		0:
 			if randf() < 0.3:
 				price = int(round(float(price) * 1.2))
+				mk = 1.2
 				pre = String(BOZUK[randi() % BOZUK.size()]) + " "
 		1:
 			if randf() < 0.5:
 				price = int(round(float(price) * 0.7 / 5.0)) * 5
+				fx = price
 				pre = "Şoför iç çekti: \"Hadi bismillah, siftah.\" "
 			else:
 				price = int(round(float(price) * 1.1))
+				mk = 1.1
 				pre = "Şoför: \"Abi o fiyata köprüye bile çıkmam. Taksimetre açıyorum, kısa yoldan götürürüm.\" Götürmedi. "
 		2:
 			if randf() < 0.5:
 				price = int(round(float(price) * 0.9))
+				mk = 0.9
 				mins = maxi(3, int(float(mins) * 0.8))
 				pre = "Navigasyonu dinledi! Ara sokaklardan uçtu, bir pazar tezgâhının dibinden geçti. "
 			else:
 				price = int(round(float(price) * 1.25))
+				mk = 1.25
 				mins = int(float(mins) * 1.4)
 				pre = "Şoför: \"Ben bu şehri bilirim.\" Navigasyon üç kez \"rota yeniden hesaplanıyor\" dedi. "
 	if Game.money < price:
 		main._on_toast("Cüzdanda %d ₺ var, yol %d ₺. Şoför: \"POS cihazı da bozuk abi, kusura bakma.\" Taksi gitti." % [Game.money, price])
 		_drive_off()
 		return
+	if surus != null and surus.start(price, mins, pre, fx, mk):
+		return                                  # v108: taksi gerçekten gidiyor (state 5)
+	_ride_screen(price, mins, pre)
+
+
+# Eski (v69) kararan yolculuk ekranı: ışınlanır. surus kapalıyken ya da yol bulunamayınca.
+func _ride_screen(price: int, mins: int, pre: String) -> void:
 	state = 3
 	var layer: CanvasLayer = CanvasLayer.new()
 	layer.layer = 60
@@ -391,11 +417,20 @@ func _arrive(price: int, mins: int, pre: String) -> void:
 	main._on_toast("%s%s'e vardın (%d dk, %d ₺). Şoför: \"Fiş ister misin?\" Fiş yazıcısı da bozuktu." % [pre, dest_name, mins, price])
 
 
+# v108: sokakta durdurulan taksi, yolculuk boyunca kalkış yerinde bekletiliyor (taksi_el); 3D'de gizle.
+func hidden_vehicle() -> Dictionary:
+	if ENABLED and state == 5 and el != null and int(el.state) == 3:
+		return el._v
+	return {}
+
+
 func hud_prompt() -> Dictionary:
 	if ENABLED and main != null and state == 0 and el != null:
 		return el.hud_prompt()
 	if not ENABLED or main == null or state == 0:
 		return {}
+	if state == 5:
+		return surus.hud()
 	if state == 1:
 		var d: float = main.player.position.distance_to(_b + _d * _s * PX) / PX
 		return {"prompt": "BiTaksim geliyor", "prompt_sub": "%d m · cadde kenarında bekle" % int(d)}

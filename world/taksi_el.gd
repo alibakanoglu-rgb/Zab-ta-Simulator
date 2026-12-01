@@ -106,13 +106,13 @@ func _process(delta: float) -> void:
 				_release(String(GORMEDI[randi() % GORMEDI.size()]))
 		2:
 			_v["hold"] = 1.0
-			if int(taksi.state) == 3:
-				state = 3
+			if int(taksi.state) == 3 or int(taksi.state) == 5:
+				state = 3                              # v108: 5 = gerçek yolculuk (taksi_surus)
 			elif int(taksi.state) == 4 or _t > WAIT_T or rel.length() > 200.0:
 				_release("" if int(taksi.state) == 4 else "Şoför: \"Abi ben bekleyemem, arkada korna sesi var.\" Taksi gitti.")
 		3:
 			_v["hold"] = 1.0
-			if int(taksi.state) != 3:
+			if int(taksi.state) != 3 and int(taksi.state) != 5:
 				_release("")
 
 
