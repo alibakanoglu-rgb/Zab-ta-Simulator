@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v109 — 01.12.2026 (test bekliyor)
+- **Taksi kırmızıda duruyor (Ö2d):** BiTaksim artık trafik ışıklarına uyuyor: kırmızıda durma çizgisinde fren yapıp bekliyor (taksimetre beklerken de işliyor), yeşilde kalkıyor. Sarıya hızlı yakalanırsa şoför "Sarıda geçeriz abi, sarı yeşilin akrabası" deyip geçiyor. Kırmızıda beklerken ara sıra şoför/sokak lafı ("Bu ışık 3 dakika abi, belediye ayarlamış").
+- Işıkta beklemek artık "sıkıştık, sollayalım" sayılmıyor (v108'de 5 sn bekleyince kornaya basıp sollayabilirdi). ×3 hızda fren mesafesi de üçe katlanıyor, çizgiyi geçmiyor.
+- **Otobüs içinde kapı tarafı:** durak otobüsün solunda kalırsa (bazı hatlarda yolun karşı kenarı) orta kapı solda açılıyor — dışarıdaki kapı katmanıyla (otobus_kapi3d) aynı tarafta. Sol orta kapı tekerlekli sandalye alanının karşısında; yaslanma barı ve engelli işareti kapının iki yanına alındı. Ön kapı hep sağda (solda şoför oturuyor).
+- **Kapatma:** taksi ışık davranışı `world/taksi_surus.gd` içinde (tüm sürüş: `ENABLED = false`). Otobüs sol kapısı `world3d/otobus_ici3d.gd` → `const LEFT_DOOR: bool = true` → `false` (eski: hep sağ kapı).
+- Riskler: düşük-orta. Işık sorgusu taksi düz giderken önündeki çizgiye bakar; rota kavşakta dönüyorsa bazen dönülen yolun ışığına göre değil düz yönün ışığına göre durabilir. Otobüs sol duvarına kapı boşluğu açıldı; o yanda pencere dikmesi atlandı (sağ kapılarla aynı kural).
+
 ## v108 — 01.12.2026 (test bekliyor)
 - **Taksi gerçekten gidiyor (Ö2c):** BiTaksim'le çağırdığın ya da sokakta el kaldırıp durdurduğun taksiye binip pazarlığı bitirince artık ekran kararmıyor: taksi yol ağında hedefe kadar sürüyor. Şoför önce navigasyona adresi "harf harf yazıyor" (rota hesaplanırken 1-3 sn), sonra caddeleri tercih ederek, sıkışınca ara sokağa dalarak gidiyor; virajlarda yavaşlıyor, öndeki trafiğe yaklaşınca fren yapıyor, 5 sn sıkışırsa korna çalıp sollıyor. Arkandaki araçlar da sana korna çalıyor.
 - **Arka koltuk:** sarı kaput ön camdan görünüyor; torpidoda kırmızı rakamlı taksimetre (gerçek mesafeyle sayar, trafikte beklerken de tıkır tıkır işler; pazarlıkta anlaştıysan "KAPALI" yanıp söner), kayan yazılı radyo, telefon tutucuda navigasyon ("120 m sonra sağa"), virajda dönen direksiyon, dikiz aynasında sallanan tespih + nazar boncuğu + çam ağacı koku, yolcu tarafında her yolculukta başka parodi takımın atkısı (Martıspor, Simitspor, Vapurspor, Çınarspor), ön koltuk arkalarında "Kapıyı yavaş kapatınız — buzdolabı değil" çıkartması. Kasketli, bıyıklı şoför laf atarken başını arkaya çeviriyor.

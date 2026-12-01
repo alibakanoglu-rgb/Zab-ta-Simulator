@@ -27,6 +27,7 @@ const REAR_Z: float = 3.5                   # arka yüksek bölüm başlangıcı
 const REAR_UP: float = 0.26
 const DOORS: Array = [-5.25, 0.95]          # otobus_kapi3d ile aynı (ön, orta)
 const DHALF: float = 0.62
+const LEFT_DOOR: bool = true                # v109 Ö2d: durak solda kalırsa orta kapı solda açılır (otobus_kapi3d face ile aynı); false → hep sağ
 const ME: Vector3 = Vector3(0.35, 0.0, -0.35)   # oyuncu: orta kapının önünde ayakta
 const N_STAND: int = 14
 const SOZ: Array = ["Şoför: \"Arkaya doğru ilerleyelim, arkası bomboş!\" Arkası bomboş değil.",
@@ -56,6 +57,8 @@ var _lean: float = 0.0
 var _t: float = 0.0
 var _soz_t: float = 25.0
 var _door_k: float = 0.0
+var _ldoors: Array = []                     # v109: sol orta kapı kanatları [ön, arka, z]
+var _door_l: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -116,6 +119,24 @@ func _mesh(parent: Node3D, st: SurfaceTool, mat: Material) -> MeshInstance3D:
 
 func _floor_at(z: float) -> float:
 	return FLOOR + (REAR_UP if z > REAR_Z else 0.0)
+
+
+# v109: sol duvar parçaları (LEFT_DOOR ise orta kapı boşluğu).
+func _left_segs() -> Array:
+	if not LEFT_DOOR:
+		return [[ZF, ZB]]
+	return [[ZF, float(DOORS[1]) - DHALF], [float(DOORS[1]) + DHALF, ZB]]
+
+
+# v109: durak aracın hangi yanında? +1 sağ, -1 sol (otobus_kapi3d ile aynı hesap).
+func _stop_face(xf: Transform3D) -> float:
+	var v: Dictionary = _veh()
+	var si: int = int(v.get("bus_at", -1))
+	var oh = _oh()
+	if si < 0 or si >= oh.stops.size():
+		return 1.0
+	var sp: Vector3 = _wd.p3(Vector2(oh.stops[si]["p"]), 0.0)
+	return 1.0 if (xf.affine_inverse() * sp).x >= 0.0 else -1.0
 
 
 func _in_door(z: float) -> bool:
@@ -187,8 +208,14 @@ func _build() -> void:
 	_lb(st, -HX, FLOOR + REAR_UP - 0.01, REAR_Z - 0.03, HX, FLOOR + REAR_UP + 0.005, REAR_Z + 0.05, yellow)   # basamak kenarı
 	for dz in DOORS:                                                                                     # kapı önü sarı şerit
 		_lb(st, HX - 0.55, FLOOR, float(dz) - DHALF, HX - 0.5, FLOOR + 0.005, float(dz) + DHALF, yellow)
-	# yan duvarlar (sağda kapı boşlukları; kapı kanatları ayrı düğüm)
-	_lb(st, -HX - 0.04, FLOOR, ZF, -HX, WIN0, ZB, wall)
+	# yan duvarlar (sağda kapı boşlukları; kapı kanatları ayrı düğüm). v109: solda da orta kapı boşluğu
+	var lsegs: Array = _left_segs()
+	for ls in lsegs:
+		_lb(st, -HX - 0.04, FLOOR, float(ls[0]), -HX, WIN0, float(ls[1]), wall)
+	if LEFT_DOOR:
+		var d1: float = float(DOORS[1])
+		_lb(st, -HX - 0.04, 2.36, d1 - DHALF, -HX, CEIL, d1 + DHALF, wall)
+		_lb(st, -HX + 0.5, FLOOR, d1 - DHALF, -HX + 0.55, FLOOR + 0.005, d1 + DHALF, yellow)
 	var segs: Array = [[ZF, float(DOORS[0]) - DHALF], [float(DOORS[0]) + DHALF, float(DOORS[1]) - DHALF], [float(DOORS[1]) + DHALF, ZB]]
 	for sg in segs:
 		_lb(st, HX, FLOOR, float(sg[0]), HX + 0.04, WIN0, float(sg[1]), wall)
@@ -200,6 +227,8 @@ func _build() -> void:
 		var pz: float = -5.0 + float(i) * 1.7
 		for sx in [-1.0, 1.0]:
 			if float(sx) > 0.0 and _in_door(pz):
+				continue
+			if float(sx) < 0.0 and LEFT_DOOR and absf(pz - float(DOORS[1])) < DHALF + 0.25:
 				continue
 			var xx: float = float(sx) * (HX - 0.03)
 			_lb(st, xx - 0.04, WIN0, pz - 0.06, xx + 0.04, CEIL, pz + 0.06, wall)
@@ -260,12 +289,18 @@ func _build() -> void:
 				if n % 2 == 0:
 					_sitter(st, Vector3(float(sx4), _floor_at(z), z), shirts[n % 7], hairs[n % 4], n)
 		z += 0.85
-	_lb(st, -HX, FLOOR + 0.6, 0.0, -HX + 0.08, FLOOR + 0.66, 1.9, grey)                              # yaslanma barı
-	_lb(st, -HX + 0.02, 0.7, 0.6, -HX + 0.03, 1.0, 1.2, _c(0.15, 0.35, 0.7))                          # engelli işareti
+	if LEFT_DOOR:
+		_lb(st, -HX, FLOOR + 0.6, -0.28, -HX + 0.08, FLOOR + 0.66, 0.05, grey)                        # yaslanma barı (kapının önü boş)
+		_lb(st, -HX + 0.08, FLOOR + 0.6, 1.85, -HX + 0.16, FLOOR + 0.66, 2.08, grey)
+		_lb(st, -HX + 0.02, 0.7, -0.25, -HX + 0.03, 1.0, 0.0, _c(0.15, 0.35, 0.7))                    # engelli işareti
+	else:
+		_lb(st, -HX, FLOOR + 0.6, 0.0, -HX + 0.08, FLOOR + 0.66, 1.9, grey)                          # yaslanma barı
+		_lb(st, -HX + 0.02, 0.7, 0.6, -HX + 0.03, 1.0, 1.2, _c(0.15, 0.35, 0.7))                      # engelli işareti
 	_mesh(_root, st, _mat)
 	# camlar
 	var sg2: SurfaceTool = _new_st()
-	_lb(sg2, -HX - 0.02, WIN0, ZF, -HX, CEIL - 0.06, ZB, _c(1, 1, 1))
+	for ls2 in lsegs:
+		_lb(sg2, -HX - 0.02, WIN0, float(ls2[0]), -HX, CEIL - 0.06, float(ls2[1]), _c(1, 1, 1))
 	for sg3 in segs:
 		_lb(sg2, HX, WIN0, float(sg3[0]), HX + 0.02, CEIL - 0.06, float(sg3[1]), _c(1, 1, 1))
 	_lb(sg2, -HX, 1.15, ZF - 0.07, HX, CEIL - 0.3, ZF - 0.05, _c(1, 1, 1))
@@ -332,6 +367,18 @@ func _build() -> void:
 			pair.append(dn)
 		pair.append(float(dz3))
 		_doors.append(pair)
+	if LEFT_DOOR:                                   # v109: sol orta kapı kanatları
+		for side2 in [-1.0, 1.0]:
+			var dl: Node3D = Node3D.new()
+			_root.add_child(dl)
+			var dsl: SurfaceTool = _new_st()
+			_lb(dsl, -HX - 0.02, FLOOR + 0.02, -DHALF * 0.5, -HX + 0.02, 2.34, DHALF * 0.5, _c(0.85, 0.85, 0.83))
+			_lb(dsl, -HX - 0.025, 0.9, -DHALF * 0.4, -HX + 0.025, 2.2, DHALF * 0.4, _c(0.4, 0.5, 0.55))
+			_lb(dsl, -HX + 0.03, 1.0, -0.02, -HX + 0.06, 1.8, 0.02, _c(0.9, 0.78, 0.1))
+			_mesh(dl, dsl, _mat)
+			dl.position = Vector3(0.0, 0.0, float(DOORS[1]) + float(side2) * DHALF * 0.5)
+			_ldoors.append(dl)
+		_ldoors.append(float(DOORS[1]))
 	# oyuncu (başsız, kolu kayışta) + ayaktaki yolcular
 	var me_n: MeshInstance3D = MeshInstance3D.new()
 	me_n.mesh = _stander_mesh(_c(0.16, 0.2, 0.34), _c(0.8, 0.6, 0.45), _c(0.1, 0.1, 0.1), 2, false)
@@ -454,7 +501,15 @@ func _process(delta: float) -> void:
 		sn.rotation = Vector3(_lean * 0.12 + sin(_t * 1.5 + float(i2)) * 0.02, float(e[2]), sin(_t * 1.9 + float(i2) * 0.7) * 0.035)
 	# kapılar: durakta açık (kanatlar dışa çıkıp yana kayar)
 	var open: bool = float(v.get("hold", 0.0)) > 0.0 and int(v.get("bus_at", -1)) >= 0
-	_door_k = move_toward(_door_k, 1.0 if open else 0.0, delta / 0.6)
+	var face: float = _stop_face(_root.global_transform) if open and LEFT_DOOR else 1.0
+	_door_k = move_toward(_door_k, 1.0 if open and face > 0.0 else 0.0, delta / 0.6)
+	_door_l = move_toward(_door_l, 1.0 if open and face < 0.0 else 0.0, delta / 0.6)
+	if _ldoors.size() == 3:
+		var lz: float = float(_ldoors[2])
+		for s2 in 2:
+			var dln: Node3D = _ldoors[s2]
+			var sg2: float = -1.0 if s2 == 0 else 1.0
+			dln.position = Vector3(-minf(_door_l * 2.0, 1.0) * 0.12, 0.0, lz + sg2 * DHALF * 0.5 + sg2 * maxf(_door_l * 2.0 - 1.0, 0.0) * DHALF * 0.85)
 	for d in _doors:
 		var dz: float = float(d[2])
 		for s in 2:

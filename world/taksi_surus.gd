@@ -5,6 +5,7 @@ extends Node
 #    Yol bulunamazsa (karşı yaka) eski kararan yolculuk ekranı açılır.
 #  * Hız: caddede ~50 km/s, sokakta ~25, virajdan önce yavaşlar; öndeki trafiğe yaklaşınca fren yapar,
 #    5 sn sıkışırsa sollar. Trafik de taksiyi (oyuncu içinde) görüp durur ve korna çalar.
+#  * v109 Ö2d: kırmızıda durur (world/traffic_lights.gd must_stop); sarıda hızlıysa "sarıda geçeriz abi".
 #  * Taksimetre gerçek mesafeyle sayar (açılış + km), trafikte beklerken de tıkır tıkır işler; pazarlıkta
 #    anlaşılan fiyat sabittir. Para yetmezse şoför kenara çeker.
 #  * E: şoföre seslen — "Bas abi" (×3 hız), "Yavaş git", radyo, klima, "Burada ineyim", "Uyuyakal" (eski ekran).
@@ -43,6 +44,13 @@ const SOFOR: Array = [
 const KORNA: Array = ["Arkadan korna: \"DIIIT!\" Şoför aynadan el salladı: \"Bekle kardeşim!\"",
 	"Şoför kornaya bastı, öndeki de bastı, arkadaki de. İstanbul korosu.",
 	"Şoför: \"Bu da mı şoför!\" Direksiyonu kırdı, soldan geçti."]
+const SARI: Array = ["Şoför: \"Sarıda geçeriz abi, sarı yeşilin akrabası.\"",
+	"Işık sarıya döndü. Şoför yavaşlamak yerine hızlandı: \"Turuncuydu abi, turuncu.\"",
+	"Şoför sarıda geçti, arkadan biri de geçti, onun arkasından biri daha. Kavşak bir an bayram yeri."]
+const KIRMIZI: Array = ["Kırmızı. Şoför direksiyona vurup ritim tuttu. Radyodaki şarkıyla uymadı.",
+	"Kırmızıda bekliyorsunuz. Camdan mendil satan bir çocuk göz kırptı.",
+	"Kırmızı ışık. Şoför: \"Bu ışık 3 dakika abi, belediye ayarlamış.\" 20 saniye sürdü.",
+	"Kırmızı. Taksimetre beklemede tıkır tıkır işliyor; senin sabrın da."]
 const DONUS: String = "Şoför ortada U dönüşü yaptı. Arkadan üç korna, bir el hareketi."
 
 var taksi                                   # world/taksi.gd
@@ -75,6 +83,8 @@ var _talk_cd: float = 0.0
 var _blk_t: float = 0.0
 var _ovt_t: float = 0.0
 var _search_t: float = 0.0
+var _yellow_t: float = 0.0                  # v109: sarıda geçti, kısa süre ışığa bakmaz
+var _red_said: bool = false
 var _used: Array = []
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -186,12 +196,34 @@ func tick(delta: float) -> void:
 	vt = minf(vt, sqrt(2.0 * DEC * 0.7 * maxf(rem, 0.0)) + 0.4)
 	# öndeki trafik
 	_ovt_t = maxf(0.0, _ovt_t - delta)
+	var kk: float = FAST_K if fast else 1.0
 	var gap: float = _gap_ahead()
 	if gap < 1e8:
-		vt = minf(vt, maxf(0.0, (gap - 6.0) * 1.1))
+		vt = minf(vt, maxf(0.0, (gap - 6.0) * 1.1 / kk))
+	# v109: trafik ışığı
+	_yellow_t = maxf(0.0, _yellow_t - delta)
+	var lt = taksi.main.traffic.lights
+	var by_light: bool = false
+	if lt != null and _yellow_t <= 0.0:
+		var sd: float = _light_stop(lt, kk)
+		if sd >= 0.0:
+			var ax: int = 1 if absf(dir.x) > absf(dir.y) else 0
+			if int(lt.state(ax)) == 1 and v > 8.0 and sd > 2.0 and sd < v * kk * 1.6:
+				_yellow_t = 3.0                # hızlıyken sarı: geçer
+				if _rng.randf() < 0.5:
+					_say(String(SARI[_rng.randi() % SARI.size()]))
+			else:
+				vt = minf(vt, sqrt(2.0 * DEC * 0.8 * sd / kk))
+				by_light = sd < 3.0
+				if sd < 1.0 and v < 0.5 and not _red_said and _rng.randf() < 0.35:
+					_red_said = true
+					_say(String(KIRMIZI[_rng.randi() % KIRMIZI.size()]))
+		elif v > 3.0:
+			_red_said = false
 	if vt < 0.6 and rem > 3.0:
-		_blk_t += delta
 		meter += WAIT_TL * delta if fixed < 0 else 0.0
+		if not by_light:
+			_blk_t += delta                    # ışıkta beklemek sıkışmak sayılmaz (sollama yok)
 		if _blk_t > 5.0:
 			_blk_t = 0.0
 			_ovt_t = 3.0
@@ -203,7 +235,7 @@ func tick(delta: float) -> void:
 		v = minf(vt, v + ACC * delta * (1.6 if fast else 1.0))
 	else:
 		v = maxf(vt, v - DEC * delta)
-	var k: float = FAST_K if fast else 1.0
+	var k: float = kk
 	var ds: float = minf(v * delta * k, maxf(rem, 0.0))
 	s += ds
 	if fast:
@@ -249,6 +281,17 @@ func _place() -> void:
 	_yaw = lerp_angle(_yaw, float(m.w3d.yaw_of(dir)), 0.12)
 	var w: Vector3 = m.w3d.p3(pos, 0.0)
 	node.global_transform = Transform3D(TR.tilt(w, _yaw, 2.0), w)
+
+
+# v109: önümüzdeki durma çizgisine uzaklık (m) — fren mesafesi içinde ışık "dur" diyorsa; yoksa -1.
+func _light_stop(lt, kk: float) -> float:
+	var reach: float = kk * v * v / (2.0 * DEC * 0.8) + 8.0
+	var d: float = 0.0
+	while d <= reach:
+		if bool(lt.must_stop(pos + dir * d * PX, dir)):
+			return d
+		d += 2.0
+	return -1.0
 
 
 # Önde aynı yöne giden en yakın aracın uzaklığı (m); yoksa 1e9.
