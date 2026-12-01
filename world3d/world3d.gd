@@ -170,6 +170,9 @@ func setup(m) -> void:
 	metro_giris = preload("res://world3d/metro_giris3d.gd").new()   # v63 U2 metro/Marmaray girişleri + tünel ekranı (ENABLED)
 	add_child(metro_giris)
 	metro_giris.setup(self)
+	vapur3d = preload("res://world3d/vapur3d.gd").new()   # v64 U3 vapur iskeleleri, güverte, martılar (ENABLED)
+	add_child(vapur3d)
+	vapur3d.setup(self)
 	beam = _make_beam(Color(1.0, 0.84, 0.3, 0.35))
 	ihbar_beam = _make_beam(Color(0.95, 0.5, 0.2, 0.35))
 	_build_rain()
@@ -568,6 +571,8 @@ func _update_player(delta: float) -> void:
 	var hd: Vector2 = main.heading
 	if hd.length() > 0.01:
 		player_root.rotation.y = lerp_angle(player_root.rotation.y, yaw_of(hd), clampf(delta * 12.0, 0.0, 1.0))
+	if vapur3d != null:
+		vapur3d.place_player(player_root)      # v64: vapurdayken kıç güvertesinde
 
 
 func _update_car() -> void:
@@ -624,6 +629,7 @@ func _update_camera(delta: float) -> void:
 var _cam_snap: bool = false
 var seyir3d = null                    # v58 seyir terasları
 var metro_giris = null                # v63 yer altı hat girişleri (main._open_transit ride() çağırır)
+var vapur3d = null                    # v64 vapur iskeleleri + güverte (oyuncuyu güverteye koyar)
 
 
 # Kaput üstü kamera: aracın ön camının biraz üstünden, aracın baktığı yöne.

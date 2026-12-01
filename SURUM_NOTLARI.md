@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v64 — 01.12.2026 (test bekliyor)
+- **Vapurlar artık denizde (U3):** eski vapur hatları haritada karanın ve binaların üstünden geçiyordu. Beş İstanbul hattı (Karaköy–Kadıköy, Karaköy–Moda, Kabataş–Kadıköy, Beşiktaş–Üsküdar, yeni **Üsküdar–Karaköy**) ve Bodrum/Antalya tekne hatları suyun ortasından, kıyıdan uzak gidiyor. Eminönü'nün yakınında harita suyu olmadığı için gerçek sefer Karaköy'den kalkıyor (Eminönü'ne menüdeki eski kısa yolculuk duruyor).
+- **Yüzer iskeleler:** her iskelede pontonlu yanaşma yeri, lastik usturmaçalar, babalar, beyaz saçak üstünde "KADIKÖY · VAPUR İSKELESİ" yazısı, kıyıya uzanan korkuluklu iskele köprüsü, turnikeler ve jeton gişesi; gece fenerler yanıyor.
+- **Vapura binme:** iskele mekânında E → "Vapur: Karaköy → Kadıköy — gerçek sefer". İskele uzaktaysa haritada işaretleniyor; iskele köprüsünde E → sefer seç, vapur gelip pruvadan yanaşıyor, binince kıç güvertesindesin. Vapur iskelede 14 sn bekliyor, kalkarken geri geri çıkıp dönüyor; yanaşınca düdük çalıyor ve E ile iniliyor.
+- **Güverte hayatı:** E menüsü: çay (15 ₺, enerji), simit (20 ₺), **martıya simit at** (bir martı kıça dalıp simidi kapıyor), kemancıya bahşiş, "kestir" (iskeleye kadar uyu). Yolculukta ara sıra güverte anı ("Kaptan düdüğü çaldı, karşı vapur cevap verdi…"). Vapurlarda korkuluk, banklar, ayakta ve oturan yolcular, can simitleri, bordada vapur adı (MARTI KAPTAN, SİMİTÇİ REİS…), dalgalanan bayrak, seyir fenerleri ve tepsiyle gidip gelen çaycı; martı sürüsü vapurun kıçını izliyor.
+- **Kapatma:** binme ve iskelede bekleme `world/vapur_hatti.gd` → `const ENABLED: bool = true` → `false`; iskele/güverte/martı görünümü `world3d/vapur3d.gd` → `const ENABLED`. Su rotaları veri değişikliği (`data/routes.json` vapur satırları; eskiye dönmek için v63 dosyası).
+- Riskler: orta. Godot'ta denenmedi. İskeleler mekândan 200-500 m uzakta olabiliyor (Kadıköy ~400 m: harita işareti yardımcı). Kamera güvertede üst kat duvarına girebilir (fareyle çevir). Köpük izi kalkışta geri giderken pruva tarafında kalmıyor. Bodrum/Antalya üretici betikleri (`tools/bodrum_gen.py` vb.) yeniden çalıştırılırsa sonra `python3 tools/vapur_rota.py <bölge> --yaz` da çalıştırılmalı.
+
 ## v63 — 01.12.2026 (test bekliyor)
 - **Metro, füniküler, Tünel ve Marmaray girişleri (U2):** Yenikapı, Vezneciler, Şişhane, Taksim, Kabataş, Karaköy Tünel, Beyoğlu Tünel ve Sirkeci Marmaray duraklarında sokakta yer altına inen giriş var: merdiven ağzı, iki yanda taş korkuluk, cam saçak, hat renginde direk (kırmızı **M**, yeşil **F**, kahverengi **T**, lacivert **MARMARAY**) ve istasyon adı.
 - **Tünel geçişi:** bu hatlarla yolculukta (E → durak menüsü) ekran kararıyor, vagon penceresinden karanlık tünel ve geçen ışıklar akıyor, "Sonraki istasyon: …" ve bir vagon anonsu ("Yürüyen merdivende sağda durulur. Herkes solda durdu.") çıkıyor; ekran açılınca varış istasyonunun girişindesin.

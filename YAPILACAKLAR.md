@@ -15,7 +15,7 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U3. Vapur:** iskele, binme, Boğaz'da gerçek hareket eden vapur (güverte, çay-simit, martı); yolculukta anlık mizah (`anlar`).
+**U3b. Vapurda gezinme ve iskele mekânları:** güvertede yürüyebilme (yerel koordinatta hareket, salon içi banklar), iskele mekânlarını (Kadıköy, Karaköy, Beşiktaş) yeni yüzer iskelelerin kıyı ucuna taşıma (tilegen + landmark_detail3d iskele binası), Eminönü'ne su kenarı. Araba vapuru (Harem–Sirkeci parodisi) ile zabıta aracını karşıya geçirme.
 **U4. Otobüs, metrobüs ve dolmuş:** (v44 durak otobüsü `world/durak_otobusu.gd` hazır: oyuncu da E ile binebilsin) metrobüs hattı (ayrık yol + duraklar), dolmuşa el kaldırınca durma, "inecek var!" (E).
 **U5. Taksi çağırma:** telefon "BiTaksim" parodisi uygulaması, taksi gelir, oyuncu biner, fiyat pazarlığı/yol tarifi mizahı.
 **U6. Araç çeşitliliği:** kurye motosikleti, kamyonet, çöp kamyonu, ambulans/itfaiye (parodi adlarla), servis minibüsü, simitçi arabası; trafik yoğunluğu saate göre.
@@ -33,6 +33,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v64: U3 vapur (`tools/vapur_rota.py` su rotaları + routes "uc/uc_ad/inis", `world/vapur_hatti.gd` iskelede yanaşma/kalkış manevrası + binme + güverte menüsü, `world3d/vapur3d.gd` yüzer iskele, güverte, martılar; vehicles.pose_of "face"). Kalan: vapurda yürünemiyor (oyuncu kıç güvertesinde sabit), iskele mekânları kıyıdan uzak.
 - v63: U2 yer altı hat girişleri ve tünel geçiş ekranı (`world3d/metro_giris3d.gd`, main `_open_transit` → `ride`). Kalan: istasyon içi (peron, yürüyen merdiven) gerçek iniş yok — ekranla geçiliyor.
 - v62: U1b T1 durak mekânları raya taşındı (tilegen), `world3d/tram_kapi3d.gd` yolcu siluetleri + durakta açılan kapılar.
 - v61: H6c Antalya falezi (`tools/arazi_uret.py` CLIFF + `kaide3d.cliff/_rock_face/cliff_rail`, shader traverten deseni).

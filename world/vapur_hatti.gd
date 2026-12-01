@@ -1,0 +1,461 @@
+extends Node
+# v64 U3: Binilebilir vapur.
+#  - Vapur hatları (routes.json k = "vapur") artık suyun üstünden geçer (tools/vapur_rota.py). Her hattın iki ucu
+#    bir "iskele": yanaşma noktası (hat ucu), pruva yönü (kıyıya bakar), iniş noktası (routes "inis") ve
+#    varsa iskele mekânı (routes "uc").
+#  - Bütün vapurlar uçta DOCK_T sn iskeleye pruvadan yanaşır, yaklaşırken yavaşlar, kalkışta geri geri çıkıp
+#    TURN_T sn'de döner (vehicles.gd "face" → pose_of yönü).
+#  - İskelede E → sefer menüsü. Bilet basılır, vapur gelir, yanaşınca binilir. Yolculukta oyuncu kıç
+#    güvertesinde durur (world3d/vapur3d.gd), kamera serbest. E: çay, simit, martıya simit, kemancıya bahşiş,
+#    kestirme. Ara sıra güverte anı (transit.json "vapur_anlar"). Vapur yanaşınca E ile inilir.
+# KAPATMA: ENABLED = false → vapurlar v63'teki gibi iskelede beklemeden döner, binilmez (menüde yalnız eski
+#   "ışınlanma" seferi). Yeni su rotaları routes.json'da kalır (eski çizgiler binaların üstünden geçiyordu).
+
+const ENABLED: bool = true
+const LINE_NAME: String = "Vapur"
+const DOCK_T: float = 14.0                 # iskelede bekleme (sn)
+const TURN_T: float = 9.0                  # kalkışta geri çıkıp dönme
+const SLOW_PX: float = 420.0               # iskeleye bu kadar kala yavaşlamaya başlar (~52 m)
+const RIDE_MULT: float = 2.4               # oyuncu binince vapur hızlanır (yolculuk ~1.5-2.5 dk)
+const APPROACH_PX: float = 1500.0          # bilet basılınca vapur bu kadar geriden gelir
+const NEAR_PX: float = 104.0               # iniş noktasına bu kadar yakınken iskeledesin (13 m)
+const FAR_PX: float = 300.0
+const SOZ_T: float = 24.0                  # güverte anı aralığı
+const FALLBACK_ANLAR: Array = [
+	"Çaycı \"Çaaay, taze çaaay!\" diye geçti. Bardaklar tepside dans ediyor.",
+	"Bir martı kıç güvertedeki amcanın simidini havada kaptı. Amca martıyı alkışladı.",
+	"Kemancı \"Üsküdar'a gider iken\"i çalıyor. Vapur da gerçekten bir yere gidiyor.",
+	"Rüzgâr bir teyzenin eşarbını uçurdu, üç kişi aynı anda yakaladı.",
+	"Bir turist Kız Kulesi'nin fotoğrafını çekerken martı kadraja girdi. En iyi fotoğrafı oldu.",
+	"Arka sırada iki öğrenci \"Avrupa mı Asya mı daha güzel?\" tartışıyor. Vapur ortada, tarafsız.",
+]
+const MARTI: Array = [
+	"Simidi havaya attın; martı daha simit tepe noktasına çıkmadan kaptı. Profesyonel.",
+	"Martı simidi aldı, sana bir bakış attı: \"Susamı az olmuş.\"",
+	"Üç martı aynı simide daldı. Kazanan belli değil, simit kayıp.",
+	"Simit suya düştü. Martı sana hayal kırıklığıyla baktı, balıklar sevindi.",
+]
+
+var main
+var riding: bool = false
+var waiting: bool = false
+var simit: int = 0
+var terms: Array = []                       # {pi, end, s, name, venue, dock (px), bow (Vector2), land (px)}
+var _key: String = ""
+var _veh: Dictionary = {}
+var _board_t: int = -1
+var _wait_t: float = 0.0
+var _soz_t: float = 0.0
+var _fare: int = 30
+var _arrived_ann: int = -1
+var gull_feed: int = 0                      # vapur3d bunu izler: arttıkça bir martı kıça dalar
+
+
+func setup(m) -> void:
+	main = m
+
+
+func _line_fare() -> int:
+	for line in main.transit.get("lines", []):
+		if String(line.get("n", "")) == LINE_NAME:
+			return int(line.get("ucret", 30))
+	return 30
+
+
+func _ensure() -> void:
+	var tr = main.traffic
+	var key: String = "%s|%d" % [Game.region, tr.paths.size()]
+	if key == _key:
+		return
+	_key = key
+	terms = []
+	riding = false
+	waiting = false
+	_veh = {}
+	_fare = _line_fare()
+	var rmap: Dictionary = {}
+	for r in Game.routes:
+		rmap[String(r["id"])] = r
+	for pi in tr.paths.size():
+		var p: Dictionary = tr.paths[pi]
+		if String(p["kind"]) != "vapur":
+			continue
+		var r: Dictionary = rmap.get(String(p["id"]), {})
+		var pts: PackedVector2Array = p["pts"]
+		if pts.size() < 2:
+			continue
+		var names: Array = r.get("uc_ad", [])
+		var ucs: Array = r.get("uc", [])
+		var inis: Array = r.get("inis", [])
+		for e in 2:
+			var dock: Vector2 = pts[0] if e == 0 else pts[pts.size() - 1]
+			var prev: Vector2 = pts[1] if e == 0 else pts[pts.size() - 2]
+			var bow: Vector2 = (dock - prev).normalized()
+			var land: Vector2 = dock + bow * 200.0
+			if inis.size() == 2:
+				var q: Array = inis[e]
+				land = Vector2(float(q[0]), float(q[1])) * Game.WORLD_SCALE
+			var nm: String = String(names[e]) if names.size() == 2 else String(p["id"])
+			var ven: int = int(ucs[e]) if ucs.size() == 2 else -1
+			terms.append({"pi": pi, "end": e, "s": 0.0 if e == 0 else float(p["len"]), "name": nm, "venue": ven,
+				"dock": dock, "bow": bow, "land": land, "line": String(r.get("n", "Vapur"))})
+
+
+func _term_of(pi: int, end: int) -> int:
+	for i in terms.size():
+		if int(terms[i]["pi"]) == pi and int(terms[i]["end"]) == end:
+			return i
+	return -1
+
+
+# Bir hattın öbür ucu
+func _other(ti: int) -> Dictionary:
+	var t: Dictionary = terms[ti]
+	var oi: int = _term_of(int(t["pi"]), 1 - int(t["end"]))
+	return terms[oi] if oi >= 0 else t
+
+
+func _process(delta: float) -> void:
+	if not ENABLED or main == null or Game.paused:
+		return
+	_ensure()
+	if terms.is_empty():
+		return
+	var tr = main.traffic
+	for v in tr.vehicles:
+		var pi: int = int(v["path"])
+		var p: Dictionary = tr.paths[pi]
+		if String(p["kind"]) != "vapur":
+			continue
+		_drive(v, p, pi, delta)
+	if waiting:
+		_wait_t += delta
+		var t: Dictionary = terms[_board_t]
+		if main.player.position.distance_to(t["land"]) > 520.0:
+			waiting = false
+			main._on_toast("İskeleden uzaklaştın; vapur düdüğünü çalıp sensiz gitti. Jeton parası denize.")
+		elif float(_veh.get("hold", 0.0)) > 0.0 and int(_veh.get("at_end", -1)) == int(t["end"]):
+			_board()
+		elif _wait_t > 75.0:
+			_veh["s"] = float(t["s"])                 # takıldıysa: vapur "yanaştı"
+			_dock(_veh, int(t["end"]), t)
+	if riding:
+		var pose: Array = tr.pose_of(_veh)
+		main.player.position = pose[0]
+		main.heading = -(pose[1] as Vector2)        # kıç güvertesinde, köpük izine bakar
+		main.last_move = Vector2.ZERO
+		_soz_t -= delta
+		if _soz_t <= 0.0:
+			_soz_t = SOZ_T
+			var an: Array = main.transit.get("vapur_anlar", FALLBACK_ANLAR)
+			if not an.is_empty():
+				main._on_toast(String(an[randi() % an.size()]))
+		var at: int = int(_veh.get("at_end", -1))
+		if float(_veh.get("hold", 0.0)) > 0.0 and at >= 0 and at != _arrived_ann:
+			_arrived_ann = at
+			var ti: int = _term_of(int(_veh["path"]), at)
+			if ti >= 0:
+				Sfx.play("korna", -4.0, 0.42)
+				main._on_toast("Vapur %s iskelesine yanaştı. Halatlar bağlandı — E ile in." % String(terms[ti]["name"]))
+		elif float(_veh.get("hold", 0.0)) <= 0.0 and _arrived_ann >= 0 and not _veh.has("face"):
+			_arrived_ann = -1
+
+
+# Her vapur: iskeleye yaklaşırken yavaşla, uca varınca yanaş, kalkışta geri çık ve dön.
+func _drive(v: Dictionary, p: Dictionary, pi: int, delta: float) -> void:
+	if not v.has("base_speed"):
+		v["base_speed"] = float(v["speed"])
+	var s: float = float(v["s"])
+	var ln: float = float(p["len"])
+	var hold: float = float(v.get("hold", 0.0))
+	var dock_cd: float = maxf(0.0, float(v.get("dock_cd", 0.0)) - delta)
+	v["dock_cd"] = dock_cd
+	if hold <= 0.0 and dock_cd <= 0.0 and (s <= 0.5 or s >= ln - 0.5):
+		var e: int = 0 if s <= 0.5 else 1
+		var ti: int = _term_of(pi, e)
+		if ti >= 0:
+			v["s"] = float(terms[ti]["s"])
+			_dock(v, e, terms[ti])
+			return
+	var k: float = 1.0
+	if v.has("face") and hold <= 0.0:
+		# kalkış manevrası: geri geri çık, yavaşça dön
+		var tt: float = float(v.get("turn_t", 0.0)) + delta
+		v["turn_t"] = tt
+		var f: float = clampf(tt / TURN_T, 0.0, 1.0)
+		var sd: Vector2 = _seg_dir(p, s) * float(v["dir"])
+		var a0: float = (v.get("face0", v["face"]) as Vector2).angle()
+		# ilk üçte bir: düz geri çık (pruva hâlâ iskeleye bakar), sonra yumuşakça yeni yöne dön
+		var g: float = clampf((f - 0.3) / 0.7, 0.0, 1.0)
+		var ff: float = g * g * (3.0 - 2.0 * g)
+		v["face"] = Vector2.from_angle(lerp_angle(a0, sd.angle(), ff))
+		k = 0.35
+		if f >= 1.0:
+			v.erase("face")
+			v.erase("face0")
+			v.erase("turn_t")
+	else:
+		var rem: float = (ln - s) if float(v["dir"]) > 0.0 else s
+		k = clampf(rem / SLOW_PX, 0.28, 1.0)
+	if riding and is_same(v, _veh):
+		k *= RIDE_MULT
+	v["speed"] = float(v["base_speed"]) * k
+
+
+func _dock(v: Dictionary, e: int, t: Dictionary) -> void:
+	v["hold"] = DOCK_T
+	v["at_end"] = e
+	v["face"] = t["bow"]
+	v["face0"] = t["bow"]
+	v["turn_t"] = 0.0
+	v["dock_cd"] = DOCK_T + 4.0
+	# uçta yön: kalkınca öbür uca gitsin
+	v["dir"] = -1.0 if e == 1 else 1.0
+
+
+func _seg_dir(p: Dictionary, s: float) -> Vector2:
+	var smp: Array = main.traffic._sample(p, s)
+	return smp[1]
+
+
+func _near_term() -> int:
+	var best: int = -1
+	var bd: float = NEAR_PX
+	for i in terms.size():
+		var d: float = main.player.position.distance_to(terms[i]["land"])
+		if d < bd:
+			bd = d
+			best = i
+	return best
+
+
+# Aynı iskeleden (iniş noktası yakın) kalkan bütün seferler
+func _departures(ti: int) -> Array:
+	var out: Array = []
+	var lp: Vector2 = terms[ti]["land"]
+	for i in terms.size():
+		if (terms[i]["land"] as Vector2).distance_to(lp) < 200.0:
+			out.append(i)
+	return out
+
+
+# main._open_transit: iskele mekânında E → bu iskeleden kalkan gerçek seferler
+func menu_options(station: int) -> Array:
+	var opts: Array = []
+	if not ENABLED or main == null:
+		return opts
+	_ensure()
+	for i in terms.size():
+		if int(terms[i]["venue"]) != station:
+			continue
+		var o: Dictionary = _other(i)
+		opts.append({"t": "Vapur: %s → %s — gerçek sefer, güvertede çay-simit (%d ₺)" % [String(terms[i]["name"]), String(o["name"]), _fare],
+			"cb": go_or_wait.bind(i)})
+	return opts
+
+
+func go_or_wait(ti: int) -> void:
+	var t: Dictionary = terms[ti]
+	var away: Vector2 = (t["land"] as Vector2) - main.player.position
+	if away.length() > FAR_PX:
+		main.phone.waypoint = t["land"]
+		main.phone.waypoint_name = "%s vapur iskelesi" % String(t["name"])
+		main._on_toast("%s vapur iskelesi %d m ötede, %s yönünde (kıyıda, iskele köprüsü olan yer). Haritada işaretledim; orada E'ye bas." % [String(t["name"]), int(away.length() / 8.0), _yon(away)])
+		return
+	wait_for(ti)
+
+
+func wait_for(ti: int) -> void:
+	if riding or waiting:
+		return
+	if main.car.driving:
+		main._on_toast("Zabıta aracıyla vapura binilmez (araba vapuru başka iskelede). Önce araçtan in.")
+		return
+	if Game.money < _fare:
+		main._on_toast("Bakiye yetersiz. Turnike seni reddetti; martılar bile güldü.")
+		return
+	var t: Dictionary = terms[ti]
+	var pi: int = int(t["pi"])
+	var tr = main.traffic
+	var best: Dictionary = {}
+	var bd: float = 1e18
+	for v in tr.vehicles:
+		if int(v["path"]) != pi:
+			continue
+		var d: float = absf(float(v["s"]) - float(t["s"]))
+		if d < bd:
+			bd = d
+			best = v
+	if best.is_empty():
+		main._on_toast("Bu hatta bugün sefer yok. Kaptan çay molasında.")
+		return
+	Game.money -= _fare
+	Game.stat("harcama", _fare)
+	Game.stat("yolculuk")
+	_veh = best
+	_board_t = ti
+	_wait_t = 0.0
+	waiting = true
+	var e: int = int(t["end"])
+	var docked_here: bool = float(_veh.get("hold", 0.0)) > 0.0 and int(_veh.get("at_end", -1)) == e
+	if docked_here:
+		_veh["hold"] = maxf(float(_veh["hold"]), 5.0)
+		_board()
+		return
+	var p: Dictionary = tr.paths[pi]
+	var ln: float = float(p["len"])
+	var s0: float = clampf(float(t["s"]) + (APPROACH_PX if e == 0 else -APPROACH_PX), 0.0, ln)
+	_veh["s"] = s0
+	_veh["dir"] = -1.0 if e == 0 else 1.0
+	_veh["hold"] = 0.0
+	_veh["dock_cd"] = 0.0
+	_veh.erase("face")
+	_veh.erase("face0")
+	_veh.erase("turn_t")
+	_veh.erase("at_end")
+	main._on_toast("Turnikeden geçtin (%d ₺). %s vapuru yaklaşıyor; iskele köprüsünde bekle." % [_fare, String(_other(ti)["name"])])
+
+
+func _board() -> void:
+	waiting = false
+	riding = true
+	_soz_t = 9.0
+	_arrived_ann = int(_veh.get("at_end", -1))
+	if main.on_scooter:
+		main._toggle_scooter()
+	Sfx.play("korna", -4.0, 0.42)
+	var o: Dictionary = _other(_board_t)
+	main._on_toast("Vapura bindin: %s. Kıç güvertesindesin; E ile çay, simit, martı. Martılar seni izliyor." % String(o["name"]))
+
+
+# E tuşu. true = tuş kullanıldı.
+func key_e() -> bool:
+	if not ENABLED:
+		return false
+	if not riding:
+		if waiting or main.car.driving:
+			return false
+		var ni: int = _near_term()
+		if ni < 0:
+			return false
+		var opts: Array = []
+		for i in _departures(ni):
+			var o: Dictionary = _other(i)
+			opts.append({"t": "%s → %s  (gerçek sefer, %d ₺)" % [String(terms[i]["name"]), String(o["name"]), _fare], "cb": wait_for.bind(i)})
+		main.menu.open("%s vapur iskelesi — nereye?" % String(terms[ni]["name"]), opts)
+		return true
+	var at: int = int(_veh.get("at_end", -1))
+	if float(_veh.get("hold", 0.0)) > 0.0 and at >= 0:
+		_leave(at)
+		return true
+	var opts2: Array = [
+		{"t": "Çay al (15 ₺) — ince belli bardak, tabak titriyor", "cb": _cay},
+		{"t": "Simit al (20 ₺) — elindeki simit: %d" % simit, "cb": _simit},
+		{"t": "Martıya simit at", "cb": _feed},
+		{"t": "Kemancıya bahşiş (10 ₺)", "cb": _kemanci},
+		{"t": "Kestir (iskeleye kadar uyu, 10 dk geçer)", "cb": _nap},
+	]
+	main.menu.open("Kıç güvertesi", opts2)
+	return true
+
+
+func _cay() -> void:
+	if Game.money < 15:
+		main._on_toast("Çaycı: \"Bozuk yok mu abi?\" Yok.")
+		return
+	Game.eat(15, 6)
+	main._on_toast("Çayı aldın. Rüzgâr çayı soğutmadan içtin; dilin yandı ama Boğaz manzarası iyi geldi. (+enerji)")
+
+
+func _simit() -> void:
+	if Game.money < 20:
+		main._on_toast("Simitçi: \"Kart geçmiyor abla, nakit.\" Nakit de yok.")
+		return
+	Game.eat(20, 8)
+	simit += 1
+	main._on_toast("Bir simit aldın. Yarısını yersen enerji, yarısını atarsan martı mutlu.")
+
+
+func _feed() -> void:
+	if simit <= 0:
+		main._on_toast("Elinde simit yok. Martılar sana küskün baktı; içlerinden biri bağırdı.")
+		return
+	simit -= 1
+	gull_feed += 1
+	Sfx.play("marti", -3.0, randf_range(0.9, 1.15))
+	main._on_toast(MARTI[randi() % MARTI.size()])
+
+
+func _kemanci() -> void:
+	if Game.money < 10:
+		main._on_toast("Bahşiş verecek paran yok. Kemancı yine de sana bir nota çaldı.")
+		return
+	Game.money -= 10
+	Game.stat("harcama", 10)
+	main._on_toast("Kemancı başıyla teşekkür etti ve bir sonraki şarkıyı sana armağan etti: yine \"Üsküdar'a gider iken\".")
+
+
+func _nap() -> void:
+	var p: Dictionary = main.traffic.paths[int(_veh["path"])]
+	var ln: float = float(p["len"])
+	var dv: float = float(_veh["dir"])
+	if _veh.has("face"):
+		_veh.erase("face")
+		_veh.erase("face0")
+		_veh.erase("turn_t")
+	var target: float = ln - 320.0 if dv > 0.0 else 320.0
+	if (target - float(_veh["s"])) * dv > 0.0:
+		_veh["s"] = target
+	Game.advance_minutes(10)
+	main._on_toast("Gözlerini kapattın. Uyandığında ağzın açıktı ve omzunda bir teyzenin başı vardı. İskele göründü.")
+
+
+func _leave(e: int) -> void:
+	var ti: int = _term_of(int(_veh["path"]), e)
+	if ti < 0:
+		return
+	var t: Dictionary = terms[ti]
+	var base: Vector2 = t["land"]
+	var placed: bool = false
+	for r in [0.0, 16.0, 32.0, 56.0, 90.0, 140.0, 220.0]:
+		for a in 12:
+			var q: Vector2 = base + Vector2.from_angle(float(a) * TAU / 12.0) * float(r)
+			if not placed and main._fits(q):
+				main.player.position = q
+				placed = true
+	if not placed:
+		main.player.position = base
+	main.heading = t["bow"]
+	riding = false
+	_veh["speed"] = float(_veh.get("base_speed", 70.0))
+	_veh = {}
+	var anlar: Array = main.transit.get("anlar", [])
+	var an: String = String(anlar[randi() % anlar.size()]) if not anlar.is_empty() else ""
+	main._on_toast("İndin: %s iskelesi. %s" % [String(t["name"]), an])
+
+
+func _yon(v: Vector2) -> String:
+	var a: float = rad_to_deg(atan2(-v.y, v.x))
+	var names: Array = ["doğu", "kuzeydoğu", "kuzey", "kuzeybatı", "batı", "güneybatı", "güney", "güneydoğu"]
+	return names[int(round(fposmod(a, 360.0) / 45.0)) % 8]
+
+
+func hud_prompt() -> Dictionary:
+	if not ENABLED or main == null:
+		return {}
+	if waiting:
+		return {"prompt": "Vapur bekleniyor", "prompt_sub": "İskele köprüsünde kal · vapur yanaşınca binersin"}
+	if not riding:
+		var ni: int = _near_term()
+		if ni >= 0:
+			return {"prompt": "%s vapur iskelesi" % String(terms[ni]["name"]), "prompt_sub": "E: sefer seç (%d ₺)" % _fare, "prompt_key": "E"}
+		return {}
+	var at: int = int(_veh.get("at_end", -1)) if float(_veh.get("hold", 0.0)) > 0.0 else -1
+	if at >= 0:
+		var ti: int = _term_of(int(_veh["path"]), at)
+		var nm: String = String(terms[ti]["name"]) if ti >= 0 else ""
+		return {"prompt": "İskele: " + nm, "prompt_sub": "Halatlar bağlı · E ile in", "prompt_key": "E"}
+	var dv: float = float(_veh["dir"])
+	var dest: int = _term_of(int(_veh["path"]), 1 if dv > 0.0 else 0)
+	var dn: String = String(terms[dest]["name"]) if dest >= 0 else "?"
+	return {"prompt": "Vapur → " + dn, "prompt_sub": "Kıç güvertesi · E: çay, simit, martı · simit: %d" % simit, "prompt_key": "E"}

@@ -38,6 +38,7 @@ var semt_ui = preload("res://ui/semt_adi.gd").new()   # v50 H10b semt adı (ENAB
 var copd = preload("res://world/cop_denetimi.gd").new()   # v44 H5c konteyner çevresi denetimi (ENABLED)
 var bus_stop = preload("res://world/durak_otobusu.gd").new()   # v44 H5c durağa yanaşan otobüs (ENABLED)
 var tram = preload("res://world/tramvay.gd").new()   # v55 U1 binilebilir T1 tramvayı (ENABLED)
+var vapur = preload("res://world/vapur_hatti.gd").new()   # v64 U3 binilebilir vapur (ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
 const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
@@ -147,6 +148,8 @@ func _build_world() -> void:
 	bus_stop.setup(self)
 	add_child(tram)
 	tram.setup(self)
+	add_child(vapur)
+	vapur.setup(self)
 	siren.setup(self)
 	traffic.siren = siren
 
@@ -317,7 +320,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_Q:
 			_patrol_act(false)
 		KEY_F:
-			if tram.riding:
+			if tram.riding or vapur.riding:
 				return
 			if car.driving:
 				_exit_car()
@@ -356,6 +359,8 @@ func _toggle_map() -> void:
 func _interact() -> void:
 	if tram.key_e():
 		return                                 # v55: tramvaydayken E = durakta in
+	if vapur.key_e():
+		return                                 # v64: iskelede sefer menüsü / vapurda güverte menüsü, yanaşınca in
 	var pos = player.position
 	if street.interact(pos):
 		return
@@ -594,7 +599,7 @@ func _intercity(r: String, link: Dictionary) -> void:
 
 # ---------- toplu taşıma ----------
 func _open_transit(station: int) -> bool:
-	var opts: Array = []
+	var opts: Array = vapur.menu_options(station)   # v64: gerçek vapur seferleri (iskele mekânında)
 	for line in transit.get("lines", []):
 		var stops: Array = line["stops"]
 		var idx = stops.find(station)
@@ -847,7 +852,7 @@ func _physics_process(delta: float) -> void:
 	if not busy:
 		if car.driving:
 			_drive(delta)
-		elif tram.riding:
+		elif tram.riding or vapur.riding:
 			last_move = Vector2.ZERO               # v55: tramvayda yürünmez, konumu tramvay verir
 		else:
 			_move(delta)
@@ -1032,4 +1037,7 @@ func _update_hud() -> void:
 	var tp: Dictionary = tram.hud_prompt()
 	if not tp.is_empty():
 		st.merge(tp, true)                     # v55: tramvay bekleme / yolculuk
+	var vpp: Dictionary = vapur.hud_prompt()
+	if not vpp.is_empty():
+		st.merge(vpp, true)                    # v64: vapur iskelesi / güverte
 	hud.update_state(st)

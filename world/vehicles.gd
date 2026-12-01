@@ -201,4 +201,6 @@ func pose_of(v: Dictionary) -> Array:
 	var sd: Vector2 = smp[1]
 	var dir: Vector2 = sd * float(v["dir"])
 	pos += Vector2(-dir.y, dir.x) * -(float(v["lane"]) + float(v.get("pull", 0.0)) * PULL_PX)
+	if v.has("face"):
+		dir = v["face"]                    # v64: vapur iskelede pruvası kıyıya bakar, kalkışta döner (world/vapur_hatti.gd)
 	return [pos, dir]
