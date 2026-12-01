@@ -307,6 +307,8 @@ func _build_chunk(k: Vector2i) -> void:
 		sdet.begin(Mesh.PRIMITIVE_TRIANGLES)
 		sd = sdet
 	var nb: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+	if Bld.ENABLED:
+		_bld.ads_begin()
 	for ty in range(k.y * CHUNK, mini((k.y + 1) * CHUNK, _h)):
 		for tx in range(k.x * CHUNK, mini((k.x + 1) * CHUNK, _w)):
 			var t: int = t_at(tx, ty)
@@ -456,6 +458,8 @@ func _build_chunk(k: Vector2i) -> void:
 	mi2.material_override = material
 	add_child(mi2)
 	_chunks[k] = mi2
+	if Bld.ENABLED:
+		_bld.flush_ads(mi2)                       # v35 kalkan duvarı reklam yazıları
 	if sdet != null:
 		var arr: Array = sdet.commit_to_arrays()
 		var verts = arr[Mesh.ARRAY_VERTEX]

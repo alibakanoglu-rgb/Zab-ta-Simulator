@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v35 — 01.12.2026 (test bekliyor)
+- **Bina parselleri (H1b):** sokak boyunca yan yana iki karo artık çoğu zaman tek bina: aynı renk, aynı kat sayısı, tek apartman kapısı. Kırma çatılar sıra sıra piramit yerine iki karoya yayılan **mahyalı çatı** oldu.
+- **Köşe binaları:** iki sokağın kesiştiği köşelerde üst katlar **pahlı** (köşegen cephe), her katta köşeyi dolduran **üçgen köşe balkonu** ve demir korkuluk, en üstte saçak. Zemin kat kare kaldı (köşe dükkânı, çarpışma değişmedi).
+- **Kalkan duvarı reklamları:** alçak bir binanın üstünde kalan sağır yan duvarlara arada bir boyanmış dev reklam: Turkcel, Trendoş, Doyurgan, Kardeşler Nakliyat, Kraliçe Kolonya... Bazıları yıllardır güneş yemiş, soluk. Metinler `data/duvar_reklamlari.json`'da (eklemesi kolay).
+- Balat/Fatih eski evleri birleşmez: dar ve rengârenk kalır.
+- **Kapatma:** `world3d/parcels3d.gd` içindeki `const ENABLED: bool = true` → `false` (v34 görünümü: her karo ayrı bina, kare köşe, reklam yok).
+- Riskler: orta-düşük. Bina tipi/yüksekliği artık parsel çapasından okunur (kamera çarpışması da aynı yüksekliği kullanır). Reklam yazıları parça başına birkaç Label3D (260 m'de kaybolur).
+
 ## v34 — 01.12.2026 (test bekliyor)
 - **Arnavut kaldırımı (H4):** tarihi yarımada (Eminönü, Sultanahmet, Balat...) ve Beyoğlu ara sokakları artık yarım kaydırmalı sıralarda yuvarlak taş döşeli; yağmurda taşlar parlar.
 - Kaldırımların yola bakan kenarında **granit bordür taşı**.

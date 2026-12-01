@@ -1,0 +1,21 @@
+{
+	"_aciklama": "v35 H1b: alçak komşunun üstünde kalan sağır kalkan duvarlarına boyanmış dev reklamlar. Parodi markalar; soluk=true eski boya (renk solgun).",
+	"reklamlar": [
+		{"marka": "TURKCEL", "slogan": "Çekmeyen yer kalmadı (asansör hariç)", "renk": "#1f4e9c", "yazi_renk": "#ffd23f"},
+		{"marka": "Trendoş", "slogan": "Kapıda ödeme, kapıda pişmanlık", "renk": "#f27a1a", "yazi_renk": "#ffffff"},
+		{"marka": "DOYURGAN", "slogan": "Aç kalma, kapıya gelsin", "renk": "#e02d4b", "yazi_renk": "#ffffff"},
+		{"marka": "Cıvıl Market", "slogan": "Her köşede bir tane, bazen iki", "renk": "#1d8f4e", "yazi_renk": "#ffffff"},
+		{"marka": "DEMLİK ÇAY", "slogan": "Tavşan kanı, sıfır stres", "renk": "#7a1e14", "yazi_renk": "#f4e3b2"},
+		{"marka": "Kardeşler Nakliyat", "slogan": "Eşya taşırız, dert taşımayız", "renk": "#f2c230", "yazi_renk": "#1c1c1c", "soluk": true},
+		{"marka": "PIRIL", "slogan": "Lekeye laf yok", "renk": "#2a86d1", "yazi_renk": "#ffffff"},
+		{"marka": "KRALİÇE KOLONYA", "slogan": "Limonun en kibarı · 80 derece", "renk": "#f6e7a8", "yazi_renk": "#2f5d1e", "soluk": true},
+		{"marka": "Usta Bilal Kombi", "slogan": "7/24 servis · Annen de bilir", "renk": "#c0392b", "yazi_renk": "#ffffff"},
+		{"marka": "SİMSİM", "slogan": "Susamı bol, sözü kısa", "renk": "#b5651d", "yazi_renk": "#fff4d6"},
+		{"marka": "DAMLA SU", "slogan": "19 litre, 4. kata kendi çıkmaz", "renk": "#4fb3e8", "yazi_renk": "#0b2e59"},
+		{"marka": "Emlak Rıza", "slogan": "Her yer satılık, sor bakalım", "renk": "#2d2d2d", "yazi_renk": "#ffcc00"},
+		{"marka": "GAZOZ 1923", "slogan": "Dedenden beri aynı köpük", "renk": "#d9d2c0", "yazi_renk": "#a3241b", "soluk": true},
+		{"marka": "Zirve Dershane", "slogan": "Hedef: anneni mutlu etmek", "renk": "#5b2a86", "yazi_renk": "#ffffff"},
+		{"marka": "TOST DÜNYASI", "slogan": "Karışık mı, kaşarlı mı? İkisi.", "renk": "#e8a33d", "yazi_renk": "#3b1e08"},
+		{"marka": "BiTaksim", "slogan": "Kısa mesafe? Biz de gideriz. Sanırım.", "renk": "#ffd400", "yazi_renk": "#111111"}
+	]
+}

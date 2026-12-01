@@ -12,7 +12,7 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### FAZ 1 — HARİTA (öncelik)
-**H1b. Bina parselleri (H1 sonrası):** şu an her 6 m'lik karo ayrı bina; köşe karolarında iki çıkma birleşmiyor (köşede küçük boşluk) ve kırma çatılar sıra sıra piramit gibi. Sokak boyunca 2 karoluk parsel birleştirme (aynı tip + yükseklik), köşe binasına pahlı/yuvarlak köşe, kalkan duvarına arada bir boyalı dev reklam.
+**H1c. Parsel ince ayarı (v35 sonrası):** taş apartman köşe pahına köşegen korniş; 3 karoluk parseller (geniş apartman); köşe pahında zemin kat köşe dükkânı kapısı.
 **H4b. Refüj ve köşe rampaları:** geniş caddelerde (3+ karo yol) ortada bordürlü refüj ve dikili ağaç — önce `world/vehicles.gd` şerit ofsetlerini kontrol et (araçlar refüjün içinden geçmesin); kaldırım köşelerinde ve yaya geçidi hizasında rampa.
 **H5. Sokak mobilyası:** elektrik direği + kablo, çöp konteyneri (taşan poşet), otobüs durağı (reklam panolu), büfe, ATM, çay ocağı, demir bariyer/delineatör, park halindeki araç ve motosikletler, sokak kedisi/köpeği (sevgiyle), mama kabı. Veri güdümlü: `data/sokak_esyasi.json` yoğunluk tablosu (semt başına).
 **H6. Arazi ve yokuşlar:** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel.
@@ -43,6 +43,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v35: H1b bina parselleri (`world3d/parcels3d.gd`: 2 karoluk parsel birleştirme + mahyalı kırma çatı, köşe pahı + üçgen köşe balkonu, kalkan duvarına boyalı parodi reklam `data/duvar_reklamlari.json`).
 - v1–v8: 3D şehir, Inter font + yeni arayüz, akıllı telefon, bildirim kartları, başlangıç noktası düzeltmesi, simge yapılar, semt cepheleri, Hunyuan zabıta modeli + iskeletsiz yürüme, prosedürel yayalar ve araçlar, sokak lambaları, yol şeritleri, işgal eşyaları, dönen minimap, trafik sırası, korna, kaldırımda yürüyen yayalar.
 - v9: F3 FPS sayacı (FPS, ms, çizim çağrısı).
 - v10: Uçan mekân tabelaları uzaklığa göre küçülür ve solar.

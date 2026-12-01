@@ -58,6 +58,11 @@ var _h: int = 0
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 const FL = preload("res://world3d/facade_life3d.gd")   # v32 cephe hayatı (FL.ENABLED ile kapanır)
 var _fl = null
+const PC = preload("res://world3d/parcels3d.gd")      # v35 H1b parseller, köşe pahı, duvar reklamı (PC.ENABLED)
+var _pc = null
+var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
+var _pdir: int = 0             # parsel eşinin yönü (parcels3d.partner_dir)
+var _ah: float = 0.0           # parsel başına sabit rastgele sayı (iki yarı aynı kiremidi seçsin)
 var _x0: float = 0.0           # işlenen karonun köşesi
 var _z0: float = 0.0
 
@@ -65,6 +70,7 @@ var _z0: float = 0.0
 func _init(c, facade: Array, pal: Array) -> void:
 	city = c
 	_fl = FL.new(self)
+	_pc = PC.new(self)
 	_facade = facade
 	_pal = pal
 
@@ -74,6 +80,7 @@ func reset(w: int, h: int) -> void:
 	_h = h
 	_type.resize(w * h)
 	_type.fill(255)
+	_pc.reset(w, h)
 
 
 # Karonun bina tipi (önbellekli; aynı karo her zaman aynı tipi alır).
@@ -85,6 +92,10 @@ func kind_of(tx: int, ty: int) -> int:
 	if v != 255:
 		return v
 	v = _pick(tx, ty)
+	if PC.ENABLED and v != PLAZA:
+		var a: Vector2i = _pc.anchor(tx, ty)
+		if a.x != tx or a.y != ty:
+			v = _pick(a.x, a.y)
 	_type[i] = v
 	return v
 
@@ -116,6 +127,10 @@ func _road_near(x0: int, y0: int, x1: int, y1: int) -> bool:
 
 # Üst kat sayısı (zemin kat hariç).
 func _floors(k: int, tx: int, ty: int) -> int:
+	if PC.ENABLED and k != PLAZA:
+		var a: Vector2i = _pc.anchor(tx, ty)
+		tx = a.x
+		ty = a.y
 	var g: int = city._g(tx, ty)
 	match k:
 		OLD:
@@ -230,10 +245,20 @@ func _rail(s2: SurfaceTool, s: int, u0: float, u1: float, d: float, y0: float, y
 func build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 	_x0 = float(tx) * TILE
 	_z0 = float(ty) * TILE
-	rng.seed = tx * 92821 + ty * 68917 + 7
+	var ax: int = tx
+	var ay: int = ty
+	_pdir = 0
+	if PC.ENABLED:
+		var an: Vector2i = _pc.anchor(tx, ty)
+		ax = an.x
+		ay = an.y
+		_pdir = _pc.partner_dir(tx, ty)
+	_part = ax != tx or ay != ty
+	_ah = city._hash(ax + 5, ay + 9)
+	rng.seed = ax * 92821 + ay * 68917 + 7
 	var k: int = kind_of(tx, ty)
 	var sty: int = city._st(tx, ty)
-	var g: int = city._g(tx, ty)
+	var g: int = city._g(ax, ay)
 	var n: int = _floors(k, tx, ty)
 	var gf: Array = GF[k]
 	var gh: float = float(gf[0])
@@ -259,11 +284,12 @@ func build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 			wa = A_GLASS
 		_:
 			wall = _facade[sty * 5 + (g / 5) % 5]
-	wall = _wa(wall * (0.95 + 0.08 * city._hash(tx, ty)), wa)
+	wall = _wa(wall * (0.95 + 0.08 * city._hash(ax, ay)), wa)
 	var blank: Color = _wa(Color(wall.r, wall.g, wall.b).lerp(Color(0.70, 0.68, 0.64), 0.55), A_BLANK)
 	if k == PLAZA:
 		blank = wall
-	var hip: bool = k == APT and sty <= 2 and n >= 2 and city._hash(tx + 13, ty + 71) < 0.38
+	_pc.begin(tx, ty, k, n)
+	var hip: bool = k == APT and sty <= 2 and n >= 2 and city._hash(ax + 13, ay + 71) < 0.38 and not _pc.on
 	var pw_top: float = h - 0.5 if hip else h
 	var roof: Color = _pal[sty * 5 + g % 5]
 	roof = Color(roof.r, roof.g, roof.b).lerp(Color(0.55, 0.54, 0.52), 0.5)
@@ -276,6 +302,8 @@ func build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 			var nh: float = city.height_at(tx + nv.x, ty + nv.y)
 			if nh < pw_top:
 				city._side(st, _x0, _z0, _x0 + TILE, _z0 + TILE, nh, pw_top, s, blank)
+				if PC.ENABLED and k != PLAZA:
+					_pc.maybe_ad(st, tx, ty, s, nh, pw_top)
 		else:
 			street[s] = true
 	match k:
@@ -293,6 +321,7 @@ func build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 
 # Düz çatı eşyaları: su deposu, güneş enerjili termosifon, çanak anten, merdiven kulesi.
 func _roof_items(st: SurfaceTool, sd: SurfaceTool, h: float, wall: Color, tower: bool) -> void:
+	rng.seed = int(_x0 * 7.0 + _z0 * 131.0) + 11       # parselin iki yarısında aynı depo tekrar etmesin
 	if tower and rng.randf() < 0.55:
 		var tc: Color = _wa(_dk(wall, 0.92), 1.0)
 		var px: float = _x0 + 0.6 + rng.randf() * 2.6
@@ -376,33 +405,34 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 	var trim: Color = Color(0.9, 0.89, 0.85)
 	var slab: Color = Color(0.78, 0.77, 0.74)
 	var wt: float = h - 0.5 if hip else h
-	var entrance: bool = true
+	var entrance: bool = not _part
 	for s in 4:
 		if not street[s]:
 			continue
-		_fq(st, s, 0.0, TILE, 0.0, 0.0, wt, wall)
+		_pc.wall(st, s, wt, wall, gh)
 		var cu0: float = 9.0
 		var cu1: float = -9.0
 		_fb(sd, s, 0.0, TILE, 0.0, 0.14, gh - 0.06, gh + 0.12, trim, _dk(trim, 0.85), true)
 		if not hip:
-			_fb(sd, s, 0.0, TILE, -0.05, 0.12, h - 0.1, h + 0.06, trim, _dk(trim, 0.85), true)
+			_fb(sd, s, _pc.lo(s), _pc.hi(s), -0.05, 0.12, h - 0.1, h + 0.06, trim, _dk(trim, 0.85), true)
 		if n < 1:
 			if FL.ENABLED:
-				_fl.side(sd, s, APT, gh, fh, n, wt, sty, cu0, cu1, entrance, 0.0)
+				var nz0: Vector2 = _pc.no_zone(s, cu0, cu1)
+				_fl.side(sd, s, APT, gh, fh, n, wt, sty, nz0.x, nz0.y, entrance, 0.0)
 				entrance = false
 			continue
 		var r: float = rng.randf()
 		if sty <= 2 and n >= 2 and r < 0.4:
 			# cumba: birinci kattan son kata kadar 0.9 m çıkma, iki pencereli
 			var ctop: float = gh + float(n) * fh
-			_fb(st, s, 1.5, 4.5, 0.0, 0.9, gh, ctop, _wa(roof, 1.0), wall, true)
-			cu0 = 1.5
-			cu1 = 4.5
-			_fb(sd, s, 1.35, 4.65, 0.0, 1.05, ctop, ctop + 0.12, trim, _dk(trim, 0.85), true)
+			cu0 = _pc.ua(s, 1.5)
+			cu1 = _pc.ub(s, 4.5)
+			_fb(st, s, cu0, cu1, 0.0, 0.9, gh, ctop, _wa(roof, 1.0), wall, true)
+			_fb(sd, s, cu0 - 0.15, cu1 + 0.15, 0.0, 1.05, ctop, ctop + 0.12, trim, _dk(trim, 0.85), true)
 		elif r < 0.88:
 			var full: bool = rng.randf() < 0.45
-			var u0: float = 0.3 if full else 1.5
-			var u1: float = 5.7 if full else 4.5
+			var u0: float = _pc.ua(s, 0.3 if full else 1.5)
+			var u1: float = _pc.ub(s, 5.7 if full else 4.5)
 			cu0 = u0
 			cu1 = u1
 			for i in n:
@@ -416,15 +446,22 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 					if FL.ENABLED:
 						_fl.balcony(sd, s, u0, u1, yb)
 		if FL.ENABLED:
-			_fl.side(sd, s, APT, gh, fh, n, wt, sty, cu0, cu1, entrance, 0.0)
+			var nz: Vector2 = _pc.no_zone(s, cu0, cu1)
+			_fl.side(sd, s, APT, gh, fh, n, wt, sty, nz.x, nz.y, entrance, 0.0)
 			entrance = false
+	_pc.corner_balconies(sd, gh, fh, n, slab)
 	if hip:
-		_hip(st, h - 0.5, 1.6, 0.4, _wa(TILE_PAL[rng.randi() % 3], A_TILE))
+		var tcol: Color = _wa(TILE_PAL[int(_ah * 3.0) % 3], A_TILE)
+		if _pdir > 0:
+			_pc.hip_half(st, h - 0.5, 1.6, 0.4, tcol, _pdir)      # v35: iki karoya yayılan mahyalı çatı
+		else:
+			_hip(st, h - 0.5, 1.6, 0.4, tcol)
 		_top(st, h - 0.5, roof)
 	else:
-		_top(st, h - 0.4, roof)
+		_pc.top(st, h - 0.4, roof)
 		_parapet_back(st, street, h, wall)
-		_roof_items(st, sd, h - 0.4, wall, n >= 3)
+		if not _pc.on:
+			_roof_items(st, sd, h - 0.4, wall, n >= 3)
 
 
 func _first(street: Array) -> int:
@@ -443,8 +480,11 @@ func _parapet_back(st: SurfaceTool, street: Array, h: float, wall: Color) -> voi
 	var inner: Color = _wa(_dk(wall, 0.8), 1.0)
 	for s in 4:
 		if street[s]:
-			_fq(st, s, 0.0, TILE, -0.2, h - 0.4, h, inner)
-			_q(st, _p(s, 0.0, -0.2, h), _p(s, TILE, -0.2, h), _p(s, TILE, 0.0, h), _p(s, 0.0, 0.0, h), Vector3.UP, inner)
+			var u0: float = _pc.lo(s)
+			var u1: float = _pc.hi(s)
+			_fq(st, s, u0, u1, -0.2, h - 0.4, h, inner)
+			_q(st, _p(s, u0, -0.2, h), _p(s, u1, -0.2, h), _p(s, u1, 0.0, h), _p(s, u0, 0.0, h), Vector3.UP, inner)
+	_pc.parapet_diag(st, h, inner)
 
 
 # (b) Eski ev (Fatih/Balat): renkli cephe, üst katlar 0.6 m çıkma + payandalar, kiremit beşik çatı.
@@ -496,19 +536,24 @@ func _stone(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 	for s in 4:
 		if not street[s]:
 			continue
-		_fq(st, s, 0.0, TILE, 0.0, 0.0, h, wall)
+		_pc.wall(st, s, h, wall, gh)
+		var ul: float = _pc.lo(s)
+		var uh: float = _pc.hi(s)
 		# büyük korniş (gölge atar) + dişli alt bant
-		_fb(st, s, 0.0, TILE, 0.0, 0.55, h - 0.75, h - 0.42, light, _dk(light, 0.88), true)
-		_fb(sd, s, 0.0, TILE, 0.0, 0.28, h - 0.98, h - 0.75, _dk(light, 0.95), _dk(light, 0.8), true)
+		_fb(st, s, ul, uh, 0.0, 0.55, h - 0.75, h - 0.42, light, _dk(light, 0.88), true)
+		_fb(sd, s, ul, uh, 0.0, 0.28, h - 0.98, h - 0.75, _dk(light, 0.95), _dk(light, 0.8), true)
 		_fb(sd, s, 0.0, TILE, 0.0, 0.22, gh - 0.1, gh + 0.18, light, _dk(light, 0.85), true)
 		for i in range(1, n):
 			var yl: float = gh + float(i) * fh
-			_fb(sd, s, 0.0, TILE, 0.0, 0.1, yl - 0.05, yl + 0.1, light, _dk(light, 0.85), true)
+			_fb(sd, s, ul, uh, 0.0, 0.1, yl - 0.05, yl + 0.1, light, _dk(light, 0.85), true)
 		var cumba: bool = n >= 3 and rng.randf() < 0.3
+		var sc0: float = _pc.ua(s, 1.0)
+		var sc1: float = _pc.ub(s, 5.0)
 		if cumba:
-			_fb(st, s, 1.0, 5.0, 0.0, 0.7, gh + fh, gh + float(n) * fh, light, wall, true)
+			_fb(st, s, sc0, sc1, 0.0, 0.7, gh + fh, gh + float(n) * fh, light, wall, true)
 		if FL.ENABLED:
-			_fl.side(sd, s, STONE, gh, fh, n, h - 1.0, 1, 1.0 if cumba else 9.0, 5.0 if cumba else -9.0, s == _first(street), 0.0)
+			var nz: Vector2 = _pc.no_zone(s, sc0 if cumba else 9.0, sc1 if cumba else -9.0)
+			_fl.side(sd, s, STONE, gh, fh, n, h - 1.0, 1, nz.x, nz.y, s == _first(street) and not _part, 0.0)
 		for i in n:
 			if cumba and i > 0:
 				break
@@ -519,14 +564,19 @@ func _stone(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 				if i > 0 and rng.randf() < 0.35:
 					continue
 				var cu: float = 1.0 + 2.0 * float(kk)
+				if cu - 0.55 < ul or cu + 0.55 > uh:
+					continue
 				_fb(sd, s, cu - 0.55, cu + 0.55, 0.0, 0.38, wb - 0.14, wb, slab, _dk(slab, 0.85), true)
 				_rail(sd, s, cu - 0.5, cu + 0.5, 0.36, wb, wb + 0.85)
-	_top(st, h - 0.3, roof)
+	_pc.corner_balconies(sd, gh, fh, n, slab)
+	_pc.top(st, h - 0.3, roof)
 	_parapet_back(st, street, h, wall)
 	# bacalar (Beyoğlu çatıları)
 	for i in 2:
 		var bx: float = _x0 + 0.6 + rng.randf() * 4.4
 		var bz: float = _z0 + 0.6 + rng.randf() * 4.4
+		if _pc.in_cut(bx, bz):
+			continue
 		_box(sd, bx, bz, bx + 0.6, bz + 0.5, h - 0.3, h + 1.2, _dk(light, 0.7), _dk(light, 0.8), false)
 	if rng.randf() < 0.5:
 		_dish(sd, _x0 + 1.0 + rng.randf() * 4.0, h - 0.3, _z0 + 1.0 + rng.randf() * 4.0)
@@ -542,7 +592,7 @@ func _kacak(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 		if n >= 1 and rng.randf() < 0.45:
 			_fb(st, s, 0.0, TILE, 0.0, 0.9, gh, gh + 0.18, conc, _dk(conc, 0.85), true)
 		if FL.ENABLED:
-			_fl.side(sd, s, KACAK, gh, fh, n, h, 3, 9.0, -9.0, s == _first(street), 0.0)
+			_fl.side(sd, s, KACAK, gh, fh, n, h, 3, 9.0, -9.0, s == _first(street) and not _part, 0.0)
 	_top(st, h, roof.lerp(conc, 0.6))
 	if rng.randf() < 0.75:
 		# "bir kat daha çıkacağız": kolonlar ve paslı filiz demirleri
@@ -591,3 +641,12 @@ func _plaza(st: SurfaceTool, sd: SurfaceTool, street: Array, tx: int, ty: int, h
 		var px: float = _x0 + 1.0 + rng.randf() * 2.5
 		var pz: float = _z0 + 1.0 + rng.randf() * 2.5
 		_box(sd, px, pz, px + 2.0, pz + 1.5, h - 0.3, h + 1.1, metal, _dk(metal, 0.85), false)
+
+
+# v35: parça kurulurken boyanan duvar reklamlarının yazıları (city3d._build_chunk çağırır)
+func ads_begin() -> void:
+	_pc.ads_begin()
+
+
+func flush_ads(parent: Node3D) -> void:
+	_pc.make_labels(parent)
