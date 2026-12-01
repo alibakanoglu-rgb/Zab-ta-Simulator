@@ -62,6 +62,7 @@ const SEMT = preload("res://world3d/semt3d.gd")      # v48 H10 semt kimlikleri (
 const PC = preload("res://world3d/parcels3d.gd")      # v35 H1b parseller, köşe pahı, duvar reklamı (PC.ENABLED)
 const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c sabit bina tabanı + istinat kaidesi (KD.ENABLED)
 const TA = preload("res://world3d/tas_apartman3d.gd")  # v98 Ö3 Beyoğlu taş apartmanı balkonları, köşe kuşağı (TA.ENABLED)
+const YP = preload("res://world3d/yipranma3d.gd")    # v99 Ö3 Tarlabaşı yıpranması (YP.ENABLED)
 const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
@@ -70,6 +71,7 @@ var _ah: float = 0.0           # parsel başına sabit rastgele sayı (iki yarı
 var _x0: float = 0.0           # işlenen karonun köşesi
 var _z0: float = 0.0
 var _kb: float = 0.0           # v60: bu karonun sabit taban yüksekliği (kaide3d)
+var _worn: bool = false        # v99: yıpranmış cephe (yipranma3d; facade_life çamaşır sıklığı)
 
 
 func _init(c, facade: Array, pal: Array) -> void:
@@ -310,6 +312,9 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 				var pal: Array = sm["palet"]
 				wall = pal[(g / 5 + ax + ay * 3) % pal.size()]
 	wall = _wa(wall * (0.95 + 0.08 * city._hash(ax, ay)), wa)
+	_worn = YP.is_worn(self, k, ax, ay)
+	if _worn:
+		wall = YP.wall(wall, k)
 	var blank: Color = _wa(Color(wall.r, wall.g, wall.b).lerp(Color(0.70, 0.68, 0.64), 0.55), A_BLANK)
 	if k == PLAZA:
 		blank = wall
@@ -590,7 +595,7 @@ func _stone(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 		for i in range(1, n):
 			var yl: float = gh + float(i) * fh
 			_fb(sd, s, ul, uh, 0.0, 0.1, yl - 0.05, yl + 0.1, light, _dk(light, 0.85), true)
-		var cumba: bool = n >= 3 and rng.randf() < 0.3
+		var cumba: bool = n >= 3 and rng.randf() < (0.6 if _worn else 0.3)
 		var sc0: float = _pc.ua(s, 1.0)
 		var sc1: float = _pc.ub(s, 5.0)
 		if cumba:

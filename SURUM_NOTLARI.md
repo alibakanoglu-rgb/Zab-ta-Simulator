@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v99 — 01.12.2026 (test bekliyor)
+- **Tarlabaşı yıpranmış görünüyor (Ö3, referans görsellerden):** Tarlabaşı-Dolapdere'de taş ve apartman binalarının çoğu, Kasımpaşa'da yarısı artık yorgun: sıva yer yer büyük lekeler hâlinde dökülmüş, altından kırmızı tuğla örgü görünüyor; kopmuş sıva kenarları, yukarıdan inen su izleri, dipte kir. Duvar rengi solgun bej-gri.
+- **Pencereler:** pervazlar solmuş, bazı pencereler tahtayla kapatılmış (gece ışık yanmaz), pencere yanlarında soyulmuş yeşil boyalı panjurlar; zemin kattaki inik kepenkler de soyulmuş yeşil.
+- **Hayat:** bu binalarda kapalı çıkma iki kat daha sık; sokağın üstünden karşı binaya çamaşır ipleri ve balkonlarda asılı çamaşır neredeyse her yerde.
+- Yıpranma oranı semt başına `data/semtler.json` içindeki `"yipranma"` alanıyla ayarlanır (0 yok, 1 her bina).
+- **Kapatma:** `world3d/yipranma3d.gd` `const ENABLED: bool = true` → `false` (shader etkisi de kendiliğinden kalkar).
+- Riskler: orta. Gölgelendiriciye (city.gdshader) yeni gürültü fonksiyonu eklendi; Godot shader derleme hatası verirse binalar pembe/beyaz görünür — o durumda bu sürümü bildir. Tuğla lekesi pencere modülünü bilmez, bazen pencerenin hemen kenarından geçer.
+
 ## v98 — 01.12.2026 (test bekliyor)
 - **Beyoğlu/Cihangir taş apartmanları (Ö3, referans görsellerden):** cephenin ortasındaki pencere aksında artık her katta gerçek bir balkon var — 0.9 m dışa çıkan döşeme, ferforje korkuluk ve altında iki taş konsol (payanda). Diğer pencerelerde ara sıra sığ Fransız balkonu (en çok birinci katta).
 - **Köşe binalar:** pahlı köşede 1. ve 2. katta köşeyi dolaşıp iki sokağa da taşan dökme demir balkon kuşağı; üst katlarda köşegen yüzde konsollu küçük balkonlar.

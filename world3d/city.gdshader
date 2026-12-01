@@ -22,6 +22,37 @@ float rnd(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 }
 
+// v99 yıpranma (yipranma3d.gd): yumuşak değer gürültüsü
+float vn(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(rnd(i), rnd(i + vec2(1.0, 0.0)), f.x), mix(rnd(i + vec2(0.0, 1.0)), rnd(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+// v99 Tarlabaşı: dökülmüş sıvanın altından tuğla, kırık kenar gölgesi, su izi, dipte kir.
+vec3 worn_wall(vec3 c, float along, float y) {
+	vec2 q = vec2(along, y);
+	float nz = vn(q * 0.55) * 0.65 + vn(q * 1.9 + vec2(7.3, 1.1)) * 0.35;
+	if (nz > 0.64) {
+		float row = floor(y / 0.2);
+		float off = mod(row, 2.0) * 0.15;
+		c = vec3(0.56, 0.29, 0.21) * (0.82 + 0.3 * rnd(vec2(floor((along + off) / 0.3), row)));
+		if (fract(y / 0.2) < 0.13 || fract((along + off) / 0.3) < 0.07) {
+			c = vec3(0.52, 0.49, 0.45);
+		}
+	} else if (nz > 0.6) {
+		c *= 0.74;                                   // kopmuş sıva kenarı
+	} else {
+		c *= 0.9 + 0.12 * vn(q * 4.0);               // lekeli sıva
+	}
+	float col = rnd(vec2(floor(along / 0.55), 2.3));
+	if (col > 0.68) {
+		c *= 1.0 - 0.2 * smoothstep(0.0, 1.0, fract(-y / 3.2)) * (col - 0.68) * 3.0;   // yukarıdan inen su izi
+	}
+	return c * mix(0.8, 1.0, smoothstep(0.0, 2.2, y));
+}
+
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
@@ -69,6 +100,7 @@ void fragment() {
 	else if (a < 0.975) { kind = 10; }
 	else if (a < 0.985) { kind = 11; }
 	bool wall = kind <= 5 && vert;
+	bool worn = wall && ((kind == 2 && a < 0.235) || (kind == 0 && a < 0.47));   // v99 yıpranmış cephe
 	if (kind == 6) {
 		// korkuluk: COLOR.r demir tonu, COLOR.b = üst kenar (mod 4 m) / 4; aralar delinir
 		float dt = mod(COLOR.b * 4.0 - wpos.y, 4.0);
@@ -92,6 +124,9 @@ void fragment() {
 		c = mix(c, vec3(0.30, 0.40, 0.50), kind == 4 ? 0.5 : 0.18);
 		em = night * (kind == 4 ? 0.45 : 0.3);
 		wall = false;
+	}
+	if (wall && worn) {
+		c = worn_wall(c, along, wpos.y);
 	}
 	// tür başına kat düzeni: G zemin kat, F kat yüksekliği, M pencere modülü, wb pencere kutusu
 	float G = 3.4;
@@ -127,6 +162,9 @@ void fragment() {
 				bool shut = id > 0.85 || (kepenk > 0.5 && id2 > 0.3 && night > 0.3 + 0.4 * id2);
 				if (shut) {
 					c = vec3(0.45, 0.46, 0.48) * (fract(wpos.y / 0.09) < 0.25 ? 0.78 : 1.0);   // oluklu kepenk
+						if (worn) {
+							c = mix(vec3(0.37, 0.48, 0.35), vec3(0.47, 0.44, 0.4), step(0.58, vn(vec2(along, wpos.y) * 3.0))) * (fract(wpos.y / 0.09) < 0.25 ? 0.8 : 1.0);   // soyulmuş yeşil boya
+						}
 				} else {
 					c = vec3(0.16, 0.21, 0.25);                                   // vitrin camı
 					em = night * 0.8 + 0.08;
@@ -200,9 +238,17 @@ void fragment() {
 			if (kind == 2 && m < 0.5 && fy > wb.w + 0.02 && fy < wb.w + 0.1 && fx > wb.x - 0.07 && fx < wb.y + 0.07) {
 				c = mix(c, vec3(0.95, 0.93, 0.88), 0.5);                          // pencere alınlığı
 			}
+			if (worn && m < 0.5 && rnd(vec2(cell, 7.7 + fl)) > 0.5 && fy > wb.z && fy < wb.w
+					&& ((fx > wb.x - 0.13 && fx < wb.x - 0.02) || (fx > wb.y + 0.02 && fx < wb.y + 0.13))) {
+				c = mix(vec3(0.37, 0.48, 0.35), vec3(0.5, 0.47, 0.42), step(0.55, vn(vec2(along, wpos.y) * 5.0)));   // soyulmuş yeşil panjur
+			}
+			if (worn && m > 1.5 && wid < 0.1) {
+				c = vec3(0.46, 0.37, 0.27) * (fract(wpos.y / 0.16) < 0.12 ? 0.7 : 1.0);   // tahtayla kapatılmış pencere
+				m = 3.0;
+			}
 			if (m > 0.5 && m < 1.5) {
-				c = mix(c, vec3(0.93, 0.92, 0.88), kind == 3 ? 0.2 : 0.65);      // pervaz
-			} else if (m > 1.5) {
+				c = mix(c, vec3(0.93, 0.92, 0.88), kind == 3 ? 0.2 : (worn ? 0.35 : 0.65));      // pervaz
+			} else if (m > 1.5 && m < 2.5) {
 				c = vec3(0.22, 0.30, 0.38) + vec3(0.10) * (fy - wb.z);
 				if (fy > wb.w - 0.07) {
 					c *= 0.55;                                                    // girinti gölgesi

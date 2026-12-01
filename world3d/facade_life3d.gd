@@ -158,6 +158,8 @@ func _across(sd: SurfaceTool, s: int, gh: float, fh: float, n: int, h: float, st
 	var oh: float = b.city.height_at(tx + dx * (gap + 1), ty + dy * (gap + 1))
 	var dist: float = float(gap) * 6.0
 	var laundry_p: float = 0.35 if (sty == 0 or sty == 1 or sty == 3) else 0.1
+	if b._worn:
+		laundry_p = 0.85                                # v99 Tarlabaşı: sokak üstünde çamaşır ipleri
 	if rng.randf() < 0.45 and h > 6.5 and oh > 6.5:
 		var y0: float = minf(gh + 2.6 + rng.randf() * 1.5, minf(h, oh) - 0.5)
 		var u: float = 0.5 + rng.randf() * 5.0
@@ -183,7 +185,7 @@ func balcony(sd: SurfaceTool, s: int, u0: float, u1: float, yb: float) -> void:
 		b._fb(sd, s, u - 0.14, u + 0.14, 0.7, 0.95, y, y + 0.26, pc, b._dk(pc, 0.85), false)
 		var lc: Color = Color(0.86, 0.16, 0.22) if rng.randf() < 0.5 else Color(0.24, 0.48, 0.2)
 		b._fb(sd, s, u - 0.18, u + 0.18, 0.66, 0.99, y + 0.26, y + 0.5, lc, Color(0.2, 0.42, 0.17), false)
-	if rng.randf() < 0.3:
+	if rng.randf() < (0.75 if b._worn else 0.3):
 		var p0: Vector3 = b._p(s, u0 + 0.1, 0.55, y + 1.75)
 		var p1: Vector3 = b._p(s, u1 - 0.1, 0.55, y + 1.75)
 		_sag(sd, p0, p1, 0.08, Color(0.8, 0.8, 0.78), true)

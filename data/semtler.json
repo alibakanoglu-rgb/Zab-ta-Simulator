@@ -742,6 +742,7 @@
    "plaza": 0.0,
    "palet": "beton",
    "tabela": 0.7,
+   "yipranma": 0.9,
    "not": "Yorgun taş evler, çamaşır ipleri",
    "ad": "Tarlabaşı-Dolapdere",
    "rect": [
@@ -773,6 +774,7 @@
    "plaza": 0.0,
    "palet": "beton",
    "tabela": 0.9,
+   "yipranma": 0.45,
    "not": "Mahalle dokusu, yokuş",
    "ad": "Kasımpaşa-Tepebaşı",
    "rect": [
