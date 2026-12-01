@@ -180,6 +180,14 @@
    "hedef": 50
   },
   {
+   "id": "ust_gecit_10",
+   "ad": "32 Basamak",
+   "acik": "Metrobüs üst geçidine merdivenden yürüyerek 10 kez çık.",
+   "tur": "stat",
+   "anahtar": "ust_gecit",
+   "hedef": 10
+  },
+  {
    "id": "final",
    "ad": "Ben Demiştim",
    "acik": "Ahmet ile Zeynep'in düğününe katıl.",

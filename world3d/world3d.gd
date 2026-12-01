@@ -581,6 +581,7 @@ func _update_player(delta: float) -> void:
 	if carsi != null and carsi.inside:
 		player_root.position.y = float(carsi.floor_y) + bob    # v75: çarşı içi döşemesi
 	player_root.position.y += float(main.metrobus.plat_y())    # v80: metrobüs peronu zeminden 35 cm yüksek
+	player_root.position.y += float(main.ust_gecit.lift())     # v87: üst geçit merdiveni / döşemesi
 	if player_body:
 		# iskelet gelene kadar basit yürüme hissi: öne eğilme + yana salınım
 		var lean: float = (0.1 if running else 0.03) if moving else 0.0
@@ -657,6 +658,7 @@ func _update_camera(delta: float) -> void:
 		if pos.distance_to(target) > 0.2:
 			cam.look_at(target, Vector3.UP)
 		return
+	pos = main.ust_gecit.cam_fix(pos, target)   # v87: üst geçitte kamera çatının altında
 	if _clock < 0.2 or _cam_snap:
 		cam.global_position = pos             # ilk karede / mod değişiminde doğrudan yerine otur
 		_cam_snap = false

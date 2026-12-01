@@ -42,6 +42,7 @@ var vapur = preload("res://world/vapur_hatti.gd").new()   # v64 U3 binilebilir v
 var dolmus = preload("res://world/dolmus.gd").new()   # v65 U4a dolmuşa el kaldırma (ENABLED)
 var otobus = preload("res://world/otobus_hatti.gd").new()   # v67 U4 cadde durakları, binilebilir otobüs (ENABLED)
 var metrobus = preload("res://world/metrobus.gd").new()   # v80 U4b metrobüs koridoru, üst geçitli istasyonlar (ENABLED)
+var ust_gecit = preload("res://world/ust_gecit.gd").new()   # v87 U4c-b metrobüs üst geçidinde yürüme (ENABLED)
 var kuruyemis = preload("res://world/kuruyemis.gd").new()   # v82 U3m-c Yemiş kuruyemişçileri E menüsü (ENABLED)
 var acil_arac = preload("res://world/acil_arac.gd").new()   # v85 U6b ambulans/itfaiye sireni ve yol verme (ENABLED)
 var taksi = preload("res://world/taksi.gd").new()   # v69 U5 BiTaksim: telefondan taksi (ENABLED)
@@ -162,6 +163,8 @@ func _build_world() -> void:
 	otobus.setup(self)
 	add_child(metrobus)
 	metrobus.setup(self)
+	add_child(ust_gecit)
+	ust_gecit.setup(self)
 	add_child(kuruyemis)
 	kuruyemis.setup(self)
 	add_child(acil_arac)
@@ -340,8 +343,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_Q:
 			_patrol_act(false)
 		KEY_F:
-			if tram.riding or vapur.riding or dolmus.riding or otobus.riding or metrobus.riding:
-				return
+			if tram.riding or vapur.riding or dolmus.riding or otobus.riding or metrobus.riding or ust_gecit.on:
+				return                             # v87: üst geçitteyken araç/scooter yok
 			if car.driving:
 				_exit_car()
 			elif player.position.distance_to(car.position) < 80.0:
@@ -385,6 +388,8 @@ func _interact() -> void:
 		return                                 # v65: dolmuşta "İnecek var!"
 	if otobus.key_e():
 		return                                 # v67: durakta otobüs bekle / otobüste durak isteği, in
+	if ust_gecit.key_e():
+		return                                 # v87: üst geçitte (kablo satıcısı / bilgi)
 	if metrobus.key_e():
 		return                                 # v80: metrobüs üst geçidi / peron / yolculuk
 	if kuruyemis.key_e():
@@ -939,7 +944,8 @@ func _move(delta: float) -> void:
 		p.y += step.y
 	_ignore_solid = false
 	player.position = p
-	_push_peds(p)
+	if not ust_gecit.on:
+		_push_peds(p)                          # v87: geçitteyken aşağıdaki yayalara çarpılmaz
 
 
 # Oyuncu yayanın içinden geçmesin: çok yakındaki yayayı yana kaydır (yaya yürünebilir zeminde kalır).
@@ -1004,6 +1010,8 @@ func _drive(delta: float) -> void:
 func _fits(p: Vector2) -> bool:
 	if w3d.carsi != null and w3d.carsi.inside:
 		return w3d.carsi.fits(p)               # v75: çarşı içinde yalnız koridor yürünür
+	if ust_gecit.on:
+		return ust_gecit.fits(p)               # v87: üst geçitte yalnız merdiven + döşeme yürünür
 	for o in FEET:
 		if not Game.is_land(p + o):
 			return false
@@ -1091,6 +1099,9 @@ func _update_hud() -> void:
 	var mpp: Dictionary = metrobus.hud_prompt()
 	if not mpp.is_empty():
 		st.merge(mpp, true)                    # v80: metrobüs üst geçidi / peron / yolculuk
+	var ugp: Dictionary = ust_gecit.hud_prompt()
+	if not ugp.is_empty():
+		st.merge(ugp, true)                    # v87: üst geçitte yürürken
 	var kyp: Dictionary = kuruyemis.hud_prompt()
 	if not kyp.is_empty():
 		st.merge(kyp, true)                    # v82: Yemiş kuruyemişçileri

@@ -15,7 +15,7 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U4c. Metrobüs ayrıntıları:** ((a) ve (d) v83'te bitti.) (b) üst geçitte gerçekten yürüme (şimdi E menüsüyle ışınlanılıyor); (c) Avrupa yakasına ikinci kesit (Zincirlikuyu–Mecidiyeköy) — haritanın kuzeyi su, yer açmak gerekir; (e) v44 `durak_otobusu.gd` ile v67 cadde otobüsleri birleştirilebilir; traffic otobüslerinde kapı açılması yok.
+**U4c. Metrobüs ayrıntıları:** ((a), (d) v83'te, (b) v87'de bitti.) (c) Avrupa yakasına ikinci kesit (Zincirlikuyu–Mecidiyeköy) — haritanın kuzeyi su, yer açmak gerekir; (e) v44 `durak_otobusu.gd` ile v67 cadde otobüsleri birleştirilebilir; traffic otobüslerinde kapı açılması yok.
 **U3m. Haliç ayrıntıları:** (a) ve (c) bitti (v81, v82). (b) Haliç vapuru Boğaz vapurunun aynısı; daha küçük "Haliç tipi" gövde (vapur3d) — dikkat: güverte yürüme (`vapur_hatti.deck_h`), salon ve `place_player` gövde ölçülerine bağlı; ayrı ölçü tablosu gerekir.
 **U6b. Araç çeşitliliği devamı:** (v84'te kurye, kamyonet, servis, çöp, ambulans, itfaiye geldi.) Kalan: simitçi arabası (kaldırımda itilen); trafik yoğunluğu saate göre (gece araçların bir kısmı kaldırıma park — dikkat: main.gd:980, crosswalks, street_life, taksi_el trafiği okuyor); 2D çarpışma boyu türe göre (motosiklet ince).
 
@@ -32,6 +32,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v87: U4c-b üst geçitte yürüme (`world/ust_gecit.gd` ENABLED: istasyon yerel bantları yan merdiven/döşeme/orta merdiven, main `_fits` kancası, world3d `lift()` + `cam_fix`, turnike `paid`, `deck_props` metrobus `_build_station`'dan; dolmus `ignore_focus` + `ust_gecit.on`; başarım `ust_gecit_10`).
 - v86: U5c BiTaksim uygulaması (phone `home_page`/PAGE=9, 0 sayfa çevirir; `taxi_info` = taksi.app_info; `_render_bitaksim/_bitaksim_key`) + yol ağında geliş (`world/taksi_rota.gd` ENABLED: karo BFS 7-14, köşe pahı, sağ şerit; taksi `_route/_rlen/_rs`).
 - v85: U6b acil araçlar (`world/acil_arac.gd` ENABLED: `yield_for` vehicles.gd her kare, acil pull −0.6, önündekiler 260 px içinde pull 1 + dur, acil ışık ve kuyruk atlar; hi-lo siren AudioStreamPlayer; `v["acil"]` arac_cesit.pick koyar).
 - v84: U6 araç çeşitliliği (`world3d/arac_cesit.gd` ENABLED; world3d `_vehicle_kind` taksi kontrolünden sonra `AC.pick` (h/13 %100), VEH_KINDS +6, `meshes.merge(AC.meshes())`; vehicle.gdshader köşe alfası 0.9 = çakar; hız çarpanı `v["ac_sp"]` ile bir kez). Kalan: U6b.

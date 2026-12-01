@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v87 — 01.12.2026 (test bekliyor)
+- **Metrobüs üst geçidi artık gerçekten yürünüyor (U4c-b):** yan merdiven kulesine doğru yürüyünce basamakları tek tek çıkarsın; döşemede yolun üstünden karşıya geçer, öbür kuleden inersin. Işınlanma yok (eski E menüsü yedek olarak duruyor).
+- **Turnike:** döşemenin ortasından perona inen merdivene girerken kart basılır (27 ₺). Perondan merdivenle çıkan zaten içeride sayılır, karşı kaldırıma ücretsiz iner.
+- Döşemede durup 3 sn aşağı bakınca trafik anı ("Trafik bir kolye gibi…"); her istasyonda battaniyesinde **seyyar kablo satıcısı** — E: kablo/kılıf al, muhabbet et ya da ruhsat sor (satıcı rekor sürede toplanır).
+- Kamera geçitteyken çatının altında kalır; merdiven saçağı baş payı için yükseltildi. Yeni başarım: **"32 Basamak"** (geçide 10 kez yürüyerek çık).
+- **Kapatma:** `world/ust_gecit.gd` `const ENABLED: bool = true` → `false` (merdivenler yalnız görüntü olur, geçiş eskisi gibi E menüsüyle).
+- Riskler: orta. Merdiven dibi kaldırımda değil de yolun üstündeyse inince en yakın kaldırıma alınırsın; yokuştaki istasyonlarda oyuncu basamağın birkaç cm üstünde/altında görünebilir. Takılırsan (yürüyemiyorsan) ekran görüntüsü at.
+
 ## v86 — 01.12.2026 (test bekliyor)
 - **BiTaksim artık telefonda ayrı uygulama (U5c):** ana ekran iki sayfa oldu — **0** tuşu sayfa çevirir; 2. sayfada **1 Harita**, **2 BiTaksim**. (Dikkat: Harita artık ana ekranda 0 değil, 0 → 1.)
 - BiTaksim ekranı: taksinin durumu (yolda / kapıda), işaretli hedef, tahmini ücret ve süre. **1** taksi çağır, **2** hedef seç (Harita'yı açar), **3** şoföre yaz ("Köşedeyim." — hangi köşe olduğu belirtilmedi), **4** iptal nasıl olur.

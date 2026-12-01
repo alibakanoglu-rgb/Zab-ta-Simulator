@@ -14,6 +14,7 @@ extends Node
 const ENABLED: bool = true
 const PATH_ID: String = "mb1"
 const TR = preload("res://world3d/terrain3d.gd")
+const UG = preload("res://world/ust_gecit.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const FARE: int = 27
 const DWELL: float = 9.0
@@ -437,7 +438,7 @@ func hud_prompt() -> Dictionary:
 		return {"prompt": "Metrobüs peronu · " + String(_st[_plat_i]["n"]), "prompt_sub": "E: yön seç ve bekle / üst geçitten çık", "prompt_key": "E"}
 	var sn: Array = _stair_near(main.player.position)
 	if not sn.is_empty():
-		return {"prompt": "Metrobüs üst geçidi · " + String(_st[int(sn[0])]["n"]), "prompt_sub": "E: perona in (%d ₺) / karşıya geç" % FARE, "prompt_key": "E"}
+		return {"prompt": "Metrobüs üst geçidi · " + String(_st[int(sn[0])]["n"]), "prompt_sub": ("Merdivene yürü ya da E: perona in (%d ₺) / karşıya geç" if UG.ENABLED else "E: perona in (%d ₺) / karşıya geç") % FARE, "prompt_key": "E"}
 	return {}
 
 
@@ -777,15 +778,16 @@ func _build_station(si: int, caps: Array) -> void:
 	for tx in [-1.8, -1.2, 1.2, 1.8]:
 		_box(sd, Vector3(float(tx), DECK_Y + 0.72, 0.9), Vector3(0.22, 1.0, 0.7), steel)
 		_box(sd, Vector3(float(tx), DECK_Y + 1.24, 0.6), Vector3(0.18, 0.06, 0.22), yellow)
+	UG.deck_props(self, sd, si)                # v87: döşemede seyyar kablo satıcısı
 	# merdivenler: orta (perona), iki yan kule (kaldırıma)
 	_stairs(st, 0.0, 0.7, 1.5, 1.5 + STAIR_RUN, DECK_Y + 0.22, PLAT_H, concrete, steel)
 	for g6 in [-1.0, 1.0]:
 		var sx: float = float(g6) * STAIR_X
 		_stairs(st, sx, STAIR_HW, -1.5, -1.5 - STAIR_RUN, DECK_Y + 0.22, 0.0, concrete, steel)
-		_box(st, Vector3(sx, DECK_Y + 1.5, -1.5 - STAIR_RUN * 0.5), Vector3(STAIR_HW * 2.0 + 0.3, 0.1, STAIR_RUN + 0.6), roof)   # merdiven saçağı
+		_box(st, Vector3(sx, DECK_Y + 2.7, -1.5 - STAIR_RUN * 0.5), Vector3(STAIR_HW * 2.0 + 0.3, 0.1, STAIR_RUN + 0.6), roof)   # merdiven saçağı (v87: baş payı, üstünde yürünüyor)
 		for zk in [-2.0, -1.5 - STAIR_RUN]:
-			_box(st, Vector3(sx + float(g6) * (STAIR_HW + 0.1), (DECK_Y + 1.5) * 0.5, float(zk)), Vector3(0.12, DECK_Y + 1.5, 0.12), steel)
-		_label(node, "M", Vector3(sx + float(g6) * 0.2, DECK_Y + 2.1, -1.5 - STAIR_RUN - 0.4), PI, 96, Color(0.85, 0.12, 0.14), 200.0)
+			_box(st, Vector3(sx + float(g6) * (STAIR_HW + 0.1), (DECK_Y + 2.7) * 0.5, float(zk)), Vector3(0.12, DECK_Y + 2.7, 0.12), steel)
+		_label(node, "M", Vector3(sx + float(g6) * 0.2, DECK_Y + 3.3, -1.5 - STAIR_RUN - 0.4), PI, 96, Color(0.85, 0.12, 0.14), 200.0)
 	var range_main: float = 650.0
 	var mi: MeshInstance3D = _mk(st, _mat, Vector3.ZERO, Basis.IDENTITY, range_main, true)
 	mi.get_parent().remove_child(mi)
