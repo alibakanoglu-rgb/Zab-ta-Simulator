@@ -89,10 +89,19 @@ func _ensure() -> void:
 				var curb: Vector2 = Vector2(dir.y, -dir.x)           # pose_of şerit kaydırması tarafı: kaldırım
 				var c: Vector2 = smp[0]
 				var found: Vector2 = Vector2.INF
-				var r: float = 28.0
-				while r <= 96.0:
+				if Game.tile_type(c) != 5:
+					continue                                   # köprü/ray üstünde durak olmaz
+				var r: float = 8.0
+				while r <= 160.0:
 					var q: Vector2 = c + curb * r
-					if Game.tile_type(q) != 5 and Game.is_land(q) and not Game.solid_at(q, 6.0):
+					var tt: int = Game.tile_type(q)
+					if tt == 6 or tt == 7:
+						break                                  # ray ya da köprü: durak yok
+					if not Game.is_land(q):
+						if r >= 48.0:
+							found = c + curb * (r - 20.0)     # yol bina/suya dayanıyor: yol kenarında kaldırım
+						break
+					if tt != 5 and r >= 24.0 and not Game.solid_at(q, 6.0):
 						found = q + curb * 6.0 if Game.is_land(q + curb * 6.0) else q
 						break
 					r += 8.0
