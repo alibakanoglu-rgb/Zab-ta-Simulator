@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v81 — 01.12.2026 (test bekliyor)
+- **Haliç Metro Köprüsü (U3m-a):** Haliç'in ortasında suda duran 3-4 karoluk anlamsız "köprü parçaları" kalktı (su oldu; vapurlar serbest). Yerine M2 metrosunun gerçek köprüsü: suyun 13 m üstünde iki hatlı beyaz tabliye, iki adet 64 m'lik H-pilon ve yelpaze askı halatları, suya inen ayaklar (Haliç vapuru rotalarından uzak tutulur), katener direkleri ve rayları, iki uçta kıyıda yeşil çatılı tünel ağzı (M2 yer altına girer).
+- Arada bir **gümüş-yeşil M2 treni** tünelden çıkıp köprüden geçer, öbür uçta tünele girer; bir süre sonra karşı hattan geri gelir (2,5 dakikalık tur).
+- Gece korkuluk lambaları ve pilon tepelerinde kırmızı ikaz ışıkları yanar. Uzaktan (2,5 km'ye kadar) pilon silueti görünür.
+- **Kapatma:** `world3d/halic_metro3d.gd` → `const ENABLED: bool = true` → `false` (köprü çizilmez; su karoları kalır).
+- Test: Galata Köprüsü'nden ya da Haliç vapurundan (Balat–Hasköy hattı köprünün altından geçer) batıya bak. Riskler: düşük. Köprüde yürünmez (karo yok); tünel ağzı blokları kıyıda 16 m'lik alanı kapatır.
+
 ## v80 — 01.12.2026 (test bekliyor)
 - **Metrobüs (U4b):** Anadolu yakasında yeni bir D-100 kesiti: **Söğütlüçeşme–Fikirtepe–Uzunçayır–Acıbadem–Altunizade** (~1.3 km, Bahariye kavşağından kuzeye). 42 m genişliğinde otoyol: ortada beton New Jersey bariyerli, kırmızı asfaltlı metrobüs yolu; iki yanda ikişer şeritli araç trafiği, kesik şerit çizgileri, bariyer üstünde yeşil tel çit, ortada iki kollu yüksek aydınlatma direkleri (gece yanar).
 - **Körüklü metrobüsler:** 18.5 m, iki gövde + körük, iki yanda kapılar, "34" LED tabela. İstasyonlar arasında şeritler ortaya yakın akar, istasyona gelirken ada peronun iki yanına açılır, hat uçlarında ortada birleşip geri döner. Her istasyonda 9 sn durur.

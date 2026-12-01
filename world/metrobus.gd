@@ -645,9 +645,9 @@ func _build_corridor(caps: Array) -> void:
 			sl.clear()
 		i0 = i1
 	# uçlarda "METROBÜS YOLU" levhası
-	for end in [0.0, 1.0]:
-		var fr: Array = _frame(ln * float(end))
-		var inw: float = 1.0 if end < 0.5 else -1.0
+	for en in [0.0, 1.0]:
+		var fr: Array = _frame(ln * float(en))
+		var inw: float = 1.0 if en < 0.5 else -1.0
 		var q: Vector2 = Vector2(fr[0]) + Vector2(fr[1]) * inw * 9.0 * 8.0
 		var lab: Label3D = Label3D.new()
 		lab.text = "METROBÜS YOLU\nAraç ve yaya giremez"

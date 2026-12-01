@@ -17,7 +17,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 ### FAZ 2 — ULAŞIM (harita bitince)
 **U4c. Metrobüs ayrıntıları:** (a) metrobüs içi yolcu siluetleri/kapı açılması (tram_kapi3d gibi); (b) üst geçitte gerçekten yürüme (şimdi E menüsüyle ışınlanılıyor); (c) Avrupa yakasına ikinci kesit (Zincirlikuyu–Mecidiyeköy) — haritanın kuzeyi su, yer açmak gerekir; (d) peronda bekleyen yolcu kalabalığı; (e) v44 `durak_otobusu.gd` ile v67 cadde otobüsleri birleştirilebilir; traffic otobüslerinde kapı açılması yok.
 **U5c. BiTaksim ayrıntıları:** telefonda BiTaksim'in kendi uygulama simgesi (telefon 10 uygulama sınırı: 1-9,0 tuşları — ana ekranı sayfalı yapmak gerekir); çağrılan taksinin yol ağı üzerinde köşe dönerek gelmesi (şu an tek eksende düz gelir); el kaldırılan taksinin kaldırıma yanaşması (vehicles "pull").
-**U3m. Haliç ayrıntıları:** (a) Haliç'te `data/tiles.png` karo ≈(558,297) ve ≈(643,279) civarında suyun ortasında 2-3 karoluk sahipsiz köprü parçaları var (M2/yol çizgisi artığı?) — kaldır ya da gerçek Haliç Metro Köprüsü'ne dönüştür. (b) Haliç vapuru Boğaz vapurunun aynısı; daha küçük "Haliç tipi" gövde (vapur3d) düşünülebilir. (c) Yemiş kuruyemişçilerinden alışveriş (E menüsü).
+**U3m. Haliç ayrıntıları:** (a) bitti (v81). (b) Haliç vapuru Boğaz vapurunun aynısı; daha küçük "Haliç tipi" gövde (vapur3d) düşünülebilir. (c) Yemiş kuruyemişçilerinden alışveriş (E menüsü).
 **U6. Araç çeşitliliği:** kurye motosikleti, kamyonet, çöp kamyonu, ambulans/itfaiye (parodi adlarla), servis minibüsü, simitçi arabası; trafik yoğunluğu saate göre.
 
 ### FAZ 3 — SONRASI
@@ -33,6 +33,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v81: U3m-a Haliç Metro Köprüsü (`world3d/halic_metro3d.gd` ENABLED; ray2 su geçişi otomatik; tilegen M2 BRIDGE basmıyor, 7 sahipsiz karo su). Kalan: U3m b, c.
 - v80: U4b metrobüs (`world/metrobus.gd` ENABLED; routes `mb1` k="metrobus" + duraklar, `tools/metrobus_yol.py` karo yaması; vehicles METROBUS_SRC + "mb" araç şeritleri; VM.metrobus; city3d `MBX.in_corridor`). Kalan: U4c.
 - v79: U5b sokakta taksiye el kaldırma (`world/taksi_el.gd` ENABLED, `taksi.gd` `el`/`quote`/`street_offer`/`_offer_menu`; taksi.key_e/hud_prompt state 0'da el'e sorar). Kalan: U5c.
 - v78: U3j Haliç hattı (`land.png` Unkapanı kara dili su; venues 356-360 + "pier" `tools/iskele_yerlestir.py`; `world3d/halic_iskele3d.gd` ENABLED; routes vapur9-12 "halic"; `vapur_hatti.HALIC` halic_anlar + `_aktarma`).

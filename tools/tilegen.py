@@ -86,7 +86,8 @@ for r in R:
     if r['id'] == 'ray2':
         dm2.line([tuple(p) for p in r['pts']], fill=255, width=1)
 m2 = np.array(m2) > 0
-T[m2 & ~land] = BRIDGE
+# v81: Haliç Metro Köprüsü yalnız 3D (world3d/halic_metro3d.gd); suda karo bırakılmaz, vapurlar serbest geçer
+# T[m2 & ~land] = BRIDGE
 
 # rıhtım: kıyıya bitişik kara karoları
 coast = land & (ndimage.binary_dilation(~land, iterations=1)) & (T != ROAD) & (T != RAIL)
