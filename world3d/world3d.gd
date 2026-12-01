@@ -188,6 +188,9 @@ func setup(m) -> void:
 	dolmus_ici = preload("res://world3d/dolmus_ici3d.gd").new()   # v94 Ö2 dolmuşun içi, içeriden kamera (ENABLED)
 	add_child(dolmus_ici)
 	dolmus_ici.setup(self)
+	otobus_ici = preload("res://world3d/otobus_ici3d.gd").new()   # v95 Ö2b cadde otobüsünün içi (ENABLED)
+	add_child(otobus_ici)
+	otobus_ici.setup(self)
 	guvercin = preload("res://world3d/guvercin3d.gd").new()   # v72 U3f cami/meydan güvercinleri + yemci (ENABLED)
 	add_child(guvercin)
 	guvercin.setup(self)
@@ -637,6 +640,10 @@ func _update_camera(delta: float) -> void:
 		dolmus_ici.camera(cam)                 # v94: dolmuşta koltuktan bakış
 		_cam_snap = true                       # inince kamera oyuncunun arkasına doğrudan otursun
 		return
+	if otobus_ici != null and otobus_ici.cam_on():
+		otobus_ici.camera(cam)                 # v95: otobüste ayakta, kayışa tutunmuş bakış
+		_cam_snap = true
+		return
 	if driving:
 		target = car_root.position + Vector3(0.0, 1.6, 0.0)
 		dist = cam_dist + 3.5
@@ -686,6 +693,7 @@ var vapur3d = null                    # v64 vapur iskeleleri + güverte (oyuncuy
 var eminonu = null                    # v73 Eminönü (v75: tekneye E ile sipariş, çarşı tabanı)
 var carsi = null                      # v75 Mısır Çarşısı içi (içerideyken kamera/zemin/yürünür alan)
 var guvercin = null                   # v72 güvercin sürüleri (v74: main E ile yem al / at)
+var otobus_ici = null                 # v95 otobüs içi (dolmus_ici ile aynı kancalar)
 var dolmus_ici = null                 # v94 dolmuş içi (içeriden kamerada gövdeyi gizler, kamerayı koltuğa koyar)
 var vapur_salon = null                # v71 vapur salonu (içerideyken gövdeyi gizler, kamerayı içeride tutar)
 
@@ -820,6 +828,8 @@ func _update_vehicles() -> void:
 		hide_v = vapur_salon.hidden_vehicle()   # v71: salondayken bindiğin vapurun dış gövdesi çizilmez
 	if hide_v.is_empty() and dolmus_ici != null:
 		hide_v = dolmus_ici.hidden_vehicle()    # v94: dolmuşa içeriden bakarken dış gövde çizilmez
+	if hide_v.is_empty() and otobus_ici != null:
+		hide_v = otobus_ici.hidden_vehicle()    # v95: otobüste içeriden bakarken
 	for k in VEH_KINDS:
 		var mm2: MultiMesh = (veh_mms[k] as MultiMeshInstance3D).multimesh
 		var slots2: Array = _veh_slots[k]

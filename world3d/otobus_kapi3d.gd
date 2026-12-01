@@ -236,9 +236,12 @@ func _process(delta: float) -> void:
 	_lamp_mat.emission_energy_multiplier = lerpf(0.0, 2.2, float(_wd.night_k))
 	var cands: Array = []
 	var riding_v: Dictionary = oh._veh if bool(oh.riding) else {}
+	var inside_v: Dictionary = _wd.otobus_ici.hidden_vehicle() if _wd.otobus_ici != null else {}
 	for v in tr.vehicles:
 		if Rect2(v["src"]) != Veh.BUS_SRC:
 			continue
+		if not inside_v.is_empty() and is_same(v, inside_v):
+			continue                              # v95: içeriden bakılan otobüste siluet/kapı katmanı çizilmez
 		var pose: Array = tr.pose_of(v)
 		var w: Vector3 = _wd.p3(pose[0], 0.0)
 		var d: float = w.distance_to(me)

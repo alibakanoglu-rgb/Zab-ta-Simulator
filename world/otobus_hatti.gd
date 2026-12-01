@@ -455,7 +455,7 @@ func hud_prompt() -> Dictionary:
 		if at >= 0:
 			return {"prompt": "Otobüs · %s" % String(stops[at]["name"]), "prompt_sub": "Kapılar açık · E: in", "prompt_key": "E"}
 		var sub: String = "Durak isteği yandı — sıradaki durakta ineceksin" if _req else "E: durak isteği"
-		return {"prompt": "Otobüs %s" % String(KODLAR[int(_veh["path"]) % KODLAR.size()]), "prompt_sub": sub + " · fareyle etrafa bak", "prompt_key": "E"}
+		return {"prompt": "Otobüs %s" % String(KODLAR[int(_veh["path"]) % KODLAR.size()]), "prompt_sub": sub + " · V: içeriden/dışarıdan", "prompt_key": "E"}
 	if waiting:
 		var d: float = main.player.position.distance_to(main.traffic.pose_of(_veh)[0]) / 8.0 if not _veh.is_empty() else 0.0
 		return {"prompt": "Otobüs bekleniyor", "prompt_sub": "Durakta kal · otobüs %d m uzakta" % int(d)}

@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v95 — 01.12.2026 (test bekliyor)
+- **Otobüsün içi (Ö2b):** cadde otobüsüne binince orta kapının önünde ayakta, kayışa tutunmuş olarak içeriden bakarsın (yukarı bakınca kendi kolunu görürsün). Fareyle etrafa bak, V ile dışarıdan kamera.
+- **Belediye otobüsü ayrıntıları:** sarı dikey direkler ve kırmızı durak düğmeleri, tavan boruları ve sallanan kayışlar, mavi plastik koltuklar (çoğu dolu), orta kapı karşısında tekerlekli sandalye alanı, arkada basamaklı yüksek bölüm, cam bölmeli şoför kabini, ön kapıda yanıp sönen kart okuyucu, pencere üstünde parodi reklamlar (Trendoş, Doyurgan, Turkcel, Cıvıl).
+- **Ön üstte turuncu LED:** "SONRAKİ: <durak adı>"; E ile durak isteği yapınca "DURACAK" yanıp söner, durakta durağın adı yazar.
+- **Kalabalık saate göre:** 07-10 ve 17-20 arası tıklım tıklım (14 kişi ayakta), diğer saatlerde seyrek. Fren ve kalkışta ayaktakiler hep birlikte öne-arkaya eğilir; durakta kapılar içeriden açılır. Şoför ara sıra "Arkaya doğru ilerleyelim!" der.
+- **Kapatma:** `world3d/otobus_ici3d.gd` `const ENABLED: bool = true` → `false` (dışarıdan başlamak için `DEFAULT_IN = false`).
+- Riskler: orta-düşük. Kapılar içeriden hep sağ yanda açılır (durak sol yandaysa dışarıdaki kapı animasyonuyla uyuşmaz). Bazı ayaktaki yolcular koltuk kenarına hafif girebilir. Metrobüs ve taksi içi henüz yok.
+
 ## v94 — 01.12.2026 (test bekliyor)
 - **Dolmuşun içindesin (Ö2):** dolmuşa binince kamera artık senin koltuğunda — ikinci sırada, koridor yanında oturuyorsun; aşağı bakınca lacivert üniformalı gövdeni ve dizlerini görürsün. Fareyle etrafa bakarsın, dolmuş dönünce bakışın da onunla döner.
 - **İçeride ne var:** bıyıklı şoför elleri direksiyonda, dikiz aynasında viraja göre sallanan kırmızı tespih + nazar boncuğu, torpidoda dantel örtü ve mendil kutusu, kayan yazılı radyo ("ARABESK FM · Batsın bu dünyaaa", "TRAFİK RADYO · E-5 kilit..."), arkaya bakan ilk sırada gazeteli amca ve teyze (sana bakıyorlar), kapı yanında tavandaki tutamağa tutunup sallanan ayaktaki yolcular, dolu arka sıra.

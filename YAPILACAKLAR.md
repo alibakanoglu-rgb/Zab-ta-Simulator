@@ -12,7 +12,7 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### ÖNE ÇEKİLENLER (kullanıcı isteği 01.12 — FAZ 2'nin kalanından ÖNCE, sırayla)
-**Ö2b. Otobüs ve taksi içi:** v94 `dolmus_ici3d.gd` yaklaşımını (hidden_vehicle + koltuk kamerası + V) cadde otobüsüne (`otobus_hatti`, gövde `VM.bus()` 2.55x12 m, ayakta kalabalık, kart okutma, "arkaya ilerleyelim") ve BiTaksim'e (`taksi.gd`, taksimetre, şoför sohbeti, arka koltuk) uygula; ayrı dosyalar, `ENABLED`.
+**Ö2c. Taksi ve metrobüs içi:** v94/v95 düzeniyle (`dolmus_ici3d.gd`, `otobus_ici3d.gd`: hidden_vehicle + cam_on/camera + V) BiTaksim (`taksi.gd`: arka koltuk, taksimetre ekranı, şoför sohbeti, tespih, futbol takımı atkısı — parodi renkler) ve metrobüs (`metrobus.gd`, körüklü gövde 18.5 m, körük dönerken iç kıvrım, tıklım tıklım). Ayrı dosyalar, `ENABLED`. Otobüs içi kapılar durağın tarafına göre açılsın (otobus_kapi3d `face`).
 **Ö3. Bina tasarımı (Street View fotoğrafları gelince):** Kullanıcı semt semt fotoğraf yollayacak → `art/referans/<semt>/`. Gelince her semt için biçim/oran/renk gözlemi yap (pencere oranı, kat yüksekliği, cumba, balkon korkuluğu, zemin kat dükkân, sıva rengi, çatı) ve `buildings3d.gd` / `parcels3d.gd` / `facade_life3d.gd` / `data/semtler.json`'a uygula; ilk semt için bir iş, sonra semt başına bir iş. Fotoğraflar oyuna doku olarak KONMAZ. Fotoğraf yoksa bu işi atla, sıradakine geç.
 
 ### FAZ 1 — HARİTA (öncelik)
@@ -37,6 +37,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v95: Ö2b otobüs içi (`world3d/otobus_ici3d.gd` ENABLED, w3d.otobus_ici; dolmus_ici kancaları + otobus_kapi3d binilen otobüsü atlar; LED `oh._next_stop`/`_req`; kalabalık `Game.hour` 7-10, 17-20; ayaktakiler ivme `_lean`). Taksi/metrobüs içi Ö2c'ye.
 - v94: Ö2 dolmuş içi (`world3d/dolmus_ici3d.gd` ENABLED, w3d.dolmus_ici: `_xf` = world3d araç çerçevesi (p3 + TR.tilt), `cam_on/camera(cam)` world3d `_update_camera` kaput kamerasından sonra, `hidden_vehicle` `_update_vehicles`; main V tuşu `toggle_cam`; yaw dolmuş dönüşüyle `_prev_vy` farkı kadar döner, pitch 0.55 merkezli; para animasyonu 6 noktalı yol 3.6 sn).
 - v93: Ö1 kiralık scooter ağı (`world/scooter_agi.gd` ENABLED: static `parked` N=32 {p,yaw,brand,charge,st 0/1/2,gull}, kaldırım şeridi 16.5-20 px + ulasim/scooter mekânı kümeleri, `forbidden()` ray/köprü/cadde ortası/geçit/durak, `toggle(force)` main `_toggle_scooter(force)` üzerinden, `speed_factor` main `_move`, `cancel` bölüm geçişi; ikili binen gençler `_plan` simitçi şeridi + E menüsü; `world3d/scooter3d.gd` ENABLED: marka başına MultiMesh, martı, Label3D, sürülen model player_root çocuğu + gece SpotLight; phone_map_app `SA.nearest_free`). Kalan: büyük haritada (M) scooter noktaları yok.
 - v92: U3m-b Haliç tipi vapur (`world3d/halic_vapur3d.gd` ENABLED: pruva ucu etrafında KX 0.86 × KZ 0.74 yatay ölçek `xf/ship_xf`, plan koordinatları değişmez; world3d tür "halic_vapur" + HV.mesh; vapur3d slot kökü, place_player, martı `plan_z`; vapur_salon3d `_ship_xf`; vehicles paths "halic").
