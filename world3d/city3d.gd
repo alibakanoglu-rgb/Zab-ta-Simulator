@@ -63,12 +63,16 @@ var _sf = null
 const MD = preload("res://world3d/medians3d.gd")       # v36 refüj + kaldırım rampaları (MD.ENABLED)
 const SG = preload("res://world3d/street_ground3d.gd")    # v34 sokak zemini (SG.ENABLED ile kapanır)
 var _sg = null
+const BR = preload("res://world3d/bridge_life3d.gd")      # v52 köprü hayatı: iki katlı Galata, oltacılar (BR.ENABLED)
+var _br = null
 
 
 func _init() -> void:
 	_bld = Bld.new(self, FACADE, PAL)
 	_sg = SG.new(self)
 	_sf = SF.new(self)
+	if BR.ENABLED:
+		_br = BR.new(self)
 	if WT.ENABLED:
 		_wt = WT.new()
 		_wt.city = self
@@ -99,6 +103,8 @@ func rebuild() -> void:
 	preload("res://world/furniture_life.gd").reset()          # v42: eşya kayıtları yeni bölge için sıfırlanır
 	if _wt != null:
 		_wt.reset()
+	if _br != null:
+		_br.reset()
 	_build_outer_sea()
 
 
@@ -447,6 +453,8 @@ func _build_chunk(k: Vector2i) -> void:
 							3:
 								bz0 = z1 - 0.3
 						_box(st, bx0, bz0, bx1, bz1, 0.0, 1.1, Color(0.55, 0.5, 0.45), Color(0.5, 0.46, 0.42))
+				if _br != null:
+					_br.tile(st, sd, tx, ty)               # v52 lokanta katı, oltacılar, fener
 			if t == PARK and _hash(tx, ty) > 0.3:
 				# ağaç: gövde + taç
 				var px: float = x0 + 2.0 + _hash(tx + 1, ty) * 2.0
@@ -481,6 +489,8 @@ func _build_chunk(k: Vector2i) -> void:
 	mi2.material_override = material
 	add_child(mi2)
 	_chunks[k] = mi2
+	if _br != null:
+		_br.flush(mi2)                            # v52 köprü lokanta tabelaları
 	if Bld.ENABLED:
 		_bld.flush_ads(mi2)                       # v35 kalkan duvarı reklam yazıları
 	if sdet != null:

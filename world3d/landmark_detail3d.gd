@@ -45,8 +45,66 @@ static func minaret(L, p: Vector3, h: float, r: float, col: Color, serefe: int) 
 	_alem(L, p + Vector3(0, shaft_h + up_h + cone, 0), maxf(r, 0.7))
 
 
-# Selatin camisi. Avlu -Z yönünde (kıble İstanbul'da güneydoğu; avlu karşı tarafta).
+# v52 H9b: Cami gövdesi kurulur, sonra avlunun bakacağı yön sokak dokusuna göre seçilir ve yeni parçalar
+# camiyi merkez alan bir dönme düğümüne taşınır. ORIENT = false → avlu hep kuzeyde (v47).
+const ORIENT: bool = true
+const PIER_FRONT: bool = true              # v52: iskele binası önünde turnike sırası + simitçi
+
+
 static func mosque(L, p: Vector3, k: float, col: Color, tier: int, n: String) -> void:
+	var before: int = L.get_child_count()
+	_mosque_body(L, p, k, col, tier, n)
+	if not ORIENT or n.begins_with("Ayasofya"):
+		return
+	var yaw: float = _court_yaw(p, 20.0 * k)
+	if absf(yaw) < 0.001:
+		return
+	var kids: Array = []
+	for i in range(before, L.get_child_count()):
+		kids.append(L.get_child(i))
+	var pivot: Node3D = Node3D.new()
+	pivot.position = p
+	pivot.rotation.y = yaw
+	L.add_child(pivot)
+	for ch in kids:
+		var nd: Node3D = ch as Node3D
+		if nd == null:
+			continue
+		L.remove_child(nd)
+		pivot.add_child(nd)
+		nd.position -= p
+
+
+# Avlu için dört yönden en açık olanı: avlu alanındaki 5x5 noktada meydan/sokak/park +, yol −, su −−.
+static func _court_yaw(p: Vector3, w: float) -> float:
+	var best_yaw: float = 0.0
+	var best: int = -1000
+	for i in 4:
+		var yaw: float = float(i) * PI / 2.0
+		var d: Vector3 = Vector3(0, 0, -1).rotated(Vector3.UP, yaw)
+		var side: Vector3 = Vector3(-d.z, 0, d.x)
+		var c: Vector3 = p + d * w
+		var sc: int = 0
+		for a in range(-2, 3):
+			for b in range(-2, 3):
+				var q: Vector3 = c + d * (float(a) * w * 0.22) + side * (float(b) * w * 0.22)
+				var t: int = Game.tile_type(Vector2(q.x, q.z) * 8.0)
+				if t == 1 or t == 2 or t == 4 or t == 11:
+					sc += 2
+				elif t == 3:
+					sc += 0
+				elif t == 5 or t == 6:
+					sc -= 1
+				else:
+					sc -= 3
+		if sc > best:
+			best = sc
+			best_yaw = yaw
+	return best_yaw
+
+
+# Selatin camisi. Avlu yerelde -Z yönünde (kıble İstanbul'da güneydoğu; avlu karşı tarafta).
+static func _mosque_body(L, p: Vector3, k: float, col: Color, tier: int, n: String) -> void:
 	var w: float = 20.0 * k
 	var hb: float = 11.0 * k
 	L._add(L._box(Vector3(w, hb, w)), p + Vector3(0, hb / 2.0, 0), col)
@@ -258,6 +316,64 @@ static func ferry_pier(L, p: Vector3, n: String) -> void:
 	_lb(L, root, Vector3(0, 0.25, 15.5), Vector3(8.0, 0.35, 5.0), Color(0.45, 0.42, 0.38))
 	for s2 in [-3.5, 3.5]:
 		_lb(L, root, Vector3(float(s2), 0.7, 17.6), Vector3(0.4, 0.6, 0.4), Color(0.15, 0.15, 0.16))
+	if PIER_FRONT:
+		_pier_front(L, root)
+
+
+# v52 H9b: kara tarafında (yerel -Z) İstanbulkard turnike sırası, üstünde tabela; yanda camlı simit arabası
+# ve simitçi. Turnikeler girişin 2 m önünde, araba girişin sağında.
+static func _pier_front(L, root: Node3D) -> void:
+	var steel: Color = Color(0.62, 0.64, 0.66)
+	var yellow: Color = Color(0.95, 0.78, 0.15)
+	var navy: Color = Color(0.12, 0.22, 0.42)
+	for i in 6:
+		var x: float = -3.0 + float(i) * 1.2
+		_lb(L, root, Vector3(x, 0.5, -3.8), Vector3(0.26, 1.0, 0.9), steel)                        # gövde
+		_lb(L, root, Vector3(x, 1.04, -4.05), Vector3(0.22, 0.08, 0.28), yellow)                   # kart okuyucu
+		_lb(L, root, Vector3(x + 0.38, 0.85, -3.8), Vector3(0.5, 0.04, 0.04), DARK)                # kol
+	for sx in [-3.9, 3.9]:
+		_lb(L, root, Vector3(float(sx), 1.4, -3.8), Vector3(0.14, 2.8, 0.14), navy)
+	_lb(L, root, Vector3(0, 2.95, -3.8), Vector3(8.1, 0.5, 0.12), navy)
+	var lab: Label3D = Label3D.new()
+	lab.text = "İSTANBULKARD  ·  BAS GEÇ"
+	lab.font = FONT
+	lab.font_size = 48
+	lab.pixel_size = 0.007
+	lab.modulate = Color(1.0, 0.95, 0.75)
+	lab.outline_size = 6
+	lab.outline_modulate = Color(0.05, 0.1, 0.2)
+	lab.position = Vector3(0, 2.95, -3.88)
+	lab.rotation.y = PI
+	lab.double_sided = false
+	root.add_child(lab)
+	# simit arabası: kırmızı gövde, tekerlek, camlı vitrin, üstte simit kulesi
+	var red: Color = Color(0.72, 0.12, 0.1)
+	var cart: Vector3 = Vector3(6.2, 0.0, -6.0)
+	_lb(L, root, cart + Vector3(0, 0.75, 0), Vector3(1.5, 0.7, 0.85), red)
+	for wx in [-0.55, 0.55]:
+		_lb(L, root, cart + Vector3(float(wx), 0.22, 0.45), Vector3(0.36, 0.36, 0.08), DARK)
+	_lb(L, root, cart + Vector3(0, 1.45, 0), Vector3(1.4, 0.7, 0.75), Color(0.8, 0.88, 0.92))     # vitrin (cam)
+	_lb(L, root, cart + Vector3(0, 1.83, 0), Vector3(1.5, 0.06, 0.85), red)
+	var simit: Color = Color(0.62, 0.36, 0.14)
+	for j in 9:
+		var t: TorusMesh = TorusMesh.new()
+		t.inner_radius = 0.05
+		t.outer_radius = 0.12
+		t.rings = 10
+		t.ring_segments = 6
+		var lv: int = 0 if j < 5 else (1 if j < 8 else 2)
+		var idx: float = float(j) if j < 5 else (float(j - 5) + 0.5 if j < 8 else 2.0)
+		var mi: MeshInstance3D = MeshInstance3D.new()
+		mi.mesh = t
+		mi.material_override = L._mat(simit)
+		mi.position = cart + Vector3(-0.5 + idx * 0.25, 1.9 + float(lv) * 0.05, 0.0)
+		root.add_child(mi)
+	# simitçi: beyaz önlük, kasket; arabanın arkasında yolcuya bakar (-Z)
+	var sp: Vector3 = cart + Vector3(0, 0, 0.8)
+	_lb(L, root, sp + Vector3(0, 0.48, 0), Vector3(0.36, 0.95, 0.24), Color(0.2, 0.2, 0.24))
+	_lb(L, root, sp + Vector3(0, 1.28, 0), Vector3(0.48, 0.65, 0.3), Color(0.93, 0.93, 0.9))
+	_lb(L, root, sp + Vector3(0, 1.73, 0), Vector3(0.24, 0.26, 0.22), Color(0.82, 0.62, 0.46))
+	_lb(L, root, sp + Vector3(0, 1.9, -0.05), Vector3(0.28, 0.08, 0.34), Color(0.25, 0.25, 0.28))
 
 
 # Kare tabanlı piramit (kırma çatı): önce 45° döndür, sonra ölçekle (ölçek üst düğümde, eğilme olmasın).

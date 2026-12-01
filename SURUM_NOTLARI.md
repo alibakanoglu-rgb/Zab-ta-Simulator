@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v52 — 01.12.2026 (test bekliyor)
+- **İki katlı Galata köprüsü (H9b):** Eminönü ile Karaköy iskeleleri arasındaki köprünün iki yanında suyun hemen üstünde **balık lokantası sırası**: çizgili tenteler, beyaz örtülü masalar, yemek yiyenler, tezgâh, ışıklı tabelalar ("Hamsi Sarayı", "İstavrit Kardeşler", "Balık Ekmek Plus"...). Gece tente altındaki ışık şeridi yanar.
+- Lokantaların üstünde korkuluklu **üst kat**: sıra sıra **oltacılar** (olta, misina, kova) ve köprü fenerleri. Uzaktan bakınca köprü iki katlı görünür.
+- **Diğer İstanbul köprüleri:** tabliyede korkuluğa yaslanmış oltacılar. Bütün köprülerde iki karoda bir gece yanan fener.
+- **Vapur iskelesi önü:** kara tarafında 6'lı **İstanbulkard turnikesi** ("BAS GEÇ" tabelası) ve camlı kırmızı **simit arabası** + simitçi.
+- **Cami avluları** artık hep kuzeye bakmıyor: dört yönden en açık (meydan/sokak/park) olan seçilir, avlu binaların ya da denizin içine girmez.
+- **Kapatma:** köprü `world3d/bridge_life3d.gd` → `const ENABLED: bool = true` → `false`; cami yönü `world3d/landmark_detail3d.gd` → `const ORIENT`; iskele önü aynı dosyada `const PIER_FRONT`.
+- Riskler: orta. Godot'ta denenmedi. Lokanta katı merdiven biçimli köprü kenarında köşelerde boşluk/üst üste binme yapabilir (ekran görüntüsü at); üst kat tabliye kenarında 2.1 m yükseklikte bir saçak gibi durur, köprüden suya bakış o saçağın altından olur.
+
 ## v51 — 01.12.2026 (test bekliyor)
 - **Bodrum cepheleri (H11b):** beyaz evlerin pencere yanlarında **mavi (bazen yeşil) ahşap pancurlar**, cephe köşesinde yerden zemin kat üstüne tırmanan **mor-pembe begonvil**.
 - **Adana cepheleri:** balkonlarda **çizgili gölgelik bezleri** (yeşil, turuncu, mavi), pencerelerde klima dış ünitesi çok daha sık — Adana sıcağına uygun.
