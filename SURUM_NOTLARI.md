@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v73 — 01.12.2026 (test bekliyor)
+- **Mısır Çarşısı binası (U3g):** Yeni Camii meydanının batısında L biçimli, kurşun kubbeli taş çarşı. Dış cephede kemerli dükkân ağızları, renkli tenteler, önlerinde baharat çuvalları; üstte kemerli pencereler ve korniş. Meydana bakan yüzde yüksek taç kapı ve "MISIR ÇARŞISI" yazısı. Bina dolu (içinden geçilmez), mekân kapısı taç kapının önünde.
+- **Balık-ekmek tekneleri:** Sallantı Balık-Ekmek mekânının önündeki kıyıda üç süslü tekne (yaldızlı küpeşte, kırmızı/yeşil/mavi gövde, saçaklı tente, "SALLANTI · DALGA REİS · UZUN HAMSİ" tabelaları). Dalgayla yalpalıyorlar, ızgaradan duman tütüyor, önlüklü balıkçı uskumru çeviriyor; rıhtımda alçak masalar, tabureler ve balık-ekmek yiyenler. Gece tente lambaları yanıyor.
+- **Kapatma:** `world3d/eminonu3d.gd` → `const ENABLED: bool = true` → `false` (çarşı tabanı yine yürünmez kalır; tamamen kaldırmak için `tools/regions/istanbul.json` → `landmark_polys` silinip `python3 tools/tilegen.py istanbul`).
+- Riskler: düşük-orta. Godot'ta denenmedi. Kıyı kıvrımlıysa uçtaki tekne karaya biraz binebilir. Çarşı eğimli zeminde en alçak noktaya oturur, yüksek kenarda taban 1.5 m gömülü.
+
 ## v72 — 01.12.2026 (test bekliyor)
 - **Eminönü meydanı (U3f):** Eminönü'nün kıyısı artık geniş bir taş meydan: Kennedy Caddesi'nin deniz tarafında rıhtım boyunca yürüyüş alanı, yol tarafında Yeni Camii'ye açılan büyük meydan. Eminönü İskelesi yeni kıyı çizgisine taşındı (vapurlar oraya yanaşıyor).
 - **Yeni Camii ve Mısır Çarşısı:** meydanın güneyinde büyük, iki minareli Yeni Camii; batısında Mısır Çarşısı (haritada ve mekân listesinde).

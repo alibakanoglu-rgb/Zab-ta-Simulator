@@ -119,6 +119,13 @@ if REG.get('plazas'):
         dpm.polygon([tuple(q) for q in poly], fill=255)
     pm = np.array(pm) > 0
     T[pm & land & ~np.isin(T, [QUAY, ROAD, RAIL, BRIDGE, LANDMARK, STAND, PITCH])] = PLAZA
+# v73 U3g: büyük simge yapı tabanları (bölge dosyası "landmark_polys"; ör. Mısır Çarşısı) → LANDMARK (yürünmez)
+if REG.get('landmark_polys'):
+    lm = Image.new('L', (W, H)); dlm = ImageDraw.Draw(lm)
+    for poly in REG['landmark_polys']:
+        dlm.polygon([tuple(q) for q in poly], fill=255)
+    lm = np.array(lm) > 0
+    T[lm & land & ~np.isin(T, [QUAY, ROAD, RAIL, BRIDGE])] = LANDMARK
 T[~land & (T != BRIDGE)] = WATER
 # kumsal kenarı rıhtım değil kum olsun
 
