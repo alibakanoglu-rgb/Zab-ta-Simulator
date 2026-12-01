@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v76 — 01.12.2026 (test bekliyor)
+- **Mısır Çarşısı'nın içi kalabalık (U3k):** koridorda 26 kişi geziniyor: başörtülü teyzeler, kasketli amcalar, sırt çantalı gençler, fotoğraf makineli turistler. Yürürken kolları-bacakları sallanıyor, dükkân önlerinde durup tezgâha dönüp bakıyor, sonra L koridorun başka bir köşesine yürüyorlar.
+- Dükkân tezgâhlarının arkasındaki kutu esnaflar yerine sokaktaki gibi beyaz önlüklü esnaf modelleri.
+- Kalabalık yalnız sen içerideyken hareket ediyor (dışarıdayken hiç işlemci harcamıyor).
+- **Kapatma:** v75 ile aynı satır: `world3d/carsi_ici3d.gd` → `const ENABLED: bool = true` → `false`. Yalnız kalabalığı kapatmak için aynı dosyada `const CROWD: int = 26` → `0`.
+- Riskler: düşük. Godot'ta denenmedi. Kalabalığın içinden geçebilirsin (çarpışma yok); iki kişi aynı noktada durup birbirinin içine girebilir.
+
 ## v75 — 01.12.2026 (test bekliyor)
 - **Mısır Çarşısı'nın içi (U3i):** taç kapının önünde "Mısır Çarşısı (taç kapı)" yazınca **E → içeri gir**. L biçimli kapalı çarşı koridoru: iki yanda dükkânlar, tezgâhlarda baharat tepeleri, lokum tepsileri, kuruyemiş sepetleri, kahve kavanozları; arka raflarda renkli kavanozlar, tavandan sarkan kurutulmuş biber ve patlıcan dizileri, rengârenk mozaik lambalar, yeşil levhalı yaldızlı tabelalar (Baharatçı Hilmi, Lokumcu Nazım Efendi, Kayısıcı Malatyalı Eşref...). Kademeli tonoz tavan, kırmızı-krem kemer bantları; gündüz tepe pencerelerinden ışık süzülüyor, içerisi sıcak lambalarla aydınlık.
 - Esnaf ara ara laf atıyor ("Gel abi, tadına bak, almasan da olur!"). Dükkânın önünde **E**: günde bir bedava tadımlık, alışveriş (baharat, lokum, kayısı-leblebi, kahve, nazarlık), **fiyat etiketi denetimi** (zabıta işi; eksik etiket çıkarsa sözlü uyarı sayılır) ve sohbet. Kapıya dönüp **E → dışarı çık**.

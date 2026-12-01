@@ -9,6 +9,9 @@ extends Node3D
 #  * Dükkânlar: tezgâhta baharat tepeleri, arka rafta kavanozlar, tavandan sarkan kurutulmuş biber/patlıcan
 #    dizileri, renkli mozaik lambalar, tabelalı alınlık, tezgâh arkasında esnaf. Kademeli tonoz tavan,
 #    kırmızı-krem kemer bantları, gündüz tepe pencerelerinden ışık, gece sıcak lambalar.
+#  * v76 U3k: koridorda gezinen kalabalık (people.gdshader yaya modelleri: teyze, amca, genç, turist), karodan
+#    komşu karoya ortak kenar üzerinden yürür (her bacak tek dikdörtgen içinde kalır, duvara girmez), dükkân
+#    önlerinde durup bakar; tezgâh arkalarında beyaz önlüklü esnaf modeli. Yalnız içerideyken güncellenir.
 #  * Dükkân önünde E: tadım (günde bir, bedava), alışveriş, fiyat etiketi denetimi (zabıta işi, Game.stat "uyari").
 # KAPATMA: ENABLED = false → çarşıya girilmez, dış bina eskisi gibi (eminonu3d).
 
@@ -39,6 +42,10 @@ const BUY: Array = [
 	["Kuru kayısı + leblebi karışık", 120, 6],
 	["Taze çekilmiş kahve (100 g)", 110, 4],
 	["Nazarlıklı anahtarlık", 60, 0]]
+const PT = preload("res://world3d/people_types.gd")
+const CROWD: int = 26
+const CROWD_VARS: Array = [2, 3, 4, 5, 2, 5, 0, 3, 4]   # teyze, amca, genç, turist, hödük
+const SELLER_VAR: int = 7
 const SPICE: Array = [Color(0.78, 0.18, 0.08), Color(0.9, 0.68, 0.1), Color(0.5, 0.12, 0.14), Color(0.35, 0.5, 0.16),
 	Color(0.55, 0.32, 0.14), Color(0.86, 0.42, 0.12), Color(0.95, 0.92, 0.82), Color(0.3, 0.22, 0.12)]
 
@@ -57,6 +64,12 @@ var _gate_edge: Vector2 = Vector2.ZERO      # kapı ağzı (m)
 var _gate_out: Vector2 = Vector2.ZERO       # dışa birim yön
 var _call_t: float = 4.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _pmat: ShaderMaterial
+var _trect: Dictionary = {}                 # Vector2i iç karo → yürünür Rect2
+var _adj: Dictionary = {}                   # Vector2i → [[komşu karo, ortak kenar a, b], ...]
+var _walkers: Array = []                    # {"p", "t", "prev", "way", "pause", "spd", "dir", "v", "slot", "sd"}
+var _sellers: Array = []                    # [Vector3, yaw]
+var _ppl: Dictionary = {}                   # tip → MultiMesh
 
 
 func setup(wd) -> void:
@@ -76,6 +89,8 @@ func setup(wd) -> void:
 	_sky_mat.emission_enabled = true
 	_sky_mat.emission = Color(0.85, 0.92, 1.0)
 	_sky_mat.emission_energy_multiplier = 1.2
+	_pmat = ShaderMaterial.new()
+	_pmat.shader = preload("res://world3d/people.gdshader")
 
 
 func _lb(st: SurfaceTool, x0: float, y0: float, z0: float, x1: float, y1: float, z1: float, col: Color) -> void:
@@ -109,6 +124,7 @@ func _process(delta: float) -> void:
 		_set_inside(true)                    # kayıttan çarşının içinde yüklendi
 	if inside:
 		_sky_mat.emission_energy_multiplier = 1.4 * (1.0 - float(_wd.night_k)) + 0.05
+		_step_walkers(delta)
 		_call_t -= delta
 		if _call_t <= 0.0:
 			_call_t = _rng.randf_range(5.0, 9.0)
@@ -163,6 +179,11 @@ func _build(em) -> void:
 		_root = null
 	_rects.clear()
 	_shops.clear()
+	_walkers.clear()
+	_sellers.clear()
+	_ppl.clear()
+	_adj.clear()
+	_trect = {}
 	_ok = false
 	inside = false
 	var tiles: Dictionary = em.bz_tiles
@@ -202,6 +223,37 @@ func _build(em) -> void:
 		trect[t3] = r
 	if _rects.is_empty():
 		return
+	_trect = trect
+	# komşuluk: ortak kenarı en az 1.4 m olan iç karolar
+	for k9 in trect.keys():
+		var ta: Vector2i = k9
+		var ra: Rect2 = trect[ta]
+		var lst: Array = []
+		for o9 in NB:
+			var tb: Vector2i = ta + (o9 as Vector2i)
+			if not trect.has(tb):
+				continue
+			var rb: Rect2 = trect[tb]
+			var ea: Vector2 = Vector2.ZERO
+			var eb: Vector2 = Vector2.ZERO
+			if (o9 as Vector2i).x != 0:
+				var ex: float = ra.end.x if (o9 as Vector2i).x > 0 else ra.position.x
+				var z0e: float = maxf(ra.position.y, rb.position.y) + 0.6
+				var z1e: float = minf(ra.end.y, rb.end.y) - 0.6
+				if z1e - z0e < 0.2:
+					continue
+				ea = Vector2(ex, z0e)
+				eb = Vector2(ex, z1e)
+			else:
+				var ez: float = ra.end.y if (o9 as Vector2i).y > 0 else ra.position.y
+				var x0e: float = maxf(ra.position.x, rb.position.x) + 0.6
+				var x1e: float = minf(ra.end.x, rb.end.x) - 0.6
+				if x1e - x0e < 0.2:
+					continue
+				ea = Vector2(x0e, ez)
+				eb = Vector2(x1e, ez)
+			lst.append([tb, ea, eb])
+		_adj[ta] = lst
 	# kapı geçidi: taç kapı ağzından içeri, koridora değene kadar
 	var gt: Vector2i = em.bz_gate_t
 	var go: Vector2i = em.bz_gate_o
@@ -384,6 +436,7 @@ func _build(em) -> void:
 	ms.material_override = _sky_mat
 	ms.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_root.add_child(ms)
+	_make_crowd()
 	for lp3 in lights:
 		var ol: OmniLight3D = OmniLight3D.new()
 		ol.position = lp3
@@ -454,11 +507,8 @@ func _shop(st: SurfaceTool, gl: SurfaceTool, base: Vector2, ax: Vector2, ov: Vec
 			_fb(st, base, ax, ov, hu - 0.05, hu + 0.05, 0.45, 0.55, fy + 3.3 - hl, fy + 3.3, hc)
 	# esnaf: tezgâhın arkasında
 	var ec: float = (u0 + u1) * 0.5 + (0.4 if kind % 2 == 0 else -0.4)
-	var shirt: Color = Color.from_hsv(fmod(float(kind) * 0.17 + u0 * 0.07, 1.0), 0.35, 0.6)
-	_fb(st, base, ax, ov, ec - 0.24, ec + 0.24, 1.2, 1.5, fy, fy + 0.85, Color(0.2, 0.2, 0.25))
-	_fb(st, base, ax, ov, ec - 0.25, ec + 0.25, 1.18, 1.52, fy + 0.85, fy + 1.45, shirt)
-	_fb(st, base, ax, ov, ec - 0.12, ec + 0.12, 1.23, 1.47, fy + 1.45, fy + 1.72, Color(0.84, 0.64, 0.48))
-	_fb(st, base, ax, ov, ec - 0.13, ec + 0.13, 1.22, 1.48, fy + 1.7, fy + 1.78, Color(0.15, 0.12, 0.1))
+	var sp2: Vector2 = base + ax * ec + ov * 1.35
+	_sellers.append([Vector3(sp2.x, fy, sp2.y), atan2(ov.x, ov.y)])
 	# mozaik lambalar (parlak, gölgesiz): lambacıda çok, diğerlerinde iki
 	var ln: int = 7 if kind == 4 else 2
 	var lc2: Array = [Color(1.0, 0.45, 0.2), Color(0.3, 0.6, 1.0), Color(1.0, 0.85, 0.3), Color(0.9, 0.3, 0.6), Color(0.4, 0.9, 0.5)]
@@ -483,6 +533,131 @@ func _shop(st: SurfaceTool, gl: SurfaceTool, base: Vector2, ax: Vector2, ov: Vec
 	lb.position = Vector3(mid.x - ov.x * 0.1, fy + 3.88, mid.y - ov.y * 0.1)
 	lb.rotation.y = atan2(-ov.x, -ov.y)
 	_root.add_child(lb)
+
+
+# ---------- kalabalık (v76 U3k) ----------
+func _rand_in(r: Rect2) -> Vector2:
+	var g: Rect2 = r.grow(-0.6)
+	if g.size.x <= 0.0 or g.size.y <= 0.0:
+		return r.get_center()
+	return Vector2(_rng.randf_range(g.position.x, g.end.x), _rng.randf_range(g.position.y, g.end.y))
+
+
+func _make_crowd() -> void:
+	var keys: Array = _trect.keys()
+	if keys.is_empty():
+		return
+	var counts: Dictionary = {}
+	for i in CROWD:
+		var v: int = int(CROWD_VARS[i % CROWD_VARS.size()])
+		var t: Vector2i = keys[_rng.randi() % keys.size()]
+		var slot: int = int(counts.get(v, 0))
+		counts[v] = slot + 1
+		_walkers.append({"p": _rand_in(_trect[t]), "t": t, "prev": t, "way": [], "pause": _rng.randf_range(0.0, 3.0),
+			"spd": _rng.randf_range(0.7, 1.15), "dir": Vector2(0.0, 1.0), "v": v, "slot": slot, "sd": _rng.randi_range(0, 99999)})
+	var seller0: int = int(counts.get(SELLER_VAR, 0))
+	counts[SELLER_VAR] = seller0 + _sellers.size()
+	for vk in counts.keys():
+		var v2: int = int(vk)
+		var mm: MultiMesh = MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = PT.build(v2)
+		mm.instance_count = int(counts[vk])
+		var mmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.material_override = _pmat
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_root.add_child(mmi)
+		_ppl[v2] = mm
+	var smm: MultiMesh = _ppl[SELLER_VAR]
+	for j in _sellers.size():
+		var sd: int = _rng.randi_range(0, 99999)
+		var sv: Array = _sellers[j]
+		smm.set_instance_transform(seller0 + j, Transform3D(Basis(Vector3.UP, float(sv[1])), sv[0]))
+		smm.set_instance_custom_data(seller0 + j, Color(float(sd % 10) / 255.0, float((sd / 10) % 6) / 255.0, float((sd / 60) % 20) / 255.0, float(sd % 100) / 200.0))
+	for w in _walkers:
+		_place(w, false)
+
+
+func _place(w: Dictionary, walking: bool) -> void:
+	var mm: MultiMesh = _ppl[int(w["v"])]
+	var p: Vector2 = w["p"]
+	var d: Vector2 = w["dir"]
+	var sd: int = int(w["sd"])
+	var b: Basis = Basis(Vector3.UP, atan2(-d.x, -d.y))     # model -Z'ye bakar
+	var sc: float = PT.scale_of(int(w["v"]))
+	if sc != 1.0:
+		b = b.scaled(Vector3(sc, sc, sc))
+	mm.set_instance_transform(int(w["slot"]), Transform3D(b, Vector3(p.x, floor_y, p.y)))
+	var th: int = (sd / 60) % 20
+	if (int(w["v"]) == 2 or int(w["v"]) == 3) and sd % 5 != 0:
+		th = 12 + th % 4                                     # teyze/amca: gri saç
+	var a: float = float(sd % 100) / 200.0 + (0.5 if walking else 0.0)
+	mm.set_instance_custom_data(int(w["slot"]), Color(float(sd % 10) / 255.0, float((sd / 10) % 6) / 255.0, float(th) / 255.0, a))
+
+
+func _next_leg(w: Dictionary) -> void:
+	var t: Vector2i = w["t"]
+	var opts: Array = _adj.get(t, [])
+	if opts.is_empty() or _rng.randf() < 0.15:
+		w["way"] = [_rand_in(_trect[t])]       # aynı karoda başka dükkâna bak
+		return
+	var pick: Array = opts[_rng.randi() % opts.size()]
+	if opts.size() > 1 and (pick[0] as Vector2i) == (w["prev"] as Vector2i) and _rng.randf() < 0.8:
+		pick = opts[_rng.randi() % opts.size()]                # geri dönmeyi pek sevmez
+	var nt: Vector2i = pick[0]
+	var ea: Vector2 = pick[1]
+	var eb: Vector2 = pick[2]
+	w["way"] = [ea.lerp(eb, _rng.randf()), _rand_in(_trect[nt])]
+	w["prev"] = t
+	w["t"] = nt
+
+
+func _step_walkers(delta: float) -> void:
+	for w in _walkers:
+		var wd: Dictionary = w
+		var walking: bool = false
+		if float(wd["pause"]) > 0.0:
+			wd["pause"] = float(wd["pause"]) - delta
+			if float(wd["pause"]) <= 0.0:
+				_next_leg(wd)
+		else:
+			var way: Array = wd["way"]
+			if way.is_empty():
+				_next_leg(wd)
+				way = wd["way"]
+			var p: Vector2 = wd["p"]
+			var tg: Vector2 = way[0]
+			var d: Vector2 = tg - p
+			var stp: float = float(wd["spd"]) * delta
+			if d.length() <= stp:
+				wd["p"] = tg
+				way.pop_front()
+				if way.is_empty():
+					wd["pause"] = _rng.randf_range(0.8, 5.0)
+					# dükkâna dön, bak
+					var sh: Dictionary = _near_shop_any(tg)
+					if not sh.is_empty():
+						var to: Vector2 = (sh["p"] as Vector2) - tg
+						if to.length() > 0.05:
+							wd["dir"] = to.normalized()
+			else:
+				wd["p"] = p + d.normalized() * stp
+				wd["dir"] = d.normalized()
+				walking = true
+		_place(wd, walking)
+
+
+func _near_shop_any(p: Vector2) -> Dictionary:
+	var best: Dictionary = {}
+	var bd: float = 4.0
+	for s in _shops:
+		var d: float = p.distance_to((s as Dictionary)["p"])
+		if d < bd:
+			bd = d
+			best = s
+	return best
 
 
 # ---------- etkileşim ----------

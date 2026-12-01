@@ -15,8 +15,8 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U3j. Yemiş iskelesi (Haliç):** Eminönü'nün Haliç tarafında (Galata Köprüsü'nün batısı) küçük iskele + Haliç vapuru hattı (Yemiş–Kasımpaşa–Hasköy–Ayvansaray, `tools/vapur_rota.py`, routes "vapur9"); Haliç suyunun haritada köprünün batısına uzanıp uzanmadığını önce `tools/kaynak/land.png`'de kontrol et.
-**U3k. Çarşı içi kalabalığı:** `carsi_ici3d.gd` koridorunda yavaş yürüyen alışverişçi ve turist figürleri (people_mesh ile, koridor dikdörtgenleri içinde gidip gelen), köşe nişine çeşme ya da çay ocağı.
+**U3j. Yemiş iskelesi (Haliç):** Eminönü'nün Haliç tarafında (Galata Köprüsü'nün batısı) küçük iskele + Haliç vapuru hattı (Yemiş–Kasımpaşa–Hasköy–Ayvansaray, `tools/vapur_rota.py`, routes "vapur9"). v76 gözlemi (data/tiles.png): köprünün batısında su var (karo x≈614-700, y≈300-400), ama x≈650-657 / y≈345-372 arasında tür 3 (bina) bir kara dili suyu bölüyor gibi; önce `ndimage.label` ile suyun tek parça olduğunu doğrula, gerekirse `tools/kaynak/land.png`'de Unkapanı hizasını su/köprü yap ve `tools/tilegen.py istanbul` + `vapur_rota.py --yaz`.
+**U3l. Çarşı köşe nişi:** `carsi_ici3d.gd` L koridorunun dönüşündeki boş köşeye (iç karo, kesik kenarı yok ama komşu şeritler dükkân) küçük çay ocağı ya da çeşme; çaycıdan E ile çay.
 **U4b. Metrobüs:** ayrık metrobüs yolu (yol ortasında bariyerli şerit, `routes.json` yeni k="metrobus" + `tools/` ile çizim), orta refüjde üst geçitli istasyonlar, körüklü metrobüs aracı (vehicle_mesh), `world/otobus_hatti.gd` düzeniyle binme. Ayrıca: v44 `durak_otobusu.gd` (sokak durağına gelen tek otobüs) ile v67 cadde otobüsleri birleştirilebilir; traffic otobüslerinde kapı açılması yok.
 **U5b. Taksi sokakta:** trafikteki sarı taksilere (world3d `_vehicle_kind` "taxi") el kaldırarak binme (dolmuş düzeni), taksinin yol ağı üzerinde köşe dönerek gelmesi; telefonda BiTaksim'in kendi uygulama simgesi (telefon 10 uygulama sınırı: 1-9,0 tuşları — ana ekranı sayfalı yapmak gerekir).
 **U6. Araç çeşitliliği:** kurye motosikleti, kamyonet, çöp kamyonu, ambulans/itfaiye (parodi adlarla), servis minibüsü, simitçi arabası; trafik yoğunluğu saate göre.
@@ -34,6 +34,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v76: U3k çarşı kalabalığı (`carsi_ici3d.gd` `_make_crowd/_step_walkers`: PT.build tipleri, karo komşuluğu `_adj` ortak kenar noktasından iki bacaklı yürüyüş, CROWD=26; esnaf SELLER_VAR=7 MultiMesh). Kalan: U3l köşe nişi.
 - v75: U3i `world3d/carsi_ici3d.gd` (ENABLED; eminonu3d `bz_tiles/bz_gate_*/bz_node` verisinden iç koridor, `fits()` main `_fits`'e, `floor_y` world3d `_update_player`'a, `cam_fix` `_update_camera`'ya bağlı; dükkân menüsü tadım/alışveriş/etiket denetimi) + eminonu3d tekneye E sipariş (`key_e/hud_prompt`) + achievements `guvercin_10/50`. Kalan: U3j Yemiş iskelesi, U3k çarşı kalabalığı.
 - v74: U3h güvercin yemi (`guvercin3d.key_e/hud_prompt`, main `_interact` dolmuş öncesi + HUD boşsa; site "feed"/"fp" 15 sn toplanma, ürkme kapalı; `w3d.guvercin` üye oldu). Kalan: U3i.
 - v73: U3g `world3d/eminonu3d.gd` (Mısır Çarşısı: `landmark_polys` → LANDMARK taban, taşma doldurma ile karo başına kubbeli kütle + dış cephe; balık-ekmek tekneleri yalpalama + CPUParticles duman, rıhtım masaları). `tools/tilegen.py` bölge `landmark_polys`. Kalan: U3h etkileşimler.
