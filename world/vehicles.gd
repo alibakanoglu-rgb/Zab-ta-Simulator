@@ -12,6 +12,7 @@ var lights                 # world/traffic_lights.gd (main bağlar; yoksa ışı
 var crossings              # world/crosswalks.gd (yaya geçidi)
 const PULL_PX: float = 12.0   # sirende sağa çekilme (≈1.5 m)
 var siren                  # world/siren.gd: açıkken öndeki araçlar sağa çekilip durur
+var ignore_focus: bool = false   # v65: oyuncu dolmuştayken araçlar onun için durmaz (world/dolmus.gd yazar)
 var obstacles: Array = []   # v44: duran otobüs gibi geçici engeller (px noktaları); öndeki araç durur (world/durak_otobusu.gd yazar)
 var paths: Array = []      # {pts: PackedVector2Array, cum: PackedFloat32Array, len, kind}
 var vehicles: Array = []   # {path, s, dir, speed, src: Rect2, lane, wait, honk_cd}
@@ -108,7 +109,7 @@ func _process(delta: float) -> void:
 		v["honk_cd"] = maxf(0.0, float(v["honk_cd"]) - delta)
 		# önünde oyuncu var mı (sadece kara araçları durur)
 		var blocked = false
-		if focus and String(p["kind"]) != "vapur" and pos.distance_to(fp) < 200.0:
+		if focus and not ignore_focus and String(p["kind"]) != "vapur" and pos.distance_to(fp) < 200.0:
 			var rel = fp - pos
 			var ahead = rel.dot(dir)
 			var side = absf(rel.dot(Vector2(-dir.y, dir.x)))

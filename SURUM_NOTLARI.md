@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v65 — 01.12.2026 (test bekliyor)
+- **Dolmuşa el kaldır (U4a):** caddede kaldırımda dururken sana doğru gelen bir dolmuş 50 m içindeyse ekranda "Dolmuş geliyor — E: el kaldır (25 ₺)" çıkıyor (başka bir etkileşim yazısı yoksa). E'ye basınca dolmuş yanına gelip duruyor, biniyorsun; para "elden ele" şoföre ulaşıyor.
+- **Yolculuk:** kamera dolmuşta, fareyle etrafa bakabilirsin; ara sıra dolmuş anı ("Abla biraz sıkışalım…", "Müsait bir yerde!" diyen yolcu, radyoda arabesk). Hat sonunda dolmuş dönüp devam ediyor.
+- **"İnecek var!":** E'ye basınca dolmuş 1-2 sn sonra kenara yanaşıyor ve kaldırıma iniyorsun. Dolmuştayken karşıdan gelen araçlar artık senin için durmuyor.
+- **Kapatma:** `world/dolmus.gd` → `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Godot'ta denenmedi. Dolmuş yavaşlamadan yanında birden duruyor. Arkadaki araçlar durmuş dolmuşa korna çalabilir. Kaldırım bulunamazsa (köprü ortası) yol kenarında inersin.
+
 ## v64 — 01.12.2026 (test bekliyor)
 - **Vapurlar artık denizde (U3):** eski vapur hatları haritada karanın ve binaların üstünden geçiyordu. Beş İstanbul hattı (Karaköy–Kadıköy, Karaköy–Moda, Kabataş–Kadıköy, Beşiktaş–Üsküdar, yeni **Üsküdar–Karaköy**) ve Bodrum/Antalya tekne hatları suyun ortasından, kıyıdan uzak gidiyor. Eminönü'nün yakınında harita suyu olmadığı için gerçek sefer Karaköy'den kalkıyor (Eminönü'ne menüdeki eski kısa yolculuk duruyor).
 - **Yüzer iskeleler:** her iskelede pontonlu yanaşma yeri, lastik usturmaçalar, babalar, beyaz saçak üstünde "KADIKÖY · VAPUR İSKELESİ" yazısı, kıyıya uzanan korkuluklu iskele köprüsü, turnikeler ve jeton gişesi; gece fenerler yanıyor.

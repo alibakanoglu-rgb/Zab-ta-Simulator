@@ -39,6 +39,7 @@ var copd = preload("res://world/cop_denetimi.gd").new()   # v44 H5c konteyner ç
 var bus_stop = preload("res://world/durak_otobusu.gd").new()   # v44 H5c durağa yanaşan otobüs (ENABLED)
 var tram = preload("res://world/tramvay.gd").new()   # v55 U1 binilebilir T1 tramvayı (ENABLED)
 var vapur = preload("res://world/vapur_hatti.gd").new()   # v64 U3 binilebilir vapur (ENABLED)
+var dolmus = preload("res://world/dolmus.gd").new()   # v65 U4a dolmuşa el kaldırma (ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
 const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
@@ -150,6 +151,8 @@ func _build_world() -> void:
 	tram.setup(self)
 	add_child(vapur)
 	vapur.setup(self)
+	add_child(dolmus)
+	dolmus.setup(self)
 	siren.setup(self)
 	traffic.siren = siren
 
@@ -320,7 +323,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_Q:
 			_patrol_act(false)
 		KEY_F:
-			if tram.riding or vapur.riding:
+			if tram.riding or vapur.riding or dolmus.riding:
 				return
 			if car.driving:
 				_exit_car()
@@ -361,6 +364,8 @@ func _interact() -> void:
 		return                                 # v55: tramvaydayken E = durakta in
 	if vapur.key_e():
 		return                                 # v64: iskelede sefer menüsü / vapurda güverte menüsü, yanaşınca in
+	if dolmus.riding and dolmus.key_e():
+		return                                 # v65: dolmuşta "İnecek var!"
 	var pos = player.position
 	if street.interact(pos):
 		return
@@ -415,6 +420,8 @@ func _interact() -> void:
 		return
 	if not v.is_empty() and _open_food(v):
 		return
+	if dolmus.key_e():
+		return                                 # v65: başka iş yoksa yaklaşan dolmuşa el kaldır
 	_chat_ped()
 
 
@@ -852,7 +859,7 @@ func _physics_process(delta: float) -> void:
 	if not busy:
 		if car.driving:
 			_drive(delta)
-		elif tram.riding or vapur.riding:
+		elif tram.riding or vapur.riding or dolmus.riding:
 			last_move = Vector2.ZERO               # v55: tramvayda yürünmez, konumu tramvay verir
 		else:
 			_move(delta)
@@ -1040,4 +1047,8 @@ func _update_hud() -> void:
 	var vpp: Dictionary = vapur.hud_prompt()
 	if not vpp.is_empty():
 		st.merge(vpp, true)                    # v64: vapur iskelesi / güverte
+	if dolmus.riding or String(st.get("prompt", "")) == "":
+		var dpp: Dictionary = dolmus.hud_prompt()
+		if not dpp.is_empty():
+			st.merge(dpp, true)                # v65: dolmuş (başka yazı yoksa)
 	hud.update_state(st)
