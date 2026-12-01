@@ -15,7 +15,7 @@ _(boş)_
 **H6b. Arazi ve yokuşlar (H6a uzak siluet v45'te bitti):** İstanbul eğimi — bölge başına kaba yükseklik haritası (`data/<bölge>/height.png`), zemin ve binalar eğime oturur, merdivenli sokaklar. `height_at()` mantığıyla uyumlu; oyuncu/araç/yaya yüksekliği buna bağlı. Riskli: ayrı bayrak, önce yalnız görsel. _(01.12 notu: her 3D katman (city3d, buildings, sokak eşyası, yaya, araç, su) y=0 varsayıyor; Godot'ta denenmeden tek oturumda güvenle yapılamadığı için v44-46 test edilene kadar H9'a geçildi. Öneri: önce `terrain.gd` + `Game.ground_y(p)` + yalnız oyuncu/kamera, sonra katman katman.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U1. Binilebilir toplu taşıma:** `transit.json` hatlarını 3D'de görünür yap: tramvay (T1) rayda gerçek sefer, durak platformu + İstanbulkard turnikesi; oyuncu durakta E ile biner, araç içinden kamera, durakta iner.
+**U1b. T1 durak yerleri:** Karaköy, Sirkeci, Sultanahmet, Aksaray, Çapa T1 durak mekânları `ray1` güzergâhından 250-360 m uzak (v55 peronu rayın en yakın noktasına kurar). Durak mekânlarının x,y'sini raya taşı ya da `data/routes.json` ray1 noktalarını düzelt; sonra `tools/tilegen.py` (deterministik). Ayrıca tramvay içi görünüm (oturan yolcular, tutunma direkleri) ve kapı açılma animasyonu.
 **U2. Metro ve Marmaray:** yer altı giriş yapıları (merdiven + M tabelası), içeride kısa "tünel geçişi" ekranı ve sonraki istasyondan çıkış.
 **U3. Vapur:** iskele, binme, Boğaz'da gerçek hareket eden vapur (güverte, çay-simit, martı); yolculukta anlık mizah (`anlar`).
 **U4. Otobüs, metrobüs ve dolmuş:** (v44 durak otobüsü `world/durak_otobusu.gd` hazır: oyuncu da E ile binebilsin) metrobüs hattı (ayrık yol + duraklar), dolmuşa el kaldırınca durma, "inecek var!" (E).
@@ -35,6 +35,7 @@ _(boş)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v55: U1 binilebilir T1 (`world/tramvay.gd`: ray1 duraklara izdüşüm, `vehicles.gd` "hold" ile 7 sn durak bekleme, peronda E ile bekle-bin, yolculukta oyuncu gizli + kamera tramvayda, durakta E ile in; 3D peron + turnike + tabela; main `_open_transit` menü satırı).
 - v54: H10d Üsküdar simgeleri (venues 351 Üsküdar İskelesi, 352 Mihrimah Sultan Camii — iki minare tek şerefe, 353 Kız Kulesi — `landmark_detail3d.maiden_tower`, fener "keep"); tilegen yeniden çalıştırıldı (62 karo, yalnız Üsküdar).
 - v53: H10c esnaf tabelaları (`world3d/esnaf_tabela3d.gd`, facade_life3d.side'dan; semt `tabela` çarpanı semt3d'ye eklendi; yazılar parsels3d.ads → Label3D, girişte 6./7. alan = görünürlük/shaded). Üsküdar (2 dikdörtgen) ve Yamaçtepe semt tabloları (alan zaten yapılıydı, tilegen gerekmedi).
 - v52: H9b köprü ve iskele hayatı (`world3d/bridge_life3d.gd`: Eminönü–Karaköy iskelelerinin ortasına en yakın köprü kümesi iki katlı — alt kat balık lokantaları, üst kat oltacı + fener; diğer köprülerde oltacı ve fener; `landmark_detail3d`: iskele önü turnike + simitçi `PIER_FRONT`, cami avlusu en açık yöne `ORIENT`).

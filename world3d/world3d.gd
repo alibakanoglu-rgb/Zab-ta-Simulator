@@ -528,7 +528,7 @@ func _update_daylight() -> void:
 
 func _update_player(delta: float) -> void:
 	var driving: bool = bool(main.car.driving)
-	player_root.visible = not driving
+	player_root.visible = not driving and not bool(main.tram.riding)     # v55: tramvayda oyuncu görünmez
 	var ppx: Vector2 = main.player.position
 	var moving: bool = main.last_move.length() > 0.01
 	var running: bool = Input.is_key_pressed(KEY_SHIFT)

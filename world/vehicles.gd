@@ -123,6 +123,10 @@ func _process(delta: float) -> void:
 				if oah > 0.0 and oah < 56.0 and absf(orel.dot(Vector2(-dir.y, dir.x))) < 18.0:
 					blocked = true
 					break
+		var hold: float = float(v.get("hold", 0.0))
+		if hold > 0.0:
+			v["hold"] = hold - delta           # v55: T1 durakta bekleme (world/tramvay.gd)
+			blocked = true
 		var pull_to: float = 0.0
 		if siren != null and bool(siren.on) and String(p["kind"]) != "vapur" and pos.distance_to(siren.main.car.position) < 300.0:
 			var cfw: Vector2 = Vector2.UP.rotated(float(siren.main.car.rotation))

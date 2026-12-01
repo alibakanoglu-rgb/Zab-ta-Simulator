@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v55 — 01.12.2026 (test bekliyor)
+- **Binilebilir T1 tramvayı (U1):** T1 duraklarında rayın iki yanında **peron** var: sarı kabartmalı şerit, cam saçak, rüzgârlık, bank, "T1 · Eminönü" tabelası, **İstanbulkard turnikeleri** ve kart dolum makinesi.
+- Perona gelince HUD'da "T1 peronu" yazar: **E** → kart basılır (27 ₺), tramvay ~15 sn içinde gelip durur ve binersin. Durak mekânında E menüsünün başında da "T1 tramvayını bekle ve bin" var (peron uzaksa yönünü ve mesafesini söyler).
+- Yolculukta oyuncu gizlenir, kamera tramvayı izler (fareyle etrafa bakılır), HUD'da **sonraki durak** yazar. Tramvay her durakta 7 sn durur; kapılar açıkken **E** ile perona inersin. Arada vagon sözleri ("Lütfen kapılardan uzak durunuz." Kimse uzak durmadı.).
+- Bütün T1 tramvayları artık duraklarda gerçekten duruyor; eski hızlı "ışınlanma" seferleri menüde duruyor.
+- **Kapatma:** `world/tramvay.gd` → `const ENABLED: bool = true` → `false`.
+- Riskler: orta. Godot'ta denenmedi. Bazı T1 durak mekânları haritada raydan uzakta (Karaköy, Sirkeci, Sultanahmet, Aksaray, Çapa: 250-360 m) — peron rayın en yakın noktasına kurulur. Yolculukta F/E dışındaki tuşlar normal çalışır; tramvaydayken araç çağırmak kapalı.
+
 ## v54 — 01.12.2026 (test bekliyor)
 - **Üsküdar simgeleri (H10d):** Anadolu yakasının kuzeyinde, Üsküdar semtinin kıyısında üç yeni yer:
   - **Üsküdar İskelesi:** vapur iskelesi binası (v52'deki turnike sırası ve simitçiyle birlikte).
