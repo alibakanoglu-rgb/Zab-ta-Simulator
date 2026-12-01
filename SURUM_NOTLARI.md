@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v113 — 01.12.2026 (test bekliyor)
+- **Harita kuzeye büyüdü: Şişli (U4c-1):** Beşiktaş'ın ve Taksim'in kuzeyindeki kilitli gri alan artık şehir. İki yeni semt: **Mecidiyeköy** (yoğun apartman, AVM, kavşak işportası) ve **Zincirlikuyu-Esentepe** (Büyükdere Caddesi gökdelenleri). Sokaklar, binalar, yokuşlar (yayla ~30 m) ve semt adı tabelası diğer semtlerle aynı sistemden geliyor.
+- **Üç yeni ana yol, trafikle:** Büyükdere Caddesi (Mecidiyeköy–Zincirlikuyu), Barbaros Bulvarı (Beşiktaş sahilinden Zincirlikuyu'ya tırmanır), Halaskargazi Caddesi (Taksim yokuşundan ayrılıp Mecidiyeköy'e çıkar). Kavşaklarda ışık, refüj ve araç trafiği kendiliğinden kuruluyor.
+- **Gökdelen silueti:** iki simge kule — **Safir Kulesi** (~220 m ince cam kule, ortadan yarık, gökyüzü bahçeleri, çelik taç, tepede yanıp duran kırmızı ikaz lambası) ve **Büyükdere İkiz Kulesi** (iki kare kule, 60. metrede cam köprü, piramit başlık). Büyük yol kenarındaki plazalar bu semtlerde 12–41 kat (önceden en çok 16): Boğaz'dan, köprüden, Taksim sırtından bakınca GTA tarzı bir iş merkezi silueti görünür.
+- **14 yeni mekân:** Cevahirli AVM, Mecidiyeköy Kokoreççisi, Plaza Önü Çay Ocağı, Köprü altı kılıf tezgâhı, BUM Mecidiyeköy, Kestane kebap tezgâhı, Şişli Zabıta Ek Amirliği, Esentepe Parkı, Detoks Salata Bar, Üçüncü Dalga Kahvecisi, broşür standı, seyyar saat-gözlük tezgâhı + iki kule. Mecidiyeköy'de yeni bir seyir terası (İstiklal terası da yerinde; teras sayısı 7 → 8).
+- **Yeni araç:** `tools/harita_genislet.py` — haritaya yeni semt eklemenin güvenli yolu: tilegen'i geçici klasörde çalıştırır, yalnız verilen dikdörtgen + yeni yolların koridoru içindeki karoları aktarır (eski semtlerdeki elle yapılmış farklar korunur), sonra yükseklik haritasını yeniden üretir.
+- **Kapatma:** kuleler `world3d/gokdelen3d.gd` → `ENABLED = false` (iki mekân boş meydan kalır); uzun plazalar `data/semtler.json`'da iki semtten `plaza_kat` satırını sil. Haritanın kendisini geri almak için `data/tiles.png`, `mapview.png`, `height.png`, `seyir.json`'u v111'den al.
+- Riskler: orta. Beşiktaş'ın kuzey ucunda (Barbaros'un geçtiği yerde) zemin ≤1,5 m değişti; o çevredeki eski yapılar (durak, lamba) zemini çalışırken okur. Yeni bölge haritanın kuzey kenarına 8 karo kalana dek uzanıyor; kenarda arazi denize iner (kuzeye bakınca deniz görünür). Trafik ~35 araç arttı (FPS'e bak). Kule gövdeleri `Game.set_solids("gokdelen")` ile katı.
+
 ## v112 — 01.12.2026 (test bekliyor)
 - **Fare tuşları iş yapıyor:** yürürken **sol tık = E** (konuş, topla, bin, etkileşim), **sağ tık = Q** (sözlü uyarı). Araçta sol tık korna, sağ tık araç kamerası. Toplu taşımada sol tık in/durak isteği, sağ tık içeriden/dışarıdan kamera. Konuşmada sol tık ilerletir; menü, telefon ve harita açıkken sağ tık kapatır.
 - **V ile 1. kişi / 3. kişi:** yürürken ve scooterda V artık bakış açısını değiştirir (C sinematik için duruyor). Araçta V eskisi gibi araç kamerası.

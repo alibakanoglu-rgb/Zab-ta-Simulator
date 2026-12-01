@@ -44,7 +44,7 @@ static func _load() -> void:
 			pal.append(Color(float(ca[0]), float(ca[1]), float(ca[2])))
 		var kat: Array = e.get("kat", [])
 		_list.append([Rect2i(int(r[0]), int(r[1]), int(r[2]) - int(r[0]), int(r[3]) - int(r[1])),
-			{"mix": mix, "kat": kat, "plaza": float(e.get("plaza", -1.0)), "palet": pal, "ad": String(e.get("ad", "")), "not": String(e.get("not", "")), "tabela": float(e.get("tabela", 1.0)), "yipranma": float(e.get("yipranma", 0.0)), "moda_cephe": float(e.get("moda_cephe", 0.0)), "kapali_balkon": float(e.get("kapali_balkon", 0.25)), "ahsap_ev": float(e.get("ahsap_ev", 0.0)), "carsi": float(e.get("carsi", 0.0)), "kavisli_kose": float(e.get("kavisli_kose", 0.0)), "cinar": float(e.get("cinar", 0.0)), "branda": float(e.get("branda", 0.0))}])
+			{"mix": mix, "kat": kat, "plaza": float(e.get("plaza", -1.0)), "palet": pal, "ad": String(e.get("ad", "")), "not": String(e.get("not", "")), "tabela": float(e.get("tabela", 1.0)), "yipranma": float(e.get("yipranma", 0.0)), "moda_cephe": float(e.get("moda_cephe", 0.0)), "kapali_balkon": float(e.get("kapali_balkon", 0.25)), "ahsap_ev": float(e.get("ahsap_ev", 0.0)), "carsi": float(e.get("carsi", 0.0)), "kavisli_kose": float(e.get("kavisli_kose", 0.0)), "cinar": float(e.get("cinar", 0.0)), "branda": float(e.get("branda", 0.0)), "plaza_kat": e.get("plaza_kat", [])}])   # v113 plaza_kat: gökdelen kat sayısı
 
 
 # Karonun semt kaydı ({} = tablo yok).

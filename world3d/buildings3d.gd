@@ -167,7 +167,12 @@ func _floors(k: int, tx: int, ty: int) -> int:
 		KACAK:
 			return 1 + g % 3
 		PLAZA:
-			return 8 + int(city._hash((tx / 3) * 5 + 3, (ty / 3) * 11 + 7) * 9.0)
+			var ph: float = city._hash((tx / 3) * 5 + 3, (ty / 3) * 11 + 7)
+			var smp: Dictionary = SEMT.at((tx / 3) * 3 + 1, (ty / 3) * 3 + 1)      # v113: hücre ortası (9 karo aynı kat)
+			var pk: Array = smp.get("plaza_kat", []) if not smp.is_empty() else []
+			if pk.size() == 2 and int(pk[1]) > 0:
+				return int(pk[0]) + int(ph * float(pk[1]))                       # Şişli gökdelenleri (semtler.json)
+			return 8 + int(ph * 9.0)
 	var af: Array = APT_FLOORS[city._st(tx, ty)]
 	var sm: Dictionary = SEMT.at(tx, ty)
 	if not sm.is_empty() and (sm["kat"] as Array).size() == 2 and int(sm["kat"][1]) > 0:

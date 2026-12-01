@@ -7,6 +7,7 @@ const LEAD: Color = Color(0.52, 0.58, 0.63)      # kurşun kubbe rengi
 const LD = preload("res://world3d/landmark_detail3d.gd")   # v47 H9 ayrıntılı simge yapılar (LD.ENABLED)
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const HI = preload("res://world3d/halic_iskele3d.gd")  # v78 U3j Haliç iskeleleri
+const GK = preload("res://world3d/gokdelen3d.gd")      # v113 H11 Şişli gökdelenleri (GK.ENABLED)
 var hands: Array = []                              # v47: saat kulesi akrep/yelkovan [[akrep, yelkovan], ...]
 var _clock_min: int = -1
 
@@ -16,13 +17,16 @@ func rebuild() -> void:
 		c.queue_free()
 	hands = []
 	_clock_min = -1
+	var gk_caps: Array = []
 	for v in Game.venues:
 		var n: String = String(v["n"])
 		var tier: int = int(v["t"])
 		var pv: Vector2 = Game.venue_pos(v)
 		var p: Vector3 = Vector3(pv.x / 8.0, 0.0, pv.y / 8.0)
 		p.y = TR.at(p.x, p.z)                                   # v56: tepe üstündeki terasına otur
-		if LD.ENABLED and (n.contains("Camii") or n.begins_with("Ayasofya")):
+		if GK.handles(n):
+			GK.build(self, p, n, gk_caps)
+		elif LD.ENABLED and (n.contains("Camii") or n.begins_with("Ayasofya")):
 			LD.mosque(self, p, 1.0 if tier == 1 else 0.55, Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE, tier, n)
 		elif LD.ENABLED and n == "Kız Kulesi":
 			LD.maiden_tower(self, p)
@@ -60,6 +64,7 @@ func rebuild() -> void:
 				_windmill(p + Vector3(float(i) * 9.0 - 9.0, 0.0, float(i % 2) * 6.0))
 		elif n.contains("Cumhuriyet Anıtı") or n.contains("Hadrian"):
 			_monument(p, n.contains("Hadrian"))
+	Game.set_solids("gokdelen", gk_caps)          # v113: boş liste = kaldır (başka bölgede)
 	if LD.ENABLED:
 		_merge()
 

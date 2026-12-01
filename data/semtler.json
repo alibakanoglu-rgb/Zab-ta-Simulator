@@ -1,5 +1,5 @@
 {
- "_aciklama": "v48 H10 semt kimlikleri. rect: karo (x0,y0,x1,y1). mix: bina tipi birikimli olasılık (eski/apartman/tas/kacak/plaza). kat: apartman [taban üst kat, aralık]. plaza: 3x3 hücrenin plaza olma olasılığı. palet: apartman duvar renkleri. tabela: esnaf tabelası yoğunluğu çarpanı (v53, world3d/esnaf_tabela3d.gd). world3d/semt3d.gd okur. v104: kavisli_kose (pahlı köşede kavisli balkon olasılığı), cinar (kaldırım çınarı yoğunluğu), branda (mavi branda tezgâh) — world3d/kose3d.gd.",
+ "_aciklama": "v48 H10 semt kimlikleri. rect: karo (x0,y0,x1,y1). mix: bina tipi birikimli olasılık (eski/apartman/tas/kacak/plaza). kat: apartman [taban üst kat, aralık]. plaza: 3x3 hücrenin plaza olma olasılığı. palet: apartman duvar renkleri. tabela: esnaf tabelası yoğunluğu çarpanı (v53, world3d/esnaf_tabela3d.gd). world3d/semt3d.gd okur. v104: kavisli_kose (pahlı köşede kavisli balkon olasılığı), cinar (kaldırım çınarı yoğunluğu), branda (mavi branda tezgâh) — world3d/kose3d.gd. v113: plaza_kat [taban kat, aralık] (plaza kule kat sayısı; yoksa 8+0..8).",
  "paletler": {
   "pastel": [
    [
@@ -1074,6 +1074,82 @@
     220,
     430
    ]
+  },
+  "mecidiyekoy": {
+   "ad": "Mecidiyeköy",
+   "rect": [
+    940,
+    12,
+    1035,
+    105
+   ],
+   "mix": [
+    [
+     "apartman",
+     0.8
+    ],
+    [
+     "tas",
+     0.86
+    ],
+    [
+     "plaza",
+     1.0
+    ]
+   ],
+   "kat": [
+    6,
+    4
+   ],
+   "plaza": 0.22,
+   "plaza_kat": [
+    12,
+    18
+   ],
+   "palet": "beton",
+   "tabela": 1.7,
+   "kapali_balkon": 0.55,
+   "cinar": 0.05,
+   "branda": 0.2,
+   "not": "Kavşak, AVM, köprü altı işportası; apartmanların arkasından plazalar yükselir."
+  },
+  "zincirlikuyu": {
+   "ad": "Zincirlikuyu-Esentepe",
+   "rect": [
+    1035,
+    12,
+    1150,
+    112
+   ],
+   "mix": [
+    [
+     "apartman",
+     0.7
+    ],
+    [
+     "tas",
+     0.74
+    ],
+    [
+     "plaza",
+     1.0
+    ]
+   ],
+   "kat": [
+    5,
+    4
+   ],
+   "plaza": 0.45,
+   "plaza_kat": [
+    16,
+    26
+   ],
+   "palet": "beton",
+   "tabela": 0.8,
+   "kapali_balkon": 0.3,
+   "cinar": 0.25,
+   "branda": 0.0,
+   "not": "Büyükdere Caddesi gökdelenleri: cam kuleler, takım elbise, öğle arası kuyruğu."
   }
  },
  "antalya": {

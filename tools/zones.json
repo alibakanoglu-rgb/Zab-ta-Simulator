@@ -228,5 +228,25 @@
   ],
   "ad": "Yeldeğirmeni",
   "stil": 2
+ },
+ "mecidiyekoy": {
+  "rect": [
+   940,
+   12,
+   1035,
+   105
+  ],
+  "ad": "Mecidiyeköy",
+  "stil": 1
+ },
+ "zincirlikuyu": {
+  "rect": [
+   1035,
+   12,
+   1150,
+   112
+  ],
+  "ad": "Zincirlikuyu-Esentepe",
+  "stil": 1
  }
 }

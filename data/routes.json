@@ -3604,5 +3604,105 @@
 0.93
 ]
 ]
+},
+{
+"id": "yol11",
+"n": "Büyükdere Caddesi",
+"k": "yol",
+"c": "#ffd54a",
+"w": 5,
+"pts": [
+[
+938,
+50
+],
+[
+985,
+40
+],
+[
+1040,
+36
+],
+[
+1095,
+33
+],
+[
+1160,
+28
+]
+],
+"d": "Mecidiyeköy’den Zincirlikuyu’ya gökdelenlerin arasından geçen iş caddesi. Sabah ve akşam trafiği, öğle arası kaldırım kalabalığı.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol12",
+"n": "Barbaros Bulvarı",
+"k": "yol",
+"c": "#ffd54a",
+"w": 5,
+"pts": [
+[
+1010,
+205
+],
+[
+1024,
+196
+],
+[
+1036,
+160
+],
+[
+1058,
+112
+],
+[
+1078,
+70
+],
+[
+1095,
+33
+]
+],
+"d": "Beşiktaş sahilinden Zincirlikuyu’ya tırmanan bulvar. Yokuşun başında otobüs, sonunda plaza.",
+"dash": false,
+"lbl": null
+},
+{
+"id": "yol13",
+"n": "Halaskargazi Caddesi",
+"k": "yol",
+"c": "#ffd54a",
+"w": 4,
+"pts": [
+[
+960,
+160
+],
+[
+952,
+125
+],
+[
+948,
+95
+],
+[
+960,
+62
+],
+[
+985,
+40
+]
+],
+"d": "Beşiktaş–Taksim yokuşundan ayrılıp Şişli üzerinden Mecidiyeköy kavşağına çıkan cadde. Düğün salonu ve gelinlik vitrinleri.",
+"dash": false,
+"lbl": null
 }
 ]

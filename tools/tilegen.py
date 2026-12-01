@@ -6,7 +6,8 @@ import json, math, sys, numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-REG = json.load(open('tools/regions/%s.json' % (sys.argv[1] if len(sys.argv) > 1 else 'istanbul')))
+_ra = sys.argv[1] if len(sys.argv) > 1 else 'istanbul'
+REG = json.load(open(_ra if _ra.endswith('.json') else 'tools/regions/%s.json' % _ra))   # v113: doğrudan .json yolu (tools/harita_genislet.py)
 WATER, STREET, PLAZA, BUILD, PARK, ROAD, RAIL, BRIDGE, QUAY, LOCKED, STAND, LANDMARK, PITCH, SAND = range(14)
 WALK = [STREET, PLAZA, PARK, ROAD, RAIL, BRIDGE, QUAY, SAND]
 rng = np.random.default_rng(5)

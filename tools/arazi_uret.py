@@ -32,6 +32,8 @@ HILLS = {
 		(272, 460, 34, 50), (270, 350, 46, 55), (372, 338, 24, 35), (540, 540, 10, 40),
 		(265, 548, 14, 40), (655, 435, 6, 30), (725, 470, 12, 30), (185, 340, 32, 60),
 		# Anadolu yakası
+		# v113 Şişli sırtı: Mecidiyeköy ve Esentepe yaylası (kuzey kenara doğru iner, harita kenarı 0 m)
+		(985, 52, 30, 34), (1085, 58, 32, 34),
 		(1225, 242, 32, 60), (1150, 300, 12, 30), (1157, 392, 10, 45), (1240, 327, 18, 40),
 		(1285, 472, 14, 50), (1177, 485, 20, 35), (1212, 602, 6, 35),
 	],
@@ -224,7 +226,7 @@ picks = []
 order = np.argsort(score, axis=None)[::-1]
 for flat in order[:20000]:
 	y0, x0 = divmod(int(flat), W)
-	if score[y0, x0] < -1e8 or len(picks) >= 7:
+	if score[y0, x0] < -1e8 or len(picks) >= 8:   # v113: 7→8 (Mecidiyeköy eklenince İstiklal terası düşmesin)
 		break
 	if any((x0 - px) ** 2 + (y0 - py) ** 2 < 70 ** 2 for (px, py, _, _) in picks):
 		continue

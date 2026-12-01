@@ -25,7 +25,8 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U4c. Metrobüs ayrıntıları (01.12 notu: (c) haritayı kuzeye büyütmeyi — yeni arazi, bina, mekân, height — gerektiriyor; tek oturumda yarım kalmaması için kendi başına bir oturum ayır, önce H-tipi harita genişletme aracı yaz):** ((a), (d) v83'te, (b) v87'de bitti.) (c) Avrupa yakasına ikinci kesit (Zincirlikuyu–Mecidiyeköy) — haritanın kuzeyi su, yer açmak gerekir; (e) kapı + yolcu v89'da, durak birleştirme + biniş v90'da bitti. Kalan yalnız (c).
+**U4c-2. Metrobüs ikinci kesit (Zincirlikuyu–Mecidiyeköy):** harita v113'te açıldı (`tools/harita_genislet.py sisli`). Kalan: `mb2` koridoru (Barbaros'un batısında, Büyükdere'nin güneyinde, y≈66-74, Barbaros ve Halaskargazi'yi KESMESİN; ör. [[1070,66],[1030,72],[990,74],[950,72]]) — `tools/harita_genislet.py`'ye `YOLLAR` kaydı ekleyip yeniden çalıştır. `world/metrobus.gd` tek hat (`PATH_ID = "mb1"`) için yazıldı; ust_gecit, metrobus_kapi3d, metrobus_ici3d `main.metrobus`'u okuyor → ikinci örnek (`metrobus2`, PATH_ID değişken) ya da hat listesi gerekir. Duraklar: Zincirlikuyu, Mecidiyeköy.
+**H12. Kuzey kenar (v113 notu):** Şişli haritanın üst kenarına 8 karo kala bitiyor; arazi orada 0 m'ye iner ve ötesi deniz düzlemi. far_city3d'ye harita dışı (y<0) sahte uzak şehir şeridi (Levent/Kağıthane siluetleri) ekle ki kuzeye bakınca deniz yerine şehir görünsün.
 **U6b. Araç çeşitliliği devamı:** (v84'te kurye, kamyonet, servis, çöp, ambulans, itfaiye; v88'de simitçi arabası geldi.) Gece park + çarpışma boyu v91'de bitti. Kalan: park etmiş araçlarda 3D'de iç ışık/alarm ışığı yok; gündüz de ara sokaklarda kalıcı park araçları (street_furniture3d park araba statik) ile trafik araçları üst üste binebilir — gözlem gerekirse.
 
 
@@ -45,6 +46,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v113: U4c-1 harita kuzeye büyüdü: Şişli (Mecidiyeköy + Zincirlikuyu-Esentepe; zones/semtler rect [940..1150, 12..112], stil 1), yol11 Büyükdere, yol12 Barbaros, yol13 Halaskargazi; `tools/harita_genislet.py` (dikdörtgen + `YOLLAR` koridoru aktarımı, arazi yeniden), arazi_uret iki tepe + seyir 8; `world3d/gokdelen3d.gd` (Safir Kulesi, İkiz Kule; `Game.set_solids("gokdelen")`), semtler `plaza_kat` (buildings3d `_floors`), venues 361-374; tilegen doğrudan .json bölge yolu kabul eder.
 - v111: Ö1b scooter: M haritasında çevredeki scooter'lar (`map_pins.SCOOTER_PINS`, main `_layout_map`), "senin scooter'ın" 45 oyun dk kalıcı + 3D işaret (`scooter_agi.MINE_KEEP`, `_update_mine`, `mine()`; scooter3d `_mine_lab`), kask seçimi menüsü + kasksız ceza + 3D kask (`KASK`, `_rent`, scooter3d `_helmet`).
 - v110: Ö2e sokakta durdurulan trafik taksisi binince hattında ≥250 m uzağa alınıp serbest bırakılır (`taksi_surus._send_far`; silinmez çünkü araç türü dizi sırasına bağlı).
 - v109: Ö2d taksi kırmızıda durur (`taksi_surus._light_stop`: fren mesafesi içinde 2 m adımla `lights.must_stop`, ×3 hızda mesafe ×3; sarıda hızlıysa geçer, ışıkta bekleme sollama sayılmaz) + otobüs içi sol orta kapı (`otobus_ici3d.gd` LEFT_DOOR, `_stop_face` = otobus_kapi3d face hesabı, `_left_segs`).
