@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v114 — 02.12.2026 (test bekliyor)
+- **Arabalar artık binaların içinden geçmiyor (Ö4a-b):** ana caddelerde ve köprülerde araç gövdesinin bina, simge yapı, tezgâh ya da denize taştığı nokta sayısı ölçüldü: **28.465 → 28** (kalanlar hat uçlarında tek tük köşe). Sebep: yollar haritaya yarım karo kayık çizilmişti; şerit yolun kenarına, yarısı binaya denk geliyordu. Yol bandı artık cadde ekseninin tam ortasında (~890 bina karosu yola döndü; Sahil Yolu'nun su üstündeki kısımlarında viyadük genişledi).
+- **Virajlarda ışınlanma yok:** caddelerin köşeleri 15 m yarıçaplı yumuşak kavisle çizildi; araçlar dönerken şerit değiştirip sıçramıyor, kavisi takip ediyor.
+- **Simge yapılardan kaçış:** Taksim'de AKM'nin, Kadıköy'de Boğa Heykeli'nin içinden geçen yollar yapının yanından dolanıyor; Sultanahmet Meydanı, Kartaltaş ve Atabahçe stadı tezgâhlarına giren yol uçları geri çekildi.
+- **Yeni ışıklı kavşaklar:** iki caddenin tramvay rayı ya da meydan üstünde kesiştiği 4 yer (Eminönü köprü ayağı, Karaköy, Taksim, Kadıköy Boğa) önceden ışıksızdı; şimdi kavşak sayılıyor (trafik ışığı, durma).
+- **Yeni araç:** `tools/yol_kontrol.py` — rapor (`python3 tools/yol_kontrol.py`, `-v` karoları listeler) ve tek seferlik düzeltme (`--yaz`). Metrobüs (D-100) iki yan şeritte 23 nokta kaldı, dokunulmadı.
+- **Geri alma:** kod değişmedi, yalnız veri. Sorun çıkarsa `data/routes.json`, `tiles.png`, `mapview.png`, `height.png` dosyalarını v113'ten al.
+- Riskler: düşük-orta. Yol köşeleri artık çok noktalı (kavşak ışıkları, refüjler, yaya geçitleri, otobüs durakları hattan kendiliğinden kurulur — kavisli yerlerde refüj parçalı görünebilir). Taksim (yol7), Boğa (yol8) çevresinde hat en çok ~4 karo kaydı: oradaki eski geçit/durak yeri değişebilir.
+
 ## v113 — 01.12.2026 (test bekliyor)
 - **Harita kuzeye büyüdü: Şişli (U4c-1):** Beşiktaş'ın ve Taksim'in kuzeyindeki kilitli gri alan artık şehir. İki yeni semt: **Mecidiyeköy** (yoğun apartman, AVM, kavşak işportası) ve **Zincirlikuyu-Esentepe** (Büyükdere Caddesi gökdelenleri). Sokaklar, binalar, yokuşlar (yayla ~30 m) ve semt adı tabelası diğer semtlerle aynı sistemden geliyor.
 - **Üç yeni ana yol, trafikle:** Büyükdere Caddesi (Mecidiyeköy–Zincirlikuyu), Barbaros Bulvarı (Beşiktaş sahilinden Zincirlikuyu'ya tırmanır), Halaskargazi Caddesi (Taksim yokuşundan ayrılıp Mecidiyeköy'e çıkar). Kavşaklarda ışık, refüj ve araç trafiği kendiliğinden kuruluyor.
