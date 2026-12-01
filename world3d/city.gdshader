@@ -101,6 +101,7 @@ void fragment() {
 	else if (a < 0.985) { kind = 11; }
 	bool wall = kind <= 5 && vert;
 	bool worn = wall && ((kind == 2 && a < 0.235) || (kind == 0 && a < 0.47));   // v99 yıpranmış cephe
+	bool moda = wall && kind == 0 && a > 0.515;                                      // v100 Moda apartmanı (moda3d.gd)
 	if (kind == 6) {
 		// korkuluk: COLOR.r demir tonu, COLOR.b = üst kenar (mod 4 m) / 4; aralar delinir
 		float dt = mod(COLOR.b * 4.0 - wpos.y, 4.0);
@@ -138,6 +139,7 @@ void fragment() {
 	else if (kind == 3) { G = 2.9; F = 2.8; M = 2.0; wb = vec4(0.3, 0.7, 0.3, 0.75); }
 	else if (kind == 4) { G = 4.5; F = 3.6; }
 	else if (kind == 5) { G = -1.0; M = 3.0; wb = vec4(0.42, 0.58, 0.4, 0.62); }
+	if (moda) { M = 3.0; wb = vec4(0.12, 0.88, 0.3, 0.76); }                       // yatay geniş pencere
 	float cell = floor(along / 6.0);
 	if (wall && wpos.y < G) {
 		// zemin kat: dükkân (vitrin + çizgili tente / kepenk) ya da konut girişi
@@ -246,8 +248,25 @@ void fragment() {
 				c = vec3(0.46, 0.37, 0.27) * (fract(wpos.y / 0.16) < 0.12 ? 0.7 : 1.0);   // tahtayla kapatılmış pencere
 				m = 3.0;
 			}
+			if (moda) {
+				if (fy > wb.w && fy < wb.w + 0.075 && fx > wb.x - 0.015 && fx < wb.y + 0.015) {
+					c = vec3(0.92, 0.92, 0.9) * (fy < wb.w + 0.012 ? 0.8 : 1.0);          // dış sarmal panjur kutusu
+				}
+				if (m > 1.5) {
+					float sx = (fx - wb.x) / (wb.y - wb.x);
+					float cl = fract(sx * 3.0);
+					float dn = rnd(vec2(fl, floor(along / M)) + vec2(3.3, 1.7));
+					float drop = dn < 0.5 ? dn * 1.7 : 0.0;                              // panjur ne kadar inik
+					if (fy > wb.w - drop * (wb.w - wb.z)) {
+						c = vec3(0.84, 0.82, 0.76) * (fract(wpos.y / 0.055) < 0.3 ? 0.86 : 1.0);
+						m = 3.0;
+					} else if (cl < 0.02 || cl > 0.98) {
+						m = 1.0;                                                          // üç bölmeli beyaz doğrama
+					}
+				}
+			}
 			if (m > 0.5 && m < 1.5) {
-				c = mix(c, vec3(0.93, 0.92, 0.88), kind == 3 ? 0.2 : (worn ? 0.35 : 0.65));      // pervaz
+				c = mix(c, vec3(0.93, 0.92, 0.88), kind == 3 ? 0.2 : (worn ? 0.35 : (moda ? 0.9 : 0.65)));      // pervaz
 			} else if (m > 1.5 && m < 2.5) {
 				c = vec3(0.22, 0.30, 0.38) + vec3(0.10) * (fy - wb.z);
 				if (fy > wb.w - 0.07) {

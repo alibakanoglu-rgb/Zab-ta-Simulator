@@ -11,6 +11,7 @@ extends RefCounted
 const ENABLED: bool = true
 const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c giriş basamakları
 const RF = preload("res://world3d/region_facade3d.gd")   # v51 H11b bölgesel cephe (RF.ENABLED)
+const MO = preload("res://world3d/moda3d.gd")          # v100 Moda kafe tentesi + masalar (MO.ENABLED)
 const ET = preload("res://world3d/esnaf_tabela3d.gd")    # v53 H10c esnaf tabelaları (ET.ENABLED)
 
 const CLOTHES: Array = [Color(0.95, 0.95, 0.93), Color(0.25, 0.4, 0.75), Color(0.8, 0.2, 0.2), Color(0.95, 0.8, 0.3),
@@ -114,10 +115,14 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 			if rng.randf() < 0.5:
 				var u0: float = 0.25 + 3.0 * float(j)
 				var ac: Color = AWNING[rng.randi() % AWNING.size()]
+				if b._moda:
+					ac = MO.awning_color(b)                   # v100 Moda kafe tentesi
 				var top: float = gh - 0.15
 				var low: float = gh - 0.75
 				b._q(sd, b._p(s, u0, 0.0, top), b._p(s, u0 + 2.5, 0.0, top), b._p(s, u0 + 2.5, 1.3, low), b._p(s, u0, 1.3, low), Vector3.UP, ac)
 				b._fq(sd, s, u0, u0 + 2.5, 1.3, low - 0.25, low, b._dk(ac, 0.8))
+				if b._moda and rng.randf() < 0.7:
+					MO.cafe(b, sd, s, u0)
 	# apartman girişi: kapı, saçak, lamba, kapı numarası, zil paneli
 	if entrance:
 		var eo: float = -2.6 if b._pc.hi(s) < 6.0 else 0.0          # v40: köşe dükkânı sağdaysa giriş sola kayar

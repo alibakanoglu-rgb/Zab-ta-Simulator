@@ -63,6 +63,7 @@ const PC = preload("res://world3d/parcels3d.gd")      # v35 H1b parseller, köş
 const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c sabit bina tabanı + istinat kaidesi (KD.ENABLED)
 const TA = preload("res://world3d/tas_apartman3d.gd")  # v98 Ö3 Beyoğlu taş apartmanı balkonları, köşe kuşağı (TA.ENABLED)
 const YP = preload("res://world3d/yipranma3d.gd")    # v99 Ö3 Tarlabaşı yıpranması (YP.ENABLED)
+const MO = preload("res://world3d/moda3d.gd")        # v100 Ö3 Kadıköy/Moda apartmanı (MO.ENABLED)
 const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
@@ -71,6 +72,7 @@ var _ah: float = 0.0           # parsel başına sabit rastgele sayı (iki yarı
 var _x0: float = 0.0           # işlenen karonun köşesi
 var _z0: float = 0.0
 var _kb: float = 0.0           # v60: bu karonun sabit taban yüksekliği (kaide3d)
+var _moda: bool = false        # v100: Moda apartmanı (moda3d; yatay pencere, orta balkon, kafe)
 var _worn: bool = false        # v99: yıpranmış cephe (yipranma3d; facade_life çamaşır sıklığı)
 
 
@@ -313,13 +315,16 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 				wall = pal[(g / 5 + ax + ay * 3) % pal.size()]
 	wall = _wa(wall * (0.95 + 0.08 * city._hash(ax, ay)), wa)
 	_worn = YP.is_worn(self, k, ax, ay)
+	_moda = (not _worn) and MO.is_moda(self, k, ax, ay)
+	if _moda:
+		wall = MO.wall(self, ax, ay)
 	if _worn:
 		wall = YP.wall(wall, k)
 	var blank: Color = _wa(Color(wall.r, wall.g, wall.b).lerp(Color(0.70, 0.68, 0.64), 0.55), A_BLANK)
 	if k == PLAZA:
 		blank = wall
 	_pc.begin(tx, ty, k, n)
-	var hip: bool = k == APT and sty <= 2 and n >= 2 and city._hash(ax + 13, ay + 71) < 0.38 and not _pc.on
+	var hip: bool = k == APT and sty <= 2 and n >= 2 and city._hash(ax + 13, ay + 71) < (0.7 if _moda else 0.38) and not _pc.on
 	var pw_top: float = h - 0.5 if hip else h
 	var roof: Color = _pal[sty * 5 + g % 5]
 	roof = Color(roof.r, roof.g, roof.b).lerp(Color(0.55, 0.54, 0.52), 0.5)
@@ -455,6 +460,8 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 				entrance = false
 			continue
 		var r: float = rng.randf()
+		if _moda:
+			r = 0.5 + 0.38 * r                         # v100: Moda'da cumba yok, hep balkon
 		if sty <= 2 and n >= 2 and r < 0.4:
 			# cumba: birinci kattan son kata kadar 0.9 m çıkma, iki pencereli
 			var ctop: float = gh + float(n) * fh
@@ -464,14 +471,14 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			_fb(sd, s, cu0 - 0.15, cu1 + 0.15, 0.0, 1.05, ctop, ctop + 0.12, trim, _dk(trim, 0.85), true)
 			CB.apt_brackets(self, sd, s, cu0, cu1, 0.9, gh)
 		elif r < 0.88:
-			var full: bool = rng.randf() < 0.45
+			var full: bool = rng.randf() < (0.0 if _moda else 0.45)
 			var u0: float = _pc.ua(s, 0.3 if full else 1.5)
 			var u1: float = _pc.ub(s, 5.7 if full else 4.5)
 			cu0 = u0
 			cu1 = u1
 			for i in n:
 				var yb: float = gh + float(i) * fh
-				if rng.randf() < 0.25:
+				if rng.randf() < (0.0 if _moda else 0.25):
 					# kapalı balkon (camekân): pencereli kutu
 					_fb(st, s, u0, u1, 0.0, 1.0, yb, yb + fh - 0.05, slab, wall, true)
 				else:

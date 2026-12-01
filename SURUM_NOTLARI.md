@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v100 — 01.12.2026 (test bekliyor)
+- **Kadıköy/Moda apartmanları (Ö3, referans görsellerden):** Moda, Fenerbahçe, Bahariye, Kadıköy Çarşı ve Yeldeğirmeni'nde apartmanların bir kısmı artık 1950-70 Moda apartmanı: pastel düz sıva (hardal, krem, açık mavi, bej, adaçayı, gül kurusu).
+- **Yatay geniş pencereler:** 3 m'lik, üç bölmeli beyaz doğramalı pencereler; her pencerenin üstünde beyaz dış sarmal panjur kutusu, panjurların bir kısmı yarıya ya da sonuna kadar inik.
+- **Balkonlar:** cumba ve camla kapatılmış balkon yok; her katta ortada açık, ince ferforje korkuluklu balkon. Düşük eğimli kırma kiremit çatı daha sık.
+- **Kafeler:** zemin kat tenteleri krem, yeşil ya da kahve; çoğunun altında kaldırımda iki küçük masa ve sandalyeler.
+- Semt başına oran `data/semtler.json` içindeki `"moda_cephe"` alanıyla ayarlanır.
+- **Kapatma:** `world3d/moda3d.gd` `const ENABLED: bool = true` → `false`.
+- Riskler: orta. city.gdshader yine değişti (yeni pencere türü); shader hatası olursa binalar pembe görünür. Kafe masaları çarpışmaya kayıtlı değil; ortadaki balkon iki pencerenin arasına denk gelir (balkon kapısı gibi okunur).
+
 ## v99 — 01.12.2026 (test bekliyor)
 - **Tarlabaşı yıpranmış görünüyor (Ö3, referans görsellerden):** Tarlabaşı-Dolapdere'de taş ve apartman binalarının çoğu, Kasımpaşa'da yarısı artık yorgun: sıva yer yer büyük lekeler hâlinde dökülmüş, altından kırmızı tuğla örgü görünüyor; kopmuş sıva kenarları, yukarıdan inen su izleri, dipte kir. Duvar rengi solgun bej-gri.
 - **Pencereler:** pervazlar solmuş, bazı pencereler tahtayla kapatılmış (gece ışık yanmaz), pencere yanlarında soyulmuş yeşil boyalı panjurlar; zemin kattaki inik kepenkler de soyulmuş yeşil.
