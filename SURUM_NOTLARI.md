@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v97 — 01.12.2026 (test bekliyor)
+- **Sokak babaları (Ö3, referans görsellerden):** eski semtlerin kaldırımlarında, bordürün hemen içinde 1.5 m arayla dizili babalar — arabalar kaldırıma çıkamasın diye.
+- **Semte göre tip:** Balat/Fatih'te kubbe başlı beton babalar (dipleri kirli, arada bir tanesi sökülmüş), Beyoğlu'nda beton ve siyah dökme demir karışık, Kadıköy/Moda'da halka bantlı topuzlu siyah demir babalar; Ege kasabasında ve güney apartmanlarında seyrek, kenar mahallede hiç yok.
+- Dar sokaklarda sık, caddelerde daha seyrek. Büfe, çay ocağı, park etmiş motor ve elektrik direğinin önü boş bırakılır; otobüs durağı ve bariyer olan kaldırımda baba yok.
+- **Kapatma:** `world3d/babalar3d.gd` `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Babalar çarpışmaya kayıtlı değil (yaya ve oyuncu içinden geçer); bazen kiralık scooter ya da sokak durağıyla aynı yere denk gelebilir.
+
 ## v96 — 01.12.2026 (test bekliyor)
 - **Balat evleri yenilendi (Ö3, referans görsellerden):** eski evlerin (Balat, Fener, tarihi yarımada) duvarları artık doygun, hafif solmuş Balat renklerinde — terrakota, hardal, gök mavisi, çam yeşili, gri-mavi, turkuaz, somon.
 - **Koyu ahşap cumbalar:** eski evlerin çoğunda cephenin ortasından 0.8 m taşan ahşap cumba var; ya çatıya kadar çıkıyor (üstünde küçük kiremit sundurma) ya da 1-2 kat sürüp üstünde saksılı, ferforje korkuluklu bir balkon oluyor. Altında üçgen oymalı ahşap payandalar, katlar arasında ahşap bantlar. Bazı cumbalar duvar rengine boyalı. Gece cumba pencerelerinde ışık yanar.

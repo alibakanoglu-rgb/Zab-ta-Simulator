@@ -18,6 +18,7 @@ const CAT_COLS: Array = [Color(0.86, 0.52, 0.22), Color(0.12, 0.12, 0.12), Color
 const LIT: Color = Color(1.0, 0.95, 0.82, 0.9)      # alfa 0.9: gece yanan yüzey (shader lamba türü)
 const WALK_Y: float = 0.15                           # kaldırım üstü
 const FLIFE = preload("res://world/furniture_life.gd")
+const BB = preload("res://world3d/babalar3d.gd")    # v97 Ö3-2 kaldırım babaları (BB.ENABLED)
 
 var city                                             # city3d.gd
 var _cfg: Array = []                                 # stil → {yogunluk, kedi_ek, agirlik}
@@ -116,8 +117,9 @@ func strip(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int, t: int, s: int, s
 	var across: int = city.t_at(tx - nv.x, ty - nv.y)
 	var wide: bool = across == T_STREET or across == T_ROAD   # sokak en az iki karo geniş
 	var park_lines: bool = t == T_ROAD and city._hash(tx + 7, ty + s) > 0.55   # street_ground3d ile aynı koşul
+	var kind: String = ""
 	if rng.randf() < float(cfg.get("yogunluk", 0.4)):
-		var kind: String = _pick(cfg.get("agirlik", {}))
+		kind = _pick(cfg.get("agirlik", {}))
 		match kind:
 			"konteyner":
 				_container(sd, u0)
@@ -153,6 +155,7 @@ func strip(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int, t: int, s: int, s
 				_dog(sd, u0)
 	if rng.randf() < float(cfg.get("kedi_ek", 0.15)):
 		_cats(sd, 0.7 if u0 > 2.0 else 3.6, 1 + rng.randi() % 2)
+	BB.strip(self, sd, tx, ty, t, sty, kind, u0, lamp)
 
 
 func _pick(w) -> String:
