@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v57 — 01.12.2026 (test bekliyor)
+- **Diğer şehirlerin arazisi (H6d):** v56'daki tepeler artık Bodrum, Antalya ve Adana'da da var.
+  - **Bodrum:** beyaz evler koylardan yamaca amfi tiyatro gibi tırmanıyor (arka tepeler ~45 m); Yel Değirmenleri sırtı Gümbet ile Bodrum koyunu ayırıyor; kale burnu ve çarşı alçakta, plajlar deniz seviyesinde. Dar yokuşlarda merdivenli sokaklar.
+  - **Antalya:** şehir deniz üstünde ~28 m düzlükte, kuzeye (otogar, Kepez) doğru hafif yükseliyor; Kaleiçi limana doğru basamaklanıyor; Konyaaltı ve Lara plajları düz.
+  - **Adana:** Çukurova düz (3-5 m); **Tepebağ** çevresinden ~10 m yüksek bir höyük; baraj kıyısı hafif yamaç.
+- Harita kenarlarındaki yapay inişte artık merdiven çıkmıyor (İstanbul dahil).
+- **Kapatma:** v56 ile aynı: `world3d/terrain3d.gd` → `ENABLED`. Tek bir şehri düzleştirmek için `data/<bölge>/height.png` dosyasını sil.
+- Riskler: düşük (yalnız veri; kod v56'nın aynısı). Antalya falezi gerçekte dik yar; burada en fazla %11 eğimle iniyor.
+
 ## v56 — 01.12.2026 (test bekliyor)
 - **Yokuşlu İstanbul (H6b):** şehir artık dümdüz değil. Beyoğlu sırtı (İstiklal, Taksim), Cihangir'in Kabataş'a inen dik yamaçları, Galata yokuşu, tarihi yarımadanın tepeleri (Süleymaniye, Beyazıt, Edirnekapı, Çapa), Üsküdar ve Moda sırtları 10-40 m yükseliyor; kıyılar, rıhtımlar, köprüler ve iskeleler deniz seviyesinde kalıyor.
 - Sokaklar, kaldırımlar, binalar, lambalar, refüjler, zebra çizgileri, trafik ışıkları, dükkân tabelaları, pazar tezgâhları, yayalar, araçlar ve sen eğime oturuyorsun. **Arabalar yokuşta burnunu kaldırıyor**, tramvay peronları ray boyunca eğime yatıyor.

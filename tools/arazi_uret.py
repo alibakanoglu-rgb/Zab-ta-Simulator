@@ -35,8 +35,25 @@ HILLS = {
 		(1225, 242, 32, 60), (1150, 300, 12, 30), (1157, 392, 10, 45), (1240, 327, 18, 40),
 		(1285, 472, 14, 50), (1177, 485, 20, 35), (1212, 602, 6, 35),
 	],
+	# Bodrum: beyaz evler amfi tiyatro gibi koylara iner; Yel Değirmenleri sırtı iki koyu ayırır; kale alçak burunda
+	'bodrum': [
+		(190, 270, 52, 32), (300, 140, 46, 70), (450, 150, 42, 70), (560, 170, 36, 60),
+		(100, 205, 34, 50), (335, 322, 10, 14), (360, 228, 12, 26), (262, 240, 14, 30),
+		(450, 240, 16, 30),
+	],
+	# Antalya: şehir falez üstünde düzlük, kuzeye (Kepez, otogar) hafif yükselir; Kaleiçi limana basamaklanır.
+	# Not: gerçek falez dik yardır; burada en fazla %11 eğimle iner (dik duvar ayrı iş: H6c).
+	'antalya': [
+		(300, 240, 28, 60), (420, 200, 30, 70), (520, 220, 28, 60), (380, 130, 38, 80),
+		(500, 150, 36, 80), (625, 245, 22, 60), (150, 285, 6, 60), (422, 282, 12, 22),
+	],
+	# Adana: Çukurova düz; Tepebağ bir höyüktür (çevresinden ~10 m yüksek), baraj kıyısı hafif yamaç.
+	'adana': [
+		(390, 320, 14, 12), (225, 80, 10, 40), (300, 200, 4, 120),
+	],
 }
-BASE = {'istanbul': 22.0}.get(REGION, 12.0)   # kontrol noktası olmayan kara (dış mahalleler)
+BASE = {'istanbul': 22.0, 'bodrum': 30.0, 'antalya': 28.0, 'adana': 4.0}.get(REGION, 12.0)   # kontrol noktası olmayan kara
+NOISE_M = {'adana': 1.2, 'bodrum': 6.0}.get(REGION, 4.0)
 
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 num = np.full((H, W), BASE * 0.15, np.float32)
@@ -48,8 +65,8 @@ for (hx, hy, hp, hr) in HILLS.get(REGION, []):
 h = num / den
 # alçak frekanslı tepecik gürültüsü (±4 m), deterministik
 rng = np.random.default_rng(56)
-noise = ndimage.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 22.0)
-noise = noise / (np.abs(noise).max() + 1e-6) * 4.0
+noise = ndimage.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 22.0 if W > 1000 else 14.0)
+noise = noise / (np.abs(noise).max() + 1e-6) * NOISE_M
 h = np.maximum(h + noise, 0.0)
 # kıyıdan içeri yavaş yükselsin: suya uzaklıkla (karo) yumuşak çarpan
 dist = ndimage.distance_transform_edt(T != WATER).astype(np.float32)
@@ -136,6 +153,11 @@ B[along_y] = 2
 lone_x = along_x & ~np.roll(along_x, 1, 1) & ~np.roll(along_x, -1, 1)
 lone_y = along_y & ~np.roll(along_y, 1, 0) & ~np.roll(along_y, -1, 0)
 B[lone_x | lone_y] = 0
+# harita kenarındaki yapay iniş (kenar 0 m) merdivenle süslenmesin
+B[:25, :] = 0
+B[-25:, :] = 0
+B[:, :25] = 0
+B[:, -25:] = 0
 
 cm = np.clip(np.round(h * 100.0), 0, 65535).astype(np.int32)
 out = np.zeros((H, W, 3), np.uint8)
