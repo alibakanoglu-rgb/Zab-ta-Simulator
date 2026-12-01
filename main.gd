@@ -34,6 +34,7 @@ var siren = preload("res://world/siren.gd").new()        # G: siren (kapatmak: w
 var crossings = preload("res://world/crosswalks.gd").new()   # yaya geçitleri (kapatmak: crosswalks.gd ENABLED)
 var settings = preload("res://ui/settings.gd").new()   # ayarlar (kapatmak: settings.gd ENABLED)
 var flife = preload("res://world/furniture_life.gd").new()   # v42 sokak eşyası: katı eşya, kedi sevme, durak (ENABLED)
+var semt_ui = preload("res://ui/semt_adi.gd").new()   # v50 H10b semt adı (ENABLED)
 var copd = preload("res://world/cop_denetimi.gd").new()   # v44 H5c konteyner çevresi denetimi (ENABLED)
 var bus_stop = preload("res://world/durak_otobusu.gd").new()   # v44 H5c durağa yanaşan otobüs (ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
@@ -185,6 +186,8 @@ func _place_player(p: Vector2) -> void:
 
 func _build_ui() -> void:
 	add_child(hud)
+	semt_ui.main = self
+	add_child(semt_ui)
 	add_child(notify)
 	hud.add_child(minimap)
 	add_child(dialogue)

@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v50 — 01.12.2026 (test bekliyor)
+- **Semt adı (H10b):** yeni bir semte girince sağ altta büyük harflerle semt adı (ör. "Fener-Balat", "Kadıköy Çarşı", "Kaleiçi") ve altında kısa bir karakter notu belirir, 4-5 saniyede solar. Aynı semte 30 saniye içinde dönünce tekrar çıkmaz.
+- Dört şehrin 49 semtinde çalışır (`data/semtler.json`).
+- **Kapatma:** `ui/semt_adi.gd` → `const ENABLED: bool = true` → `false`.
+- Riskler: düşük. Yazı başka bir HUD öğesinin üstüne binerse `_box.position` içindeki 150 değerini değiştir / bildir.
+
 ## v49 — 01.12.2026 (test bekliyor)
 - **Diğer şehirlerin semtleri (H11):** v48 semt tablosu Antalya, Bodrum ve Adana'ya da genişledi (26 semt).
 - **Antalya:** Kaleiçi alçak taş ve cumbalı evler (sıcak taş renkleri); Lara ve Konyaaltı'nda 7-11 katlı **beyaz otel blokları** ve plazalar; Kepez'de kaçak katlı kenar mahalle; Kalekapısı'nda yoğun çarşı.
