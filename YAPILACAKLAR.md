@@ -30,7 +30,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 **F3. Pazar esnafıyla yüz yüze:** v20 tezgâhındaki esnafa yaklaşıp E'ye basınca o tezgâhın `pazar.json` kaydıyla denetim açılsın (şu an pazar denetimi mekân noktasından açılıyor).
 
 ## BEKLEYEN (kullanıcı gerektirir)
-- Sokak hayatı karakter çizimleri (dilenci, su satan çocuk, mendil satan kadın): kullanıcı Gemini'de üretecek → `art/concept/`.
+- Sokak hayatı karakter çizimleri: her tipin 1. çeşidi geldi (`art/concept/dilenci_1`, `su_satan_cocuk_1`, `mendil_satan_kadin_1`, 01.12). Kullanıcı tip başına 3 çeşit daha üretecek (`_2.._4`). F1 karakter fabrikası bunları tarif olarak kullanır.
 - Diğer karakter modelleri (Hunyuan3D, hy3d.tencent.ai — kullanıcının e-posta girişi lazım). Çizimler `art/concept/`.
 - **Street View referansları:** kullanıcı semt başına 3-5 ekran görüntüsü alıp `art/referans/<semt>/` klasörüne koyabilir (her biri <1 MB). Yalnızca gözlem için, oyuna konmaz. **01.12: 7 semt Gemini referansı geldi (balat, cihangir, tarlabasi, moda, uskudar, eminonu, besiktas). Gerçek Street View gelirse aynı klasörlere eklenir.**
 - **GitHub Models iş akışı:** `.github/workflows/model-onerileri.yml` her gün 10:40'da NPC replik önerisi üretir. İlk denemeyi kullanıcı GitHub > Actions > "Model önerileri" > **Run workflow** ile elle başlatabilir; hata verirse ekran görüntüsü at. Gemini bağlanınca aynı düzenle ikinci bir öneri iş akışı eklenecek.
