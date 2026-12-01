@@ -10,6 +10,7 @@ extends Node
 
 const ENABLED: bool = true
 const VM = preload("res://world3d/vehicle_mesh.gd")
+const TRota = preload("res://world/taksi_rota.gd")   # v86 U5c yol ağında köşe dönerek geliş (ENABLED)
 const PX: float = 8.0
 const ROAD: int = 5
 const OPEN: int = 40
@@ -45,6 +46,9 @@ var _wait_t: float = 0.0
 var _t: float = 0.0
 var _price: int = 0
 var _mins: int = 0
+var _route: PackedVector2Array = PackedVector2Array()   # v86: geliş yolu (px), boşsa düz geliş
+var _rlen: float = 0.0
+var _rs: float = 0.0                         # yolda alınan (m)
 var el = null                               # v79 U5b: world/taksi_el.gd (sokakta el kaldırma)
 
 
@@ -60,6 +64,21 @@ func setup(m) -> void:
 func quote(from: Vector2, to: Vector2) -> Array:
 	var km: float = from.distance_to(to) / PX / 1000.0 * 1.35        # sokaklar dolambaçlı
 	return [OPEN + int(round(km * PER_KM)), maxi(4, int(round(km / 22.0 * 60.0)) + 3)]
+
+
+# v86 U5c: telefondaki BiTaksim uygulaması için durum ve fiyat tahmini (wp: işaretli hedef ya da null).
+func app_info(wp) -> Dictionary:
+	var out: Dictionary = {"state": state if ENABLED else 0}
+	if not ENABLED or main == null:
+		return out
+	if state == 1 or state == 2:
+		out["price"] = _price
+		out["mins"] = _mins
+	elif wp != null:
+		var q: Array = quote(main.player.position, wp)
+		out["price"] = int(q[0])
+		out["mins"] = int(q[1])
+	return out
 
 
 # v79 U5b: sokakta durdurulan taksi (taksi_el.gd) hedefi seçince aynı pazarlık menüsü. false = BiTaksim meşgul.
@@ -167,6 +186,15 @@ func call_taxi() -> void:
 	_d = bestd
 	_s = -maxf(run, 12.0)
 	_v = 11.0
+	_route = TRota.route(best)
+	_rlen = TRota.length(_route) / PX
+	_rs = 0.0
+	if _route.size() >= 2 and _rlen > 20.0:
+		var ld: Vector2 = _route[_route.size() - 1] - _route[_route.size() - 2]
+		_d = Vector2(signf(ld.x), 0.0) if absf(ld.x) >= absf(ld.y) else Vector2(0.0, signf(ld.y))   # eksene oturt (kalkış düz)
+		_s = 0.0
+	else:
+		_route = PackedVector2Array()
 	dest = main.phone.waypoint
 	dest_name = String(main.phone.waypoint_name)
 	var qt: Array = quote(me, dest)
@@ -175,6 +203,8 @@ func call_taxi() -> void:
 	state = 1
 	_wait_t = 0.0
 	_node.visible = true
+	if not _route.is_empty():
+		_node.rotation = Vector3(0.0, main.w3d.yaw_of(_route[1] - _route[0]), 0.0)
 	_place()
 	Sfx.play("tik", -6.0)
 	main._on_toast("BiTaksim: \"Taksiniz yola çıktı. Şoför: Recep (4.2 ★). Plaka: 34 TKS 34. Tahmini ücret: %d ₺.\"" % _price)
@@ -185,6 +215,13 @@ func _place() -> void:
 		return
 	var p: Vector2 = _b + _d * _s * PX
 	var W3 = main.w3d
+	if state == 1 and not _route.is_empty():
+		var sm: Array = TRota.sample(_route, _rs * PX)
+		p = sm[0]
+		var ty: float = W3.yaw_of(sm[1])
+		_node.position = W3.p3(p, 0.0)
+		_node.rotation = Vector3(0.0, lerp_angle(_node.rotation.y, ty, 0.18), 0.0)   # köşede yumuşak dönüş
+		return
 	_node.position = W3.p3(p, 0.0)
 	_node.rotation = Vector3(0.0, W3.yaw_of(_d), 0.0)
 
@@ -197,10 +234,19 @@ func _process(delta: float) -> void:
 	_t += delta
 	match state:
 		1:
-			var rem: float = -_s
-			_v = minf(11.0, sqrt(2.0 * 2.0 * maxf(rem, 0.0)) + 0.5)
-			_s = minf(0.0, _s + _v * delta)
-			if _s >= -0.02:
+			var arrived: bool = false
+			if not _route.is_empty():
+				var rem2: float = _rlen - _rs
+				_v = minf(8.5, sqrt(2.0 * 2.0 * maxf(rem2, 0.0)) + 0.5)
+				_rs = minf(_rlen, _rs + _v * delta)
+				arrived = _rlen - _rs <= 0.02
+			else:
+				var rem: float = -_s
+				_v = minf(11.0, sqrt(2.0 * 2.0 * maxf(rem, 0.0)) + 0.5)
+				_s = minf(0.0, _s + _v * delta)
+				arrived = _s >= -0.02
+			if arrived:
+				_route = PackedVector2Array()
 				_s = 0.0
 				state = 2
 				_wait_t = 0.0

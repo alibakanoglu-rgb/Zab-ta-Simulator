@@ -1,5 +1,5 @@
 extends RefCounted
-# Telefon "Harita" uygulaması (10. uygulama, ana ekranda 0 tuşu):
+# Telefon "Harita" uygulaması (v86'dan beri ana ekranın 2. sayfasında: 0 sayfa çevirir, 1 Harita):
 # üstte oyuncunun çevresini gösteren küçük harita (kuzey yukarıda), altta en yakın 9 mekân.
 # 1-9 ile seçilen mekân "işaret" olur: minimap rota çizgisi, sarı ışık sütunu ve büyük harita onu gösterir
 # (görev hedefinin önüne geçer). 0 işareti kaldırır; hedefe 8 m yaklaşınca işaret kendiliğinden kalkar.

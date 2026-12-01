@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v86 — 01.12.2026 (test bekliyor)
+- **BiTaksim artık telefonda ayrı uygulama (U5c):** ana ekran iki sayfa oldu — **0** tuşu sayfa çevirir; 2. sayfada **1 Harita**, **2 BiTaksim**. (Dikkat: Harita artık ana ekranda 0 değil, 0 → 1.)
+- BiTaksim ekranı: taksinin durumu (yolda / kapıda), işaretli hedef, tahmini ücret ve süre. **1** taksi çağır, **2** hedef seç (Harita'yı açar), **3** şoföre yaz ("Köşedeyim." — hangi köşe olduğu belirtilmedi), **4** iptal nasıl olur.
+- **Taksi köşe dönerek gelir:** çağrılan taksi artık tek eksende düz değil, yol karoları üzerinden 40-85 m uzaktan sokakları izleyip köşelerde yumuşakça dönerek, şeridin sağından gelir. Uygun yol bulunamazsa eskisi gibi düz gelir.
+- **Kapatma:** taksinin yol ağından gelişi → `world/taksi_rota.gd` `const ENABLED: bool = true` → `false`. (Uygulama sayfası kapatılamaz ama yalnız telefon arayüzü.)
+- Riskler: orta. Telefon tuş düzeni değişti; kısa yollar alışkanlığı bozulabilir. Taksi çok dar/çıkmaz sokakta garip dönerse ekran görüntüsü at.
+
 ## v85 — 01.12.2026 (test bekliyor)
 - **Ambulansa yol ver (U6b):** trafikteki ambulans ve itfaiye artık gerçekten "acil": önündeki ~30 m içindeki araçlar sağa çekilip durur, acil araç şeridin ortasından sollayarak geçer, kırmızı ışıkta beklemez (sana ve yaya geçidindeki yayaya yine durur).
 - **Siren sesi:** yakından geçen ambulans/itfaiyeden iki tonlu (hi-lo) siren duyulur; uzaklaştıkça kısılır, ~140 m'de susar.

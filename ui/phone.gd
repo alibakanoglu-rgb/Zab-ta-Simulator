@@ -17,6 +17,16 @@ var player_pos: Vector2 = Vector2.ZERO   # main her kare yazar
 var waypoint = null                  # Harita'da işaretlenen hedef (Vector2) ya da null
 var waypoint_name: String = ""
 var taxi_cb: Callable                # v69: main bağlar (world/taksi.gd call_taxi); Harita'da T
+var taxi_info: Callable              # v86 U5c: main bağlar (world/taksi.gd app_info) — BiTaksim uygulaması
+var home_page: int = 0               # v86: ana ekran 9'arlı sayfalar, 0 tuşu sayfa çevirir
+const PAGE: int = 9
+const BITAKSIM_LAF: Array = [
+	"Şoför: \"Geliyorum abi, 2 dakika.\" (Bu cümle 1987'den beri 2 dakikadır.)",
+	"Şoför: \"Köşedeyim.\" Hangi köşe olduğu belirtilmedi.",
+	"Şoför: \"Trafik var abi.\" Haritada trafik yok. Şoför ısrarlı.",
+	"Şoför sesli mesaj attı: 47 saniye boyunca korna ve bir türkü.",
+	"Şoför: \"Siz mi beni göreceksiniz ben mi sizi?\" Felsefi bir soru.",
+]
 const APPS: Array = [
 	["dedikodu", "Dedikodu", "D", Color(0.13, 0.68, 0.38)],
 	["civil", "Cıvıl", "C", Color(0.2, 0.6, 0.95)],
@@ -47,6 +57,7 @@ func _init() -> void:   # düğümler oluşturulur oluşturulmaz hazır (sahneye
 	apps = APPS.duplicate()
 	if MapApp.ENABLED:
 		apps.append(["harita", "Harita", "H", Color(0.18, 0.55, 0.42)])
+	apps.append(["bitaksim", "BiTaksim", "Bi", Color(0.98, 0.78, 0.1)])   # v86 U5c
 	_frame = PanelContainer.new()
 	var fsb: StyleBoxFlat = S.box(Color(0.03, 0.03, 0.04), 46, 12, Color(0.25, 0.26, 0.3), 3)
 	fsb.shadow_size = 18
@@ -172,10 +183,22 @@ func handle_key(k: int) -> void:
 		n = 9                            # 10. uygulama
 	match screen:
 		"home":
-			if n >= 0 and n < apps.size():
-				screen = String(apps[n][0])
-				abisor_answer = ""
-				shop_msg = ""
+			var pages: int = (apps.size() + PAGE - 1) / PAGE
+			if k == KEY_0:
+				home_page = (home_page + 1) % maxi(1, pages)      # v86: sayfa çevir
+				Sfx.play("tik", -10.0)
+			else:
+				var ai: int = home_page * PAGE + n
+				if n >= 0 and n < PAGE and ai < apps.size():
+					screen = String(apps[ai][0])
+					abisor_answer = ""
+					shop_msg = ""
+		"bitaksim":
+			_bitaksim_key(n)
+			if screen == "__kapat":
+				screen = "home"
+				toggle()
+				return
 		"dedikodu":
 			var keys: Array = _chat_keys()
 			if n >= 0 and n < keys.size():
@@ -329,6 +352,8 @@ func _render() -> void:
 	match screen:
 		"home":
 			_render_home()
+		"bitaksim":
+			_render_bitaksim()
 		"harita":
 			_set_header("Harita", _app("harita")[3])
 			if shop_msg != "":
@@ -445,6 +470,60 @@ func _render() -> void:
 				_row(0, ("🏆 " if on else "🔒 ") + String(a["ad"]), String(a["acik"]))
 
 
+# v86 U5c BiTaksim: 1 çağır, 2 hedef seç (Harita), 3 şoföre yaz, 4 iptal bilgisi.
+func _bitaksim_key(n: int) -> void:
+	match n:
+		0:
+			if not taxi_cb.is_valid():
+				shop_msg = "BiTaksim bu bölgede hizmet vermiyor."
+				return
+			var had: bool = waypoint != null
+			var st0: int = _taxi_state()
+			taxi_cb.call()
+			if had and st0 == 0:
+				screen = "__kapat"             # taksi çağrıldı: telefonu kapat, caddeye bak
+		1:
+			screen = "harita"
+			shop_msg = "Hedefi seç (1-9), sonra Geri Sil ile BiTaksim'e dön ya da burada T'ye bas."
+		2:
+			if _taxi_state() == 1 or _taxi_state() == 2:
+				shop_msg = String(BITAKSIM_LAF[randi() % BITAKSIM_LAF.size()])
+			else:
+				shop_msg = "Yolda bir taksin yok. Şoförler seni özlemedi."
+		3:
+			shop_msg = "İptal etmek için taksiye hiç binme; 90 saniye sonra şoför iptal eder. İptal ücreti: kırık kalp."
+
+
+func _taxi_state() -> int:
+	if not taxi_info.is_valid():
+		return 0
+	var inf: Dictionary = taxi_info.call(waypoint)
+	return int(inf.get("state", 0))
+
+
+func _render_bitaksim() -> void:
+	_set_header("BiTaksim", _app("bitaksim")[3])
+	var inf: Dictionary = {}
+	if taxi_info.is_valid():
+		inf = taxi_info.call(waypoint)
+	var stt: int = int(inf.get("state", 0))
+	var durum: Array = ["Taksi yok — çağırabilirsin.", "Taksin yolda, köşeyi dönüyor.", "Taksin kapıda, dörtlüler yanıyor. Yanına git, E.",
+		"Yolculuktasın.", "Taksi gitti."]
+	var v: VBoxContainer = _card(Color(0.3, 0.26, 0.08))
+	v.add_child(S.wrap(S.label(String(durum[clampi(stt, 0, 4)]), 15, Color(0.98, 0.85, 0.3), "Bold"), 300))
+	var hedef: String = waypoint_name if waypoint != null else "seçilmedi"
+	v.add_child(S.wrap(S.label("Hedef: " + hedef, 13, S.TEXT, "SemiBold"), 300))
+	if inf.has("price") and int(inf["price"]) > 0:
+		v.add_child(S.wrap(S.label("Tahmini ücret: %d ₺  ·  ~%d dk" % [int(inf["price"]), int(inf.get("mins", 0))], 13, S.TEXT, "SemiBold"), 300))
+	v.add_child(S.wrap(S.label("Şoför: Recep (4.2 ★)  ·  Plaka 34 TKS 34", 12, S.MUTED, "Medium"), 300))
+	if shop_msg != "":
+		_content.add_child(S.wrap(S.label(shop_msg, 13, S.ACCENT, "SemiBold"), 300))
+	_row(1, "Taksi çağır", "İşaretli hedefe, en yakın caddeye gelir", "")
+	_row(2, "Hedef seç", "Harita'yı açar (yakındaki yerler)", "")
+	_row(3, "Şoföre yaz", "\"Neredesiniz?\"", "")
+	_row(4, "İptal nasıl olur?", "Merak edenler için", "")
+
+
 func _render_home() -> void:
 	_set_header("", Color.BLACK)
 	var clock: Label = S.label(Game.clock_text(), 54, Color.WHITE, "Bold")
@@ -461,7 +540,9 @@ func _render_home() -> void:
 	center.add_child(grid)
 	_content.add_child(center)
 	var unread: int = unread_count()
-	for i in apps.size():
+	var pages: int = (apps.size() + PAGE - 1) / PAGE
+	home_page = clampi(home_page, 0, maxi(0, pages - 1))
+	for i in range(home_page * PAGE, mini(apps.size(), home_page * PAGE + PAGE)):
 		var a: Array = apps[i]
 		var cell: VBoxContainer = S.vbox(4)
 		var icon: PanelContainer = PanelContainer.new()
@@ -474,13 +555,17 @@ func _render_home() -> void:
 		il.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		icon.add_child(il)
 		cell.add_child(icon)
-		var name_l: Label = S.label("%d  %s" % [(i + 1) % 10, a[1]], 12, S.TEXT, "SemiBold")
+		var name_l: Label = S.label("%d  %s" % [i - home_page * PAGE + 1, a[1]], 12, S.TEXT, "SemiBold")
 		name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cell.add_child(name_l)
 		if String(a[0]) == "dedikodu" and unread > 0:
 			name_l.text += "  (%d)" % unread
 			name_l.add_theme_color_override("font_color", Color(0.45, 0.9, 0.55))
 		grid.add_child(cell)
+	if pages > 1:
+		var pl: Label = S.label("0  diğer sayfa  (%d/%d)" % [home_page + 1, pages], 13, S.MUTED, "SemiBold")
+		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_content.add_child(pl)
 
 
 # Haftalık fikstür: hafta numarasına göre sabit tohumla üretilir (her oynayışta aynı).

@@ -169,6 +169,7 @@ func _build_world() -> void:
 	add_child(taksi)
 	taksi.setup(self)
 	phone.taxi_cb = taksi.call_taxi
+	phone.taxi_info = taksi.app_info   # v86 U5c BiTaksim uygulaması
 	siren.setup(self)
 	traffic.siren = siren
 
