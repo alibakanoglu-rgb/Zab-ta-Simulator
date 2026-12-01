@@ -370,6 +370,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_H:
 			if car.driving:
 				_honk()
+		KEY_C:
+			if w3d != null and w3d.bakis != null and w3d.bakis.ENABLED:
+				_on_toast(w3d.bakis.cycle())          # v105 Ö0: 3. kişi → 1. kişi → sinematik
 		KEY_V:
 			if car.driving:
 				_on_toast(w3d.cycle_car_cam())

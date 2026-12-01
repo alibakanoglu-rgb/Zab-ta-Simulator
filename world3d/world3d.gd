@@ -185,6 +185,9 @@ func setup(m) -> void:
 	vapur_salon = preload("res://world3d/vapur_salon3d.gd").new()   # v71 U3e vapur salonu (ENABLED; VH.SALON)
 	add_child(vapur_salon)
 	vapur_salon.setup(self)
+	bakis = preload("res://world3d/bakis3d.gd").new()   # v105 Ö0 1. kişi / sinematik bakış (ENABLED; C tuşu)
+	add_child(bakis)
+	bakis.setup(self)
 	dolmus_ici = preload("res://world3d/dolmus_ici3d.gd").new()   # v94 Ö2 dolmuşun içi, içeriden kamera (ENABLED)
 	add_child(dolmus_ici)
 	dolmus_ici.setup(self)
@@ -633,6 +636,9 @@ func _update_camera(delta: float) -> void:
 	if driving:
 		spd_k = clampf(float(main.car.speed) / 240.0, 0.0, 1.0)
 	cam.fov = lerpf(cam.fov, 70.0 + 12.0 * spd_k, clampf(delta * 3.0, 0.0, 1.0))
+	if bakis != null and bakis.cam_on():
+		bakis.camera(cam, delta)               # v105: 1. kişi / sinematik (yolculukta kendi kameraları önce gelir)
+		return
 	if driving and car_cam_mode == 1:
 		_hood_camera(delta)
 		return
@@ -694,6 +700,7 @@ var eminonu = null                    # v73 Eminönü (v75: tekneye E ile sipari
 var carsi = null                      # v75 Mısır Çarşısı içi (içerideyken kamera/zemin/yürünür alan)
 var guvercin = null                   # v72 güvercin sürüleri (v74: main E ile yem al / at)
 var otobus_ici = null                 # v95 otobüs içi (dolmus_ici ile aynı kancalar)
+var bakis = null                      # v105 bakış açısı: 3. kişi / 1. kişi / sinematik (C)
 var dolmus_ici = null                 # v94 dolmuş içi (içeriden kamerada gövdeyi gizler, kamerayı koltuğa koyar)
 var vapur_salon = null                # v71 vapur salonu (içerideyken gövdeyi gizler, kamerayı içeride tutar)
 

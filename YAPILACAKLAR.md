@@ -12,7 +12,6 @@ _(boş)_
 > **Kalite çıtası:** her harita işinden sonra `docs/3d-prototip-durumu.md`'ye bir satır ekle; uzaktan siluet, yakından detay, gece görünümü — üçünü de düşün. FPS bütçesi: yakın detay `visibility_range_end` ile sınırlı, gölgeye küçük parçalar girmez (v22 LOD kuralı).
 
 ### ÖNE ÇEKİLENLER (kullanıcı isteği 01.12 — FAZ 2'nin kalanından ÖNCE, sırayla)
-**Ö0. Bakış açısı: 1. kişi / 3. kişi / sinematik (kullanıcı isteği 01.12, EN ÜSTTE):** Şu an oyun 3. kişi (world3d `_update_camera`, `cam_dist`, `yaw/pitch`). Eklenecekler: (a) **1. kişi:** oyuncunun gözünden, gövde gizlenir (player_root görünmez), `cam` kafa hizasında (≈1.6 m), fare ile bakış (yaw/pitch doğrudan), yürüyüş/koşuda hafif sallanma (`view bob`), yürürken kol/şemsiye görünmez; araçta ve vapur/dolmuş/otobüs içinde mevcut kamera kuralları korunur (cam_on öncelikli). (b) **Sinematik:** 3. kişinin üstüne yavaş geniş açı (FOV 50→ dar), kamera yumuşak takip (lerp), zaman zaman otomatik açı değişimi (düşük olasılıkla, 10-20 sn), sabit "kamera" açıları seçilebilir (yan profil, alçak açı). (c) **Geçiş:** tuşa basınca kısa (0.4 sn) fade/yumuşak kayma; mevcut `_cam_snap` mantığı korunur. Tuş: **C** (C boş, main.gd `_unhandled_input` `KEY_C`; KEY_1-3 başka iş için kullanılıyor). Döngü: 3. kişi → 1. kişi → sinematik → 3. kişi. HUD/toast: "Bakış: 1. kişi". Yeni dosya `world3d/bakis3d.gd` (`ENABLED`), world3d `_update_camera` içinde `bakis.cam_on()` ise `bakis.camera(cam)` (dolmuş/otobüs kancası gibi, önce onlar). Kaydet/yükle bakış açısını tutmasın (her açılışta 3. kişi). Test: araç sürerken, yürürken, dolmuşta — 1. kişide araç kamerası (V) ile çakışmasın (araçta V döngüsü kalır, C araçta da çalışır: 1. kişi "sürücü gözü" olur).
 **Ö2c. Taksi ve metrobüs içi:** v94/v95 düzeniyle (`dolmus_ici3d.gd`, `otobus_ici3d.gd`: hidden_vehicle + cam_on/camera + V) BiTaksim (not: `taksi.gd` state 3 şu an yolculuk EKRANI, gerçek sürüş yok — önce taksinin yol ağında gerçekten gitmesi gerekir (`taksi_rota.gd` BFS yeniden kullanılabilir); sonra arka koltuk, taksimetre ekranı, şoför sohbeti, tespih, futbol takımı atkısı — parodi renkler) ve metrobüs (`metrobus.gd`, körüklü gövde 18.5 m, körük dönerken iç kıvrım, tıklım tıklım). Ayrı dosyalar, `ENABLED`. Otobüs içi kapılar durağın tarafına göre açılsın (otobus_kapi3d `face`).
 
 ### FAZ 1 — HARİTA (öncelik)
@@ -38,6 +37,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v105: Ö0 bakış açısı (`world3d/bakis3d.gd` ENABLED; C tuşu): 1. kişi (yürüyüş/scooter + sürücü gözü), sinematik (4 çekim, 10-20 sn), 0.4 sn karartma.
 - v104: Ö3b köşe artıkları (`world3d/kose3d.gd` ENABLED): Moda/Beşiktaş kavisli köşe balkonu, Üsküdar köşe cumbası, çınar sırası, mavi branda tezgâh (semtler.json `kavisli_kose`, `cinar`, `branda`).
 - v103: Ö3-8 Eminönü çarşı zemin katı (`world3d/carsi3d.gd` ENABLED; semtler.json `carsi`). GOZLEM.md 8 maddenin hepsi uygulandı.
 - v102: Ö3-7 Üsküdar ahşap evi (`world3d/ahsap_ev3d.gd` ENABLED + city.gdshader `wood`; semtler.json `ahsap_ev` 0.85 iki Üsküdar kaydında). Köşeyi kesen köşe cumbası yapılmadı.

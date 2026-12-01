@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v105 — 01.12.2026 (test bekliyor)
+- **C tuşu = bakış açısı (Ö0):** 3. kişi → 1. kişi → sinematik → 3. kişi döngüsü; geçişte kısa karartma ve "Bakış: …" bildirimi.
+- **1. kişi:** oyuncunun gözünden (1.62 m), gövde görünmez, fareyle doğrudan bakış, yürürken hafif sağa-sola sallanma. Scooter'da da çalışır.
+- **Sürücü gözü:** araç sürerken 1. kişi, ön camın önünden sol koltuk hizasında bakar; fareyle yana bakabilirsin (±80°), bırakınca bakış yavaşça yola döner. V tuşu (arka/kaput kamerası) 3. kişide aynen çalışır.
+- **Sinematik:** dar açılı, yavaş takip eden kamera; 10-20 saniyede bir kendiliğinden çekim değişir: geniş arka, yan profil, alçak açı, sabit sokak kamerası (sen yaklaşıp geçersin, uzaklaşınca ileride yeniden kurulur, uzaktayken yakınlaştırır). Binaların içine girmez.
+- Tramvay/dolmuş/otobüs/metrobüs yolculuğunda o aracın kendi kamerası geçerli; Mısır Çarşısı içinde ve vapur salonunda sinematik yerine normal kamera. Bakış kayda yazılmaz, oyun hep 3. kişide açılır.
+- **Kapatma:** `world3d/bakis3d.gd` `const ENABLED: bool = true` → `false`.
+- Riskler: düşük-orta. Sürücü gözü bazı araç modellerinde kaputa çok yakın/uzak görünebilir (`_driver` içindeki `fwd * 1.25`, `1.2` yükseklik); 1. kişide yokuş ve üst geçitte göz yüksekliği oyuncu konumundan gelir.
+
 ## v104 — 01.12.2026 (test bekliyor)
 - **Kavisli köşe balkonları (Ö3b):** Moda, Fenerbahçe, Bahariye, Kadıköy ve Beşiktaş'ta köşesi pahlı apartmanların köşe balkonu artık üçgen değil; köşeyi yumuşakça dönen çeyrek daire balkon dizisi, iki cephedeki balkona bağlanıyor. Moda'da ince ferforje + bembeyaz döşeme altı, Beşiktaş'ta çoğunlukla dolu beyaz parapet; bazı katlarda saksı.
 - **Üsküdar köşe cumbası:** köşedeki ahşap evlerin çoğunda köşeyi 45° kesen, iki sokağa birden taşan ahşap cumba — üç yüzünde beyaz çerçeveli pencere, altında oymalı payandalar.
