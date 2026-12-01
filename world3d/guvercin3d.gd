@@ -6,7 +6,9 @@ extends Node3D
 #  * Oyuncu 3 m'ye (araçla 9 m'ye) yaklaşınca sürü havalanır, meydanın üstünde birkaç tur atıp yerine konar.
 #  * Her sürünün yanında yemci tezgâhı (şemsiye, yem tabakları, tabureli satıcı).
 #  * Yalnız oyuncuya en yakın 3 sürü canlı (en fazla 3 × PER_SITE örnek, üç MultiMesh: yerde, kanat yukarı/aşağı).
-# KAPATMA: ENABLED = false → güvercin ve yemci çizilmez.
+#  * v74 U3h: yemcinin yanında E → bir tabak yem (10 ₺, en çok 3). Sürünün yanında E → yem at: sürü 15 sn
+#    ayağının dibine toplanır, bu sırada ürkmez. main._interact / main HUD bu dosyanın key_e / hud_prompt'unu çağırır.
+# KAPATMA: ENABLED = false → güvercin ve yemci çizilmez (E ve HUD da susar).
 
 const ENABLED: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
@@ -26,6 +28,7 @@ var _mm_down: MultiMesh
 var _stand_root: Node3D
 var _mat: StandardMaterial3D
 var _t: float = 0.0
+var yem: int = 0                             # v74: eldeki yem tabağı
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -160,7 +163,7 @@ func _rebuild() -> void:
 		var side: Vector2 = near[_rng.randi() % near.size()]
 		var sp: Vector3 = Vector3(side.x / 8.0, 0.0, side.y / 8.0)
 		sp.y = TR.at(sp.x, sp.z)
-		_sites.append({"c": cm, "homes": homes, "birds": birds, "stand": _stand(sp, cm)})
+		_sites.append({"c": cm, "homes": homes, "birds": birds, "stand": _stand(sp, cm), "sp": sp, "feed": 0.0, "fp": cm})
 
 
 # Yemci: şemsiyeli küçük tezgâh, yem tabakları, taburede satıcı.
@@ -251,7 +254,11 @@ func _step_site(site: Dictionary, me: Vector3, driving: bool, delta: float) -> v
 	var c: Vector3 = site["c"]
 	var scare: bool = false
 	var reach: float = SCARE_CAR_M if driving else SCARE_M
-	for b in site["birds"]:
+	var feed: float = float(site["feed"])
+	if feed > 0.0:
+		site["feed"] = feed - delta
+	var fp: Vector3 = site["fp"]
+	for b in ([] if feed > 0.0 else site["birds"]):
 		var bd0: Dictionary = b
 		if int(bd0["st"]) == 0 and Vector2(me.x - (bd0["pos"] as Vector3).x, me.z - (bd0["pos"] as Vector3).z).length() < reach:
 			scare = true
@@ -275,8 +282,13 @@ func _step_site(site: Dictionary, me: Vector3, driving: bool, delta: float) -> v
 			var tgt: Vector3 = bd["tgt"]
 			var to: Vector3 = tgt - pos
 			bd["t"] = float(bd["t"]) - delta
+			if feed > 0.0 and Vector2(tgt.x - fp.x, tgt.z - fp.z).length() > 2.2:
+				var fo: Vector2 = Vector2(_rng.randf_range(-1.6, 1.6), _rng.randf_range(-1.6, 1.6))
+				tgt = Vector3(fp.x + fo.x, TR.at(fp.x + fo.x, fp.z + fo.y) + 0.02, fp.z + fo.y)
+				bd["tgt"] = tgt
+				to = tgt - pos
 			if Vector2(to.x, to.z).length() > 0.03:
-				pos = pos.move_toward(tgt, 0.35 * delta)
+				pos = pos.move_toward(tgt, (1.3 if feed > 0.0 else 0.35) * delta)
 				_face(bd, to)
 				bd["peck"] = 0.0
 			else:
@@ -310,3 +322,64 @@ func _step_site(site: Dictionary, me: Vector3, driving: bool, delta: float) -> v
 				bd["tgt"] = home
 				bd["t"] = _rng.randf_range(0.5, 3.0)
 		bd["pos"] = pos
+
+
+# --- v74: yem al / yem at (main çağırır) ---
+func _me() -> Vector3:
+	return _wd.p3(_wd.main.player.position, 0.0)
+
+
+func _near_stand(me: Vector3) -> Dictionary:
+	for s in _sites:
+		var sp: Vector3 = (s as Dictionary)["sp"]
+		if Vector2(me.x - sp.x, me.z - sp.z).length() < 2.8:
+			return s
+	return {}
+
+
+func _near_flock(me: Vector3) -> Dictionary:
+	for s in _sites:
+		var c: Vector3 = (s as Dictionary)["c"]
+		if Vector2(me.x - c.x, me.z - c.z).length() < 16.0:
+			return s
+	return {}
+
+
+func key_e() -> bool:
+	if not ENABLED or _wd == null or _wd.main == null or bool(_wd.main.car.driving):
+		return false
+	var me: Vector3 = _me()
+	if not _near_stand(me).is_empty():
+		if yem >= 3:
+			Game.toast.emit("Yemci: \"Abi üç tabak yeter, güvercinler de diyette.\"")
+		elif Game.money < 10:
+			Game.toast.emit("Yemci: \"On lira abi.\" Cebinde on lira yok. Güvercinler de sana acıyarak baktı.")
+		else:
+			Game.eat(10, 0)
+			yem += 1
+			Game.toast.emit("Bir tabak yem aldın (elindeki: %d). Güvercinler tabağı senden önce fark etti." % yem)
+		return true
+	if yem > 0:
+		var fl: Dictionary = _near_flock(me)
+		if not fl.is_empty():
+			yem -= 1
+			fl["feed"] = 15.0
+			fl["fp"] = Vector3(me.x, TR.at(me.x, me.z), me.z)
+			Game.stat("guvercin_yem")
+			var l: Array = ["Yemi serptin. Otuz güvercin aynı anda ayağının dibine indi; bir tanesi ayakkabına kondu.",
+				"Yem attın, sürü etrafını sardı. Turistler fotoğraf çekiyor, sen de bir an ünlü oldun.",
+				"Avucundan yem serptin. En şişman güvercin herkesi itip öne geçti; zabıta olarak not aldın."]
+			Game.toast.emit(String(l[randi() % l.size()]))
+			return true
+	return false
+
+
+func hud_prompt() -> Dictionary:
+	if not ENABLED or _wd == null or _wd.main == null or bool(_wd.main.car.driving):
+		return {}
+	var me: Vector3 = _me()
+	if not _near_stand(me).is_empty():
+		return {"prompt": "Güvercin yemcisi", "prompt_sub": "E: bir tabak yem al (10 ₺) · elindeki: %d" % yem, "prompt_key": "E"}
+	if yem > 0 and not _near_flock(me).is_empty():
+		return {"prompt": "Güvercinler", "prompt_sub": "E: yem at (elindeki tabak: %d)" % yem, "prompt_key": "E"}
+	return {}

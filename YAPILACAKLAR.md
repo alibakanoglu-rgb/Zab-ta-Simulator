@@ -15,7 +15,7 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U3h. Eminönü etkileşimleri:** güvercinlere yem atma (yemciden E ile yem al 10 ₺, sürü etrafına toplansın; `guvercin3d` sürü merkezini oyuncuya çeker), balık-ekmek teknesine E ile sipariş (Sallantı mekân menüsü zaten var, tekneye yakınken de açılsın), Mısır Çarşısı içi (kapalı çarşı koridoru, iki yanda baharatçılar) ve Haliç tarafında Yemiş iskelesi.
+**U3i. Eminönü etkileşimleri (kalan):** balık-ekmek teknesine E ile sipariş (Sallantı mekân menüsü tekneye yakınken de açılsın), Mısır Çarşısı içi (kapalı çarşı koridoru, iki yanda baharatçılar, taç kapıdan girilir), Haliç tarafında Yemiş iskelesi. Başarım: `guvercin_yem` sayacı (achievements.json "stat").
 **U4b. Metrobüs:** ayrık metrobüs yolu (yol ortasında bariyerli şerit, `routes.json` yeni k="metrobus" + `tools/` ile çizim), orta refüjde üst geçitli istasyonlar, körüklü metrobüs aracı (vehicle_mesh), `world/otobus_hatti.gd` düzeniyle binme. Ayrıca: v44 `durak_otobusu.gd` (sokak durağına gelen tek otobüs) ile v67 cadde otobüsleri birleştirilebilir; traffic otobüslerinde kapı açılması yok.
 **U5b. Taksi sokakta:** trafikteki sarı taksilere (world3d `_vehicle_kind` "taxi") el kaldırarak binme (dolmuş düzeni), taksinin yol ağı üzerinde köşe dönerek gelmesi; telefonda BiTaksim'in kendi uygulama simgesi (telefon 10 uygulama sınırı: 1-9,0 tuşları — ana ekranı sayfalı yapmak gerekir).
 **U6. Araç çeşitliliği:** kurye motosikleti, kamyonet, çöp kamyonu, ambulans/itfaiye (parodi adlarla), servis minibüsü, simitçi arabası; trafik yoğunluğu saate göre.
@@ -33,6 +33,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v74: U3h güvercin yemi (`guvercin3d.key_e/hud_prompt`, main `_interact` dolmuş öncesi + HUD boşsa; site "feed"/"fp" 15 sn toplanma, ürkme kapalı; `w3d.guvercin` üye oldu). Kalan: U3i.
 - v73: U3g `world3d/eminonu3d.gd` (Mısır Çarşısı: `landmark_polys` → LANDMARK taban, taşma doldurma ile karo başına kubbeli kütle + dış cephe; balık-ekmek tekneleri yalpalama + CPUParticles duman, rıhtım masaları). `tools/tilegen.py` bölge `landmark_polys`. Kalan: U3h etkileşimler.
 - v72: U3f Eminönü meydanı (`tools/tilegen.py` bölge `plazas` çokgenleri → PLAZA; land.png kıyı 4-8 karo geri dolduruldu; venues 354 Yeni Camii, 355 Mısır Çarşısı; iskele 20 yeni kıyıda) + `world3d/guvercin3d.gd` (cami/meydan güvercin sürüleri, ürkme-tur-konma, yemci tezgâhı). Kalan: U3g.
 - v71: U3e vapur salonu (`world3d/vapur_salon3d.gd` ENABLED + `vapur_hatti.SALON`, `SALON_Y`; `deck_h(x, z, cy)` çok katlı; world3d `cam_fix`/`hidden_vehicle` kancaları; çay ocağı, tost, 6 oturma yeri). Kalan: salonda NPC replikleri, gece salon ışığı dışarıdan pencerelerde görünmüyor (gövde camı sabit renk).

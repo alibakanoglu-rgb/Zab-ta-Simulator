@@ -176,7 +176,7 @@ func setup(m) -> void:
 	vapur_salon = preload("res://world3d/vapur_salon3d.gd").new()   # v71 U3e vapur salonu (ENABLED; VH.SALON)
 	add_child(vapur_salon)
 	vapur_salon.setup(self)
-	var guvercin = preload("res://world3d/guvercin3d.gd").new()   # v72 U3f cami/meydan güvercinleri + yemci (ENABLED)
+	guvercin = preload("res://world3d/guvercin3d.gd").new()   # v72 U3f cami/meydan güvercinleri + yemci (ENABLED)
 	add_child(guvercin)
 	guvercin.setup(self)
 	var eminonu = preload("res://world3d/eminonu3d.gd").new()   # v73 U3g Mısır Çarşısı binası + balık-ekmek tekneleri (ENABLED)
@@ -645,6 +645,7 @@ var _cam_snap: bool = false
 var seyir3d = null                    # v58 seyir terasları
 var metro_giris = null                # v63 yer altı hat girişleri (main._open_transit ride() çağırır)
 var vapur3d = null                    # v64 vapur iskeleleri + güverte (oyuncuyu güverteye koyar)
+var guvercin = null                   # v72 güvercin sürüleri (v74: main E ile yem al / at)
 var vapur_salon = null                # v71 vapur salonu (içerideyken gövdeyi gizler, kamerayı içeride tutar)
 
 

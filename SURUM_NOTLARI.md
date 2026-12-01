@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v74 — 01.12.2026 (test bekliyor)
+- **Güvercinlere yem (U3h):** cami/meydan sürülerinin yanındaki şemsiyeli yemciye yaklaş, ekranda "Güvercin yemcisi" yazınca **E → bir tabak yem (10 ₺)**; en çok 3 tabak taşıyabilirsin.
+- Elinde yem varken sürünün yanında (16 m) **E → yem at**: güvercinler 15 saniye boyunca ayağının dibine koşuşup gagalıyor, bu sürede senden ürkmüyorlar. Sonra yavaş yavaş eski yerlerine dağılıyorlar.
+- Esprili bildirimler (ayakkabına konan güvercin, öne geçen şişman güvercin...). İstatistiğe "guvercin_yem" sayacı eklendi (ileride başarım için).
+- **Kapatma:** `world3d/guvercin3d.gd` → `ENABLED = false` (sürüler, yemci, E ve ekran yazısı birlikte kapanır).
+- Riskler: düşük. Godot'ta denenmedi. Yemci bir mekânın çok yakınına düştüyse E önce mekân menüsünü açar.
+
 ## v73 — 01.12.2026 (test bekliyor)
 - **Mısır Çarşısı binası (U3g):** Yeni Camii meydanının batısında L biçimli, kurşun kubbeli taş çarşı. Dış cephede kemerli dükkân ağızları, renkli tenteler, önlerinde baharat çuvalları; üstte kemerli pencereler ve korniş. Meydana bakan yüzde yüksek taç kapı ve "MISIR ÇARŞISI" yazısı. Bina dolu (içinden geçilmez), mekân kapısı taç kapının önünde.
 - **Balık-ekmek tekneleri:** Sallantı Balık-Ekmek mekânının önündeki kıyıda üç süslü tekne (yaldızlı küpeşte, kırmızı/yeşil/mavi gövde, saçaklı tente, "SALLANTI · DALGA REİS · UZUN HAMSİ" tabelaları). Dalgayla yalpalıyorlar, ızgaradan duman tütüyor, önlüklü balıkçı uskumru çeviriyor; rıhtımda alçak masalar, tabureler ve balık-ekmek yiyenler. Gece tente lambaları yanıyor.

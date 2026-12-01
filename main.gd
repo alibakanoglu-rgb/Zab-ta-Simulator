@@ -431,6 +431,8 @@ func _interact() -> void:
 		return
 	if not v.is_empty() and _open_food(v):
 		return
+	if w3d.guvercin != null and w3d.guvercin.key_e():
+		return                                 # v74: yemciden yem al / güvercinlere yem at
 	if dolmus.key_e():
 		return                                 # v65: başka iş yoksa yaklaşan dolmuşa el kaldır
 	_chat_ped()
@@ -1066,6 +1068,10 @@ func _update_hud() -> void:
 	var opp: Dictionary = otobus.hud_prompt()
 	if not opp.is_empty():
 		st.merge(opp, true)                    # v67: otobüs durağı / yolculuk
+	if String(st.get("prompt", "")) == "" and w3d.guvercin != null:
+		var gpp: Dictionary = w3d.guvercin.hud_prompt()
+		if not gpp.is_empty():
+			st.merge(gpp, true)                # v74: yemci / güvercinlere yem at
 	if dolmus.riding or String(st.get("prompt", "")) == "":
 		var dpp: Dictionary = dolmus.hud_prompt()
 		if not dpp.is_empty():
