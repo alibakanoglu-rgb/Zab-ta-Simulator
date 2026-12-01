@@ -41,6 +41,7 @@ var tram = preload("res://world/tramvay.gd").new()   # v55 U1 binilebilir T1 tra
 var vapur = preload("res://world/vapur_hatti.gd").new()   # v64 U3 binilebilir vapur (ENABLED)
 var dolmus = preload("res://world/dolmus.gd").new()   # v65 U4a dolmuşa el kaldırma (ENABLED)
 var otobus = preload("res://world/otobus_hatti.gd").new()   # v67 U4 cadde durakları, binilebilir otobüs (ENABLED)
+var taksi = preload("res://world/taksi.gd").new()   # v69 U5 BiTaksim: telefondan taksi (ENABLED)
 var street = preload("res://world/street_life.gd").new()   # sokak hayatı (kapatmak: street_life.gd ENABLED)
 const CAR_LINES_TRAFFIC := ["Kardeşim zabıta arabasıyla mı çarpılır!", "Tutanağı kim tutacak şimdi, sen mi ben mi?", "Sigortam var ama sabrım yok!"]
 const CAR_LINES_PED := ["Ayy! (Kenara sıçradı, iyi.)", "Zabıta bey yavaş!", "Ödüm koptu ama ben iyiyim!"]
@@ -156,6 +157,9 @@ func _build_world() -> void:
 	dolmus.setup(self)
 	add_child(otobus)
 	otobus.setup(self)
+	add_child(taksi)
+	taksi.setup(self)
+	phone.taxi_cb = taksi.call_taxi
 	siren.setup(self)
 	traffic.siren = siren
 
@@ -371,6 +375,8 @@ func _interact() -> void:
 		return                                 # v65: dolmuşta "İnecek var!"
 	if otobus.key_e():
 		return                                 # v67: durakta otobüs bekle / otobüste durak isteği, in
+	if taksi.key_e():
+		return                                 # v69: gelen BiTaksim'e bin (pazarlık)
 	var pos = player.position
 	if street.interact(pos):
 		return
@@ -1054,6 +1060,9 @@ func _update_hud() -> void:
 	var vpp: Dictionary = vapur.hud_prompt()
 	if not vpp.is_empty():
 		st.merge(vpp, true)                    # v64: vapur iskelesi / güverte
+	var kpp: Dictionary = taksi.hud_prompt()
+	if not kpp.is_empty():
+		st.merge(kpp, true)                    # v69: BiTaksim geliyor / bekliyor
 	var opp: Dictionary = otobus.hud_prompt()
 	if not opp.is_empty():
 		st.merge(opp, true)                    # v67: otobüs durağı / yolculuk

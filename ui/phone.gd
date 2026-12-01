@@ -16,6 +16,7 @@ var apps: Array = []                 # APPS + (varsa) Harita
 var player_pos: Vector2 = Vector2.ZERO   # main her kare yazar
 var waypoint = null                  # Harita'da işaretlenen hedef (Vector2) ya da null
 var waypoint_name: String = ""
+var taxi_cb: Callable                # v69: main bağlar (world/taksi.gd call_taxi); Harita'da T
 const APPS: Array = [
 	["dedikodu", "Dedikodu", "D", Color(0.13, 0.68, 0.38)],
 	["civil", "Cıvıl", "C", Color(0.2, 0.6, 0.95)],
@@ -204,6 +205,12 @@ func handle_key(k: int) -> void:
 				else:
 					shop_msg = "Bakiye yetersiz. Sepette bekletiliyor (sonsuza dek)."
 		"harita":
+			if k == KEY_T and taxi_cb.is_valid():
+				var had: bool = waypoint != null
+				taxi_cb.call()
+				if had:
+					toggle()                    # taksi çağrıldı: telefonu kapat, caddeye bak
+				return
 			if k == KEY_0:
 				if waypoint != null:
 					shop_msg = "İşaret kaldırıldı."
@@ -328,6 +335,9 @@ func _render() -> void:
 				var ml: Label = S.wrap(S.label(shop_msg, 13, S.ACCENT, "SemiBold"), 300)
 				_content.add_child(ml)
 			MapApp.render(_content, player_pos, waypoint, _row)
+			if taxi_cb.is_valid():
+				var tl: String = "T: BiTaksim ile taksi çağır → %s" % waypoint_name if waypoint != null else "T: BiTaksim (önce 1-9 ile hedef işaretle)"
+				_content.add_child(S.wrap(S.label(tl, 13, Color(0.98, 0.78, 0.1), "SemiBold"), 300))
 		"dedikodu":
 			_set_header("Dedikodu", _app("dedikodu")[3])
 			var keys: Array = _chat_keys()

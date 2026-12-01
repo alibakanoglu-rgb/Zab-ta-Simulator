@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v69 — 01.12.2026 (test bekliyor)
+- **BiTaksim (U5):** telefonda (P) Harita uygulamasında 1-9 ile bir hedef işaretle, sonra **T** → "BiTaksim ile taksi çağır". Telefon kapanır, şoför ve plaka bilgisi gelir ("Recep, 4.2 ★"), tahmini ücret yazar.
+- **Taksi geliyor:** en yakın caddeden (45 m içinde) sarı, tepesinde "BiTaksim" lambası olan taksi yolda yavaşlayarak gelip duruyor; HUD kaç metre kaldığını gösteriyor. 90 sn binmezsen şoför iptal ediyor.
+- **Pazarlık:** taksiye yaklaşıp E → "Taksimetre açılsın" (bazen taksimetre "kafasına göre" hızlı sayıyor), "Abi X olur mu?" (şoför kabul edebilir ya da kızıp pahalıya götürür), "Kısa yoldan gidelim" (navigasyonu dinlerse ucuz ve hızlı, "Ben bu şehri bilirim" derse pahalı ve uzun), "Vazgeç".
+- **Yolculuk:** ekran kararıp taksi içine geçiyor: ön camdan akan şehir ışıkları, sayan kırmızı taksimetre, dikiz aynasında sallanan tespih ve bir şoför sözü. Hedefin yanında iniyorsun, saat yol süresi kadar ilerliyor, taksi uzaklaşıyor.
+- **Kapatma:** `world/taksi.gd` → `const ENABLED: bool = true` → `false` (telefonda T satırı kalır ama taksi gelmez; tamamen gizlemek için `ui/phone.gd`'deki `taxi_cb` satırları).
+- Riskler: düşük-orta. Godot'ta denenmedi. Taksi yalnız düz yol boyunca gelir (köşe dönmez); dar sokakta karşıdaki binanın içinden "doğabilir". Yolculuk ekranında oyuncu birkaç saniye yürüyebilir. Fiyat kuş uçuşu mesafe × 1.35.
+
 ## v68 — 01.12.2026 (test bekliyor)
 - **Araba vapuru (U3c):** yeni hat **Araba Vapuru: Harem–Sirkeci**. Harem iskelesi Üsküdar ile Kadıköy arasındaki Anadolu kıyısında, Sirkeci iskelesi Karaköy iskelesinin hemen batısında (haritada Sirkeci'nin yanında su olmadığı için). Haritada (M) açık mavi kesikli çizgi.
 - **Aracınla karşıya geç:** zabıta aracıyla araba vapuru iskelesine yaklaş, "E: aracı vapura sür (60 ₺)". Vapur yanaşınca araç rampadan güverteye çıkıyor, yolculuk boyunca aracın güvertede park hâlinde vapurla birlikte gidiyor. E: cama gelen çaycı, kestir. Karşıda yanaşınca E → aracınla rampadan inersin.
