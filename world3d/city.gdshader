@@ -101,6 +101,7 @@ void fragment() {
 	else if (a < 0.985) { kind = 11; }
 	bool wall = kind <= 5 && vert;
 	bool worn = wall && ((kind == 2 && a < 0.235) || (kind == 0 && a < 0.47));   // v99 yıpranmış cephe
+	bool wood = wall && kind == 1 && a < 0.135;                                       // v102 Üsküdar ahşap kaplama (ahsap_ev3d.gd)
 	bool moda = wall && kind == 0 && a > 0.515;                                      // v100 Moda apartmanı (moda3d.gd)
 	if (kind == 6) {
 		// korkuluk: COLOR.r demir tonu, COLOR.b = üst kenar (mod 4 m) / 4; aralar delinir
@@ -221,7 +222,12 @@ void fragment() {
 					c = vec3(0.62, 0.61, 0.58);
 				}
 			} else if (kind == 1) {
-				if (rnd(vec2(cell, 9.0)) > 0.35 && fract(wpos.y / 0.22) < 0.12) {
+				if (wood) {
+					c *= 0.9 + 0.14 * rnd(vec2(floor(wpos.y / 0.22), floor(along / 2.7)));   // tahta ton farkı
+					if (fract(wpos.y / 0.22) < 0.16) {
+						c *= 0.72;                                                // bindirme gölgesi
+					}
+				} else if (rnd(vec2(cell, 9.0)) > 0.35 && fract(wpos.y / 0.22) < 0.12) {
 					c *= 0.88;                                                    // ahşap tahta kaplama
 				}
 			} else if (kind == 5) {
@@ -233,7 +239,7 @@ void fragment() {
 			if ((kind == 5 && wid < 0.86) || (kind == 3 && wid > 0.8)) {
 				m = 0.0;                                                          // sağır / örülmüş
 			}
-			if (kind == 1 && m < 0.5 && rnd(vec2(cell, 2.2)) > 0.45 && fy > wb.z && fy < wb.w
+			if (kind == 1 && m < 0.5 && rnd(vec2(cell, 2.2)) > (wood ? 0.1 : 0.45) && fy > wb.z && fy < wb.w
 					&& ((fx > wb.x - 0.14 && fx < wb.x - 0.03) || (fx > wb.y + 0.03 && fx < wb.y + 0.14))) {
 				c = rnd(vec2(cell, 4.4)) > 0.5 ? vec3(0.22, 0.38, 0.26) : vec3(0.40, 0.27, 0.17);   // açık panjur
 			}

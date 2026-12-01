@@ -987,6 +987,7 @@
    "plaza": 0.0,
    "palet": "sicak",
    "tabela": 1.1,
+   "ahsap_ev": 0.85,
    "not": "Ahşap konaklar, çarşı camisi, iskelede simit-çay. Avrupa'ya karşıdan bakmanın en güzel yeri.",
    "ad": "Üsküdar",
    "rect": [
@@ -1018,6 +1019,7 @@
    "plaza": 0.0,
    "palet": "sicak",
    "tabela": 1.1,
+   "ahsap_ev": 0.85,
    "not": "Ahşap konaklar, çarşı camisi, iskelede simit-çay. Avrupa'ya karşıdan bakmanın en güzel yeri.",
    "ad": "Üsküdar",
    "rect": [

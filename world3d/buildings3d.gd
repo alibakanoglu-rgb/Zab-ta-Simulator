@@ -65,6 +65,7 @@ const TA = preload("res://world3d/tas_apartman3d.gd")  # v98 Ö3 Beyoğlu taş a
 const YP = preload("res://world3d/yipranma3d.gd")    # v99 Ö3 Tarlabaşı yıpranması (YP.ENABLED)
 const MO = preload("res://world3d/moda3d.gd")        # v100 Ö3 Kadıköy/Moda apartmanı (MO.ENABLED)
 const KB = preload("res://world3d/kapali_balkon3d.gd")  # v101 Ö3 Beşiktaş kapalı cam balkon (KB.ENABLED)
+const AE = preload("res://world3d/ahsap_ev3d.gd")    # v102 Ö3 Üsküdar ahşap evi (AE.ENABLED)
 const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
@@ -75,6 +76,9 @@ var _z0: float = 0.0
 var _kb: float = 0.0           # v60: bu karonun sabit taban yüksekliği (kaide3d)
 var _moda: bool = false        # v100: Moda apartmanı (moda3d; yatay pencere, orta balkon, kafe)
 var _kp: float = 0.25          # v101: kapalı balkon olasılığı (kapali_balkon3d)
+var _wood: bool = false        # v102: Üsküdar ahşap evi (ahsap_ev3d)
+var _wood_ax: int = 0
+var _wood_ay: int = 0
 var _worn: bool = false        # v99: yıpranmış cephe (yipranma3d; facade_life çamaşır sıklığı)
 
 
@@ -151,6 +155,8 @@ func _floors(k: int, tx: int, ty: int) -> int:
 	var g: int = city._g(tx, ty)
 	match k:
 		OLD:
+			if AE.is_wood(city, tx, ty):
+				return 1 + g % 2                       # v102 Üsküdar: alçak ahşap ev
 			return 1 + g % 3
 		STONE:
 			return 3 + g % 3
@@ -296,6 +302,11 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 	match k:
 		OLD:
 			wall = CB.wall_color(g, tx) if CB.ENABLED else OLD_PAL[(g + tx) % OLD_PAL.size()]
+			_wood = AE.is_wood(city, ax, ay)
+			_wood_ax = ax
+			_wood_ay = ay
+			if _wood:
+				wall = AE.upper_color(city, ax, ay)
 			wa = A_OLD
 		STONE:
 			wall = STONE_PAL[g % STONE_PAL.size()]
@@ -315,6 +326,10 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 			if not sm.is_empty() and not (sm["palet"] as Array).is_empty():
 				var pal: Array = sm["palet"]
 				wall = pal[(g / 5 + ax + ay * 3) % pal.size()]
+	if k == OLD and _wood:
+		wa = wall.a
+	elif k != OLD:
+		_wood = false
 	wall = _wa(wall * (0.95 + 0.08 * city._hash(ax, ay)), wa)
 	_worn = YP.is_worn(self, k, ax, ay)
 	_kp = KB.closed_p(ax, ay)
@@ -548,7 +563,7 @@ func _old(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 	for s in 4:
 		if not street[s]:
 			continue
-		e[s] = od + 0.45
+		e[s] = od + (AE.EAVE if _wood else 0.45)
 		o[s] = od
 		var ck: int = CB.plan(self, n)                 # v96: cumba kaç kat (0 yok)
 		var cz0: float = CB.U0 if ck > 0 else 9.0
@@ -558,7 +573,7 @@ func _old(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 		if s >= 2:
 			any_ns = true
 		if CB.ENABLED:
-			CB.ground(self, st, sd, s, gh, wall)
+			CB.ground(self, st, sd, s, gh, AE.ground_color(city, _wood_ax, _wood_ay) if _wood else wall)
 			CB.bands(self, sd, s, gh, fh, n, od)
 			if ck > 0:
 				CB.cumba(self, st, sd, s, gh, fh, n, h, od, ck, wall)
@@ -583,6 +598,11 @@ func _old(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			_fb(sd, s, uf, uf + 0.2, 0.0, od, gh - 0.55, gh, wood, wood, true)
 	var tile: Color = _wa(TILE_PAL[rng.randi() % 3], A_TILE)
 	var end: Color = _wa(wall, A_BLANK)
+	if _wood:
+		for s in 4:
+			if street[s] and ((s >= 2) == any_ns):
+				var sa: int = 0 if s >= 2 else 2
+				AE.soffit(self, sd, s, od, float(e[s]), float(e[sa]), float(e[sa + 1]), h)
 	_gable(st, h, 1.7, e, o, any_ns, tile, end)
 	if rng.randf() < (0.65 if CB.ENABLED else 0.35):
 		# tuğla baca

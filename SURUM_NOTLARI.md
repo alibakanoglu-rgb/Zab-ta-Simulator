@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v102 — 01.12.2026 (test bekliyor)
+- **Üsküdar ahşap evleri (Ö3, referans görsellerden):** Üsküdar'ın iç mahallelerinde ve sahilinde eski evlerin çoğu artık alçak, yayvan ahşap ev: zemin kat kâgir (moloz taş ya da tuğla renginde düz duvar), üstte 1-2 kat.
+- **Yatay ahşap kaplama:** üst katlar kahve/okra tonlarında belirgin bindirme tahtalı (tahtadan tahtaya ton farkı); bazıları krem sıvalı. Pencerelerin yanında neredeyse hep açık ahşap kepenk (yeşil ya da kahve).
+- **Geniş saçak:** 0.9 m taşan kiremit saçak, altında koyu ahşap saçak tablası ve alın tahtası.
+- Cumba, ahşap kapı, göbekli parmaklık v96'dan gelir. Oran `data/semtler.json` içindeki `"ahsap_ev"` alanıyla (Üsküdar 0.85).
+- **Kapatma:** `world3d/ahsap_ev3d.gd` `const ENABLED: bool = true` → `false`.
+- Riskler: orta-düşük. city.gdshader küçük bir dal daha aldı. Çatıya kadar çıkan cumbanın sundurması geniş saçağın altından biraz görünebilir; ahşap evler eski 3 katlı evlerden alçak olduğu için yan duvarda boş kalkan duvar artabilir.
+
 ## v101 — 01.12.2026 (test bekliyor)
 - **Kapalı cam balkonlar (Ö3, Beşiktaş referansı):** "camekânla kapatılmış" balkonlar artık duvar renkli kutu değil — alt yarısı sıvalı parapet, üstü boydan koyu cam, beyaz PVC kayıtlar (dikey bölmeler + vasistas hizasında yatay kayıt), üstte sıvalı kuşak; camların ardında tül perde, yarıya inmiş storlar, arada açık bir kanat.
 - **Beşiktaş'ta çok, Bahariye'de sık:** Beşiktaş'ta balkonların %60'ı, Bahariye-Caddebostan'da %45'i kapatılmış; diğer semtlerde eskisi gibi %25. Oran `data/semtler.json` içindeki `"kapali_balkon"` alanından.
