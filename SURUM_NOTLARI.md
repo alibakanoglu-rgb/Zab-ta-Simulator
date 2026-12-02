@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v135 — 02.12.2026 (test bekliyor)
+- **Pazar sana küsünce esnaf saklanıyor:** itibar düşükken ("düşmanca") seni ~14 m'den gören esnaf açığını kapatıyor: etiketsiz tezgâhın sahibi ya arkasını dönüp aceleyle etiket yazıyor ("Etiket hep oradaydı, rüzgâr uçurmuştu!") ya da tezgâhı bırakıp kalabalığa karışıyor; tartısı eksik olan bazen tartıyı "ayarlıyor". Yani kötü itibarla hileyi yakalamak zorlaşıyor.
+- **Kaçan esnafın tezgâhı sahipsiz kalır:** önüne gelince "Sahipsiz tezgâh · E: el koyma tutanağı". E ile mallara el koyarsın (Amir +1), tente iner.
+- **Pazar seni severse ihbar gelir:** itibar yüksekken ("güler yüzlü") pazara girdikten ~15 sn sonra yanındaki esnaf kulağına fısıldıyor: "Amirim, Domatesçi Remzi tartısı eksik tartıyor. Benden duymuş olma." Hedef tezgâhın üstünde 2 dakika kırmızı **!** duruyor (denetleyince kaybolur). Günde pazar başına bir ihbar.
+- **Test:** pazarda haksız tutanaklarla itibarı düşür (−3'er) → bir sonraki pazar ziyaretinde etiketsiz tezgâhlara yaklaş; ya da doğru kararlarla yükselt (+1'er, "güler yüzlü" için +3) → pazarda tezgâhların yanında bekle.
+- **Kapatma:** `world3d/pazar_itibar3d.gd` → `ENABLED = false` (v131 davranışına döner). Riskler: düşük — kaçan esnafın tezgâhına el koyunca komşu tezgâhtan "toplanın" lafı gelebilir; tepki durumu kayda girmez, oyun yeniden açılınca o günün tepkileri sıfırlanır.
+
 ## v134 — 02.12.2026 (test bekliyor)
 - **Vapur salonu da gerçek insanlarla:** ahşap sıralardaki ~50 kutu yolcu iskeletli modellere döndü.
 - Salonun klasik tipleri korundu: gazetesini açmış amca, elinde ince belli bardakla ara ara çayını yudumlayan yolcu, telefona gömülmüş genç, kucağında poşetiyle başörtülü teyze; kimisi cama dönüp Boğaz'a bakıyor, kimisi uyukluyor.

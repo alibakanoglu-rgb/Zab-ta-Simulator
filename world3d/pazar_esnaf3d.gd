@@ -97,7 +97,10 @@ func _rec(si: int) -> Dictionary:
 		return {}
 	var vi: int = int(_pz()._cur)
 	var base: int = int(PZ._h(vi, 17) * 997.0)
-	return here[(base + si) % here.size()]
+	var r: Dictionary = here[(base + si) % here.size()]
+	if w.pazar_itibar != null:
+		r = w.pazar_itibar.rec_duzelt(_key(si), r)        # v135 F3c: bugün etiket astı / tartı ayarladı / kaçtı
+	return r
 
 
 func _key(si: int) -> String:
@@ -194,6 +197,14 @@ func key_e() -> bool:
 	if rec.is_empty():
 		return false
 	var key: String = _key(_near)
+	if bool(rec.get("kacti", false)) and not _done.has(key):
+		# v135 F3c: esnaf kaçtı → sahipsiz tezgâha el koyma (tente iner, itibar pazar_tepki kuralıyla)
+		_done[key] = "tutanak"
+		w.pazar_itibar.el_koy(key, rec)
+		if w.pazar_tepki != null:
+			w.pazar_tepki.karar(key, "tutanak", rec)
+		_t = 0.0
+		return true
 	if _done.has(key):
 		w.main._on_toast("%s: %s" % [String(rec.get("esnaf", "Esnaf")), String(LAF2[(Game.day + _near) % LAF2.size()])])
 		return true
@@ -209,6 +220,8 @@ func hud_prompt() -> Dictionary:
 	if rec.is_empty():
 		return {}
 	var karar: String = String(_done.get(_key(_near), ""))
+	if bool(rec.get("kacti", false)) and karar == "":
+		return {"prompt": "Sahipsiz tezgâh · " + String(rec.get("esnaf", "")), "prompt_sub": "Esnaf seni görünce kaçtı · E: el koyma tutanağı", "prompt_key": "E"}
 	if karar != "":
 		return {"prompt": "Tezgâh · " + String(rec.get("esnaf", "")), "prompt_sub": "Bugün denetlendi · E: selamlaş", "prompt_key": "E"}
 	var et: String = String(rec.get("etiket", "")) if bool(rec.get("etiket_var", true)) else "etiket yok"

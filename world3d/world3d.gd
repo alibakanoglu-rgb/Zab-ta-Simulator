@@ -73,6 +73,7 @@ var shop_signs = null              # shop_signs3d.gd
 var pazar3d = null                 # pazar3d.gd
 var pazar_esnaf = null             # v126 pazar_esnaf3d.gd
 var pazar_tepki = null             # v131 F3b pazar_tepki3d.gd (tezgâh toplama, pazar itibarı)
+var pazar_itibar = null            # v135 F3c pazar_itibar3d.gd (itibarın sonuçları: açık kapatma, kaçma, ihbar)
 var bubble_labels: Array = []
 var beam: MeshInstance3D
 var ihbar_beam: MeshInstance3D
@@ -167,6 +168,9 @@ func setup(m) -> void:
 	pazar_esnaf = preload("res://world3d/pazar_esnaf3d.gd").new()   # v126 F3 tezgâh başında denetim + fiyat kartları (ENABLED)
 	add_child(pazar_esnaf)
 	pazar_esnaf.setup(self)
+	pazar_itibar = preload("res://world3d/pazar_itibar3d.gd").new()   # v135 F3c (ENABLED)
+	add_child(pazar_itibar)
+	pazar_itibar.setup(self)
 	atmo = preload("res://world3d/atmosphere3d.gd").new()   # v39 atmosfer ve ışık (ENABLED ile kapanır)
 	add_child(atmo)
 	atmo.setup(self)

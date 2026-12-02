@@ -132,6 +132,10 @@ func _oran(si: int) -> float:
 func kisi(si: int, kind: int, pos: Vector3, yaw: float) -> Dictionary:
 	if not ENABLED:
 		return {}
+	if w != null and w.pazar_itibar != null and si >= 0:
+		var ov0: Dictionary = w.pazar_itibar.kisi(_key(_vid(), si), kind, pos, yaw)   # v135 F3c: kaçan / etiket yazan esnaf
+		if not ov0.is_empty():
+			return ov0
 	var t: float = _oran(si)
 	if t < 0.0:
 		if kind == 0 and ton() == "kotu":
