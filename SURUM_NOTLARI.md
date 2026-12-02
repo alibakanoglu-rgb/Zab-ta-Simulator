@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v159 — 02.12.2026 (test bekliyor)
+- **Her bölümün kahramanı artık kendisi gibi görünüyor:** Emre (Bölüm 2) gece montu ve dağınık saçla kasketsiz, Salih (Bodrum) açık mavi yazlık gömlek, bıyık ve güneş gözlüğüyle, Elif (Antalya) kadın zabıta üniformasıyla, Yusuf (Adana) koyu yeşil-lacivert ceket ve bıyıkla. Önceden hepsi Ahmet'in modeliyle geziyordu.
+- Bu dört model iskeletli: yürürken kollar ve bacaklar gerçekten adım atıyor, koşunca tempo artıyor, dururken nefes alıp etrafa bakıyor.
+- Mekânda masaya oturunca da o bölümün kahramanı oturuyor. Ahmet (Bölüm 1 ve final) eski modeliyle aynı.
+- **Test:** Bölüm 2'ye geç (ya da kayıttan Emre'yle başla) → F5, karakterin montlu Emre olduğunu, yürürken bacaklarının hareket ettiğini gör; şehirler arası yolculukla Bodrum'a geçince Salih görünsün.
+- **Kapatma:** `world3d/kahraman_model.gd` → `ENABLED = false` (herkes eski zabita.glb'ye döner). Riskler: orta-düşük — modelin yönü ters çıkarsa (karakter geri geri yürürse) `kur` içinde `n.rotation.y = PI` eklenir.
+
 ## v158 — 02.12.2026 (test bekliyor)
 - **Amirler artık amirliğin önünde seni bekliyor:** Amir Rıza (gözlüklü, bıyıklı, göbekli), Amir Nermin, Amir Hülya, Amir Kenan (sakallı) ve Amir Selma kendi lacivert ceketli üniformalarıyla; yanlarında nöbetçi memur. Konuşma başlayınca amir sana dönüp el kol hareketiyle talimat veriyor.
 - **Kadın zabıta modeli:** Elif artık kendi modeliyle görünüyor (Adana otogarında misafir, finalde Sirkeci Garı'nda); Antalya bölümünde mekânda masaya oturduğunda da kadın zabıta modeli oturuyor.

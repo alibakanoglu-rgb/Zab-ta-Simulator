@@ -48,6 +48,8 @@ var _walk_phase: float = 0.0
 var _swing: float = 0.0
 var player_body: Node3D          # yürürken sallanan gövde (gerçek model)
 const MODEL_SCALE: float = 1.8 / 1.15
+const KHM = preload("res://world3d/kahraman_model.gd")
+var _kahraman = KHM.new()          # v159: bölüm kahramanının iskeletli modeli
 const GRAY_HAIR: bool = true          # v24: yaşlı yayalara gri saç (kapatmak: false)
 var _hero: String = ""
 var car_root: Node3D
@@ -419,6 +421,11 @@ func _build_player() -> void:
 	_hero = Game.hero_sprite
 	var cfg: Array = HEROES.get(_hero, HEROES["zabita"])
 	var uni: Color = cfg[0]
+	var kn: Node3D = _kahraman.kur(_hero, player_root)     # v159: Emre/Salih/Elif/Yusuf kendi modeli
+	if kn != null:
+		player_body = kn
+		body_mat = null
+		return
 	# Gerçek 3D model varsa onu kullan (Hunyuan3D'den, art/models/<kahraman>.glb); yoksa basit parçalı model.
 	var model_path: String = "res://art/models/%s.glb" % ("zabita" if _hero == "" else _hero)
 	if not ResourceLoader.exists(model_path):
@@ -658,6 +665,7 @@ func _update_player(delta: float) -> void:
 		_swing = lerpf(_swing, sin(_walk_phase) * target_amp, clampf(delta * 12.0, 0.0, 1.0))
 		if body_mat:
 			body_mat.set_shader_parameter("swing", _swing)
+		_kahraman.adim(delta, moving, running)
 	var hd: Vector2 = main.heading
 	if hd.length() > 0.01:
 		player_root.rotation.y = lerp_angle(player_root.rotation.y, yaw_of(hd), clampf(delta * 12.0, 0.0, 1.0))
