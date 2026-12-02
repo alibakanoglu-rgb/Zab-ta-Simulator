@@ -11,10 +11,16 @@ extends Node3D
 #  kutusunda adı geçen kişi ("s" alanı, ad eşleşmesi gevşek: ortak kelime) oyuncuya dönüp el kol hareketiyle
 #  konuşur, diğerleri oyuncuya bakar. Oturan/iş yapan kipler (OTURAN) gövdesini çevirmez, yalnız başını.
 #  KAPATMA (yalnız bu canlılık): CANLI = false.
+# v160 G2: sahne kamerası — kişilerin yanında (14 m) konuşma açılınca kamera GTA ara sahnesi gibi omuz üstü
+#  çekime geçer: kişi konuşurken oyuncunun omzunun üstünden kişiye, oyuncu konuşurken kişinin omzundan oyuncuya;
+#  konuşmacı değişince kesme (cut). Oyuncu konuşana döner. Bağ: world3d._update_camera (cam_on/camera).
+#  KAPATMA (yalnız kamera): SAHNE = false.
 # Bağ: world3d.setup → gorev_kisi (tek satır). KAPATMA: ENABLED = false → kişiler görünmez, görev yine çalışır.
 
 const ENABLED: bool = true
 const CANLI: bool = true
+const SAHNE: bool = true
+const SAHNE_M: float = 14.0
 const SELAM_M: float = 7.0
 const OTURAN: Array = ["otur", "koltuk", "masa", "olta", "okey", "izgara", "sur", "tepsi", "it", "tasi", "yuru", "tutun", "simit"]
 const BOS_SOZ: Array = ["teyze", "hanım", "amca", "abi", "usta", "genç", "turist", "komşu", "bey", "abla"]
@@ -28,6 +34,14 @@ var w3d = null
 var _anahtar: String = ""
 var _kisiler: Array = []        # [{d (KR.hazirla), lbl, kip, sd}]
 var _clock: float = 0.0
+var _sahne_on: bool = false
+var _sahne_k: int = -1          # çekimdeki kişi (_kisiler indeksi)
+var _sahne_ters: bool = false   # true: oyuncu konuşuyor → kişinin omzundan oyuncuya
+var _sahne_anahtar: String = ""
+var _son_k: int = -1            # en son konuşan kişi (oyuncu konuşurken karşısındaki)
+var _kes: bool = true
+var _cp: Vector3 = Vector3.ZERO
+var _cl: Vector3 = Vector3.ZERO
 
 
 func setup(w) -> void:
@@ -50,6 +64,7 @@ func _process(delta: float) -> void:
 	if not ENABLED or w3d == null or w3d.main == null:
 		return
 	_clock += delta
+	_sahne_on = false
 	var m = w3d.main
 	var yg = m.get("yan_gorev")
 	var key: String = ""
@@ -101,6 +116,11 @@ func _process(delta: float) -> void:
 		konusan = dl.konusan()
 	for k in _kisiler:
 		_canlandir(k, pp, diy, konusan, delta)
+	if SAHNE and diy:
+		_sahne_hesapla(m, pp, konusan)
+	elif not diy:
+		_son_k = -1
+		_sahne_anahtar = ""
 
 
 static func _yon_th(v: Vector2) -> float:
@@ -223,3 +243,75 @@ func _kur(key: String, s: Dictionary, hp: Vector2) -> void:
 		add_child(l)
 		_kisiler.append({"d": d, "lbl": l, "kip": String(k.get("kip", "dur")), "sd": float(i) * 7.3 + 1.0,
 			"p": p, "th0": th, "th": th, "ad": String(k.get("ad", "")), "selam": false, "selam_t": -10.0})
+
+
+# ---------- v160 G2: sahne kamerası ----------
+func _sahne_hesapla(m, pp: Vector2, konusan: String) -> void:
+	if _kisiler.is_empty() or bool(m.car.driving) or bool(m.on_scooter):
+		return
+	var en_i: int = -1
+	var en_d: float = 1e9
+	var ks: int = -1
+	for i in _kisiler.size():
+		var k: Dictionary = _kisiler[i]
+		var dd: float = (k["p"] as Vector2).distance_to(pp) / PX_PER_M
+		if dd < en_d:
+			en_d = dd
+			en_i = i
+		if ks < 0 and _eslesir(String(k["ad"]), konusan):
+			ks = i
+	if en_d > SAHNE_M:
+		return
+	var ters: bool = ks < 0
+	if ks >= 0:
+		_son_k = ks
+	var hedef: int = ks if ks >= 0 else (_son_k if _son_k >= 0 and _son_k < _kisiler.size() else en_i)
+	var n: Node3D = ((_kisiler[hedef] as Dictionary)["d"] as Dictionary).get("n")
+	if n == null or not is_instance_valid(n) or not n.is_inside_tree():
+		return
+	var anahtar: String = "%d_%s" % [hedef, str(ters)]
+	if anahtar != _sahne_anahtar:
+		_sahne_anahtar = anahtar
+		_kes = true
+	_sahne_k = hedef
+	_sahne_ters = ters
+	_sahne_on = true
+
+
+func cam_on() -> bool:
+	return ENABLED and SAHNE and _sahne_on and _sahne_k >= 0 and _sahne_k < _kisiler.size()
+
+
+func camera(cam: Camera3D, delta: float) -> void:
+	var pr: Node3D = w3d.player_root
+	var n: Node3D = ((_kisiler[_sahne_k] as Dictionary)["d"] as Dictionary).get("n")
+	if pr == null or n == null or not is_instance_valid(n):
+		return
+	var ph: Vector3 = pr.global_position + Vector3(0.0, 1.55, 0.0)
+	var kh: Vector3 = n.global_position + Vector3(0.0, 1.5, 0.0)
+	var yon: Vector3 = kh - ph
+	yon.y = 0.0
+	if yon.length() > 0.2:
+		pr.rotation.y = atan2(-yon.x, -yon.z)          # oyuncu konuşana dönsün (gövde -Z'ye bakar)
+	var a: Vector3 = kh if _sahne_ters else ph
+	var b: Vector3 = ph if _sahne_ters else kh
+	var fl: Vector3 = b - a
+	fl.y = 0.0
+	if fl.length() < 0.3:
+		fl = Vector3(0.0, 0.0, -1.0)
+	fl = fl.normalized()
+	var sag: Vector3 = fl.cross(Vector3.UP)
+	var pos: Vector3 = a - fl * 1.5 + sag * 0.6 + Vector3(0.0, 0.2, 0.0)
+	var bak: Vector3 = b + Vector3(0.0, -0.05, 0.0)
+	if _kes:
+		_kes = false
+		_cp = pos
+		_cl = bak
+	else:
+		var k: float = clampf(delta * 5.0, 0.0, 1.0)
+		_cp = _cp.lerp(pos, k)
+		_cl = _cl.lerp(bak, k)
+	cam.fov = lerpf(cam.fov, 50.0, clampf(delta * 6.0, 0.0, 1.0))
+	cam.global_position = _cp
+	if _cp.distance_to(_cl) > 0.1:
+		cam.look_at(_cl, Vector3.UP)

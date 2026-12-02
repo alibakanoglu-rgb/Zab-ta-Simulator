@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v160 — 02.12.2026 (test bekliyor)
+- **Görev konuşmaları artık ara sahne gibi çekiliyor:** görev kişilerinin yanında (14 m) konuşma başlayınca kamera omuz üstü çekime geçer — kişi konuşurken senin omzunun üstünden ona, sen konuşurken onun omzunun üstünden sana bakar; konuşmacı değişince kamera keser (GTA ara sahnesi gibi). Konuşma bitince kamera eski yerine döner.
+- Konuşma sırasında karakterin konuşan kişiye döner.
+- Görev kişileri arasında görünen eski kahramanlar (Emre, Salih, Elif, Yusuf) artık kendi modelleriyle: Bodrum otogarında Emre, finalde Sirkeci Garı'nda dördü birden.
+- **Test:** Bölüm 1 *Taksi ve Simit Arabası*'nda Sirkeci durağına yürü → olay konuşması başlayınca kamera Muammer'e, sonra Hayri'ye, sonra sana kessin; seçim yapınca normale dönsün.
+- **Kapatma:** yalnız kamera için `world3d/gorev_kisi3d.gd` → `SAHNE = false`. Riskler: orta-düşük — kişi duvara yakın durursa omuz kamerası duvarın içine girebilir (ekran görüntüsü at, mesafe 1.5 m kısaltılır).
+
 ## v159 — 02.12.2026 (test bekliyor)
 - **Her bölümün kahramanı artık kendisi gibi görünüyor:** Emre (Bölüm 2) gece montu ve dağınık saçla kasketsiz, Salih (Bodrum) açık mavi yazlık gömlek, bıyık ve güneş gözlüğüyle, Elif (Antalya) kadın zabıta üniformasıyla, Yusuf (Adana) koyu yeşil-lacivert ceket ve bıyıkla. Önceden hepsi Ahmet'in modeliyle geziyordu.
 - Bu dört model iskeletli: yürürken kollar ve bacaklar gerçekten adım atıyor, koşunca tempo artıyor, dururken nefes alıp etrafa bakıyor.

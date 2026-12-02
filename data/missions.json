@@ -1171,7 +1171,7 @@
      "obj": "Bodrum Otogarı'na git: İstanbul'dan misafir geliyor",
      "kisiler": [
       {
-       "m": "zabita_yedek",
+       "m": "kahraman_emre",
        "ad": "Emre",
        "kip": "dur"
       },
@@ -1845,7 +1845,7 @@
        "kip": "dur"
       },
       {
-       "m": "zabita_yedek",
+       "m": "kahraman_salih",
        "ad": "Salih",
        "kip": "dur"
       }
@@ -2061,12 +2061,12 @@
      "obj": "Adana Otogarı'na git: misafir kuzen geliyor",
      "kisiler": [
       {
-       "m": "zabita_kadin",
+       "m": "kahraman_elif",
        "ad": "Elif",
        "kip": "dur"
       },
       {
-       "m": "zabita_yedek",
+       "m": "kahraman_salih",
        "ad": "Salih",
        "kip": "dur"
       }
@@ -2414,22 +2414,22 @@
      "obj": "Sirkeci Garı'na git: aile ve dostlar geliyor",
      "kisiler": [
       {
-       "m": "zabita_yedek",
+       "m": "kahraman_salih",
        "ad": "Salih",
        "kip": "dur"
       },
       {
-       "m": "zabita_kadin",
+       "m": "kahraman_elif",
        "ad": "Elif",
        "kip": "dur"
       },
       {
-       "m": "zabita_yedek",
+       "m": "kahraman_yusuf",
        "ad": "Yusuf",
        "kip": "dur"
       },
       {
-       "m": "zabita_yedek",
+       "m": "kahraman_emre",
        "ad": "Emre",
        "kip": "dur"
       }
