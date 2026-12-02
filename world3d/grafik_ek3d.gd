@@ -9,6 +9,7 @@ extends Node
 
 const ENABLED: bool = true
 const AGIR: bool = true                      # SSIL + hacimsel sis (yalnız kalite 2)
+const RD = preload("res://world3d/renk_derece3d.gd")
 
 var w                                        # world3d.gd
 var _layer: CanvasLayer = null
@@ -70,6 +71,7 @@ func update(h: float, elev: float, day: float) -> void:
 	_mat.set_shader_parameter("vinyet", 0.26 + gece * 0.16 + (0.05 if yagmur else 0.0))
 	_mat.set_shader_parameter("gren", 0.016 + gece * 0.012)
 	_mat.set_shader_parameter("sapma", 0.0009 if _q == 1 else 0.0014)
+	RD.uygula(_mat, h, yagmur)                 # v181: saate göre renk derecelendirme (RD.ENABLED)
 	if _q >= 2 and AGIR and w.env != null:
 		var low: float = clampf(1.0 - elev / 0.38, 0.0, 1.0) * clampf(day * 1.6, 0.0, 1.0)
 		# alçak güneşte ışın demetleri belirgin, öğlen ve gece hafif

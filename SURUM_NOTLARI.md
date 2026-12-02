@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v181 — 03.12.2026 (test bekliyor)
+- **Saate göre renk derecelendirme (grafik turu, D-GRAFİK e).** Görüntünün renk karakteri gün boyu değişiyor: şafakta şeftali ışık + mor gölge, öğlen nötr ve berrak, altın saatte (17.30-19.00) turuncu ışık + mor-mavi gölgeler, gece sodyum lamba turuncusu + lacivert gölgeler (sinematik gece İstanbul'u), yağmurda soğuk ve soluk.
+- Parlaklık değişmiyor, yalnız renk tonu; etki bilerek hafif (ekran görüntüsünü yan yana koyunca fark edilir, oynarken "hava" olarak hissedilir).
+- **Test:** Esc → G ile kalite Orta ya da Yüksek olsun; saati 12.00, 18.00 ve 23.00'e getirip (uyku/bekle) aynı sokağa bak.
+- **Ayar:** çok hafif/çok güçlü gelirse `world3d/renk_derece3d.gd` → `GUC_CARPAN` (0.5 hafif, 1.5 sinematik).
+- **Kapatma:** `world3d/renk_derece3d.gd` → `ENABLED = false` (görüntü v180 ile birebir aynı). Risk: çok düşük (yalnız son görüntü işleme katmanı).
+
 ## v180 — 03.12.2026 (test bekliyor)
 - **Spor salonları (D3).** 9 yeni salon (Demir Fitness, FormAl Spor Merkezi, Kasımpaşa Gym, Vefa Gym, Kumkapı Gym...; 4'ü yarımadada). Her gün 06.00-24.00 açık. Kapının önünde kaldırıma taşmış sarı "Kayıtlar başladı %50" tabelası (zabıtanın klasik işgal konusu; çarpışması var).
 - **İçeride:** resepsiyon + turnike + renkli içecek dolabı, cama bakan 4 koşu bandı ve tavanda müzik kanalı açık TV, boydan boya ayna duvarı ve dambıl rafı, bench press, squat kafesi, kablo istasyonu, soyunma odası kapısı, hoparlörler, "BUGÜN BACAK GÜNÜ" levhası, siyah kauçuk zemin, sarı-siyah şerit, tavanda mor neon.
