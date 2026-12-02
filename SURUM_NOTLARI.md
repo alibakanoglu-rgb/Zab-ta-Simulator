@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v175 — 03.12.2026 (test bekliyor)
+- **Simge yapıların içine giren binalar kaldırıldı:** Topkapı Sarayı, Aksaray Valide Sultan Camii, Dolmabahçe Sarayı, Adana Garı (16 karo!), Bodrum Kalesi, Hıdırlık Kulesi ve birkaç vapur iskelesinin içinden apartman çıkıyordu; o karolar artık meydan (5 bölgede toplam 59+25 karo).
+- **Yarımadada kıyı mantığı:** Balat, Kasımpaşa, Kabataş iskeleleri ve Samatya Sahil Çay Bahçesi, "Sahil Yolu" benzinliği artık gerçekten suyun kenarında (önceden 100-300 m içerideydi). Anadolu yakasına ait "Fenerbahçe Parkı" Balat'tan kaldırıldı; harita kenarında yarısı kilitli şeritte kalan 3 cami çıkarıldı.
+- **Kapalıçarşı'ya girilebiliyor:** yarımadada çarşı, han bloğunun ortasında kapalı kalmıştı; Beyazıt tarafından çarşı kapısına iki karoluk geçit açıldı.
+- Yeni geliştirici aracı `tools/harita_denetim.py`: her oturum haritayı tarıyor (simge–bina çakışması, ulaşılamayan mekân, kıyıdan uzak iskele, kopuk cadde...). Bu sürümde yarımada **0 hata**; eski İstanbul haritasında 13 hata kaldı (5 ulaşılamayan mekân, 8 kıyıdan uzak sahil/iskele) → YAPILACAKLAR'a yazıldı.
+- **Test:** Adana Garı ve Topkapı Sarayı çevresinde dolaş: yapının içinden apartman çatısı çıkmamalı. Yarımadada Balat İskelesi'ne git: iskele binası suyun kenarında olmalı. Kapalıçarşı'ya yürü.
+- **Kapatma:** yalnız harita verisi değişti; geri almak için ilgili `tiles.png` dosyasını GitHub Desktop'ta v174'e döndür (History → dosyaya sağ tık). Risk: düşük.
+
 ## v174 — 03.12.2026 (test bekliyor)
 - **Tarihi Yarımada'nın yedi tepesi:** deneme bölgesi artık dümdüz değil. Gerçek rakımlara yakın: Sultanahmet–Ayasofya ~35 m, Beyazıt ~53 m, Fatih ~60 m, Edirnekapı (Mihrimah) ~69 m; Aksaray, Unkapanı ve Kasımpaşa vadide, Eminönü–Karaköy kıyıda deniz seviyesinde.
 - Camiler tepelerin üstünde: Haliç'ten ya da Galata Köprüsü'nden bakınca Süleymaniye, Fatih, Yavuz Selim siluetinin basamak basamak yükseldiğini görmelisin. Galata Kulesi kendi tepesinde, Cihangir sırtı Kabataş'a iniyor.

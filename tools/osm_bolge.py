@@ -222,7 +222,7 @@ GERCEK = {
 	'Sirkeci Garı': (41.0150, 28.9773), 'Eminönü İskelesi': (41.0177, 28.9740), 'Galata Kulesi': (41.0256, 28.9741),
 	'Karaköy İskelesi': (41.0213, 28.9768), 'Karaköy Meydanı': (41.0222, 28.9757), 'Yenikapı Aktarma': (41.0047, 28.9513),
 	'Yenikapı İskelesi': (41.0002, 28.9530), 'Gülhane': (41.0132, 28.9812), 'Kumkapı Meydanı': (41.0038, 28.9650),
-	'Kabataş İskelesi': (41.0326, 28.9925), 'Galataport': (41.0270, 28.9825), 'Yerebatan': (41.0084, 28.9779),
+	'Kabataş İskelesi': (41.0332, 28.9935), 'Galataport': (41.0270, 28.9825), 'Yerebatan': (41.0084, 28.9779),
 	'Çemberlitaş': (41.0085, 28.9715), 'Laleli': (41.0092, 28.9560), 'Aksaray': (41.0075, 28.9505), 'Balat': (41.0292, 28.9486),
 	'Fener': (41.0290, 28.9515), 'Samatya': (41.0008, 28.9328), 'Yedikule': (40.9945, 28.9230), 'Bozdoğan': (41.0157, 28.9555),
 	'Tophane': (41.0265, 28.9805), 'Rüstem Paşa': (41.0177, 28.9690), 'Hobyar': (41.0160, 28.9750),
@@ -232,14 +232,21 @@ GERCEK = {
 	'T1 Beyazıt': (41.0099, 28.9656), 'T1 Laleli': (41.0093, 28.9568), 'T1 Aksaray': (41.0076, 28.9503),
 	'T1 Yusufpaşa': (41.0086, 28.9445), 'T1 Haseki': (41.0101, 28.9373), 'T1 Çapa': (41.0128, 28.9300),
 	'T1 Tophane': (41.0265, 28.9822),
+	# v175 K4 kıyı mantığı (harita_denetim H4): iskele ve sahil mekânları gerçek kıyı noktasında
+	'Balat İskelesi': (41.0303, 28.9488), 'Kasımpaşa İskelesi': (41.0318, 28.9655),
+	'Samatya Sahil Çay Bahçesi': (40.9993, 28.9340), 'Rıhtım Usta Balık Lokantası': (41.0215, 28.9735),
+	'Şel Benzin İstasyonu (Sahil Yolu)': (41.0022, 28.9600),
 }
 GER_ON = ['Karaköy Meydanı', 'Yenikapı Aktarma', 'Yenikapı İskelesi', 'Kabataş İskelesi']
 V0 = json.load(open('data/venues.json'))
 VW, VH = 1408, 768
 osm_cami = {c['n']: c for c in camiler if c['n']}
+DISARI_SEMT = {'Fenerbahçe'}     # v175: eski haritada yarımada semt kutusuna düşen Anadolu yakası mekânları
 V = []
 kaynak_semt = {}
 for v in V0:
+	if v.get('z') in DISARI_SEMT:
+		continue
 	ox, oy = v['x'] / 100 * VW, v['y'] / 100 * VH
 	sk = None
 	for k in SEMT:
@@ -248,7 +255,7 @@ for v in V0:
 			sk = k
 			break
 	g = None
-	for ad, (la, lo) in GERCEK.items():
+	for ad, (la, lo) in sorted(GERCEK.items(), key=lambda e: -len(e[0])):     # v175: en uzun ad önce (Balat İskelesi ≠ Balat)
 		if v['n'].startswith(ad) or (ad in v['n'] and ad in GER_ON) or v['n'] == ad:
 			g = (la, lo)
 			break
@@ -289,6 +296,8 @@ for c in sorted(camiler, key=lambda c: -c['A']):
 	n = c['n']
 	if not n or n in var_adlar or c['A'] < 900:
 		continue
+	if min(c['x'], c['y'], W - 1 - c['x'], H - 1 - c['y']) < 15:
+		continue                  # v175: harita kenarındaki cami (Taksim, Dolmabahçe) yarısı kilitli şeritte kalıyordu
 	if 'Cami' not in n:
 		n = n + ' Camii' if 'Mescid' not in n else n
 	if not n.endswith('Camii') and 'Camii' not in n:
@@ -346,6 +355,16 @@ on_bina = good & ndimage.binary_dilation(T == BUILD, iterations=1) & np.isin(T, 
 _, (jy, jx) = ndimage.distance_transform_edt(~on_bina, return_indices=True)
 _, (gy, gx) = ndimage.distance_transform_edt(~good, return_indices=True)
 tasinan = []
+# v175 K4 (harita_denetim H4): adı kıyı diyen mekân (iskele, sahil) suya 4 karodan yakın ana ağ karosuna çekilir
+_suz = ndimage.distance_transform_edt(T != WATER)
+_kg = good & (_suz <= 4)
+_, (ky_, kx_) = ndimage.distance_transform_edt(~_kg, return_indices=True)
+KIYI_AD = ('İskele', 'Sahil', 'Rıhtım', 'Plaj')
+for v in V:
+	x, y = int(min(W - 1, max(0, v['_x']))), int(min(H - 1, max(0, v['_y'])))
+	if any(k in v['n'] for k in KIYI_AD) and _suz[y, x] > 6 and not v['n'].startswith('T1 '):
+		v['_x'], v['_y'] = float(kx_[y, x]), float(ky_[y, x])
+		v['_gercek'] = True
 for v in V:
 	x, y = int(min(W - 1, max(0, v['_x']))), int(min(H - 1, max(0, v['_y'])))
 	if v['c'] == 'landmark' and T[y, x] == LANDMARK:
@@ -369,6 +388,36 @@ for v in V:
 		v.pop(k, None)
 json.dump(V, open(OUT + '/venues.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 vid = {v['kaynak']: v['id'] for v in V if 'kaynak' in v}
+
+# ---------- v175 K4/K5: simge yapı altındaki binalar ve kapalı kalan simge yapılar ----------
+# harita_denetim.py H1: cami/saray/iskele ayak izinin altındaki BİNA karoları meydan olur (3D'de iç içe yapı olmasın).
+# H3: çevresi (5 karo) ana ağa değmeyen simge yapıya (Kapalıçarşı: han bloğunun ortası) en yakın ana karoya
+# 1 karoluk meydan geçidi açılır (çarşı kapısı).
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(KOK, 'tools'))
+from carpisma_denetim import ayak_izi, karolar
+temiz = 0
+for v in V:
+	x, y = int(v['x'] / 100 * W), int(v['y'] / 100 * H)
+	iz, _ = ayak_izi(v['n'], int(v.get('t', 2)))
+	for parca in iz or []:
+		for (kx, ky) in karolar(parca, (x + 0.5) * M, (y + 0.5) * M):
+			if 0 <= kx < W and 0 <= ky < H and T[ky, kx] == BUILD:
+				T[ky, kx] = PLAZA
+				temiz += 1
+	if v['c'] == 'landmark' and not good[max(0, y - 5):y + 6, max(0, x - 5):x + 6].any():
+		hx, hy = int(gx[y, x]), int(gy[y, x])
+		adim = int(max(abs(hx - x), abs(hy - y)))
+		ox_, oy_ = x, y
+		for i in range(adim + 1):
+			px = int(round(x + (hx - x) * i / max(1, adim)))
+			py = int(round(y + (hy - y) * i / max(1, adim)))
+			for qx, qy in ((px, py), (px, oy_), (px + 1, py), (px, py + 1)):   # 4-bağlı, 2 karo geniş geçit
+				if 0 <= qx < W and 0 <= qy < H and T[qy, qx] == BUILD:
+					T[qy, qx] = PLAZA
+			ox_, oy_ = px, py
+		print('simge yapıya geçit:', v['n'], adim * M, 'm')
+print('simge yapı altından kaldırılan bina karosu', temiz)
 
 # ---------- v173 K5: iç avlu + yola dönük parseller ----------
 # Gerçek yarımada adaları 60-150 m; binalar sokaktan 12-18 m derin, arkada bahçe/avlu. Burada:
