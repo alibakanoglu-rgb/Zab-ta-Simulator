@@ -447,6 +447,8 @@ func _on_key(k: int) -> void:
 				_on_toast(w3d.otobus_ici.toggle_cam())   # v95: otobüste içeriden / dışarıdan
 			elif metrobus.riding and w3d.metrobus_ici != null and w3d.metrobus_ici.ENABLED:
 				_on_toast(w3d.metrobus_ici.toggle_cam())   # v106: metrobüste içeriden / dışarıdan
+			elif tram.riding and w3d.tram_ici != null and w3d.tram_ici.ENABLED:
+				_on_toast(w3d.tram_ici.toggle_cam())       # v140: tramvayda içeriden / dışarıdan
 			elif taksi.riding and w3d.taksi_ici != null and w3d.taksi_ici.ENABLED:
 				_on_toast(w3d.taksi_ici.toggle_cam())      # v108: takside arka koltuk / dışarıdan
 			elif not (tram.riding or vapur.riding or dolmus.riding or otobus.riding or metrobus.riding or taksi.riding) and w3d != null and w3d.bakis != null and w3d.bakis.ENABLED:

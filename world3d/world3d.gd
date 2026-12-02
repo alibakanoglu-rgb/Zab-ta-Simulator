@@ -228,6 +228,9 @@ func setup(m) -> void:
 	metrobus_ici = preload("res://world3d/metrobus_ici3d.gd").new()   # v106 Ö2c körüklü metrobüsün içi (ENABLED)
 	add_child(metrobus_ici)
 	metrobus_ici.setup(self)
+	tram_ici = preload("res://world3d/tramvay_ici3d.gd").new()   # v140 F1b-2f T1 tramvayının içi (ENABLED)
+	add_child(tram_ici)
+	tram_ici.setup(self)
 	taksi_ici = preload("res://world3d/taksi_ici3d.gd").new()   # v108 Ö2c taksinin içi, arka koltuk kamerası (ENABLED)
 	add_child(taksi_ici)
 	taksi_ici.setup(self)
@@ -700,6 +703,10 @@ func _update_camera(delta: float) -> void:
 		metrobus_ici.camera(cam)               # v106: metrobüste ayakta, direğe tutunmuş bakış
 		_cam_snap = true
 		return
+	if tram_ici != null and tram_ici.cam_on():
+		tram_ici.camera(cam)                   # v140: tramvayda ayakta, tavan borusuna tutunmuş bakış
+		_cam_snap = true
+		return
 	if taksi_ici != null and taksi_ici.cam_on():
 		taksi_ici.camera(cam)                  # v108: takside arka sağ koltuk
 		_cam_snap = true
@@ -754,6 +761,7 @@ var vapur3d = null                    # v64 vapur iskeleleri + güverte (oyuncuy
 var eminonu = null                    # v73 Eminönü (v75: tekneye E ile sipariş, çarşı tabanı)
 var carsi = null                      # v75 Mısır Çarşısı içi (içerideyken kamera/zemin/yürünür alan)
 var guvercin = null                   # v72 güvercin sürüleri (v74: main E ile yem al / at)
+var tram_ici = null                   # v140 F1b-2f tramvay içi (otobus_ici ile aynı kancalar; gövde tramvay3d.hide_v)
 var taksi_ici = null                 # v108 taksi içi (dolmus_ici ile aynı kancalar; gövde BiTaksim düğümü)
 var metrobus_ici = null               # v106 metrobüs içi (otobus_ici ile aynı kancalar)
 var otobus_ici = null                 # v95 otobüs içi (dolmus_ici ile aynı kancalar)

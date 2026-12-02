@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v140 — 02.12.2026 (test bekliyor)
+- **T1 tramvayının içi artık var:** tramvaya binince içeride, tavan borusuna tutunmuş ayakta duruyorsun (V: dışarıdan kamera).
+- Tramvay içeriden de kurpta kıvrılıyor: dört modül ve aralarındaki körükler (döner tabla, akordeon duvarlar) virajda ayrı ayrı dönüyor; ön modülün açıyla saptığını görürsün.
+- Karşılıklı dörtlü turkuaz koltuklarda gerçek yolcular (telefon, gazete, cama bakan, uyuklayan), kapı önlerinde ve koridorda ayakta duranlar; 07-10 ve 17-20 arası tıklım tıklım, frende hep birlikte öne eğiliyorlar.
+- Ön kabinde cam bölmenin arkasında vatman kumanda masasında; tavanda turuncu LED "SONRAKİ: SULTANAHMET", pencere üstünde parodi reklamlar ve T1 hat şeridi. Durakta iki yandaki kapılar içeriden kayarak açılıyor; gece tavan lambaları yanıyor.
+- Ara sıra tramvay hayatından laflar (turist haritası, okul gezisi, "Eminönü'nde durur mu?").
+- **Test:** bir T1 durağında E → tramvaya bin; içeriden etrafa bak, virajda körüğe doğru bak, V ile dışarı/içeri geç.
+- **Kapatma:** `world3d/tramvay_ici3d.gd` → `ENABLED = false` (yolculuk eskisi gibi dışarıdan). Riskler: orta — koltuk/oturma yüksekliği kafadan hesaplandı (diz koltuğa gömülebilir → `_build_mod` içinde `FLOOR + 0.52`), körük duvarı modül ucuyla hafif üst üste binebilir; binerken ilk sefer kısa takılma olabilir (60'a kadar model oyun başında yükleniyor, kasarsa `_ay.en_cok = 60` küçültülür).
+
 ## v139 — 02.12.2026 (test bekliyor)
 - **Pazar seni seviyorsa sokakta da arkanda:** itibarı "güler yüzlü" olan bir pazarın semtinde (pazarın dışında, ~300 m içinde) gezerken o pazarın esnafı ara ara telsizden ihbar eder: "Amirim, Hamdi Bakkal tarafında kaldırımı masa kaplamış, yayalar yola iniyor. Benden duymuş olma."
 - İhbar edilen yerde gerçekten bir işgal nesnesi (sandalye, masa, tezgâh, kasa ya da tabela) belirir; üstünde turuncu **!** yanar, telefon haritanda işaret boşsa oraya düşer (M haritası ve mini harita gösterir).

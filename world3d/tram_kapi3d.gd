@@ -182,6 +182,8 @@ func _process(_d: float) -> void:
 		var p: Dictionary = tr.paths[int(v["path"])]
 		if String(p["id"]) != TV.PATH_ID:
 			continue
+		if _wd.tram3d != null and not _wd.tram3d.hide_v.is_empty() and is_same(v, _wd.tram3d.hide_v):
+			continue                                 # v140: içinden bakılan tramvayın siluet/kanatları tramvay_ici3d'de
 		var pose: Array = tr.pose_of(v)
 		var w: Vector3 = _wd.p3(pose[0], 0.0)
 		var d: float = w.distance_to(me)
