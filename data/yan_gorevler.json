@@ -1,5 +1,5 @@
 {
-	"_not": "v150 G1a yan görevler (systems/yan_gorev.gd). bas: işin teklif edildiği mekân tipi (kahvehane/lokanta/ocakbasi/borekci). Adım türleri: talk (lines), goto (id), mekan (tip, eylem, lines; ayni = başladığın mekân, baska = başka bir mekân, saat = [başlangıç, bitiş]), reward (fx, msg). Her adımda isteğe bağlı sure (oyun dakikası) — dolarsa görev başarısız.",
+	"_not": "v150 G1a yan görevler (systems/yan_gorev.gd). bas: işin teklif edildiği mekân tipi (kahvehane/lokanta/ocakbasi/borekci). Adım türleri: talk (lines), goto (id), mekan (tip, eylem, lines; ayni = başladığın mekân, baska = başka bir mekân, saat = [başlangıç, bitiş]), reward (fx, msg); v151: yer (ad/haric/ayni_yer, lines — açık hava yerine git). bas = telefon: Beyaz Hat ihbarı olarak gelir. Her adımda isteğe bağlı sure (oyun dakikası) — dolarsa görev başarısız.",
 	"gorevler": [
 		{
 			"id": "y_muhbir",
@@ -97,6 +97,371 @@
 					]}
 				]},
 				{"type": "reward", "fx": {"para": 90}, "msg": "Nermin teyze ertesi gün belediyeye teşekkür dilekçesi yazdı; dilekçe kebap kokuyordu. +90 ₺"}
+			]
+		},
+		{
+			"id": "y_kaldirim",
+			"title": "Kaldırımda Çay Bahçesi",
+			"bas": "telefon",
+			"teklif": "Vatandaş ihbarı: \"Çay bahçesinin masaları kaldırımı kapatmış, bebek arabasıyla yola inmek zorunda kalıyoruz.\"",
+			"steps": [
+				{
+					"type": "yer",
+					"ad": [
+						"Çay Bahçesi"
+					],
+					"saat": [
+						8.0,
+						22.0
+					],
+					"saat_msg": "Çay bahçesi kapalı; masalar zincirle bağlanmış, kaldırım bomboş. İşgal yarın sabah 08:00'de yeniden başlar.",
+					"sure": 45,
+					"obj": "En yakın çay bahçesine git: kaldırım işgalini yerinde gör",
+					"lines": [
+						{
+							"s": "Rukiye teyze",
+							"t": "Oğlum, torunla yürüyemiyorum. Masaların arasından slalom yapıyorum. Torun eğleniyor, ben yoruldum."
+						},
+						{
+							"s": "İşletmeci Ferhat",
+							"t": "Zabıta bey, masalar kaldırımda değil; kaldırım masaların altında. Biz sonradan geldik, kaldırım önceden vardı... Yani o bizden önce gelmiş. Haklısınız."
+						},
+						{
+							"s": "Ahmet",
+							"t": "Kaldırımda yürüme payı kalmamış Ferhat bey.",
+							"c": [
+								{
+									"id": "tutanak",
+									"t": "Şerit metreyle ölç, işgal tutanağı tut",
+									"fx": {
+										"amir": 1,
+										"esnaf": -1
+									},
+									"r": "Şerit metre çıkınca masalar kendiliğinden yarım metre geri çekildi. Bir masa sandalyesini unuttu."
+								},
+								{
+									"id": "tebesir",
+									"t": "Tebeşirle bir metrelik yürüme yolu çiz, uyar",
+									"fx": {
+										"vicdan": 1,
+										"esnaf": 1
+									},
+									"r": "Tebeşir çizgisi o günden beri kutsal. Garson bile üstüne basmıyor, zıplıyor."
+								},
+								{
+									"id": "cay",
+									"t": "Önce teyzeye bir çay ısmarla (15 ₺)",
+									"fx": {
+										"vicdan": 1,
+										"para": -15
+									},
+									"r": "Teyze oturdu, torun uyudu, Ferhat masaları kendisi topladı: \"Bu masa bedava abi.\" Sen yine de 15 ₺'yi bıraktın."
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "reward",
+					"fx": {
+						"para": 80
+					},
+					"msg": "Kaldırım açıldı. Rukiye teyze belediyeyi arayıp seni övdü; hat on dakika meşgul kaldı. +80 ₺"
+				}
+			]
+		},
+		{
+			"id": "y_kedi",
+			"title": "Kedi Maması Krizi",
+			"bas": "telefon",
+			"teklif": "Apartman yöneticisi, parkta kedi besleyen teyzeyi şikâyet etti. Teyze de yöneticiyi kedilere şikâyet etmiş.",
+			"steps": [
+				{
+					"type": "yer",
+					"ad": [
+						"Parkı"
+					],
+					"saat": [
+						16.0,
+						23.0
+					],
+					"saat_msg": "Parkta kimse yok; iki kedi bankta uyuyor. Saniye teyze akşamüstü 16:00'dan sonra mama dökmeye gelir.",
+					"obj": "Akşamüstü (16:00-23:00) en yakın parka git, iki tarafı dinle",
+					"lines": [
+						{
+							"s": "Yönetici Cevdet",
+							"t": "Her akşam mama döküyor, sabah apartmanın önü kedi kongresi! Biri kapıcının terliğini götürdü. Tekini. Ne yapacak tek terliği?"
+						},
+						{
+							"s": "Saniye teyze",
+							"t": "Onlar da bu mahallenin sakini. Aidat vermiyorlar ama fare de bırakmıyorlar. Sen fare mi istersin Cevdet?"
+						},
+						{
+							"s": "Ahmet",
+							"t": "Bir orta yol bulalım.",
+							"c": [
+								{
+									"id": "nokta",
+									"t": "Parkın köşesine sabit bir mama noktası öner",
+									"fx": {
+										"vicdan": 1
+									},
+									"r": "Cevdet bey düşündü: \"Apartmana yirmi metre uzaksa olur.\" Saniye teyze: \"Yirmi bir olsun, ben cömertim.\""
+								},
+								{
+									"id": "yonetmelik",
+									"t": "Yönetmeliği oku: ortak alanda düzen ve temizlik",
+									"fx": {
+										"amir": 1
+									},
+									"r": "Saniye teyze yönetmeliği sonuna kadar dinledi, sonra kedilere tercüme etti. Kediler ikna olmadı ama mama noktasına razı oldular."
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "mekan",
+					"tip": "borekci",
+					"sure": 60,
+					"eylem": "Mama noktası için eski tepsi iste",
+					"obj": "Bir börekçi / fırına git: tezgâhta E → mama noktası için eski tepsi iste",
+					"lines": [
+						{
+							"s": "Fırıncı",
+							"t": "Eski tepsi mi? Al abi, kenarı biraz yamuk ama kediler dert etmez. Dünkü simitleri de koyayım mı? Koymayayım; kedi simit yemez. Bizim çırak yer ama o kedi değil."
+						},
+						{
+							"s": "Ahmet",
+							"t": "Sağ ol usta. Belediye adına bir tepsi borçlandık."
+						}
+					]
+				},
+				{
+					"type": "yer",
+					"ayni_yer": true,
+					"obj": "Parka dön, mama noktasını kur",
+					"lines": [
+						{
+							"s": "Saniye teyze",
+							"t": "Tepsi mi bu? Çok güzel. Kenarına \"KEDİLERE AİTTİR\" yazalım."
+						},
+						{
+							"s": "Yönetici Cevdet",
+							"t": "Altına da \"Apartmana 21 metre\" yazın. Ölçtüm. İki kere."
+						},
+						{
+							"s": "Sarı kedi",
+							"t": "Miyav. (Tepsiye oturdu, mamaya değil.)"
+						}
+					]
+				},
+				{
+					"type": "reward",
+					"fx": {
+						"vicdan": 2,
+						"para": 60
+					},
+					"msg": "Parkta barış: mama noktası kuruldu, kapıcının terliği bulunmadı. +60 ₺, Vicdan +2"
+				}
+			]
+		},
+		{
+			"id": "y_pazar",
+			"title": "Terazi Hilesi",
+			"bas": "telefon",
+			"teklif": "Pazarda bir tezgâhın terazisinin kilo yerine \"umut\" tarttığı ihbar edildi. Pazar dağılmadan yetişin.",
+			"steps": [
+				{
+					"type": "yer",
+					"ad": [
+						"Pazarı"
+					],
+					"haric": [
+						"Balık"
+					],
+					"saat": [
+						8.0,
+						18.0
+					],
+					"saat_msg": "Pazar toplanmış; geriye birkaç maydanoz yaprağı ve uçan bir poşet kalmış. (Pazar 08:00-18:00 arası)",
+					"sure": 60,
+					"obj": "Pazara git (08:00-18:00): şikâyetçi müşteriyi bul",
+					"lines": [
+						{
+							"s": "Müşteri Gülten",
+							"t": "Bir kilo domates aldım, eve gidip tarttım: yedi yüz gram. Üç yüz gram yolda mı buharlaştı?"
+						},
+						{
+							"s": "Pazarcı Necmi",
+							"t": "Abla terazi doğru, domates yolda yorulmuş. Su kaybetmiş. Sıcakta biz de kaybediyoruz."
+						},
+						{
+							"s": "Ahmet",
+							"t": "Necmi usta, şu ayarlı bir kiloluğu bas bakalım teraziye.",
+							"c": [
+								{
+									"id": "tutanak",
+									"t": "Damgası yok: teraziyi muhafaza altına al, tutanak",
+									"fx": {
+										"amir": 1,
+										"esnaf": -1
+									},
+									"r": "Necmi teraziyi gözü yaşlı uzattı: \"Rahmetli babamdan kaldı.\" Altından 2019 tarihli fatura çıktı."
+								},
+								{
+									"id": "tamamla",
+									"t": "Eksik gramajı müşteriye tamamlat, uyar",
+									"fx": {
+										"vicdan": 1,
+										"esnaf": 1
+									},
+									"r": "Necmi poşete iki domates, bir de \"gönül\" diye maydanoz ekledi. Gülten: \"Maydanozu da tartın.\""
+								},
+								{
+									"id": "ortak",
+									"t": "Pazar başının ortak terazisini getirt, herkes tartsın",
+									"fx": {
+										"esnaf": 1,
+										"amir": 1
+									},
+									"r": "Ortak terazi gelince pazar bir anda hesap gününe döndü. Üç tezgâh daha \"buharlaşma\"dan yakınmaya başladı."
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "reward",
+					"fx": {
+						"para": 100
+					},
+					"msg": "Pazarda kilo yine bin gram. Gülten hanım sana bir poşet erik verdi; tarttın, tam yarım kilo. +100 ₺"
+				}
+			]
+		},
+		{
+			"id": "y_midye",
+			"title": "İskelede Güneşte Midye",
+			"bas": "telefon",
+			"teklif": "İskelede buzsuz tezgâhta midye satılıyormuş. Vatandaş: \"Güneşte beklemekten kendi kendine pişmişler.\"",
+			"steps": [
+				{
+					"type": "yer",
+					"ad": [
+						"İskele"
+					],
+					"sure": 40,
+					"saat": [
+						9.0,
+						23.0
+					],
+					"saat_msg": "İskele bomboş; martılar bile dinleniyor. Midyeci 09:00'dan sonra gelir.",
+					"obj": "En yakın iskeleye git: buzsuz midye tezgâhını bul",
+					"lines": [
+						{
+							"s": "Midyeci Rıza",
+							"t": "Abi bunlar sabah toplandı. Hangi sabah? Bir sabah işte. Sabahın birinde."
+						},
+						{
+							"s": "Yolcu",
+							"t": "Vapur kaçacak, bir tane alıyorum. Limonu bol olsun; limon her şeyi temizler, değil mi?"
+						},
+						{
+							"s": "Ahmet",
+							"t": "Kasada buz yok Rıza. Termometre otuz iki gösteriyor.",
+							"c": [
+								{
+									"id": "imha",
+									"t": "Tezgâhı kaldır, midyeleri imha tutanağına yaz",
+									"fx": {
+										"amir": 1,
+										"esnaf": -1
+									},
+									"r": "Martılar imha işlemine gönüllü katıldı. Tutanakta tanık olarak \"bir martı\" yazıyor."
+								},
+								{
+									"id": "buz",
+									"t": "Buzlu kasa gelene kadar satışı durdur",
+									"fx": {
+										"vicdan": 1,
+										"esnaf": 1
+									},
+									"r": "Rıza karşıdaki balıkçıdan buz istedi. Balıkçı: \"Buzun da parası var.\" Rıza: \"Zabıta istedi.\" Buz bedava geldi."
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "reward",
+					"fx": {
+						"para": 90
+					},
+					"msg": "İskelede kimse zehirlenmedi; haber değeri yok ama asıl başarı bu. +90 ₺"
+				}
+			]
+		},
+		{
+			"id": "y_ray",
+			"title": "Rayda Çorap Tezgâhı",
+			"bas": "telefon",
+			"teklif": "T1 hattında biri rayın dibine çorap tezgâhı açmış. Vatman zil çalmaktan yorulmuş.",
+			"steps": [
+				{
+					"type": "yer",
+					"ad": [
+						"T1 "
+					],
+					"sure": 30,
+					"saat": [
+						7.0,
+						23.0
+					],
+					"saat_msg": "Tramvay seferleri bitmiş, çorapçı da gitmiş. Raylar sessiz.",
+					"obj": "T1 tramvay durağına git: tezgâhı raydan uzaklaştır",
+					"lines": [
+						{
+							"s": "Vatman",
+							"t": "(Zil) Ding ding! Çoraplar sağa, tramvay sola! Kardeşim, ben buradan her gün geçiyorum, sen her gün buradasın!"
+						},
+						{
+							"s": "Çorapçı Kemal",
+							"t": "Abi en işlek yer burası. Herkes duruyor, bakıyor. Tramvay bile duruyor!"
+						},
+						{
+							"s": "Ahmet",
+							"t": "Tramvay durmuyor Kemal, frene basıyor.",
+							"c": [
+								{
+									"id": "ceza",
+									"t": "Tezgâhı raydan söktür, ceza yaz",
+									"fx": {
+										"amir": 2,
+										"esnaf": -1
+									},
+									"r": "Kemal tezgâhı katlarken üç çift daha sattı: \"Son kampanya abi, raydan iniyoruz!\""
+								},
+								{
+									"id": "tasi",
+									"t": "Durağın arkasındaki geniş kaldırıma taşı",
+									"fx": {
+										"vicdan": 1,
+										"esnaf": 1
+									},
+									"r": "Kemal yeni yerine \"Tramvay beklerken çorap değiştirin\" tabelası astı. Vatman bir çift aldı."
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "reward",
+					"fx": {
+						"para": 70
+					},
+					"msg": "T1 hattı açıldı, sefer gecikmesi 4 dakikadan 3,5 dakikaya indi. Vatman korna yerine zil çaldı: teşekkür. +70 ₺"
+				}
 			]
 		}
 	]

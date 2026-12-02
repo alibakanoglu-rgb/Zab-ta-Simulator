@@ -7,12 +7,21 @@ extends Node
 #    "GÖREV BAŞARISIZ" bandı, görev ertesi güne kadar yeniden alınamaz.
 #  * Aktif yan görev varken HUD hedef satırı ve harita/3D hedef işareti yan görevi gösterir (main.nav_target).
 #  * Durum Game.flags'te (kayda girer): yan_aktif, yan_adim, yan_t0, yan_bas, yan_bitti_<id>, yan_red_<id>.
+# v151 G1c/d: "bas": "telefon" olan görevler telefondan ihbar olarak gelir (Beyaz Hat uygulaması, ~2 oyun saatinde
+#  bir, 08-22 arası). Yeni adım türü "yer": isimle bulunan açık hava yerine git (ad: ["Çay Bahçesi"], haric: [...],
+#  ayni_yer: önceki "yer" adımının aynı noktası), varınca konuşma oynar; "saat" penceresi destekler.
+#  Beyaz Hat ayrıca mekân görevlerine ipucu verir (seçince en yakın uygun mekân haritada işaretlenir).
+#  Ek bayraklar: yan_teklif (bekleyen ihbar id), yan_teklif_okundu, yan_tel_son, yan_son_yer.
+#  KAPATMA (yalnız telefon ihbarı): TELEFON_ENABLED = false.
 # KAPATMA: ENABLED = false → menüde iş teklifi çıkmaz, HUD/hedef ana göreve döner (v149 davranışı).
 
 const ENABLED: bool = true
 const MI = preload("res://world3d/mekan_ici3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const GOTO_RADIUS: float = 130.0
+const TELEFON_ENABLED: bool = true
+const TEKLIF_ARA_DK: int = 120              # iki ihbar arası en az oyun dakikası
+const TIP_ADI: Dictionary = {"kahvehane": "kahvehane", "lokanta": "esnaf lokantası", "ocakbasi": "ocakbaşı", "borekci": "börekçi / fırın"}
 
 var main = null
 var liste: Array = []
@@ -22,6 +31,7 @@ var _bekliyor: bool = false
 var _bant: Label = null
 var _bant_alt: Label = null
 var _bant_t: float = 0.0
+var _saat_uyarildi: bool = false
 
 
 func _init() -> void:
@@ -121,7 +131,7 @@ func target_pos() -> Variant:
 		"goto":
 			if Game.by_id.has(int(s["id"])):
 				return Game.pos_of(int(s["id"]))
-		"mekan":
+		"mekan", "yer":
 			if _hedef_id < 0:
 				_hedef_bul(s)
 			if _hedef_id >= 0 and Game.by_id.has(_hedef_id):
@@ -135,11 +145,31 @@ func _hedef_bul(s: Dictionary) -> void:
 	if bool(s.get("ayni", false)):
 		_hedef_id = bas
 		return
+	if bool(s.get("ayni_yer", false)):
+		_hedef_id = int(Game.flags.get("yan_son_yer", -1))
+		return
+	if s.has("ad"):
+		var adlar: Array = s["ad"] if s["ad"] is Array else [String(s["ad"])]
+		var haric: Array = s.get("haric", [])
+		var vy: Dictionary = Game.nearest_venue(main.player.position, 1.0e12, func(x: Dictionary) -> bool: return _ad_uyar(String(x.get("n", "")), adlar, haric))
+		if not vy.is_empty():
+			_hedef_id = int(vy["id"])
+		return
 	var tip: String = String(s.get("tip", ""))
 	var baska: bool = bool(s.get("baska", false))
 	var v: Dictionary = Game.nearest_venue(main.player.position, 1.0e12, func(x: Dictionary) -> bool: return MI.tip_of(x) == tip and not (baska and int(x.get("id", -1)) == bas))
 	if not v.is_empty():
 		_hedef_id = int(v["id"])
+
+
+static func _ad_uyar(n: String, adlar: Array, haric: Array) -> bool:
+	for h in haric:
+		if n.contains(String(h)):
+			return false
+	for a in adlar:
+		if n.contains(String(a)):
+			return true
+	return false
 
 
 # ---------- kare başı (main._process, missions.update'ten sonra) ----------
@@ -150,7 +180,10 @@ func _process(delta: float) -> void:
 
 
 func update(player_pos: Vector2) -> void:
-	if not aktif_mi() or main == null:
+	if not ENABLED or main == null:
+		return
+	if not aktif_mi():
+		_teklif_kontrol()
 		return
 	if main.dialogue.active or _bekliyor:
 		return
@@ -182,10 +215,30 @@ func update(player_pos: Vector2) -> void:
 			_ilerle()
 		"mekan":
 			pass                                 # mekân menüsündeki eylemle ilerler (_eylem)
+		"yer":
+			if _hedef_id < 0:
+				_hedef_bul(s)
+			if _hedef_id < 0 or not Game.by_id.has(_hedef_id):
+				Game.toast.emit("Yan görev: gidilecek yer bu bölgede yok, görev iptal.")
+				_basarisiz("Yer bulunamadı.")
+				return
+			var d: float = player_pos.distance_to(Game.pos_of(_hedef_id))
+			if d > GOTO_RADIUS * 2.0:
+				_saat_uyarildi = false
+			elif d < GOTO_RADIUS:
+				if not _saat_uygun(s):
+					if not _saat_uyarildi:
+						_saat_uyarildi = true
+						Game.toast.emit(String(s.get("saat_msg", "Şimdi kimse yok; daha sonra gel.")))
+				else:
+					Game.flags["yan_son_yer"] = _hedef_id
+					_bekliyor = true
+					main.dialogue.play(s.get("lines", []))
 
 
 func _ilerle() -> void:
 	_girildi = false
+	_saat_uyarildi = false
 	_hedef_id = -1
 	Game.flags["yan_adim"] = int(Game.flags.get("yan_adim", 0)) + 1
 	if adim().is_empty():
@@ -282,3 +335,123 @@ func _eylem() -> void:
 		return
 	_bekliyor = true
 	main.dialogue.play(s.get("lines", []))
+
+
+# ---------- v151 G1d: telefon ihbarı (Beyaz Hat) ----------
+func _uygun_mu(g: Dictionary) -> bool:
+	var id: String = String(g.get("id", ""))
+	return not Game.flags.has("yan_bitti_" + id) and int(Game.flags.get("yan_red_" + id, -1)) != Game.day
+
+
+func _gorev_bul(id: String) -> Dictionary:
+	for g in liste:
+		if String(g.get("id", "")) == id:
+			return g
+	return {}
+
+
+func _teklif_kontrol() -> void:
+	if not TELEFON_ENABLED or Game.region != "istanbul":
+		return
+	if String(Game.flags.get("yan_teklif", "")) != "":
+		return
+	var now: int = _simdi()
+	if not Game.flags.has("yan_tel_son"):
+		Game.flags["yan_tel_son"] = now - 60   # ilk ihbar oyunun ~1. saatinde
+		return
+	if now - int(Game.flags["yan_tel_son"]) < TEKLIF_ARA_DK:
+		return
+	Game.flags["yan_tel_son"] = now
+	var h: float = Game.hour()
+	if h < 8.0 or h >= 22.0:
+		return
+	for g in liste:
+		if String(g.get("bas", "")) == "telefon" and _uygun_mu(g):
+			Game.flags["yan_teklif"] = String(g["id"])
+			Game.flags["yan_teklif_okundu"] = false
+			Sfx.play("bildirim", -4.0)
+			Game.toast.emit("📱 Beyaz Hat: yeni ihbar — %s. Telefonu aç (P), Beyaz Hat uygulaması." % String(g.get("title", "")))
+			return
+
+
+func yeni_teklif() -> bool:
+	return ENABLED and TELEFON_ENABLED and String(Game.flags.get("yan_teklif", "")) != "" and not bool(Game.flags.get("yan_teklif_okundu", false))
+
+
+func teklif_goruldu() -> void:
+	if String(Game.flags.get("yan_teklif", "")) != "":
+		Game.flags["yan_teklif_okundu"] = true
+
+
+# Telefon ekranı: üst bilgi metni
+func telefon_ust() -> String:
+	if not ENABLED:
+		return "Beyaz Hat şu an bakımda. Hat meşgul müziği: Vivaldi, Dört Mevsim, sadece kış."
+	if aktif_mi():
+		return "Süren iş: %s\n%s" % [String(gorev().get("title", "")), objective_text()]
+	var tid: String = String(Game.flags.get("yan_teklif", ""))
+	if tid != "":
+		var g: Dictionary = _gorev_bul(tid)
+		return "YENİ İHBAR: %s\n%s" % [String(g.get("title", "")), String(g.get("teklif", ""))]
+	return "Şu an bekleyen ihbar yok. Vatandaş çay içiyor; birazdan biri bir şey görür, merak etme."
+
+
+# Telefon ekranı: [tuş (1-9), başlık, alt yazı]
+func telefon_satirlar() -> Array:
+	var r: Array = []
+	if not ENABLED:
+		return r
+	if aktif_mi():
+		r.append([9, "İşi bırak", "Görev başarısız sayılır; yarın yeniden alınabilir"])
+		return r
+	if String(Game.flags.get("yan_teklif", "")) != "":
+		r.append([1, "Kabul et", "Hedef haritada ve HUD'da görünür"])
+		r.append([2, "Reddet", "\"Başka ekip baksın\" (bugünlük)"])
+	var k: int = 3
+	for g in liste:
+		var bas: String = String(g.get("bas", ""))
+		if not TIP_ADI.has(bas) or not _uygun_mu(g) or k > 7:
+			continue
+		r.append([k, "İpucu: %s" % String(g.get("title", "")), "En yakın %s haritada işaretlensin, içeride E" % String(TIP_ADI[bas])])
+		k += 1
+	return r
+
+
+# Telefonda tuşa basıldı (n: 1..9). Dönen metin telefonda mesaj olarak görünür.
+func telefon_tus(n: int, ph) -> String:
+	if not ENABLED:
+		return ""
+	if aktif_mi():
+		if n == 9:
+			_basarisiz("İşi bıraktın.")
+			return "İş bırakıldı. Beyaz Hat: \"Not aldık. Not defterimiz kalın.\""
+		return ""
+	var tid: String = String(Game.flags.get("yan_teklif", ""))
+	if tid != "" and n == 1:
+		var g: Dictionary = _gorev_bul(tid)
+		Game.flags["yan_teklif"] = ""
+		if g.is_empty():
+			return ""
+		_baslat(tid, -1, "")
+		return "Kabul edildi: %s. Hedef haritada." % String(g.get("title", ""))
+	if tid != "" and n == 2:
+		Game.flags["yan_red_" + tid] = Game.day
+		Game.flags["yan_teklif"] = ""
+		return "Reddedildi. Beyaz Hat: \"Tamam, Murat'a verelim. Murat izinde. Neyse.\""
+	for row in telefon_satirlar():
+		if int(row[0]) != n or n < 3:
+			continue
+		var idx: int = 3
+		for g in liste:
+			var bas: String = String(g.get("bas", ""))
+			if not TIP_ADI.has(bas) or not _uygun_mu(g):
+				continue
+			if idx == n:
+				var v: Dictionary = Game.nearest_venue(main.player.position, 1.0e12, func(x: Dictionary) -> bool: return MI.tip_of(x) == bas)
+				if v.is_empty():
+					return "Bu bölgede uygun %s yok." % String(TIP_ADI[bas])
+				ph.waypoint = Game.venue_pos(v)
+				ph.waypoint_name = String(v.get("n", ""))
+				return "İşaretlendi: %s. İçeri gir, tezgâhta E → \"► İş\"." % ph.waypoint_name
+			idx += 1
+	return ""

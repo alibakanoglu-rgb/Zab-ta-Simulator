@@ -13,6 +13,8 @@ var abisor_answer: String = ""
 var shop_msg: String = ""
 const MapApp = preload("res://ui/phone_map_app.gd")
 const SA = preload("res://world/scooter_agi.gd")   # v119 Ö5e Martaş uygulaması (SA.ENABLED)
+const YG = preload("res://systems/yan_gorev.gd")    # v151 G1d Beyaz Hat (YG.ENABLED)
+var yan = null                       # v151: main bağlar (systems/yan_gorev.gd örneği)
 var apps: Array = []                 # APPS + (varsa) Harita
 var player_pos: Vector2 = Vector2.ZERO   # main her kare yazar
 var waypoint = null                  # Harita'da işaretlenen hedef (Vector2) ya da null
@@ -61,6 +63,8 @@ func _init() -> void:   # düğümler oluşturulur oluşturulmaz hazır (sahneye
 	apps.append(["bitaksim", "BiTaksim", "Bi", Color(0.98, 0.78, 0.1)])   # v86 U5c
 	if SA.ENABLED:
 		apps.append(["martas", "Martaş", "Ma", Color(0.15, 0.68, 0.38)])   # v119 Ö5e scooter bul + rezerve et
+	if YG.ENABLED:
+		apps.insert(0, ["isler", "Beyaz Hat", "İ", Color(0.85, 0.22, 0.2)])   # v151 G1d: ihbar → yan görev
 	_frame = PanelContainer.new()
 	var fsb: StyleBoxFlat = S.box(Color(0.03, 0.03, 0.04), 46, 12, Color(0.25, 0.26, 0.3), 3)
 	fsb.shadow_size = 18
@@ -157,6 +161,8 @@ func unread_count() -> int:
 	for k in data.get("chats", {}):
 		if _is_unread(String(k)):
 			n += 1
+	if yan != null and yan.yeni_teklif():
+		n += 1
 	return n
 
 
@@ -198,6 +204,9 @@ func handle_key(k: int) -> void:
 					shop_msg = ""
 		"martas":
 			_martas_key(k, n)
+		"isler":
+			if yan != null and n >= 0 and n < 9:
+				shop_msg = yan.telefon_tus(n + 1, self)
 		"bitaksim":
 			_bitaksim_key(n)
 			if screen == "__kapat":
@@ -361,6 +370,8 @@ func _render() -> void:
 			_render_home()
 		"martas":
 			_render_martas()
+		"isler":
+			_render_isler()
 		"bitaksim":
 			_render_bitaksim()
 		"harita":
@@ -531,6 +542,19 @@ func _render_bitaksim() -> void:
 	_row(2, "Hedef seç", "Harita'yı açar (yakındaki yerler)", "")
 	_row(3, "Şoföre yaz", "\"Neredesiniz?\"", "")
 	_row(4, "İptal nasıl olur?", "Merak edenler için", "")
+
+
+func _render_isler() -> void:
+	_set_header("Beyaz Hat — Zabıta İhbar", _app("isler")[3])
+	if yan == null:
+		return
+	yan.teklif_goruldu()
+	var v: VBoxContainer = _card(Color(0.32, 0.1, 0.1))
+	v.add_child(S.wrap(S.label(yan.telefon_ust(), 14, Color(1.0, 0.86, 0.8), "SemiBold"), 300))
+	if shop_msg != "":
+		_content.add_child(S.wrap(S.label(shop_msg, 13, S.ACCENT, "SemiBold"), 300))
+	for r in yan.telefon_satirlar():
+		_row(int(r[0]), String(r[1]), String(r[2]), "")
 
 
 func _render_home() -> void:

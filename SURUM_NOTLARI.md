@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v151 — 02.12.2026 (test bekliyor)
+- **Telefonda yeni uygulama: Beyaz Hat (ilk sayfada ilk ikon).** Oyunda yaklaşık iki saatte bir (08:00-22:00 arası) "📱 Beyaz Hat: yeni ihbar" bildirimi gelir. Telefonu aç (P) → Beyaz Hat → **1 Kabul et** / **2 Reddet**. Kabul edince YAN GÖREV bandı çıkar, hedef haritada ve HUD'da görünür. Süren işi buradan **9** ile bırakabilirsin.
+- **Beş yeni sokak görevi (mekân dışı, açık havada):** *Kaldırımda Çay Bahçesi* (masalar kaldırımı kapatmış; 45 dk), *Kedi Maması Krizi* (akşamüstü parkta yönetici ile kedici teyzeyi barıştır, fırından eski tepsi al, parka dönüp mama noktası kur), *Terazi Hilesi* (pazar 08-18 arası, terazisi "umut" tartan pazarcı), *İskelede Güneşte Midye* (buzsuz midye tezgâhı; 40 dk), *Rayda Çorap Tezgâhı* (T1 durağında raya tezgâh açan çorapçı; 30 dk). Her birinde seçimli cevaplar Amir/Esnaf/Vicdan'ı etkiler.
+- **Mekân görevlerine ipucu:** Beyaz Hat'ta henüz yapılmamış mekân görevleri "İpucu: ..." olarak listelenir; seçince en yakın uygun kahvehane/lokanta/ocakbaşı/fırın haritada işaretlenir.
+- Yer saatte kapalıysa (pazar akşam, park öğlen) yanına gidince ne zaman gelmen gerektiğini söyler; görev beklemeye devam eder.
+- **Test:** yeni oyun aç, ~1 oyun saati dolaş (ya da uyuyup sabah 08:00'den sonra) → bildirim gelince P → Beyaz Hat → 1. Hedefe git, konuşmayı bitir, ödül bandını gör. Telefon simge sayacı da bekleyen ihbarı sayar.
+- **Kapatma:** yalnız telefon ihbarı için `systems/yan_gorev.gd` → `TELEFON_ENABLED = false`; tüm yan görevler için `ENABLED = false` (Beyaz Hat ikonu da kalkar). Riskler: düşük-orta — telefon ana ekranında uygulamalar bir sıra kaydı (Başarımlar ikinci sayfaya geçti, 0 ile sayfa çevrilir); "yer" hedefi bölgedeki en yakın isim eşleşmesiyle bulunur, çok uzak düşebilir.
+
 ## v150 — 02.12.2026 (test bekliyor)
 - **Yan görevler mekânlardan geliyor (GTA 4 usulü):** kahvehane, börekçi, ocakbaşı ve lokantada tezgâhta (ya da masada otururken) E menüsünün en üstünde "► İş: ..." çıkar. Seçince ekranın ortasında **YAN GÖREV** bandı belirir, ara sahne konuşması başlar (seçimli cevaplar Amir/Esnaf/Vicdan'ı etkiler).
 - **Dört yan görev:** *Kahvehanede Muhbir* (Hüsnü amcanın ihbarıyla Kapalıçarşı'daki "Rolaks" saatçiye 35 dk içinde yetiş, sonra kahvehaneye dönüp haber ver), *Hijyen Baskını* (fırıncının ihbarı: 30 dk içinde en yakın lokantaya gir, mutfağa habersiz baskın), *Gramaj Operasyonu* (ocakbaşı ustası şikâyetçi: sabah 05:30-10:00 arası bir fırında simit tart), *Duman Şikâyeti* (lokantadaki Nermin teyze: akşam 19:00'dan sonra ocakbaşının davlumbazını denetle).
