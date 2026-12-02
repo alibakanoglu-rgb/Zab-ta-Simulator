@@ -351,6 +351,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if mb != null and mb.pressed:
 		if mb.button_index == MOUSE_BUTTON_RIGHT and MOUSE_BUTTONS and w3d.odak != null and w3d.odak.press():
 			return                             # v122 Ö7: basılı tutulursa omuz üstü odak (world3d/odak3d.gd)
+		if w3d.hayalet != null and w3d.hayalet.on:
+			if mb.button_index == MOUSE_BUTTON_WHEEL_UP or mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				w3d.hayalet.wheel(mb.button_index == MOUSE_BUTTON_WHEEL_UP)   # v168: hayalette tekerlek = hız
+			return
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
 			w3d.zoom(-0.8)
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -420,7 +424,24 @@ func _on_key(k: int) -> void:
 			map_pins.level = k - KEY_0
 			map_pins.queue_redraw()
 		return
+	if w3d != null and w3d.hayalet != null and w3d.hayalet.on:
+		# v168 P6: hayalet modunda yalnız F7 (çık), T (buraya in), Esc (duraklat) ve F3 (FPS) çalışır
+		if k == KEY_F7:
+			_on_toast(w3d.hayalet.toggle())
+		elif k == KEY_T:
+			_on_toast(w3d.hayalet.land())
+		elif k == KEY_ESCAPE or k == KEY_F3:
+			pass
+		else:
+			return
+		if k != KEY_ESCAPE and k != KEY_F3:
+			return
 	match k:
+		KEY_F7:
+			if w3d != null and w3d.hayalet != null:
+				var ht: String = w3d.hayalet.toggle()   # v168 P6 hayalet / gezgin modu
+				if ht != "":
+					_on_toast(ht)
 		KEY_ESCAPE:
 			title.open_pause()
 		KEY_M, KEY_TAB:
@@ -1069,7 +1090,9 @@ func _physics_process(delta: float) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var busy: bool = title.active or map_open or dialogue.active or phone.active or pazar.active or menu.active or stall.active
 	if not busy:
-		if vapur.riding:
+		if w3d != null and w3d.hayalet != null and w3d.hayalet.on:
+			last_move = Vector2.ZERO               # v168: hayalet modunda oyuncu yerinde bekler
+		elif vapur.riding:
 			vapur.deck_move(delta)                 # v66 U3b: güvertede yürünür; v68 araba vapurunda araç güvertede durur
 		elif car.driving:
 			_drive(delta)

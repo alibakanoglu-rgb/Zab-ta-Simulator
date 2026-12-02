@@ -225,6 +225,9 @@ func setup(m) -> void:
 	bakis = preload("res://world3d/bakis3d.gd").new()   # v105 Ö0 1. kişi / sinematik bakış (ENABLED; C tuşu)
 	add_child(bakis)
 	bakis.setup(self)
+	hayalet = preload("res://world3d/hayalet3d.gd").new()   # v168 P6 hayalet / gezgin modu (ENABLED; F7)
+	add_child(hayalet)
+	hayalet.setup(self)
 	odak = preload("res://world3d/odak3d.gd").new()   # v122 Ö7 sağ tık basılı: omuz üstü odak + hedef vurgusu (ENABLED)
 	add_child(odak)
 	odak.setup(self)
@@ -595,6 +598,8 @@ func _process(delta: float) -> void:
 	_clock += delta
 	var ppx: Vector2 = main.player.position
 	city.focus_px = ppx
+	if hayalet != null and hayalet.on:
+		city.focus_px = hayalet.focus_px()       # v168: şehir parçaları hayalet kameranın çevresinde yüklenir
 	if Game.hero_sprite != _hero:
 		_build_player()
 	_update_daylight()
@@ -702,6 +707,9 @@ func _update_camera(delta: float) -> void:
 	if driving:
 		spd_k = clampf(float(main.car.speed) / 240.0, 0.0, 1.0)
 	cam.fov = lerpf(cam.fov, 70.0 + 12.0 * spd_k, clampf(delta * 3.0, 0.0, 1.0))
+	if hayalet != null and hayalet.on:
+		hayalet.camera(cam, delta)             # v168 P6: serbest uçuş (F7)
+		return
 	if mekan != null and mekan.get("sahne") != null and mekan.sahne.cam_on(mekan):
 		mekan.sahne.camera(mekan, cam, delta)  # v161 G3: mekân içi konuşmada omuz üstü kamera
 		return
@@ -797,6 +805,7 @@ var metrobus_ici = null               # v106 metrobüs içi (otobus_ici ile ayn�
 var otobus_ici = null                 # v95 otobüs içi (dolmus_ici ile aynı kancalar)
 var gorev_kisi = null                 # v160 G2: görev kişileri + sahne kamerası (world3d/gorev_kisi3d.gd)
 var odak = null                       # v122 Ö7 odak/nişan bakışı (world3d/odak3d.gd)
+var hayalet = null                    # v168 P6 serbest uçuş kamerası (F7)
 var bakis = null                      # v105 bakış açısı: 3. kişi / 1. kişi / sinematik (C)
 var dolmus_ici = null                 # v94 dolmuş içi (içeriden kamerada gövdeyi gizler, kamerayı koltuğa koyar)
 var vapur_salon = null                # v71 vapur salonu (içerideyken gövdeyi gizler, kamerayı içeride tutar)
