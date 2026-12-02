@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v128 — 02.12.2026 (test bekliyor)
+- **İlk gerçek karakter modelleri (F1):** sokakta yaklaştığın (≈35 m) dilenci amca, dilenci teyze, mendil satan kadın, çiçekçi kadın, su satan ve mendil satan çocuklar artık kutu gövde değil; başörtüsü, palto, bere, kasket, bıyık, sakal, kulak, burun olan **iskeletli modeller** (konsept çizimlerin renkleriyle).
+- **Canlı duruyorlar:** nefes alıyor, başını çevirip etrafa bakıyor; mendilci kadın paketleri öne uzatıp ara ara el sallıyor, su satan çocuk kasayı iki eliyle tutuyor, yerde oturan dilenci bacakları önde, kupasını arada sana uzatıyor; yürürken adım atıp kol sallıyorlar.
+- Uzaktakiler eskisi gibi hafif kutu gövdeyle çizilir (FPS korunur; aynı anda en fazla 10 model).
+- Fabrikada 13 model hazır (`art/models/karakterler/`): yukarıdakilere ek olarak simitçi (başında tabla), teyze (poşetli), öğrenci, taksici (tespihli), turist (fotoğraf makineli), bakkal, yedek zabıta. Henüz yalnız sokak satıcıları kullanıyor; diğerleri sıradaki işlerde yerine takılacak.
+- **İlk açılışta** Godot editörü yeni .glb dosyalarını içe aktarır (birkaç saniye). Model görünmezse oyun eski kutu gövdeyle devam eder.
+- **Kapatma:** `world3d/karakter3d.gd` → `const ENABLED: bool = true` satırını `false` yap. Riskler: orta — kol/bacak dönüş yönleri kodda kafadan hesaplandı; kol ters dönüyorsa ya da oturan dilenci yere gömülüyorsa ekran görüntüsü at, tek sayı değişir.
+
 ## v127 — 02.12.2026 (test bekliyor)
 - **Anlamsız zebralar silindi (F2):** kavşakların ortasına rastgele boyanmış, hiçbir kaldırıma çıkmayan eski yaya geçidi çizgileri kalktı. Gerçek yaya geçitleri (ışıklı, kaldırımdan kaldırıma, v14'ten beri) aynen duruyor.
 - Kavşaklar daha temiz görünür; asfalt üstünde artık yalnız anlamı olan çizgiler var.

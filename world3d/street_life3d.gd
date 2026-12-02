@@ -9,6 +9,11 @@ const PX_PER_M: float = 8.0
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const CULL_M: float = 150.0
 const CHILD_SCALE: float = 0.72
+const KR = preload("res://world3d/karakter3d.gd")      # v128 F1: yakında iskeletli karakter modeli
+const MODEL_M: float = 35.0                            # bu kadar yakındakiler modelle çizilir
+const MODEL_MAX: int = 10
+const MODELLER: Dictionary = {"dilenci": "dilenci_amca", "dilenci_teyze": "dilenci_teyze", "mendil_kadin": "mendil_kadin",
+	"cicek_kadin": "cicek_kadin", "cocuk_su": "cocuk_su", "cocuk_mendil": "cocuk_mendil"}
 
 var main
 var _rev: int = -1
@@ -16,6 +21,9 @@ var stand_mm: MultiMeshInstance3D
 var sit_mm: MultiMeshInstance3D
 var _roots: Array = []          # kişi başına eşya düğümü
 var _mats: Dictionary = {}
+var _extras: Array = []         # v128: kişi başına gövdeye ait eşya (başörtüsü, etek, el eşyası) — model varken gizli
+var _models: Dictionary = {}    # v128: kişi sırası → karakter3d durumu
+var _clock: float = 0.0
 
 
 func setup(m) -> void:
@@ -109,6 +117,10 @@ func _rebuild(people: Array) -> void:
 	for r in _roots:
 		(r as Node3D).queue_free()
 	_roots.clear()
+	_extras.clear()
+	for mk in _models:
+		((_models[mk] as Dictionary)["n"] as Node3D).queue_free()
+	_models.clear()
 	var n: int = people.size()
 	stand_mm.multimesh.instance_count = n
 	sit_mm.multimesh.instance_count = n
@@ -119,36 +131,39 @@ func _rebuild(people: Array) -> void:
 		var root: Node3D = Node3D.new()
 		add_child(root)
 		_roots.append(root)
+		var extra: Node3D = Node3D.new()
+		root.add_child(extra)
+		_extras.append(extra)
 		var sit: bool = bool(k.get("sit", false))
 		var head_y: float = 0.98 if sit else 1.61
 		var head_z: float = 0.03 if sit else 0.0
 		if bool(k.get("woman", false)):
 			var sc: Color = SCARVES[look % SCARVES.size()]
-			_box(root, Vector3(0.0, head_y + 0.07, head_z + 0.03), Vector3(0.26, 0.3, 0.24), sc)        # başörtüsü
-			_box(root, Vector3(0.0, head_y - 0.19, head_z + 0.05), Vector3(0.34, 0.1, 0.28), sc)        # omuz örtüsü
+			_box(extra, Vector3(0.0, head_y + 0.07, head_z + 0.03), Vector3(0.26, 0.3, 0.24), sc)        # başörtüsü
+			_box(extra, Vector3(0.0, head_y - 0.19, head_z + 0.05), Vector3(0.34, 0.1, 0.28), sc)        # omuz örtüsü
 			if not sit:
-				_box(root, Vector3(0.0, 0.5, 0.0), Vector3(0.46, 0.8, 0.3), Color(0.22, 0.2, 0.25))   # uzun etek
+				_box(extra, Vector3(0.0, 0.5, 0.0), Vector3(0.46, 0.8, 0.3), Color(0.22, 0.2, 0.25))   # uzun etek
 		match String(k.get("item", "")):
 			"mendil":
-				_box(root, Vector3(0.0, 1.0, -0.24), Vector3(0.32, 0.12, 0.18), Color(0.8, 0.75, 0.65))
+				_box(extra, Vector3(0.0, 1.0, -0.24), Vector3(0.32, 0.12, 0.18), Color(0.8, 0.75, 0.65))
 				for j in 3:
-					_box(root, Vector3(-0.1 + 0.1 * j, 1.08, -0.24), Vector3(0.08, 0.04, 0.12),
+					_box(extra, Vector3(-0.1 + 0.1 * j, 1.08, -0.24), Vector3(0.08, 0.04, 0.12),
 						Color(0.95, 0.95, 0.97) if j % 2 == 0 else Color(0.35, 0.6, 0.9))
 			"su":
-				_box(root, Vector3(0.0, 0.97, -0.25), Vector3(0.34, 0.1, 0.22), Color(0.8, 0.2, 0.15))
+				_box(extra, Vector3(0.0, 0.97, -0.25), Vector3(0.34, 0.1, 0.22), Color(0.8, 0.2, 0.15))
 				for j in 6:
-					_cyl(root, Vector3(-0.11 + 0.11 * float(j % 3), 1.1, -0.3 + 0.1 * float(j / 3)), 0.035, 0.2,
+					_cyl(extra, Vector3(-0.11 + 0.11 * float(j % 3), 1.1, -0.3 + 0.1 * float(j / 3)), 0.035, 0.2,
 						Color(0.6, 0.85, 1.0, 0.75))
 			"cicek":
-				_cyl(root, Vector3(0.3, 0.86, -0.1), 0.1, 0.22, Color(0.45, 0.47, 0.5))
+				_cyl(extra, Vector3(0.3, 0.86, -0.1), 0.1, 0.22, Color(0.45, 0.47, 0.5))
 				for j in 5:
 					var a: float = float(j) * TAU / 5.0
-					_box(root, Vector3(0.3 + cos(a) * 0.05, 1.08, -0.1 + sin(a) * 0.05), Vector3(0.015, 0.22, 0.015), Color(0.2, 0.5, 0.2))
-					_box(root, Vector3(0.3 + cos(a) * 0.06, 1.21, -0.1 + sin(a) * 0.06), Vector3(0.08, 0.07, 0.08), FLOWERS[(look + j) % FLOWERS.size()])
+					_box(extra, Vector3(0.3 + cos(a) * 0.05, 1.08, -0.1 + sin(a) * 0.05), Vector3(0.015, 0.22, 0.015), Color(0.2, 0.5, 0.2))
+					_box(extra, Vector3(0.3 + cos(a) * 0.06, 1.21, -0.1 + sin(a) * 0.06), Vector3(0.08, 0.07, 0.08), FLOWERS[(look + j) % FLOWERS.size()])
 			"kupa":
-				_box(root, Vector3(0.0, 0.01, -0.3), Vector3(0.7, 0.02, 0.9), Color(0.6, 0.45, 0.28))    # karton
-				_cyl(root, Vector3(0.0, 0.07, -0.88), 0.05, 0.11, Color(0.92, 0.9, 0.85))             # kâğıt bardak
-				_box(root, Vector3(0.0, 0.2, -0.34), Vector3(0.48, 0.1, 0.6), Color(0.45, 0.3, 0.25))     # dizdeki battaniye
+				_box(root, Vector3(0.0, 0.01, -0.3), Vector3(0.7, 0.02, 0.9), Color(0.6, 0.45, 0.28))    # karton (model varken de kalır)
+				_cyl(extra, Vector3(0.0, 0.07, -0.88), 0.05, 0.11, Color(0.92, 0.9, 0.85))             # kâğıt bardak
+				_box(extra, Vector3(0.0, 0.2, -0.34), Vector3(0.48, 0.1, 0.6), Color(0.45, 0.3, 0.25))     # dizdeki battaniye
 		# gömlek / pantolon / ten-saç: yaşlıya gri saç, sade renkler
 		var shirt: int = [7, 4, 8, 1, 5][look % 5]
 		var pants: int = (look / 5) % 6
@@ -165,9 +180,10 @@ func _hidden() -> Transform3D:
 	return Transform3D(Basis.from_scale(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -50.0, 0.0))
 
 
-func _process(_d: float) -> void:
+func _process(delta: float) -> void:
 	if main == null or not SL.ENABLED:
 		return
+	_clock += delta
 	var sl = main.street
 	if sl == null:
 		return
@@ -190,6 +206,7 @@ func _process(_d: float) -> void:
 		if not sl.is_active(i) or w.distance_to(me) > CULL_M:
 			mm_on.set_instance_transform(i, _hidden())
 			root.visible = false
+			_drop_model(i)
 			continue
 		var face: Vector2 = s["face"]
 		var v: Vector2 = s["v"]
@@ -198,9 +215,48 @@ func _process(_d: float) -> void:
 		var b: Basis = Basis(Vector3.UP, atan2(-face.x, -face.y)).scaled(Vector3(sc, sc, sc))
 		w.y = TR.at(w.x, w.z)                                  # v56: yokuşta zemine otur
 		var t: Transform3D = Transform3D(b, w)
+		var md: Dictionary = _model_for(i, String(s["kind"]), w.distance_to(me))
+		if not md.is_empty():
+			# v128: yakında iskeletli model; kutu gövde ve gövde eşyası gizli, karton kalır
+			mm_on.set_instance_transform(i, _hidden())
+			var mn: Node3D = md["n"]
+			mn.transform = Transform3D(Basis(Vector3.UP, atan2(-face.x, -face.y)), w)
+			var kip: String = "otur" if sit else ("yuru" if walking else ("kasa" if String(k.get("item", "")) == "su" else ("dur" if String(k.get("item", "")) == "cicek" else "sat")))
+			KR.poz(md, kip, _clock, float(int(s["look"]) % 97) * 0.37)
+			(_extras[i] as Node3D).visible = false
+			root.transform = t
+			root.visible = true
+			continue
+		(_extras[i] as Node3D).visible = true
 		mm_on.set_instance_transform(i, t)
 		var cd: Color = mm_on.get_instance_custom_data(i)
 		cd.a = fmod(cd.a, 0.5) + (0.5 if walking else 0.0)
 		mm_on.set_instance_custom_data(i, cd)
 		root.transform = t
 		root.visible = true
+
+
+# v128 F1: kişi i için model (yakında, sınır içinde) ya da {}. Uzaklaşınca serbest bırakılır.
+func _model_for(i: int, kind: String, dist: float) -> Dictionary:
+	if not KR.ENABLED or not MODELLER.has(kind):
+		return {}
+	if _models.has(i):
+		if dist > MODEL_M + 8.0:
+			_drop_model(i)
+			return {}
+		return _models[i]
+	if dist > MODEL_M or _models.size() >= MODEL_MAX:
+		return {}
+	var n: Node3D = KR.yukle(String(MODELLER[kind]))
+	if n == null:
+		return {}
+	add_child(n)
+	var d: Dictionary = KR.hazirla(n)
+	_models[i] = d
+	return d
+
+
+func _drop_model(i: int) -> void:
+	if _models.has(i):
+		((_models[i] as Dictionary)["n"] as Node3D).queue_free()
+		_models.erase(i)

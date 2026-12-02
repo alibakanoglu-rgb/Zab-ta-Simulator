@@ -1,0 +1,192 @@
+extends RefCounted
+# v128 F1: Karakter fabrikası modelleri (tools/karakter_fabrikasi.py → art/models/karakterler/<ad>.glb) için yükleyici ve
+# koddan iskelet animasyonu. Animasyon dosyası yok: kemikler her kare Skeleton3D.set_bone_pose_rotation ile döner.
+# Kemik eksenleri (fabrika kuralı): X'te + dönüş uzvu öne (−Z) salar; Z'de + dönüş sağ kolu (+X) dışa açar.
+# Kipler: "dur" (nefes, baş çevirme), "yuru" (adım, kol salınımı), "sat" (eli öne uzatıp mal gösterir, ara ara
+# el sallar), "kasa" (iki kol önde kasa tutar), "otur" (yere oturmuş, bacaklar önde, kupayı uzatır), "cay" (çay içer).
+# Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci). Uzakta eski MultiMesh gövde kalır.
+# KAPATMA: ENABLED = false → hiçbir model yüklenmez, sokak hayatı eskisi gibi kutu gövdeyle çizilir.
+
+const ENABLED: bool = true
+const KLASOR: String = "res://art/models/karakterler/"
+const KEMIKLER: Array = ["hips", "spine", "chest", "neck", "head", "upperarm_L", "forearm_L", "hand_L",
+	"upperarm_R", "forearm_R", "hand_R", "thigh_L", "shin_L", "foot_L", "thigh_R", "shin_R", "foot_R"]
+
+static var _cache: Dictionary = {}
+static var _mat: StandardMaterial3D = null
+
+
+# Modeli yükle ve örnekle; yoksa null. Godot editörü .glb'yi içe aktardıysa PackedScene, değilse çalışma anında
+# GLTFDocument ile okunur (ilk açılışta içe aktarma bitmemiş olabilir).
+static func yukle(ad: String) -> Node3D:
+	if not ENABLED:
+		return null
+	var yol: String = KLASOR + ad + ".glb"
+	var ps = null
+	if _cache.has(ad):
+		ps = _cache[ad]
+	else:
+		if ResourceLoader.exists(yol):
+			ps = load(yol)
+		_cache[ad] = ps
+	var n: Node3D = null
+	if ps is PackedScene:
+		n = (ps as PackedScene).instantiate() as Node3D
+	elif FileAccess.file_exists(yol):
+		var key: String = ad + "#gltf"
+		if not _cache.has(key):
+			var doc0: GLTFDocument = GLTFDocument.new()
+			var gs0: GLTFState = GLTFState.new()
+			_cache[key] = [doc0, gs0] if doc0.append_from_file(yol, gs0) == OK else []
+		var pair: Array = _cache[key]
+		if not pair.is_empty():
+			n = (pair[0] as GLTFDocument).generate_scene(pair[1] as GLTFState) as Node3D
+	if n == null:
+		return null
+	_boya(n)
+	return n
+
+
+static func _boya(n: Node) -> void:
+	if _mat == null:
+		_mat = StandardMaterial3D.new()
+		_mat.vertex_color_use_as_albedo = true
+		_mat.roughness = 0.9
+	if n is MeshInstance3D:
+		var mi: MeshInstance3D = n as MeshInstance3D
+		mi.material_override = _mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.visibility_range_end = 60.0
+	for c in n.get_children():
+		_boya(c)
+
+
+static func _iskelet(n: Node) -> Skeleton3D:
+	if n is Skeleton3D:
+		return n as Skeleton3D
+	for c in n.get_children():
+		var s: Skeleton3D = _iskelet(c)
+		if s != null:
+			return s
+	return null
+
+
+# Örnek durumunu kur: {"n", "sk", "b" (ad → kemik), "hips0"}.
+static func hazirla(n: Node3D) -> Dictionary:
+	var d: Dictionary = {"n": n, "sk": null, "b": {}, "hips0": Vector3.ZERO}
+	if n == null:
+		return d
+	var sk: Skeleton3D = _iskelet(n)
+	if sk == null:
+		return d
+	d["sk"] = sk
+	var b: Dictionary = {}
+	for nm in KEMIKLER:
+		b[nm] = sk.find_bone(String(nm))
+	d["b"] = b
+	var hi: int = int(b["hips"])
+	if hi >= 0:
+		d["hips0"] = sk.get_bone_rest(hi).origin
+	return d
+
+
+static func _r(d: Dictionary, nm: String, x: float, z: float = 0.0, y: float = 0.0) -> void:
+	var i: int = int((d["b"] as Dictionary).get(nm, -1))
+	if i < 0:
+		return
+	var q: Quaternion = Quaternion(Vector3.UP, y) * Quaternion(Vector3.RIGHT, x) * Quaternion(Vector3.BACK, z)
+	(d["sk"] as Skeleton3D).set_bone_pose_rotation(i, q)
+
+
+static func _hips(d: Dictionary, off: Vector3) -> void:
+	var i: int = int((d["b"] as Dictionary).get("hips", -1))
+	if i < 0:
+		return
+	(d["sk"] as Skeleton3D).set_bone_pose_position(i, Vector3(d["hips0"]) + off)
+
+
+static func _dalga(t: float, per: float, sd: float) -> float:
+	# 0..1 arası yumuşak "ara ara" darbesi (per sn'de bir, ~1.6 sn sürer)
+	var ph: float = fposmod(t + sd * 7.3, per)
+	return smoothstep(0.0, 0.4, ph) * (1.0 - smoothstep(1.2, 1.6, ph))
+
+
+# Her kare: kip + zaman (sn) + tohum (kişiye özgü faz).
+static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
+	if d.get("sk") == null:
+		return
+	var nefes: float = sin(t * 1.7 + sd) * 0.025
+	var bak: float = sin(t * 0.31 + sd * 3.0) * 0.35
+	# varsayılan: dik duruş
+	var th_l: float = 0.0
+	var th_r: float = 0.0
+	var sh_l: float = 0.0
+	var sh_r: float = 0.0
+	var ua_l: Vector2 = Vector2(0.0, -0.07)          # (x öne, z dışa)
+	var ua_r: Vector2 = Vector2(0.0, 0.07)
+	var fa_l: float = 0.05
+	var fa_r: float = 0.05
+	var spine: float = 0.0
+	var hips_off: Vector3 = Vector3.ZERO
+	var head_x: float = 0.0
+	match kip:
+		"yuru":
+			var ph: float = t * 6.0 + sd
+			var s: float = sin(ph)
+			th_l = s * 0.45
+			th_r = -s * 0.45
+			sh_l = -maxf(0.0, cos(ph)) * 0.7
+			sh_r = -maxf(0.0, -cos(ph)) * 0.7
+			ua_l.x = -s * 0.35
+			ua_r.x = s * 0.35
+			fa_l = 0.25
+			fa_r = 0.25
+			hips_off.y = absf(cos(ph)) * 0.03 - 0.02
+			bak *= 0.3
+		"sat":
+			ua_l = Vector2(0.45, -0.12)
+			fa_l = 1.05 + sin(t * 0.9 + sd) * 0.08
+			var el: float = _dalga(t, 9.0, sd)
+			ua_r = Vector2(0.1 + 2.3 * el, 0.07 + 0.35 * el)
+			fa_r = 0.1 + 0.6 * el * (0.5 + 0.5 * sin(t * 9.0))
+			spine = 0.04
+		"kasa":
+			ua_l = Vector2(0.4, 0.08)
+			ua_r = Vector2(0.4, -0.08)
+			fa_l = 1.15
+			fa_r = 1.15
+			spine = -0.04
+		"cay":
+			var c: float = _dalga(t, 6.0, sd)
+			ua_r = Vector2(0.35 + 0.5 * c, 0.1)
+			fa_r = 1.3 + 0.9 * c
+			head_x = -0.12 * c
+		"otur":
+			hips_off = Vector3(0.0, -(Vector3(d["hips0"]).y - 0.15), 0.0)
+			th_l = 1.5
+			th_r = 1.45
+			sh_l = 0.0
+			sh_r = -0.08
+			spine = 0.22
+			ua_l = Vector2(0.55, -0.1)
+			fa_l = 0.85
+			var k: float = _dalga(t, 7.0, sd)
+			ua_r = Vector2(0.45 + 0.55 * k, 0.12)
+			fa_r = 0.8 - 0.4 * k
+			head_x = 0.12 - 0.1 * k
+			bak *= 0.5
+	_hips(d, hips_off)
+	_r(d, "spine", spine + nefes * 0.5)
+	_r(d, "chest", nefes)
+	_r(d, "neck", 0.0, 0.0, bak * 0.4)
+	_r(d, "head", head_x, 0.0, bak * 0.6)
+	_r(d, "thigh_L", th_l)
+	_r(d, "thigh_R", th_r)
+	_r(d, "shin_L", sh_l)
+	_r(d, "shin_R", sh_r)
+	_r(d, "foot_L", 0.0)
+	_r(d, "foot_R", 0.0)
+	_r(d, "upperarm_L", ua_l.x, ua_l.y)
+	_r(d, "upperarm_R", ua_r.x, ua_r.y)
+	_r(d, "forearm_L", fa_l)
+	_r(d, "forearm_R", fa_r)
