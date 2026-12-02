@@ -8,6 +8,7 @@ const LD = preload("res://world3d/landmark_detail3d.gd")   # v47 H9 ayrıntılı
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const HI = preload("res://world3d/halic_iskele3d.gd")  # v78 U3j Haliç iskeleleri
 const GK = preload("res://world3d/gokdelen3d.gd")      # v113 H11 Şişli gökdelenleri (GK.ENABLED)
+const YC = preload("res://world3d/yapi_carpisma.gd")   # v166 P1 simge yapı çarpışması (YC.ENABLED)
 var hands: Array = []                              # v47: saat kulesi akrep/yelkovan [[akrep, yelkovan], ...]
 var _clock_min: int = -1
 
@@ -18,55 +19,65 @@ func rebuild() -> void:
 	hands = []
 	_clock_min = -1
 	var gk_caps: Array = []
+	var yc_caps: Array = []
 	for v in Game.venues:
 		var n: String = String(v["n"])
 		var tier: int = int(v["t"])
 		var pv: Vector2 = Game.venue_pos(v)
 		var p: Vector3 = Vector3(pv.x / 8.0, 0.0, pv.y / 8.0)
 		p.y = TR.at(p.x, p.z)                                   # v56: tepe üstündeki terasına otur
-		if GK.handles(n):
-			GK.build(self, p, n, gk_caps)
-		elif LD.ENABLED and (n.contains("Camii") or n.begins_with("Ayasofya")):
-			LD.mosque(self, p, 1.0 if tier == 1 else 0.55, Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE, tier, n)
-		elif LD.ENABLED and n == "Kız Kulesi":
-			LD.maiden_tower(self, p)
-		elif LD.ENABLED and n.contains("Galata Kulesi"):
-			LD.galata(self, p)
-		elif LD.ENABLED and n.contains("Saat Kulesi"):
-			LD.clock_tower(self, p, 30.0)
-		elif LD.ENABLED and n.contains("Sarayı"):
-			LD.palace(self, p)
-		elif LD.ENABLED and n.contains("İskelesi"):
-			if HI.is_halic(n):
-				HI.build(self, p, n, v)                             # v78 U3j küçük Haliç iskelesi (HI.ENABLED)
-			else:
-				LD.ferry_pier(self, p, n)
-		elif n.contains("Camii") or n.begins_with("Ayasofya"):
-			var k: float = 1.0 if tier == 1 else 0.55
-			var col: Color = Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE
-			_mosque(p, k, col, 2 if tier == 2 else 4)
-		elif n.contains("Yivli Minare"):
-			_minaret(p, 38.0, 1.6, Color(0.66, 0.36, 0.26))
-		elif n.contains("Galata Kulesi"):
-			_round_tower(p, 5.2, 46.0, Color(0.78, 0.72, 0.62), 12.0)
-		elif n.contains("Hıdırlık"):
-			_round_tower(p, 5.0, 14.0, Color(0.72, 0.64, 0.52), 0.0)
-		elif n.contains("Saat Kulesi"):
-			_clock_tower(p, 30.0)
-		elif n.contains("Sarayı"):
-			_palace(p)
-		elif n.ends_with("Garı"):
-			_station(p)
-		elif n.contains("Kalesi"):
-			_castle(p)
-		elif n.contains("Yel Değirmen"):
-			for i in 3:
-				_windmill(p + Vector3(float(i) * 9.0 - 9.0, 0.0, float(i % 2) * 6.0))
-		elif n.contains("Cumhuriyet Anıtı") or n.contains("Hadrian"):
-			_monument(p, n.contains("Hadrian"))
+		var n0: int = get_child_count()
+		_build_one(v, n, tier, p, gk_caps)
+		if YC.ENABLED and get_child_count() > n0 and not GK.handles(n) and not YC.skip(n):
+			YC.collect(self, n0, p.y, pv, yc_caps)
+	Game.set_solids("simge", yc_caps)             # v166: boş liste = kaldır
 	Game.set_solids("gokdelen", gk_caps)          # v113: boş liste = kaldır (başka bölgede)
 	if LD.ENABLED:
 		_merge()
+
+
+# v166: tek mekânın simge yapısı (eski rebuild döngüsünün gövdesi; davranış aynı).
+func _build_one(v: Dictionary, n: String, tier: int, p: Vector3, gk_caps: Array) -> void:
+	if GK.handles(n):
+		GK.build(self, p, n, gk_caps)
+	elif LD.ENABLED and (n.contains("Camii") or n.begins_with("Ayasofya")):
+		LD.mosque(self, p, 1.0 if tier == 1 else 0.55, Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE, tier, n)
+	elif LD.ENABLED and n == "Kız Kulesi":
+		LD.maiden_tower(self, p)
+	elif LD.ENABLED and n.contains("Galata Kulesi"):
+		LD.galata(self, p)
+	elif LD.ENABLED and n.contains("Saat Kulesi"):
+		LD.clock_tower(self, p, 30.0)
+	elif LD.ENABLED and n.contains("Sarayı"):
+		LD.palace(self, p)
+	elif LD.ENABLED and n.contains("İskelesi"):
+		if HI.is_halic(n):
+			HI.build(self, p, n, v)                             # v78 U3j küçük Haliç iskelesi (HI.ENABLED)
+		else:
+			LD.ferry_pier(self, p, n)
+	elif n.contains("Camii") or n.begins_with("Ayasofya"):
+		var k: float = 1.0 if tier == 1 else 0.55
+		var col: Color = Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE
+		_mosque(p, k, col, 2 if tier == 2 else 4)
+	elif n.contains("Yivli Minare"):
+		_minaret(p, 38.0, 1.6, Color(0.66, 0.36, 0.26))
+	elif n.contains("Galata Kulesi"):
+		_round_tower(p, 5.2, 46.0, Color(0.78, 0.72, 0.62), 12.0)
+	elif n.contains("Hıdırlık"):
+		_round_tower(p, 5.0, 14.0, Color(0.72, 0.64, 0.52), 0.0)
+	elif n.contains("Saat Kulesi"):
+		_clock_tower(p, 30.0)
+	elif n.contains("Sarayı"):
+		_palace(p)
+	elif n.ends_with("Garı"):
+		_station(p)
+	elif n.contains("Kalesi"):
+		_castle(p)
+	elif n.contains("Yel Değirmen"):
+		for i in 3:
+			_windmill(p + Vector3(float(i) * 9.0 - 9.0, 0.0, float(i % 2) * 6.0))
+	elif n.contains("Cumhuriyet Anıtı") or n.contains("Hadrian"):
+		_monument(p, n.contains("Hadrian"))
 
 
 # v47: yüzlerce küçük parça (minare şerefesi, revak kubbeciği...) renk başına tek mesh'e birleştirilir → az çizim çağrısı.

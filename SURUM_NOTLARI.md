@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v166 — 02.12.2026 (test bekliyor)
+- **Camilerin, sarayların, garların içinden artık geçilmiyor (P1):** Nusretiye, Yeni Camii, Süleymaniye gibi camiler (avlu duvarı ve minare dipleri dahil), Topkapı ve Dolmabahçe Sarayı, Sirkeci/Haydarpaşa/Adana Garı, Galata ve Hıdırlık Kulesi, saat kuleleri, Bodrum Kalesi, yel değirmenleri ve anıtlar artık duvar gibi davranıyor — yürürken, scooterda ve arabayla.
+- Kök neden: şehir binaları karo karo çiziliyor ve karo zaten "bina" olduğu için çarpışma doğruydu; ama simge yapılar mekân noktasının çevresine metre ölçüsüyle kuruluyor, altlarındaki karo çoğu zaman sokak/meydan. Çarpışma yalnız karoya baktığı için içlerinden geçiliyordu. Artık her yapının yere değen parçaları kuruldukları anda ölçülüp katı engele çevriliyor.
+- Vapur iskele binaları bilerek geçilebilir kaldı (vapura biniş). Yapı, mekâna etkileşim mesafesinden ulaşmayı engelleyecekse o yapı katı yapılmaz (görev kilitlenmesin).
+- Yeni araç: `python3 tools/carpisma_denetim.py --bolge hepsi` — simge yapıların altındaki yürünebilir karo oranını ve kapsanıp kapsanmadığını raporlar (4 bölge, 35 yapı; açık 0).
+- **Test:** Eminönü'nde Yeni Camii'ye, Karaköy-Tophane'de Nusretiye Camii'ye, Sirkeci Garı'na yürü ve arabayla çarp; duvarda durmalısın. Caminin önünde E ile etkileşim hâlâ çalışmalı.
+- **Kapatma:** `world3d/yapi_carpisma.gd` → `ENABLED = false`. Riskler: orta-düşük; bir görev noktası yapı duvarının ardında kalırsa (E çıkmıyorsa) ekran görüntüsü at, o mekân `skip()` listesine eklenir. Yayalar ve trafik hâlâ bu yapıların içinden geçebilir (P1b).
+
 ## v165 — 02.12.2026 (test bekliyor)
 - **Beyaz Hat'a 6 yeni ihbar** (telefon, P → Beyaz Hat; ~2 oyun saatinde bir sıradaki gelir): *Kaldırımın Ortasında Scooter* (Martaş istasyonu), *Meydanda Kostümlü Fotoğrafçı* (pembe tavşan), *Okul Önünde Seyyar Dönerci* (lise kapısı, 07:30-17:00), *Maç Önü Korsan Forma* (stat önü), *Gece Yarısı Halı Saha* (20:00 sonrası), *Kule Kuyruğunda Karaborsa Bilet* (Galata Kulesi).
 - Her birinde hedefte 3 kişi modeliyle bekliyor, kendi konuşması ve 3 seçenekli kararı var (tutanak / gönül alarak çözüm / mizahi yol); ödül ve Amir/vicdan/esnaf etkileri farklı.
