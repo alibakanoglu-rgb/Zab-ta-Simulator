@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v129 — 02.12.2026 (test bekliyor)
+- **Sokaktaki yayalar artık gerçek karakter:** yanına ~30 m yaklaştığın en fazla 40 yaya kutu gövde yerine iskeletli modelle çizilir; yürürken adım atıp kol sallıyor, dururken nefes alıp etrafa bakıyor. Uzaktakiler eskisi gibi hafif gövde (FPS korunur).
+- **23 yeni yaya modeli, 8 tip × 2-3 renk:** kasketli bıyıklı hödük, ters kepli afacan, başörtülü poşetli teyze, bastonlu yelekli amca, sırt çantalı/telefonlu gençler (uzun saçlı kızlar dahil), hasır şapkalı güneş gözlüklü turist, kapüşonlu kulaklıklı asosyal, önlüklü esnaf; simitçi yayalar başında tablayla.
+- Adım hızı yayanın gerçek hızına göre; aynı yaya her seferinde aynı kıyafetle görünür.
+- Karakter fabrikasına yeni parçalar: ters kep, hasır şapka, kapüşon, kulaklık, baston, önlük, telefon, güneş gözlüğü, uzun saç (`python3 tools/karakter_fabrikasi.py` → `data/karakterler.json` "yayalar").
+- **İlk açılışta** editör 23 yeni .glb dosyasını içe aktarır (birkaç saniye).
+- **Kapatma:** `world3d/yaya_model3d.gd` → `const ENABLED: bool = true` satırını `false` yap (yalnız yayalar eskiye döner). Riskler: orta — yayanın yüz yönü MultiMesh'le aynı varsayıldı; modeller geri geri yürüyorsa ekran görüntüsü at.
+
 ## v128 — 02.12.2026 (test bekliyor)
 - **İlk gerçek karakter modelleri (F1):** sokakta yaklaştığın (≈35 m) dilenci amca, dilenci teyze, mendil satan kadın, çiçekçi kadın, su satan ve mendil satan çocuklar artık kutu gövde değil; başörtüsü, palto, bere, kasket, bıyık, sakal, kulak, burun olan **iskeletli modeller** (konsept çizimlerin renkleriyle).
 - **Canlı duruyorlar:** nefes alıyor, başını çevirip etrafa bakıyor; mendilci kadın paketleri öne uzatıp ara ara el sallıyor, su satan çocuk kasayı iki eliyle tutuyor, yerde oturan dilenci bacakları önde, kupasını arada sana uzatıyor; yürürken adım atıp kol sallıyorlar.

@@ -56,6 +56,7 @@ var car_beam: SpotLight3D
 var night_k: float = 0.0
 var atmo = null                    # v39 atmosphere3d.gd (ton eşleme, altın saat, lamba ışıkları, grafik kalitesi)
 var ped_mms: Array = []            # yaya tipi varyantı → MultiMeshInstance3D (people_types.gd)
+var yaya_model = null              # v129 F1b: yakındaki yayalar iskeletli modelle (world3d/yaya_model3d.gd)
 var _ped_look: Array = []
 var _ped_slot: PackedInt32Array = PackedInt32Array()
 var _ped_var: PackedInt32Array = PackedInt32Array()
@@ -109,6 +110,8 @@ func setup(m) -> void:
 	_build_car()
 	for v in PT.VARIANTS:
 		ped_mms.append(_make_people_mm(PT.build(v)))
+	yaya_model = preload("res://world3d/yaya_model3d.gd").new()
+	add_child(yaya_model)
 	_build_item_meshes()
 	for i in 28:
 		var l: Label3D = Label3D.new()
@@ -808,6 +811,8 @@ func _update_npcs() -> void:
 	var me: Vector3 = p3(main.player.position, 0.0)
 	var hr: float = Game.hour()
 	var late: bool = hr < 6.0
+	if yaya_model != null:
+		yaya_model.basla(get_process_delta_time())
 	for i in n:
 		var mm: MultiMesh = mms[_ped_var[i]]
 		var slot: int = _ped_slot[i]
@@ -819,7 +824,11 @@ func _update_npcs() -> void:
 			continue
 		var v: Vector2 = peds[i]["v"]
 		var walking: bool = v.length() > 0.1
-		var b: Basis = Basis(Vector3.UP, yaw_of(v)) if walking else Basis(Vector3.UP, float(peds[i].get("yaw", float(i))))   # v42: durakta yola dönük
+		var yw: float = yaw_of(v) if walking else float(peds[i].get("yaw", float(i)))
+		var b: Basis = Basis(Vector3.UP, yw)   # v42: durakta yola dönük
+		if yaya_model != null and yaya_model.ciz(i, int(_ped_var[i]), w, yw, v, w.distance_to(me)):
+			mm.set_instance_transform(slot, _hidden())
+			continue
 		var sc: float = PT.scale_of(_ped_var[i])
 		if sc != 1.0:
 			b = b.scaled(Vector3(sc, sc, sc))
@@ -827,6 +836,8 @@ func _update_npcs() -> void:
 		var lk: Color = _ped_look[i]
 		lk.a = fmod(lk.a, 0.5) + (0.5 if walking else 0.0)
 		mm.set_instance_custom_data(slot, lk)
+	if yaya_model != null:
+		yaya_model.bitir()
 
 
 # Trafikteki aracın türü ve rengi (2D'deki sprite kaynağından).

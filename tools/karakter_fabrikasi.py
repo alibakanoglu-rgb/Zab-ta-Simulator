@@ -184,6 +184,10 @@ def karakter(t):
 			for k in range(6):
 				a = 2 * math.pi * k / 6
 				g.elipsoit((hc[0] + math.cos(a) * hr[0] * 0.6, hc[1] + hr[1] * 0.95, hc[2] + math.sin(a) * hr[2] * 0.6), (0.035 * BO, 0.03 * BO, 0.035 * BO), sac, 'head', 3, 6)
+		elif st == 'uzun':
+			# v129: omuza inen saç (genç kadın): kep + ense arkasından inen yassı boru
+			g.elipsoit((hc[0], hc[1] + 0.015, hc[2] + 0.012), tuple(hr * np.array((1.08, 1.05, 1.08))), sac, 'head', 5, 12, 0.55)
+			g.boru((hc[0], hc[1] + 0.02, hc[2] + hr[2] * 0.45), (hc[0], hc[1] - 0.2 * BO, hc[2] + hr[2] * 0.7), hr[0] * 1.0, hr[0] * 0.9, sac, 'head', 10, True, 1.0, 0.55)
 		elif st == 'kel':
 			g.elipsoit((hc[0], hc[1] - 0.01, hc[2] + 0.02), tuple(hr * np.array((1.04, 0.6, 1.05))), sac, 'head', 4, 12, 0.3)
 		if bas == 'bere':
@@ -192,6 +196,20 @@ def karakter(t):
 			kc = t.get('bas_renk', [0.3, 0.3, 0.3])
 			g.elipsoit((hc[0], hc[1] + 0.04, hc[2] + 0.005), tuple(hr * np.array((1.12, 0.85, 1.14))), kc, 'head', 5, 12, 0.45)
 			g.kutu((hc[0], hc[1] + 0.045, hc[2] - hr[2] * 1.12), (hr[0] * 0.9, 0.006, 0.045), kc, 'head')
+		elif bas == 'ters_kep':
+			# v129: siperi arkada spor kep
+			kc = t.get('bas_renk', [0.8, 0.2, 0.2])
+			g.elipsoit((hc[0], hc[1] + 0.035, hc[2]), tuple(hr * np.array((1.08, 0.95, 1.08))), kc, 'head', 5, 12, 0.45)
+			g.kutu((hc[0], hc[1] + 0.03, hc[2] + hr[2] * 1.15), (hr[0] * 0.75, 0.006, 0.05), kc, 'head')
+		elif bas == 'gunes_sapkasi':
+			kc = t.get('bas_renk', [0.92, 0.88, 0.72])
+			g.boru((hc[0], hc[1] + 0.035, hc[2]), (hc[0], hc[1] + 0.045, hc[2]), hr[0] * 2.3, hr[0] * 2.3, kc, 'head', 14, True)
+			g.elipsoit((hc[0], hc[1] + 0.05, hc[2]), tuple(hr * np.array((1.08, 0.75, 1.08))), kc, 'head', 5, 12, 0.5)
+			g.boru((hc[0], hc[1] + 0.045, hc[2]), (hc[0], hc[1] + 0.07, hc[2]), hr[0] * 1.1, hr[0] * 1.08, t.get('bas_desen', (0.3, 0.2, 0.15)), 'head', 12, False)
+		elif bas == 'kapuson':
+			kc = t.get('bas_renk', t.get('ust2', ust))
+			g.elipsoit((hc[0], hc[1] + 0.01, hc[2] + 0.02), tuple(hr * np.array((1.2, 1.15, 1.18))), kc, 'head', 8, 14, 0.72, True)
+			g.boru((hc[0], hc[1] - 0.06, hc[2] + 0.06), (hc[0], 1.4 * sy, 0.06 * W), hr[0] * 1.05, 0.17 * W, kc, 'neck', 12, True, 1.0, 0.6)
 	# aksesuarlar (ellerde: dinlenme konumunda el ucu y≈0.79·sy)
 	hy = 0.8 * sy
 	for a in t.get('aksesuar', []):
@@ -230,6 +248,25 @@ def karakter(t):
 			g.boru((0.0, 1.2 * sy, -0.17 * W), (0.0, 1.2 * sy, -0.22 * W), 0.03, 0.03, (0.08, 0.08, 0.09), 'chest', 8, True)
 		elif a == 'canta':
 			g.kutu((0.0, 1.22 * sy, 0.17 * W), (0.15, 0.18, 0.06), (0.2, 0.22, 0.28), 'chest')
+		elif a == 'kulaklik':
+			kc = (0.1, 0.1, 0.11)
+			for sd in (-1, 1):
+				g.elipsoit((hc[0] + hr[0] * 1.12 * sd, hc[1], hc[2] + 0.005), (0.025, 0.04 * BO, 0.04 * BO), kc, 'head', 3, 8)
+			g.kutu((hc[0], hc[1] + hr[1] * 1.12, hc[2] + 0.005), (hr[0] * 1.05, 0.008, 0.014), kc, 'head')
+		elif a == 'baston':
+			g.boru((0.235 * W, hy + 0.04, -0.07), (0.25 * W, 0.0, -0.13), 0.013, 0.012, (0.35, 0.22, 0.12), 'hand_R', 6, True)
+			g.boru((0.235 * W, hy + 0.04, -0.07), (0.235 * W, hy + 0.04, -0.01), 0.014, 0.014, (0.35, 0.22, 0.12), 'hand_R', 6, True)
+		elif a == 'onluk':
+			oc = t.get('onluk_renk', (0.93, 0.93, 0.9))
+			on = -0.125 * W * (0.75 + 0.3 * K) - 0.012
+			g.kutu((0.0, 1.12 * sy, on), (0.15 * W, 0.17 * sy, 0.008), oc, 'spine')
+			g.kutu((0.0, 0.8 * sy, on - 0.02 * K), (0.17 * W, 0.17 * sy, 0.008), oc, 'hips')
+			g.kutu((0.0, 0.97 * sy, 0.0), (0.2 * W * (0.9 + 0.1 * K), 0.012, 0.135 * W * K), oc, 'hips')
+		elif a == 'telefon':
+			g.kutu((0.215 * W, hy + 0.06, -0.06), (0.035, 0.065, 0.008), (0.06, 0.06, 0.07), 'hand_R')
+		elif a == 'gozluk':
+			for sd in (-1, 1):
+				g.kutu((hc[0] + 0.036 * BO * sd, hc[1] + 0.02 * BO, hc[2] - hr[2] * 0.96), (0.026 * BO, 0.014 * BO, 0.006), (0.05, 0.05, 0.06), 'head')
 		elif a == 'telsiz':
 			g.kutu((-0.17 * W, 1.32 * sy, -0.11 * W), (0.025, 0.05, 0.015), (0.08, 0.08, 0.08), 'chest')
 	return g, sy
@@ -319,7 +356,16 @@ def onizleme(govdeler, yol):
 
 
 def main():
-	tar = json.load(open(os.path.join(KOK, 'data', 'karakterler.json')))['karakterler']
+	js = json.load(open(os.path.join(KOK, 'data', 'karakterler.json')))
+	tar = dict(js['karakterler'])
+	# v129 F1b: yaya tarifleri — taban + "varyant" listesi (renk/saç/aksesuar üzerine yazar) → yaya_<ad>_<n>
+	for ad, t in js.get('yayalar', {}).items():
+		if not isinstance(t, dict):
+			continue
+		taban = {k: v for k, v in t.items() if k != 'varyant'}
+		for n, ov in enumerate(t.get('varyant', [{}])):
+			r = dict(taban); r.update(ov)
+			tar['yaya_%s_%d' % (ad, n + 1)] = r
 	adlar = [a for a in sys.argv[1:] if not a.startswith('-')] or list(tar)
 	os.makedirs(CIKTI, exist_ok=True)
 	gs = []
@@ -327,7 +373,7 @@ def main():
 		g, sy = karakter(tar[ad])
 		yol = os.path.join(CIKTI, ad + '.glb')
 		n, nt = glb_yaz(g, sy, yol)
-		print('%-14s köşe %5d  üçgen %5d  %6.1f KB' % (ad, n, nt, os.path.getsize(yol) / 1024))
+		print('%-18s köşe %5d  üçgen %5d  %6.1f KB' % (ad, n, nt, os.path.getsize(yol) / 1024))
 		gs.append((ad, g))
 	if '--onizleme' in sys.argv:
 		onizleme(gs, os.path.join(KOK, 'tools', 'karakter_onizleme.png'))
