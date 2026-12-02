@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v169 — 02.12.2026 (test bekliyor)
+- **F6: ekran görüntüsü (P6b):** hem normal oyunda hem hayalet modunda F6'ya basınca o anki görüntü `tarama` klasörüne kaydedilir (dosya adında gün, saat ve harita konumu var); ekranda tam yolu yazar.
+- Amaç: hayalet moduyla semt semt gezerken bozuk gördüğün yerleri (havada nesne, yol kopukluğu, bina içine giren araç) kaydetmek; dosya adındaki konumla oraya doğrudan dönülebilir.
+- Windows'ta klasör genelde `%APPDATA%\Godot\app_userdata\Zabita Simulatoru 3D v169\tarama` (sürüm adı proje adıyla değişir).
+- **Test:** F6'ya bas, çıkan yazıdaki klasörü aç, PNG'yi kontrol et. Hayalette (F7) de dene.
+- **Kapatma:** `world3d/hayalet3d.gd` → `ENABLED = false` (F6 ve F7 birlikte kapanır). Riskler: çok düşük.
+
 ## v168 — 02.12.2026 (test bekliyor)
 - **F7: Hayalet (gezgin) modu (P6):** kamera serbestçe uçar — WASD bakılan yöne, Space yükselir, Ctrl alçalır, Shift 4 kat hızlı, fare tekerleği hızı artırıp azaltır, fareyle bakılır. Binaların ve duvarların içinden geçer; şehir uçtuğun yere göre yüklenir.
 - Oyun duraklamaz (trafik, saat, yayalar akar); karakterin olduğu yerde bekler, görev/itibar/kayıt etkilenmez. **F7** ile çıkınca kamera karakterin arkasına döner.

@@ -8,6 +8,8 @@ extends Node
 #  * F7: çık — oyuncu bıraktığın yerde, kamera arkasına döner.
 # Şehir parçaları (city3d.focus_px) hayalet noktasına göre yüklenir; trafik/yaya oyuncunun çevresinde kalır.
 # Açılamadığı yerler: toplu taşıma/taksi yolculuğu, mekân/çarşı içi, üst geçit (kendi kameraları var).
+# v169 P6b: F6 ekran görüntüsü (hayalette de, normal oyunda da) → user://tarama/g<gün>_<saat>_<x>_<y>.png; P7 bozulma
+# taraması ve yol/bina raporları için. Görüntü yalnız diske yazılır, oyuna etkisi yok.
 # KAPATMA: ENABLED = false → F7 hiçbir şey yapmaz.
 
 const ENABLED: bool = true
@@ -128,3 +130,23 @@ func camera(cam: Camera3D, delta: float) -> void:
 	cam.look_at(pos + look, Vector3.UP)
 	_lbl.text = "HAYALET  %d m/sn%s  ·  yükseklik %d m  ·  WASD uç · Space/Ctrl yüksel/alçal · Shift hızlı · tekerlek hız · T buraya in · F7 çık" % [
 		int(round(spd)), " (hızlı)" if spd > hiz else "", int(round(pos.y))]
+
+
+# v169 P6b: F6 — ekran görüntüsünü user://tarama/ altına kaydet. Döner: bilgi metni.
+func screenshot() -> String:
+	if not ENABLED:
+		return ""
+	var vp: Viewport = get_viewport()
+	if vp == null:
+		return ""
+	var img: Image = vp.get_texture().get_image()
+	if img == null:
+		return "Ekran görüntüsü alınamadı."
+	DirAccess.make_dir_recursive_absolute("user://tarama")
+	var at: Vector2 = focus_px() if on else Vector2(_wd.main.player.position)
+	var hm: String = Game.clock_text().replace(":", "")
+	var path: String = "user://tarama/g%d_%s_%d_%d.png" % [Game.day, hm, int(at.x), int(at.y)]
+	var err: int = img.save_png(path)
+	if err != OK:
+		return "Ekran görüntüsü kaydedilemedi (hata %d)." % err
+	return "Ekran görüntüsü: %s" % ProjectSettings.globalize_path(path)

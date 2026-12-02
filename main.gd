@@ -430,6 +430,8 @@ func _on_key(k: int) -> void:
 			_on_toast(w3d.hayalet.toggle())
 		elif k == KEY_T:
 			_on_toast(w3d.hayalet.land())
+		elif k == KEY_F6:
+			_on_toast(w3d.hayalet.screenshot())    # v169 P6b
 		elif k == KEY_ESCAPE or k == KEY_F3:
 			pass
 		else:
@@ -437,6 +439,11 @@ func _on_key(k: int) -> void:
 		if k != KEY_ESCAPE and k != KEY_F3:
 			return
 	match k:
+		KEY_F6:
+			if w3d != null and w3d.hayalet != null:
+				var st: String = w3d.hayalet.screenshot()   # v169 P6b: tarama ekran görüntüsü
+				if st != "":
+					_on_toast(st)
 		KEY_F7:
 			if w3d != null and w3d.hayalet != null:
 				var ht: String = w3d.hayalet.toggle()   # v168 P6 hayalet / gezgin modu
