@@ -259,7 +259,7 @@ func setup(m) -> void:
 	carsi = preload("res://world3d/carsi_ici3d.gd").new()   # v75 U3i Mısır Çarşısı içi (ENABLED; eminonu'dan sonra)
 	add_child(carsi)
 	carsi.setup(self)
-	mekan = preload("res://world3d/cay_bahcesi3d.gd").new()   # v146 İ1 girilebilir mekânlar (ENABLED) + v147 İ2 çay bahçesi alt sınıfı (BAHCE_ENABLED)
+	mekan = preload("res://world3d/ic_sablon/ic_temel3d.gd").new()   # v146 İ1 girilebilir mekânlar (ENABLED) + v147 İ2 çay bahçesi (BAHCE_ENABLED) + v178 D0 iç mekân tabanı: banka... (IC_ENABLED)
 	add_child(mekan)
 	mekan.setup(self)
 	var halic_metro = preload("res://world3d/halic_metro3d.gd").new()   # v81 U3m Haliç Metro Köprüsü (ENABLED)

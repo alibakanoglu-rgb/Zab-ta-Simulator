@@ -22,7 +22,7 @@ Bugün içine girilebilen yerler: kahvehane, lokanta, ocakbaşı, börekçi (`wo
 ## 1. Yeni mekân türleri
 Her satır: dış görünüş · iç düzen · insanlar · zabıta/oyuncu etkileşimi · mizah notu.
 
-**D1 Banka şubesi** ("Esnaf Bankası", "Boğaziçi Katılım", "Halkın Bankası" parodileri)
+**D1 Banka şubesi** ("Esnaf Bankası", "Boğaziçi Katılım", "Halkın Bankası" parodileri) — ✔ v178 kodlandı (`world3d/ic_sablon/banka_ici3d.gd`)
 - Dış: cam cephe, kurum renginde şerit tabela, yanında 2-3 ATM ("Paramatik") ve önünde kuyruk; güvenlik kamerası, kapı önünde sigara içen memur.
 - İç: sıra numaratörü (kâğıt fiş + tavanda kırmızı LED ekran "A047 → 3 nolu vezne"), bekleme koltukları (metal, üçlü), 4-6 vezne camlı bölme,
   bireysel müşteri masaları, köşede müdür odası (cam), broşür standı, su sebili, saksıda yapay bitki, klima uğultusu.

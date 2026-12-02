@@ -1,0 +1,13 @@
+{
+	"_not": "v178 D0: iç mekân şablonları (world3d/ic_sablon/ic_temel3d.gd). Mekân adı 'anahtar'dan birini içeriyor, 'haric'tekilerden hiçbirini içermiyor ve kategorisi 'kategori' listesindeyse kapısında E ile içeri girilir. saat: [açılış, kapanış] (24+ gece yarısını geçer). kapali_gun: Game.weekday() (0 = Pazartesi ... 5 = Cumartesi, 6 = Pazar). Kapalıyken kapıda kepenk mesajı; türün kapalı-saat menüsü varsa (banka: Paramatik) o açılır.",
+	"turler": {
+		"banka": {
+			"ad": "Banka şubesi",
+			"anahtar": ["Bankası", "Bank ", "Katılım"],
+			"haric": ["Caddesi", "Sokağı"],
+			"kategori": ["esnaf", "kamu"],
+			"saat": [9.0, 17.0],
+			"kapali_gun": [5, 6]
+		}
+	}
+}

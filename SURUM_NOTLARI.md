@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v178 — 03.12.2026 (test bekliyor)
+- **Bankalara girilebiliyor (D0 + D1).** İstanbul'a 15, Tarihi Yarımada'ya 8 yeni banka şubesi eklendi (Esnaf Bankası, Halkın Bankası, Boğaziçi Katılım, Lale Bank, Kumbara Bankası, Martı Bank, Çınar Katılım; parodi adlar). Eski "Hiç Bankası Eminönü Şubesi"ne de girilebiliyor.
+- **İçeride:** camla ayrılmış Paramatik köşesi, kapıda güvenlik görevlisi, sıra numaratörü, iki sıra metal bekleme koltuğu, 4 vezne, tavandan sarkan kırmızı LED sıra ekranı ("A047 → 3"), camlı müdür odası, müşteri temsilcisi masası, su sebili, broşür standı, "*Şartlar geçerlidir" afişi.
+- **Sıra gerçekten işliyor:** ekran ding'ledikçe oturan biri kalkıp söylenen vezneye yürüyor, işini görüp çıkıyor; kapıdan yeni müşteri girip boş koltuğa oturuyor. Sen de numara al; sıran gelince vezneye git: **kira havalesi** (ev kapısı kilidi buna bağlı), **kart borcunu kapatma / asgari ödeme** (kart borcu artık ödenebiliyor!), kapıdaki simitçinin ruhsat harcını yatırma. Numaratör bazen seni atlar.
+- **Saat ve gün:** 09.00-17.00, hafta sonu kapalı. Öğle arası iki vezne kapalı ve salon dolu; ayın 17'si emekli maaş günü (tıklım tıklım). Kapalıyken kapıda E → dışarıdaki Paramatik 7/24 çalışır. Her bankanın kapısının yanında sokakta kurum renginde bir ATM var.
+- **Zabıta işi:** güvenlikle kapı önü ve ATM çevresi denetimi (ATM önüne park eden araç, kapıda mendilci); temsilciden kart aidatı iadesi istemek (bir kez, şansına).
+- **Test:** saat 09-17 arası bir hafta içi günü bankaya git (ör. Eminönü'ndeki Hiç Bankası ya da haritada M ile yeni şubeler), içeri gir, numaratörde E, koltukların yanında bekle ya da numaratörde tekrar E (zaman atla), sıran gelince vezneye git. Akşam gidip kapıdaki Paramatik'i dene.
+- **Riskler:** yeni iç mekân tabanı mevcut mekânların (kahvehane, lokanta, çay bahçesi) alt sınıfı olarak bağlandı; onların davranışı değişmemeli. Model sayısı en çok 22. Dış ATM cephe hizasını tahmin ediyor (bazı köşelerde binaya gömülebilir ya da kaldırımda kalabilir).
+- **Kapatma:** `world3d/ic_sablon/ic_temel3d.gd` → `IC_ENABLED = false` (bankalara girilmez, ATM'ler kurulmaz; diğer mekânlar aynen çalışır). Tamamen geri almak için `world3d/world3d.gd` içinde `mekan = preload(...)` satırını `cay_bahcesi3d.gd`'ye döndür.
+
 ## v177 — 03.12.2026 (test bekliyor)
 - **Kullanıcı hatası: simge yapıların yerinde düz, içinden geçilemeyen boşluk (yarımada).** Kök neden: harita üreticisi her büyük simge mekânına 20-45 m'lik "geçilmez simge karosu" dairesi koyuyordu; 3D modeli olmayanlarda (Sultanahmet Meydanı, Beyazıt Meydanı, Karaköy Meydanı, Kapalıçarşı) daire bomboş kalıyordu, camilerde ve Galata Kulesi'nde de model daireden küçük olduğu için çevresinde görünmez bir duvar halkası oluşuyordu.
 - Artık bu daireler yürünebilir meydan. Camilerin, kulenin, sarayın, garın duvarı yine katı (v166 sistemi modelin kendi parçalarından çarpışma kuruyor), yani yapının içinden geçilmez ama çevresinde boş görünmez duvar yok.

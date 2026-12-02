@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""v178 D1: yeni mekânları (banka şubeleri; ileride okul, eczane, spor salonu...) haritaya ekler.
+
+Kullanım (proje kökünden):  python3 tools/mekan_ekle.py [--dene]
+  --dene: dosyalara yazmaz, yalnız nereye konacağını yazdırır.
+
+Her mekân bir semte (venues.json "z" alanı) bağlanır. Yer seçimi:
+  * semtteki mevcut mekânların ortası (scooter hariç) çapa noktasıdır;
+  * aday karo: haritanın büyük yürünebilir ağına (≥3000 karo) bağlı, bir yanı BİNA olan sokak/meydan/cadde karosu
+    (kapı yola bakar, bina içi derinliği ≥4 karo: iç mekân odası binaya oturur);
+  * başka her mekândan ≥4 karo (24 m) uzak; çapaya en yakın aday seçilir.
+İstanbul (data/venues.json) ve tarihi yarımada (data/yarimada/venues.json, id + 5000, "kaynak") ayrı ayrı yerleşir;
+yarımadada o semt yoksa yalnız İstanbul'a eklenir. Adı zaten olan mekân atlanır (tekrar çalıştırmak güvenli).
+osm_bolge.py yeniden çalıştırılırsa yarımada kopyaları İstanbul kaydından yeniden üretilir.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+KOK = Path(__file__).resolve().parent.parent
+WATER, STREET, PLAZA, BUILD, PARK, ROAD, RAIL, BRIDGE, QUAY, LOCKED, STAND, LANDMARK, PITCH, SAND = range(14)
+WALK = [STREET, PLAZA, PARK, ROAD, RAIL, BRIDGE, QUAY, SAND]
+KAPI = [STREET, PLAZA, ROAD]
+ID_OFS = 5000
+
+# (ad, semt, açıklama) — parodi banka adları (gerçek kurum adı yok)
+YENI = [
+	("Esnaf Bankası Aksaray Şubesi", "Aksaray-Laleli", "Toptancıların şubesi; vezne önünde koli, numaratörde sabır."),
+	("Halkın Bankası Beyazıt Şubesi", "Beyazıt", "Emekli maaş günü kuyruk kapıdan taşar, güvenlik sandalye dağıtır."),
+	("Boğaziçi Katılım Sirkeci Şubesi", "Sirkeci", "Turist döviz bozdurur, veznedar üç dilde \"sistem yavaş\" der."),
+	("Lale Bank Karaköy Şubesi", "Karaköy-Galata", "Bankalar Caddesi'nin torunu; mermer merdiven, plastik numaratör."),
+	("Kumbara Bankası İstiklal Şubesi", "İstiklal-Tünel", "ATM önünde sokak müzisyeni, içeride kredi kartı kampanyası."),
+	("Martı Bank Taksim Şubesi", "Taksim", "Paramatik kartı yutar, şube kartı geri verir; arada üç gün."),
+	("Esnaf Bankası Kadıköy Şubesi", "Kadıköy Çarşı", "Balıkçılar öğle arası gelir, vezne camı hafif balık kokar."),
+	("Halkın Bankası Beşiktaş Şubesi", "Beşiktaş", "Öğrenci kartı kuyruğu; herkesin elinde fotokopi, kimsede kalem yok."),
+	("Çınar Katılım Mecidiyeköy Şubesi", "Mecidiyeköy", "Plaza çalışanları öğle arası koşarak gelir, 13.29'da çıkar."),
+	("Kumbara Bankası Bahariye Şubesi", "Bahariye-Caddebostan", "Teyzeler mevduat faizini veznedardan iyi bilir."),
+	("Halkın Bankası Üsküdar Şubesi", "Üsküdar", "Vapur saatine göre dolar boşalır; numaratör vapurdan önce öter."),
+	("Lale Bank Çapa Şubesi", "Çapa-Şehremini", "Hastane faturası, okul aidatı, kira: hepsi aynı vezneye."),
+	("Esnaf Bankası Fatih Şubesi", "Edirnekapı-Karagümrük", "Mahalle şubesi; güvenlik herkesin adını bilir."),
+	("Martı Bank Kumkapı Şubesi", "Kumkapı-Yenikapı", "Meyhaneciler sabah ciro yatırır, akşam bozuk ister."),
+	("Boğaziçi Katılım Zincirlikuyu Şubesi", "Zincirlikuyu-Esentepe", "Cam cephe, sessiz salon; tek ses numaratörün ding'i."),
+]
+
+
+def yukle(bolge_dir):
+	vp = KOK / bolge_dir / "venues.json"
+	T = np.array(Image.open(KOK / bolge_dir / "tiles.png").convert("RGB"))[:, :, 0].astype(np.int32)
+	return vp, json.loads(vp.read_text(encoding="utf-8")), T
+
+
+def adaylar(T):
+	H, W = T.shape
+	walk = np.isin(T, WALK)
+	lab, n = ndimage.label(walk)
+	sz = ndimage.sum(np.ones_like(walk), lab, range(1, n + 1))
+	good = np.isin(lab, [i + 1 for i, s in enumerate(sz) if s >= 3000])
+	kapi = good & np.isin(T, KAPI)
+	# bina içi derinlik: kapının dört yanından biri için art arda BİNA karosu sayısı
+	bina = T == BUILD
+	derin = np.zeros((H, W), np.int32)
+	for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+		say = np.zeros((H, W), np.int32)
+		hepsi = np.ones((H, W), bool)
+		for k in range(1, 7):
+			kay = np.zeros((H, W), bool)
+			ys0, ys1 = max(0, -dy * k), H - max(0, dy * k)
+			xs0, xs1 = max(0, -dx * k), W - max(0, dx * k)
+			kay[ys0:ys1, xs0:xs1] = bina[ys0 + dy * k:ys1 + dy * k, xs0 + dx * k:xs1 + dx * k]
+			hepsi &= kay
+			say += hepsi
+		derin = np.maximum(derin, say)
+	return kapi & (derin >= 4)
+
+
+def yerlestir(T, venues, semt, ad):
+	H, W = T.shape
+	pts = [(v["x"] / 100 * W, v["y"] / 100 * H) for v in venues if v.get("z") == semt and v.get("c") != "scooter"]
+	if not pts:
+		return None
+	cx = sum(p[0] for p in pts) / len(pts)
+	cy = sum(p[1] for p in pts) / len(pts)
+	ok = adaylar(T)
+	for v in venues:
+		x, y = int(v["x"] / 100 * W), int(v["y"] / 100 * H)
+		ok[max(0, y - 4):y + 5, max(0, x - 4):x + 5] = False
+	ys, xs = np.nonzero(ok)
+	if len(xs) == 0:
+		return None
+	d = np.hypot(xs + 0.5 - cx, ys + 0.5 - cy)
+	i = int(d.argmin())
+	if d[i] > 60:
+		return None              # semtin 360 m ötesine taşma
+	return int(xs[i]), int(ys[i]), float(d[i])
+
+
+def main():
+	dene = "--dene" in sys.argv
+	ip, iv, it = yukle("data")
+	yp, yv, yt = yukle("data/yarimada")
+	nid = max(v["id"] for v in iv) + 1
+	ek_i = ek_y = 0
+	for ad, semt, acik in YENI:
+		if any(v["n"] == ad for v in iv):
+			continue
+		r = yerlestir(it, iv, semt, ad)
+		if r is None:
+			print("İstanbul'da yer yok:", ad)
+			continue
+		x, y, d = r
+		H, W = it.shape
+		e = {"id": nid, "c": "esnaf", "t": 3, "n": ad, "d": acik, "z": semt, "r": 0,
+			"x": round((x + 0.5) / W * 100, 3), "y": round((y + 0.5) / H * 100, 3)}
+		iv.append(e)
+		ek_i += 1
+		print("İstanbul  #%d %-40s karo (%d,%d), semt ortasına %.0f m" % (nid, ad, x, y, d * 6))
+		r2 = yerlestir(yt, yv, semt, ad)
+		if r2 is not None:
+			x2, y2, d2 = r2
+			H2, W2 = yt.shape
+			e2 = dict(e)
+			e2["id"] = nid + ID_OFS
+			e2["kaynak"] = nid
+			e2["x"] = round((x2 + 0.5) / W2 * 100, 3)
+			e2["y"] = round((y2 + 0.5) / H2 * 100, 3)
+			yv.append(e2)
+			ek_y += 1
+			print("Yarımada  #%d %-40s karo (%d,%d), semt ortasına %.0f m" % (nid + ID_OFS, ad, x2, y2, d2 * 6))
+		nid += 1
+	print("eklenen: İstanbul %d, yarımada %d" % (ek_i, ek_y))
+	if dene:
+		return
+	ip.write_text(json.dumps(iv, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+	yp.write_text(json.dumps(yv, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+if __name__ == "__main__":
+	main()
