@@ -95,6 +95,11 @@ func ayakta(tutucu: Node3D, i: int, kol: float = 2.4) -> bool:
 	return true
 
 
+# v141 F1b-2g: son eklenen modelin kaydı [durum, kip, tohum] (kip sonradan değiştirilebilir: "tutun" ↔ "yuru").
+func son_kayit() -> Array:
+	return _liste.back() if not _liste.is_empty() else []
+
+
 # v136: belirli tarif + kip ile ayakta kişi (vapur çaycısı "tepsi", ocakçı "dur"); ayak tabanı tutucunun kökünde.
 func kisi(tutucu: Node3D, ad: String, kip: String, sd: float = 0.7) -> Dictionary:
 	var d: Dictionary = _yerlestir(tutucu, ad)

@@ -12,6 +12,9 @@ extends Node3D
 #  * Oturan yolcular ve ayaktakiler iskeletli modeller (arac_yolcu3d); 07-10 ve 17-20 arası tıklım tıklım.
 #  * Durakta kapılar (iki yanda, tram_kapi3d ile aynı zamanlama) içeriden kayarak açılır.
 #  * V: içeriden ↔ dışarıdan kamera.
+#  * v141 F1b-2g: B tuşu → kapı önü ↔ körük (orta körüğün döner tablasında ayakta; virajda iki modülün birbirine
+#    göre döndüğünü tam ortadan görürsün). Durakta kapı önündeki ayaktakiler gerçekten iner (kapıdan dışarı yürür),
+#    yerlerine yeni yolcular biner; kalabalık saatte değişim çok, sakin saatte az. KAPI_DEGIS = false → eski sabit.
 # Yerel eksenler tramvay3d gövde planı: x sağ, y yukarı (ray 0), −z ileri; plan z −15..15, modüller MODS.
 # Kancalar: world3d.tram_ici (kamera, cam_on), main V tuşu; binilen tramvayın dış gövdesi tramvay3d.hide_v ile,
 # yolcu siluetleri/kapı kanatları tram_kapi3d'de gizlenir.
@@ -33,6 +36,9 @@ const CAB: float = 13.3                     # |z| > CAB: kabin (önde vatman, ar
 const DHALF: float = 0.6
 const OPEN_T: float = 0.7
 const ME: Vector3 = Vector3(0.3, 0.0, -2.75)   # oyuncu: ikinci modülde, orta kapının hemen önünde ayakta
+const ME_K: Vector3 = Vector3(0.22, 0.0, 0.05)  # v141: körükte (orta körük, JOINTS[1], körük düğümü yereli)
+const KORUK_J: int = 1
+const KAPI_DEGIS: bool = true               # v141: durakta inen-binen canlandırması
 const SOZ: Array = [
 	"Vatman zili çaldı: raya yürüyen turist grubu dağıldı, sonra üç metre ileride yine toplandı.",
 	"Anons: \"Lütfen kapı önünde durmayınız.\" Kapı önünde duran on iki kişi birbirine baktı, kimse kıpırdamadı.",
@@ -57,6 +63,12 @@ var _standers: Array = []                   # [Node3D, modül sırası, yerel ko
 var _doors: Array = []                      # [Node3D kanat, x işareti, z kayma işareti, kapı yerel z]
 var _leds: Array = []
 var _sofor: Dictionary = {}
+var _me_n: MeshInstance3D
+var _me_k: MeshInstance3D
+var _korukte: bool = false
+var _slots: Array = []                      # v141 kapı önü yerleri (Dictionary; bkz. _slot_kur)
+var _durakta: bool = false
+var _kapi_soz: bool = false
 var _ay = AY.new()
 var _in: bool = DEFAULT_IN
 var _was_riding: bool = false
@@ -88,7 +100,7 @@ func setup(wd) -> void:
 	_lamp_mat.emission_enabled = true
 	_lamp_mat.emission = Color(0.92, 0.96, 1.0)
 	_lamp_mat.emission_energy_multiplier = 0.4
-	_ay.en_cok = 60                          # 4 modül: ~32 oturan + ayaktakiler + vatman
+	_ay.en_cok = 70                          # 4 modül: ~32 oturan + ayaktakiler + kapı yedekleri + vatman
 	_root = Node3D.new()
 	_root.name = "TramvayIci"
 	_root.visible = false
@@ -201,17 +213,32 @@ func _build() -> void:
 		_build_joint(jn)
 	# oyuncu (başsız; kamera başın yerinde)
 	var mi_me: int = TV3.module_of(ME.z)
-	var me_n: MeshInstance3D = MeshInstance3D.new()
-	me_n.mesh = _player_mesh()
-	me_n.material_override = _mat
-	me_n.position = Vector3(ME.x, FLOOR, ME.z - _zc(mi_me))
-	(_mods[mi_me] as Node3D).add_child(me_n)
-	# ayaktakiler: kapı önleri ve koridor
+	var pm: ArrayMesh = _player_mesh()
+	_me_n = MeshInstance3D.new()
+	_me_n.mesh = pm
+	_me_n.material_override = _mat
+	_me_n.position = Vector3(ME.x, FLOOR, ME.z - _zc(mi_me))
+	(_mods[mi_me] as Node3D).add_child(_me_n)
+	_me_k = MeshInstance3D.new()               # v141: körükteki oyuncu gövdesi (B ile)
+	_me_k.mesh = pm
+	_me_k.material_override = _mat
+	_me_k.position = Vector3(ME_K.x, FLOOR, ME_K.z)
+	_me_k.visible = false
+	(_joints[KORUK_J] as Node3D).add_child(_me_k)
+	# ayaktakiler: kapı önleri (v141: iki kişilik yer — biri iner, öteki biner) ve koridor
 	var spots: Array = []
+	var ks: int = 0
 	for d in TV3.DOORS:
 		var dz: float = float(d)
-		spots.append(Vector3(0.45, 0.0, dz - 0.3))
-		spots.append(Vector3(-0.35, 0.0, dz + 0.35))
+		for e0 in [[0.45, dz - 0.3, 1.0], [-0.35, dz + 0.35, -1.0]]:
+			var sp1: Vector3 = Vector3(float(e0[0]), 0.0, float(e0[1]))
+			if Vector2(sp1.x, sp1.z).distance_to(Vector2(ME.x, ME.z)) < 0.7:
+				continue
+			if KAPI_DEGIS:
+				_slot_kur(sp1, float(e0[2]), dz, ks)
+			else:
+				spots.append(sp1)
+			ks += 1
 	for az in [-12.2, -8.3, -6.2, -1.2, 1.5, 6.3, 8.4, 12.1]:
 		spots.append(Vector3(0.22, 0.0, float(az)))
 	var k: int = 0
@@ -230,6 +257,172 @@ func _build() -> void:
 		else:
 			holder.queue_free()
 		k += 1
+
+
+# v141 F1b-2g: kapı önü yeri — aynı noktada iki tutucu (A/B); biri içeride tutunur, durakta iner, öteki biner.
+func _slot_kur(sp: Vector3, sx: float, dz: float, k: int) -> void:
+	var mi: int = TV3.module_of(sp.z)
+	var yaw: float = float((k * 67) % 360) * PI / 180.0 * 0.7 - 1.2
+	var hs: Array = []
+	var es: Array = []
+	for j in 2:
+		var h: Node3D = Node3D.new()
+		h.position = Vector3(sp.x, FLOOR, sp.z - _zc(mi))
+		h.rotation = Vector3(0.0, yaw, 0.0)
+		h.visible = false
+		(_mods[mi] as Node3D).add_child(h)
+		if _ay.ayakta(h, k * 2 + j + 11, 2.3):
+			hs.append(h)
+			es.append(_ay.son_kayit())
+		else:
+			h.queue_free()
+	if hs.is_empty():
+		return
+	_slots.append({"h": hs, "e": es, "a": 0, "var": true, "sp": sp, "mi": mi, "yaw": yaw, "sx": sx, "dz": dz,
+		"in": -1, "out": -1})
+
+
+# Plan noktası (x, z) → tutucunun modül yereli.
+func _slot_pos(sl: Dictionary, x: float, z: float) -> Vector3:
+	return Vector3(x, FLOOR, z - _zc(int(sl["mi"])))
+
+
+static func _yuz(d: Vector2) -> float:
+	return atan2(-d.x, -d.y)
+
+
+func _kip(sl: Dictionary, j: int, kip: String) -> void:
+	var es: Array = sl["e"]
+	if j >= 0 and j < es.size() and not (es[j] as Array).is_empty():
+		(es[j] as Array)[1] = kip
+
+
+# Bir tutucuyu yolun p (0..1) noktasına koy: içerideki yer → kapı eşiği → dışarısı (tersine binişte).
+func _slot_yol(sl: Dictionary, j: int, p: float, iniyor: bool) -> void:
+	var h: Node3D = (sl["h"] as Array)[j]
+	var sp: Vector3 = sl["sp"]
+	var sx: float = float(sl["sx"])
+	var dz: float = float(sl["dz"])
+	var a: Vector2 = Vector2(sp.x, sp.z)
+	var b: Vector2 = Vector2(sx * (HX - 0.2), dz)
+	var c: Vector2 = Vector2(sx * (HX + 1.0), dz)
+	var q: float = p if iniyor else 1.0 - p
+	var at: Vector2 = a.lerp(b, q * 2.0) if q < 0.5 else b.lerp(c, q * 2.0 - 1.0)
+	var dir: Vector2 = (b - a) if q < 0.5 else (c - b)
+	if not iniyor:
+		dir = -dir
+	h.position = _slot_pos(sl, at.x, at.y)
+	if dir.length() > 0.01:
+		h.rotation = Vector3(0.0, _yuz(dir), 0.0)
+
+
+# Durağa varınca: her kapı yerinde kim iner, kim biner?
+func _durak_basla() -> void:
+	var rush: bool = _rush()
+	var p_out: float = 0.75 if rush else 0.45
+	var p_in: float = 0.85 if rush else 0.35
+	var n_deg: int = 0
+	for sl in _slots:
+		var hs: Array = sl["h"]
+		sl["in"] = -1
+		sl["out"] = -1
+		var a: int = int(sl["a"])
+		var other: int = (a + 1) % hs.size()
+		if bool(sl["var"]):
+			if _rng.randf() < p_out:
+				sl["out"] = a
+				_kip(sl, a, "yuru")
+				n_deg += 1
+				if _rng.randf() < p_in and other != a:
+					sl["in"] = other
+		elif _rng.randf() < p_in * 0.6:
+			sl["in"] = other
+			n_deg += 1
+	if rush and n_deg >= 4 and not _kapi_soz and _rng.randf() < 0.5:
+		_kapi_soz = true
+		_wd.main._on_toast("Kapı açıldı: klasik İstanbul düellosu. İnenler inmeden binenler bindi, sonra herkes birbirine 'abi bi dakka' dedi.")
+
+
+# Durakta geçen süre e (sn) ile inen/binenleri yürüt.
+func _durak_isle(e: float) -> void:
+	for sl in _slots:
+		var hs: Array = sl["h"]
+		var o: int = int(sl["out"])
+		if o >= 0:
+			var p: float = clampf((e - OPEN_T - 0.1) / 1.8, 0.0, 1.0)
+			_slot_yol(sl, o, p, true)
+			if p >= 1.0:
+				(hs[o] as Node3D).visible = false
+				_kip(sl, o, "tutun")
+				sl["out"] = -1
+				sl["var"] = false
+		var i: int = int(sl["in"])
+		if i >= 0 and int(sl["out"]) < 0:
+			var q: float = clampf((e - 3.0) / 2.2, 0.0, 1.0)
+			if e >= 3.0:
+				var h: Node3D = hs[i]
+				if not h.visible:
+					h.visible = true
+					_kip(sl, i, "yuru")
+				_slot_yol(sl, i, q, false)
+				if q >= 1.0:
+					_slot_bitir(sl, i)
+
+
+# Binen yerine oturur (tutunur); durak bitince yarım kalan da yerine geçer.
+func _slot_bitir(sl: Dictionary, i: int) -> void:
+	var h: Node3D = (sl["h"] as Array)[i]
+	var sp: Vector3 = sl["sp"]
+	h.position = _slot_pos(sl, sp.x, sp.z)
+	h.rotation = Vector3(0.0, float(sl["yaw"]), 0.0)
+	h.visible = true
+	_kip(sl, i, "tutun")
+	sl["a"] = i
+	sl["var"] = true
+	sl["in"] = -1
+
+
+func _durak_bitti() -> void:
+	for sl in _slots:
+		var hs: Array = sl["h"]
+		var o: int = int(sl["out"])
+		if o >= 0:
+			(hs[o] as Node3D).visible = false
+			_kip(sl, o, "tutun")
+			sl["out"] = -1
+			sl["var"] = false
+		if int(sl["in"]) >= 0:
+			_slot_bitir(sl, int(sl["in"]))
+
+
+func _slots_sifirla(rush: bool) -> void:
+	for k in _slots.size():
+		var sl: Dictionary = _slots[k]
+		var hs: Array = sl["h"]
+		sl["a"] = 0
+		sl["in"] = -1
+		sl["out"] = -1
+		sl["var"] = rush or k % 3 == 0
+		for j in hs.size():
+			var h: Node3D = hs[j]
+			var sp: Vector3 = sl["sp"]
+			h.position = _slot_pos(sl, sp.x, sp.z)
+			h.rotation = Vector3(0.0, float(sl["yaw"]), 0.0)
+			h.visible = j == 0 and bool(sl["var"])
+			_kip(sl, j, "tutun")
+
+
+func toggle_yer() -> String:
+	if not _riding():
+		return ""
+	_korukte = not _korukte
+	if _me_n != null:
+		_me_n.visible = not _korukte
+	if _me_k != null:
+		_me_k.visible = _korukte
+	if _korukte:
+		return "Körüğe geçtin: döner tablanın üstündesin. Virajda iki modül ayaklarının altında ayrı dönüyor. (B: kapı önüne dön)"
+	return "Kapı önüne döndün, tavan borusuna tutundun. (B: körüğe geç)"
 
 
 func _build_mod(mi: int, node: Node3D) -> void:
@@ -464,11 +657,17 @@ func toggle_cam() -> String:
 
 func camera(cam: Camera3D) -> void:
 	var mi: int = TV3.module_of(ME.z)
-	var xf: Transform3D = TV3.module_xf(_wd, _wd.main.traffic, _veh(), mi)
 	var vy: float = _veh_yaw()
 	_wd.yaw += wrapf(vy - _prev_vy, -PI, PI)
 	_prev_vy = vy
-	var head: Vector3 = xf * Vector3(ME.x + sin(_t * 1.7) * 0.012, FLOOR + 1.62, ME.z - _zc(mi) + _lean * 0.08)
+	var head: Vector3
+	if _korukte:
+		var jz: float = float(TV3.JOINTS[KORUK_J])
+		var jxf: Transform3D = TV3.span_xf(_wd, _wd.main.traffic, _veh(), jz - 0.6, jz + 0.6)
+		head = jxf * Vector3(ME_K.x + sin(_t * 1.7) * 0.015, FLOOR + 1.62, ME_K.z + _lean * 0.1)
+	else:
+		var xf: Transform3D = TV3.module_xf(_wd, _wd.main.traffic, _veh(), mi)
+		head = xf * Vector3(ME.x + sin(_t * 1.7) * 0.012, FLOOR + 1.62, ME.z - _zc(mi) + _lean * 0.08)
 	var look: Vector3 = Basis(Vector3.UP, float(_wd.yaw)) * (Basis(Vector3.RIGHT, -(float(_wd.pitch) - 0.5) * 0.9) * Vector3(0.0, 0.0, -1.0))
 	cam.global_position = head
 	cam.look_at(head + look, Vector3.UP)
@@ -509,8 +708,16 @@ func _process(delta: float) -> void:
 		var rush: bool = _rush()
 		for i in _standers.size():
 			(_standers[i][0] as Node3D).visible = rush or i % 3 == 0     # sakin saatte üçte biri ayakta
+		_slots_sifirla(rush)
+		_durakta = false
+		_kapi_soz = false
+		_korukte = false
+		if _me_n != null:
+			_me_n.visible = true
+		if _me_k != null:
+			_me_k.visible = false
 		if _in:
-			_wd.main._on_toast("Tramvayın içindesin, tavan borusuna tutundun. Fareyle etrafa bak, V ile dışarıdan kamera." + (" Saat kalabalık: tıklım tıklım." if _rush() else ""))
+			_wd.main._on_toast("Tramvayın içindesin, tavan borusuna tutundun. Fareyle etrafa bak, V ile dışarıdan kamera, B ile körüğe geç." + (" Saat kalabalık: tıklım tıklım." if _rush() else ""))
 	_was_riding = riding
 	var tv3 = _wd.tram3d
 	if not riding or not _in:
@@ -545,6 +752,13 @@ func _process(delta: float) -> void:
 		if not sn.visible:
 			continue
 		sn.rotation = Vector3(_lean * 0.1 + sin(_t * 1.4 + float(i2)) * 0.018, float(e[3]), sin(_t * 1.8 + float(i2) * 0.7) * 0.03)
+	# v141: kapı önündekiler de eğilir (yürümüyorlarsa)
+	for k2 in _slots.size():
+		var sl: Dictionary = _slots[k2]
+		if int(sl["in"]) >= 0 or int(sl["out"]) >= 0 or not bool(sl["var"]):
+			continue
+		var sh: Node3D = (sl["h"] as Array)[int(sl["a"])]
+		sh.rotation = Vector3(_lean * 0.1 + sin(_t * 1.3 + float(k2)) * 0.018, float(sl["yaw"]), sin(_t * 1.7 + float(k2) * 0.9) * 0.03)
 	if not _sofor.is_empty():
 		_sofor["dir"] = 0.0
 		_sofor["bas_y"] = sin(_t * 0.23) * 0.25
@@ -553,6 +767,15 @@ func _process(delta: float) -> void:
 	var op: float = 0.0
 	if hold > 0.0 and int(v.get("at", -1)) >= 0:
 		op = clampf((TV.DWELL - hold) / OPEN_T, 0.0, 1.0) * clampf((hold - 0.3) / OPEN_T, 0.0, 1.0)
+	# v141: durakta inen-binen
+	if hold > 0.0 and int(v.get("at", -1)) >= 0:
+		if not _durakta:
+			_durakta = true
+			_durak_basla()
+		_durak_isle(TV.DWELL - hold)
+	elif _durakta:
+		_durakta = false
+		_durak_bitti()
 	for d in _doors:
 		var dn: Node3D = d[0]
 		var sx: float = float(d[1])

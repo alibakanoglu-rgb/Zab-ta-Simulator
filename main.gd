@@ -456,6 +456,11 @@ func _on_key(k: int) -> void:
 				_on_toast(w3d.taksi_ici.toggle_cam())      # v108: takside arka koltuk / dışarıdan
 			elif not (tram.riding or vapur.riding or dolmus.riding or otobus.riding or metrobus.riding or taksi.riding) and w3d != null and w3d.bakis != null and w3d.bakis.ENABLED:
 				_on_toast(w3d.bakis.toggle_fp())          # v112: yürürken / scooterda 1. kişi ↔ 3. kişi
+		KEY_B:
+			if tram.riding and w3d != null and w3d.tram_ici != null and w3d.tram_ici.ENABLED:
+				var ty: String = w3d.tram_ici.toggle_yer()   # v141: tramvayda kapı önü ↔ körük
+				if ty != "":
+					_on_toast(ty)
 		KEY_G:
 			if car.driving and siren.ENABLED:
 				_on_toast(siren.toggle())

@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v142 — 02.12.2026 (test bekliyor)
+- **Tramvayda körüğe geç:** tramvaydayken **B** tuşu → orta körüğün döner tablasının üstüne geçersin; virajda iki modülün ayaklarının altında ayrı ayrı döndüğünü tam ortadan görürsün. B ile kapı önüne geri dönersin.
+- **Durakta gerçekten inen-binen var:** kapı önünde tutunan yolcular durakta kapıdan dışarı yürüyüp iner, birkaç saniye sonra yerlerine yeni yüzler binip tavan borusuna tutunur.
+- Kalabalık saatte (07-10, 17-20) kapı önlerinin çoğu değişir, ara sıra "klasik İstanbul düellosu" lafı gelir; sakin saatte birkaç kişi iner, az kişi biner (kapı önü boşalabilir).
+- **Test:** T1 durağında E ile bin → B'ye bas (körük), virajda etrafa bak; B ile geri dön → bir sonraki durakta kapılara bak.
+- **Kapatma:** körük + inen-binen birlikte `world3d/tramvay_ici3d.gd` → `ENABLED = false` (tüm iç mekân); yalnız inen-binen için `KAPI_DEGIS = false`. Riskler: düşük-orta — yürüyen yolcu kapıdan çıkarken peron yüksekliğini bilmiyor (taban hizasında yürür), körükteki kamera tavana yakın akordeon duvara değebilir; model sınırı 70'e çıktı (açılışta hafif takılma olursa `_ay.en_cok` düşürülür).
+
 ## v141 — 02.12.2026 (test bekliyor)
 - **Pazar sana küsse telsizden duyarsın:** itibarı "düşmanca" olan bir pazarın semtinde (pazarın dışında, ~300 m içinde) gezerken Amir telsizden arar: "Evladım, Ortaköy esnafı seni şikâyet etmiş. Dilekçe 3 sayfa, kenarlarına domates resmi bile çizmişler." Telefon haritanda işaret boşsa pazara düşer.
 - **Gönül alma:** pazar kurulduğunda (hafta sonu 07-19) o pazara git, kaçmamış bir tezgâhın önünde E: **çay iste** (15 dk geçer, enerji +3) ya da **tezgâhtan alışveriş yap** (40 ₺, enerji +4). Esnaf barışır: pazar itibarı +1, Esnaf +1, telsizden "dilekçe geri çekildi". İstersen "yine de denetle" ile eski denetim açılır.
