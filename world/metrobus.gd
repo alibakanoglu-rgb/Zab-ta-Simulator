@@ -12,7 +12,7 @@ extends Node
 #          (yol karoları kalır; tamamen geri dönmek için data/routes.json'dan "mb1" kaydını sil, tiles.png'yi v79'dan al).
 
 const ENABLED: bool = true
-const PATH_ID: String = "mb1"
+const PATH_ID: String = "mb1"              # ilk hat (main.metrobus); v125: her örnek kendi path_id'sini taşır
 const TR = preload("res://world3d/terrain3d.gd")
 const UG = preload("res://world/ust_gecit.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
@@ -46,10 +46,19 @@ const SOZLER: Array = [
 	"Kapı kapanırken biri çantasını sıkıştırdı. Kapı açıldı, alkış koptu, kapı kapandı.",
 	"Şoför anons etti: \"Arkadaşlar körüğün üstünde durmayalım.\" Körüğün üstündekiler birbirine baktı.",
 ]
+# v125 U4c-2: Mecidiyeköy–Zincirlikuyu kesitine özgü sözler (mb2'de SOZLER yerine).
+const SOZLER2: Array = [
+	"Mecidiyeköy'de binen herkes Zincirlikuyu'da aktarma yapacak; kapının önü şimdiden pist gibi.",
+	"Plaza çalışanı biri yaka kartını çıkarmayı unutmuş. Metrobüs onu da iş yerine sayıyor.",
+	"Yanındaki genç kulaklığından toplantıya bağlanmış: \"Sesim geliyor mu?\" Geliyor, herkese geliyor.",
+	"Camdan Büyükdere'nin kuleleri görünüyor. Bir teyze: \"Bunların camını kim siler?\" Sorusu havada kaldı.",
+	"İki durak arası kısa; tam oturacak yer buldun, anons geldi. Kalktın.",
+]
 const REKLAM: Array = ["Turkcel · Çekmiyorsa üst geçide çık", "Trendoş · Yarın kapında (inşallah)",
 	"Doyurgan · Aç kalma, aktarmada kalırsın", "Cıvıl · Sıkıştın mı? Yaz bize"]
 
 var main
+var path_id: String = PATH_ID                 # v125: "mb1" Anadolu kesiti, "mb2" Şişli kesiti
 var riding: bool = false
 var waiting: bool = false
 var _pi: int = -1
@@ -70,8 +79,27 @@ static var _cor: Dictionary = {}
 static var _cor_key: String = ""
 
 
-func setup(m) -> void:
+func setup(m, pid: String = PATH_ID) -> void:
 	main = m
+	path_id = pid
+
+
+# v125: çarpışma kümesi anahtarı hatta özgü (iki hat birbirinin bariyerini silmesin; ilk hat eski adını korur).
+func _solid_key() -> String:
+	return "metrobus" if path_id == PATH_ID else "metrobus_" + path_id
+
+
+# v125: main hangi hattın "etkin" olduğuna (üst geçit, kapı, iç kamera) oyuncuya en yakın istasyonla karar verir.
+func dist2_to(p: Vector2) -> float:          # karesi (px²); yalnız karşılaştırma için
+	var best: float = 1e18
+	for e in _st:
+		best = minf(best, p.distance_squared_to(Vector2(e["c"])))
+	return best
+
+
+func _soz() -> String:
+	var arr: Array = SOZLER2 if path_id != PATH_ID else SOZLER
+	return String(arr[randi() % arr.size()])
 
 
 # city3d: bu karo metrobüs koridorunda mı (rastgele zebra/rögar çizilmesin)?
@@ -102,7 +130,7 @@ static func in_corridor(tx: int, ty: int) -> bool:
 
 func _ensure() -> void:
 	var tr = main.traffic
-	var key: String = "%s|%d" % [Game.region, tr.paths.size()]
+	var key: String = "%s|%d|%s" % [Game.region, tr.paths.size(), path_id]   # v125: hat adı da anahtarda (metrobus_kapi3d yeniden kurar)
 	if key == _key:
 		return
 	_key = key
@@ -115,15 +143,15 @@ func _ensure() -> void:
 	if _root != null:
 		_root.queue_free()
 		_root = null
-	Game.set_solids("metrobus", [])
+	Game.set_solids(_solid_key(), [])
 	for i in tr.paths.size():
-		if String(tr.paths[i]["id"]) == PATH_ID and String(tr.paths[i]["kind"]) == "metrobus":
+		if String(tr.paths[i]["id"]) == path_id and String(tr.paths[i]["kind"]) == "metrobus":
 			_pi = i
 	if _pi < 0:
 		return
 	var route: Dictionary = {}
 	for r in Game.routes:
-		if String(r.get("id", "")) == PATH_ID:
+		if String(r.get("id", "")) == path_id:
 			route = r
 	var p: Dictionary = tr.paths[_pi]
 	var ln: float = float(p["len"])
@@ -209,7 +237,7 @@ func _process(delta: float) -> void:
 			riding = true
 			_soz_t = 6.0
 			Sfx.play("tik", -6.0)
-			main._on_toast("Metrobüse sıkıştın. %s" % SOZLER[randi() % SOZLER.size()])
+			main._on_toast("Metrobüse sıkıştın. %s" % _soz())
 		elif _wait_t > 45.0:
 			_veh["s"] = float(_st[_wait_si]["s"])       # takıldıysa: metrobüs "geldi"
 			_veh["dir"] = _wait_dir
@@ -224,7 +252,7 @@ func _process(delta: float) -> void:
 		if _soz_t <= 0.0:
 			_soz_t = 24.0
 			if randf() < 0.6:
-				main._on_toast(SOZLER[randi() % SOZLER.size()])
+				main._on_toast(_soz())
 
 
 # Oyuncu yerden ne kadar yüksekte (peron) — world3d._update_player.
@@ -517,7 +545,7 @@ func _build() -> void:
 	if main.w3d == null:
 		return
 	_root = Node3D.new()
-	_root.name = "Metrobus"
+	_root.name = "Metrobus_" + path_id
 	main.w3d.add_child(_root)
 	_mat = StandardMaterial3D.new()
 	_mat.vertex_color_use_as_albedo = true
@@ -532,7 +560,7 @@ func _build() -> void:
 	_build_corridor(caps)
 	for si in _st.size():
 		_build_station(si, caps)
-	Game.set_solids("metrobus", caps)
+	Game.set_solids(_solid_key(), caps)
 
 
 # Örnekte (s) yerel nokta → dünya (zemine oturur), o başlangıca göre.

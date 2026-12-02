@@ -46,6 +46,9 @@ var otobus = preload("res://world/otobus_hatti.gd").new()   # v67 U4 cadde durak
 var durak_bin = preload("res://world/durak_binis.gd").new()   # v90 U4c durakta bekleyenler cadde otobüsüne biner (ENABLED)
 var gece_tr = preload("res://world/gece_trafik.gd").new()   # v91 U6b gece park eden araçlar (ENABLED)
 var metrobus = preload("res://world/metrobus.gd").new()   # v80 U4b metrobüs koridoru, üst geçitli istasyonlar (ENABLED)
+var metrobus2 = preload("res://world/metrobus.gd").new()   # v125 U4c-2 Mecidiyeköy–Zincirlikuyu kesiti (routes.json "mb2")
+const MB_IKINCI_HAT: bool = true             # v125 KAPATMA: false → ikinci kesit kurulmaz (yol karoları kalır, metrobüsler durmadan gider)
+var metrobus_hatlar: Array = []               # v125: tüm hatlar; "metrobus" o an oyuncuya en yakın (etkin) hat
 var ust_gecit = preload("res://world/ust_gecit.gd").new()   # v87 U4c-b metrobüs üst geçidinde yürüme (ENABLED)
 var simit = preload("res://world/simit_arabasi.gd").new()   # v88 U6b kaldırımda itilen simitçi arabaları (ENABLED)
 var kuruyemis = preload("res://world/kuruyemis.gd").new()   # v82 U3m-c Yemiş kuruyemişçileri E menüsü (ENABLED)
@@ -174,6 +177,11 @@ func _build_world() -> void:
 	gece_tr.setup(self)
 	add_child(metrobus)
 	metrobus.setup(self)
+	metrobus_hatlar = [metrobus]
+	if MB_IKINCI_HAT:
+		add_child(metrobus2)
+		metrobus2.setup(self, "mb2")
+		metrobus_hatlar.append(metrobus2)
 	add_child(ust_gecit)
 	ust_gecit.setup(self)
 	add_child(simit)
@@ -995,8 +1003,24 @@ func _load() -> void:
 
 
 # ---------- her kare ----------
+# v125 U4c-2: üst geçit, kapı/peron ayrıntısı, metrobüs içi ve E/HUD hep "metrobus"u okur; birden çok hat varken
+# oyuncu hiçbir hatla meşgul değilse (binmemiş, beklemiyor, üst geçitte değil) en yakın istasyonlu hat etkin olur.
+func _mb_sec() -> void:
+	if metrobus_hatlar.size() < 2 or metrobus.riding or metrobus.waiting or ust_gecit.on:
+		return
+	var best = metrobus
+	var bd: float = float(metrobus.dist2_to(player.position))
+	for h in metrobus_hatlar:
+		var d: float = float(h.dist2_to(player.position))
+		if d < bd - 1.0:
+			bd = d
+			best = h
+	metrobus = best
+
+
 func _physics_process(delta: float) -> void:
 	_update_daylight()
+	_mb_sec()
 	_ambient_gulls(delta)
 	# fare: oyun sırasında yakalı (kamera), başlık/duraklatma ekranında serbest
 	var want_capture: bool = not title.active and not (map_open and harita_modu.ENABLED)   # v120: haritada fare serbest

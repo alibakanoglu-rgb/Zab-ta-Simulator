@@ -4583,5 +4583,43 @@
 "dash": false,
 "lbl": null,
 "kurp": true
+},
+{
+"id": "mb2",
+"n": "34 Metrobüs: Mecidiyeköy–Zincirlikuyu (D-100 kesiti)",
+"k": "metrobus",
+"c": "#d81e2a",
+"w": 6,
+"pts": [
+[
+969,
+70
+],
+[
+995,
+73
+],
+[
+1030,
+71
+],
+[
+1063,
+64
+]
+],
+"d": "Şişli'de D-100'ün ortasında bariyerli metrobüs yolu. Mecidiyeköy köprüsünün altından Zincirlikuyu aktarmasına.",
+"dash": false,
+"lbl": null,
+"duraklar": [
+[
+"Mecidiyeköy",
+0.13
+],
+[
+"Zincirlikuyu",
+0.87
+]
+]
 }
 ]

@@ -21,7 +21,7 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U4c-2. Metrobüs ikinci kesit (Zincirlikuyu–Mecidiyeköy):** harita v113'te açıldı (`tools/harita_genislet.py sisli`). Kalan: `mb2` koridoru (Barbaros'un batısında, Büyükdere'nin güneyinde, y≈66-74, Barbaros ve Halaskargazi'yi KESMESİN; ör. [[1070,66],[1030,72],[990,74],[950,72]]) — `tools/harita_genislet.py`'ye `YOLLAR` kaydı ekleyip yeniden çalıştır. `world/metrobus.gd` tek hat (`PATH_ID = "mb1"`) için yazıldı; ust_gecit, metrobus_kapi3d, metrobus_ici3d `main.metrobus`'u okuyor → ikinci örnek (`metrobus2`, PATH_ID değişken) ya da hat listesi gerekir. Duraklar: Zincirlikuyu, Mecidiyeköy.
+**U4c-3. İki metrobüs kesiti arası (gözlem):** v125'te mb2 ayrı, kısa bir hat; mb1 ile bağlantısı yok (araya Boğaz giriyor). İleride Zincirlikuyu ucundan 15 Temmuz Köprüsü'ne "dış bağlantı" (k = "dis") metrobüs seferi düşünülebilir — harita köprüsü yoksa ekran kararmasıyla aktarma. Test geri bildirimiyle istasyon yerleri (Mecidiyeköy 0.13, Zincirlikuyu 0.87) `tools/metrobus_yol.py mb2 --yaz` ile ayarlanır.
 **U6b. Araç çeşitliliği devamı:** (v84'te kurye, kamyonet, servis, çöp, ambulans, itfaiye; v88'de simitçi arabası geldi.) Gece park + çarpışma boyu v91'de bitti. v124'te park edenlere dörtlü + alarm ışığı geldi (`world3d/park_isik3d.gd`). Kalan: gündüz de ara sokaklarda kalıcı park araçları (street_furniture3d park araba statik) ile trafik araçları üst üste binebilir — gözlem gerekirse.
 
 
@@ -41,6 +41,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v125: U4c-2 Mecidiyeköy–Zincirlikuyu metrobüs kesiti (`routes.json` "mb2", `tools/metrobus_yol.py mb2`); `world/metrobus.gd` artık hat başına örnek (`path_id`), `main.metrobus` oyuncuya en yakın etkin hat (`main._mb_sec`). Kapatma: `main.gd` `MB_IKINCI_HAT`.
 - v124: U6b kısmi: gece park eden binek araçlarda dörtlü (turuncu, %35) ve torpido alarm LED'i (%40) (`world3d/park_isik3d.gd` ENABLED; 90 m, en fazla 48 araç).
 - v123: H12 kuzey kenarın ötesi sahte uzak şehir (`world3d/kuzey_sehir3d.gd` ENABLED): tepeler, apartman yığınları, Levent kule kümesi, gece pencereleri.
 - v122: Ö7 bitti: sağ tık basılı omuz üstü odak (`world3d/odak3d.gd` ENABLED; hedef vurgusu, sol tık hedefle etkileş, Q odaktaki esnafı uyarır, kısa sağ tık = Q); pazar/tezgâh/diyalog seçenekleri `S.clickable` satırları.

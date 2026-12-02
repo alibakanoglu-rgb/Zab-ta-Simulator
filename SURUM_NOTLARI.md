@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v125 — 02.12.2026 (test bekliyor)
+- **Avrupa yakasına metrobüs geldi (U4c-2):** Şişli'de, Büyükdere Caddesi'nin güneyinde D-100'ün ortasından giden ikinci metrobüs kesiti: **Mecidiyeköy** ve **Zincirlikuyu** istasyonları, aralarında ≈420 m bariyerli yol, iki yanda ikişer şeritli araç trafiği.
+- Anadolu yakasındaki hat neyse bu da o: yan merdivenden üst geçide çık, turnikede kart bas (27 ₺), orta merdivenden perona in, peronda **E** ile yön seç; körüklü metrobüs gelir, kapılar açılır, binersin. İçeriden/dışarıdan kamera (V) ve peron kalabalığı burada da çalışır.
+- Bu hatta yolculara özgü yeni sözler (plaza çalışanları, aktarma pisti, "sesim geliyor mu?").
+- "Köprü altı kılıf tezgâhı" görev noktası metrobüs yolunun içinde kalıyordu; birkaç metre güneye, üst geçidin dibindeki kaldırıma taşındı.
+- **Kapatma:** `main.gd` → `const MB_IKINCI_HAT: bool = true` satırını `false` yap (yol karoları kalır, metrobüsler durmadan gider). Her iki hattı birden kapatmak için eskisi gibi `world/metrobus.gd` → `ENABLED`.
+- Riskler: orta. Üst geçit, kapı ve metrobüs içi ayrıntıları aynı anda tek hatta çalışır; oyun hangisinin "etkin" olduğunu oyuncuya en yakın istasyona bakarak seçer (binmişken/beklerken değişmez). İki yaka arası gidip gelince peron kalabalığı bir kez yeniden kurulur (küçük takılma olabilir).
+
 ## v124 — 02.12.2026 (test bekliyor)
 - **Park etmiş araçlar artık canlı (U6b):** gece kaldırıma park eden arabaların bir kısmı **dörtlüleri yakıp** bekliyor — dört köşede turuncu, tık tık yanıp sönen sinyal ("iki dakikalığına bıraktım abi").
 - Diğerlerinin bir kısmında torpido üstünde **kırmızı alarm ışığı** iki saniyede bir göz kırpıyor; geri kalanı sessizce park etmiş.
