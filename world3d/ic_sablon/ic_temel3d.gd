@@ -20,6 +20,7 @@ const TR3 = preload("res://world3d/terrain3d.gd")
 const TURLER: Dictionary = {
 	"banka": preload("res://world3d/ic_sablon/banka_ici3d.gd"),
 	"okul": preload("res://world3d/ic_sablon/okul_ici3d.gd"),         # v179 D2
+	"spor": preload("res://world3d/ic_sablon/spor_ici3d.gd"),         # v180 D3
 }
 
 var _ic = null                               # aktif tür modülü (içerideyken)

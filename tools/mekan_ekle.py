@@ -56,6 +56,18 @@ OKUL = [
 	("Beşiktaş Ortaokulu (kurgusal)", "Beşiktaş", "Maç günü teneffüste herkes forma giyer; nöbetçi öğretmen tarafsız."),
 	("Kadıköy Lisesi (kurgusal)", "Kadıköy Çarşı", "Okul çıkışı Moda yokuşu öğrenciyle dolar; dondurmacı servis saatini bilir."),
 ]
+# v180 D3: spor salonları (parodi adlar)
+SPOR = [
+	("Demir Fitness", "Kadıköy Çarşı", "Bodrum katta; ayna duvarı, bas sesi ve hep aynı aleti kullanan abi."),
+	("FormAl Spor Merkezi", "Aksaray-Laleli", "Toptancılar öğle arası koli taşımayı antrenman sayıyor; hoca saymıyor."),
+	("Kasımpaşa Gym", "Kasımpaşa-Tepebaşı", "Kayıtlar başladı %50, 2019'dan beri."),
+	("Bahariye Fitness", "Bahariye-Caddebostan", "Sabahları bantta emekliler, akşamları aynada selfie kuyruğu."),
+	("Beşiktaş Spor Salonu", "Beşiktaş", "Maç akşamı boşalır, maçtan sonra hırsla dolar."),
+	("Vefa Gym", "Süleymaniye-Vefa", "Bozacının üst katı; antrenmandan sonra boza, bozadan sonra pişmanlık."),
+	("Şehremini Spor Salonu", "Çapa-Şehremini", "Hastane çalışanları nöbet çıkışı gelir; antrenör herkese \"hocam\" der."),
+	("Taksim Fitness Club", "Taksim", "Gece yarısına kadar açık; komşular müzik sesini ezbere biliyor."),
+	("Kumkapı Gym", "Kumkapı-Yenikapı", "Balıkçılar sabah kasaları taşıyıp gelir: \"Ben ısındım hocam.\""),
+]
 
 
 def yukle(bolge_dir):
@@ -115,7 +127,7 @@ def main():
 	yp, yv, yt = yukle("data/yarimada")
 	nid = max(v["id"] for v in iv) + 1
 	ek_i = ek_y = 0
-	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL]
+	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR]
 	for ad, semt, acik, kat, onem in liste:
 		if any(v["n"] == ad for v in iv):
 			continue

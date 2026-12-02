@@ -16,6 +16,14 @@
 			"kategori": ["saglik", "kamu"],
 			"saat": [7.5, 17.0],
 			"kapali_gun": [5, 6]
+		},
+		"spor": {
+			"ad": "Spor salonu",
+			"anahtar": ["Fitness", "Gym", "Spor Salonu", "Spor Merkezi"],
+			"haric": [],
+			"kategori": ["eglence", "esnaf", "kamu"],
+			"saat": [6.0, 24.0],
+			"kapali_gun": []
 		}
 	}
 }

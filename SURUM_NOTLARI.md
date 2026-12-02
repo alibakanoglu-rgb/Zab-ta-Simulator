@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v180 — 03.12.2026 (test bekliyor)
+- **Spor salonları (D3).** 9 yeni salon (Demir Fitness, FormAl Spor Merkezi, Kasımpaşa Gym, Vefa Gym, Kumkapı Gym...; 4'ü yarımadada). Her gün 06.00-24.00 açık. Kapının önünde kaldırıma taşmış sarı "Kayıtlar başladı %50" tabelası (zabıtanın klasik işgal konusu; çarpışması var).
+- **İçeride:** resepsiyon + turnike + renkli içecek dolabı, cama bakan 4 koşu bandı ve tavanda müzik kanalı açık TV, boydan boya ayna duvarı ve dambıl rafı, bench press, squat kafesi, kablo istasyonu, soyunma odası kapısı, hoparlörler, "BUGÜN BACAK GÜNÜ" levhası, siyah kauçuk zemin, sarı-siyah şerit, tavanda mor neon.
+- **Saate göre kalabalık:** sabah bantlarda emekliler (biri telefonda "Yürüyorum işte"), öğlen beyaz yakalılar, akşam 18-22 tıklım tıklım; aynada dambıl çalışanlar, aynaya selfie çeken genç, bench'in yanında sohbet eden "hep aynı aleti kullanan abi"; antrenör aletlerin arasında dolaşıp durur.
+- **Antrenman = ritim mini oyunu:** resepsiyondan günlük giriş (150 ₺) ya da aylık üyelik (1.200 ₺) al; bir aletin yanında E → ekranda "ŞİMDİ!" yazdığı anda E'ye bas (8 tekrar). Erken basarsan o tekrar yanar. İyi ritim daha az enerji harcatır ve "form" kazandırır. Resepsiyonda protein shake ve zabıta denetimi (gündüz kaldırım tabelası, gece 22'den sonra yüksek müzik şikâyeti).
+- **Test:** akşam 19.00 civarı yarımadada Vefa Gym ya da Kumkapı Gym'e gir; resepsiyondan giriş al, koşu bandının yanında E ve ritmi tut.
+- **Riskler:** ritim penceresi (±0.22 sn) kare hızına bağlı değil ama yavaş bilgisayarda dar gelebilir (`spor_ici3d.gd` → `PENCERE`). Koşu bandındakiler yürüyüş pozunda.
+- **Kapatma:** `world3d/ic_sablon/ic_temel3d.gd` → TURLER'deki `"spor"` satırını sil; tüm yeni türler için `IC_ENABLED = false`.
+
 ## v179 — 03.12.2026 (test bekliyor)
 - **Okullara girilebiliyor (D2).** Mevcut 5 okul (Çapa, Kasımpaşa, Moda lisesi, Tarlabaşı Ortaokulu, Yeldeğirmeni İlkokulu) ve 8 yeni kurgusal okul (Süleymaniye, Balat, Samatya, Kumkapı, Beyazıt, Aksaray, Beşiktaş, Kadıköy; 6'sı yarımadada da var). Kapının yanında lacivert "T.C. ... OKULU" tabelası.
 - **İçeride:** boydan boya koridor (gezi fotoğrafları panosu, "Sessiz olalım", kupa dolabı: "masa tenisi 3.lüğü", Öğretmenler Odası kapısı, düdüklü nöbetçi öğretmen), koridora açık kantin (tost makinesi, ayran dolabı, fiyat listesi, masalar) ve camlı duvarlı 6-B sınıfı (12 çift kişilik sıra, akıllı tahta ile yeşil tebeşir tahtası yan yana, öğretmen masası, pencere önünde saksılar).

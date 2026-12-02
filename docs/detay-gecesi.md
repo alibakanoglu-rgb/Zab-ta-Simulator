@@ -45,7 +45,7 @@ Her satır: dış görünüş · iç düzen · insanlar · zabıta/oyuncu etkile
   kayıp çocuk/servis kaçıran öğrenci olayı (yardım), veli toplantısı esprisi.
 - Mizah: kantinci "tost bitti, ayran var"; teneffüste top duvarın öbür yanına kaçar, sen getirirsin.
 
-**D3 Spor salonu** ("Demir Fitness", "Kasımpaşa Gym", "FormAl Spor Merkezi")
+**D3 Spor salonu** ("Demir Fitness", "Kasımpaşa Gym", "FormAl Spor Merkezi") — ✔ v180 kodlandı (`spor_ici3d.gd`)
 - Dış: bodrum ya da üst kat, cama yapıştırılmış "Kayıtlar başladı %50", kapıda protein tozu reklamı.
 - İç: koşu bantları sırası (TV'de müzik kanalı), dambıl rafı + ayna duvarı, bench, squat kafesi, kablo istasyonu, soyunma odası kapısı,
   resepsiyon (turnike, smoothie dolabı), hoparlörde yüksek müzik.

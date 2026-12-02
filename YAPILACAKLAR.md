@@ -23,7 +23,6 @@ _(boş)_
 
 **D1b. Banka ince ayar (v178 sonrası, test geri bildirimiyle):** güvenlik görevlisi ve veznedar D5'te kendi modeline geçer; dış ATM cephe hizası (gömülme/boşluk) gözlemle ayarlanır; dışarıda ATM kuyruğu (gündüz 1-2 kişi) ve kapalı saatte inik kepenk görseli eklenebilir.
 **D2b. Okul dışı (v179 sonrası):** okul çıkışında (15.30-16.30) kapı önünde servis minibüsü kuyruğu + seyyar satıcı modelleri (çiğköfteci, pamuk şekerci) sokakta görünsün; teneffüste bahçe (şimdilik okul içi tek oda). Servis şoförü + hostes D5 modelleriyle.
-**D3. Spor salonu:** aletler, ayna duvarı, antrenör, saate göre kalabalık; oyuncu antrenmanı (ritim mini oyunu → enerji/itibar).
 **K7a. Metro girişi + bilet holü (görsel geldi: `art/referans/metro/`, gözlem defterde §4):** cam saçak + "M" totemi + yürüyen merdiven girişi ölçülere göre; içeride bilet holü (turnike ×6, kart makinesi, çini pano, yön tabelaları). Peron ve tren içi için görsel bekleniyor (K7b).
 **D4. Eczane + nöbetçi eczane sistemi:** gece kapalı eczanede en yakın nöbetçi eczane yazısı, haritada işaret; iç mekân.
 **D5. İnsan tipleri paketi 1 (hizmet):** banka memuru, güvenlik, öğretmen, kantinci, servis şoförü + hostes, eczacı, antrenör, muhtar, emlakçı → `data/karakterler.json` tarifleri + replikler; ilgili iç mekânlara yerleşir.
@@ -95,6 +94,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v180: D3 spor salonu (`world3d/ic_sablon/spor_ici3d.gd`, ritim mini oyunu), 9 yeni salon, kaldırım A-tabelası.
 - v179: D2 okul içi (`world3d/ic_sablon/okul_ici3d.gd`: koridor, kantin, sınıf, zil saatleri), 8 yeni okul.
 - v178: D0+D1 iç mekân tabanı (`world3d/ic_sablon/ic_temel3d.gd`, `data/ic_mekan.json`) + banka şubesi içi (`banka_ici3d.gd`), 15+8 yeni banka (`tools/mekan_ekle.py`), sokakta ATM.
 - v177: ACİL (kullanıcı testi) yarımadada simge yapı yerindeki geçilmez düz daireler kaldırıldı (`osm_bolge.py` SIMGE_KARO=False).
