@@ -54,6 +54,33 @@ HILLS = {
 		(390, 320, 14, 12), (225, 80, 10, 40), (300, 200, 4, 120),
 	],
 }
+# v174 gerçek ölçekli Tarihi Yarımada: yedi tepe + vadiler gerçek enlem/boylamla (yaklaşık rakımlar, m).
+# Karo dönüşümü tools/osm_bolge.py ile aynı (LAT1/LON0 köşe, 6 m karo). (enlem, boylam, m, yarıçap m)
+YARIMADA_LL = [
+	# yedi tepe
+	(41.0095, 28.9800, 40, 330),    # 1. Sarayburnu–Ayasofya–Sultanahmet
+	(41.0085, 28.9712, 48, 280),    # 2. Çemberlitaş
+	(41.0130, 28.9640, 60, 420),    # 3. Beyazıt–Süleymaniye
+	(41.0195, 28.9495, 66, 420),    # 4. Fatih Camii
+	(41.0275, 28.9495, 62, 330),    # 5. Yavuz Selim (Çukurbostan)
+	(41.0300, 28.9335, 76, 480),    # 6. Edirnekapı–Mihrimah
+	(41.0060, 28.9360, 60, 560),    # 7. Cerrahpaşa–Kocamustafapaşa (Kserolofos)
+	(41.0215, 28.9400, 64, 300),    # Karagümrük sırtı (4.–6. tepe arası yayla)
+	# vadiler: Bayrampaşa deresi (Lykos) Topkapı'dan Vatan Caddesi boyunca Aksaray–Yenikapı'ya iner
+	(41.0160, 28.9300, 30, 230), (41.0128, 28.9400, 22, 230), (41.0092, 28.9478, 13, 220), (41.0055, 28.9520, 6, 220),
+	# Atatürk Bulvarı vadisi (3. ve 4. tepe arası, Bozdoğan Kemeri bunu aşar) → Unkapanı
+	(41.0165, 28.9560, 26, 170), (41.0205, 28.9580, 14, 170), (41.0235, 28.9600, 5, 200),
+	# Haliç yamaçları: Fener–Balat sahil düzlüğü, Cibali
+	(41.0300, 28.9480, 14, 160), (41.0260, 28.9560, 10, 160),
+	# Galata–Beyoğlu: kule tepesi, Şişhane, Cihangir sırtı; Kasımpaşa vadisi
+	(41.0256, 28.9741, 38, 150), (41.0285, 28.9735, 54, 200), (41.0318, 28.9830, 58, 220),
+	(41.0340, 28.9775, 60, 260), (41.0330, 28.9660, 6, 260),
+]
+if REGION == 'yarimada':
+	import math as _m
+	_KX = 111320.0 * _m.cos(_m.radians((40.995 + 41.036) / 2)) / 6.0
+	_KY = 110950.0 / 6.0
+	HILLS['yarimada'] = [((lo - 28.918) * _KX, (41.036 - la) * _KY, hp, r / 6.0) for (la, lo, hp, r) in YARIMADA_LL]
 # v61 H6c falez: bu kıyı kesiminde kara suya dik yarla iner (kıyı bandı 0 m'ye çekilmez).
 # x0..x1 karo aralığı, (hx, hy, hr) limanın çevresi falez değil (Kaleiçi limana basamaklanır), top = yar yüksekliği (m).
 # Çıktıda: falezin dibindeki ilk su karoları (water1) yar tepesinin yüksekliğini taşır; 3D (kaide3d.cliff) bunu
@@ -61,8 +88,8 @@ HILLS = {
 CLIFF = {
 	'antalya': {'x0': 272, 'x1': 540, 'hx': 422, 'hy': 291, 'hr': 24, 'top': 32.0},
 }.get(REGION)
-BASE = {'istanbul': 22.0, 'bodrum': 30.0, 'antalya': 28.0, 'adana': 4.0}.get(REGION, 12.0)   # kontrol noktası olmayan kara
-NOISE_M = {'adana': 1.2, 'bodrum': 6.0}.get(REGION, 4.0)
+BASE = {'istanbul': 22.0, 'yarimada': 24.0, 'bodrum': 30.0, 'antalya': 28.0, 'adana': 4.0}.get(REGION, 12.0)   # kontrol noktası olmayan kara
+NOISE_M = {'adana': 1.2, 'bodrum': 6.0, 'yarimada': 3.0}.get(REGION, 4.0)
 
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 num = np.full((H, W), BASE * 0.15, np.float32)
@@ -128,6 +155,8 @@ for v in json.load(open(RDIR + '/venues.json')):
 	if 'İskele' in v['n']:
 		cx = v['x'] / 100.0 * W
 		cy = v['y'] / 100.0 * H
+		if REGION == 'yarimada' and dist[min(H - 1, int(cy)), min(W - 1, int(cx))] > 10:
+			continue                          # v174: kıyıdan içeri taşınmış iskele mekânı (Balat, Kasımpaşa) krater açmasın
 		pin0 |= (xx0 - cx) ** 2 + (yy0 - cy) ** 2 <= 7.0 ** 2
 h[pin0] = 0.0
 
@@ -235,6 +264,11 @@ for flat in order[:20000]:
 	n = max(1e-6, (dx * dx + dy * dy) ** 0.5)
 	picks.append((x0, y0, round(dx / n, 3), round(dy / n, 3)))
 seyir = [{'x': int(px), 'y': int(py), 'dir': [fx, fy], 'h': round(float(h[py, px]), 1), 'semt': semt_ad(px, py)} for (px, py, fx, fy) in picks]
+if REGION == 'yarimada':
+	# v174: yarımadanın seyir noktaları osm_bolge.py'de elle seçildi (Pierre Loti yok, Süleymaniye, Sarayburnu...); yalnız yükseklik güncellenir
+	seyir = json.load(open(RDIR + '/seyir.json'))
+	for s_ in seyir:
+		s_['h'] = round(float(h[min(H - 1, int(s_['y'])), min(W - 1, int(s_['x']))]), 1)
 json.dump(seyir, open(RDIR + '/seyir.json', 'w'), ensure_ascii=False, indent=1)
 print('seyir terası', len(seyir), [s_['semt'] for s_ in seyir])
 

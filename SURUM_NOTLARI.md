@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v174 — 03.12.2026 (test bekliyor)
+- **Tarihi Yarımada'nın yedi tepesi:** deneme bölgesi artık dümdüz değil. Gerçek rakımlara yakın: Sultanahmet–Ayasofya ~35 m, Beyazıt ~53 m, Fatih ~60 m, Edirnekapı (Mihrimah) ~69 m; Aksaray, Unkapanı ve Kasımpaşa vadide, Eminönü–Karaköy kıyıda deniz seviyesinde.
+- Camiler tepelerin üstünde: Haliç'ten ya da Galata Köprüsü'nden bakınca Süleymaniye, Fatih, Yavuz Selim siluetinin basamak basamak yükseldiğini görmelisin. Galata Kulesi kendi tepesinde, Cihangir sırtı Kabataş'a iniyor.
+- Dik yaya sokaklarında **merdivenli sokaklar** (312 karo), yokuşta yürüme/araç hızı değişir (eski haritadaki gibi). Simge yapıların çevresi düz teras.
+- Fıskiye ve küçük havuzlar (Sultanahmet, Gülhane) haritada çim/meydan oldu: arazide deniz seviyesine çukur açıyorlardı.
+- **Test:** yarımadada Eminönü'nden Süleymaniye'ye, Aksaray'dan Fatih'e yürü/sür; Galata Köprüsü'nden yarımadaya bak. Havada kalan bina, yoldan kopuk kaldırım ya da bina tabanında boşluk görürsen F6 ile kaydet.
+- **Kapatma:** `data/yarimada/height.png` dosyasını silersen bölge eski düz haline döner (diğer şehirlerin tepeleri etkilenmez); tüm arazi için `world3d/terrain3d.gd` → `ENABLED = false`. Risk: orta-düşük (arazi sistemi İstanbul'da test edildi; yarımadada yoğun OSM sokak ağıyla ilk kez).
+
 ## v173 — 03.12.2026 (test bekliyor)
 - **Tarihi Yarımada'da gerçekçi ada dokusu (K5):** büyük bina adaları artık içi dolu tek blok değil; sokaktan ~18 m içerisi **ağaçlı arka bahçe / iç avlu**. Yukarıdan (F7 hayalet) bakınca Fatih–Aksaray adalarının ortasında yeşil avlular görünür, binaların avluya bakan arka cepheleri pencereli ve balkonlu.
 - **Parseller yola dönük:** binalar artık 3×3 karoluk ızgarayla bölünmüyor; her bina cephesi sokağa bakan 12-18 m'lik şerit, arkaya doğru uzanıyor. Köşelerde L biçimli köşe binası oluşuyor; aynı binanın tüm parçaları aynı kat ve renkte → sokak boyunca bina bina değişen siluet.

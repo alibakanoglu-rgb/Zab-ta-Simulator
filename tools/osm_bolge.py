@@ -322,6 +322,15 @@ ker[:3, :] = ker[-3:, :] = True
 ker[:, :3] = ker[:, -3:] = True
 T[ker & kara] = LOCKED
 
+# v174: kara içindeki küçük su parçaları (Sultanahmet/Ayasofya fıskiyeleri, park havuzları; <200 karo) arazide
+# krater açıyordu (su = deniz seviyesi) → parkta çim, değilse meydan
+_sl, _sn = ndimage.label(T == WATER)
+_ss = ndimage.sum(np.ones_like(_sl), _sl, range(1, _sn + 1))
+_kucuk = np.isin(_sl, [i + 1 for i, s_ in enumerate(_ss) if s_ < 200]) & kara
+_parkli = ndimage.binary_dilation(T == PARK, iterations=2)
+T[_kucuk & _parkli] = PARK
+T[_kucuk & ~_parkli] = PLAZA
+
 # v173 K5: yol kavşaklarında kalan 1-2 karoluk bina kırıntıları (6-12 m'lik "kule") meydan olur
 _kl, _kn = ndimage.label(T == BUILD)
 _ks = ndimage.sum(np.ones_like(_kl), _kl, range(1, _kn + 1))
@@ -594,3 +603,7 @@ for v in V:
 	do.ellipse((x - 2, y - 2, x + 2, y + 2), fill=c)
 on.save('tools/osm_onizleme.png')
 print('karo türleri:', {k: int((T == k).sum()) for k in range(14) if (T == k).any()})
+
+# v174: karo haritası değişince arazi (yedi tepe) yeniden üretilmeli
+import subprocess
+subprocess.run([sys.executable, 'tools/arazi_uret.py', 'yarimada'], check=True)
