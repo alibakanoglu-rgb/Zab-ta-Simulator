@@ -6,6 +6,7 @@ En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemed
 - **Tramvayda körüğe geç:** tramvaydayken **B** tuşu → orta körüğün döner tablasının üstüne geçersin; virajda iki modülün ayaklarının altında ayrı ayrı döndüğünü tam ortadan görürsün. B ile kapı önüne geri dönersin.
 - **Durakta gerçekten inen-binen var:** kapı önünde tutunan yolcular durakta kapıdan dışarı yürüyüp iner, birkaç saniye sonra yerlerine yeni yüzler binip tavan borusuna tutunur.
 - Kalabalık saatte (07-10, 17-20) kapı önlerinin çoğu değişir, ara sıra "klasik İstanbul düellosu" lafı gelir; sakin saatte birkaç kişi iner, az kişi biner (kapı önü boşalabilir).
+- Küçük ek: M haritasında açık dilekçesi olan düşmanca pazarın yazısına "· DİLEKÇE: gönül al" eklenir (v141 şikâyetinin hatırlatıcısı).
 - **Test:** T1 durağında E ile bin → B'ye bas (körük), virajda etrafa bak; B ile geri dön → bir sonraki durakta kapılara bak.
 - **Kapatma:** körük + inen-binen birlikte `world3d/tramvay_ici3d.gd` → `ENABLED = false` (tüm iç mekân); yalnız inen-binen için `KAPI_DEGIS = false`. Riskler: düşük-orta — yürüyen yolcu kapıdan çıkarken peron yüksekliğini bilmiyor (taban hizasında yürür), körükteki kamera tavana yakın akordeon duvara değebilir; model sınırı 70'e çıktı (açılışta hafif takılma olursa `_ay.en_cok` düşürülür).
 

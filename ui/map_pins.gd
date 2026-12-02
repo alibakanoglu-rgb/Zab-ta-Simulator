@@ -78,6 +78,9 @@ func _draw() -> void:
 			draw_string(font, p + Vector2(rad + 5.0, 5.0), String(v["n"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
 		if pz_ton != "" and pz_ton != "orta":
 			var ys: String = "Pazar: " + ("güler yüzlü" if pz_ton == "iyi" else "düşmanca")
+			var gd = Game.flags.get("pazar_gonul", {})       # v142: açık dilekçe (world/pazar_sikayet.gd)
+			if pz_ton == "kotu" and gd is Dictionary and (gd as Dictionary).has(str(int(v.get("id", -1)))):
+				ys += " · DİLEKÇE: gönül al"
 			draw_string_outline(font, p + Vector2(rad + 6.0, 20.0), ys, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0, 0, 0, 0.85))
 			draw_string(font, p + Vector2(rad + 6.0, 20.0), ys, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, _ton_renk(pz_ton).lightened(0.25))
 	if SCOOTER_PINS:
