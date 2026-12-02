@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v141 — 02.12.2026 (test bekliyor)
+- **Pazar sana küsse telsizden duyarsın:** itibarı "düşmanca" olan bir pazarın semtinde (pazarın dışında, ~300 m içinde) gezerken Amir telsizden arar: "Evladım, Ortaköy esnafı seni şikâyet etmiş. Dilekçe 3 sayfa, kenarlarına domates resmi bile çizmişler." Telefon haritanda işaret boşsa pazara düşer.
+- **Gönül alma:** pazar kurulduğunda (hafta sonu 07-19) o pazara git, kaçmamış bir tezgâhın önünde E: **çay iste** (15 dk geçer, enerji +3) ya da **tezgâhtan alışveriş yap** (40 ₺, enerji +4). Esnaf barışır: pazar itibarı +1, Esnaf +1, telsizden "dilekçe geri çekildi". İstersen "yine de denetle" ile eski denetim açılır.
+- Dilekçe açıkken semtte gezersen Amir ara ara hatırlatır ("ikinci dilekçe 5 sayfa olacakmış"). 7 oyun günü içinde gönül almazsan dilekçe müdürlüğe gider: Amir −1.
+- Pazar başına günde en fazla bir şikâyet, saat 08-21; araçta yolcuyken, menü/telefon açıkken gelmez. Açık dilekçe kayda girer.
+- **Test:** bir pazarda haksız tutanaklarla itibarı "düşmanca"ya indir (kırmızı halka) → pazardan çıkıp 100-300 m uzaklaş, ~45 sn gez → telsiz. Sonra hafta sonu pazara gidip bir tezgâhta E.
+- **Kapatma:** `world/pazar_sikayet.gd` → `ENABLED = false` (tezgâhta E eskisi gibi doğrudan denetler). Riskler: düşük — düşmanca pazarda esnafların çoğu kaçmış olabilir, kaçmamış bir tezgâh bulmak gerekebilir; "çay" seçeneği saati 15 dk ileri alır.
+
 ## v140 — 02.12.2026 (test bekliyor)
 - **T1 tramvayının içi artık var:** tramvaya binince içeride, tavan borusuna tutunmuş ayakta duruyorsun (V: dışarıdan kamera).
 - Tramvay içeriden de kurpta kıvrılıyor: dört modül ve aralarındaki körükler (döner tabla, akordeon duvarlar) virajda ayrı ayrı dönüyor; ön modülün açıyla saptığını görürsün.

@@ -49,6 +49,7 @@ var metrobus = preload("res://world/metrobus.gd").new()   # v80 U4b metrobüs ko
 var metrobus2 = preload("res://world/metrobus.gd").new()   # v125 U4c-2 Mecidiyeköy–Zincirlikuyu kesiti (routes.json "mb2")
 var mb_aktarma = preload("res://world/metrobus_aktarma.gd").new()   # v138 U4c-3 köprü seferi (ENABLED)
 var esnaf_ihbar = preload("res://world/esnaf_ihbar.gd").new()   # v139 F3e pazar dışı esnaf ihbarı (ENABLED)
+var pazar_sikayet = preload("res://world/pazar_sikayet.gd").new()   # v141 F3f düşmanca pazar şikâyeti, gönül alma (ENABLED)
 const MB_IKINCI_HAT: bool = true             # v125 KAPATMA: false → ikinci kesit kurulmaz (yol karoları kalır, metrobüsler durmadan gider)
 var metrobus_hatlar: Array = []               # v125: tüm hatlar; "metrobus" o an oyuncuya en yakın (etkin) hat
 var ust_gecit = preload("res://world/ust_gecit.gd").new()   # v87 U4c-b metrobüs üst geçidinde yürüme (ENABLED)
@@ -188,6 +189,8 @@ func _build_world() -> void:
 	mb_aktarma.setup(self)
 	add_child(esnaf_ihbar)
 	esnaf_ihbar.setup(self)
+	add_child(pazar_sikayet)
+	pazar_sikayet.setup(self)
 	add_child(ust_gecit)
 	ust_gecit.setup(self)
 	add_child(simit)
@@ -500,6 +503,8 @@ func _interact() -> void:
 		return                                 # v88: simitçi arabası (al / ruhsat)
 	if scooter_agi.key_e():
 		return                                 # v93: ikili binen gençleri denetle
+	if pazar_sikayet.key_e():
+		return                                 # v141 F3f: dilekçeli pazarda tezgâh önünde gönül alma menüsü
 	if w3d != null and w3d.pazar_esnaf != null and w3d.pazar_esnaf.key_e():
 		return                                 # v126 F3: tezgâhın önünde o esnafı denetle
 	var pos = player.position
@@ -1267,6 +1272,9 @@ func _update_hud() -> void:
 		var pzp: Dictionary = w3d.pazar_esnaf.hud_prompt()
 		if not pzp.is_empty():
 			st.merge(pzp, true)                # v126 F3: tezgâh başında esnaf
+	var gnp: Dictionary = pazar_sikayet.hud_prompt()
+	if not gnp.is_empty():
+		st.merge(gnp, true)                    # v141 F3f: gönül alma
 	var ugp: Dictionary = ust_gecit.hud_prompt()
 	if not ugp.is_empty():
 		st.merge(ugp, true)                    # v87: üst geçitte yürürken

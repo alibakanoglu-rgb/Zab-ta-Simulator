@@ -21,16 +21,16 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U6b. Araç çeşitliliği devamı:** (v84'te kurye, kamyonet, servis, çöp, ambulans, itfaiye; v88'de simitçi arabası geldi.) Gece park + çarpışma boyu v91'de bitti. v124'te park edenlere dörtlü + alarm ışığı geldi (`world3d/park_isik3d.gd`). Kalan: gündüz de ara sokaklarda kalıcı park araçları (street_furniture3d park araba statik) ile trafik araçları üst üste binebilir — gözlem gerekirse.
+_(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşındı.)_
 
 
 ### FAZ 3 — SONRASI
-**F3f. Düşmanca pazarın semtinde şikâyet (F3e'nin tersi, v139 devamı):** itibarı "düşmanca" (≤ −3) pazarın semtinde gezerken ara ara telsizden amir: "Pazar esnafı seni şikâyet etmiş, dilekçe 3 sayfa" → küçük bir "gönül alma" fırsatı (o pazara gidip çay içmek / bir tezgâhtan alışveriş = itibar +1). Ayrı dosya, `ENABLED`; `world/esnaf_ihbar.gd` düzeni.
 **F1b-2g. Tramvay içi ince ayar (v140 testinden sonra):** körükte oyuncunun durabileceği bir ikinci nokta (V ile değil, ayrı tuşla "körüğe geç"), kalabalık saatte kapı açılınca inen-binen yolcu canlandırması (ayaktakilerin kapıdan çıkıp yerine yenilerinin gelmesi).
 **F1b. Karakter modellerini yaygınlaştır (v128 devamı):** v128'de fabrika (`tools/karakter_fabrikasi.py`, `data/karakterler.json`, `tools/glb_kontrol.py`, `world3d/karakter3d.gd`) ve sokak satıcıları bitti. v129'da (1) yakındaki 40 yaya, v130'da (2) pazar kalabalığı + simit arabası satıcısı bitti. v132'de (2b) taksi şoförü, v133'te (2c) dolmuş/otobüs/metrobüs içi şoför + yolcular bitti. v134'te (2d) vapur salonu, v136'da (2e) vapur çaycısı + ocakçı, v140'ta (2f) tramvayın içi bitti. Kalan: (3) dilenci_2..4 çizimleri gelince tarif ekle. Test geri bildirimiyle `karakter3d.poz` açıları ayarlanır.
 **F1 (eski tarif, başvuru için):** Karakterler dış platform (Gemini/Hunyuan) olmadan doğrudan oyuna girebilecek dosya olarak üretilsin. `tools/karakter_fabrikasi.py` (yalnız standart kütüphane + numpy): `data/karakterler.json`'daki tariften (boy, kilo, ten, saç/bıyık, kıyafet katmanları ve renkleri, aksesuar: kasket, başörtüsü, simit tablası, su kasası, mendil, poşet, sırt çantası, fotoğraf makinesi, tespih) **iskeletli .glb** üretir. Gövde düşük poligonlu ama yuvarlatılmış (silindir/küre/kapsül birleşimi, ~2-4k üçgen), vertex color ile boyalı (doku gerekmez), iskelet: hips, spine, chest, neck, head, upperarm/forearm/hand L-R, thigh/shin/foot L-R; her köşe tek kemiğe bağlı (rigid skin). `art/models/karakterler/<ad>.glb` olarak kaydedilir. Godot'ta `world3d/character_anim.gd` ile iskelet kemikleri koddan döndürülerek yürüme/durma/el sallama/çay içme animasyonu (`const ENABLED`). İlk parti: zabıta yedek modeli, simitçi, bakkal, teyze, öğrenci, taksici, turist, dilenci, su satan çocuk, mendil satan kadın. Konsept çizimler `art/concept/` renk/kıyafet referansı. Glb doğrulaması: Python ile glTF JSON + buffer tutarlılığını kontrol eden küçük test (`tools/glb_kontrol.py`). Yayalarda MultiMesh yerine yakındaki ~40 yaya için bu modeller (LOD: uzakta eski kutu modeller).
 
 ## BEKLEYEN (kullanıcı gerektirir)
+- **U6b gözlem (02.12):** ara sokaklarda statik park arabaları (street_furniture3d) ile trafik araçları üst üste biniyor mu? v116 `world3d/park_yer.gd` şeritten 27 px uzak tutuyor; görürsen ekran görüntüsü at, `CLEAR_PX` büyütülür.
 - **Scooter (01.12):** kullanıcı scooter'ı kullanamadığını söyledi; v112 ile tekrar denesin, takılırsa hangi adımda (scooter bulunamıyor mu, F tepki vermiyor mu, binince hareket etmiyor mu) yazsın.
 - **Taksi testi (v108-v110):** kavşakta dönerken ışığı düz yönün eksenine göre okuyabilir; 3D'de kaldırım tarafı (`vehicles.pose_of` şerit işareti) ile taksi iç mekânı/iniş tarafı ve otobüs sol kapısı doğru mu — test gözlemiyle düzeltilir.
 - **Ö3c. Semt köşe/ağaç gözlemi (v104 testinden sonra):** çınar tacının balkonla iç içe geçmesi ve Moda FPS'i test geri bildirimiyle ayarlanır; gerçek Street View gelirse kavisli balkon yarıçapı ve çınar aralığı düzeltilir. Ö3 (GOZLEM.md 8 madde + Ö3b artıkları) v96–v104 arasında bitti.
@@ -41,6 +41,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v141: F3f düşmanca pazarın semtinde Amir telsiz şikâyeti + gönül alma (`world/pazar_sikayet.gd` ENABLED): Game.flags "pazar_gonul", tezgâh önünde E menüsü (çay 15 dk / alışveriş 40 ₺ / denetle), 7 günde alınmazsa Amir −1.
 - v140: F1b-2f T1 tramvayının içi (`world3d/tramvay_ici3d.gd` ENABLED): modül modül kıvrılan iç mekân, körükler, karşılıklı koltuklarda model yolcular, vatman, LED, kapılar; `tram3d.hide_v` + tram_kapi3d gizleme.
 - v139: F3e pazar dışı esnaf telsiz ihbarı (`world/esnaf_ihbar.gd` ENABLED): itibar ≥3 pazarın semtinde patrol.items'a ihbar nesnesi + turuncu !, müdahale → itibar +1, Amir +1.
 - v138: U4c-3 metrobüs köprü seferi (`world/metrobus_aktarma.gd` ENABLED): Zincirlikuyu↔Altunizade uç peronlarında E → kararma + köprü anlatısı → karşı kesitte metrobüste; routes.json `dis4` harita çizgisi.
