@@ -247,7 +247,7 @@ func setup(m) -> void:
 	carsi = preload("res://world3d/carsi_ici3d.gd").new()   # v75 U3i Mısır Çarşısı içi (ENABLED; eminonu'dan sonra)
 	add_child(carsi)
 	carsi.setup(self)
-	mekan = preload("res://world3d/mekan_ici3d.gd").new()   # v146 İ1 girilebilir mekânlar (ENABLED)
+	mekan = preload("res://world3d/cay_bahcesi3d.gd").new()   # v146 İ1 girilebilir mekânlar (ENABLED) + v147 İ2 çay bahçesi alt sınıfı (BAHCE_ENABLED)
 	add_child(mekan)
 	mekan.setup(self)
 	var halic_metro = preload("res://world3d/halic_metro3d.gd").new()   # v81 U3m Haliç Metro Köprüsü (ENABLED)
@@ -600,7 +600,7 @@ func _process(delta: float) -> void:
 		_update_signs()
 	_update_bubbles()
 	_update_beams()
-	rain.emitting = bool(main.weather.raining) and not (mekan != null and mekan.inside)   # v146: içeride yağmur yok
+	rain.emitting = bool(main.weather.raining) and not (mekan != null and mekan.inside and not bool(mekan.acik_hava))   # v146: içeride yağmur yok (v147: çay bahçesinde yağar)
 	rain.global_position = cam.global_position + Vector3(0.0, 16.0, 0.0)
 
 

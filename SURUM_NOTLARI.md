@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v147 — 02.12.2026 (test bekliyor)
+- **Çay bahçelerine girebiliyorsun (açık hava):** Moda, Beşiktaş, Kadıköy, Cihangir, Gülhane, Samatya ve Güvercin (Eminönü) çay bahçelerinin kapısında E → dökme demir kapıdan arnavut taşlı bahçeye girersin. Açık saat 07-24.
+- **Bahçede:** beş koca çınar (benekli gövde, gölge yapan taç), asma çardağı ve üzüm salkımları, ahşap çay kulübesi (bakır semaver, tost makinesi, "TAZE ÇAY" levhası), ekose örtülü aile masaları, laptoplu öğrenciler, taburelerde yaşlı çiftler, tavla oynayan amcalar; çınarlar arasında ampul zincirleri ve fenerler (gece yanar), duvar dibinde begonvil ve sardunyalar.
+- **Manzara:** taş korkuluğun ötesi Boğaz: karşı kıyıda yamaca dizilmiş evler (gece pencereleri yanar), cami silueti, servi ağaçları; denizde vapurlar geçer, bahçenin üstünde martılar döner.
+- **Yaşayan bahçe:** çaycı tepsiyle masalar arasında dolaşır, simitçi ara ara bahçeye girip "Simiiit!" diye tur atar, üç kedi gezinir (bazen ayağına gelir). Kulübede E: çay (çaycı getirir), semaver, kaşarlı tost, kahve falı, tavla, **zabıta denetimi** (fiyat listesi / kaldırım işgali / bardak hijyeni). Simitçiye E: simit al ya da ruhsat sor; kediye E: sev; korkulukta E: manzaraya dal; müşteriye E: sohbet. Yağmurda bahçeye yağmur yağar.
+- **Test:** haritada Moda Çay Bahçesi ya da Beşiktaş Çay Bahçesi'ne git, kapıda E. İçeride korkuluğa yürü (deniz tarafı), kulübeye yaklaş, simitçiyi bekle; akşam 19'dan sonra bir daha gir (ışıklar).
+- **Kapatma:** `world3d/cay_bahcesi3d.gd` → `BAHCE_ENABLED = false` (çay bahçeleri kapıda eski çay menüsüne döner; diğer mekân içleri etkilenmez). Riskler: orta — bahçe sahnesi gerçek konumun 220 m üstünde kurulduğu için korkuluktan aşağı bakınca deniz düzlemi görünür, şehir görünmez (kasıtlı); deniz düzlemi 1200 m kamera menzilinde biter, ufukta sis rengiyle birleşmeyebilir; karşı kıyı sis yoğunsa çok soluk kalabilir (`_kiyi` noktalarını yakınlaştır); masa sandalye çarpışması kutu, çaycı/simitçi rotası çınarın kenarına sürtünebilir.
+
 ## v146 — 02.12.2026 (test bekliyor)
 - **Mekânlara girebiliyorsun:** kıraathaneler/kahvehaneler, esnaf lokantaları, kebapçı-ocakbaşı-köfteciler ve börekçi/pideciler artık birer iç mekân. Kapıda HUD'da "E: içeri gir" yazar; kapalı saatte "Kapalı" (kahvehane 07-24, lokanta 07-22, ocakbaşı 11-02, börekçi 05-20).
 - **Kahvehane:** L tezgâhta semaver ve demlik, arkada çaycı; sağda dört amcanın oynadığı okey masası, solda tavla, duvarda maç açık TV, "Hesap ödenmeden okey açılmaz" levhası. Garson tepsiyle masalar arasında dolaşır. Tezgâhta E: **çay söyle** (çaycı tepsiyle yanına yürüyüp getirir), **okeye dördüncü ol**, **tavla at**, gazete, maç gecesi maç izle.

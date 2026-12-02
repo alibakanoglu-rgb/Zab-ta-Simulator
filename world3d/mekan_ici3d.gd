@@ -57,6 +57,7 @@ const SOHBET: Dictionary = {
 
 var _wd = null
 var inside: bool = false
+var acik_hava: bool = false                 # v147: açık hava mekânı (çay bahçesi) — yağmur yağar
 var floor_y: float = DERIN
 var tip: String = ""
 var _v: Dictionary = {}                     # içinde bulunulan mekân
