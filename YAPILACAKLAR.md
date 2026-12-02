@@ -22,7 +22,6 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
 **U4c-2. Metrobüs ikinci kesit (Zincirlikuyu–Mecidiyeköy):** harita v113'te açıldı (`tools/harita_genislet.py sisli`). Kalan: `mb2` koridoru (Barbaros'un batısında, Büyükdere'nin güneyinde, y≈66-74, Barbaros ve Halaskargazi'yi KESMESİN; ör. [[1070,66],[1030,72],[990,74],[950,72]]) — `tools/harita_genislet.py`'ye `YOLLAR` kaydı ekleyip yeniden çalıştır. `world/metrobus.gd` tek hat (`PATH_ID = "mb1"`) için yazıldı; ust_gecit, metrobus_kapi3d, metrobus_ici3d `main.metrobus`'u okuyor → ikinci örnek (`metrobus2`, PATH_ID değişken) ya da hat listesi gerekir. Duraklar: Zincirlikuyu, Mecidiyeköy.
-**H12. Kuzey kenar (v113 notu):** Şişli haritanın üst kenarına 8 karo kala bitiyor; arazi orada 0 m'ye iner ve ötesi deniz düzlemi. far_city3d'ye harita dışı (y<0) sahte uzak şehir şeridi (Levent/Kağıthane siluetleri) ekle ki kuzeye bakınca deniz yerine şehir görünsün.
 **U6b. Araç çeşitliliği devamı:** (v84'te kurye, kamyonet, servis, çöp, ambulans, itfaiye; v88'de simitçi arabası geldi.) Gece park + çarpışma boyu v91'de bitti. Kalan: park etmiş araçlarda 3D'de iç ışık/alarm ışığı yok; gündüz de ara sokaklarda kalıcı park araçları (street_furniture3d park araba statik) ile trafik araçları üst üste binebilir — gözlem gerekirse.
 
 
@@ -42,6 +41,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v123: H12 kuzey kenarın ötesi sahte uzak şehir (`world3d/kuzey_sehir3d.gd` ENABLED): tepeler, apartman yığınları, Levent kule kümesi, gece pencereleri.
 - v122: Ö7 bitti: sağ tık basılı omuz üstü odak (`world3d/odak3d.gd` ENABLED; hedef vurgusu, sol tık hedefle etkileş, Q odaktaki esnafı uyarır, kısa sağ tık = Q); pazar/tezgâh/diyalog seçenekleri `S.clickable` satırları.
 - v121: Ö7 kısmi: menü (menu_panel) ve telefon (`_row`, ana ekran simgeleri) satırları fareyle seçiliyor (`ui/style.gd` `clickable`, CLICK_ROWS); menü/telefon açıkken fare serbest.
 - v120: Ö6 harita modu (`ui/harita_modu.gd` ENABLED): tekerlek yakınlaştırma, sağ sürükle kaydırma, sol tık hedef (phone.waypoint → route_line + 3D işaret), 1-6 katman (map_pins show_*), semt/cadde/mekân adları zoom'a göre, yön oku, kuzey, ölçek, F ile mekân arama (Türkçe harf katlama).

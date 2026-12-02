@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v123 — 02.12.2026 (test bekliyor)
+- **Kuzeye bakınca artık deniz değil, şehir (H12):** haritanın kuzey kenarının ötesine ≈1,3 km derinliğinde uzak bir şehir şeridi geldi. Şişli'den, Mecidiyeköy'den ya da Haliç'in ucundan kuzeye bakınca sis içinde apartman yığınları ve yavaşça yükselen sırtlar görünür.
+- **Levent-Maslak kuleleri:** Büyükdere Caddesi'nin kuzey ucu yönünde cam gökdelen kümesi (70-230 m) yükselir; aralarda yüksek konutlar. Batıya (Eyüp/Kağıthane yönü) doğru şehir alçalır, aralarda yeşil boşluklar var.
+- **Gece:** uzak pencereler saate göre yanar (akşam çoğu, gece yarısından sonra azı) — yakındaki uzak-şehir siluetiyle aynı desen.
+- Bu şerit yalnız uzaktan görülmek için; içine girilemez (harita kenarı aynen duruyor).
+- **Kapatma:** `world3d/kuzey_sehir3d.gd` → `const ENABLED: bool = true` satırını `false` yap.
+- Riskler: düşük. Açılışta birkaç karede parça parça kurulur (oyuncuya yakın dilim önce); FPS'e etkisi uzak şehir kadar (gölge yok). Harita kenarına çok yakın durunca ilk sıranın boş "cadde" şeridi görünebilir.
+
 ## v122 — 02.12.2026 (test bekliyor)
 - **Odak / nişan bakışı (Ö7):** yürürken **sağ fare tuşunu basılı tut** → kamera sağ omzunun üstüne yaklaşır, karakter baktığın yöne döner, ekranın ortasında küçük bir nişangâh çıkar.
 - **Baktığın şey vurgulanır:** nişangâhı bir yayaya, kaldırımı işgal eden esnafa ya da bir mekâna (22 m'ye kadar) getirince ayağında sarı halka, başının üstünde adı ve ne yapabileceğin yazar ("Teyze — [Sol tık] Seslen", "Kaldırım tezgâhı — [Sol tık] Topla · [Q] Uyar", "Mısır Çarşısı — 34 m · yaklaş").
