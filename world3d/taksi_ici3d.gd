@@ -14,6 +14,7 @@ extends Node3D
 
 const ENABLED: bool = true
 const DEFAULT_IN: bool = true
+const KR = preload("res://world3d/karakter3d.gd")   # v132 F1b: şoför iskeletli "taksici" modeli (KR.ENABLED kapatır)
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const FLOOR: float = 0.3
@@ -42,6 +43,7 @@ var _light: OmniLight3D
 var _tespih: Node3D
 var _wheel: Node3D
 var _head: Node3D
+var _sofor: Dictionary = {}                        # v132: karakter3d durumu (boşsa eski kutu şoför)
 var _scarf: MeshInstance3D
 var _scarf_lab: Label3D
 var _meter: Label3D
@@ -200,12 +202,25 @@ func _build() -> void:
 		VM.box(st, Vector3(float(mx) * 1.0, 1.08, -0.85), Vector3(0.14, 0.1, 0.08), YELLOW)
 		VM.box(st, Vector3(float(mx) * 1.0, 1.08, -0.805), Vector3(0.12, 0.08, 0.01), _c(0.55, 0.62, 0.68))
 	VM.box(st, Vector3(0.0, 1.0, ZB + 0.6), Vector3(0.5, 0.03, 0.12), _c(0.95, 0.95, 0.9))   # bagajda "BiTaksim" şeridi
-	# şoför: koyu yelek, kasket, bıyık; kollar direksiyonda
-	_person(st, DRV, _c(0.2, 0.22, 0.26), _c(0.2, 0.2, 0.22), true)
-	VM.box(st, DRV + Vector3(0.0, 0.33, 0.03), Vector3(0.3, 0.42, 0.23), _c(0.78, 0.76, 0.7))   # gömlek yakası (yelek altında)
-	VM.box(st, DRV + Vector3(0.0, 0.3, 0.04), Vector3(0.42, 0.46, 0.2), _c(0.2, 0.22, 0.26))
-	for hx in [-0.17, 0.17]:
-		VM.box(st, Vector3(DRV.x + float(hx), 0.96, -0.3), Vector3(0.09, 0.09, 0.4), _c(0.78, 0.76, 0.7))
+	# şoför: v132'de iskeletli "taksici" modeli (tespihli, bıyıklı); yüklenemezse eski kutu şoför
+	var sn: Node3D = KR.yukle("taksici")
+	if sn != null:
+		_root.add_child(sn)
+		_sofor = KR.hazirla(sn)
+		if _sofor.get("sk") == null:
+			sn.queue_free()
+			_sofor = {}
+		else:
+			var h0: Vector3 = _sofor["hips0"]
+			sn.position = DRV - Vector3(0.0, h0.y, 0.0)
+			KR.poz(_sofor, "sur", 0.0, 1.3)
+	if _sofor.is_empty():
+		# şoför: koyu yelek, kasket, bıyık; kollar direksiyonda
+		_person(st, DRV, _c(0.2, 0.22, 0.26), _c(0.2, 0.2, 0.22), true)
+		VM.box(st, DRV + Vector3(0.0, 0.33, 0.03), Vector3(0.3, 0.42, 0.23), _c(0.78, 0.76, 0.7))   # gömlek yakası (yelek altında)
+		VM.box(st, DRV + Vector3(0.0, 0.3, 0.04), Vector3(0.42, 0.46, 0.2), _c(0.2, 0.22, 0.26))
+		for hx in [-0.17, 0.17]:
+			VM.box(st, Vector3(DRV.x + float(hx), 0.96, -0.3), Vector3(0.09, 0.09, 0.4), _c(0.78, 0.76, 0.7))
 	# oyuncu: zabıta lacivert, başsız
 	_person(st, ME, _c(0.16, 0.2, 0.34), _c(0.14, 0.15, 0.2), false)
 	_mesh(_root, st, _mat)
@@ -219,7 +234,8 @@ func _build() -> void:
 	VM.box(sh, Vector3(0, 0.12, -0.15), Vector3(0.22, 0.02, 0.1), _c(0.22, 0.2, 0.18))          # siperlik
 	VM.box(sh, Vector3(0, -0.05, -0.115), Vector3(0.13, 0.03, 0.02), _c(0.12, 0.09, 0.06))     # bıyık
 	VM.box(sh, Vector3(0, 0.02, 0.1), Vector3(0.2, 0.12, 0.03), _c(0.15, 0.12, 0.1))            # ense saçı
-	_mesh(_head, sh, _mat)
+	if _sofor.is_empty():
+		_mesh(_head, sh, _mat)
 	# direksiyon (virajda döner)
 	_wheel = Node3D.new()
 	_wheel.position = WHEEL
@@ -390,6 +406,11 @@ func _process(delta: float) -> void:
 	var look_back: float = 1.0 if float(su.talk_t) > 0.4 else 0.0
 	var mirror: float = 0.25 if fmod(_t, 9.0) < 1.2 else 0.0
 	_head.rotation = Vector3(0.0, lerp_angle(_head.rotation.y, -0.9 * look_back - mirror, clampf(delta * 5.0, 0.0, 1.0)), 0.0)
+	if not _sofor.is_empty():
+		# v132: model şoför — baş aynı açıyla döner, eller direksiyonla birlikte
+		_sofor["bas_y"] = _head.rotation.y
+		_sofor["dir"] = _turn
+		KR.poz(_sofor, "sur", _t, 1.3)
 	# taksimetre
 	if int(su.fixed) >= 0:
 		_meter.text = "KAPALI" if int(_t * 1.5) % 2 == 0 else "%d TL" % int(su.fixed)

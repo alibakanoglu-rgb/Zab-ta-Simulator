@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v132 — 02.12.2026 (test bekliyor)
+- **Taksiye binince şoför gerçek karakter:** kutu şoför yerine bıyıklı, mavi gömlekli, tespihli "taksici" modeli koltukta oturuyor; iki eli direksiyonda, virajda kolları direksiyonla birlikte dönüyor.
+- Laf atarken başını arkaya, ara ara aynaya çeviriyor (eskisi gibi, artık modelin başı dönüyor).
+- Model yüklenemezse eski kutu şoför çizilir.
+- **Kapatma:** `world3d/karakter3d.gd` → `ENABLED = false` (tüm karakter modelleri kapanır). Riskler: orta — oturma pozu kafadan hesaplandı; eller direksiyondan uzak/içinde, ayaklar tabandan aşağıda görünebilir → ekran görüntüsü at, `karakter3d.gd` "sur" kipindeki sayılar ayarlanır.
+
 ## v131 — 02.12.2026 (test bekliyor)
 - **Tutanak yazılan esnaf tezgâhı toplar:** kararı verince esnaf arkasını dönüp kasaları toplar, tente yavaş yavaş iner; ~12 sn sonra elinde kasa koridordan çıkıp gider. O tezgâhın önündeki müşteri de dağılır. Tezgâh o gün toplanmış kalır.
 - **Her pazarın kendi esnaf itibarı:** doğru "uygun" ve uyarı itibarı artırır, hileliye tutanak biraz, haksız tutanak çok düşürür (kayda girer). Değişince "Pazarın havası değişti" bildirimi gelir.
