@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v138 — 02.12.2026 (test bekliyor)
+- **Metrobüsle Boğaz'ı geç:** iki metrobüs kesiti artık bağlı. Zincirlikuyu peronunda E → "Köprü seferi: Boğaz'ı geç → Altunizade"; Altunizade peronunda da tersi (Zincirlikuyu, Avrupa yakası). Ek ücret yok, aynı kartla.
+- Seçince ekran kararır, "Boğaz Köprüsü" yazısının altında köprüdeki metrobüsten küçük bir an anlatılır (telefonlarını cama dayayan yolcular, klima kavgası, Ortaköy'e iç çeken teyze...), sonra karşı yakada metrobüsün içinde açılırsın. Metrobüs içeri doğru devam eder; kapılar açıkken E ile inebilir ya da yolculuğa devam edebilirsin.
+- Metrobüsle hat sonuna varınca istasyon anonsu "köprü seferi için peronda E" diye hatırlatır.
+- Haritada (M) iki kesit arasında kesikli kırmızı "metrobüs köprü seferi" çizgisi var.
+- **Test:** Mecidiyeköy'den metrobüse bin → Zincirlikuyu'da in → peronda E → Köprü seferi. Altunizade'de metrobüsün içinde olmalısın, Söğütlüçeşme yönüne gidiyor.
+- **Kapatma:** `world/metrobus_aktarma.gd` → `ENABLED = false` (seçenek kaybolur, kesitler eskisi gibi ayrı). Riskler: düşük — karşı hattaki en yakın metrobüs istasyona "ışınlanır" (ekran karanlıkken); kararmada E'ye basarsan peronda inersin.
+
 ## v137 — 02.12.2026 (test bekliyor)
 - **Haritada pazarların havası:** M haritasında (ve harita modunda) her pazar pininin çevresinde bir halka: yeşil = güler yüzlü, gri = temkinli, kırmızı = düşmanca.
 - Güler yüzlü ve düşmanca pazarların altında küçük "Pazar: güler yüzlü / düşmanca" yazısı; hangi pazara ihbar almaya, hangisine dikkatli gitmen gerektiğini haritadan görürsün.

@@ -4621,5 +4621,37 @@
 0.87
 ]
 ]
+},
+{
+"id": "dis4",
+"n": "34 Metrobüs köprü seferi (Zincirlikuyu–Altunizade)",
+"k": "dis",
+"c": "#d81e2a",
+"w": 3,
+"d": "Metrobüsün Boğaz Köprüsü üzerinden iki yakayı bağlayan kısmı. Köprü oyun alanı dışında; uç istasyon peronunda E → köprü seferi (ekran kararır, karşı yakada metrobüste devam edersin).",
+"dash": true,
+"lbl": [
+1200,
+120,
+"Metrobüs köprü seferi"
+],
+"pts": [
+[
+1063,
+64
+],
+[
+1150,
+84
+],
+[
+1245,
+165
+],
+[
+1324,
+236
+]
+]
 }
 ]

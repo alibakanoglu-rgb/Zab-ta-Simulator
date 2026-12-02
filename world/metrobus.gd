@@ -222,7 +222,8 @@ func _process(delta: float) -> void:
 				v["at"] = si
 				_prev_s[vi] = ss
 				if riding and is_same(v, _veh):
-					main._on_toast("%s istasyonu. Kapılar açıldı — E ile in." % String(_st[si]["n"]))
+					var ek: String = main.mb_aktarma.not_ekle(self, si) if main.get("mb_aktarma") != null and float(v["dir"]) > 0.0 else ""
+					main._on_toast("%s istasyonu. Kapılar açıldı — E ile in.%s" % [String(_st[si]["n"]), ek])
 				break
 	_plat_i = -1 if riding else _plat_index(main.player.position)
 	if _lamp_mat != null and main.w3d != null:
@@ -369,6 +370,8 @@ func _plat_menu(si: int) -> void:
 		var gx: float = float(g)
 		var out: Vector2 = Vector2(_st[si]["ex"]) * gx
 		opts.append({"t": "Üst geçitten çık — %s kaldırımı" % _yon(out), "cb": _exit_to.bind(si, gx)})
+	if main.get("mb_aktarma") != null:
+		main.mb_aktarma.secenek(self, si, opts)      # v138 U4c-3: uç istasyonda köprü seferi
 	main.menu.open("%s metrobüs istasyonu" % String(_st[si]["n"]), opts)
 
 
@@ -439,6 +442,41 @@ func wait_for(si: int, dir: float) -> void:
 	var here: float = _side_dir(_local(si, main.player.position).x)
 	var where: String = "bu kenara" if here == dir else "karşı kenara (peronda karşıya yürü)"
 	main._on_toast("%s yönü metrobüsü geliyor; %s yanaşacak. Sarı çizginin gerisinde bekle." % [_dir_name(dir), where])
+
+
+# v138 U4c-3: köprü seferiyle gelen oyuncu bu hattın si istasyonunda dir yönündeki metrobüse doğrudan biner
+# (metrobus_aktarma, ekran kararıkken). En yakın metrobüs istasyona alınır; kapılar ek_bekle kadar fazla açık kalır.
+func aktarma_bin(si: int, dir: float, ek_bekle: float) -> bool:
+	_ensure()
+	if _pi < 0 or si < 0 or si >= _st.size() or riding:
+		return false
+	var ss: float = float(_st[si]["s"])
+	var best: int = -1
+	var bd: float = 1e18
+	var vs: Array = main.traffic.vehicles
+	for vi in vs.size():
+		if int(vs[vi]["path"]) != _pi:
+			continue
+		var d: float = absf(float(vs[vi]["s"]) - ss)
+		if d < bd:
+			bd = d
+			best = vi
+	if best < 0:
+		return false
+	_veh = vs[best]
+	_veh["s"] = ss
+	_veh["dir"] = dir
+	_veh["hold"] = DWELL + ek_bekle
+	_veh["at"] = si
+	_prev_s[best] = ss
+	waiting = false
+	riding = true
+	_soz_t = 14.0 + ek_bekle
+	var pose: Array = main.traffic.pose_of(_veh)
+	main.player.position = pose[0]
+	main.heading = pose[1]
+	main.last_move = Vector2.ZERO
+	return true
 
 
 func hud_prompt() -> Dictionary:

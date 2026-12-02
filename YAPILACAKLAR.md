@@ -21,7 +21,6 @@ _(boş)_
 _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 2 — ULAŞIM (harita bitince)
-**U4c-3. İki metrobüs kesiti arası (gözlem):** v125'te mb2 ayrı, kısa bir hat; mb1 ile bağlantısı yok (araya Boğaz giriyor). İleride Zincirlikuyu ucundan 15 Temmuz Köprüsü'ne "dış bağlantı" (k = "dis") metrobüs seferi düşünülebilir — harita köprüsü yoksa ekran kararmasıyla aktarma. Test geri bildirimiyle istasyon yerleri (Mecidiyeköy 0.13, Zincirlikuyu 0.87) `tools/metrobus_yol.py mb2 --yaz` ile ayarlanır.
 **U6b. Araç çeşitliliği devamı:** (v84'te kurye, kamyonet, servis, çöp, ambulans, itfaiye; v88'de simitçi arabası geldi.) Gece park + çarpışma boyu v91'de bitti. v124'te park edenlere dörtlü + alarm ışığı geldi (`world3d/park_isik3d.gd`). Kalan: gündüz de ara sokaklarda kalıcı park araçları (street_furniture3d park araba statik) ile trafik araçları üst üste binebilir — gözlem gerekirse.
 
 
@@ -41,6 +40,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v138: U4c-3 metrobüs köprü seferi (`world/metrobus_aktarma.gd` ENABLED): Zincirlikuyu↔Altunizade uç peronlarında E → kararma + köprü anlatısı → karşı kesitte metrobüste; routes.json `dis4` harita çizgisi.
 - v137: F3d haritada pazar itibarı halkası + "Pazar: güler yüzlü/düşmanca" yazısı (`ui/map_pins.gd` PAZAR_ITIBAR).
 - v136: F1b-2e vapur çaycısı (karakter3d "tepsi" kipi, tepsi sağ elde) ve ocakçı ("cay") yeni `cayci` tarifiyle (`arac_yolcu3d.kisi`).
 - v135: F3c pazar itibarının sonuçları (`world3d/pazar_itibar3d.gd` ENABLED): düşmanca pazarda esnaf seni görünce etiket asar / tartı ayarlar / kaçar (sahipsiz tezgâh → E el koyma); güler yüzlü pazarda esnaf hileli tezgâhı ihbar eder (kırmızı "!").
