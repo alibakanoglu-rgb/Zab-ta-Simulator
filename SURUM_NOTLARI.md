@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v124 — 02.12.2026 (test bekliyor)
+- **Park etmiş araçlar artık canlı (U6b):** gece kaldırıma park eden arabaların bir kısmı **dörtlüleri yakıp** bekliyor — dört köşede turuncu, tık tık yanıp sönen sinyal ("iki dakikalığına bıraktım abi").
+- Diğerlerinin bir kısmında torpido üstünde **kırmızı alarm ışığı** iki saniyede bir göz kırpıyor; geri kalanı sessizce park etmiş.
+- Yalnız binek araçlar (araba, klasik, taksi), 90 m içinde; uzaktakiler çizilmez (FPS etkisi yok denecek kadar az).
+- **Kapatma:** `world3d/park_isik3d.gd` → `const ENABLED: bool = true` satırını `false` yap.
+- Riskler: düşük. Işıklar araç gövdesine göre yerleşiyor; yokuşta park eden araçta hafif kayma görülürse not edin.
+
 ## v123 — 02.12.2026 (test bekliyor)
 - **Kuzeye bakınca artık deniz değil, şehir (H12):** haritanın kuzey kenarının ötesine ≈1,3 km derinliğinde uzak bir şehir şeridi geldi. Şişli'den, Mecidiyeköy'den ya da Haliç'in ucundan kuzeye bakınca sis içinde apartman yığınları ve yavaşça yükselen sırtlar görünür.
 - **Levent-Maslak kuleleri:** Büyükdere Caddesi'nin kuzey ucu yönünde cam gökdelen kümesi (70-230 m) yükselir; aralarda yüksek konutlar. Batıya (Eyüp/Kağıthane yönü) doğru şehir alçalır, aralarda yeşil boşluklar var.
