@@ -87,10 +87,17 @@ func camera(mk, cam: Camera3D, delta: float) -> void:
 		return
 	var ph: Vector3 = pr.global_position + Vector3(0.0, 1.55, 0.0)
 	var gh: Vector3 = n.global_position + Vector3(0.0, 1.5, 0.0)
-	var yon: Vector3 = gh - ph
-	yon.y = 0.0
-	if yon.length() > 0.2:
-		pr.rotation.y = atan2(-yon.x, -yon.z)
+	# v162: masada oturuyorsan ters çekim oturan zabıta modeline (oyuncu gövdesi gizli)
+	var oturan: Node3D = null
+	if mk.masa != null and int(mk.masa.oturdu) >= 0 and not (mk.masa._pm as Dictionary).is_empty():
+		oturan = (mk.masa._pm as Dictionary).get("n")
+	if oturan != null and is_instance_valid(oturan):
+		ph = oturan.global_position + Vector3(0.0, 1.5, 0.0)   # model kökü kalça payı kadar aşağıda: baş ≈ +1.5
+	else:
+		var yon: Vector3 = gh - ph
+		yon.y = 0.0
+		if yon.length() > 0.2:
+			pr.rotation.y = atan2(-yon.x, -yon.z)
 	var esnaf: bool = esnaf_konusuyor(mk)
 	var anahtar: String = "e" if esnaf else "o"
 	if anahtar != _anahtar:

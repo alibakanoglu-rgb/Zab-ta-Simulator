@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v162 — 02.12.2026 (test bekliyor)
+- **Masada otururken konuşma:** mekânda masaya oturmuşken bir konuşma açılırsa garson masanın yanına gelir; sen konuşurken kamera garsonun omzunun üstünden **oturan** karakterine bakar (önceden gizli ayakta gövdenin boşluğuna bakıyordu).
+- Otururken karakterin gövdesi döndürülmez (sandalyeden kaymaz).
+- **Test:** Kahvehanede bir masaya otur (E) → masadayken menüden görev seçeneğini ya da sohbeti aç → kamera garsonla oturan karakterin arasında kessin.
+- **Kapatma:** `world3d/mekan_sahne3d.gd` → `ENABLED = false`. Riskler: düşük.
+
 ## v161 — 02.12.2026 (test bekliyor)
 - **Mekân içindeki konuşmalar da ara sahne gibi:** kahvehanede, lokantada, ocakbaşında ya da çay bahçesinde bir konuşma açılınca garson/çaycı yanına gelir, sana döner; ocakçı, usta, Köfteci Yavuz gibi esnaf konuşurken el kol hareketiyle anlatır, sen konuşurken dinler.
 - Kamera oda içinde omuz üstü çekime geçer (duvarın dışına çıkmaz), konuşmacı değişince keser; konuşma bitince garson işine döner.
