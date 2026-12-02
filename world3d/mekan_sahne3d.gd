@@ -56,7 +56,7 @@ func garson_adim(mk, delta: float, me: Vector2) -> bool:
 	var dv: Vector2 = me - p
 	if dv.length() > 1.6:
 		var hq: Vector2 = me - dv.normalized() * 1.2
-		var dq: Vector2 = hq - p
+		var dq: Vector2 = mk.yol_noktasi(p, hq, delta) - p     # v164: masaların arasından
 		if dq.length() > 0.01:
 			p += dq.normalized() * minf(dq.length(), 1.5 * delta)
 			g["p"] = p

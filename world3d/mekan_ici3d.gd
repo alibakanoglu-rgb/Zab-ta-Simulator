@@ -17,6 +17,7 @@ const KR = preload("res://world3d/karakter3d.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const MY = preload("res://world3d/mekan_yasam.gd")   # v148 İ3: el kaldıran müşteri, mini-oyunlar, müdavim, kapanış, duman (MY.ENABLED)
+const GY = preload("res://world3d/garson_yol.gd")    # v164 G3c: garson masaların arasından dolaşır (GY.ENABLED)
 const MM = preload("res://world3d/mekan_masa.gd")    # v149 İ3b: oturma, masaya servis, kapanışta sandalye çevirme (MM.ENABLED)
 const PX: float = 8.0
 const DERIN: float = -80.0                  # oda döşemesi (dünya y, m)
@@ -82,6 +83,7 @@ var _win: StandardMaterial3D
 var _lights: Array = []
 var _seats: Array = []                      # {"p": Vector3 kalça, "yaw", "oyun", "m": Vector2 masa}
 var _npc: Array = []                        # {"d": karakter durumu, "kip", "sd", "n": Node3D, "p": Vector2 yerel}
+var _yol = GY.new()                         # v164: garson yol bulucu (oda kurulunca tembel kurulur)
 var _garson: Dictionary = {}                # {"d","n","p","durak": Array, "i", "bekle", "siparis"}
 var _tezgah: Vector2 = Vector2.ZERO         # tezgâh önü (yerel, oyuncunun E noktası)
 var _tezgah_ad: String = ""
@@ -240,6 +242,7 @@ func _bos() -> void:
 	_npc.clear()
 	_seats.clear()
 	_blocks.clear()
+	_yol.sifirla()
 	_lights.clear()
 	_garson = {}
 	_soz = null
@@ -647,13 +650,25 @@ func _garson_adim(delta: float, me: Vector2) -> void:
 			g["i"] = int(g["i"]) + 1
 			g["bekle"] = _rng.randf_range(1.5, 4.0)
 		return
-	var st: float = minf(dv.length(), 1.15 * delta)
-	p += dv.normalized() * st
+	var dw: Vector2 = yol_noktasi(p, hedef, delta) - p      # v164: masaların arasından ara nokta
+	if dw.length() < 0.01:
+		dw = dv
+	var st: float = minf(dw.length(), 1.15 * delta)
+	p += dw.normalized() * st
 	g["p"] = p
 	d["yuru"] = true
 	n.position = Vector3(p.x, 0.0, p.y)
-	n.rotation.y = atan2(-dv.x, -dv.y)
+	n.rotation.y = lerp_angle(n.rotation.y, atan2(-dw.x, -dw.y), clampf(delta * 10.0, 0.0, 1.0))
 	KR.poz(d, "tepsi", _t, 0.4)
+
+
+# v164 G3c: garson p'den hedefe giderken şimdi yöneleceği nokta (engel yoksa hedefin kendisi).
+func yol_noktasi(p: Vector2, hedef: Vector2, delta: float) -> Vector2:
+	if not GY.ENABLED or _root == null:
+		return hedef
+	if not _yol.hazir():
+		_yol.kur(_x0, _x1, 0.0, _d, _blocks)
+	return _yol.nokta(p, hedef, delta)
 
 
 # ---------- kurulum ----------

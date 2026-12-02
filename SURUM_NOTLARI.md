@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v164 — 02.12.2026 (test bekliyor)
+- **Garson/çaycı artık masaların içinden geçmiyor:** kahvehane, lokanta, ocakbaşı, börekçi ve çay bahçesinde garson masa, sandalye, tezgâh ve ocağın etrafından dolaşarak yürüyor; yol açıksa yine dümdüz gidiyor.
+- Konuşma başlayınca yanına gelirken de aynı şekilde masaların arasından geliyor; dönüşleri yumuşadı (ara noktada birden dönmüyor).
+- Yol bulunamazsa (sıkışık köşe) eski düz yürüyüşe döner, takılıp kalmaz.
+- **Test:** Kahvehanede çay söyle, garsonu izle (okey masasının çevresinden dolaşmalı); bir masaya otur, el kaldıran müşteriye gidişini izle.
+- **Kapatma:** `world3d/garson_yol.gd` → `ENABLED = false`. Riskler: düşük; garson bir noktada ileri geri titrerse `PAY` (0.18) küçültülür.
+
 ## v163 — 02.12.2026 (test bekliyor)
 - **Ahmet'in yeni modeli:** diğer kahramanlar gibi Ahmet de artık iskeletli modelle yürüyor: lacivert ceket, açık mavi gömlek, kemer + iki yanda kılıf, armalı kasket, telsiz, üç günlük sakal (konsept çizimdeki gibi). Kolları/bacakları gerçekten adım atıyor, masada oturunca da kendi modeli oturuyor (eskiden yedek zabıta).
 - **Karşılaştırma:** Esc → **M** tuşu Ahmet'in modelini *yeni (iskeletli)* ↔ *eski* (Hunyuan zabita.glb) arasında değiştirir, anında görünür ve kaydedilir. Hangisini beğendiğini yaz; eskiyi seçersen varsayılan ona çevrilir.
