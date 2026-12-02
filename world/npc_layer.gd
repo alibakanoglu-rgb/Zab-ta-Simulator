@@ -12,6 +12,7 @@ var tex: Texture2D = preload("res://art/peds.png")
 var _clock := 0.0
 var _rng := RandomNumberGenerator.new()
 const CW = preload("res://world/crosswalks.gd")
+const YC = preload("res://world3d/yapi_carpisma.gd")   # v167 P1b
 var _jay_keep: float = 0.996 if CW.ENABLED else 0.985    # geçit varken yayalar yoldan rastgele daha az geçer
 
 
@@ -31,7 +32,7 @@ func respawn() -> void:
 		tries += 1
 		var v: Dictionary = vs[_rng.randi() % vs.size()]
 		var p = Game.venue_pos(v) + Vector2(_rng.randf_range(-5, 5), _rng.randf_range(-5, 5)) * Game.WORLD_SCALE
-		if Game.is_land(p):
+		if Game.is_land(p) and not YC.blocks(p):
 			peds.append({"p": p, "v": _rand_dir(), "t": _rng.randf_range(1.0, 5.0),
 				"row": _rng.randi() % 8, "ph": _rng.randf() * 10.0})
 
@@ -60,8 +61,8 @@ func _process(delta: float) -> void:
 		if into_road and _rng.randf() < _jay_keep:
 			var rv: Vector2 = ped["v"]
 			ped["v"] = -rv                     # kaldırımda kal (çok azı kırmızıda geçer)
-		elif Game.is_land(np):
-			ped["p"] = np
+		elif Game.is_land(np) and (not YC.blocks(np) or YC.blocks(pp)):
+			ped["p"] = np                          # v167: simge yapı duvarından geçmez (içinde doğduysa çıkabilir)
 		else:
 			var pv: Vector2 = ped["v"]
 			ped["v"] = -pv

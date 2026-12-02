@@ -68,6 +68,7 @@ const BR = preload("res://world3d/bridge_life3d.gd")      # v52 köprü hayatı:
 var _br = null
 const TR = preload("res://world3d/terrain3d.gd")          # v56 H6b tepeler ve merdivenli sokaklar (TR.ENABLED)
 const KD = preload("res://world3d/kaide3d.gd")            # v60 H6c sabit bina tabanı (KD.ENABLED)
+const YC = preload("res://world3d/yapi_carpisma.gd")   # v167 P1b simge yapı kamera çarpışması
 const OLD_ZEBRA: bool = false                              # v127 F2: eski rastgele (hash) kavşak zebraları; v14 gerçek geçitleri (crosswalks3d) var. Geri açmak için true.
 const MBX = preload("res://world/metrobus.gd")            # v80 U4b: D-100 koridorunda rastgele zebra/rögar çizilmez
 
@@ -177,7 +178,10 @@ func height_at_px(p: Vector2) -> float:
 
 # v56: binanın çatısının dünyadaki yüksekliği (zemin + bina). Kamera çarpışması bunu kullanır.
 func top_at_px(p: Vector2) -> float:
-	return height_at_px(p) + KD.facade_px(p)                 # v60: bina karosunda parsel tabanı
+	var h: float = height_at_px(p) + KD.facade_px(p)        # v60: bina karosunda parsel tabanı
+	if YC.ENABLED:
+		h = maxf(h, YC.top_at(p))                            # v167 P1b: cami, saray, gar, kule gövdesi
+	return h
 
 
 func _process(_d: float) -> void:

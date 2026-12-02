@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v167 — 02.12.2026 (test bekliyor)
+- **Kamera artık caminin, sarayın, garın içine girmiyor (P1b):** oyuncu bir caminin ya da Galata Kulesi'nin dibinde dolaşırken kamera duvarın içine dalmak yerine öne yaklaşıyor (apartmanlarda olduğu gibi). Sinematik kamera (C) ve omuz kamerası da aynı bilgiyi kullanıyor.
+- **Yayalar simge yapıların duvarından geçmiyor:** kalabalık caminin/sarayın içinde doğmuyor, yürürken duvara gelince dönüyor. İçinde kalmış biri varsa dışarı çıkabiliyor.
+- Kök neden v166 ile aynı: bu yapılar karo verisinde "bina" değildi. v166'da kurulan katı kapsüllere artık yükseklik de yazılıyor; kamera ve yaya yürüyüşü bunlara bakıyor.
+- **Test:** Yeni Camii / Sultanahmet önünde kamerayı fareyle caminin arkasına çevir: kamera duvara yaklaşıp durmalı. Camii avlusu önündeki kalabalığı izle: duvardan geçen yaya olmamalı.
+- **Kapatma:** `world3d/yapi_carpisma.gd` → `ENABLED = false` (v166 ile birlikte kapanır). Riskler: düşük; kamera bir yapının yanında sürekli "zıplıyorsa" ekran görüntüsü at.
+
 ## v166 — 02.12.2026 (test bekliyor)
 - **Camilerin, sarayların, garların içinden artık geçilmiyor (P1):** Nusretiye, Yeni Camii, Süleymaniye gibi camiler (avlu duvarı ve minare dipleri dahil), Topkapı ve Dolmabahçe Sarayı, Sirkeci/Haydarpaşa/Adana Garı, Galata ve Hıdırlık Kulesi, saat kuleleri, Bodrum Kalesi, yel değirmenleri ve anıtlar artık duvar gibi davranıyor — yürürken, scooterda ve arabayla.
 - Kök neden: şehir binaları karo karo çiziliyor ve karo zaten "bina" olduğu için çarpışma doğruydu; ama simge yapılar mekân noktasının çevresine metre ölçüsüyle kuruluyor, altlarındaki karo çoğu zaman sokak/meydan. Çarpışma yalnız karoya baktığı için içlerinden geçiliyordu. Artık her yapının yere değen parçaları kuruldukları anda ölçülüp katı engele çevriliyor.

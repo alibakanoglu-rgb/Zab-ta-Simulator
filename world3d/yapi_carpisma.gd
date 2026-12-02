@@ -11,6 +11,8 @@ extends RefCounted
 #  * Güvenlik: mekân noktasına etkileşim mesafesinde (main.NEAR_DIST 110 px) eskiden erişilebiliyorsa ama
 #    kapsüllerle erişilemez olduysa o mekânın kapsülleri eklenmez (görev/etkileşim kilitlenmesin).
 #  * Oyuncu bir kapsülün içinde kalırsa (ör. kayıttan yükleme) main._ignore_solid ile dışarı çıkabilir.
+# v167 P1b: aynı kapsüller (a) kamera çarpışmasına yükseklikleriyle (city3d.top_at_px → top_at), (b) yayaların
+# yürüyüşüne (npc_layer → blocks) girer: kamera caminin/garın içine girmez, yayalar duvarın içinden yürümez.
 # KAPATMA: ENABLED = false → simge yapılar eskisi gibi içinden geçilir.
 
 const ENABLED: bool = true
@@ -27,7 +29,8 @@ static func skip(n: String) -> bool:
 
 
 # root: landmarks düğümü; from_idx: bu mekândan önceki çocuk sayısı. gy: mekân noktasının zemin yüksekliği (m).
-# Kapsülleri out'a ekler (dünya pikseli). pv: mekânın 2D konumu (px).
+# Kapsülleri out'a ekler (dünya pikseli): [a, b, r, üst_y_m]. 4. öğe Game.solid_at'te okunmaz; top_at/blocks
+# yalnız 4 öğeli (simge) kapsüllere bakar. pv: mekânın 2D konumu (px).
 static func collect(root: Node3D, from_idx: int, gy: float, pv: Vector2, out: Array) -> void:
 	if not ENABLED:
 		return
@@ -90,7 +93,7 @@ static func _piece(root: Node3D, mi: MeshInstance3D, gy: float, caps: Array) -> 
 		var r: float = maxf(lu, lv) * 0.5
 		if r < MIN_HALF_M * PX:
 			return
-		caps.append([cen, cen, r])
+		caps.append([cen, cen, r, ymax])
 		return
 	# kutu: uzun eksen boyunca şeritler
 	var ua: Vector2 = u / lu
@@ -110,7 +113,7 @@ static func _piece(root: Node3D, mi: MeshInstance3D, gy: float, caps: Array) -> 
 	for i in n:
 		var off: float = -hs + rs * float(2 * i + 1)
 		var c: Vector2 = cen + va * off
-		caps.append([c - ua * half, c + ua * half, rs])
+		caps.append([c - ua * half, c + ua * half, rs, ymax])
 
 
 # Mekân noktasının çevresinde (etkileşim mesafesi içinde) yürünebilir ve kapsül dışı bir nokta var mı?
@@ -143,3 +146,48 @@ static func _free(q: Vector2, caps: Array) -> bool:
 		if q.distance_squared_to(a + ab * t) < rr * rr:
 			return false
 	return true
+
+
+# v167: p noktasındaki simge yapının çatı/üst yüksekliği (m, mutlak). Yoksa -1e9. Kamera çarpışması.
+static func top_at(p: Vector2) -> float:
+	var best: float = -1.0e9
+	if not ENABLED or Game._solid_grid.is_empty():
+		return best
+	var gk: Vector2i = Vector2i(int(floor(p.x / Game.SOLID_CELL)), int(floor(p.y / Game.SOLID_CELL)))
+	if not Game._solid_grid.has(gk):
+		return best
+	var lst: Array = Game._solid_grid[gk]
+	for e in lst:
+		var c: Array = e
+		if c.size() < 4 or float(c[3]) <= best:
+			continue
+		if _in_cap(p, c, 0.0):
+			best = float(c[3])
+	return best
+
+
+# v167: yaya bu noktaya adım atabilir mi? Simge yapı kapsülünün içindeyse hayır.
+static func blocks(p: Vector2) -> bool:
+	if not ENABLED or Game._solid_grid.is_empty():
+		return false
+	var gk: Vector2i = Vector2i(int(floor(p.x / Game.SOLID_CELL)), int(floor(p.y / Game.SOLID_CELL)))
+	if not Game._solid_grid.has(gk):
+		return false
+	var lst: Array = Game._solid_grid[gk]
+	for e in lst:
+		var c: Array = e
+		if c.size() >= 4 and _in_cap(p, c, 2.0):
+			return true
+	return false
+
+
+static func _in_cap(p: Vector2, c: Array, pad: float) -> bool:
+	var a: Vector2 = c[0]
+	var b: Vector2 = c[1]
+	var rr: float = float(c[2]) + pad
+	var ab: Vector2 = b - a
+	var l2: float = ab.length_squared()
+	var t: float = 0.0
+	if l2 > 0.0001:
+		t = clampf((p - a).dot(ab) / l2, 0.0, 1.0)
+	return p.distance_squared_to(a + ab * t) < rr * rr
