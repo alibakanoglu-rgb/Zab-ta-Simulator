@@ -512,6 +512,8 @@ func _interact() -> void:
 		return                                 # v141 F3f: dilekçeli pazarda tezgâh önünde gönül alma menüsü
 	if w3d != null and w3d.pazar_esnaf != null and w3d.pazar_esnaf.key_e():
 		return                                 # v126 F3: tezgâhın önünde o esnafı denetle
+	if w3d != null and w3d.kopru_insan != null and w3d.kopru_insan.key_e():
+		return                                 # v143: köprüde oltacı (selam / istavrit / olta denetimi)
 	var pos = player.position
 	if street.interact(pos):
 		return
@@ -1280,6 +1282,10 @@ func _update_hud() -> void:
 	var gnp: Dictionary = pazar_sikayet.hud_prompt()
 	if not gnp.is_empty():
 		st.merge(gnp, true)                    # v141 F3f: gönül alma
+	if String(st.get("prompt", "")) == "" and w3d != null and w3d.kopru_insan != null:
+		var kip: Dictionary = w3d.kopru_insan.hud_prompt()
+		if not kip.is_empty():
+			st.merge(kip, true)                # v143: köprü oltacısı
 	var ugp: Dictionary = ust_gecit.hud_prompt()
 	if not ugp.is_empty():
 		st.merge(ugp, true)                    # v87: üst geçitte yürürken

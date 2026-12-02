@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v143 — 02.12.2026 (test bekliyor)
+- **Köprüde yaşayan oltacılar:** Galata'nın üst katındaki ve diğer köprülerin korkuluğundaki oltacılar artık kutu değil; kasketli, montlu, yelekli gerçek karakter modelleri. İki eliyle oltayı tutar, gözü suda, ara ara oltayı silkeler.
+- **Balık tutuyorlar:** her oltacı 25-70 sn'de bir oltayı çeker; kollar kalkar, misinanın ucunda gümüş bir istavrit sudan kıvranarak yükselir ve kovaya girer. Yakındaysan "Hah! Geldi!", "Akşama tava!" diye sevinir; bazen de "Yemi yedi kaçtı..." Kovadaki balık sayısı gerçekten artar.
+- **Balık lokantası müşterileri:** Galata'nın alt katındaki masalarda oturanlar da model: sandalyede oturur, çatalı ağzına götürür, karşısındakiyle konuşur. Uzakta tek çizimli hafif gövdeler kalır.
+- **Oltacıyla konuş (E):** oltacının yanına git (Galata'da köprünün kenarına) → "Rastgele!" de (kova sayısı + laf), bir istavrit iste (kovada 2+ balık varsa, enerji +2), ya da **olta denetimi** yap. Bazıları kurala aykırı (oltayı arkaya savuruyor, kova/tabure yaya yolunda, yemi korkuluğa dizmiş): nazikçe uyar (vicdan +1) ya da tutanak tut (Amir +1, vicdan −1).
+- **Test:** Eminönü–Karaköy arasındaki Galata Köprüsü'ne yürü, korkuluğa yaklaş; oltacılara ve alttaki lokanta masalarına bak, bir dakika bekleyip balık çekişini izle; HUD'da "Oltacı · Kemal Abi" yazınca E.
+- **Kapatma:** `world3d/kopru_insan3d.gd` → `ENABLED = false` (köprüye eski kutu oltacı/müşteriler geri gelir). Riskler: orta — model eli olta sapına tam oturmayabilir (pozu `karakter3d.gd` "olta" kipi, mesafe `bridge_life3d.TUTUS`), Galata'da E menzili köprü kenarında (4 m) dar gelebilir, en çok 18 model (takılma olursa `EN_COK` düşürülür).
+
 ## v142 — 02.12.2026 (test bekliyor)
 - **Tramvayda körüğe geç:** tramvaydayken **B** tuşu → orta körüğün döner tablasının üstüne geçersin; virajda iki modülün ayaklarının altında ayrı ayrı döndüğünü tam ortadan görürsün. B ile kapı önüne geri dönersin.
 - **Durakta gerçekten inen-binen var:** kapı önünde tutunan yolcular durakta kapıdan dışarı yürüyüp iner, birkaç saniye sonra yerlerine yeni yüzler binip tavan borusuna tutunur.

@@ -72,6 +72,7 @@ var signs: Array = []
 var shop_signs = null              # shop_signs3d.gd
 var pazar3d = null                 # pazar3d.gd
 var pazar_esnaf = null             # v126 pazar_esnaf3d.gd
+var kopru_insan = null             # v143 F1b-2h köprü oltacıları + lokanta müşterileri (kopru_insan3d.gd ENABLED)
 var pazar_tepki = null             # v131 F3b pazar_tepki3d.gd (tezgâh toplama, pazar itibarı)
 var pazar_itibar = null            # v135 F3c pazar_itibar3d.gd (itibarın sonuçları: açık kapatma, kaçma, ihbar)
 var bubble_labels: Array = []
@@ -171,6 +172,9 @@ func setup(m) -> void:
 	pazar_itibar = preload("res://world3d/pazar_itibar3d.gd").new()   # v135 F3c (ENABLED)
 	add_child(pazar_itibar)
 	pazar_itibar.setup(self)
+	kopru_insan = preload("res://world3d/kopru_insan3d.gd").new()
+	add_child(kopru_insan)
+	kopru_insan.setup(self)
 	atmo = preload("res://world3d/atmosphere3d.gd").new()   # v39 atmosfer ve ışık (ENABLED ile kapanır)
 	add_child(atmo)
 	atmo.setup(self)

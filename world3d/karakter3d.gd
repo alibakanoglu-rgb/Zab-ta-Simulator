@@ -4,7 +4,7 @@ extends RefCounted
 # Kemik eksenleri (fabrika kuralı): X'te + dönüş uzvu öne (−Z) salar; Z'de + dönüş sağ kolu (+X) dışa açar.
 # Kipler: "dur" (nefes, baş çevirme), "yuru" (adım, kol salınımı), "sat" (eli öne uzatıp mal gösterir, ara ara
 # el sallar), "kasa" (iki kol önde kasa tutar), "otur" (yere oturmuş, bacaklar önde, kupayı uzatır), "cay" (çay içer).
-# "it" (v130: simit arabası iter), "tasi" (v131: kasa taşır), "sur" (v132: direksiyonda), "koltuk"/"tutun" (v133: araç içi yolcu), "tepsi" (v136: çaycı). Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci),
+# "it" (v130: simit arabası iter), "tasi" (v131: kasa taşır), "sur" (v132: direksiyonda), "koltuk"/"tutun" (v133: araç içi yolcu), "tepsi" (v136: çaycı), "olta"/"masa" (v143: köprü oltacısı, lokanta müşterisi — world3d/kopru_insan3d.gd). Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci),
 # world3d/yaya_model3d.gd (yayalar, pazar, simitçi arabası). Uzakta eski MultiMesh gövde kalır.
 # KAPATMA: ENABLED = false → hiçbir model yüklenmez, sokak hayatı eskisi gibi kutu gövdeyle çizilir.
 
@@ -270,6 +270,37 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			sh_l = -maxf(0.0, ag) * 0.08
 			sh_r = -maxf(0.0, -ag) * 0.08
 			hips_off.x = ag * 0.02
+			bak *= 0.6
+		"olta":
+			# v143: köprüde oltacı — iki el önde (korkuluk üstünde) oltayı tutar, gözü suda; ara ara oltayı silkeler.
+			# d["cek"] (0..1): balık çekerken kollar yukarı kalkar, gövde geriye yaslanır.
+			var ck: float = float(d.get("cek", 0.0))
+			var jig: float = sin(t * 1.3 + sd) * 0.04 + _dalga(t, 11.0, sd) * 0.18
+			ua_l = Vector2(0.4 + 0.55 * ck, 0.1)
+			ua_r = Vector2(0.4 + 0.55 * ck, -0.1)
+			fa_l = 1.05 - 0.35 * ck + jig
+			fa_r = 1.05 - 0.35 * ck + jig
+			spine = 0.04 - 0.14 * ck
+			head_x = 0.28 - 0.2 * ck
+			var ag2: float = sin(t * 0.4 + sd) * 0.5
+			th_l = 0.03 + ag2 * 0.03
+			th_r = -0.03 - ag2 * 0.03
+			hips_off.x = ag2 * 0.015
+			bak *= 0.35
+		"masa":
+			# v143: lokanta masasında oturur (kök, kalça sandalyede olacak şekilde konur); sol kol masada, sağ elle
+			# çatalı ağzına götürür, arada karşısındakiyle konuşur.
+			th_l = 1.5
+			th_r = 1.45
+			sh_l = -1.35
+			sh_r = -1.3
+			spine = 0.1
+			ua_l = Vector2(0.75, -0.05)
+			fa_l = 0.55
+			var ym: float = _dalga(t, 5.5, sd)
+			ua_r = Vector2(0.6 + 0.25 * ym, 0.08)
+			fa_r = 1.0 + 1.0 * ym
+			head_x = 0.18 - 0.22 * ym
 			bak *= 0.6
 		"kasa":
 			ua_l = Vector2(0.4, 0.08)

@@ -7,8 +7,12 @@ extends RefCounted
 #  - Bütün köprüler: iki karoda bir köprü feneri (gece yanar).
 # Yerel çerçeve water3d.gd ile aynı: c = kenardan karaya (köprüye) doğru, c < 0 suyun üstü; u = kenar boyunca 0..6.
 # KAPATMA: ENABLED = false → v51 köprüsü (yalnız korkuluk).
+# v143: world3d/kopru_insan3d.gd açıkken oltacılar ve lokanta müşterileri buraya kutu olarak gömülmez; yerleri
+# `spots` sözlüğüne yazılır (kopru_insan3d uzakta MultiMesh gövde, yakında iskeletli model çizer). Olta, misina, kova yine burada.
 
 const ENABLED: bool = true
+const KI = preload("res://world3d/kopru_insan3d.gd")
+const TUTUS: float = 0.38                  # v143: modelin gövde merkezi oltanın tutulduğu noktanın bu kadar gerisinde
 const WATER: int = 0
 const BRIDGE: int = 7
 const WATER_Y: float = -0.7
@@ -38,6 +42,8 @@ var _labels: Array = []                    # [metin, konum, yaw] — parça dü�
 var _x0: float = 0.0
 var _z0: float = 0.0
 var _s: int = 0
+var spots: Dictionary = {}                 # v143: anahtar → {"tur": "olta"|"masa", "p", "yaw", "tip", "h", "j"}
+var rev: int = 0                           # spots değişince artar
 
 
 func _init(c) -> void:
@@ -48,6 +54,19 @@ func reset() -> void:
 	_gal.clear()
 	_gal_ready = false
 	_labels.clear()
+	spots.clear()
+	rev += 1
+
+
+# v143: köprü insanının yerini kaydet (aynı karo yeniden kurulursa aynı anahtar üzerine yazılır).
+func _spot(key: String, tur: String, p: Vector3, face: Vector3, tip: Vector3, h: float, j: int) -> void:
+	if not spots.has(key):
+		rev += 1
+	spots[key] = {"tur": tur, "p": p, "yaw": atan2(-face.x, -face.z), "tip": tip, "h": h, "j": j}
+
+
+func _yon(dc: float, du: float) -> Vector3:
+	return (_w(dc, du, 0.0) - _w(0.0, 0.0, 0.0)).normalized()
 
 
 # --- yerel çerçeve ---
@@ -94,13 +113,16 @@ func _person(st: SurfaceTool, c: float, u: float, y0: float, jacket: Color, cap:
 
 
 # Olta + misina + kova. hand_c: elin c'si, y0 zemin, tip_c oltanın ucu (suyun üstü).
-func _rod(st: SurfaceTool, hand_c: float, u: float, y0: float, tip_c: float, tip_y: float, i: int) -> void:
+func _rod(st: SurfaceTool, hand_c: float, u: float, y0: float, tip_c: float, tip_y: float, i: int) -> Vector3:
 	var hand: Vector3 = _w(hand_c, u + 0.2, y0 + 1.25)
+	if KI.ENABLED:
+		hand = _w(hand_c, u, y0 + 1.12)                         # v143: model iki eliyle önünde tutar
 	var tip: Vector3 = _w(tip_c, u + 0.6 - 1.2 * float(i % 2), tip_y)
 	_stick(st, hand, tip, 0.025, Color(0.15, 0.15, 0.16))
 	_stick(st, tip, Vector3(tip.x, WATER_Y + 0.02, tip.z), 0.006, Color(0.9, 0.9, 0.9))
 	var bucket: Color = Color(0.2, 0.45, 0.75) if i % 2 == 0 else Color(0.92, 0.92, 0.9)
 	_lb(st, hand_c + 0.55, u - 0.75, y0, hand_c + 0.85, u - 0.45, y0 + 0.34, bucket, bucket.darkened(0.15))
+	return tip
 
 
 # --- Galata kümesi: iki iskelenin ortasına en yakın köprü karosundan taşma doldurma ---
@@ -182,8 +204,12 @@ func tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 			var us: Array = [1.6, 4.4]
 			for i in n:
 				var u: float = us[i]
-				_person(sd, 0.4, u, 0.0, JACKETS[(tx + ty * 3 + i) % JACKETS.size()], (tx + i) % 2 == 0)
-				_rod(sd, 0.35, u, 0.0, -3.4, 3.0, i)
+				if not KI.ENABLED:
+					_person(sd, 0.4, u, 0.0, JACKETS[(tx + ty * 3 + i) % JACKETS.size()], (tx + i) % 2 == 0)
+				var tip0: Vector3 = _rod(sd, 0.35, u, 0.0, -3.4, 3.0, i)
+				if KI.ENABLED:
+					_spot("%d,%d,%d,k%d" % [tx, ty, s, i], "olta", _w(0.35 + TUTUS, u, 0.0), _yon(-1.0, 0.0), tip0,
+						city._hash(tx * 5 + i, ty * 9 + s), (tx + ty * 3 + i) % JACKETS.size())
 
 
 # Tabliye feneri: korkuluk dibinde direk, köprüye doğru kol, gece yanan baş.
@@ -257,6 +283,11 @@ func _galata_edge(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int, s: int) ->
 			_lb(sd, -D + 0.85, uc2 - 0.18, FLOOR_Y, -D + 1.35, uc2 + 0.18, 0.1, WOOD, WOOD.darkened(0.2))
 			if ht > 0.35 and (sgn > 0.0 or ht > 0.7):
 				var jc: Color = JACKETS[int(ht * 61.0 + float(sgn) * 7.0 + 10.0) % JACKETS.size()]
+				if KI.ENABLED:
+					# v143: kalça sandalye oturağının (üst yüz y=0.1) üstünde, yüz masaya (u boyunca −sgn)
+					_spot("%d,%d,%d,m%d%s" % [tx, ty, s, i, "a" if sgn > 0.0 else "b"], "masa", _w(-D + 1.1, uc2 + 0.03 * float(sgn), 0.18),
+						_yon(0.0, -float(sgn)), Vector3.ZERO, fmod(ht * 7.31 + float(sgn), 1.0), int(ht * 61.0 + float(sgn) * 7.0 + 10.0) % JACKETS.size())
+					continue
 				_lb(sd, -D + 0.9, uc2 - 0.15, 0.1, -D + 1.3, uc2 + 0.15, 0.7, jc, jc.darkened(0.15))
 				_lb(sd, -D + 0.98, uc2 - 0.1, 0.7, -D + 1.22, uc2 + 0.1, 0.95, SKIN, SKIN.darkened(0.1))
 	# üst kat: dış ve iç korkuluk (alfa 0.7 demir korkuluk deseni, COLOR.b = üst kenar / 4)
@@ -272,8 +303,12 @@ func _galata_edge(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int, s: int) ->
 		var uf: float = slots[(i + tx) % slots.size()]
 		if uf < u0 + 0.5 or uf > u1 - 0.5:
 			continue
-		_person(sd, -D + 0.05, uf, SLAB1, JACKETS[(tx + ty * 3 + i) % JACKETS.size()], (tx + i) % 2 == 0)
-		_rod(sd, -D + 0.0, uf, SLAB1, -D - 3.8, SLAB1 + 3.3, i)
+		if not KI.ENABLED:
+			_person(sd, -D + 0.05, uf, SLAB1, JACKETS[(tx + ty * 3 + i) % JACKETS.size()], (tx + i) % 2 == 0)
+		var tip1: Vector3 = _rod(sd, -D + 0.0, uf, SLAB1, -D - 3.8, SLAB1 + 3.3, i)
+		if KI.ENABLED:
+			_spot("%d,%d,%d,g%d" % [tx, ty, s, i], "olta", _w(-D + TUTUS, uf, SLAB1), _yon(-1.0, 0.0), tip1,
+				city._hash(tx * 5 + i, ty * 9 + s + 3), (tx + ty * 3 + i) % JACKETS.size())
 	# fener (iki karoda bir)
 	if (tx + ty) % 2 == 0 and u1 - u0 > 4.0:
 		var um: float = (u0 + u1) / 2.0
