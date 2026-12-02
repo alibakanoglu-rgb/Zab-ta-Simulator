@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v145 — 02.12.2026 (test bekliyor)
+- **Mısır Çarşısı'nın içi gerçek insanlarla dolu:** koridorda gezinen teyzeler, amcalar, gençler, turistler yakından artık iskeletli karakter modeli; yürürken adım atıp kol sallar, dükkân önünde durunca etrafa bakınır.
+- **Tezgâh arkasında önlüklü esnaf:** baharatçılar ve köşedeki çaycı yakından model; mal gösterir gibi elini uzatır, ara ara el sallar ("Buyrun abla, bakmak bedava!" çağrıları zaten vardı, şimdi kim çağırdığını görüyorsun).
+- Uzaktaki (30 m ötesi) kalabalık hafif kutu gövdeyle kalır; çarşıdan çıkınca modellerin hepsi bırakılır.
+- **Test:** Eminönü'nde Mısır Çarşısı'nın taç kapısında E ile içeri gir, koridorda yürü; yakındaki insanlara ve tezgâh arkasına bak.
+- **Kapatma:** `world3d/carsi_ici3d.gd` → `MODEL_ACIK = false` (çarşı içi eski kutu gövdelere döner). Riskler: düşük — esnafın modeli tezgâhın arkasında tezgâha biraz gömülü görünebilir; model sınırı 40 (yaya_model3d).
+
 ## v144 — 02.12.2026 (test bekliyor)
 - **Rıhtımlar da canlandı:** Eminönü, Karaköy, Kadıköy, Üsküdar gibi kıyılarda rıhtım kenarındaki oltacılar artık gerçek model; Galata'dakiler gibi oltayı silkeler, balık çeker, kovaları dolar. Yanlarına gidip **E** ile aynı sohbet/istavrit/olta denetimi menüsü açılır.
 - **Martıya simit atan:** rıhtımda bir elinde poşet, öbür koluyla geriye kurulup simidi suya savuran yolcular (martılar yine önünde döner).

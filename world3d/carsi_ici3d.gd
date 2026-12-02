@@ -71,6 +71,9 @@ var _adj: Dictionary = {}                   # Vector2i → [[komşu karo, ortak 
 var _walkers: Array = []                    # {"p", "t", "prev", "way", "pause", "spd", "dir", "v", "slot", "sd"}
 var _sellers: Array = []                    # [Vector3, yaw]
 var _ppl: Dictionary = {}                   # tip → MultiMesh
+var _ym = null                              # v145 F1b-2j: yakındaki çarşı kalabalığı + esnaf iskeletli modelle (yaya_model3d)
+var _seller0: int = 0                       # esnaf MultiMesh'inde ilk esnaf sırası
+const MODEL_ACIK: bool = true               # v145 KAPATMA: false → çarşı içi eskisi gibi yalnız kutu gövdeler
 var _blocks: Array = []                     # yürünmez Rect2 (metre): çay ocağı tezgâhı
 
 
@@ -137,6 +140,8 @@ func _set_inside(v: bool) -> void:
 	inside = v
 	if _root != null:
 		_root.visible = v
+	if not v and _ym != null:
+		_ym.hepsini_birak()
 	var em = _wd.eminonu
 	if em != null and em.bz_node != null and is_instance_valid(em.bz_node):
 		em.bz_node.visible = not v
@@ -184,6 +189,8 @@ func _build(em) -> void:
 		_root = null
 	_rects.clear()
 	_shops.clear()
+	if _ym != null:
+		_ym.hepsini_birak()
 	_walkers.clear()
 	_sellers.clear()
 	_ppl.clear()
@@ -655,6 +662,7 @@ func _make_crowd() -> void:
 		_walkers.append({"p": _rand_in(_trect[t]), "t": t, "prev": t, "way": [], "pause": _rng.randf_range(0.0, 3.0),
 			"spd": _rng.randf_range(0.7, 1.15), "dir": Vector2(0.0, 1.0), "v": v, "slot": slot, "sd": _rng.randi_range(0, 99999)})
 	var seller0: int = int(counts.get(SELLER_VAR, 0))
+	_seller0 = seller0
 	counts[SELLER_VAR] = seller0 + _sellers.size()
 	for vk in counts.keys():
 		var v2: int = int(vk)
@@ -677,13 +685,26 @@ func _make_crowd() -> void:
 		smm.set_instance_custom_data(seller0 + j, Color(float(sd % 10) / 255.0, float((sd / 10) % 6) / 255.0, float((sd / 60) % 20) / 255.0, float(sd % 100) / 200.0))
 	for w in _walkers:
 		_place(w, false)
+	if MODEL_ACIK and _ym == null:
+		_ym = preload("res://world3d/yaya_model3d.gd").new()
+		add_child(_ym)
 
 
-func _place(w: Dictionary, walking: bool) -> void:
+func _gizli() -> Transform3D:
+	return Transform3D(Basis.from_scale(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -50.0, 0.0))
+
+
+func _place(w: Dictionary, walking: bool, wi: int = -1, me: Vector2 = Vector2(1e9, 1e9)) -> void:
 	var mm: MultiMesh = _ppl[int(w["v"])]
 	var p: Vector2 = w["p"]
 	var d: Vector2 = w["dir"]
 	var sd: int = int(w["sd"])
+	if wi >= 0 and _ym != null:
+		# v145: yakındaysa iskeletli model (yürürken "yuru", dükkâna bakarken "dur"); kutu gövde gizlenir
+		var hv: Vector2 = d * float(w["spd"]) * PX if walking else Vector2.ZERO
+		if _ym.ciz(wi, int(w["v"]), Vector3(p.x, floor_y, p.y), atan2(-d.x, -d.y), hv, p.distance_to(me)):
+			mm.set_instance_transform(int(w["slot"]), _gizli())
+			return
 	var b: Basis = Basis(Vector3.UP, atan2(-d.x, -d.y))     # model -Z'ye bakar
 	var sc: float = PT.scale_of(int(w["v"]))
 	if sc != 1.0:
@@ -714,7 +735,12 @@ func _next_leg(w: Dictionary) -> void:
 
 
 func _step_walkers(delta: float) -> void:
+	if _ym != null:
+		_ym.basla(delta)
+	var me: Vector2 = _wd.main.player.position / PX
+	var wi: int = -1
 	for w in _walkers:
+		wi += 1
 		var wd: Dictionary = w
 		var walking: bool = false
 		if float(wd["pause"]) > 0.0:
@@ -745,7 +771,26 @@ func _step_walkers(delta: float) -> void:
 				wd["p"] = p + d.normalized() * stp
 				wd["dir"] = d.normalized()
 				walking = true
-		_place(wd, walking)
+		_place(wd, walking, wi, me)
+	_esnaf_ciz(me)
+	if _ym != null:
+		_ym.bitir()
+
+
+# v145: tezgâh arkasındaki esnaf ve çaycı yakındaysa "sat" kipinde model (sıra 1000+j, yayalarla çakışmaz)
+func _esnaf_ciz(me: Vector2) -> void:
+	if _ym == null or not _ppl.has(SELLER_VAR):
+		return
+	var smm: MultiMesh = _ppl[SELLER_VAR]
+	for j in _sellers.size():
+		var sv: Array = _sellers[j]
+		var sp: Vector3 = sv[0]
+		var yaw: float = float(sv[1])
+		var dist: float = Vector2(sp.x, sp.z).distance_to(me)
+		if _ym.ciz(1000 + j, SELLER_VAR, sp, yaw, Vector2.ZERO, dist, "yuru", "sat"):
+			smm.set_instance_transform(_seller0 + j, _gizli())
+		else:
+			smm.set_instance_transform(_seller0 + j, Transform3D(Basis(Vector3.UP, yaw), sp))
 
 
 func _near_shop_any(p: Vector2) -> Dictionary:
