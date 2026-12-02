@@ -264,6 +264,116 @@
    "etiket_var": true,
    "hile": true,
    "laf": "Sırrı tartıda abi. Şaka. Sırrı pul biberde."
+  },
+  {
+   "esnaf": "Maydanozcu Hayriye Abla",
+   "urun": "Maydanoz (demet)",
+   "etiket": "3 demet 20 ₺",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Demetin içine dereotu kaçmış, o da benden hediye evladım.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Kirazcı Bekir",
+   "urun": "Kiraz",
+   "etiket": "180 ₺/kg",
+   "tarti": 1.0,
+   "gercek": 0.86,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Saplarıyla tartıyoruz abi, sap da kirazdan sayılır.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Zeytinci Necmi",
+   "urun": "Siyah zeytin",
+   "etiket": "260 ₺/kg",
+   "tarti": 0.5,
+   "gercek": 0.5,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Gemlik'ten geldi, otobüste yanımda oturdu, yolda hiç konuşmadı.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Çorapçı Volkan",
+   "urun": "Çorap (5'li paket)",
+   "etiket": "Etiket yok, \"pazarlık var\"",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": false,
+   "hile": true,
+   "laf": "Etiketi yazacaktım abi, kalem çorap paketinin içinde kaldı.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Patatesçi Ramazan",
+   "urun": "Patates",
+   "etiket": "35 ₺/kg",
+   "tarti": 2.0,
+   "gercek": 1.64,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Patates topraklı olur abi, toprak bizim kültürümüz.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Peynirci Gülizar",
+   "urun": "Tulum peyniri",
+   "etiket": "420 ₺/kg",
+   "tarti": 0.25,
+   "gercek": 0.25,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Tadına bak, beğenmezsen tartıyı ben yerim.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Limoncu Cemal",
+   "urun": "Limon",
+   "etiket": "4 tanesi 25 ₺",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Sıkınca suyu çıkmazsa bana gel, ben sıkarım.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Mandalinacı Selim",
+   "urun": "Mandalina",
+   "etiket": "40 ₺/kg",
+   "tarti": 1.5,
+   "gercek": 1.5,
+   "etiket_var": true,
+   "hile": false,
+   "laf": "Kabuğu kolay soyulanlardan, zabıtaya özel değil, herkese.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Biberci Kadir",
+   "urun": "Çarliston biber",
+   "etiket": "60 ₺/kg",
+   "tarti": 1.0,
+   "gercek": 0.9,
+   "etiket_var": true,
+   "hile": true,
+   "laf": "Tartı biraz yorgun abi, sabahtan beri çalışıyor.",
+   "bolge": "istanbul"
+  },
+  {
+   "esnaf": "Yumurtacı Nurcan",
+   "urun": "Köy yumurtası (30'lu)",
+   "etiket": "Etiket yok",
+   "tarti": 0.0,
+   "gercek": 0.0,
+   "etiket_var": false,
+   "hile": true,
+   "laf": "Etiket yazıyordum, tavuk kaçtı, peşinden koştum.",
+   "bolge": "istanbul"
   }
  ]
 }

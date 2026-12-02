@@ -10,6 +10,7 @@ var stalls: Array = []
 var venue_id := 0
 var _cur: Dictionary = {}
 var _revealed := false
+var last_karar: String = ""                # v126: "uygun" / "uyari" / "tutanak" (inspected sinyalinden önce yazılır)
 var _result := ""
 var _next_index := 0
 var _panel := PanelContainer.new()
@@ -68,6 +69,21 @@ func open(vid: int) -> void:
 		here = stalls
 	_cur = here[_next_index % here.size()]
 	_next_index += 1
+	_begin()
+
+
+# v126 F3: 3D'de yüz yüze gelinen tezgâhın kendi kaydıyla aç (world3d/pazar_esnaf3d.gd).
+func open_rec(vid: int, rec: Dictionary) -> void:
+	if rec.is_empty():
+		open(vid)
+		return
+	venue_id = vid
+	_cur = rec
+	_begin()
+
+
+func _begin() -> void:
+	last_karar = ""
 	_revealed = false
 	_result = ""
 	active = true
@@ -114,6 +130,7 @@ func handle_key(k: int) -> void:
 			if float(_cur["tarti"]) > 0.0:
 				_revealed = true
 		KEY_2:
+			last_karar = "uygun"
 			if hile:
 				Game.apply_fx({"amir": -1, "vicdan": -1})
 				_result = "Uygun dedin. Sonra müşteri şikâyeti geldi: \"Zabıta baktı, yine de eksik çıktı!\""
@@ -121,9 +138,11 @@ func handle_key(k: int) -> void:
 				Game.apply_fx({"esnaf": 1})
 				_result = "Doğru karar. Esnaf rahatladı, sana bir avuç ikram uzattı (kabul etmedin, galiba)."
 		KEY_3:
+			last_karar = "uyari"
 			Game.apply_fx({"esnaf": 1, "amir": 1 if hile else 0})
 			_result = "Uyardın. Esnaf: \"Tamam abi, düzeltiyoruz.\" (Gerçekten düzeltecek mi? Belki.)"
 		KEY_4:
+			last_karar = "tutanak"
 			Sfx.play("duduk", -6.0)
 			if hile:
 				Game.apply_fx({"amir": 2, "esnaf": -1})

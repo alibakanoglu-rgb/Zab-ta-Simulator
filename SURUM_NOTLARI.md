@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v126 — 02.12.2026 (test bekliyor)
+- **Pazarda esnafla yüz yüze (F3):** hafta sonu pazarında bir tezgâhın önüne gel — ekranda o tezgâhın esnafı ve ürünü yazar ("Tezgâh · Domatesçi Remzi — Domates · 45 ₺/kg"). **E** ile denetim tam o tezgâhın kaydıyla açılır; her tezgâhın hep aynı esnafı var.
+- **Mukavva fiyat kartları:** yakındaki tezgâhların önünde ürün ve fiyat yazan kartlar. **Kartı olmayan tezgâhta etiket yok** — dikkatli zabıtaya ipucu.
+- Denetlediğin tezgâhın kartına o günün kararı düşer: **DENETLENDİ** (yeşil), **UYARILDI** (turuncu), **TUTANAK** (kırmızı). Aynı gün ikinci kez denetlemeye kalkarsan esnaf laf atar.
+- İstanbul pazarlarına 10 yeni esnaf geldi (kirazcı, zeytinci, çorapçı, yumurtacı, tulum peynircisi...) — 18 farklı tezgâh.
+- Pazar mekânının ortasında E eskisi gibi çalışıyor (denetim / tezgâh açma menüsü).
+- **Kapatma:** `world3d/pazar_esnaf3d.gd` → `const ENABLED: bool = true` satırını `false` yap. Riskler: düşük; kart yazısı çok küçük/büyük görünürse `pixel_size` ayarlanır.
+
 ## v125 — 02.12.2026 (test bekliyor)
 - **Avrupa yakasına metrobüs geldi (U4c-2):** Şişli'de, Büyükdere Caddesi'nin güneyinde D-100'ün ortasından giden ikinci metrobüs kesiti: **Mecidiyeköy** ve **Zincirlikuyu** istasyonları, aralarında ≈420 m bariyerli yol, iki yanda ikişer şeritli araç trafiği.
 - Anadolu yakasındaki hat neyse bu da o: yan merdivenden üst geçide çık, turnikede kart bas (27 ₺), orta merdivenden perona in, peronda **E** ile yön seç; körüklü metrobüs gelir, kapılar açılır, binersin. İçeriden/dışarıdan kamera (V) ve peron kalabalığı burada da çalışır.

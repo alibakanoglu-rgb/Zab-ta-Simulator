@@ -492,6 +492,8 @@ func _interact() -> void:
 		return                                 # v88: simitçi arabası (al / ruhsat)
 	if scooter_agi.key_e():
 		return                                 # v93: ikili binen gençleri denetle
+	if w3d != null and w3d.pazar_esnaf != null and w3d.pazar_esnaf.key_e():
+		return                                 # v126 F3: tezgâhın önünde o esnafı denetle
 	var pos = player.position
 	if street.interact(pos):
 		return
@@ -1253,6 +1255,10 @@ func _update_hud() -> void:
 	var mpp: Dictionary = metrobus.hud_prompt()
 	if not mpp.is_empty():
 		st.merge(mpp, true)                    # v80: metrobüs üst geçidi / peron / yolculuk
+	if w3d != null and w3d.pazar_esnaf != null:
+		var pzp: Dictionary = w3d.pazar_esnaf.hud_prompt()
+		if not pzp.is_empty():
+			st.merge(pzp, true)                # v126 F3: tezgâh başında esnaf
 	var ugp: Dictionary = ust_gecit.hud_prompt()
 	if not ugp.is_empty():
 		st.merge(ugp, true)                    # v87: üst geçitte yürürken
