@@ -176,7 +176,14 @@
     {
      "type": "goto",
      "id": 328,
-     "obj": "Cankurtaran'daki evine dön"
+     "obj": "Cankurtaran'daki evine dön",
+     "kisiler": [
+      {
+       "m": "teyze",
+       "ad": "Nurten Hanım",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -209,7 +216,14 @@
     {
      "type": "goto",
      "id": 322,
-     "obj": "Kumkapı'ya git: masalar sokağı kapatmış"
+     "obj": "Kumkapı'ya git: masalar sokağı kapatmış",
+     "kisiler": [
+      {
+       "m": "yaya_esnaf_1",
+       "ad": "Meyhaneci Hristo'nun yeğeni Cemil",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -269,7 +283,14 @@
     {
      "type": "goto",
      "id": 120,
-     "obj": "Galata Köprüsü'nden yürüyerek Karaköy'e geç"
+     "obj": "Galata Köprüsü'nden yürüyerek Karaköy'e geç",
+     "kisiler": [
+      {
+       "m": "yaya_oltaci_1",
+       "ad": "Balıkçı Tahsin Abi",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -328,7 +349,14 @@
     {
      "type": "goto",
      "id": 91,
-     "obj": "Balat'taki Saadet Teyze'ye git (annen tembihledi)"
+     "obj": "Balat'taki Saadet Teyze'ye git (annen tembihledi)",
+     "kisiler": [
+      {
+       "m": "yaya_teyze_1",
+       "ad": "Saadet Teyze",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -426,7 +454,19 @@
     {
      "type": "goto",
      "id": 320,
-     "obj": "Kartaltaş Stadı çevresine git (maç sonrası gerginlik)"
+     "obj": "Kartaltaş Stadı çevresine git (maç sonrası gerginlik)",
+     "kisiler": [
+      {
+       "m": "yaya_genc_1",
+       "ad": "Taraftar Ziya (siyah-beyaz)",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_genc_2",
+       "ad": "Taraftar Bora (sarı-lacivert)",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -759,7 +799,14 @@
     {
      "type": "goto",
      "id": 323,
-     "obj": "Karaköy kafelerine in (Kamondo Merdivenleri'nden)"
+     "obj": "Karaköy kafelerine in (Kamondo Merdivenleri'nden)",
+     "kisiler": [
+      {
+       "m": "yaya_genc_3",
+       "ad": "Barista Kaan",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -891,7 +938,29 @@
     {
      "type": "goto",
      "id": 167,
-     "obj": "Taksim Meydanı: kalabalık kontrolü"
+     "obj": "Taksim Meydanı: kalabalık kontrolü",
+     "kisiler": [
+      {
+       "m": "yaya_genc_1",
+       "ad": "Taksim kalabalığı",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_asosyal_1",
+       "ad": "",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_hoduk_2",
+       "ad": "",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_turist_1",
+       "ad": "",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -1051,7 +1120,19 @@
     {
      "type": "goto",
      "id": 1012,
-     "obj": "Bodrum Otogarı'na git: İstanbul'dan misafir geliyor"
+     "obj": "Bodrum Otogarı'na git: İstanbul'dan misafir geliyor",
+     "kisiler": [
+      {
+       "m": "zabita_yedek",
+       "ad": "Emre",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Ahmet",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1154,7 +1235,14 @@
     {
      "type": "goto",
      "id": 1057,
-     "obj": "Marina'da kaçak tekne turu satıcısı"
+     "obj": "Marina'da kaçak tekne turu satıcısı",
+     "kisiler": [
+      {
+       "m": "yaya_amca_2",
+       "ad": "'Kaptan' Cemil",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -1201,7 +1289,14 @@
     {
      "type": "goto",
      "id": 1058,
-     "obj": "Barlar Sokağı'na git: gürültü şikâyeti"
+     "obj": "Barlar Sokağı'na git: gürültü şikâyeti",
+     "kisiler": [
+      {
+       "m": "yaya_teyze_2",
+       "ad": "Komşu Teyze Melek",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -1222,7 +1317,14 @@
     {
      "type": "goto",
      "id": 1055,
-     "obj": "Beach Club Şezlong Sultan'a git: Necdet'le yüzleş"
+     "obj": "Beach Club Şezlong Sultan'a git: Necdet'le yüzleş",
+     "kisiler": [
+      {
+       "m": "yaya_esnaf_2",
+       "ad": "Necdet",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1376,7 +1478,14 @@
     {
      "type": "goto",
      "id": 2055,
-     "obj": "Kalekapısı'nda sıcaktan bayılmak üzere bir teyze var"
+     "obj": "Kalekapısı'nda sıcaktan bayılmak üzere bir teyze var",
+     "kisiler": [
+      {
+       "m": "teyze",
+       "ad": "Teyze Hayriye",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -1397,7 +1506,19 @@
     {
      "type": "goto",
      "id": 2045,
-     "obj": "Kaleiçi'nde halıcı şikâyeti: turistler 3 saattir dükkândan çıkamıyor"
+     "obj": "Kaleiçi'nde halıcı şikâyeti: turistler 3 saattir dükkândan çıkamıyor",
+     "kisiler": [
+      {
+       "m": "yaya_esnaf_3",
+       "ad": "Halıcı Mustafa",
+       "kip": "dur"
+      },
+      {
+       "m": "turist",
+       "ad": "Turist Klaus",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1482,7 +1603,24 @@
     {
      "type": "goto",
      "id": 2054,
-     "obj": "Lara'da Düden Şelalesi: falez kenarında selfie kalabalığı"
+     "obj": "Lara'da Düden Şelalesi: falez kenarında selfie kalabalığı",
+     "kisiler": [
+      {
+       "m": "yaya_turist_1",
+       "ad": "Selfie çubuklu kalabalık",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_turist_2",
+       "ad": "",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_genc_2",
+       "ad": "",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -1508,7 +1646,14 @@
     {
      "type": "goto",
      "id": 2056,
-     "obj": "Lara otel şeridine git: animatör gürültüsü"
+     "obj": "Lara otel şeridine git: animatör gürültüsü",
+     "kisiler": [
+      {
+       "m": "yaya_afacan_1",
+       "ad": "Animatör Cengo",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -1541,7 +1686,19 @@
     {
      "type": "goto",
      "id": 2027,
-     "obj": "Anneanne Fatma'nın evine git (Kepez): aile yemeği"
+     "obj": "Anneanne Fatma'nın evine git (Kepez): aile yemeği",
+     "kisiler": [
+      {
+       "m": "yaya_teyze_3",
+       "ad": "Anneanne Fatma",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Salih",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1637,7 +1794,14 @@
     {
      "type": "goto",
      "id": 3023,
-     "obj": "Ciğerci Hacı'nın Yeğeni'nde sabah ciğeri (Kazancılar)"
+     "obj": "Ciğerci Hacı'nın Yeğeni'nde sabah ciğeri (Kazancılar)",
+     "kisiler": [
+      {
+       "m": "yaya_esnaf_1",
+       "ad": "Ciğerci Hacı'nın Yeğeni",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1731,7 +1895,19 @@
     {
      "type": "goto",
      "id": 3013,
-     "obj": "Adana Otogarı'na git: misafir kuzen geliyor"
+     "obj": "Adana Otogarı'na git: misafir kuzen geliyor",
+     "kisiler": [
+      {
+       "m": "zabita_yedek",
+       "ad": "Elif",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Salih",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1780,7 +1956,14 @@
     {
      "type": "goto",
      "id": 3046,
-     "obj": "Kebap sokağında duman şikâyeti"
+     "obj": "Kebap sokağında duman şikâyeti",
+     "kisiler": [
+      {
+       "m": "yaya_teyze_1",
+       "ad": "4. kat sakini Teyze Sevim",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -1834,7 +2017,14 @@
     {
      "type": "goto",
      "id": 3047,
-     "obj": "Kazancılar'da gözyaşı vakası: turistler ağlıyor"
+     "obj": "Kazancılar'da gözyaşı vakası: turistler ağlıyor",
+     "kisiler": [
+      {
+       "m": "yaya_turist_2",
+       "ad": "Turist Ingrid",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -1860,7 +2050,24 @@
     {
      "type": "goto",
      "id": 3043,
-     "obj": "Merkez Park'taki Lezzet Festivali Alanı'na git"
+     "obj": "Merkez Park'taki Lezzet Festivali Alanı'na git",
+     "kisiler": [
+      {
+       "m": "yaya_genc_2",
+       "ad": "Sunucu",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_esnaf_2",
+       "ad": "Kebapçı Mahmut'un Oğlu",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_amca_1",
+       "ad": "Halil Usta",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1957,7 +2164,29 @@
     {
      "type": "goto",
      "id": 23,
-     "obj": "Sirkeci Garı'na git: aile ve dostlar geliyor"
+     "obj": "Sirkeci Garı'na git: aile ve dostlar geliyor",
+     "kisiler": [
+      {
+       "m": "zabita_yedek",
+       "ad": "Salih",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Elif",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Yusuf",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Emre",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -2032,7 +2261,29 @@
     {
      "type": "goto",
      "id": 1,
-     "obj": "Köfteci Yavuz'da bekârlığa veda yemeği"
+     "obj": "Köfteci Yavuz'da bekârlığa veda yemeği",
+     "kisiler": [
+      {
+       "m": "yaya_esnaf_2",
+       "ad": "Köfteci Yavuz",
+       "kip": "dur"
+      },
+      {
+       "m": "teyze",
+       "ad": "Nurten Hanım",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_esnaf_3",
+       "ad": "Necdet",
+       "kip": "dur"
+      },
+      {
+       "m": "turist",
+       "ad": "Klaus",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -2096,7 +2347,19 @@
     {
      "type": "goto",
      "id": 91,
-     "obj": "Balat'ta Saadet Teyze'nin sokağında düğün"
+     "obj": "Balat'ta Saadet Teyze'nin sokağında düğün",
+     "kisiler": [
+      {
+       "m": "yaya_teyze_1",
+       "ad": "Saadet Teyze",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_genc_3",
+       "ad": "Zeynep",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",

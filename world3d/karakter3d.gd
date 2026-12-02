@@ -354,6 +354,23 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			ua_r = Vector2(0.35 + 0.5 * c, 0.1)
 			fa_r = 1.3 + 0.9 * c
 			head_x = -0.12 * c
+		"konus":
+			# v155: görev kişisi konuşurken — iki el anlatır, baş hafif sallanır
+			var g: float = sin(t * 3.1 + sd)
+			var g2: float = sin(t * 2.3 + sd * 1.7)
+			ua_l = Vector2(0.35 + 0.15 * g2, -0.12)
+			fa_l = 0.9 + 0.35 * maxf(0.0, g2)
+			ua_r = Vector2(0.4 + 0.2 * g, 0.12)
+			fa_r = 1.0 + 0.4 * maxf(0.0, g)
+			head_x = sin(t * 4.0 + sd) * 0.06
+			spine = 0.03
+			bak *= 0.2
+		"selam":
+			# v155: el sallama — sağ kol yukarıda, önkol iki yana
+			ua_r = Vector2(2.6, 0.3 + 0.22 * sin(t * 11.0))
+			fa_r = 0.45 + 0.25 * sin(t * 11.0 + 0.8)
+			head_x = -0.08
+			bak *= 0.2
 		"otur":
 			hips_off = Vector3(0.0, -(Vector3(d["hips0"]).y - 0.15), 0.0)
 			th_l = 1.5

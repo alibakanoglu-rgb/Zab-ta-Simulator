@@ -107,6 +107,13 @@ func _process(delta: float) -> void:
 			_layout()
 
 
+# v155: şu an konuşan kişinin adı (görev kişileri 3D'de el kol hareketiyle konuşsun diye); kutu kapalıysa "".
+func konusan() -> String:
+	if not active or _i < 0 or _i >= _lines.size():
+		return ""
+	return String((_lines[_i] as Dictionary).get("s", ""))
+
+
 # v122 Ö7: seçenekler görünürken fare serbest kalsın (main._physics_process).
 func wants_mouse() -> bool:
 	return active and _choices.visible and _choices.get_child_count() > 0

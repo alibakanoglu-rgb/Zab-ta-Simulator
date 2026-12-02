@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v155 — 02.12.2026 (test bekliyor)
+- **Görev kişileri canlandı:** yanlarına 7 m yaklaşınca sana dönüp el sallıyorlar, yakındayken başlarıyla seni izliyorlar.
+- **Konuşan konuşuyor:** konuşma kutusunda adı yazan kişi sana dönüp iki eliyle anlatıyor, başını sallıyor; diğerleri dönüp seni dinliyor. Oturan/olta tutan kişiler yalnız başını çevirir.
+- **24 ana görevde daha kişiler olay yerinde:** Nurten Hanım, Kumkapı'da meyhaneci yeğeni Cemil, Balıkçı Tahsin Abi, Saadet Teyze, iki taraftar, Barista Kaan, Taksim kalabalığı; Bodrum'da 'Kaptan' Cemil, Melek teyze, Necdet ve otogarda seni karşılayan Emre ile Ahmet; Antalya'da Halıcı Mustafa ile Klaus, Animatör Cengo, selfie kalabalığı, Anneanne Fatma; Adana'da Ciğerci yeğeni, Teyze Sevim, Ingrid, Halil Usta; finalde Sirkeci Garı'nda dört eski kahraman ve Köfteci Yavuz'daki veda yemeği kalabalığı.
+- **Test:** Bölüm 1'de *Kumkapı* görevini al, hedefe yürü → 7 m'de Cemil el sallasın; konuşma başlayınca onun satırlarında elleri hareket etsin, Ahmet'in satırında dursun.
+- **Kapatma:** yalnız canlılık için `world3d/gorev_kisi3d.gd` → `CANLI = false`; kişilerin hepsi için `ENABLED = false`. Riskler: düşük — baş dönüş yönü ters çıkarsa (kişi başını senden öteye çeviriyorsa) `_canlandir` içindeki `bas` işareti çevrilir.
+
 ## v154 — 02.12.2026 (test bekliyor)
 - **Ana görevlerin kişileri de olay yerinde:** *Taksi ve Simit Arabası*'nda Taksici Muammer ile Simitçi Hayri Sirkeci durağında, *Kaçak Bahis Büfesi*'nde Büfeci Turan ve kuponcu amca, *Kafa Atma Ligi*'nde iki genç, *Kule Kuyruğu*'nda malını gösteren 'Biletçi' Cevat ve turistler, *Nostaljik Tramvay*'da Vatman Şükrü bekliyor (adları başlarının üstünde).
 - Yan görev *Kahvehanede Muhbir*'de Kapalıçarşı'daki sahte saatçi ve saate bakan turist de artık orada.

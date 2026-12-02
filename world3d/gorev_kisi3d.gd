@@ -7,9 +7,17 @@ extends Node3D
 #  * Yer seçimi: hedefin çevresinde spiral arama, main._fits ile yürünebilir ilk nokta (bina içine gömülmez).
 # v154: ana görev (missions) ve yan görev "goto" adımları da "kisiler" taşıyabilir; ardından gelen talk/event
 #  adımında da kişiler yerinde kalır.
+# v155 G1e3: kişiler canlı — oyuncu 7 m'ye gelince el sallar ve ona döner, yakındayken başıyla izler; konuşma
+#  kutusunda adı geçen kişi ("s" alanı, ad eşleşmesi gevşek: ortak kelime) oyuncuya dönüp el kol hareketiyle
+#  konuşur, diğerleri oyuncuya bakar. Oturan/iş yapan kipler (OTURAN) gövdesini çevirmez, yalnız başını.
+#  KAPATMA (yalnız bu canlılık): CANLI = false.
 # Bağ: world3d.setup → gorev_kisi (tek satır). KAPATMA: ENABLED = false → kişiler görünmez, görev yine çalışır.
 
 const ENABLED: bool = true
+const CANLI: bool = true
+const SELAM_M: float = 7.0
+const OTURAN: Array = ["otur", "koltuk", "masa", "olta", "okey", "izgara", "sur", "tepsi", "it", "tasi", "yuru", "tutun", "simit"]
+const BOS_SOZ: Array = ["teyze", "hanım", "amca", "abi", "usta", "genç", "turist", "komşu", "bey", "abla"]
 const KR = preload("res://world3d/karakter3d.gd")
 const PX_PER_M: float = 8.0
 const KUR_M: float = 70.0
@@ -79,10 +87,77 @@ func _process(delta: float) -> void:
 			_kur(key, s, hp)
 	elif uzak > KALDIR_M:
 		_temizle()
+	if not CANLI:
+		for k in _kisiler:
+			var d: Dictionary = k["d"]
+			if d.get("sk") != null:
+				KR.poz(d, String(k["kip"]), _clock, float(k["sd"]))
+		return
+	var konusan: String = ""
+	var diy: bool = false
+	var dl = m.get("dialogue")
+	if dl != null and dl.active:
+		diy = true
+		konusan = dl.konusan()
 	for k in _kisiler:
-		var d: Dictionary = k["d"]
-		if d.get("sk") != null:
-			KR.poz(d, String(k["kip"]), _clock, float(k["sd"]))
+		_canlandir(k, pp, diy, konusan, delta)
+
+
+static func _yon_th(v: Vector2) -> float:
+	return atan2(-v.x, -v.y)
+
+
+# Konuşma satırındaki ad ile kişinin adı aynı kişi mi? Tam eşleşme ya da ortak (4+ harfli, genel olmayan) kelime.
+static func _eslesir(a: String, b: String) -> bool:
+	if a == "" or b == "":
+		return false
+	var x: String = a.to_lower().replace("'", "")
+	var y: String = b.to_lower().replace("'", "")
+	if x == y:
+		return true
+	for w in x.split(" ", false):
+		if w.length() >= 4 and not BOS_SOZ.has(w) and y.split(" ", false).has(w):
+			return true
+	return false
+
+
+func _canlandir(k: Dictionary, pp: Vector2, diy: bool, konusan: String, delta: float) -> void:
+	var d: Dictionary = k["d"]
+	var n: Node3D = d.get("n")
+	if n == null or not is_instance_valid(n):
+		return
+	var kp: Vector2 = k["p"]
+	var ara: float = kp.distance_to(pp) / PX_PER_M
+	var kip: String = String(k["kip"])
+	var don: bool = not OTURAN.has(kip)
+	var oyuncuya: float = _yon_th(pp - kp)
+	var hedef: float = float(k["th0"])
+	var bak: bool = ara < 12.0
+	if diy and ara < 30.0:
+		hedef = oyuncuya
+		bak = true
+		if don and _eslesir(String(k["ad"]), konusan):
+			kip = "konus"
+	elif ara < SELAM_M:
+		if not bool(k["selam"]):
+			k["selam"] = true
+			k["selam_t"] = _clock
+		hedef = oyuncuya
+		if don and _clock - float(k["selam_t"]) < 2.4:
+			kip = "selam"
+	elif ara > SELAM_M + 8.0:
+		k["selam"] = false
+	if not don:
+		hedef = float(k["th0"])
+	var th: float = lerp_angle(float(k["th"]), hedef, clampf(delta * 4.0, 0.0, 1.0))
+	k["th"] = th
+	n.basis = Basis(Vector3.UP, th)
+	var bas: float = 0.0
+	if bak:
+		bas = clampf(wrapf(oyuncuya - th, -PI, PI), -1.0, 1.0)
+	d["bas_y"] = lerpf(float(d.get("bas_y", 0.0)), bas, clampf(delta * 5.0, 0.0, 1.0))
+	if d.get("sk") != null:
+		KR.poz(d, kip, _clock, float(k["sd"]))
 
 
 # Kişilerin bağlı olduğu adım: şimdiki adım "kisiler" taşıyorsa o; şimdiki adım talk/event ise ve bir önceki
@@ -146,4 +221,5 @@ func _kur(key: String, s: Dictionary, hp: Vector2) -> void:
 		l.position = p3 + Vector3(0, 2.15, 0)
 		l.visibility_range_end = 25.0
 		add_child(l)
-		_kisiler.append({"d": d, "lbl": l, "kip": String(k.get("kip", "dur")), "sd": float(i) * 7.3 + 1.0})
+		_kisiler.append({"d": d, "lbl": l, "kip": String(k.get("kip", "dur")), "sd": float(i) * 7.3 + 1.0,
+			"p": p, "th0": th, "th": th, "ad": String(k.get("ad", "")), "selam": false, "selam_t": -10.0})
