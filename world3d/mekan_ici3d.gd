@@ -60,6 +60,7 @@ const SOHBET: Dictionary = {
 var _wd = null
 var inside: bool = false
 var yasam = null                            # v148: mekan_yasam.gd örneği (MY.ENABLED değilse null)
+var sahne = null                            # v161 G3: mekan_sahne3d.gd (konuşmada garson + omuz kamerası)
 var masa = null                             # v149: mekan_masa.gd örneği (MM.ENABLED değilse null)
 var acik_hava: bool = false                 # v147: açık hava mekânı (çay bahçesi) — yağmur yağar
 var floor_y: float = DERIN
@@ -112,6 +113,7 @@ func setup(wd) -> void:
 		yasam = MY.new()
 	if MM.ENABLED:
 		masa = MM.new()
+	sahne = preload("res://world3d/mekan_sahne3d.gd").new()
 
 
 # ---------- mekân tipi / çerçeve ----------
@@ -603,6 +605,8 @@ func _garson_adim(delta: float, me: Vector2) -> void:
 	var g: Dictionary = _garson
 	var d: Dictionary = g["d"]
 	var n: Node3D = d["n"]
+	if sahne != null and sahne.garson_adim(self, delta, me):
+		return                                 # v161: konuşmada garson yanına gelip konuşur/dinler
 	var p: Vector2 = g["p"]
 	var hedef: Vector2
 	var dur: Array = g["durak"]

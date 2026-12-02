@@ -702,6 +702,9 @@ func _update_camera(delta: float) -> void:
 	if driving:
 		spd_k = clampf(float(main.car.speed) / 240.0, 0.0, 1.0)
 	cam.fov = lerpf(cam.fov, 70.0 + 12.0 * spd_k, clampf(delta * 3.0, 0.0, 1.0))
+	if mekan != null and mekan.get("sahne") != null and mekan.sahne.cam_on(mekan):
+		mekan.sahne.camera(mekan, cam, delta)  # v161 G3: mekân içi konuşmada omuz üstü kamera
+		return
 	if gorev_kisi != null and gorev_kisi.cam_on():
 		gorev_kisi.camera(cam, delta)          # v160 G2: görev konuşmasında omuz üstü sahne kamerası
 		return

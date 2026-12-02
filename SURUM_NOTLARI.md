@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v161 — 02.12.2026 (test bekliyor)
+- **Mekân içindeki konuşmalar da ara sahne gibi:** kahvehanede, lokantada, ocakbaşında ya da çay bahçesinde bir konuşma açılınca garson/çaycı yanına gelir, sana döner; ocakçı, usta, Köfteci Yavuz gibi esnaf konuşurken el kol hareketiyle anlatır, sen konuşurken dinler.
+- Kamera oda içinde omuz üstü çekime geçer (duvarın dışına çıkmaz), konuşmacı değişince keser; konuşma bitince garson işine döner.
+- Görev adımları (*Kaçak Bahis Büfesi*'nde ocakçıya soru, Yavuz'da öğle yemeği, Bodrum-Antalya-Adana kahvehaneleri) bununla daha sinematik.
+- **Test:** Bölüm 1 *Kaçak Bahis Büfesi* görevinde en yakın kahvehaneye gir → tezgâhta E → "► Ocakçıya büfeyi sor (görev)" → çaycı yanına gelsin, kamera omzunun üstünden ona baksın.
+- **Kapatma:** `world3d/mekan_sahne3d.gd` → `ENABLED = false`. Riskler: orta-düşük — masaya oturmuşken konuşma açılırsa ters çekim oyuncunun gizli gövdesine bakabilir; garson masaların içinden yürüyebilir.
+
 ## v160 — 02.12.2026 (test bekliyor)
 - **Görev konuşmaları artık ara sahne gibi çekiliyor:** görev kişilerinin yanında (14 m) konuşma başlayınca kamera omuz üstü çekime geçer — kişi konuşurken senin omzunun üstünden ona, sen konuşurken onun omzunun üstünden sana bakar; konuşmacı değişince kamera keser (GTA ara sahnesi gibi). Konuşma bitince kamera eski yerine döner.
 - Konuşma sırasında karakterin konuşan kişiye döner.
