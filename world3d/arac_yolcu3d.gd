@@ -95,6 +95,17 @@ func ayakta(tutucu: Node3D, i: int, kol: float = 2.4) -> bool:
 	return true
 
 
+# v136: belirli tarif + kip ile ayakta kişi (vapur çaycısı "tepsi", ocakçı "dur"); ayak tabanı tutucunun kökünde.
+func kisi(tutucu: Node3D, ad: String, kip: String, sd: float = 0.7) -> Dictionary:
+	var d: Dictionary = _yerlestir(tutucu, ad)
+	if d.is_empty():
+		return {}
+	(d["n"] as Node3D).transform = Transform3D.IDENTITY
+	KR.poz(d, kip, 0.0, sd)
+	_liste.append([d, kip, sd])
+	return d
+
+
 # Her kare (iç mekân görünürken). Görünmeyen tutucudaki modeller atlanır.
 func guncelle(t: float) -> void:
 	for e in _liste:

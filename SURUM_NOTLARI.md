@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v136 — 02.12.2026 (test bekliyor)
+- **Vapurun çaycısı artık gerçek:** beyaz gömlekli, siyah yelekli, bıyıklı çaycı koridorda ağır ağır yürüyor; sağ elinde tepsi, tepside dört ince belli bardak, sol kolu adımla sallanıyor.
+- **Çay ocağındaki ocakçı** da aynı modelle tezgâhın arkasında durup arada bir kendi çayından yudumluyor.
+- Salondaki yolcu sınırı 70'e çıktı (çaycılar kutuya düşmesin diye).
+- **Kapatma:** `world3d/arac_yolcu3d.gd` → `ENABLED = false` (eski kutu çaycı + tepsi döner). Riskler: düşük — tepsi elin biraz üstünde/altında kalabilir → `vapur_salon3d.gd` `ty` (1.32) ve `tx` (0.2) ayarlanır.
+
 ## v135 — 02.12.2026 (test bekliyor)
 - **Pazar sana küsünce esnaf saklanıyor:** itibar düşükken ("düşmanca") seni ~14 m'den gören esnaf açığını kapatıyor: etiketsiz tezgâhın sahibi ya arkasını dönüp aceleyle etiket yazıyor ("Etiket hep oradaydı, rüzgâr uçurmuştu!") ya da tezgâhı bırakıp kalabalığa karışıyor; tartısı eksik olan bazen tartıyı "ayarlıyor". Yani kötü itibarla hileyi yakalamak zorlaşıyor.
 - **Kaçan esnafın tezgâhı sahipsiz kalır:** önüne gelince "Sahipsiz tezgâh · E: el koyma tutanağı". E ile mallara el koyarsın (Amir +1), tente iner.

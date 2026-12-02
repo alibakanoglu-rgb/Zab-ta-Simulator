@@ -189,7 +189,7 @@ func _build() -> void:
 	# sıralar: koridorun iki yanında, yüzü pruvaya; arkalık kıça doğru
 	var seat_free: Array = []
 	var nsit: int = 0
-	_ay.en_cok = 64
+	_ay.en_cok = 70
 	for s0 in VH.SEATS:
 		var sa: Array = s0
 		if absf(float(sa[2]) - FLOOR) < 0.05:
@@ -232,11 +232,16 @@ func _build() -> void:
 		_lb(st, bx, FLOOR + 1.05, Z0 + 0.9, bx + 0.06, FLOOR + 1.15, Z0 + 0.96, _c(0.62, 0.18, 0.06))  # tavşan kanı çay
 	_lb(st, -1.6, FLOOR + 1.05, Z0 + 0.25, -1.05, FLOOR + 1.22, Z0 + 0.65, _c(0.15, 0.15, 0.16))    # tost makinesi
 	_lb(st, -HX, FLOOR + 1.85, Z0, -0.9, FLOOR + 2.3, Z0 + 0.4, _c(0.55, 0.38, 0.22))               # üst dolap
-	# çay ocağındaki ocakçı (tezgâhın arkasında, yüzü kıça)
-	_lb(st, -2.2, FLOOR, Z0 + 0.15, -1.85, FLOOR + 0.95, Z0 + 0.4, _c(0.15, 0.15, 0.18))
-	_lb(st, -2.25, FLOOR + 0.95, Z0 + 0.12, -1.8, FLOOR + 1.55, Z0 + 0.42, white)
-	_lb(st, -2.13, FLOOR + 1.55, Z0 + 0.16, -1.91, FLOOR + 1.8, Z0 + 0.38, _c(0.84, 0.64, 0.48))
-	_lb(st, -2.14, FLOOR + 1.78, Z0 + 0.15, -1.9, FLOOR + 1.85, Z0 + 0.39, _c(0.12, 0.1, 0.08))
+	# çay ocağındaki ocakçı (tezgâhın arkasında, yüzü kıça); v136: iskeletli "cayci" modeli, olmazsa kutu
+	var ocak: Node3D = Node3D.new()
+	ocak.position = Vector3(-2.02, FLOOR, Z0 + 0.27)
+	ocak.rotation = Vector3(0.0, PI, 0.0)
+	_root.add_child(ocak)
+	if _ay.kisi(ocak, "cayci", "cay", 2.1).is_empty():
+		_lb(st, -2.2, FLOOR, Z0 + 0.15, -1.85, FLOOR + 0.95, Z0 + 0.4, _c(0.15, 0.15, 0.18))
+		_lb(st, -2.25, FLOOR + 0.95, Z0 + 0.12, -1.8, FLOOR + 1.55, Z0 + 0.42, white)
+		_lb(st, -2.13, FLOOR + 1.55, Z0 + 0.16, -1.91, FLOOR + 1.8, Z0 + 0.38, _c(0.84, 0.64, 0.48))
+		_lb(st, -2.14, FLOOR + 1.78, Z0 + 0.15, -1.9, FLOOR + 1.85, Z0 + 0.39, _c(0.12, 0.1, 0.08))
 	# can yeleği dolapları (tavan altı, turuncu kapaklı) ve yangın tüpü
 	for k2 in 5:
 		var cz: float = -9.0 + float(k2) * 5.0
@@ -293,23 +298,27 @@ func _build() -> void:
 	_label("CAN YELEKLERİ YUKARIDADIR\nDOLABI ÇAY İÇİN AÇMAYINIZ", Vector3(0.0, CEIL - 0.25, Z1 - 0.1), PI, 24, Color(0.15, 0.15, 0.18))
 	_label("SALON · AŞAĞI", Vector3(ST_X1 + 0.1, VH.DECK_Y + 1.3, ST_Z0 - 0.1), 0.0, 40, Color(0.98, 0.85, 0.4))
 	_dest = _label("", Vector3(1.6, CEIL - 0.25, Z0 + 0.05), 0.0, 34, Color(1.0, 0.55, 0.15))
-	# koridorda gidip gelen çaycı (tepsi + bardaklar)
+	# koridorda gidip gelen çaycı (tepsi + bardaklar); v136: gövde iskeletli "cayci" modeli ("tepsi" kipi), tepsi sağ elde
+	_waiter = Node3D.new()
+	_root.add_child(_waiter)
+	var model: bool = not _ay.kisi(_waiter, "cayci", "tepsi", 0.9).is_empty()
+	var ty: float = 1.32 if model else 1.1                                       # model eli biraz daha yukarıda
+	var tx: float = 0.2 if model else 0.0                                        # model sağ eli (+X) önde
 	var sc: SurfaceTool = SurfaceTool.new()
 	sc.begin(Mesh.PRIMITIVE_TRIANGLES)
-	VM.box(sc, Vector3(0, 0.42, 0), Vector3(0.34, 0.84, 0.22), _c(0.12, 0.12, 0.14))
-	VM.box(sc, Vector3(0, 1.12, 0), Vector3(0.44, 0.58, 0.26), white)
-	VM.box(sc, Vector3(0, 1.55, 0), Vector3(0.22, 0.25, 0.22), _c(0.8, 0.6, 0.45))
-	VM.box(sc, Vector3(0, 1.7, 0.02), Vector3(0.23, 0.08, 0.23), _c(0.1, 0.08, 0.06))
-	VM.box(sc, Vector3(0.0, 1.05, -0.35), Vector3(0.12, 0.08, 0.5), _c(0.12, 0.12, 0.14))       # kol
-	VM.box(sc, Vector3(0.0, 1.1, -0.55), Vector3(0.36, 0.02, 0.3), _c(0.75, 0.75, 0.76))       # tepsi
+	if not model:
+		VM.box(sc, Vector3(0, 0.42, 0), Vector3(0.34, 0.84, 0.22), _c(0.12, 0.12, 0.14))
+		VM.box(sc, Vector3(0, 1.12, 0), Vector3(0.44, 0.58, 0.26), white)
+		VM.box(sc, Vector3(0, 1.55, 0), Vector3(0.22, 0.25, 0.22), _c(0.8, 0.6, 0.45))
+		VM.box(sc, Vector3(0, 1.7, 0.02), Vector3(0.23, 0.08, 0.23), _c(0.1, 0.08, 0.06))
+		VM.box(sc, Vector3(0.0, 1.05, -0.35), Vector3(0.12, 0.08, 0.5), _c(0.12, 0.12, 0.14))   # kol
+	VM.box(sc, Vector3(tx, ty, -0.55), Vector3(0.36, 0.02, 0.3), _c(0.75, 0.75, 0.76))         # tepsi
 	for k4 in 4:
-		VM.box(sc, Vector3(-0.1 + float(k4 % 2) * 0.2, 1.16, -0.62 + float(k4 >> 1) * 0.14), Vector3(0.05, 0.1, 0.05), _c(0.62, 0.18, 0.06))
+		VM.box(sc, Vector3(tx - 0.1 + float(k4 % 2) * 0.2, ty + 0.06, -0.62 + float(k4 >> 1) * 0.14), Vector3(0.05, 0.1, 0.05), _c(0.62, 0.18, 0.06))
 	var cm: MeshInstance3D = MeshInstance3D.new()
 	cm.mesh = sc.commit()
 	cm.material_override = _mat
-	_waiter = Node3D.new()
 	_waiter.add_child(cm)
-	_root.add_child(_waiter)
 
 
 # --- oyuncunun vapuru ve salon durumu ---

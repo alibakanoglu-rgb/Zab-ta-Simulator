@@ -4,7 +4,7 @@ extends RefCounted
 # Kemik eksenleri (fabrika kuralı): X'te + dönüş uzvu öne (−Z) salar; Z'de + dönüş sağ kolu (+X) dışa açar.
 # Kipler: "dur" (nefes, baş çevirme), "yuru" (adım, kol salınımı), "sat" (eli öne uzatıp mal gösterir, ara ara
 # el sallar), "kasa" (iki kol önde kasa tutar), "otur" (yere oturmuş, bacaklar önde, kupayı uzatır), "cay" (çay içer).
-# "it" (v130: simit arabası iter), "tasi" (v131: kasa taşır), "sur" (v132: direksiyonda), "koltuk"/"tutun" (v133: araç içi yolcu). Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci),
+# "it" (v130: simit arabası iter), "tasi" (v131: kasa taşır), "sur" (v132: direksiyonda), "koltuk"/"tutun" (v133: araç içi yolcu), "tepsi" (v136: çaycı). Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci),
 # world3d/yaya_model3d.gd (yayalar, pazar, simitçi arabası). Uzakta eski MultiMesh gövde kalır.
 # KAPATMA: ENABLED = false → hiçbir model yüklenmez, sokak hayatı eskisi gibi kutu gövdeyle çizilir.
 
@@ -242,6 +242,20 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 					ua_r = Vector2(0.4 + 0.35 * cy, 0.12)
 					fa_r = 1.1 + 1.0 * cy
 					head_x = 0.1 * cy
+		"tepsi":
+			# v136: çaycı — ağır adımla yürür (d["yuru"] false ise durur), sağ el önde tepsiyi taşır, sol kol sallanır
+			var ph4: float = t * 3.6 + sd
+			var s4: float = sin(ph4) if bool(d.get("yuru", true)) else 0.0
+			th_l = s4 * 0.32
+			th_r = -s4 * 0.32
+			sh_l = -maxf(0.0, cos(ph4)) * 0.5 * absf(s4)
+			sh_r = -maxf(0.0, -cos(ph4)) * 0.5 * absf(s4)
+			ua_r = Vector2(1.25, 0.05)
+			fa_r = 0.35
+			ua_l = Vector2(-s4 * 0.25, -0.08)
+			fa_l = 0.2
+			hips_off.y = absf(s4) * 0.015 - 0.01
+			bak *= 0.3
 		"tutun":
 			# v133: ayakta, sağ el tavan kayışında/boruda. d["kol"] üst kol açısı (alçak tavanlı dolmuşta küçük),
 			# ön kol yukarıyı gösterecek kadar bükülür; sol el aşağıda (poşet/çanta). Hafif ağırlık aktarımı.
