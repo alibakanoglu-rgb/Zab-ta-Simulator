@@ -179,6 +179,10 @@ func _on_inspected(_vid: int) -> void:
 		return
 	var k: String = String(w.main.pazar.last_karar)
 	_done[_open_key] = k if k != "" else "uygun"
+	if w.pazar_tepki != null:
+		var parca: PackedStringArray = _open_key.split("|")
+		var rec0: Dictionary = _rec(int(parca[2])) if parca.size() >= 3 and int(_pz()._cur) >= 0 else {}
+		w.pazar_tepki.karar(_open_key, String(_done[_open_key]), rec0)   # v131 F3b
 	_open_key = ""
 	_t = 0.0
 
@@ -208,4 +212,7 @@ func hud_prompt() -> Dictionary:
 	if karar != "":
 		return {"prompt": "Tezgâh · " + String(rec.get("esnaf", "")), "prompt_sub": "Bugün denetlendi · E: selamlaş", "prompt_key": "E"}
 	var et: String = String(rec.get("etiket", "")) if bool(rec.get("etiket_var", true)) else "etiket yok"
-	return {"prompt": "Tezgâh · " + String(rec.get("esnaf", "")), "prompt_sub": "%s · %s · E: denetle" % [String(rec.get("urun", "")), et], "prompt_key": "E"}
+	var hava: String = ""
+	if w.pazar_tepki != null:
+		hava = " · pazar " + w.pazar_tepki.ton_adi(w.pazar_tepki.ton())     # v131 F3b
+	return {"prompt": "Tezgâh · " + String(rec.get("esnaf", "")), "prompt_sub": "%s · %s · E: denetle%s" % [String(rec.get("urun", "")), et, hava], "prompt_key": "E"}

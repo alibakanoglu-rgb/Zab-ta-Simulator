@@ -72,6 +72,7 @@ var signs: Array = []
 var shop_signs = null              # shop_signs3d.gd
 var pazar3d = null                 # pazar3d.gd
 var pazar_esnaf = null             # v126 pazar_esnaf3d.gd
+var pazar_tepki = null             # v131 F3b pazar_tepki3d.gd (tezgâh toplama, pazar itibarı)
 var bubble_labels: Array = []
 var beam: MeshInstance3D
 var ihbar_beam: MeshInstance3D
@@ -160,6 +161,9 @@ func setup(m) -> void:
 	pazar3d = preload("res://world3d/pazar3d.gd").new()   # hafta sonu pazar tezgâhları ve kalabalık
 	add_child(pazar3d)
 	pazar3d.setup(self)
+	pazar_tepki = preload("res://world3d/pazar_tepki3d.gd").new()   # v131 F3b (ENABLED)
+	add_child(pazar_tepki)
+	pazar_tepki.setup(self)
 	pazar_esnaf = preload("res://world3d/pazar_esnaf3d.gd").new()   # v126 F3 tezgâh başında denetim + fiyat kartları (ENABLED)
 	add_child(pazar_esnaf)
 	pazar_esnaf.setup(self)

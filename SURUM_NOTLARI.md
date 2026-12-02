@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v131 — 02.12.2026 (test bekliyor)
+- **Tutanak yazılan esnaf tezgâhı toplar:** kararı verince esnaf arkasını dönüp kasaları toplar, tente yavaş yavaş iner; ~12 sn sonra elinde kasa koridordan çıkıp gider. O tezgâhın önündeki müşteri de dağılır. Tezgâh o gün toplanmış kalır.
+- **Her pazarın kendi esnaf itibarı:** doğru "uygun" ve uyarı itibarı artırır, hileliye tutanak biraz, haksız tutanak çok düşürür (kayda girer). Değişince "Pazarın havası değişti" bildirimi gelir.
+- **Pazar sana göre davranır:** girerken karşılama (el sallayıp çay teklifi ya da "Zabıta geldi, etiketleri asın!" fısıltısı); tezgâh önünden geçerken esnaf laf atar; itibar düşükse esnaf el sallamaz, yarı sırtını döner; yüksekse günde bir kez çay ikramı (+3 enerji).
+- Tezgâh ipucunda pazarın havası yazar (güler yüzlü / temkinli / düşmanca).
+- **Kapatma:** `world3d/pazar_tepki3d.gd` → `const ENABLED: bool = true` → `false`. Riskler: düşük-orta — toplanan tezgâhın görünmez engeli yerinde kalır (alçak masa); giden esnaf başka tezgâhın içinden geçebilir.
+
 ## v130 — 02.12.2026 (test bekliyor)
 - **Pazar canlandı:** pazara yaklaşınca tezgâh arkasındaki önlüklü esnaf ve tezgâhı süzen teyzeler/amcalar iskeletli modelle; esnaf malı öne uzatıp ara ara el sallıyor, koridorda gezenler ağır ağır yürüyor.
 - **Simit arabası satıcısı:** kırmızı kasketli, beyaz önlüklü yeni model; arabayı iki eliyle tutup itiyor, durunca simit gösterip el sallıyor.

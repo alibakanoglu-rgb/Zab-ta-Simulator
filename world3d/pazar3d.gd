@@ -133,13 +133,13 @@ func _build_layout(vi: int) -> Dictionary:
 				var tent: Color = TENTS[int(hh * 60.0) % TENTS.size()]
 				stalls.append([Vector3(x, 0.0, z), yaw, tent])
 				# esnaf tezgâhın arkasında, koridora bakar
-				people.append([SELLER_VAR, Vector3(x + (hh - 0.5) * 0.6, 0.0, z - front * 0.85), 0, int(hh * 997.0), yaw])
+				people.append([SELLER_VAR, Vector3(x + (hh - 0.5) * 0.6, 0.0, z - front * 0.85), 0, int(hh * 997.0), yaw, stalls.size() - 1])
 				if hh > 0.55:
 					crates.append([Vector3(x + 1.05, 0.0, z - front * 0.2), yaw + 0.3])
 				if hh < 0.45:
 					# tezgâh önünde durup bakan müşteri
 					var sv: int = SHOPPER_VARS[int(hh * 977.0) % SHOPPER_VARS.size()]
-					people.append([sv, Vector3(x + (hh - 0.2) * 1.5, 0.0, z + front * 1.05), 1, int(hh * 541.0), yaw + PI])
+					people.append([sv, Vector3(x + (hh - 0.2) * 1.5, 0.0, z + front * 1.05), 1, int(hh * 541.0), yaw + PI, stalls.size() - 1])
 		# koridorda gezinenler
 		for k in 3:
 			var hk: float = _h(tile.x + k * 31, tile.y * 3 + 7)
@@ -255,6 +255,22 @@ func _update_people() -> void:
 				yaw = (PI if (sd % 2) == 0 else 0.0)        # durunca bir tezgâha bakar
 		elif kind == 1:
 			yaw += sin(_clock * 0.3 + float(sd)) * 0.4     # tezgâhı süzüyor
+		var dur_kip: String = "sat" if kind == 0 else "dur"
+		var yuru_kip: String = "yuru"
+		if w.pazar_tepki != null and p.size() > 5:
+			# v131 F3b: tutanaklı tezgâhın esnafı toplanıp gider, müşterisi dağılır; itibar düşükse el sallanmaz
+			var ov: Dictionary = w.pazar_tepki.kisi(int(p[5]), kind, pos, yaw)
+			if not ov.is_empty():
+				if bool(ov.get("gizli", false)):
+					mm.set_instance_transform(slot, Transform3D(Basis.from_scale(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -50.0, 0.0)))
+					continue
+				pos = ov["pos"]
+				yaw = float(ov["yaw"])
+				walking = bool(ov["yuru"])
+				if walking:
+					yuru_kip = String(ov["kip"])
+				else:
+					dur_kip = String(ov["kip"])
 		var b: Basis = Basis(Vector3.UP, yaw)
 		var sc: float = PT.scale_of(pv)
 		if sc != 1.0:
@@ -263,7 +279,7 @@ func _update_people() -> void:
 		if _ym != null:
 			# v130: yakındaysa model; esnaf durunca mal gösterip el sallar, gezen 0.5 m/s civarı yürür
 			var hv: Vector2 = Vector2(4.0, 0.0) if walking else Vector2.ZERO
-			if _ym.ciz(i, pv, wp, yaw, hv, wp.distance_to(me), "yuru", "sat" if kind == 0 else "dur"):
+			if _ym.ciz(i, pv, wp, yaw, hv, wp.distance_to(me), yuru_kip, dur_kip):
 				mm.set_instance_transform(slot, Transform3D(Basis.from_scale(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -50.0, 0.0)))
 				continue
 		mm.set_instance_transform(slot, Transform3D(b, wp))

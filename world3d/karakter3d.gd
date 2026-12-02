@@ -166,6 +166,21 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			spine = 0.12
 			hips_off.y = absf(cos(ph2)) * 0.02 - 0.02
 			bak *= 0.2
+		"tasi":
+			# v131: elinde kasa yürür (kasa kolları + yürüme bacakları)
+			var ph3: float = t * 5.5 + sd
+			var s3: float = sin(ph3)
+			th_l = s3 * 0.35
+			th_r = -s3 * 0.35
+			sh_l = -maxf(0.0, cos(ph3)) * 0.55
+			sh_r = -maxf(0.0, -cos(ph3)) * 0.55
+			ua_l = Vector2(0.4, 0.08)
+			ua_r = Vector2(0.4, -0.08)
+			fa_l = 1.15
+			fa_r = 1.15
+			spine = -0.06
+			hips_off.y = absf(cos(ph3)) * 0.02 - 0.02
+			bak *= 0.2
 		"kasa":
 			ua_l = Vector2(0.4, 0.08)
 			ua_r = Vector2(0.4, -0.08)
