@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v154 — 02.12.2026 (test bekliyor)
+- **Ana görevlerin kişileri de olay yerinde:** *Taksi ve Simit Arabası*'nda Taksici Muammer ile Simitçi Hayri Sirkeci durağında, *Kaçak Bahis Büfesi*'nde Büfeci Turan ve kuponcu amca, *Kafa Atma Ligi*'nde iki genç, *Kule Kuyruğu*'nda malını gösteren 'Biletçi' Cevat ve turistler, *Nostaljik Tramvay*'da Vatman Şükrü bekliyor (adları başlarının üstünde).
+- Yan görev *Kahvehanede Muhbir*'de Kapalıçarşı'daki sahte saatçi ve saate bakan turist de artık orada.
+- Kişiler hedefe varıp konuşma/olay sahnesi oynarken yerinde kalır, sahne bitince kalkar.
+- **Test:** Taksi ve Simit Arabası görevinde Sirkeci taksi durağına yürü → 70 m'den iki kişiyi gör → yaklaş, olay konuşması başlasın.
+- **Kapatma:** `world3d/gorev_kisi3d.gd` → `ENABLED = false`. Riskler: düşük — eski kutu yaya kalabalığıyla aynı noktaya düşebilirler.
+
 ## v153 — 02.12.2026 (test bekliyor)
 - **Beyaz Hat görevlerinin kişileri artık sokakta duruyor:** hedefe 70 m yaklaşınca kaldırımda görev kişileri 3D karakter olarak belirir, başlarının üstünde sarı adları yazar — Rukiye teyze, İşletmeci Ferhat ve çayını yudumlayan amca (çay bahçesi), Yönetici Cevdet ile Saniye teyze (park; mama tepsisini getirince yine oradalar), Gülten hanım ile malını gösteren Pazarcı Necmi, Midyeci Rıza ile acele eden yolcu (iskele), Çorapçı Kemal ve çorap bakan genç (T1 durağı).
 - Kişiler birbirine dönük, nefes alıp baş çevirerek duruyor; satıcılar elini uzatıp mal gösteriyor. Yanlarına gelince konuşma başlar.

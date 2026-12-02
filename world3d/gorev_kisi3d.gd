@@ -5,6 +5,8 @@ extends Node3D
 # "kisiler" alanından gelir: [{"m": model adı (art/models/karakterler), "ad": görünen ad, "kip": karakter3d kipi}].
 #  * Yalnız oyuncu 70 m içindeyken kurulur (model yükü yok denecek kadar az), adım değişince / uzaklaşınca kalkar.
 #  * Yer seçimi: hedefin çevresinde spiral arama, main._fits ile yürünebilir ilk nokta (bina içine gömülmez).
+# v154: ana görev (missions) ve yan görev "goto" adımları da "kisiler" taşıyabilir; ardından gelen talk/event
+#  adımında da kişiler yerinde kalır.
 # Bağ: world3d.setup → gorev_kisi (tek satır). KAPATMA: ENABLED = false → kişiler görünmez, görev yine çalışır.
 
 const ENABLED: bool = true
@@ -46,11 +48,23 @@ func _process(delta: float) -> void:
 	var s: Dictionary = {}
 	var hp: Variant = null
 	if yg != null and yg.aktif_mi():
-		s = yg.adim()
-		if String(s.get("type", "")) == "yer" and s.has("kisiler"):
-			hp = yg.target_pos()
+		var gy: Dictionary = yg.gorev()
+		var iy: int = int(Game.flags.get("yan_adim", 0))
+		var ay: int = _capa(gy.get("steps", []), iy)
+		if ay >= 0:
+			s = (gy["steps"] as Array)[ay]
+			hp = yg.target_pos() if ay == iy else (Game.pos_of(int(s["id"])) if s.has("id") else null)
 			if hp != null:
-				key = "%s_%d" % [String(Game.flags.get("yan_aktif", "")), int(Game.flags.get("yan_adim", 0))]
+				key = "%s_%d" % [String(Game.flags.get("yan_aktif", "")), ay]
+	var ms = m.get("missions")
+	if key == "" and ms != null:
+		var mm: Dictionary = ms.current_mission()
+		var am: int = _capa(mm.get("steps", []), Game.mission_step)
+		if am >= 0 and ms.mission_region(mm) == Game.region:
+			s = (mm["steps"] as Array)[am]
+			if s.has("id") and Game.by_id.has(int(s["id"])):
+				hp = Game.pos_of(int(s["id"]))
+				key = "ana_%s_%d" % [String(mm.get("id", "")), am]
 	var ic: bool = w3d.get("mekan") != null and w3d.mekan.inside
 	if key == "" or ic:
 		if _anahtar != "":
@@ -69,6 +83,22 @@ func _process(delta: float) -> void:
 		var d: Dictionary = k["d"]
 		if d.get("sk") != null:
 			KR.poz(d, String(k["kip"]), _clock, float(k["sd"]))
+
+
+# Kişilerin bağlı olduğu adım: şimdiki adım "kisiler" taşıyorsa o; şimdiki adım talk/event ise ve bir önceki
+# goto/yer adımı "kisiler" taşıyorsa o (v153b: goto bitince konuşma sırasında kişiler yerinde kalsın).
+static func _capa(st: Array, i: int) -> int:
+	if i < 0 or i >= st.size():
+		return -1
+	var s: Dictionary = st[i]
+	var t: String = String(s.get("type", ""))
+	if s.has("kisiler") and (t == "yer" or t == "goto"):
+		return i
+	if (t == "talk" or t == "event") and i > 0:
+		var o: Dictionary = st[i - 1]
+		if o.has("kisiler") and String(o.get("type", "")) == "goto":
+			return i - 1
+	return -1
 
 
 func _yer_bul(hp: Vector2) -> Vector2:

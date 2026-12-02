@@ -1,5 +1,5 @@
 {
- "_not": "Bölüm 1 Perde 1-2 görev iskeleti. Replikler TASLAK, kullanıcı yazacak. Adım türleri: goto, talk, patrol, pazar, event, sleep, reward, msg. v152 (systems/gorev_cila.gd): mekan adımı (id ya da tip, eylem, lines — mekân içinde tezgâhta E; kapalıysa kapıda oynar); her adımda isteğe bağlı sure (oyun dk), basarisiz (metin), basarisiz_fx, geri (yeniden başlanacak adım indeksi).",
+ "_not": "Bölüm 1 Perde 1-2 görev iskeleti. Replikler TASLAK, kullanıcı yazacak. Adım türleri: goto, talk, patrol, pazar, event, sleep, reward, msg. v152 (systems/gorev_cila.gd): mekan adımı (id ya da tip, eylem, lines — mekân içinde tezgâhta E; kapalıysa kapıda oynar); her adımda isteğe bağlı sure (oyun dk), basarisiz (metin), basarisiz_fx, geri (yeniden başlanacak adım indeksi). v154: goto adımında kisiler [{m, ad, kip}] → hedefte karakter modeli, sonraki talk/event boyunca kalır (world3d/gorev_kisi3d.gd).",
  "missions": [
   {
    "id": "m01",
@@ -386,7 +386,19 @@
      "basarisiz": "Kaza yerine geç kaldın: trafik polisi tutanağı tuttu, simitleri martılar paylaştı. Amir Rıza telefonda iç çekti.",
      "basarisiz_fx": {
       "amir": -1
-     }
+     },
+     "kisiler": [
+      {
+       "m": "taksici",
+       "ad": "Taksici Muammer",
+       "kip": "dur"
+      },
+      {
+       "m": "simitci",
+       "ad": "Simitçi Hayri",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -476,7 +488,19 @@
      "obj": "Eminönü Bahis Büfesi'ne git: kepenk inmeden yetiş (ihbar)",
      "sure": 30,
      "basarisiz": "Kepenk indi, televizyon kapandı, içeride kimse yok. Kahvehaneden yeniden iz sür.",
-     "geri": 1
+     "geri": 1,
+     "kisiler": [
+      {
+       "m": "yaya_esnaf_1",
+       "ad": "Büfeci Turan",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_amca_2",
+       "ad": "Kuponcu amca",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -672,7 +696,19 @@
      "basarisiz": "Gençler dağıldı; kaldırım taşı yerinde, sadece biraz alnı kızarmış. Bir sonraki ihbarda daha hızlı ol.",
      "basarisiz_fx": {
       "amir": -1
-     }
+     },
+     "kisiler": [
+      {
+       "m": "yaya_genc_2",
+       "ad": "Genç 1",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_genc_3",
+       "ad": "Genç 2",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -693,7 +729,14 @@
     {
      "type": "goto",
      "id": 144,
-     "obj": "Tünel'deki T2 nostaljik tramvay durağına git"
+     "obj": "Tünel'deki T2 nostaljik tramvay durağına git",
+     "kisiler": [
+      {
+       "m": "yaya_amca_2",
+       "ad": "Vatman Şükrü",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",
@@ -780,7 +823,24 @@
      "basarisiz": "Sahte biletçi turistlerle birlikte kuyruktan kayboldu. Kule hâlâ orada; biletçi yeniden gelir.",
      "basarisiz_fx": {
       "amir": -1
-     }
+     },
+     "kisiler": [
+      {
+       "m": "yaya_hoduk_2",
+       "ad": "'Biletçi' Cevat",
+       "kip": "sat"
+      },
+      {
+       "m": "turist",
+       "ad": "Kuyruktaki turist",
+       "kip": "dur"
+      },
+      {
+       "m": "yaya_turist_1",
+       "ad": "Turist",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "event",

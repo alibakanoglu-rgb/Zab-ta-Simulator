@@ -15,7 +15,7 @@
 						{"t": "\"Amca sen niye aldın o zaman?\"", "fx": {"vicdan": 1}, "r": "Ucuzdu evladım. Bir de kutusu çok güzeldi. Kutusu hâlâ çalışıyor."}
 					]}
 				]},
-				{"type": "goto", "id": 42, "sure": 35, "obj": "Kapalıçarşı'ya git: sahte saatçi tezgâhı toplamadan yetiş"},
+				{"type": "goto", "id": 42, "kisiler": [{"m": "yaya_esnaf_3", "ad": "Saatçi", "kip": "sat"}, {"m": "turist", "ad": "Saat bakan turist", "kip": "dur"}], "sure": 35, "obj": "Kapalıçarşı'ya git: sahte saatçi tezgâhı toplamadan yetiş"},
 				{"type": "talk", "lines": [
 					{"s": "Saatçi", "t": "Buyur abi, orijinal Rolaks, İsviçre malı. Arkasında \"Made in Swiss\" yazıyor, \"Switzerland\" yazmaya yer kalmamış."},
 					{"s": "Ahmet", "t": "Fatura?", "c": [
