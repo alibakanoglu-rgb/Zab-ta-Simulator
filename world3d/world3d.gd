@@ -56,6 +56,7 @@ var car_root: Node3D
 var car_light: MeshInstance3D
 var car_beam: SpotLight3D
 var night_k: float = 0.0
+var gfx = null                     # v171 grafik_ek3d.gd (ek görüntü kalitesi)
 var atmo = null                    # v39 atmosphere3d.gd (ton eşleme, altın saat, lamba ışıkları, grafik kalitesi)
 var ped_mms: Array = []            # yaya tipi varyantı → MultiMeshInstance3D (people_types.gd)
 var yaya_model = null              # v129 F1b: yakındaki yayalar iskeletli modelle (world3d/yaya_model3d.gd)
@@ -183,6 +184,9 @@ func setup(m) -> void:
 	atmo = preload("res://world3d/atmosphere3d.gd").new()   # v39 atmosfer ve ışık (ENABLED ile kapanır)
 	add_child(atmo)
 	atmo.setup(self)
+	gfx = preload("res://world3d/grafik_ek3d.gd").new()   # v171 vinyet/gren/hava perspektifi/SSIL/hacimsel sis (ENABLED ile kapanır)
+	add_child(gfx)
+	gfx.setup(self)
 	var far_city = preload("res://world3d/far_city3d.gd").new()   # v45 H6a uzak şehir silueti (far_city3d.gd ENABLED)
 	add_child(far_city)
 	far_city.setup(self)
@@ -637,6 +641,8 @@ func _update_daylight() -> void:
 	night_k = 1.0 - day
 	if atmo != null:
 		atmo.update(h, elev, day)
+	if gfx != null:
+		gfx.update(h, elev, day)
 
 
 func _update_player(delta: float) -> void:

@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v171 — 02.12.2026 (test bekliyor)
+- **Grafik katmanı (`world3d/grafik_ek3d.gd`):** Orta ve Yüksek kalitede son görüntü işleme: hafif vinyet (kenarlar koyu), ince film greni, lens kenarında renk sapması, yumuşak S eğrisi (daha sinematik kontrast). Gece vinyet biraz güçlenir, yağmurda biraz koyulur.
+- **Hava perspektifi:** uzaktaki binalar mavimsi sisle eriyor (derinlik hissi) — Orta ve Yüksek.
+- **Yüksek kalite (Esc → G):** SSIL (ışığın yüzeylerden sekmesi, köşeler daha doğal) + hacimsel sis ve güneş ışınları (alçak güneşte, sabah ve akşam belirgin).
+- **Test:** Esc → G ile Düşük/Orta/Yüksek arasında dolaş; Yüksek'te FPS'e bak (F3). Akşam güneş alçalırken ışın demetleri görünmeli.
+- **Kapatma:** `world3d/grafik_ek3d.gd` → `ENABLED = false` (hepsi kapanır); yalnız ağır efektler (SSIL + hacimsel sis, FPS düşürürse): `AGIR = false`. Riskler: Yüksek'te FPS düşüşü; post katmanı Godot'ta ilk kez deneniyor (ekran siyah/bozuksa ENABLED=false).
+
 ## v170 — 02.12.2026 (test bekliyor)
 - **Gülhane çay bahçesi artık deniz görmüyor** (kullanıcı hatası: parkın içinde Boğaz, vapur ve martı vardı). Neden: tek bir bahçe şablonu vardı, her çay bahçesine deniz + karşı kıyı + vapur + martı ekliyordu.
 - Deniz yalnız gerçekten kıyıdaki bahçelerde kaldı (Samatya Sahil, Moda, Kadıköy, Beşiktaş, Cihangir). **Gülhane, Güvercin (Yeni Cami meydanı)** gibi diğerlerinde korkuluğun ötesi: çim, ağaçlar, park yolu, bank ve lambalar, uzakta mahalle apartmanları ve cami silueti.

@@ -73,6 +73,8 @@ func set_quality(q: int) -> void:
 		var l: OmniLight3D = _lights[i]
 		if i >= POOL[quality]:
 			l.visible = false
+	if w.get("gfx") != null:
+		w.gfx.uygula(quality)                 # v171: ek görüntü katmanı kaliteyi izler
 
 
 static func quality_name(q: int) -> String:
