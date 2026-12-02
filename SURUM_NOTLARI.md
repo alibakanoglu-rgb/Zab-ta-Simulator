@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v179 — 03.12.2026 (test bekliyor)
+- **Okullara girilebiliyor (D2).** Mevcut 5 okul (Çapa, Kasımpaşa, Moda lisesi, Tarlabaşı Ortaokulu, Yeldeğirmeni İlkokulu) ve 8 yeni kurgusal okul (Süleymaniye, Balat, Samatya, Kumkapı, Beyazıt, Aksaray, Beşiktaş, Kadıköy; 6'sı yarımadada da var). Kapının yanında lacivert "T.C. ... OKULU" tabelası.
+- **İçeride:** boydan boya koridor (gezi fotoğrafları panosu, "Sessiz olalım", kupa dolabı: "masa tenisi 3.lüğü", Öğretmenler Odası kapısı, düdüklü nöbetçi öğretmen), koridora açık kantin (tost makinesi, ayran dolabı, fiyat listesi, masalar) ve camlı duvarlı 6-B sınıfı (12 çift kişilik sıra, akıllı tahta ile yeşil tebeşir tahtası yan yana, öğretmen masası, pencere önünde saksılar).
+- **Zil saatleri gerçek:** 08.30'da ders başlar, 40 dakika ders, 10 dakika teneffüs, 12.30-13.20 öğle arası, 15.40'ta son zil. Derste öğrenciler sıralarda (biri uyuyor, biri camdan bakıyor), öğretmen tahtada; zil çalınca koridor ve kantin dolar, bazıları koşturur; son zilden sonra okul boşalır. İçerideyken zil çalınca haber verir.
+- **E ile:** kantinden tost/ayran/simit ("Tost bitti, ayran var"), kantin fiyat denetimi; nöbetçi öğretmenle okul önü denetimi (çiğköfteci-oyuncakçı 100 metre kuralı, kaldırımı kapatan servisler); derste öğretmenin yanında "zabıtalığı anlat" (günde bir, Vicdan +1, Amir +1). İlkokul/ortaokulda küçük öğrenciler, lisede gençler.
+- **Test:** hafta içi 08.30-15.40 arası bir okula gir (yarımadada Çapa Lisesi ya da Süleymaniye İlkokulu), ders sırasında sınıfa gir, öğretmende E; saati teneffüse denk getir (ör. 09.10) ve koridorun dolmasını izle.
+- **Riskler:** çocuk modelleri (yaya_afacan) sandalyede ayakları sarkık oturur; teneffüste öğrenciler kantin masalarının içinden geçebilir. Model sınırı 22.
+- **Kapatma:** `world3d/ic_sablon/ic_temel3d.gd` → TURLER'deki `"okul"` satırını sil (okullar eskisi gibi girilemez olur); hepsini kapatmak için `IC_ENABLED = false`.
+
 ## v178 — 03.12.2026 (test bekliyor)
 - **Bankalara girilebiliyor (D0 + D1).** İstanbul'a 15, Tarihi Yarımada'ya 8 yeni banka şubesi eklendi (Esnaf Bankası, Halkın Bankası, Boğaziçi Katılım, Lale Bank, Kumbara Bankası, Martı Bank, Çınar Katılım; parodi adlar). Eski "Hiç Bankası Eminönü Şubesi"ne de girilebiliyor.
 - **İçeride:** camla ayrılmış Paramatik köşesi, kapıda güvenlik görevlisi, sıra numaratörü, iki sıra metal bekleme koltuğu, 4 vezne, tavandan sarkan kırmızı LED sıra ekranı ("A047 → 3"), camlı müdür odası, müşteri temsilcisi masası, su sebili, broşür standı, "*Şartlar geçerlidir" afişi.

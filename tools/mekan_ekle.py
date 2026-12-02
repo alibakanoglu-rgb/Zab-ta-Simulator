@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v178 D1: yeni mekânları (banka şubeleri; ileride okul, eczane, spor salonu...) haritaya ekler.
+"""v178 D1 / v179 D2: yeni mekânları (banka şubeleri, okullar; ileride eczane, spor salonu...) haritaya ekler.
 
 Kullanım (proje kökünden):  python3 tools/mekan_ekle.py [--dene]
   --dene: dosyalara yazmaz, yalnız nereye konacağını yazdırır.
@@ -44,6 +44,17 @@ YENI = [
 	("Esnaf Bankası Fatih Şubesi", "Edirnekapı-Karagümrük", "Mahalle şubesi; güvenlik herkesin adını bilir."),
 	("Martı Bank Kumkapı Şubesi", "Kumkapı-Yenikapı", "Meyhaneciler sabah ciro yatırır, akşam bozuk ister."),
 	("Boğaziçi Katılım Zincirlikuyu Şubesi", "Zincirlikuyu-Esentepe", "Cam cephe, sessiz salon; tek ses numaratörün ding'i."),
+]
+# v179 D2: okullar (kurgusal adlar; mevcut okullar "saglik" kategorisinde, yenileri "kamu")
+OKUL = [
+	("Süleymaniye İlkokulu (kurgusal)", "Süleymaniye-Vefa", "Teneffüste top medrese duvarını aşar; öğretmenler odasında çay hiç bitmez."),
+	("Balat Ortaokulu (kurgusal)", "Fener-Balat", "Renkli evlerin arasında; okul çıkışı simitçiyle pamuk şekerci kapı önünde yarışır."),
+	("Samatya İlkokulu (kurgusal)", "Samatya-Yedikule", "Servisler sur dibinde sıraya girer; hostes ablalar çocukları tek tek sayar."),
+	("Kumkapı Lisesi (kurgusal)", "Kumkapı-Yenikapı", "Okul çıkışı çiğköfteci kapıda; 100 metre kuralı her gün yeniden ölçülür."),
+	("Beyazıt Ortaokulu (kurgusal)", "Beyazıt", "Kantin tostu semtin en ucuzu; sıra kantinden sahaflara uzanır."),
+	("Aksaray İlkokulu (kurgusal)", "Aksaray-Laleli", "Toptancı çarşısının ortasında; zil sesi koli bandı sesine karışır."),
+	("Beşiktaş Ortaokulu (kurgusal)", "Beşiktaş", "Maç günü teneffüste herkes forma giyer; nöbetçi öğretmen tarafsız."),
+	("Kadıköy Lisesi (kurgusal)", "Kadıköy Çarşı", "Okul çıkışı Moda yokuşu öğrenciyle dolar; dondurmacı servis saatini bilir."),
 ]
 
 
@@ -104,7 +115,8 @@ def main():
 	yp, yv, yt = yukle("data/yarimada")
 	nid = max(v["id"] for v in iv) + 1
 	ek_i = ek_y = 0
-	for ad, semt, acik in YENI:
+	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL]
+	for ad, semt, acik, kat, onem in liste:
 		if any(v["n"] == ad for v in iv):
 			continue
 		r = yerlestir(it, iv, semt, ad)
@@ -113,7 +125,7 @@ def main():
 			continue
 		x, y, d = r
 		H, W = it.shape
-		e = {"id": nid, "c": "esnaf", "t": 3, "n": ad, "d": acik, "z": semt, "r": 0,
+		e = {"id": nid, "c": kat, "t": onem, "n": ad, "d": acik, "z": semt, "r": 0,
 			"x": round((x + 0.5) / W * 100, 3), "y": round((y + 0.5) / H * 100, 3)}
 		iv.append(e)
 		ek_i += 1

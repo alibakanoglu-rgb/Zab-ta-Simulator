@@ -33,7 +33,7 @@ Her satır: dış görünüş · iç düzen · insanlar · zabıta/oyuncu etkile
   ATM önüne park etmiş araç → ceza.
 - Mizah: numaratör senin numarayı atlar; "Sistem şu an yavaş, efendim"; emekli teyze veznedara torun fotoğrafı gösterir.
 
-**D2 Okul** (ilkokul / ortaokul / lise; "Yeldeğirmeni İlkokulu (kurgusal)" gibi mevcut mekânlar)
+**D2 Okul** (ilkokul / ortaokul / lise; "Yeldeğirmeni İlkokulu (kurgusal)" gibi mevcut mekânlar) — ✔ v179 kodlandı (`okul_ici3d.gd`; dış servis kuyruğu D2b)
 - Dış: bahçe duvarı + demir parmaklık, Atatürk büstü yerine nötr "okul tabelası + bayrak direği", basketbol potası, servis minibüsleri sırası,
   kapıda nöbetçi öğretmen, okul çıkışında simitçi/çiğköfteci/oyuncakçı seyyar (zabıta için klasik!).
 - İç: koridor (pano, gezi fotoğrafları, "Sessiz olalım" levhası), sınıf (sıralar, akıllı tahta + tebeşir tahtası birlikte, dolap, pencere kenarında
