@@ -469,6 +469,96 @@
 					"msg": "T1 hattı açıldı, sefer gecikmesi 4 dakikadan 3,5 dakikaya indi. Vatman korna yerine zil çaldı: teşekkür. +70 ₺"
 				}
 			]
+		},
+		{
+			"id": "y_scooter",
+			"title": "Kaldırımın Ortasında Scooter",
+			"bas": "telefon",
+			"teklif": "Vatandaş ihbarı: \"Martaş istasyonunun önünde scooterlar domino gibi devrilmiş, bebek arabası geçmiyor, ben de geçmiyorum.\"",
+			"steps": [
+				{"type": "yer", "ad": ["Martaş"], "saat": [7.0, 23.0], "saat_msg": "Gece yarısı scooterlar şarjda uyuyor; sabah 07:00'de yine dağılırlar.", "sure": 40, "kisiler": [{"m": "yaya_teyze_1", "ad": "Nermin hanım", "kip": "dur"}, {"m": "yaya_genc_2", "ad": "Scooter'lı genç", "kip": "dur"}, {"m": "yaya_genc_3", "ad": "Toplama görevlisi Can", "kip": "dur"}], "obj": "En yakın Martaş istasyonuna git: kaldırımdaki scooter yığınını gör", "lines": [
+					{"s": "Nermin hanım", "t": "Oğlum, sabah çıktım, kaldırımda üç scooter yatıyor. Hiçbiri kalkmıyor. Ben kalkıyorum, saat altıda. Onlar kalkmıyor."},
+					{"s": "Scooter'lı genç", "t": "Abi ben düzgün bıraktım ama uygulama \"park alanı dışında\" dedi, ben de yanına bıraktım. Yanı da park alanı dışındaymış."},
+					{"s": "Toplama görevlisi Can", "t": "Zabıta bey, ben günde iki yüz tane topluyorum. Gece biri hepsini sıra sıra devirmiş, domino yapmış. Sanatçı olmuş."},
+					{"s": "Ahmet", "t": "Kaldırımda yürüme yolu kalmamış.", "c": [{"id": "tutanak", "t": "Şirkete işgal tutanağı tut", "r": "Can tutanağı fotoğraflayıp merkeze yolladı. Merkez cevap verdi: \"Tutanak park alanı dışında.\"", "fx": {"amir": 1, "esnaf": -1}}, {"id": "diz", "t": "Can'la birlikte scooterları kenara diz", "r": "On dakikada kaldırım açıldı. Nermin hanım alkışladı, genç de bir tane kaldırdı; utanarak.", "fx": {"vicdan": 1}}, {"id": "ders", "t": "Gence park etmeyi uygulamalı göster", "r": "Genç scooterı tam çizgiye bıraktı, ekran yeşil yandı. Mutluluktan bir daha kiraladı.", "fx": {"vicdan": 1, "esnaf": 1}}]}
+				]},
+				{"type": "reward", "fx": {"para": 70}, "msg": "Kaldırım açıldı. Nermin hanım torununa \"zabıta amca scooter dizdi\" diye anlattı. +70 ₺"}
+			]
+		},
+		{
+			"id": "y_kostum",
+			"title": "Meydanda Kostümlü Fotoğrafçı",
+			"bas": "telefon",
+			"teklif": "Turist rehberinden ihbar: \"Meydanda pembe tavşan kostümlü biri turistlerle fotoğraf çektirip zorla para istiyor. Tavşan çok ısrarcı.\"",
+			"steps": [
+				{"type": "yer", "ad": ["Meydanı"], "saat": [10.0, 22.0], "saat_msg": "Tavşan mesaiye 10:00'da başlıyor; şimdi kostümü kurusun diye balkonda.", "sure": 40, "kisiler": [{"m": "yaya_hoduk_2", "ad": "Pembe tavşan (içinde Rıza)", "kip": "konus"}, {"m": "turist", "ad": "Şaşkın turist", "kip": "dur"}, {"m": "yaya_turist_1", "ad": "Rehber Defne", "kip": "dur"}], "obj": "En yakın meydana git: kostümlü fotoğrafçıyı bul", "lines": [
+					{"s": "Şaşkın turist", "t": "Excuse me... the rabbit say \"photo free\", then rabbit say \"two hundred lira\". Rabbit very strong."},
+					{"s": "Pembe tavşan (içinde Rıza)", "t": "Zabıta bey, kafayı çıkarayım mı? Çıkarmayayım; altında saç yok, turist korkar. Fotoğraf bedava, tavşanın emeği ücretli."},
+					{"s": "Rehber Defne", "t": "Her gün aynı şey. Geçen hafta bir Japon grubu tavşana kendi tavşanlarını gösterdi, kavga çıkacaktı."},
+					{"s": "Ahmet", "t": "Rıza bey, izin belgeniz var mı?", "c": [{"id": "tutanak", "t": "İzinsiz ticaret tutanağı tut, parayı turiste iade ettir", "r": "Tavşan parayı kulak deliğinden çıkarıp iade etti. Turist yine de tavşanla bir fotoğraf daha çekti; bu sefer bedava.", "fx": {"amir": 1, "esnaf": -1}}, {"id": "tabela", "t": "Fiyatı önceden yazan bir tabela astır", "r": "\"Tavşanla foto: 50 ₺, sarılma ekstra\". Tabelayı görünce turist kendisi sıraya girdi. Piyasa düzeldi.", "fx": {"vicdan": 1, "esnaf": 1}}, {"id": "foto", "t": "Önce sen tavşanla bir fotoğraf çektir", "r": "Fotoğrafta tavşan sana sarılmış, sen tutanak defterini tutuyorsun. Defne Instagram'a koydu: \"Kanun ve tavşan.\"", "fx": {"vicdan": 1}}]}
+				]},
+				{"type": "reward", "fx": {"para": 90}, "msg": "Meydan sakinleşti. Rehber Defne seni turistlere \"local hero\" diye tanıttı. +90 ₺"}
+			]
+		},
+		{
+			"id": "y_lise",
+			"title": "Okul Önünde Seyyar Dönerci",
+			"bas": "telefon",
+			"teklif": "Okul müdüründen ihbar: \"Lisenin kapısında seyyar dönerci var; teneffüste yarım okul dışarıda, zil çalınca kimse içeri girmiyor.\"",
+			"steps": [
+				{"type": "yer", "ad": ["Lisesi"], "saat": [7.5, 17.0], "saat_msg": "Okul kapandı; dönerci de öğrencilerle birlikte eve gitti. Yarın 07:30'da kapıda.", "sure": 45, "kisiler": [{"m": "yaya_esnaf_2", "ad": "Dönerci Bayram", "kip": "sat"}, {"m": "ogrenci", "ad": "Öğrenci Berk", "kip": "dur"}, {"m": "yaya_amca_2", "ad": "Müdür Tahsin bey", "kip": "dur"}], "obj": "En yakın lisenin kapısına git: seyyar dönerciyi gör", "lines": [
+					{"s": "Müdür Tahsin bey", "t": "Zabıta bey, zil çaldı, üçüncü kat boş. Herkes burada, yarım ekmek arası kuyruğunda. Ben de bir tane aldım ama ben müdürüm, denetliyorum."},
+					{"s": "Öğrenci Berk", "t": "Abi kantinde tost yüz lira, burada döner seksen. Ekonomi dersinde arz talep işledik, uyguluyoruz."},
+					{"s": "Dönerci Bayram", "t": "Ben çocuklara iyilik yapıyorum abi. Etim taze, ekmeğim taze, ruhsatım... ruhsatım da tazelenecek, başvurdum."},
+					{"s": "Ahmet", "t": "Okul kapısında gıda satışı yasak Bayram usta.", "c": [{"id": "tutanak", "t": "Tutanak tut, arabayı okul önünden kaldırt", "r": "Bayram arabayı itti, öğrenciler arkasından el salladı. Zil çaldı; bu sefer içeri girdiler. Biraz aç.", "fx": {"amir": 1, "esnaf": -1}}, {"id": "kose", "t": "Köşedeki boş dükkânı göster: ruhsat alıp oraya geçsin", "r": "Bayram iki hafta sonra köşede dükkân açtı: \"Bayram Döner — teneffüs saatlerinde kapalıdır.\" Müdür bile şaşırdı.", "fx": {"vicdan": 1, "esnaf": 1}}, {"id": "ders", "t": "Teneffüs bitene kadar beklet, sonra uyar", "r": "Son yarım ekmek satıldı, zil çaldı, kapı boşaldı. Bayram'a \"bir daha görmeyeyim\" dedin. Berk sana yarım ekmek ısmarlamaya çalıştı; almadın.", "fx": {"vicdan": 1}}]}
+				]},
+				{"type": "reward", "fx": {"para": 100, "amir": 1}, "msg": "Okul kapısı temiz. Müdür Tahsin bey öğretmenler odasında senin için bir çay demletti. +100 ₺, Amir +1"}
+			]
+		},
+		{
+			"id": "y_forma",
+			"title": "Maç Önü Korsan Forma",
+			"bas": "telefon",
+			"teklif": "Kulüp mağazasından ihbar: \"Stat önünde 'orijinal' forma satılıyor; bir formada üç takımın arması var.\"",
+			"steps": [
+				{"type": "yer", "ad": ["Stadı"], "saat": [12.0, 23.0], "saat_msg": "Stat önü boş; seyyar formacı maç saatini bekliyor. 12:00'den sonra kurulur.", "sure": 45, "kisiler": [{"m": "yaya_genc_1", "ad": "Formacı Tuncay", "kip": "sat"}, {"m": "yaya_afacan_2", "ad": "Minik taraftar", "kip": "dur"}, {"m": "yaya_hoduk_1", "ad": "Taraftar Kemal amca", "kip": "dur"}], "obj": "En yakın statın önüne git: korsan formacıyı bul", "lines": [
+					{"s": "Formacı Tuncay", "t": "Buyur abi, orijinal! Önü sarı-lacivert, arkası sarı-kırmızı, kolu siyah-beyaz. Hangi takım kazanırsa onu tutuyorsun. Tasarruf."},
+					{"s": "Taraftar Kemal amca", "t": "Ben otuz yıldır bu tribündeyim, böyle forma görmedim. Yıkayınca renkleri birbirine geçiyor, sonunda kahverengi oluyor."},
+					{"s": "Minik taraftar", "t": "Abi bunun numarası 112. Futbolda 112 numara olur mu?"},
+					{"s": "Ahmet", "t": "Tuncay, bu formalar sahte; satamazsın.", "c": [{"id": "tutanak", "t": "Mallara el koy, tutanak tut", "r": "Kırk forma muhafaza altına alındı. Amirlik kantininde mesai sonrası halı saha maçında giyildi; kimse hangi takım olduğunu bilmedi.", "fx": {"amir": 1, "esnaf": -1}}, {"id": "uyar", "t": "Uyar: \"Kendi tasarımını yap, takım arması koyma\"", "r": "Tuncay ertesi hafta \"Mahalle Kartalları\" diye kendi formasını bastı. Minik taraftar ilk müşterisi oldu.", "fx": {"vicdan": 1, "esnaf": 1}}, {"id": "hediye", "t": "Minik taraftara gerçek bir atkı al (40 ₺), sonra tutanak", "r": "Çocuk atkıyı boynuna doladı, tribüne koştu. Tuncay tutanağı imzalarken \"abi bana da bir atkı\" dedi; almadın.", "fx": {"vicdan": 1, "amir": 1, "para": -40}}]}
+				]},
+				{"type": "reward", "fx": {"para": 110}, "msg": "Stat önü temizlendi. Kemal amca seni maça davet etti: \"Kale arkası, en iyi yer.\" +110 ₺"}
+			]
+		},
+		{
+			"id": "y_halisaha",
+			"title": "Gece Yarısı Halı Saha",
+			"bas": "telefon",
+			"teklif": "Apartman sakininden ihbar: \"Halı saha her gece yarısına kadar açık; top duvara her vurduğunda bizim avize sallanıyor.\"",
+			"steps": [
+				{"type": "yer", "ad": ["Halı Saha"], "saat": [20.0, 25.5], "saat_msg": "Şu an sahada kimse yok. Asıl gürültü akşam 20:00'den sonra başlıyor; o saatte gel.", "sure": 60, "kisiler": [{"m": "yaya_esnaf_3", "ad": "Saha işletmecisi Orhan", "kip": "dur"}, {"m": "yaya_amca_1", "ad": "Pijamalı komşu Necdet", "kip": "dur"}, {"m": "yaya_genc_2", "ad": "Kaleci Serkan", "kip": "dur"}], "obj": "En yakın halı sahaya git (akşam 20:00 sonrası): gürültü şikâyetini yerinde gör", "lines": [
+					{"s": "Pijamalı komşu Necdet", "t": "Zabıta bey, saat on bir buçuk. \"Pas ver, pas ver!\" diye bağırıyorlar. Ben de pas veriyorum artık; uyku pas geçiyor."},
+					{"s": "Kaleci Serkan", "t": "Abi son maç, rövanş. Kaybeden takım yarın kahvaltı ısmarlıyor, mesele namus meselesi."},
+					{"s": "Saha işletmecisi Orhan", "t": "Ruhsatımda gece yarısına kadar diyor abi. Ama projektörleri biraz eğebilirim, Necdet abinin yatak odasına vuruyor."},
+					{"s": "Ahmet", "t": "Gece 23:00'ten sonra gürültü yönetmeliği var Orhan bey.", "c": [{"id": "tutanak", "t": "Gürültü tutanağı tut, saati 23:00'e çektir", "r": "Maç 22:59'da bitti, skor 7-7. Kahvaltıyı iki takım ortak ısmarladı. Necdet abi ilk kez deliksiz uyudu.", "fx": {"amir": 1, "esnaf": -1}}, {"id": "file", "t": "Duvar tarafına file ve projektöre siperlik taktır", "r": "Top artık fileye çarpıyor, ses yok. Necdet abinin avizesi emekliye ayrıldı. Orhan file masrafını \"zabıta indirimi\" diye kalecilere yansıttı.", "fx": {"vicdan": 1, "esnaf": 1}}, {"id": "hakem", "t": "Son beş dakikayı sen yönet, düdükle bitir", "r": "Düdük çaldı, maç bitti, kimse itiraz etmedi; zabıta düdüğüne itiraz edilmez. Necdet abi balkondan alkışladı, pijamayla.", "fx": {"vicdan": 1}}]}
+				]},
+				{"type": "reward", "fx": {"para": 90}, "msg": "Mahalle uyudu. Necdet abi kapına bir tabak kurabiye bıraktı (kapın nerede, nasıl buldu, bilinmiyor). +90 ₺"}
+			]
+		},
+		{
+			"id": "y_kule",
+			"title": "Kule Kuyruğunda Karaborsa Bilet",
+			"bas": "telefon",
+			"teklif": "Turist danışmadan ihbar: \"Kule kuyruğunda biri 'sırasız giriş' diye fotokopi bilet satıyor.\"",
+			"steps": [
+				{"type": "yer", "ad": ["Galata Kulesi"], "saat": [9.0, 21.0], "saat_msg": "Kule kapalı; kuyruk da karaborsacı da evde. 09:00'da açılıyor.", "sure": 45, "kisiler": [{"m": "yaya_asosyal_2", "ad": "Biletçi Hakan", "kip": "sat"}, {"m": "yaya_turist_2", "ad": "Kuyruktaki turist", "kip": "dur"}, {"m": "turist", "ad": "Fotoğraf çeken turist", "kip": "dur"}], "obj": "Galata Kulesi'ne git: kuyruktaki karaborsacıyı bul", "lines": [
+					{"s": "Biletçi Hakan", "t": "Skip the line! Sırasız giriş! Bilet fotokopi ama manzara orijinal abi."},
+					{"s": "Kuyruktaki turist", "t": "I paid, but the man at the door say \"this is a photo of a ticket\". Now I am in the line again. Two times line."},
+					{"s": "Fotoğraf çeken turist", "t": "Very beautiful tower. Also very beautiful line. Line is longer than tower."},
+					{"s": "Ahmet", "t": "Hakan, sahte bilet satmak dolandırıcılık.", "c": [{"id": "tutanak", "t": "Biletlere el koy, parayı turiste iade ettir", "r": "Hakan cebinden tam on iki turistin parasını çıkardı. Turistler alkışladı, bir tanesi Hakan'la selfie çekti; o da iade edilmedi.", "fx": {"amir": 1, "esnaf": -1}}, {"id": "rehber", "t": "Hakan'a turist rehberliği belgesi almasını öner", "r": "Hakan üç ay sonra lisanslı rehber oldu. Turlarında hep aynı espriyi yapıyor: \"Ben eskiden bu kuyruğun kısa yolunu satardım.\"", "fx": {"vicdan": 1, "esnaf": 1}}, {"id": "sira", "t": "Turisti sıraya geri sok, öne değil", "r": "Kuyruk bir kişi uzadı, adalet bir kişi büyüdü. Turist sana \"thank you police\" dedi; düzeltmedin, zaten yorgundun.", "fx": {"vicdan": 1}}]}
+				]},
+				{"type": "reward", "fx": {"para": 100, "amir": 1}, "msg": "Kule kuyruğu sahte biletten temizlendi. Turist danışma seni broşüre koymak istedi; kibarca reddettin. +100 ₺, Amir +1"}
+			]
 		}
 	]
 }

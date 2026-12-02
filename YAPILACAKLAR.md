@@ -30,7 +30,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 
 ### FAZ 4 — İÇ MEKÂNLAR (kullanıcı kararı 02.12)
 > Kullanıcı (02.12): mekânlar bitince içlerindeki etkinlikler, menüler, konuşmalar, garson/çalışanlar derinleştirilsin; o da bitince **görevlere** yoğunlaş, oyuna son halini ver (GTA 4 havası). Kredi harcayan hiçbir servis kullanılmaz.
-**İ3c. Masa hayatı ince ayar (v149 sonrası, test geri bildirimiyle):** oturan zabıta şimdilik `zabita_yedek` modeliyle; oyuncunun asıl üniformalı modeli iskeletli olursa o kullanılsın. (v157'de garson gündüz eski bardakları topluyor.) ters sandalye/sabit çay bardağı çakışması görülürse `_cevir` ofseti (0,52) ayarlanır.
+**İ3c. Masa hayatı ince ayar (v149 sonrası, test geri bildirimiyle):** oturan Ahmet v163'ten beri kendi iskeletli modeliyle (`kahraman_ahmet`). (v157'de garson gündüz eski bardakları topluyor.) ters sandalye/sabit çay bardağı çakışması görülürse `_cevir` ofseti (0,52) ayarlanır.
 **İ4. Berber:** kullanıcıdan görsel bekleniyor (BEKLEYEN); gelirse aynı sistemle (`_berber`), tıraş ol (görünüm yok, enerji/itibar), dedikodu kanalı (ihbar ipucu).
 **G1. Görevlere geçiş (devam):** v150'de yan görev sistemi + 4 mekân görevi, v151'de (c) 5 açık hava görevi + (d) telefon ihbarı (Beyaz Hat) bitti. v152'de (b) ana zincir cilası bitti (`systems/gorev_cila.gd`: bantlar, süre/başarısızlık, `mekan` adımı; m02/c2m08 Yavuz'un içinde, m10 kahvehane ipucu, 4 süreli adım). (b2) v156'da Bodrum/Antalya/Adana'ya 4 mekan + 4 süreli adım eklendi. Kalan: (e3) v153-v155'te görev kişileri bitti (yerinde durma, el sallama, konuşan kişinin el kol hareketi, 30 ana görev adımında kişiler). (e4) v158'de amirler + nöbetçi memur amirlik kapısında, kadın zabıta modeli. (e5) v159'da kahramanların kendi iskeletli modeli (`world3d/kahraman_model.gd`). (e6 v163'te bitti: `kahraman_ahmet` + Esc→M karşılaştırma; kullanıcı eskiyi seçerse `AHMET_VARSAYILAN = false`.) (v160'ta görev kişisi olarak görünen Emre/Salih/Elif/Yusuf kendi modelinde; v160 G2 sahne kamerası bitti.) (G3 v161'de bitti: `world3d/mekan_sahne3d.gd`.) (G3b masada ters çekim v162'de bitti.) (G3c v164'te bitti: `world3d/garson_yol.gd`.)
 ## BEKLEYEN (kullanıcı gerektirir)
@@ -47,6 +47,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v165: G4 Beyaz Hat'a 6 yeni telefon ihbarı (`data/yan_gorevler.json` y_scooter, y_kostum, y_lise, y_forma, y_halisaha, y_kule; yer adımı + kisiler + 3 seçenek).
 - v164: G3c garson yol bulma (`world3d/garson_yol.gd` ENABLED: 0.25 m ızgara, `_blocks` + PAY, görüş varsa düz, yoksa BFS + ip çekme; `mekan_ici3d.yol_noktasi`, mekan_sahne3d garson yaklaşması).
 - v163: G1e6 Ahmet iskeletli (`data/karakterler.json` kahraman_ahmet; fabrika `kirli_sakal`, `arma`, aksesuar `kemer`), `kahraman_model` MODEL "zabita" + `static var ahmet_yeni`, `ui/settings.gd` M tuşu "ahmet_model".
 - v162: G3b masada sahne (`mekan_sahne3d.camera`: masa.oturdu ise ters çekim `masa._pm.n` başına, gövde döndürülmez).

@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v165 — 02.12.2026 (test bekliyor)
+- **Beyaz Hat'a 6 yeni ihbar** (telefon, P → Beyaz Hat; ~2 oyun saatinde bir sıradaki gelir): *Kaldırımın Ortasında Scooter* (Martaş istasyonu), *Meydanda Kostümlü Fotoğrafçı* (pembe tavşan), *Okul Önünde Seyyar Dönerci* (lise kapısı, 07:30-17:00), *Maç Önü Korsan Forma* (stat önü), *Gece Yarısı Halı Saha* (20:00 sonrası), *Kule Kuyruğunda Karaborsa Bilet* (Galata Kulesi).
+- Her birinde hedefte 3 kişi modeliyle bekliyor, kendi konuşması ve 3 seçenekli kararı var (tutanak / gönül alarak çözüm / mizahi yol); ödül ve Amir/vicdan/esnaf etkileri farklı.
+- Saati uymayan ihbarda hedefe gidince "şu saatte gel" mesajı çıkar (ör. halı saha akşam).
+- **Test:** İstanbul'da oyna, telefona ihbar düşünce kabul et; önceki 5 ihbarı bitirdiysen sıra bunlara gelir.
+- **Kapatma:** yalnız veri; sorun çıkarsa `data/yan_gorevler.json` sonundaki 6 görev silinir; tüm telefon ihbarları için `systems/yan_gorev.gd` → `TELEFON_ENABLED = false`. Riskler: düşük.
+
 ## v164 — 02.12.2026 (test bekliyor)
 - **Garson/çaycı artık masaların içinden geçmiyor:** kahvehane, lokanta, ocakbaşı, börekçi ve çay bahçesinde garson masa, sandalye, tezgâh ve ocağın etrafından dolaşarak yürüyor; yol açıksa yine dümdüz gidiyor.
 - Konuşma başlayınca yanına gelirken de aynı şekilde masaların arasından geliyor; dönüşleri yumuşadı (ara noktada birden dönmüyor).
