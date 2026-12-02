@@ -1,5 +1,5 @@
 {
-	"_not": "v150 G1a yan görevler (systems/yan_gorev.gd). bas: işin teklif edildiği mekân tipi (kahvehane/lokanta/ocakbasi/borekci). Adım türleri: talk (lines), goto (id), mekan (tip, eylem, lines; ayni = başladığın mekân, baska = başka bir mekân, saat = [başlangıç, bitiş]), reward (fx, msg); v151: yer (ad/haric/ayni_yer, lines — açık hava yerine git). bas = telefon: Beyaz Hat ihbarı olarak gelir. Her adımda isteğe bağlı sure (oyun dakikası) — dolarsa görev başarısız.",
+	"_not": "v150 G1a yan görevler (systems/yan_gorev.gd). bas: işin teklif edildiği mekân tipi (kahvehane/lokanta/ocakbasi/borekci). Adım türleri: talk (lines), goto (id), mekan (tip, eylem, lines; ayni = başladığın mekân, baska = başka bir mekân, saat = [başlangıç, bitiş]), reward (fx, msg); v151: yer (ad/haric/ayni_yer, lines — açık hava yerine git). bas = telefon: Beyaz Hat ihbarı olarak gelir. v153: yer adımında kisiler [{m, ad, kip}] → world3d/gorev_kisi3d.gd hedefte karakter modeli olarak durur. Her adımda isteğe bağlı sure (oyun dakikası) — dolarsa görev başarısız.",
 	"gorevler": [
 		{
 			"id": "y_muhbir",
@@ -107,6 +107,7 @@
 			"steps": [
 				{
 					"type": "yer",
+					"kisiler": [{"m": "yaya_teyze_2", "ad": "Rukiye teyze", "kip": "dur"}, {"m": "yaya_esnaf_1", "ad": "İşletmeci Ferhat", "kip": "dur"}, {"m": "yaya_amca_1", "ad": "Çay içen amca", "kip": "cay"}],
 					"ad": [
 						"Çay Bahçesi"
 					],
@@ -178,6 +179,7 @@
 			"steps": [
 				{
 					"type": "yer",
+					"kisiler": [{"m": "yaya_amca_3", "ad": "Yönetici Cevdet", "kip": "dur"}, {"m": "yaya_teyze_3", "ad": "Saniye teyze", "kip": "dur"}],
 					"ad": [
 						"Parkı"
 					],
@@ -239,6 +241,7 @@
 				},
 				{
 					"type": "yer",
+					"kisiler": [{"m": "yaya_amca_3", "ad": "Yönetici Cevdet", "kip": "dur"}, {"m": "yaya_teyze_3", "ad": "Saniye teyze", "kip": "dur"}],
 					"ayni_yer": true,
 					"obj": "Parka dön, mama noktasını kur",
 					"lines": [
@@ -274,6 +277,7 @@
 			"steps": [
 				{
 					"type": "yer",
+					"kisiler": [{"m": "yaya_teyze_1", "ad": "Gülten hanım", "kip": "dur"}, {"m": "yaya_esnaf_2", "ad": "Pazarcı Necmi", "kip": "sat"}],
 					"ad": [
 						"Pazarı"
 					],
@@ -348,6 +352,7 @@
 			"steps": [
 				{
 					"type": "yer",
+					"kisiler": [{"m": "yaya_esnaf_3", "ad": "Midyeci Rıza", "kip": "sat"}, {"m": "yaya_genc_2", "ad": "Acele eden yolcu", "kip": "dur"}],
 					"ad": [
 						"İskele"
 					],
@@ -410,6 +415,7 @@
 			"steps": [
 				{
 					"type": "yer",
+					"kisiler": [{"m": "yaya_hoduk_1", "ad": "Çorapçı Kemal", "kip": "sat"}, {"m": "yaya_genc_1", "ad": "Çorap bakan genç", "kip": "dur"}],
 					"ad": [
 						"T1 "
 					],

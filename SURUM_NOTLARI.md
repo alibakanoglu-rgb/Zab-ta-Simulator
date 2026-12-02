@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v153 — 02.12.2026 (test bekliyor)
+- **Beyaz Hat görevlerinin kişileri artık sokakta duruyor:** hedefe 70 m yaklaşınca kaldırımda görev kişileri 3D karakter olarak belirir, başlarının üstünde sarı adları yazar — Rukiye teyze, İşletmeci Ferhat ve çayını yudumlayan amca (çay bahçesi), Yönetici Cevdet ile Saniye teyze (park; mama tepsisini getirince yine oradalar), Gülten hanım ile malını gösteren Pazarcı Necmi, Midyeci Rıza ile acele eden yolcu (iskele), Çorapçı Kemal ve çorap bakan genç (T1 durağı).
+- Kişiler birbirine dönük, nefes alıp baş çevirerek duruyor; satıcılar elini uzatıp mal gösteriyor. Yanlarına gelince konuşma başlar.
+- Yer, hedefin çevresinde yürünebilir ilk kaldırım noktası olarak seçilir (bina içine gömülmez); adım bitince ya da 90 m uzaklaşınca kalkarlar.
+- **Test:** P → Beyaz Hat → bir ihbarı kabul et (ya da bekle) → hedefe yürü; 70 m'de kişileri ve adlarını gör, yaklaşıp konuşmayı başlat.
+- **Kapatma:** `world3d/gorev_kisi3d.gd` → `ENABLED = false` (kişiler çıkmaz, görevler yine çalışır). Riskler: düşük — yokuşta ya da dar sokakta kişiler duvara yakın düşebilir; isim etiketi 25 m'den sonra görünmez.
+
 ## v152 — 02.12.2026 (test bekliyor)
 - **Ana görevler artık GTA 4 gibi açılıp kapanıyor:** her görev başında ekranın ortasında mavi "BÖLÜM n · GÖREV" + başlık bandı, bitince altın sarısı **GÖREV TAMAMLANDI** bandı (art arda gelirse sırayla gösterilir).
 - **Süreli ana görev adımları:** *Taksi ve Simit Arabası* (kaza yerine 20 dk), *Kaçak Bahis Büfesi* (kepenk inmeden 30 dk), *Kafa Atma Ligi* (25 dk), *Kule Kuyruğu* (30 dk). Hedef satırında "[12 dk kaldı]" sayar; süre dolarsa kırmızı **GÖREV BAŞARISIZ** bandı, Amir -1 ve adım baştan (bahis büfesinde kahvehaneden yeniden iz sürersin).
