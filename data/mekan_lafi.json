@@ -1,0 +1,127 @@
+{
+ "_not": "v148 İ3: mekân replikleri (world3d/mekan_yasam.gd). Buradaki satırlar koddaki sabit satırlara EKLENİR. tip: kahvehane, lokanta, ocakbasi, borekci, bahce.",
+ "laf": {
+  "kahvehane": [
+   "Bu televizyonun kumandası nerede? — Kumanda Remzi'de, Remzi hastanede. — Kanal da hastanede o zaman.",
+   "Okeyde masa değiştirmek uğursuzluktur. Kaybettiğim için söylemiyorum.",
+   "Çaycı! Bu çay dün demlenmiş gibi. — Abi dün de sen içtin onu."
+  ],
+  "lokanta": [
+   "Usta, bugün patlıcan var mı? — Patlıcan her gün var, sen her gün sor.",
+   "Pilavın üstüne fasulyeyi dök, karıştırma, sanat eseri o.",
+   "Bir ayran daha. Bu sıcakta ayran ilaç."
+  ],
+  "ocakbasi": [
+   "Usta, lavaşı ısıt da öyle gönder. — Lavaş zaten ısındı abi, dumana bak.",
+   "Acılı ezme bitti mi? Bitmez, bizim ustanın acısı tükenmez.",
+   "Şişin dönüşüne bak, saat gibi."
+  ],
+  "borekci": [
+   "Abla, kıymalıdan iki dilim, peynirliden bir. Ya da tersi. İkisi de olur.",
+   "Çay ikinci bardak mı? Ben saymıyorum, sen de sayma.",
+   "Poğaça dün mü bugün mü? Bugün abi, daha sıcak."
+  ],
+  "bahce": [
+   "Martı simidimi kaptı! — Martıya zabıta yazacak mısın?",
+   "Bu masanın sallantısı Boğaz'dan geliyor, dalga etkisi.",
+   "Garson bey, bir semaver daha. Sohbet uzadı.",
+   "Vapuru kaçırdım ama çayı kaçırmadım."
+  ]
+ },
+ "sohbet": {
+  "kahvehane": [
+   "\"Zabıta bey, okey bilir misin? Bilmezsen de otur, öğretiriz. Öğretirken de yeneriz.\""
+  ],
+  "lokanta": [
+   "\"Bu lokantanın müdavimiyim. Usta beni görünce tabağı hazırlıyor, ben daha oturmadan.\""
+  ],
+  "ocakbasi": [
+   "\"Ocakbaşı sabır ister abi. Sabırsız olan gider, dürüm alır.\""
+  ],
+  "borekci": [
+   "\"Simitçiler sabah buradan alıp şehri doyuruyor. Bu fırın mahallenin kalbi.\""
+  ],
+  "bahce": [
+   "\"Torunlarla geldik. Onlar tost istedi, biz manzara. Herkes mutlu.\""
+  ]
+ },
+ "cagri": {
+  "kahvehane": [
+   "Çaycı! Bir tavşan kanı!",
+   "Ocak! Dört çay, masa üç!",
+   "Bakar mısın, hesap!"
+  ],
+  "lokanta": [
+   "Abla, bir ekmek daha!",
+   "Usta, bir porsiyon daha olur mu?",
+   "Ayran var mı, ayran!"
+  ],
+  "ocakbasi": [
+   "Usta, bir acılı daha!",
+   "Abi şalgam alabilir miyiz?",
+   "Bir lavaş daha rica edeceğim!"
+  ],
+  "borekci": [
+   "Abla, bir çay daha!",
+   "Bir dilim daha kesebilir misin?"
+  ],
+  "bahce": [
+   "Çaycı! Semaver bitti!",
+   "Bakar mısın, iki tost!",
+   "Garson bey, dört çay!"
+  ]
+ },
+ "garson": {
+  "kahvehane": [
+   "Hemen abi, ocak sıcak!",
+   "Geliyor, demi yeni aldı!"
+  ],
+  "lokanta": [
+   "Hemen getiriyorum abla!",
+   "Mutfağa söylüyorum!"
+  ],
+  "ocakbasi": [
+   "Ustaya söyledim, şiş ateşte!",
+   "Hemen abi!"
+  ],
+  "borekci": [
+   "Tepsi yeni çıktı, hemen!"
+  ],
+  "bahce": [
+   "Semaver geliyor, dikkat sıcak!",
+   "Hemen abla, tost makinesi ısınıyor!"
+  ]
+ },
+ "servis": {
+  "kahvehane": [
+   "Buyur abi, tavşan kanı.",
+   "Afiyet olsun, şekeri tabağın kenarında."
+  ],
+  "lokanta": [
+   "Buyurun, afiyet olsun. Ekmek sepette.",
+   "Sıcak sıcak, dikkat tabak sıcak."
+  ],
+  "ocakbasi": [
+   "Afiyet olsun abi, közlenmiş biber de ustadan.",
+   "Buyurun, lavaş sıcak."
+  ],
+  "borekci": [
+   "Buyur abla, kenarından kestim."
+  ],
+  "bahce": [
+   "Buyurun, semaver tam demli.",
+   "Tostlar geldi, kediye vermeyin, şımarıyor."
+  ]
+ },
+ "kapanis": {
+  "uyari": [
+   "Son siparişler! Yirmi dakikaya kapatıyoruz.",
+   "Son çaylar! Ocak birazdan sönüyor.",
+   "Arkadaşlar son siparişleri alalım, usta yoruldu."
+  ],
+  "cikis": [
+   "Kapanış saati. Garson sandalyeleri masalara çevirirken seni kapıya kadar geçirdi: \"Yarın yine bekleriz.\"",
+   "Işıklar yarıya indi, kepenk yarı kapalı. Patron \"zabıta bey, sabah erken açıyoruz\" deyip seni uğurladı."
+  ]
+ }
+}

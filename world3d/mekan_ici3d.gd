@@ -16,6 +16,7 @@ const ENABLED: bool = true
 const KR = preload("res://world3d/karakter3d.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+const MY = preload("res://world3d/mekan_yasam.gd")   # v148 İ3: el kaldıran müşteri, mini-oyunlar, müdavim, kapanış, duman (MY.ENABLED)
 const PX: float = 8.0
 const DERIN: float = -80.0                  # oda döşemesi (dünya y, m)
 const KAPI_MESAFE: float = 4.5              # kapıya bu kadar yakınken (m) "içeri gir"
@@ -57,6 +58,7 @@ const SOHBET: Dictionary = {
 
 var _wd = null
 var inside: bool = false
+var yasam = null                            # v148: mekan_yasam.gd örneği (MY.ENABLED değilse null)
 var acik_hava: bool = false                 # v147: açık hava mekânı (çay bahçesi) — yağmur yağar
 var floor_y: float = DERIN
 var tip: String = ""
@@ -104,6 +106,8 @@ func setup(wd) -> void:
 	_win.emission_enabled = true
 	_win.emission = Color(0.95, 0.96, 0.9)
 	_win.emission_energy_multiplier = 1.4
+	if MY.ENABLED:
+		yasam = MY.new()
 
 
 # ---------- mekân tipi / çerçeve ----------
@@ -196,6 +200,8 @@ func gir(v: Dictionary) -> bool:
 		"borekci": "%s'na girdin. Fırından yeni çıkan su böreğinin kokusu kararlarını senin yerine verdi."}
 	var n: String = String(v["n"])
 	Game.toast.emit(String(giris.get(t, "%s")) % n)
+	if yasam != null:
+		yasam.ziyaret(self)
 	return true
 
 
@@ -254,10 +260,15 @@ func _process(delta: float) -> void:
 	_win.emission = Color(0.95, 0.96, 0.9).lerp(Color(0.95, 0.6, 0.3), nk * 0.8)
 	for l in _lights:
 		(l as OmniLight3D).light_energy = 0.7 + 1.1 * nk
-	for e in _npc:
+	for ni in range(_npc.size()):
+		var e: Dictionary = _npc[ni]
 		var d: Dictionary = e["d"]
 		KR.poz(d, String(e["kip"]), _t, float(e["sd"]))
+		if yasam != null:
+			yasam.el_poz(self, ni, e)
 	_garson_adim(delta, lp)
+	if yasam != null and yasam.adim(self, delta):
+		return
 	_laf_t -= delta
 	if _laf_t <= 0.0:
 		_laf_t = _rng.randf_range(5.0, 10.0)
@@ -337,7 +348,7 @@ func key_e() -> bool:
 		if dd < bd:
 			bd = dd
 			en = e
-	var sl: Array = SOHBET.get(tip, [])
+	var sl: Array = _satirlar("sohbet", SOHBET.get(tip, []))
 	if not en.is_empty() and not sl.is_empty():
 		var s: String = String(sl[_rng.randi() % sl.size()])
 		_balon(en, s.replace("\"", ""))
@@ -372,6 +383,24 @@ func hud_prompt() -> Dictionary:
 	return {}
 
 
+func kapanis_saati() -> float:
+	var a: Array = ACIK_SAAT.get(tip, [0.0, 24.0])
+	return float(a[1])
+
+
+func _satirlar(tur: String, yedek: Array) -> Array:
+	if yasam == null:
+		return yedek
+	return yasam.satirlar(tur, tip, yedek)
+
+
+# v148: müdavim indirimi uygulanmış fiyat
+func _fiyat(p: int) -> int:
+	if yasam == null:
+		return p
+	return int(round(float(p) * float(yasam.indirim(self))))
+
+
 # ---------- menüler ----------
 func _menu() -> void:
 	var m = _wd.main
@@ -386,15 +415,15 @@ func _menu() -> void:
 			if Game.is_match_night():
 				opts.append({"t": "Maçı burada izle (90 dk)", "cb": _mac})
 		"lokanta":
-			opts.append({"t": "Günün tabldotu: çorba + kuru fasulye + pilav — 160 ₺ (enerji +45)", "cb": m._buy.bind("Tabldot geldi. Ekmek sepeti iki kez doldu, sen saymadın", 160, 45, 25)})
-			opts.append({"t": "Karnıyarık + cacık — 190 ₺ (enerji +40)", "cb": m._buy.bind("Karnıyarık tam kıvamında. Usta tabağı uzatırken \"Annenin yaptığı gibi mi?\" diye sordu", 190, 40, 20)})
+			opts.append({"t": "Günün tabldotu: çorba + kuru fasulye + pilav — %d ₺ (enerji +45)" % _fiyat(160), "cb": m._buy.bind("Tabldot geldi. Ekmek sepeti iki kez doldu, sen saymadın", _fiyat(160), 45, 25)})
+			opts.append({"t": "Karnıyarık + cacık — %d ₺ (enerji +40)" % _fiyat(190), "cb": m._buy.bind("Karnıyarık tam kıvamında. Usta tabağı uzatırken \"Annenin yaptığı gibi mi?\" diye sordu", _fiyat(190), 40, 20)})
 			opts.append({"t": "Veresiye deftere yazdır", "cb": _veresiye})
 		"ocakbasi":
-			opts.append({"t": "Acılı Adana + közlenmiş biber — 320 ₺ (enerji +55)", "cb": m._buy.bind("Usta şişi lavaşın üstüne sıyırdı, közlenmiş domates yanına düştü. Konuşacak durumda değilsin", 320, 55, 30)})
-			opts.append({"t": "Ciğer şiş (ara sıcak) — 180 ₺ (enerji +25)", "cb": m._buy.bind("Ciğerler küçük küçük, soğan sumaklı. Bir şiş daha söylemek için kendinle pazarlık ettin", 180, 25, 15)})
+			opts.append({"t": "Acılı Adana + közlenmiş biber — %d ₺ (enerji +55)" % _fiyat(320), "cb": m._buy.bind("Usta şişi lavaşın üstüne sıyırdı, közlenmiş domates yanına düştü. Konuşacak durumda değilsin", _fiyat(320), 55, 30)})
+			opts.append({"t": "Ciğer şiş (ara sıcak) — %d ₺ (enerji +25)" % _fiyat(180), "cb": m._buy.bind("Ciğerler küçük küçük, soğan sumaklı. Bir şiş daha söylemek için kendinle pazarlık ettin", _fiyat(180), 25, 15)})
 			opts.append({"t": "Ustanın yanında tezgâha otur, laf at (15 dk)", "cb": _usta_laf})
 		"borekci":
-			opts.append({"t": "Su böreği (porsiyon) + çay — 110 ₺ (enerji +30)", "cb": m._buy.bind("Su böreği sıcak sıcak, çay ince belli. Ayakta masada yedin, cam kenarından sokağı izledin", 110, 30, 15)})
+			opts.append({"t": "Su böreği (porsiyon) + çay — %d ₺ (enerji +30)" % _fiyat(110), "cb": m._buy.bind("Su böreği sıcak sıcak, çay ince belli. Ayakta masada yedin, cam kenarından sokağı izledin", _fiyat(110), 30, 15)})
 			opts.append({"t": "Simit + poğaça (paket) — 45 ₺ (enerji +15)", "cb": m._buy.bind("Kesekâğıdı daha kapıda yağ çekmeye başladı. Bu iyiye işaret", 45, 15, 5)})
 			opts.append({"t": "Sıcak tepsiyi bekle (15 dk, bedava tadım)", "cb": _tepsi_bekle})
 	var dk: String = "mekan_denetim_%d_%d" % [id, Game.day]
@@ -421,6 +450,9 @@ func _cay_soyle() -> void:
 
 
 func _okey() -> void:
+	if yasam != null:
+		yasam.okey(self)
+		return
 	Game.advance_minutes(60)
 	var r: float = _rng.randf()
 	if r < 0.4:
@@ -435,6 +467,9 @@ func _okey() -> void:
 
 
 func _tavla() -> void:
+	if yasam != null:
+		yasam.tavla(self)
+		return
 	Game.advance_minutes(30)
 	if _rng.randf() < 0.45:
 		Game.toast.emit("Mars ettin! Rakip zarları üfledi, salladı, yine de olmadı. \"Bir el daha\" diye yalvarıyor.")
@@ -517,7 +552,7 @@ func _denetim(key: String) -> void:
 
 # ---------- yaşam ----------
 func _laf_at() -> void:
-	var l: Array = LAF.get(tip, [])
+	var l: Array = _satirlar("laf", LAF.get(tip, []))
 	if l.is_empty() or _npc.is_empty():
 		return
 	var e: Dictionary = _npc[_rng.randi() % _npc.size()]
@@ -545,6 +580,8 @@ func _garson_adim(delta: float, me: Vector2) -> void:
 	var dur: Array = g["durak"]
 	if bool(g.get("siparis", false)):
 		hedef = me + (Vector2(0.0, 0.8) if me.y < _d - 1.2 else Vector2(0.0, -0.8))
+	elif yasam != null and yasam.garson_mesgul():
+		hedef = yasam.garson_hedefi(self)       # v148: el kaldıran müşteriye / tezgâha
 	else:
 		hedef = dur[int(g["i"]) % dur.size()]
 	if float(g["bekle"]) > 0.0:
@@ -560,6 +597,8 @@ func _garson_adim(delta: float, me: Vector2) -> void:
 			Game.eat(15, 4)
 			_balon({"p": p, "ayakta": true}, "Buyur abi, tavşan kanı!")
 			Game.toast.emit("Çaycı bardağı önüne koydu: \"Afiyet olsun zabıta bey.\" (15 ₺, enerji +4)")
+		elif yasam != null and yasam.garson_mesgul():
+			yasam.garson_vardi(self)
 		else:
 			g["i"] = int(g["i"]) + 1
 			g["bekle"] = _rng.randf_range(1.5, 4.0)
@@ -622,6 +661,8 @@ func _kur(v: Dictionary, t: String) -> void:
 	_soz.visible = false
 	_root.add_child(_soz)
 	_musteriler()
+	if yasam != null:
+		yasam.basla(self)
 
 
 func _yogun() -> float:

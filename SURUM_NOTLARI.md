@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v148 — 02.12.2026 (test bekliyor)
+- **Müşteriler garson çağırıyor:** kahvehane, lokanta, ocakbaşı, börekçi ve çay bahçesinde ara ara biri elini kaldırıp "Çaycı, bakar mısın!" der; garson masaya gider, siparişi alır, tezgâha dönüp tepsiyle geri getirir ("Buyur abi, afiyet olsun"). Senin siparişin her zaman önce gelir.
+- **Tavla ve okey artık oynanıyor:** kahvehanede "Okey masasına dördüncü ol" → 4 tur boyunca soldakinin attığı / ortadaki taş / yerden kapalı taş arasından seç, aynı sayının dört rengini toplarsan "Okey!"; "Tavla at" (kahvehane ve çay bahçesi) → üç elden iki alan kazanır, zarlar Türkçe adlarıyla (şeş beş, düşeş, hep yek...), istersen zarı üfleyerek at. Kaybeden çayları ısmarlar.
+- **Müdavimlik:** aynı mekâna farklı günlerde 3. gelişte patron "Her zamankinden mi?" der ve hesaplarda %10, 7. gelişte %20 indirim başlar (menüde fiyatlar indirimli yazar).
+- **Kapanış:** kapanmaya 20 dk kala garson "Son siparişler!" der; kapanış saatinde nazikçe kapıya kadar geçirilirsin.
+- Ocakbaşında ızgaradan davlumbaza duman, kahvehanede demlikten, çay bahçesinde semaverden buhar yükselir. Mekânlara yeni replikler eklendi (`data/mekan_lafi.json`).
+- **Test:** bir kahvehaneye gir, 30 sn bekle (biri el kaldırıp garson gelmeli); tezgâhta E → okey / tavla; aynı mekâna üç farklı oyun gününde gir (indirim); ocakbaşında ızgaraya bak; kahvehanede 23:40'ı bekle.
+- **Kapatma:** `world3d/mekan_yasam.gd` → `ENABLED = false` (v147 davranışı: tek satırlık okey/tavla sonucu, indirim/çağrı/kapanış/duman yok). Riskler: düşük-orta — garson masaya düz çizgide yürür, sandalyeye sürtünebilir; el kaldıran müşterinin kolu oturma pozuna göre biraz geride kalabilir (`el_poz` 2.6 rad); gece yarısı kapanan kahvehanede 00:00'da dışarı çıkarılırsın.
+
 ## v147 — 02.12.2026 (test bekliyor)
 - **Çay bahçelerine girebiliyorsun (açık hava):** Moda, Beşiktaş, Kadıköy, Cihangir, Gülhane, Samatya ve Güvercin (Eminönü) çay bahçelerinin kapısında E → dökme demir kapıdan arnavut taşlı bahçeye girersin. Açık saat 07-24.
 - **Bahçede:** beş koca çınar (benekli gövde, gölge yapan taç), asma çardağı ve üzüm salkımları, ahşap çay kulübesi (bakır semaver, tost makinesi, "TAZE ÇAY" levhası), ekose örtülü aile masaları, laptoplu öğrenciler, taburelerde yaşlı çiftler, tavla oynayan amcalar; çınarlar arasında ampul zincirleri ve fenerler (gece yanar), duvar dibinde begonvil ve sardunyalar.

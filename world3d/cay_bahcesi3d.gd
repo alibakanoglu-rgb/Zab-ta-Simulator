@@ -124,6 +124,8 @@ func gir(v: Dictionary) -> bool:
 		Game.toast.emit("%s: ampul zincirleri yanmış, karşı kıyının ışıkları suda titriyor. Semaver hâlâ fokurduyor." % n)
 	else:
 		Game.toast.emit("%s'ne girdin. Çınar gölgesi, semaverin fokurtusu ve Boğaz'dan gelen vapur düdüğü aynı anda karşıladı." % n)
+	if yasam != null:
+		yasam.ziyaret(self)
 	return true
 
 
@@ -209,6 +211,8 @@ func _kur(v: Dictionary, t: String) -> void:
 	_kedi_kur()
 	_gemi_kur()
 	_marti_kur()
+	if yasam != null:
+		yasam.basla(self)
 
 
 func _bos() -> void:
@@ -935,6 +939,12 @@ func _simitci_adim(delta: float) -> void:
 
 
 # ---------- müşteriler / laf ----------
+func kapanis_saati() -> float:
+	if tip != "bahce":
+		return super.kapanis_saati()
+	return float(B_ACIK[1])
+
+
 func _yogun() -> float:
 	if tip != "bahce":
 		return super._yogun()
@@ -991,7 +1001,8 @@ func _laf_at() -> void:
 	if _npc.is_empty():
 		return
 	var e: Dictionary = _npc[_rng.randi() % _npc.size()]
-	_balon(e, String(B_LAF[_rng.randi() % B_LAF.size()]))
+	var l: Array = _satirlar("laf", B_LAF)
+	_balon(e, String(l[_rng.randi() % l.size()]))
 
 
 # ---------- kancalar ----------
@@ -1049,7 +1060,8 @@ func key_e() -> bool:
 			bd = dd
 			en = e
 	if not en.is_empty():
-		var s: String = String(B_SOHBET[_rng.randi() % B_SOHBET.size()])
+		var sl: Array = _satirlar("sohbet", B_SOHBET)
+		var s: String = String(sl[_rng.randi() % sl.size()])
 		_balon(en, s.replace("\"", ""))
 		Game.toast.emit(s)
 		return true
@@ -1090,8 +1102,8 @@ func _menu() -> void:
 	var id: int = int(_v.get("id", 0))
 	var opts: Array = []
 	opts.append({"t": "Çay söyle (çaycı getirir) — 15 ₺", "cb": _cay_soyle})
-	opts.append({"t": "Semaverde çay (iki kişilik, 40 dk) — 140 ₺ (enerji +18)", "cb": m._buy.bind("Semaver masaya kondu, fokurdayarak demini aldı. Kırk dakikada altı bardak; manzara bedava", 140, 18, 40)})
-	opts.append({"t": "Kaşarlı tost + ayran — 95 ₺ (enerji +22)", "cb": m._buy.bind("Tost makinesinden çıtır çıtır geldi, kaşarı uzadı. Bir kedi bütün süreci dikkatle izledi", 95, 22, 15)})
+	opts.append({"t": "Semaverde çay (iki kişilik, 40 dk) — %d ₺ (enerji +18)" % _fiyat(140), "cb": m._buy.bind("Semaver masaya kondu, fokurdayarak demini aldı. Kırk dakikada altı bardak; manzara bedava", _fiyat(140), 18, 40)})
+	opts.append({"t": "Kaşarlı tost + ayran — %d ₺ (enerji +22)" % _fiyat(95), "cb": m._buy.bind("Tost makinesinden çıtır çıtır geldi, kaşarı uzadı. Bir kedi bütün süreci dikkatle izledi", _fiyat(95), 22, 15)})
 	opts.append({"t": "Türk kahvesi + fincan falı — 70 ₺ (20 dk)", "cb": _fal})
 	opts.append({"t": "Tavla iste, çaycıyla bir el at (30 dk)", "cb": _tavla})
 	var dk: String = "mekan_denetim_%d_%d" % [id, Game.day]
