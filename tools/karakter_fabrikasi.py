@@ -165,6 +165,10 @@ def karakter(t):
 		g.elipsoit((hc[0] + hr[0] * 0.97 * sd, hc[1], hc[2] + 0.005), (0.016, 0.03 * BO, 0.022), ten, 'head', 3, 6)      # kulak
 	if t.get('biyik'):
 		g.kutu((hc[0], hc[1] - 0.042 * BO, hc[2] - hr[2] * 0.86), (0.035 * BO, 0.009 * BO, 0.014), sac, 'head')
+	if t.get('kirli_sakal'):
+		# v163: üç günlük sakal — çene/yanak altında koyulaşmış ince kabuk (bıyığı örtmez)
+		ks = [ten[i] * 0.55 + sac[i] * 0.45 for i in range(3)]
+		g.elipsoit((hc[0], hc[1] - 0.06 * BO, hc[2] - hr[2] * 0.4), (hr[0] * 0.94, 0.045 * BO, hr[2] * 0.55), ks, 'head', 4, 8)
 	if t.get('sakal'):
 		g.elipsoit((hc[0], hc[1] - 0.07 * BO, hc[2] - hr[2] * 0.45), (hr[0] * 0.85, 0.05 * BO, hr[2] * 0.6), sac, 'head', 4, 8)
 	st = t.get('sac_tip', 'kisa')
@@ -196,6 +200,8 @@ def karakter(t):
 			kc = t.get('bas_renk', [0.3, 0.3, 0.3])
 			g.elipsoit((hc[0], hc[1] + 0.04, hc[2] + 0.005), tuple(hr * np.array((1.12, 0.85, 1.14))), kc, 'head', 5, 12, 0.45)
 			g.kutu((hc[0], hc[1] + 0.045, hc[2] - hr[2] * 1.12), (hr[0] * 0.9, 0.006, 0.045), kc, 'head')
+			if t.get('arma'):   # v163: kasket önünde altın arma
+				g.kutu((hc[0], hc[1] + 0.078, hc[2] - hr[2] * 1.07), (0.018 * BO, 0.016 * BO, 0.004), (0.85, 0.68, 0.22), 'head')
 		elif bas == 'ters_kep':
 			# v129: siperi arkada spor kep
 			kc = t.get('bas_renk', [0.8, 0.2, 0.2])
@@ -267,6 +273,13 @@ def karakter(t):
 		elif a == 'gozluk':
 			for sd in (-1, 1):
 				g.kutu((hc[0] + 0.036 * BO * sd, hc[1] + 0.02 * BO, hc[2] - hr[2] * 0.96), (0.026 * BO, 0.014 * BO, 0.006), (0.05, 0.05, 0.06), 'head')
+		elif a == 'kemer':
+			# v163: siyah kemer + gümüş toka + iki yanda arkaya yakın kılıf
+			kr = 0.182 * W * (0.9 + 0.1 * K); kz = 0.13 * K / (0.19 * (0.9 + 0.1 * K))
+			g.boru(P(0, 1.025), P(0, 0.985), kr, kr, (0.04, 0.04, 0.045), 'hips', 14, True, 1.0, kz)
+			g.kutu((0, 1.005 * sy, -kr * kz - 0.004), (0.028 * W, 0.022 * sy, 0.006), (0.72, 0.72, 0.75), 'hips')
+			for sd in (-1, 1):
+				g.kutu((0.165 * W * sd, 0.97 * sy, 0.085 * W), (0.022 * W, 0.05 * sy, 0.035 * W), (0.05, 0.05, 0.055), 'hips')
 		elif a == 'telsiz':
 			g.kutu((-0.17 * W, 1.32 * sy, -0.11 * W), (0.025, 0.05, 0.015), (0.08, 0.08, 0.08), 'chest')
 	return g, sy

@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v163 — 02.12.2026 (test bekliyor)
+- **Ahmet'in yeni modeli:** diğer kahramanlar gibi Ahmet de artık iskeletli modelle yürüyor: lacivert ceket, açık mavi gömlek, kemer + iki yanda kılıf, armalı kasket, telsiz, üç günlük sakal (konsept çizimdeki gibi). Kolları/bacakları gerçekten adım atıyor, masada oturunca da kendi modeli oturuyor (eskiden yedek zabıta).
+- **Karşılaştırma:** Esc → **M** tuşu Ahmet'in modelini *yeni (iskeletli)* ↔ *eski* (Hunyuan zabita.glb) arasında değiştirir, anında görünür ve kaydedilir. Hangisini beğendiğini yaz; eskiyi seçersen varsayılan ona çevrilir.
+- **Test:** Ahmet'le oyuna gir → yürü/koş → Esc, M, Esc → eski modelle karşılaştır; kahvehanede masaya otur.
+- **Kapatma:** yalnız Ahmet için `world3d/kahraman_model.gd` → `AHMET_VARSAYILAN = false`; tüm kahraman modelleri için `ENABLED = false`. Riskler: düşük (model yoksa eski modele düşer).
+
 ## v162 — 02.12.2026 (test bekliyor)
 - **Masada otururken konuşma:** mekânda masaya oturmuşken bir konuşma açılırsa garson masanın yanına gelir; sen konuşurken kamera garsonun omzunun üstünden **oturan** karakterine bakar (önceden gizli ayakta gövdenin boşluğuna bakıyordu).
 - Otururken karakterin gövdesi döndürülmez (sandalyeden kaymaz).
