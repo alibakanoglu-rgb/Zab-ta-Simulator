@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v173 — 03.12.2026 (test bekliyor)
+- **Tarihi Yarımada'da gerçekçi ada dokusu (K5):** büyük bina adaları artık içi dolu tek blok değil; sokaktan ~18 m içerisi **ağaçlı arka bahçe / iç avlu**. Yukarıdan (F7 hayalet) bakınca Fatih–Aksaray adalarının ortasında yeşil avlular görünür, binaların avluya bakan arka cepheleri pencereli ve balkonlu.
+- **Parseller yola dönük:** binalar artık 3×3 karoluk ızgarayla bölünmüyor; her bina cephesi sokağa bakan 12-18 m'lik şerit, arkaya doğru uzanıyor. Köşelerde L biçimli köşe binası oluşuyor; aynı binanın tüm parçaları aynı kat ve renkte → sokak boyunca bina bina değişen siluet.
+- Kavşaklarda kalan 1-2 karoluk "kule bina" kırıntıları (yolların arasında sıkışmış 6 m'lik apartmanlar) kaldırıldı, yerine kaldırım/meydan.
+- Başlık ekranında "Harita verisi © OpenStreetMap katkıcıları (ODbL)" künyesi.
+- **Test:** Sirkeci Garı → E → yarımada. Aksaray/Laleli'de F7 ile 60-80 m'ye çık, ada içlerine bak; sokakta yürürken bina yüksekliklerinin şerit şerit değiştiğine bak. Kapalıçarşı çevresi bilerek dolu (han dokusu).
+- **Kapatma:** `tools/osm_bolge.py` içinde `AVLU = False`, `PARSEL = False` → `python3 tools/osm_bolge.py` ile v172 haritası geri gelir. Risk: düşük (yalnız harita verisi değişti, oyun kodu değişmedi). Hayalet modunda T ile bir adanın üstünde inersen avluya inebilirsin (çıkışı yok); F7 → başka yere in.
+
 ## v172 — 02.12.2026 (test bekliyor)
 - **Gerçek ölçekli Tarihi Yarımada (deneme bölgesi):** Sirkeci Garı'nda şehirler arası menüsünde (E) yeni seçenek: **"Tarihi Yarımada (gerçek ölçek, deneme)"** — ücretsiz, 10 dakika. Harita OpenStreetMap'ten: gerçek kıyı çizgisi, gerçek cadde ve sokak ağı (ara sokaklar, merdivenli yollar dahil), parklar, mezarlıklar, spor sahaları, Galata ve Atatürk köprüleri, gerçek T1 tramvay güzergâhı.
 - Alan: Samatya–Yedikule'den Sarayburnu'na, Haliç kıyısı ve karşıda Karaköy–Galata–Kabataş (6,6 × 4,5 km, 1 karo = 6 m, eski haritadan daha gerçekçi ölçek).

@@ -322,6 +322,11 @@ ker[:3, :] = ker[-3:, :] = True
 ker[:, :3] = ker[:, -3:] = True
 T[ker & kara] = LOCKED
 
+# v173 K5: yol kavşaklarında kalan 1-2 karoluk bina kırıntıları (6-12 m'lik "kule") meydan olur
+_kl, _kn = ndimage.label(T == BUILD)
+_ks = ndimage.sum(np.ones_like(_kl), _kl, range(1, _kn + 1))
+T[np.isin(_kl, [i + 1 for i, s_ in enumerate(_ks) if s_ <= 2]) & kara] = PLAZA
+
 # erişim: yürünebilir büyük bileşen; mekânı en yakın geçerli karoya taşı (bina önü tercih)
 walk = np.isin(T, WALK)
 lab, n = ndimage.label(walk)
@@ -356,15 +361,76 @@ for v in V:
 json.dump(V, open(OUT + '/venues.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 vid = {v['kaynak']: v['id'] for v in V if 'kaynak' in v}
 
-# ---------- bina varyantı (G): blokları ≈ 15-20 m'lik parsellere böl ----------
-bl, nb = ndimage.label(T == BUILD)
+# ---------- v173 K5: iç avlu + yola dönük parseller ----------
+# Gerçek yarımada adaları 60-150 m; binalar sokaktan 12-18 m derin, arkada bahçe/avlu. Burada:
+#  1) sokaktan 4+ karo (>18 m) içerideki bina karoları iç avlu/arka bahçe olur (PARK: ağaçlı yeşil),
+#     4 karodan küçük avlu parçaları yeniden bina olur;
+#  2) cephe karolarına 2-3 karo aralıklı tohum atılır; adadaki her bina karosu en yakın tohumun parseline girer
+#     → parsel sokağa dik şerit, köşede L biçimli köşe binası; parselin tüm karoları aynı G (kat, renk) alır.
+# Kapatma: AVLU = False ve PARSEL = False → v172 görünümü (3x3 ızgara parsel, avlusuz dolu ada).
+AVLU = True
+PARSEL = True
+AVLU_D = 4.0              # sokaktan bu kadar karo (ve fazlası) içeride avlu
+TOHUM_R = 2.3             # parsel tohumları arası en az mesafe (karo): cephe 12-18 m
+bina = T == BUILD
+icd = ndimage.distance_transform_edt(bina)           # en yakın bina-dışı karoya uzaklık (karo)
+avlu_m = np.zeros((H, W), bool)
+if AVLU:
+	avlu_m = bina & (icd >= AVLU_D)
+	# çarşı bölgesi (Kapalıçarşı–Mahmutpaşa–Tahtakale hanları) bitişik nizam dolu kalır
+	for la0, la1, lo0, lo1 in [(41.0090, 41.0172, 28.9635, 28.9728)]:
+		xa, ya = tx(lo0, la1)
+		xb, yb = tx(lo1, la0)
+		avlu_m[max(0, int(ya)):int(yb) + 1, max(0, int(xa)):int(xb) + 1] = False
+	al, an = ndimage.label(avlu_m)
+	asz = ndimage.sum(np.ones_like(al), al, range(1, an + 1))
+	avlu_m &= np.isin(al, [i + 1 for i, s_ in enumerate(asz) if s_ >= 4])
+	T[avlu_m] = PARK
+	bina = T == BUILD
+bl, nb = ndimage.label(bina)
 yy, xx = np.mgrid[0:H, 0:W]
-rng = np.random.default_rng(7)
-ox = rng.integers(0, 3, nb + 1)
-oy = rng.integers(0, 3, nb + 1)
-pid = bl.astype(np.int64) * 100000 + ((xx + ox[bl]) // 3) * 300 + ((yy + oy[bl]) // 3)
+if PARSEL:
+	cephe = bina & ndimage.binary_dilation(~bina & ~avlu_m, iterations=1)
+	cy_, cx_ = np.nonzero(cephe)
+	sira = np.random.default_rng(173).permutation(len(cy_))
+	dolu = np.zeros((H, W), bool)
+	tohum = np.zeros((H, W), bool)
+	r = int(math.ceil(TOHUM_R))
+	disk = [(dy, dx) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if dy * dy + dx * dx < TOHUM_R * TOHUM_R]
+	for k in sira:
+		y0, x0 = int(cy_[k]), int(cx_[k])
+		if dolu[y0, x0]:
+			continue
+		tohum[y0, x0] = True
+		for dy, dx in disk:
+			yb, xb = y0 + dy, x0 + dx
+			if 0 <= yb < H and 0 <= xb < W:
+				dolu[yb, xb] = True
+	# cephesi olmayan (her yanı bina) adalar da en az bir tohum alsın
+	pid = np.zeros((H, W), np.int64)
+	for i, sl in enumerate(ndimage.find_objects(bl)):
+		if sl is None:
+			continue
+		m = bl[sl] == i + 1
+		t = tohum[sl] & m
+		if not t.any():
+			ys, xs = np.nonzero(m)
+			t = np.zeros_like(m)
+			t[ys[0], xs[0]] = True
+		_, (iy, ix) = ndimage.distance_transform_edt(~t, return_indices=True)
+		gy0, gx0 = sl[0].start, sl[1].start
+		p = (iy + gy0) * W + (ix + gx0) + 1
+		pid[sl][m] = p[m]
+else:
+	rng = np.random.default_rng(7)
+	ox = rng.integers(0, 3, nb + 1)
+	oy = rng.integers(0, 3, nb + 1)
+	pid = bl.astype(np.int64) * 100000 + ((xx + ox[bl]) // 3) * 300 + ((yy + oy[bl]) // 3)
 G = ((pid * 2654435761) >> 7 & 0xff).astype(np.uint8)
 G[T != BUILD] = 0
+if PARSEL:
+	_, ps = np.unique(pid[T == BUILD], return_counts=True)
+	print('parsel %d, ortalama %.1f karo (%.0f m²), avlu karosu %d, ada %d' % (len(ps), ps.mean(), ps.mean() * 36, int(avlu_m.sum()), nb))
 Image.fromarray(np.dstack([T, G, B]).astype(np.uint8), 'RGB').save(OUT + '/tiles.png', optimize=True)
 
 
