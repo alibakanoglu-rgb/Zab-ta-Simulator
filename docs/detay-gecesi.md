@@ -127,3 +127,9 @@ Uygulama (K7): `world3d/metro_giris3d.gd` (var) bu ölçülere göre saçak + to
 8. Simge yapılar (K2): Sultanahmet, Ayasofya, Süleymaniye, Yeni Cami, Galata Kulesi, Sirkeci Garı — 45° kuşbakışı + sokak seviyesi.
 9. İnsan tipleri: tam boy, önden ve yandan, düz arka plan (karakter fabrikası tarifine çevrilir): hamal, kurye, öğretmen, güvenlik görevlisi,
    banka memuru, kedi besleyen teyze, servis hostesi, bozacı.
+
+## 6. Çok amaçlı bina ve reklam (kullanıcı 03.12 gece eklemesi; ayrıntı YAPILACAKLAR "D-KAT", "D-REKLAM")
+- Gerçek İstanbul'da bir bina = birden çok işlev: zemin dükkân/banka, üst katlar klinik, avukat, dershane, ofis, en üstte konut. Kat panosu girişte, her pencerede farklı perde/film/ışık; dikey kat tabelaları ("Dr. Ayşe Yılmaz Diş Kliniği — 2. Kat").
+- Zabıta bakışı: ruhsatsız tabela, kaldırıma taşan esnaf, kat panosu eksikliği, apartman girişine yığılmış koli.
+- Reklam dili: parodi markalar, megalight panolar (gece arkadan ışıklı), kavşak LED ekranı, durak camı, kalkan duvarı boyalı reklam; kaçak afiş zabıta işi.
+- Tutarlılık ilkesi: kapı yola bakar, tabela cepheye oturur, pano görüş üçgenini ve yaya geçidini kapatmaz; yeni her ekleme denetçilerle (harita_denetim, carpisma_denetim) doğrulanır.
