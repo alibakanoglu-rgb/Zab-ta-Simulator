@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v144 — 02.12.2026 (test bekliyor)
+- **Rıhtımlar da canlandı:** Eminönü, Karaköy, Kadıköy, Üsküdar gibi kıyılarda rıhtım kenarındaki oltacılar artık gerçek model; Galata'dakiler gibi oltayı silkeler, balık çeker, kovaları dolar. Yanlarına gidip **E** ile aynı sohbet/istavrit/olta denetimi menüsü açılır.
+- **Martıya simit atan:** rıhtımda bir elinde poşet, öbür koluyla geriye kurulup simidi suya savuran yolcular (martılar yine önünde döner).
+- **Bankta tespih çeken amcalar:** denize bakan banklarda oturan amcalar tespih çeker, ara ara başını çevirip denizi seyreder.
+- **Çay bahçesinde müşteri:** şemsiyeli kıyı çay bahçelerinin taburelerinde artık oturanlar var; masaya dönük, ince belli bardaktan ara ara yudumluyorlar.
+- **Test:** Eminönü ya da Kadıköy rıhtımında yürü; oltacılara, banklara ve çay bahçesine 30 m'den yakın bak (uzakta hafif kutu gövdeler kalır); bir oltacının yanında E.
+- **Kapatma:** hepsi `world3d/kopru_insan3d.gd` → `ENABLED = false` (rıhtım ve köprü eski kutu insanlara döner). Riskler: düşük-orta — tabure/bank yüksekliğinde kalça birkaç cm havada ya da gömülü görünebilir (`shore_life3d` kalça y: bank 0.6, tabure 0.5), simit atanın elinde simit yok (yalnız hareket), model sınırı köprüyle ortak 18.
+
 ## v143 — 02.12.2026 (test bekliyor)
 - **Köprüde yaşayan oltacılar:** Galata'nın üst katındaki ve diğer köprülerin korkuluğundaki oltacılar artık kutu değil; kasketli, montlu, yelekli gerçek karakter modelleri. İki eliyle oltayı tutar, gözü suda, ara ara oltayı silkeler.
 - **Balık tutuyorlar:** her oltacı 25-70 sn'de bir oltayı çeker; kollar kalkar, misinanın ucunda gümüş bir istavrit sudan kıvranarak yükselir ve kovaya girer. Yakındaysan "Hah! Geldi!", "Akşama tava!" diye sevinir; bazen de "Yemi yedi kaçtı..." Kovadaki balık sayısı gerçekten artar.

@@ -1,5 +1,7 @@
 extends Node3D
-# v143 F1b-2h: Köprü insanları — Galata'nın üst katındaki oltacılar, diğer köprülerin korkuluğundaki oltacılar ve
+# v143 F1b-2h: Köprü insanları (v144 F1b-2i: + rıhtım insanları — shore_life3d → water3d.kspots: oltacı, martıya
+# simit atan, bankta tespih çeken amca, çay bahçesinde tabureye oturmuş çay içenler).
+# v143: Köprü insanları — Galata'nın üst katındaki oltacılar, diğer köprülerin korkuluğundaki oltacılar ve
 # alt kattaki balık lokantalarının müşterileri. Yerleri world3d/bridge_life3d.gd parça kurarken `spots`'a yazar
 # (olta, misina, kova orada sabit çizilir). Burada:
 #  - uzakta: yaya shader'lı iki MultiMesh (ayakta oltacı / sandalyede oturan) — tek çizim çağrısı;
@@ -22,6 +24,8 @@ const CULL_M: float = 190.0
 const YAKIN_M: float = 4.0                   # E menzili (yatay; Galata oltacısı üst katta, korkuluğun dışında)
 const WATER_Y: float = -0.7
 const OLTACI: Array = ["yaya_oltaci_1", "yaya_oltaci_2", "yaya_oltaci_3", "yaya_amca_1", "yaya_amca_2"]
+const SIMITCI: Array = ["yaya_teyze_1", "yaya_amca_2", "yaya_turist_1", "yaya_genc_3", "yaya_teyze_3"]
+const BANKCI: Array = ["yaya_amca_1", "yaya_amca_2", "yaya_amca_3", "yaya_oltaci_3"]
 const MUSTERI: Array = ["yaya_amca_1", "yaya_amca_3", "yaya_teyze_1", "yaya_teyze_2", "yaya_genc_1", "yaya_genc_2",
 	"yaya_turist_1", "yaya_turist_2", "yaya_hoduk_1", "yaya_esnaf_2"]
 const ADLAR: Array = ["Kemal Abi", "Rıza Amca", "Hüsnü Usta", "Şükrü Dayı", "Cemal Abi", "Selim", "Nuri Amca", "Bayram Abi",
@@ -147,25 +151,34 @@ func _hidden() -> Transform3D:
 	return Transform3D(Basis.from_scale(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -50.0, 0.0))
 
 
-func _br():
+# Kaynaklar: bridge_life3d.spots (köprü) + water3d.kspots (rıhtım). İkisinin sürümü yalnız artar → toplam da artar.
+func _kaynak() -> Array:
+	var out: Array = []
 	if w3d == null or w3d.city == null:
-		return null
-	return w3d.city._br
+		return out
+	if w3d.city._br != null:
+		out.append([w3d.city._br.spots, int(w3d.city._br.rev)])
+	if w3d.city._wt != null:
+		out.append([w3d.city._wt.kspots, int(w3d.city._wt.krev)])
+	return out
 
 
-func _rebuild(br) -> void:
-	_rev = int(br.rev)
+func _rebuild(kay: Array, rev: int) -> void:
+	_rev = rev
+	var hepsi: Dictionary = {}
+	for e in kay:
+		hepsi.merge((e as Array)[0] as Dictionary, true)
 	for k in _atanan.keys():
-		if not (br.spots as Dictionary).has(k):
+		if not hepsi.has(k):
 			_birak(String(k))
-	_keys = (br.spots as Dictionary).keys()
+	_keys = hepsi.keys()
 	_list.clear()
 	_gorunur.clear()
 	for f in _baliklar:
 		(f as Array)[1] = -1
 		((f as Array)[0] as MeshInstance3D).visible = false
 	for k in _keys:
-		_list.append(br.spots[k])
+		_list.append(hepsi[k])
 		_gorunur.append(-1)
 	var n: int = _list.size()
 	_mm_ayak.multimesh.instance_count = n
@@ -190,12 +203,15 @@ func _rebuild(br) -> void:
 func _process(delta: float) -> void:
 	if not ENABLED or main == null or Game.paused:
 		return
-	var br = _br()
-	if br == null:
+	var kay: Array = _kaynak()
+	if kay.is_empty():
 		return
 	_clock += delta
-	if int(br.rev) != _rev:
-		_rebuild(br)
+	var rev: int = 0
+	for e in kay:
+		rev += int((e as Array)[1])
+	if rev != _rev:
+		_rebuild(kay, rev)
 	if _list.is_empty():
 		_yakin = -1
 		return
@@ -244,7 +260,7 @@ func _process(delta: float) -> void:
 
 
 func _mm_ciz(i: int, sp: Dictionary, goster: bool) -> void:
-	var olta: bool = String(sp["tur"]) == "olta"
+	var olta: bool = _ayakta(sp)
 	var mm_on: MultiMesh = _mm_ayak.multimesh if olta else _mm_otur.multimesh
 	var mm_off: MultiMesh = _mm_otur.multimesh if olta else _mm_ayak.multimesh
 	mm_off.set_instance_transform(i, _hidden())
@@ -261,7 +277,14 @@ func _mm_ciz(i: int, sp: Dictionary, goster: bool) -> void:
 
 func _ata(i: int) -> Dictionary:
 	var sp: Dictionary = _list[i]
-	var tarif: Array = OLTACI if String(sp["tur"]) == "olta" else MUSTERI
+	var tarif: Array = MUSTERI
+	match String(sp["tur"]):
+		"olta":
+			tarif = OLTACI
+		"simit":
+			tarif = SIMITCI
+		"bank":
+			tarif = BANKCI if String(sp.get("el", "")) == "tespih" else MUSTERI
 	var ad: String = String(tarif[int(float(sp["h"]) * 7919.0) % tarif.size()])
 	if _bozuk.has(ad):
 		return {}
@@ -298,17 +321,31 @@ func _birak(key: String) -> void:
 	(_havuz[ad] as Array).append(d)
 
 
+static func _ayakta(sp: Dictionary) -> bool:
+	var t: String = String(sp["tur"])
+	return t == "olta" or t == "simit"
+
+
 func _poz(i: int, sp: Dictionary) -> void:
 	var d: Dictionary = _atanan[String(_keys[i])]
 	var b: Basis = Basis(Vector3.UP, float(sp["yaw"]))
 	var p: Vector3 = sp["p"]
 	var sd: float = float(sp["h"]) * 31.0
 	var n: Node3D = d["n"]
-	if String(sp["tur"]) == "olta":
+	var tur: String = String(sp["tur"])
+	if tur == "olta":
 		var st: Dictionary = _durum.get(String(_keys[i]), {})
 		d["cek"] = float(st.get("cek", 0.0))
 		n.transform = Transform3D(b, p)
 		KR.poz(d, "olta", _clock, sd)
+	elif tur == "simit":
+		n.transform = Transform3D(b, p)
+		KR.poz(d, "simit", _clock, sd)
+	elif tur == "bank":
+		var h1: Vector3 = d["hips0"]
+		n.transform = Transform3D(b, p - b * h1)
+		d["el"] = String(sp.get("el", ""))
+		KR.poz(d, "koltuk", _clock, sd)
 	else:
 		var h0: Vector3 = d["hips0"]
 		n.transform = Transform3D(b, p - b * h0)
@@ -414,7 +451,7 @@ func key_e() -> bool:
 	if not ENABLED or main == null or _yakin < 0 or _yakin >= _list.size() or _mesgul():
 		return false
 	var i: int = _yakin
-	main.menu.open("%s · köprü oltacısı" % _ad(i), [
+	main.menu.open("%s · oltacı" % _ad(i), [
 		{"t": "\"Rastgele!\" de, iki laf et", "cb": _selam.bind(i)},
 		{"t": "Bir istavrit iste", "cb": _istavrit.bind(i)},
 		{"t": "Olta denetimi yap", "cb": _denetle.bind(i)},

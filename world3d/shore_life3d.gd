@@ -5,8 +5,11 @@ extends Node3D
 #  - Uzakta (300-600 m) yavaşça geçen tanker ve konteyner gemisi siluetleri.
 #  - Vapurların arkasında V biçimli köpük izi (yalnız hareket ederken).
 # KAPATMA: ENABLED = false → v42 kıyısı (yalnız tekne, baba ve martı).
+# v144: world3d/kopru_insan3d.gd açıkken oltacı, simit atan, bank amcası ve çay bahçesi müşterileri kutu gömülmez;
+# yerleri water3d.kspots'a yazılır, kopru_insan3d uzakta MultiMesh, yakında iskeletli model olarak çizer.
 
 const ENABLED: bool = true
+const KI = preload("res://world3d/kopru_insan3d.gd")
 const FISH_P: float = 0.28
 const FEED_P: float = 0.08
 const BENCH_P: float = 0.22
@@ -89,6 +92,19 @@ static func decorate(w, sd: SurfaceTool, tx: int, ty: int, s: int, boat: bool) -
 		_bench(w, sd, tx, ty, s)
 
 
+# v144: rıhtım insanının yerini water3d.kspots'a yaz (p: ayakta → ayak, oturan → kalça).
+static func _kayit(w, key: String, tur: String, p: Vector3, face: Vector3, tip: Vector3, h: float, el: String) -> void:
+	if not w.kspots.has(key):
+		w.krev += 1
+	w.kspots[key] = {"tur": tur, "p": p, "yaw": atan2(-face.x, -face.z), "tip": tip, "h": h, "el": el}
+
+
+static func _yon(w, a: Vector3, b: Vector3) -> Vector3:
+	var d: Vector3 = b - a
+	d.y = 0.0
+	return d.normalized() if d.length() > 0.001 else Vector3(0.0, 0.0, -1.0)
+
+
 # Ayakta, suya (−c) bakan kişi. u = merkez, c = gövde ön yüzü.
 static func _person(w, sd: SurfaceTool, c: float, u: float, jacket: Color, cap: bool) -> void:
 	var pants: Color = Color(0.18, 0.18, 0.2)
@@ -121,10 +137,15 @@ static func _fishers(w, sd: SurfaceTool, tx: int, ty: int, s: int) -> void:
 	for i in n:
 		var u: float = us[i]
 		var jc: Color = JACKETS[(tx + ty * 3 + i) % JACKETS.size()]
-		_person(w, sd, 0.75, u, jc, (tx + i) % 2 == 0)
-		# olta: elden suya doğru eğik, ucundan misina
 		var hand: Vector3 = w._w(0.7, u + 0.2, 1.25)
 		var tip: Vector3 = w._w(-3.6, u + 0.6 - 1.2 * float(i % 2), 3.4)
+		if KI.ENABLED:
+			hand = w._w(0.57, u, 1.12)                     # v144: model iki eliyle önünde tutar (gövde 0.38 m geride)
+			_kayit(w, "q%d,%d,%d,o%d" % [tx, ty, s, i], "olta", w._w(0.95, u, 0.0), _yon(w, w._w(0.0, u, 0.0), w._w(-1.0, u, 0.0)),
+				tip, w.city._hash(tx * 5 + i, ty * 9 + s + 7), "")
+		else:
+			_person(w, sd, 0.75, u, jc, (tx + i) % 2 == 0)
+		# olta: elden suya doğru eğik, ucundan misina
 		_stick(w, sd, hand, tip, 0.025, Color(0.15, 0.15, 0.16))
 		_stick(w, sd, tip, Vector3(tip.x, WATER_Y + 0.02, tip.z), 0.006, Color(0.9, 0.9, 0.9))
 		# kova (yem/balık) + tabure
@@ -136,6 +157,11 @@ static func _fishers(w, sd: SurfaceTool, tx: int, ty: int, s: int) -> void:
 
 static func _feeder(w, sd: SurfaceTool, tx: int, ty: int, s: int) -> void:
 	var u: float = 3.0
+	feeders.append(w._w(-3.0, u, 0.0))
+	if KI.ENABLED:
+		_kayit(w, "q%d,%d,%d,s" % [tx, ty, s], "simit", w._w(0.97, u, 0.0), _yon(w, w._w(0.0, u, 0.0), w._w(-1.0, u, 0.0)),
+			Vector3.ZERO, w.city._hash(tx * 3 + s, ty * 13 + 2), "")
+		return
 	_person(w, sd, 0.8, u, JACKETS[(tx * 3 + ty) % JACKETS.size()], false)
 	# uzatılmış kol + elde simit
 	w._bx(sd, w._w(0.35, u + 0.2, 1.38), w._w(0.85, u + 0.32, 1.5), JACKETS[(tx * 3 + ty) % JACKETS.size()])
@@ -144,7 +170,6 @@ static func _feeder(w, sd: SurfaceTool, tx: int, ty: int, s: int) -> void:
 	w._bx(sd, w._w(0.18, u + 0.22, 1.43), w._w(0.36, u + 0.3, 1.49), Color(0.35, 0.22, 0.12))
 	# elinde simit poşeti
 	w._bx(sd, w._w(0.95, u - 0.42, 0.9), w._w(1.15, u - 0.26, 1.2), Color(0.95, 0.95, 0.93))
-	feeders.append(w._w(-3.0, u, 0.0))
 
 
 static func _bench(w, sd: SurfaceTool, tx: int, ty: int, s: int) -> void:
@@ -159,6 +184,10 @@ static func _bench(w, sd: SurfaceTool, tx: int, ty: int, s: int) -> void:
 	if w.city._hash(tx * 9 + s, ty + 41) < 0.45:
 		# oturan amca: kasket, gri ceket, elinde tespih
 		var u: float = 2.6 + w.city._hash(tx, ty * 7 + s) * 0.9
+		if KI.ENABLED:
+			_kayit(w, "q%d,%d,%d,b" % [tx, ty, s], "bank", w._w(2.05, u, 0.6), _yon(w, w._w(0.0, u, 0.0), w._w(-1.0, u, 0.0)),
+				Vector3.ZERO, w.city._hash(tx * 9 + s, ty + 43), "tespih")
+			return
 		var jc: Color = Color(0.42, 0.42, 0.4)
 		w._bx(sd, w._w(1.55, u - 0.17, 0.0), w._w(1.75, u + 0.17, 0.5), Color(0.2, 0.2, 0.22))
 		w._bx(sd, w._w(1.6, u - 0.18, 0.45), w._w(2.15, u + 0.18, 0.62), Color(0.22, 0.22, 0.24))
@@ -185,6 +214,11 @@ static func _tea_garden(w, sd: SurfaceTool, tx: int, ty: int, s: int) -> void:
 			var du: float = float(ea[1])
 			w._bx(sd, w._w(c + dc - 0.16, u + du - 0.16, 0.38), w._w(c + dc + 0.16, u + du + 0.16, 0.43), WOOD)
 			w._bx(sd, w._w(c + dc - 0.12, u + du - 0.12, 0.0), w._w(c + dc + 0.12, u + du + 0.12, 0.38), WOOD.darkened(0.25))
+			var hm: float = w.city._hash(tx * 7 + k * 3 + int(dc * 10.0), ty * 5 + s + int(du * 10.0))
+			if KI.ENABLED and hm < 0.55:
+				# v144: tabureye oturmuş çay içen, yüzü masaya
+				_kayit(w, "q%d,%d,%d,c%d%d%d" % [tx, ty, s, k, int(dc * 10.0) + 10, int(du * 10.0) + 10], "bank",
+					w._w(c + dc, u + du, 0.5), _yon(w, w._w(c + dc, u + du, 0.0), w._w(c, u, 0.0)), Vector3.ZERO, fmod(hm * 13.7, 1.0), "cay")
 		# ince belli çay bardakları + şekerlik
 		for g in 3:
 			var gu: float = u - 0.2 + 0.2 * float(g)

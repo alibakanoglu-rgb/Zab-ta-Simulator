@@ -236,6 +236,11 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 					fa_r = 0.7
 				"cam":
 					bak *= 0.2
+				"tespih":
+					# v144: rıhtım bankındaki amca — sağ elde tespih çeker, denize bakar
+					fa_r = 1.0 + sin(t * 3.2 + sd) * 0.06 + _dalga(t, 4.0, sd) * 0.2
+					ua_r = Vector2(0.5, 0.06)
+					spine = -0.04
 				"cay":
 					# v134: vapurda elinde ince belli bardak, ara ara yudumlar
 					var cy: float = _dalga(t, 7.0, sd)
@@ -302,6 +307,18 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			fa_r = 1.0 + 1.0 * ym
 			head_x = 0.18 - 0.22 * ym
 			bak *= 0.6
+		"simit":
+			# v144: rıhtımda martıya simit atar — sol el önde poşet, sağ kol geriye kurulup öne-yukarı savurur
+			var sp4: float = fposmod(t + sd * 5.0, 4.5)
+			var kur: float = smoothstep(0.0, 0.6, sp4) * (1.0 - smoothstep(0.6, 0.75, sp4))
+			var at: float = smoothstep(0.6, 0.85, sp4) * (1.0 - smoothstep(1.4, 2.2, sp4))
+			ua_r = Vector2(-0.45 * kur + 1.9 * at, 0.1 + 0.1 * at)
+			fa_r = 0.5 * kur + 0.15
+			ua_l = Vector2(0.3, -0.12)
+			fa_l = 0.95
+			spine = -0.05 * at + 0.05 * kur
+			head_x = -0.18
+			bak *= 0.5
 		"kasa":
 			ua_l = Vector2(0.4, 0.08)
 			ua_r = Vector2(0.4, -0.08)
