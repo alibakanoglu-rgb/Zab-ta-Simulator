@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v177 — 03.12.2026 (test bekliyor)
+- **Kullanıcı hatası: simge yapıların yerinde düz, içinden geçilemeyen boşluk (yarımada).** Kök neden: harita üreticisi her büyük simge mekânına 20-45 m'lik "geçilmez simge karosu" dairesi koyuyordu; 3D modeli olmayanlarda (Sultanahmet Meydanı, Beyazıt Meydanı, Karaköy Meydanı, Kapalıçarşı) daire bomboş kalıyordu, camilerde ve Galata Kulesi'nde de model daireden küçük olduğu için çevresinde görünmez bir duvar halkası oluşuyordu.
+- Artık bu daireler yürünebilir meydan. Camilerin, kulenin, sarayın, garın duvarı yine katı (v166 sistemi modelin kendi parçalarından çarpışma kuruyor), yani yapının içinden geçilmez ama çevresinde boş görünmez duvar yok.
+- Kapalıçarşı mekân noktası çarşının yanındaki sokağa taşındı.
+- **Bilinen eksik:** yapıların ölçüsü ve biçimi hâlâ gerçeğe oturmuyor (Sultanahmet Camii modeli ~20 m, gerçeği ~64 m). Bunun için kullanıcının Gemini referans görselleri bekleniyor (K2).
+- **Test:** yarımadada Sultanahmet Meydanı, Ayasofya ve Galata Kulesi'nin çevresinde yürü: görünmez duvara çarpmamalısın, yapının kendisine çarpmalısın.
+- **Kapatma:** `tools/osm_bolge.py` → `SIMGE_KARO = True` ve `python3 tools/osm_bolge.py`. Risk: düşük. Eski İstanbul haritası değişmedi (Mısır Çarşısı tabanı orada simge karosuna bağlı).
+
 ## v176 — 03.12.2026 (test bekliyor)
 - **Yarımadada Haliç iskeleleri doğru yerde:** Yemiş, Kasımpaşa ve Balat'ın ahşap köşklü küçük iskeleleri eski haritanın koordinatlarını taşıyordu (yarımadada karada, alakasız yerlerde çıkıyordu). Artık her biri gerçek kıyıda, köşk ve duba suyun üstünde.
 - **Haliç Hattı: Kasımpaşa–Balat:** yarımadanın ilk vapur hattı. İskelede bekle, Haliç vapuru yanaşınca bin; yolculukta Haliç'e özgü güverte anları (Balat'ın renkli evleri, durgun su). Ücret eski haritadaki gibi.

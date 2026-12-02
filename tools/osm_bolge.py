@@ -311,6 +311,11 @@ for c in sorted(camiler, key=lambda c: -c['A']):
 		break
 
 # simge yapı tabanı ve mekân girişleri
+# v177 (kullanıcı testi): SIMGE_KARO = False → simge yapının yeri yalnız meydan olarak açılır, LANDMARK (geçilmez) karo
+# çizilmez. Eskiden her t=1 simge mekânına (Sultanahmet Meydanı, Kapalıçarşı, Beyazıt Meydanı dahil, 3D modeli
+# olmayanlar da) 20-45 m'lik geçilmez daire konuyordu → modelin çevresinde/yerinde "düz, içinden geçilemeyen boşluk".
+# Modeli olan yapıların çarpışmasını v166 world3d/yapi_carpisma.gd kendi parçalarından kuruyor.
+SIMGE_KARO = False
 img = Image.fromarray(T)
 d = ImageDraw.Draw(img)
 for v in V:
@@ -320,10 +325,12 @@ for v in V:
 	if v['c'] == 'landmark' and v['t'] == 1 and v.get('_gercek'):
 		r = 3.2 if 'Camii' in v['n'] or v['n'].startswith('Ayasofya') else 1.8
 		d.ellipse([x - r - 2.5, y - r - 2.5, x + r + 2.5, y + r + 2.5], fill=PLAZA)
-		d.ellipse([x - r, y - r, x + r, y + r], fill=LANDMARK)
+		if SIMGE_KARO:
+			d.ellipse([x - r, y - r, x + r, y + r], fill=LANDMARK)
 	elif v['c'] == 'landmark' and v.get('osm'):
 		d.ellipse([x - 3.5, y - 3.5, x + 3.5, y + 3.5], fill=PLAZA)
-		d.ellipse([x - 1.4, y - 1.4, x + 1.4, y + 1.4], fill=LANDMARK)
+		if SIMGE_KARO:
+			d.ellipse([x - 1.4, y - 1.4, x + 1.4, y + 1.4], fill=LANDMARK)
 T = np.array(img)
 T[~kara & ~np.isin(T, [BRIDGE, QUAY])] = WATER
 # harita kenarı: 3 karoluk geçilmez şerit (dışarısı uzak şehir silueti)
