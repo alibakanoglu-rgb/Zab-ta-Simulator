@@ -1,0 +1,103 @@
+{
+	"_not": "v150 G1a yan görevler (systems/yan_gorev.gd). bas: işin teklif edildiği mekân tipi (kahvehane/lokanta/ocakbasi/borekci). Adım türleri: talk (lines), goto (id), mekan (tip, eylem, lines; ayni = başladığın mekân, baska = başka bir mekân, saat = [başlangıç, bitiş]), reward (fx, msg). Her adımda isteğe bağlı sure (oyun dakikası) — dolarsa görev başarısız.",
+	"gorevler": [
+		{
+			"id": "y_muhbir",
+			"title": "Kahvehanede Muhbir",
+			"bas": "kahvehane",
+			"teklif": "Ocakçı göz kırptı: \"Arka masada biri seni soruyor.\"",
+			"steps": [
+				{"type": "talk", "lines": [
+					{"s": "Ocakçı", "t": "Zabıta bey, arka masada Hüsnü amca seni soruyor. Yalnız sesli konuşma; burası kahvehane, duvarların bile kulağı var, çaydanlığın hiç yok."},
+					{"s": "Hüsnü amca", "t": "Kapalıçarşı'nın arka kapısında biri \"orijinal\" saat satıyor. Markası Rolaks. Ben de bir tane aldım; geri gidiyor."},
+					{"s": "Ahmet", "t": "Saat geri mi gidiyor amca?", "c": [
+						{"t": "\"Tam yeri neresi?\"", "r": "Mahmutpaşa tarafındaki kapı. Yarım saate tezgâhı toplar, öğle yemeğine gider. Acele et."},
+						{"t": "\"Amca sen niye aldın o zaman?\"", "fx": {"vicdan": 1}, "r": "Ucuzdu evladım. Bir de kutusu çok güzeldi. Kutusu hâlâ çalışıyor."}
+					]}
+				]},
+				{"type": "goto", "id": 42, "sure": 35, "obj": "Kapalıçarşı'ya git: sahte saatçi tezgâhı toplamadan yetiş"},
+				{"type": "talk", "lines": [
+					{"s": "Saatçi", "t": "Buyur abi, orijinal Rolaks, İsviçre malı. Arkasında \"Made in Swiss\" yazıyor, \"Switzerland\" yazmaya yer kalmamış."},
+					{"s": "Ahmet", "t": "Fatura?", "c": [
+						{"id": "tutanak", "t": "Tutanak yaz, malları muhafaza altına al", "fx": {"amir": 1, "esnaf": -1}, "r": "Abi bunlar hediyelik! Hediyelik saat! Zamanı hediye ediyoruz!"},
+						{"id": "uyar", "t": "Bu seferlik uyar: \"Bir daha görmeyeyim\"", "fx": {"vicdan": 1, "esnaf": 1}, "r": "Görmezsin abi, söz. Yarından itibaren arka kapının arkasındayız."},
+						{"id": "dalga", "t": "Saati kulağına götür, dinle", "r": "Tik tak değil, tak tik diyor. Saatçi: \"O yeni model abi, ters akım.\""}
+					]}
+				]},
+				{"type": "mekan", "ayni": true, "eylem": "Hüsnü amcaya haber ver", "obj": "Kahvehaneye dön, Hüsnü amcaya haber ver (tezgâhta ya da masada E)", "lines": [
+					{"s": "Hüsnü amca", "t": "Halledildi mi? Aferin evladım. Benim saati de getirdin mi? Getirmedin. Neyse, zaten geri gidiyordu, dün gelir."},
+					{"s": "Ocakçı", "t": "Hüsnü amcanın çayları bir hafta benden. Muhbirlik de bir meslek zabıta bey."}
+				]},
+				{"type": "reward", "fx": {"para": 150, "amir": 1}, "msg": "Kahvehane ağı seni tanıdı. +150 ₺ (Hüsnü amcanın \"tavsiye ücreti\" diye zorla verdiği), Amir +1"}
+			]
+		},
+		{
+			"id": "y_hijyen",
+			"title": "Hijyen Baskını",
+			"bas": "borekci",
+			"teklif": "Fırıncı unlu ellerini önlüğüne sildi: \"Sana bir şey diyeceğim ama benden duymadın.\"",
+			"steps": [
+				{"type": "talk", "lines": [
+					{"s": "Fırıncı", "t": "Yakındaki lokanta dünkü pilavı ısıtıp \"günün pilavı\" diye satıyor. Hangi günün, onu söylemiyor."},
+					{"s": "Fırıncı", "t": "Yalnız acele et; esnafın WhatsApp grubu var, yarım saate herkes duyar. Ben duyurmam ama grupta \"sesli mesaj\" diye bir şey var."},
+					{"s": "Ahmet", "t": "Rekabetten mi söylüyorsun usta?", "c": [
+						{"t": "\"Sağ ol usta, bakarım.\"", "fx": {"esnaf": 1}, "r": "Ben pilav satmıyorum ki abi. Ben sadece... halkı düşünüyorum. Bir de ekmek veriyorum onlara, iade ediyorlar."},
+						{"t": "\"Senin simitleri de tartacağım bu arada.\"", "fx": {"amir": 1}, "r": "Tart abi, tart. Ama yarın sabah gel, bugünküler biraz... nefes verdi."}
+					]}
+				]},
+				{"type": "mekan", "tip": "lokanta", "baska": true, "sure": 30, "eylem": "Mutfağa habersiz gir (hijyen baskını)", "obj": "En yakın lokantaya git, içeri gir: tezgâhta E → mutfağa habersiz gir", "lines": [
+					{"s": "Garson", "t": "Abi mutfağa giremezsiniz, şu an... şu an temizlik var! (Arkadan tencere sesleri, biri \"pilavı sakla!\" diye bağırıyor.)"},
+					{"s": "Usta", "t": "Hoş geldiniz zabıta bey. Bu pilav taze. Bugün demlendi. Pilavlar da demlenir mi? Demlenir."},
+					{"s": "Ahmet", "t": "Tencerenin altında dünkü tarih yazan bant var usta.", "c": [
+						{"id": "ceza", "t": "Tutanak tut: son kullanma ve hijyen", "fx": {"amir": 1, "esnaf": -1}, "r": "Usta bandı söküp cebine koydu, sonra fark edip geri çıkardı. \"Bu benim değil, tencerenin.\""},
+						{"id": "egitim", "t": "Ustaya \"bir gün kuralı\"nı anlat, uyarı ver", "fx": {"vicdan": 1, "esnaf": 1}, "r": "Usta ciddi ciddi not aldı. Defterin kenarına \"pilav: 1 gün\" yazdı ve altını iki kez çizdi."}
+					]}
+				]},
+				{"type": "reward", "fx": {"para": 120}, "msg": "Baskın tamam. Fırıncı ertesi gün bedava poğaça bıraktı; \"rüşvet değil, numune\" dedi. +120 ₺ (ikramiye)"}
+			]
+		},
+		{
+			"id": "y_gramaj",
+			"title": "Gramaj Operasyonu",
+			"bas": "ocakbasi",
+			"teklif": "Usta şişi çevirirken eğildi: \"Zabıtasın değil mi sen? Bir derdim var.\"",
+			"steps": [
+				{"type": "talk", "lines": [
+					{"s": "Usta", "t": "Köşedeki fırının simidi küçüldü. Benim oğlan yazın bir simitle doyuyordu, şimdi üç tane yiyor. Oğlan büyümedi, simit küçüldü."},
+					{"s": "Usta", "t": "Ama sabah git. Öğleden sonra tepsi kalmaz, fırıncı da \"buharlaştı\" der."}
+				]},
+				{"type": "mekan", "tip": "borekci", "baska": true, "saat": [5.5, 10.0], "saat_msg": "Fırıncı: \"Abi tepsiler bitti, tartacak simit yok. Sabah gel, 10'dan önce.\" (Gramaj operasyonu 05:30-10:00 arası)", "eylem": "Tartıyı çıkar: gramaj operasyonu", "obj": "Bir börekçi / fırına git (sabah 05:30-10:00): tezgâhta E → tartıyı çıkar", "lines": [
+					{"s": "Fırıncı", "t": "Buyur abi, sıcak simit. Tartı mı? Tartı... tartı da var tabii. Damgalı. Şu köşede, örümcek ağının arkasında."},
+					{"s": "Ahmet", "t": "Simit yüz gram olacaktı. Tartı seksen iki gösteriyor.", "c": [
+						{"id": "tutanak", "t": "On simidi tek tek tart, tutanağa geçir", "fx": {"amir": 1, "esnaf": -1}, "r": "Fırıncı: \"Susamları saymadınız ama abi. Susamla yüz gram.\" Susamlı da seksen dört çıktı."},
+						{"id": "uyari", "t": "Uyar: \"Hamuru eski usul tart, yarın yine geleceğim\"", "fx": {"vicdan": 1, "esnaf": 1}, "r": "Fırıncı hamur bezesini tartıya koydu, yüz on gram çıkınca rahatladı. \"Buharlaşma payı abi.\""}
+					]}
+				]},
+				{"type": "mekan", "ayni": true, "eylem": "Ustaya sonucu anlat", "obj": "Ocakbaşına dön, ustaya anlat (tezgâhta ya da masada E)", "lines": [
+					{"s": "Usta", "t": "Seksen iki mi? Bilirdim! Al bu ciğer şiş benden. Merak etme, bunu ben tarttım: tam yüz gram. Biraz da fazla."}
+				]},
+				{"type": "reward", "fx": {"para": 100, "esnaf": 1}, "msg": "Mahallede \"simit boyu\" düzeldi. +100 ₺, Esnaf +1. Usta seni artık \"tartıcı\" diye çağırıyor."}
+			]
+		},
+		{
+			"id": "y_duman",
+			"title": "Duman Şikâyeti",
+			"bas": "lokanta",
+			"teklif": "Masadaki teyze çatalını bıraktı: \"Zabıta mısın oğlum? Ben de seni arıyordum.\"",
+			"steps": [
+				{"type": "talk", "lines": [
+					{"s": "Nermin teyze", "t": "Oğlum, alt kattaki ocakbaşının dumanı her akşam benim salona giriyor. Perdeler kebap kokuyor. Kocam \"aç değilim\" deyip duruyor, kokuyla doyuyor."},
+					{"s": "Nermin teyze", "t": "Akşam servisi başlayınca git, o zaman yakarlar. Gündüz gidersen \"bizde duman yok\" derler, haklılar da, gündüz yok."}
+				]},
+				{"type": "mekan", "tip": "ocakbasi", "baska": true, "saat": [19.0, 25.5], "saat_msg": "Usta: \"Ocak daha yanmadı abi, duman yok ki.\" (Akşam servisi 19:00'dan sonra gel)", "eylem": "Davlumbazı ve baca filtresini kontrol et", "obj": "Akşam 19:00'dan sonra bir ocakbaşına git: tezgâhta E → davlumbazı kontrol et", "lines": [
+					{"s": "Usta", "t": "Filtre mi? Değiştirdik abi. Ne zaman? Hatırlıyorum, o gün yağmur yağıyordu. Bir de ... bir de başka bir belediye başkanı vardı."},
+					{"s": "Ahmet", "t": "Filtre simsiyah usta. Üstünde 2016 yazıyor.", "c": [
+						{"id": "sure", "t": "7 gün süre ver, faturayla gelsin", "fx": {"amir": 1}, "r": "Usta telefonu çıkarıp hemen sipariş verdi. \"Trendoş'tan geliyor abi, yarın kapıda.\""},
+						{"id": "komsu", "t": "Teyzeyle ustayı kahve içmeye oturt", "fx": {"vicdan": 2, "esnaf": 1}, "r": "Teyze ve usta bir saat konuştu. Çıkışta teyze iki porsiyon Adana paket yaptırdı: \"Kocam için, kokusunu sevdi.\""}
+					]}
+				]},
+				{"type": "reward", "fx": {"para": 90}, "msg": "Nermin teyze ertesi gün belediyeye teşekkür dilekçesi yazdı; dilekçe kebap kokuyordu. +90 ₺"}
+			]
+		}
+	]
+}

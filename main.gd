@@ -17,6 +17,7 @@ var cam := Camera2D.new()
 var patrol = preload("res://world/patrol.gd").new()
 var npcs = preload("res://world/npc_layer.gd").new()
 var missions = preload("res://systems/missions.gd").new()
+var yan_gorev = preload("res://systems/yan_gorev.gd").new()   # v150 G1a: mekândan alınan yan görevler (ENABLED)
 var dialogue = preload("res://ui/dialogue_box.gd").new()
 var phone = preload("res://ui/phone.gd").new()
 var pazar = preload("res://ui/pazar_panel.gd").new()
@@ -109,6 +110,8 @@ func _ready() -> void:
 	settings.setup(self)
 	missions.setup(dialogue, patrol)
 	add_child(missions)
+	yan_gorev.setup(self)
+	add_child(yan_gorev)
 	pazar.inspected.connect(missions.on_pazar_inspected)
 	# Oyun başlık ekranıyla açılır; görevler "Yeni Oyun" seçilince akmaya başlar.
 
@@ -314,6 +317,10 @@ func nav_target() -> Variant:
 			phone.waypoint_name = ""
 		else:
 			return wp
+	if yan_gorev.aktif_mi():
+		var yt = yan_gorev.target_pos()
+		if yt != null:
+			return yt
 	return missions.target_pos()
 
 
@@ -1068,6 +1075,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			_move(delta)
 		missions.update(player.position)
+		yan_gorev.update(player.position)
 	minimap.player_pos = player.position
 	minimap.heading = heading
 	minimap.cam_fwd = w3d.forward_px()
@@ -1235,7 +1243,7 @@ func _update_hud() -> void:
 		"energy": Game.energy,
 		"stats": "Amir %d   ·   Esnaf %d   ·   Vicdan %d" % [Game.amir, Game.esnaf, Game.vicdan],
 		"unread": phone.unread_count(),
-		"objective": missions.objective_text(),
+		"objective": yan_gorev.objective_text() if yan_gorev.aktif_mi() else missions.objective_text(),
 	}
 	if on_scooter:
 		st["stats"] = String(st["stats"]) + "   ·   SCOOTER"

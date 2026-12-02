@@ -455,6 +455,8 @@ func _menu() -> void:
 		opts.append({"t": String(dt.get(tip, "Denetim")) + " (zabıta)", "cb": _denetim.bind(dk)})
 	if opts.is_empty():
 		return
+	if _wd.main.get("yan_gorev") != null:
+		opts = _wd.main.yan_gorev.mekan_secenekleri(self, opts)   # v150 G1a: iş teklifi / görev eylemi
 	if masa != null:
 		opts = masa.sarmala(self, opts)        # v149: otururken yiyecek/içecek masaya gelir
 	m.menu.open("%s — Enerji: %d/100   Cüzdan: %s ₺" % [String(_v.get("n", "")), Game.energy, Game.fmt(Game.money)], opts)

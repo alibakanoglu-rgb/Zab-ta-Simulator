@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v150 — 02.12.2026 (test bekliyor)
+- **Yan görevler mekânlardan geliyor (GTA 4 usulü):** kahvehane, börekçi, ocakbaşı ve lokantada tezgâhta (ya da masada otururken) E menüsünün en üstünde "► İş: ..." çıkar. Seçince ekranın ortasında **YAN GÖREV** bandı belirir, ara sahne konuşması başlar (seçimli cevaplar Amir/Esnaf/Vicdan'ı etkiler).
+- **Dört yan görev:** *Kahvehanede Muhbir* (Hüsnü amcanın ihbarıyla Kapalıçarşı'daki "Rolaks" saatçiye 35 dk içinde yetiş, sonra kahvehaneye dönüp haber ver), *Hijyen Baskını* (fırıncının ihbarı: 30 dk içinde en yakın lokantaya gir, mutfağa habersiz baskın), *Gramaj Operasyonu* (ocakbaşı ustası şikâyetçi: sabah 05:30-10:00 arası bir fırında simit tart), *Duman Şikâyeti* (lokantadaki Nermin teyze: akşam 19:00'dan sonra ocakbaşının davlumbazını denetle).
+- **Hedef işareti ve süre:** yan görev sürerken üstteki hedef satırı ve haritadaki / 3D'deki hedef işareti yan görevi gösterir; süreli adımlarda "[23 dk kaldı]" sayar. Süre dolarsa kırmızı **GÖREV BAŞARISIZ** bandı; aynı işi ertesi gün yeniden isteyebilirsin. Bitince altın sarısı **YAN GÖREV TAMAMLANDI** + ödül (para, Amir/Esnaf).
+- Ana görev zinciri etkilenmez; yan görev bitince hedef satırı ana göreve döner.
+- **Test:** bir kahvehaneye gir, tezgâhta E → "► İş: Kahvehanede Muhbir" → konuşmayı bitir → hedef işaretini takip edip Kapalıçarşı'ya git (35 dk) → kahvehaneye dön, E → "► Hüsnü amcaya haber ver". Süre dolsun diye bekleyip başarısızlık bandını da gör.
+- **Kapatma:** `systems/yan_gorev.gd` → `ENABLED = false` (menüde iş teklifi çıkmaz, hedef satırı ana göreve döner). Riskler: orta-düşük — yan görev sürerken ana görevin hedef satırı gizlenir (ana görev arka planda ilerlemeye devam eder); kayıttan yüklenince süreli adımın sayacı baştan başlar; yan görevler yalnız İstanbul'da, başka şehirdeyken bekler.
+
 ## v149 — 02.12.2026 (test bekliyor)
 - **Masaya oturabiliyorsun:** kahvehane, lokanta, ocakbaşı, börekçi ve çay bahçesinde boş bir sandalyenin yanına gel, ekranda "Boş sandalye — E: otur" çıkar. E ile zabıta sandalyeye oturur (müşterilerle aynı oturma pozu). Otururken E = menü doğrudan masadan; "Çay söyle" dersen çaycı tepsiyle sandalyenin yanına gelir. Yürümeye başlayınca (W/A/S/D) kalkarsın. Otururken yavaşça dinlenirsin (enerji 70'e kadar yarım dakikada +1).
 - **Sipariş masaya gerçekten geliyor:** çaycı sana ya da el kaldıran müşteriye servis edince masaya çay bardağı (tabağı, kaşığıyla) konur; otururken yemek seçersen tabak (lokanta/börekçi), ocakbaşında lavaşlı şiş tabağı + ayran, kahve falında lokumlu fincan, çay bahçesinde semaver gelir. Boş bardaklar masada birikir (koltuk başına en çok 3).
