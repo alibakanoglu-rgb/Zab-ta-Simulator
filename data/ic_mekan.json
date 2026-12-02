@@ -24,6 +24,14 @@
 			"kategori": ["eglence", "esnaf", "kamu"],
 			"saat": [6.0, 24.0],
 			"kapali_gun": []
+		},
+		"eczane": {
+			"ad": "Eczane",
+			"anahtar": ["Eczanesi", "Eczane"],
+			"haric": [],
+			"kategori": ["saglik", "esnaf", "market"],
+			"saat": [8.5, 19.0],
+			"kapali_gun": [6]
 		}
 	}
 }

@@ -69,6 +69,11 @@ var _maas: bool = false
 var _ogle: bool = false
 
 
+# Kapalı saatte yine de açık mı (eczane: nöbetçi). Bu türde hep false.
+static func acik_ozel(_v: Dictionary) -> bool:
+	return false
+
+
 # ---------- kurulum ----------
 static func marka_rengi(ad: String) -> Color:
 	var tablo: Array = [["Esnaf", Color(0.1, 0.48, 0.28)], ["Halkın", Color(0.1, 0.3, 0.65)], ["Boğaziçi", Color(0.0, 0.5, 0.55)],

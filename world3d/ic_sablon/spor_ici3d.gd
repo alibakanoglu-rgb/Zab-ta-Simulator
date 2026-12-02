@@ -44,6 +44,11 @@ var _basti: bool = false
 var _istasyon: String = ""
 
 
+# Kapalı saatte yine de açık mı (eczane: nöbetçi). Bu türde hep false.
+static func acik_ozel(_v: Dictionary) -> bool:
+	return false
+
+
 # ---------- kurulum ----------
 func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 	var siyah: Color = Color(0.12, 0.12, 0.13)

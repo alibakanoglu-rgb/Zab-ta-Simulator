@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v182 — 03.12.2026 (test bekliyor)
+- **Eczaneler ve nöbetçi eczane sistemi (D4).** 11 yeni eczane (Şifa, Laleli, Beyazıt, Vefa, Balat, Kumkapı, Samatya, Karaköy, Kadıköy, Beşiktaş, Taksim; 8'i yarımadada) + eski Hastane ve Cihangir eczaneleri. Her birinin cephesinden sokağa uzanan, gece yanan yeşil **"E"** levhası var.
+- **İçeride:** iki duvar boyunca rengârenk ilaç/kozmetik rafları, çekmeceli ilaç dolabı, tezgâh + reçete ekranı, eczacı ve kalfa, sırada bekleyen müşteriler, ortada "Güneş kremi 2 al 1 öde" standı, tansiyon köşesi (bazen bir amca oturuyor), baskül.
+- **Nöbetçi eczane:** eczaneler 08.30-19.00 açık, Pazar kapalı; ama her gün eczanelerin yaklaşık üçte biri **nöbetçi** ve 24 saat açık (her gün değişir). Kapalı bir eczanenin kapısında E → camdaki listeden **en yakın nöbetçinin adı, uzaklığı ve yönü** ("Vefa Eczanesi, 420 m kuzeybatı"). Tezgâhta da "bugünkü nöbetçiler" sorulabilir.
+- **E ile:** kolonya (eczacı eline döker), mendil, güneş kremi; tansiyon ölçtürme ve baskül (esprili sonuçlar); zabıta denetimi (kaldırıma taşan güneş kremi standı).
+- **Test:** akşam 21.00'de yarımadada bir eczanenin kapısına git (ör. Beyazıt Eczanesi), E ile en yakın nöbetçiyi öğren, oraya yürü ve gece içeri gir.
+- **Riskler:** düşük; nöbet sırası herkes için aynı formülle hesaplanır. Haritada nöbetçi işareti henüz yok (sıradaki iş olarak yazıldı).
+- **Kapatma:** `world3d/ic_sablon/ic_temel3d.gd` → TURLER'deki `"eczane"` satırını sil; tüm yeni türler için `IC_ENABLED = false`.
+
 ## v181 — 03.12.2026 (test bekliyor)
 - **Saate göre renk derecelendirme (grafik turu, D-GRAFİK e).** Görüntünün renk karakteri gün boyu değişiyor: şafakta şeftali ışık + mor gölge, öğlen nötr ve berrak, altın saatte (17.30-19.00) turuncu ışık + mor-mavi gölgeler, gece sodyum lamba turuncusu + lacivert gölgeler (sinematik gece İstanbul'u), yağmurda soğuk ve soluk.
 - Parlaklık değişmiyor, yalnız renk tonu; etki bilerek hafif (ekran görüntüsünü yan yana koyunca fark edilir, oynarken "hava" olarak hissedilir).

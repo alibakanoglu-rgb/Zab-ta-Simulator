@@ -21,6 +21,7 @@ const TURLER: Dictionary = {
 	"banka": preload("res://world3d/ic_sablon/banka_ici3d.gd"),
 	"okul": preload("res://world3d/ic_sablon/okul_ici3d.gd"),         # v179 D2
 	"spor": preload("res://world3d/ic_sablon/spor_ici3d.gd"),         # v180 D3
+	"eczane": preload("res://world3d/ic_sablon/eczane_ici3d.gd"),     # v182 D4
 }
 
 var _ic = null                               # aktif tür modülü (içerideyken)
@@ -95,6 +96,13 @@ func _acik(t: String) -> bool:
 	return (h >= float(a[0]) and h < float(a[1])) or (h + 24.0 >= float(a[0]) and h + 24.0 < float(a[1]))
 
 
+# Mekâna özel açıklık: tür saati ya da modülün acik_ozel(v)'si (eczane: bugün nöbetçiyse 24 saat).
+func _acik_v(t: String, v: Dictionary) -> bool:
+	if _acik(t):
+		return true
+	return _bizim(t) and bool(TURLER[t].acik_ozel(v))
+
+
 func saat_yazi(t: String) -> String:
 	var a: Array = (_ic_tur.get(t, {}) as Dictionary).get("saat", [0.0, 24.0])
 	return "%02d.00-%02d.00" % [int(a[0]) % 24, int(a[1]) % 24]
@@ -109,7 +117,7 @@ func gir(v: Dictionary) -> bool:
 	var pm: Vector2 = _wd.main.player.position / PX
 	if pm.distance_to(Game.venue_pos(v) / PX) > KAPI_MESAFE:
 		return false
-	if not _acik(t):
+	if not _acik_v(t, v):
 		var md = TURLER[t].new()
 		_md_kapali = md
 		if md.kapali(self, v):
@@ -264,7 +272,7 @@ func hud_prompt() -> Dictionary:
 		var t: String = ic_tur_of(v) if not v.is_empty() else ""
 		if t == "":
 			return super.hud_prompt()
-		if not _acik(t):
+		if not _acik_v(t, v):
 			var md = TURLER[t].new()
 			var alt: String = md.kapali_hud(v)
 			return {"prompt": String(v["n"]), "prompt_sub": "Kapalı (%s)%s" % [saat_yazi(t), alt], "prompt_key": "E" if alt != "" else ""}

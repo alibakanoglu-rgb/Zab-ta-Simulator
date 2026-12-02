@@ -68,6 +68,20 @@ SPOR = [
 	("Taksim Fitness Club", "Taksim", "Gece yarısına kadar açık; komşular müzik sesini ezbere biliyor."),
 	("Kumkapı Gym", "Kumkapı-Yenikapı", "Balıkçılar sabah kasaları taşıyıp gelir: \"Ben ısındım hocam.\""),
 ]
+# v182 D4: eczaneler (nöbet sırası gün + id ile; bkz. world3d/ic_sablon/eczane_ici3d.gd)
+ECZANE = [
+	("Şifa Eczanesi", "Eminönü", "Çarşı esnafının eczanesi; kolonya kasayla satılır."),
+	("Laleli Eczanesi", "Aksaray-Laleli", "Turistler güneş kremi, toptancılar ağrı kesici sorar."),
+	("Beyazıt Eczanesi", "Beyazıt", "Öğrenciler vitamin, sahaflar göz damlası alır."),
+	("Vefa Eczanesi", "Süleymaniye-Vefa", "Boza içip midesi ekşiyen turistlerin ilk durağı."),
+	("Balat Eczanesi", "Fener-Balat", "Eczacı mahallenin herkesini tanır, reçeteden önce hal hatır sorar."),
+	("Kumkapı Eczanesi", "Kumkapı-Yenikapı", "Gece nöbetinde en çok \"yol nereye\" sorulur."),
+	("Samatya Eczanesi", "Samatya-Yedikule", "Kedilere su kabı kapının önünde, müşterilere kolonya içeride."),
+	("Karaköy Eczanesi", "Karaköy-Galata", "Galata turuna çıkanlar yara bandı alır; yokuş acımaz."),
+	("Kadıköy Merkez Eczanesi", "Kadıköy Çarşı", "Çarşının ortasında; balıkçı önlüklü müşteriler sıraya girer."),
+	("Beşiktaş Eczanesi", "Beşiktaş", "Maç akşamı sesi kısılan taraftarlar pastil alır."),
+	("Taksim Eczanesi", "Taksim", "Gece nöbetinde kuyruğun yarısı turist, yarısı taksici."),
+]
 
 
 def yukle(bolge_dir):
@@ -127,7 +141,7 @@ def main():
 	yp, yv, yt = yukle("data/yarimada")
 	nid = max(v["id"] for v in iv) + 1
 	ek_i = ek_y = 0
-	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR]
+	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE]
 	for ad, semt, acik, kat, onem in liste:
 		if any(v["n"] == ad for v in iv):
 			continue

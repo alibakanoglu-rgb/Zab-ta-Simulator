@@ -24,7 +24,7 @@ _(boş)_
 **D1b. Banka ince ayar (v178 sonrası, test geri bildirimiyle):** güvenlik görevlisi ve veznedar D5'te kendi modeline geçer; dış ATM cephe hizası (gömülme/boşluk) gözlemle ayarlanır; dışarıda ATM kuyruğu (gündüz 1-2 kişi) ve kapalı saatte inik kepenk görseli eklenebilir.
 **D2b. Okul dışı (v179 sonrası):** okul çıkışında (15.30-16.30) kapı önünde servis minibüsü kuyruğu + seyyar satıcı modelleri (çiğköfteci, pamuk şekerci) sokakta görünsün; teneffüste bahçe (şimdilik okul içi tek oda). Servis şoförü + hostes D5 modelleriyle.
 **K7a. Metro girişi + bilet holü (görsel geldi: `art/referans/metro/`, gözlem defterde §4):** cam saçak + "M" totemi + yürüyen merdiven girişi ölçülere göre; içeride bilet holü (turnike ×6, kart makinesi, çini pano, yön tabelaları). Peron ve tren içi için görsel bekleniyor (K7b).
-**D4. Eczane + nöbetçi eczane sistemi:** gece kapalı eczanede en yakın nöbetçi eczane yazısı, haritada işaret; iç mekân.
+**D4b. Nöbetçi eczane haritada (v182 sonrası):** telefon haritasında / M haritasında bugünün nöbetçi eczaneleri yeşil işaretle (eczane_ici3d.nobetci(v)); kapalı kapıdaki "en yakın nöbetçi" bilgisi navigasyon hedefi olarak da ayarlansın.
 **D5. İnsan tipleri paketi 1 (hizmet):** banka memuru, güvenlik, öğretmen, kantinci, servis şoförü + hostes, eczacı, antrenör, muhtar, emlakçı → `data/karakterler.json` tarifleri + replikler; ilgili iç mekânlara yerleşir.
 **D6. İnsan tipleri paketi 2 (sokak):** hamal, kurye motorcu, çöpçü, kapıcı, midyeci, kestaneci, bozacı (gece sesiyle), ayakkabı boyacısı, sokak müzisyeni, rehber + turist grubu → yaya havuzuna saat/semt ağırlığıyla.
 **D7. Kediler paketi:** kedi evleri, mama kapları, kaputta uyuyan kedi, kedi besleyen teyze rutini, oyuncu kediyi sever (+itibar).
@@ -94,6 +94,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v182: D4 eczane içi + nöbetçi eczane sistemi (`world3d/ic_sablon/eczane_ici3d.gd`), 11 yeni eczane, sokakta yeşil E levhası.
 - v181: D-GRAFİK (e) saate göre renk derecelendirme (`world3d/renk_derece3d.gd`, post.gdshader split toning).
 - v180: D3 spor salonu (`world3d/ic_sablon/spor_ici3d.gd`, ritim mini oyunu), 9 yeni salon, kaldırım A-tabelası.
 - v179: D2 okul içi (`world3d/ic_sablon/okul_ici3d.gd`: koridor, kantin, sınıf, zil saatleri), 8 yeni okul.

@@ -54,7 +54,7 @@ Her satır: dış görünüş · iç düzen · insanlar · zabıta/oyuncu etkile
 - Etkileşim: oyuncu enerji/itibar için antrenman (mini oyun: tuşa ritimle bas), işgal denetimi (kaldırıma taşmış tabela), yüksek ses şikâyeti (gece).
 - Mizah: "Bugün bacak günü" diyen ama hiç bacak çalışmayan; koşu bandında telefonla konuşan.
 
-**D4 Eczane** (nöbetçi eczane sistemi): dış yeşil "E" levhası (gece yanar), "Nöbetçi Eczaneler" listesi camda; iç raflar, tezgâh, kan basıncı
+**D4 Eczane** (nöbetçi eczane sistemi; ✔ v182 `eczane_ici3d.gd`, harita işareti D4b): dış yeşil "E" levhası (gece yanar), "Nöbetçi Eczaneler" listesi camda; iç raflar, tezgâh, kan basıncı
 ölçme köşesi, terazi. Eczacı + kalfa. Gece kapalıysa camda en yakın nöbetçi eczane yazar (haritada işaretlenir!).
 **D5 Muhtarlık:** tek oda, muhtar masası, mühür, duvarda mahalle haritası, ilan panosu (kayıp kedi, satılık kanepe), çay. Muhtar = dedikodu ve ihbar kaynağı.
 **D6 Kuaför / Berber:** (İ4 bekliyor — berber görseli gelince).

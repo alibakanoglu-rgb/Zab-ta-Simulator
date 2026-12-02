@@ -63,6 +63,11 @@ static func durum_of(h: float) -> String:
 	return "teneffus"
 
 
+# Kapalı saatte yine de açık mı (eczane: nöbetçi). Bu türde hep false.
+static func acik_ozel(_v: Dictionary) -> bool:
+	return false
+
+
 # ---------- kurulum ----------
 func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 	var ad: String = String(t._v.get("n", "OKUL"))
