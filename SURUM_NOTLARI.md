@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v130 — 02.12.2026 (test bekliyor)
+- **Pazar canlandı:** pazara yaklaşınca tezgâh arkasındaki önlüklü esnaf ve tezgâhı süzen teyzeler/amcalar iskeletli modelle; esnaf malı öne uzatıp ara ara el sallıyor, koridorda gezenler ağır ağır yürüyor.
+- **Simit arabası satıcısı:** kırmızı kasketli, beyaz önlüklü yeni model; arabayı iki eliyle tutup itiyor, durunca simit gösterip el sallıyor.
+- Modeller yakında (≈30 m) devreye girer, uzakta eski hafif gövde kalır; pazardan uzaklaşınca modeller havuza döner.
+- **Kapatma:** `world3d/yaya_model3d.gd` → `const ENABLED: bool = true` → `false` (yaya, pazar ve simitçi modelleri birlikte kapanır). Riskler: düşük-orta — itme pozunda eller sapa tam değmeyebilir; pazar dar koridorda model ile tezgâh iç içe görünürse ekran görüntüsü at.
+
 ## v129 — 02.12.2026 (test bekliyor)
 - **Sokaktaki yayalar artık gerçek karakter:** yanına ~30 m yaklaştığın en fazla 40 yaya kutu gövde yerine iskeletli modelle çizilir; yürürken adım atıp kol sallıyor, dururken nefes alıp etrafa bakıyor. Uzaktakiler eskisi gibi hafif gövde (FPS korunur).
 - **23 yeni yaya modeli, 8 tip × 2-3 renk:** kasketli bıyıklı hödük, ters kepli afacan, başörtülü poşetli teyze, bastonlu yelekli amca, sırt çantalı/telefonlu gençler (uzun saçlı kızlar dahil), hasır şapkalı güneş gözlüklü turist, kapüşonlu kulaklıklı asosyal, önlüklü esnaf; simitçi yayalar başında tablayla.

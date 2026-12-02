@@ -4,7 +4,8 @@ extends RefCounted
 # Kemik eksenleri (fabrika kuralı): X'te + dönüş uzvu öne (−Z) salar; Z'de + dönüş sağ kolu (+X) dışa açar.
 # Kipler: "dur" (nefes, baş çevirme), "yuru" (adım, kol salınımı), "sat" (eli öne uzatıp mal gösterir, ara ara
 # el sallar), "kasa" (iki kol önde kasa tutar), "otur" (yere oturmuş, bacaklar önde, kupayı uzatır), "cay" (çay içer).
-# Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci). Uzakta eski MultiMesh gövde kalır.
+# "it" (v130: simit arabası iter). Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci),
+# world3d/yaya_model3d.gd (yayalar, pazar, simitçi arabası). Uzakta eski MultiMesh gövde kalır.
 # KAPATMA: ENABLED = false → hiçbir model yüklenmez, sokak hayatı eskisi gibi kutu gövdeyle çizilir.
 
 const ENABLED: bool = true
@@ -150,6 +151,21 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			ua_r = Vector2(0.1 + 2.3 * el, 0.07 + 0.35 * el)
 			fa_r = 0.1 + 0.6 * el * (0.5 + 0.5 * sin(t * 9.0))
 			spine = 0.04
+		"it":
+			# v130: araba iter — bacaklar yürür, iki kol önde sapı tutar, gövde hafif öne
+			var ph2: float = t * 5.0 + sd
+			var s2: float = sin(ph2)
+			th_l = s2 * 0.38
+			th_r = -s2 * 0.38
+			sh_l = -maxf(0.0, cos(ph2)) * 0.6
+			sh_r = -maxf(0.0, -cos(ph2)) * 0.6
+			ua_l = Vector2(1.0, -0.04)
+			ua_r = Vector2(1.0, 0.04)
+			fa_l = 0.35
+			fa_r = 0.35
+			spine = 0.12
+			hips_off.y = absf(cos(ph2)) * 0.02 - 0.02
+			bak *= 0.2
 		"kasa":
 			ua_l = Vector2(0.4, 0.08)
 			ua_r = Vector2(0.4, -0.08)

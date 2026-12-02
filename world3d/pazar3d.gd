@@ -31,6 +31,7 @@ var _layouts: Dictionary = {}                        # venue indeksi → {"stall
 var _cur: int = -1
 var _t: float = 0.0
 var _clock: float = 0.0
+var _ym = null                                       # v130 F1b-2: yakındaki pazarcı/müşteri iskeletli modelle (yaya_model3d)
 
 
 func setup(world) -> void:
@@ -47,6 +48,8 @@ func setup(world) -> void:
 		var sm: ShaderMaterial = ShaderMaterial.new()
 		sm.shader = preload("res://world3d/people.gdshader")
 		_ppl[v] = _mm(PT.build(int(v)), sm)
+	_ym = preload("res://world3d/yaya_model3d.gd").new()
+	add_child(_ym)
 
 
 func _mm(mesh: Mesh, mat: Material) -> MultiMeshInstance3D:
@@ -79,6 +82,8 @@ func _show(on: bool) -> void:
 	_crate_mm.visible = on
 	for v in _ppl:
 		(_ppl[v] as MultiMeshInstance3D).visible = on
+	if not on and _ym != null:
+		_ym.hepsini_birak()
 
 
 func _find_pazars() -> void:
@@ -222,6 +227,9 @@ func _update_people() -> void:
 	for v in _ppl:
 		slots[v] = 0
 	var ppl: Array = lay["people"]
+	var me: Vector3 = w.p3(w.main.player.position, 0.0)
+	if _ym != null:
+		_ym.basla(get_process_delta_time())
 	for i in ppl.size():
 		var p: Array = ppl[i]
 		var pv: int = int(p[0])
@@ -251,13 +259,22 @@ func _update_people() -> void:
 		var sc: float = PT.scale_of(pv)
 		if sc != 1.0:
 			b = b.scaled(Vector3(sc, sc, sc))
-		mm.set_instance_transform(slot, Transform3D(b, _lift(pos)))
+		var wp: Vector3 = _lift(pos)
+		if _ym != null:
+			# v130: yakındaysa model; esnaf durunca mal gösterip el sallar, gezen 0.5 m/s civarı yürür
+			var hv: Vector2 = Vector2(4.0, 0.0) if walking else Vector2.ZERO
+			if _ym.ciz(i, pv, wp, yaw, hv, wp.distance_to(me), "yuru", "sat" if kind == 0 else "dur"):
+				mm.set_instance_transform(slot, Transform3D(Basis.from_scale(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -50.0, 0.0)))
+				continue
+		mm.set_instance_transform(slot, Transform3D(b, wp))
 		var a: float = float(sd % 100) / 200.0 + (0.5 if walking else 0.0)
 		var th: int = (sd / 60) % 20
 		if (pv == 2 or pv == 3) and sd % 5 != 0:
 			th = 12 + th % 4                                 # teyze/amca: gri saç
 		mm.set_instance_custom_data(slot, Color(float(sd % 10) / 255.0, float((sd / 10) % 6) / 255.0,
 			float(th) / 255.0, a))
+	if _ym != null:
+		_ym.bitir()
 
 
 # v56: tezgâh, kasa ve pazarcı yokuşta zemine otursun.

@@ -1,6 +1,7 @@
 extends Node3D
 # v129 F1b: Yakındaki yayalar iskeletli karakter modeliyle çizilir (karakter fabrikası, data/karakterler.json "yayalar").
 # world3d._update_npcs her kare: basla() → yaya başına ciz(...) (true dönerse MultiMesh örneği gizlenir) → bitir().
+# v130: aynı sınıf pazar kalabalığı (world3d/pazar3d.gd) ve simit arabası satıcısı (world/simit_arabasi.gd) için de örneklenir.
 # Uzakta eski MultiMesh kutu gövde kalır. Modeller tarif başına havuzda tutulur; yeniden örneklenmez, gizlenip
 # başka yayaya verilir. Yürüme adımı yayanın hızına göre (kişi başına biriken faz) ilerler.
 # KAPATMA: ENABLED = false → hiçbir yaya modeli yüklenmez, yayalar eskisi gibi MultiMesh ile çizilir.
@@ -23,6 +24,7 @@ const TARIFLER: Array = [
 	["yaya_asosyal_1", "yaya_asosyal_2", "yaya_asosyal_3"],
 	["yaya_esnaf_1", "yaya_esnaf_2", "yaya_esnaf_3"],
 	["simitci"],
+	["simitci_araba"],                  # 9: simit arabası iten satıcı (world/simit_arabasi.gd)
 ]
 
 var _atanan: Dictionary = {}        # yaya sırası → {"ad", "d" (karakter3d durumu), "k" (son kare), "t" (adım fazı), "sd"}
@@ -38,7 +40,8 @@ func basla(delta: float) -> void:
 
 
 # Yaya i modelle çizildiyse true. vt: people_types varyantı, w: dünya konumu (m), yaw: bakış, v: hız (px/sn).
-func ciz(i: int, vt: int, w: Vector3, yaw: float, v: Vector2, dist: float) -> bool:
+# yuru_kip / dur_kip: karakter3d kipleri (pazar esnafı "sat", simitçi "it").
+func ciz(i: int, vt: int, w: Vector3, yaw: float, v: Vector2, dist: float, yuru_kip: String = "yuru", dur_kip: String = "dur") -> bool:
 	if not ENABLED or not KR.ENABLED:
 		return false
 	if vt < 0 or vt >= TARIFLER.size():
@@ -71,7 +74,7 @@ func ciz(i: int, vt: int, w: Vector3, yaw: float, v: Vector2, dist: float) -> bo
 		a["t"] = float(a["t"]) + _dt * clampf(hiz / YURU_HIZ, 0.6, 1.4)
 	else:
 		a["t"] = float(a["t"]) + _dt
-	KR.poz(d2, "yuru" if yuruyor else "dur", float(a["t"]), float(a["sd"]))
+	KR.poz(d2, yuru_kip if yuruyor else dur_kip, float(a["t"]), float(a["sd"]))
 	return true
 
 
@@ -85,6 +88,12 @@ func bitir() -> void:
 			sil.append(i)
 	for i in sil:
 		_birak(int(i))
+
+
+# Hepsini havuza geri ver (pazar kapanınca vb.).
+func hepsini_birak() -> void:
+	basla(0.0)
+	bitir()
 
 
 func _al(ad: String) -> Dictionary:

@@ -33,6 +33,7 @@ var _mat: StandardMaterial3D
 var _glass_mat: StandardMaterial3D
 var _seek_t: float = 0.0
 var _near_i: int = -1
+var _ym = null                              # v130 F1b-2: yakındaki satıcı iskeletli modelle (world3d/yaya_model3d.gd)
 
 
 func setup(m) -> void:
@@ -158,6 +159,8 @@ func _process(delta: float) -> void:
 	if not day:
 		return
 	var pp: Vector2 = main.player.position
+	if _ym != null:
+		_ym.basla(delta)
 	_seek_t -= delta
 	_near_i = -1
 	var best: float = NEAR_E
@@ -209,6 +212,8 @@ func _process(delta: float) -> void:
 			best = d
 			_near_i = i
 		_place_3d(i, walking)
+	if _ym != null:
+		_ym.bitir()
 
 
 func _place_3d(i: int, walking: bool) -> void:
@@ -226,6 +231,12 @@ func _place_3d(i: int, walking: bool) -> void:
 	root.rotation = Vector3(0.0, yaw, 0.0)
 	var b: Basis = Basis(Vector3.UP, yaw)
 	var vp: Vector3 = Vector3(x, y, z) + b * Vector3(0.0, 0.0, 1.05)
+	if _ym != null:
+		# v130: yakında önlüklü satıcı modeli arabayı iter, dururken mal gösterip el sallar
+		var pv: Vector3 = main.w3d.p3(main.player.position, 0.0)
+		if _ym.ciz(i, 9, vp - Vector3(0.0, 0.15, 0.0), yaw, Vector2(SPEED, 0.0) if walking else Vector2.ZERO, vp.distance_to(pv), "it", "sat"):
+			_mm.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3(0.001, 0.001, 0.001)), Vector3(0.0, -50.0, 0.0)))
+			return
 	_mm.set_instance_transform(i, Transform3D(b, vp))
 	var a: float = float(i * 37 % 100) / 200.0 + (0.5 if walking else 0.0)
 	_mm.set_instance_custom_data(i, Color(3.0 / 255.0, float(i % 6) / 255.0, float((i * 7) % 16) / 255.0, a))
@@ -455,6 +466,8 @@ func _build_3d() -> void:
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mmi.visibility_range_end = 220.0
 	_root.add_child(mmi)
+	_ym = preload("res://world3d/yaya_model3d.gd").new()
+	_root.add_child(_ym)
 	carts = []
 	for i in N:
 		var r: Node3D = Node3D.new()
