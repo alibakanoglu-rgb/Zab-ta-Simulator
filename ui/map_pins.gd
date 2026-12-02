@@ -9,6 +9,7 @@ var target = null       # dünya koordinatı (Vector2) ya da null
 var map_rect := Rect2()
 const SCOOTER_PINS: bool = true   # v111 Ö1b: çevredeki kiralık scooter'lar + "senin" scooter'ın (false: çizilmez)
 const SC_COLS: Array = [Color(0.15, 0.68, 0.38), Color(0.96, 0.5, 0.1)]
+const PAZAR_ITIBAR: bool = true   # v137 F3d: pazar pininin çevresinde itibar halkası + "güler yüzlü/temkinli/düşmanca" (false: eskisi gibi)
 var scooters: Array = []          # main doldurur (world/scooter_agi.gd parked)
 # v120 Ö6 katmanlar (ui/harita_modu.gd yazar; kapalıyken hepsi açık kalır)
 var show_venues: bool = true
@@ -20,6 +21,30 @@ var show_task: bool = true
 func _to_screen_px(p: Vector2) -> Vector2:
 	# harita pikseli (1408x768) -> ekran
 	return map_rect.position + p / Game.map_size * map_rect.size
+
+
+# v137 F3d: pazar (c == "market") itibarı → "iyi" / "orta" / "kotu" (pazar_tepki3d.ton ile aynı eşikler); pazar değilse "".
+static func _pazar_ton(v: Dictionary) -> String:
+	if String(v.get("c", "")) != "market":
+		return ""
+	var d = Game.flags.get("pazar_itibar", {})
+	var it: int = 0
+	if d is Dictionary:
+		it = int((d as Dictionary).get(str(int(v.get("id", 0))), 0))
+	if it >= 3:
+		return "iyi"
+	if it <= -3:
+		return "kotu"
+	return "orta"
+
+
+static func _ton_renk(t: String) -> Color:
+	match t:
+		"iyi":
+			return Color(0.2, 0.8, 0.35)
+		"kotu":
+			return Color(0.9, 0.18, 0.15)
+	return Color(0.6, 0.6, 0.62)
 
 
 func _draw() -> void:
@@ -43,10 +68,18 @@ func _draw() -> void:
 			continue
 		var p = map_rect.position + Vector2(float(v["x"]) / 100.0 * map_rect.size.x, float(v["y"]) / 100.0 * map_rect.size.y)
 		var rad = 9.0 if tier == 1 else (6.0 if tier == 2 else 4.0)
+		var pz_ton: String = _pazar_ton(v) if PAZAR_ITIBAR else ""
+		if pz_ton != "":
+			draw_circle(p, rad + 5.5, Color(0, 0, 0, 0.7))
+			draw_circle(p, rad + 4.0, _ton_renk(pz_ton))
 		draw_circle(p, rad + 2.0, Color.WHITE)
 		draw_circle(p, rad, Cats.color_of(String(v["c"])))
 		if tier == 1:
 			draw_string(font, p + Vector2(rad + 5.0, 5.0), String(v["n"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
+		if pz_ton != "" and pz_ton != "orta":
+			var ys: String = "Pazar: " + ("güler yüzlü" if pz_ton == "iyi" else "düşmanca")
+			draw_string_outline(font, p + Vector2(rad + 6.0, 20.0), ys, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0, 0, 0, 0.85))
+			draw_string(font, p + Vector2(rad + 6.0, 20.0), ys, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, _ton_renk(pz_ton).lightened(0.25))
 	if SCOOTER_PINS:
 		for c in scooters:
 			if bool(c["gone"]) or int(c["st"]) != 0:

@@ -2,6 +2,11 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v137 — 02.12.2026 (test bekliyor)
+- **Haritada pazarların havası:** M haritasında (ve harita modunda) her pazar pininin çevresinde bir halka: yeşil = güler yüzlü, gri = temkinli, kırmızı = düşmanca.
+- Güler yüzlü ve düşmanca pazarların altında küçük "Pazar: güler yüzlü / düşmanca" yazısı; hangi pazara ihbar almaya, hangisine dikkatli gitmen gerektiğini haritadan görürsün.
+- **Kapatma:** `ui/map_pins.gd` → `PAZAR_ITIBAR = false`. Riskler: çok düşük — yalnız çizim.
+
 ## v136 — 02.12.2026 (test bekliyor)
 - **Vapurun çaycısı artık gerçek:** beyaz gömlekli, siyah yelekli, bıyıklı çaycı koridorda ağır ağır yürüyor; sağ elinde tepsi, tepside dört ince belli bardak, sol kolu adımla sallanıyor.
 - **Çay ocağındaki ocakçı** da aynı modelle tezgâhın arkasında durup arada bir kendi çayından yudumluyor.
