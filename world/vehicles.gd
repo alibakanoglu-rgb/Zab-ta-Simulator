@@ -5,6 +5,7 @@ extends Node2D
 
 signal honk(pos: Vector2, text: String)
 
+const TEK_YON_ENABLED: bool = true   # v172: routes.json "tek": true → araçlar tek yönde (kapatınca eski iki yönlü akış)
 const CULL := 1700.0
 var tex: Texture2D = preload("res://art/vehicles.png")
 var focus: Node2D
@@ -60,7 +61,7 @@ func rebuild() -> void:
 		for i in range(1, pts.size()):
 			cum.append(cum[i - 1] + pts[i - 1].distance_to(pts[i]))
 		paths.append({"pts": pts, "cum": cum, "len": cum[cum.size() - 1], "kind": k, "id": id, "araba": bool(r.get("araba", false)),
-			"halic": bool(r.get("halic", false))})   # v92: Haliç tipi küçük vapur (world3d/halic_vapur3d.gd)
+			"halic": bool(r.get("halic", false)), "tek": TEK_YON_ENABLED and bool(r.get("tek", false))})   # v172: tek yönlü yol   # v92: Haliç tipi küçük vapur (world3d/halic_vapur3d.gd)
 		if k == "metrobus":
 			# v80 U4b: aynı eksende bariyerin dışında iki şeritli araç trafiği (ayrı yollar: kuyruklar karışmasın)
 			for li in MB_CAR_LANES.size():
@@ -101,7 +102,8 @@ func rebuild() -> void:
 
 func _add(path_i: int, src: Rect2, speed: float, lane: float) -> void:
 	var p: Dictionary = paths[path_i]
-	vehicles.append({"path": path_i, "s": _rng.randf() * float(p["len"]), "dir": 1.0 if _rng.randf() < 0.5 else -1.0,
+	var yon: float = 1.0 if bool(p.get("tek", false)) or _rng.randf() < 0.5 else -1.0   # v172: tek yönde hep ileri
+	vehicles.append({"path": path_i, "s": _rng.randf() * float(p["len"]), "dir": yon,
 		"speed": speed, "src": src, "lane": lane, "wait": 0.0, "honk_cd": 0.0})
 
 
@@ -206,7 +208,9 @@ func _process(delta: float) -> void:
 		v["stopped"] = blocked
 		if not blocked:
 			var s = float(v["s"]) + float(v["dir"]) * float(v["speed"]) * delta
-			if s > float(p["len"]) or s < 0.0:
+			if (s > float(p["len"]) or s < 0.0) and bool(p.get("tek", false)):
+				s = 0.0                            # v172: tek yönlü yolun sonunda başa geçer (geri dönüp ters akmaz)
+			elif s > float(p["len"]) or s < 0.0:
 				v["dir"] = -float(v["dir"])
 				s = clampf(s, 0.0, float(p["len"]))
 			v["s"] = s

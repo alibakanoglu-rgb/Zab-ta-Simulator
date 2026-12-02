@@ -1,0 +1,30 @@
+{
+ "_not": "Tarihi Yarımada (gerçek ölçek) hatları; durak = mekân id (İstanbul id + 5000).",
+ "lines": [
+  {
+   "n": "T1 Tramvay",
+   "dk": 3,
+   "ucret": 27,
+   "stops": [
+    5178,
+    5125,
+    5021,
+    5024,
+    5036,
+    5045,
+    5062,
+    5061,
+    5095
+   ]
+  }
+ ],
+ "anlar": [
+  "Tramvayda biri hoparlörden türkü açtı. Kimse bir şey demedi. İstanbul.",
+  "Kapıya yaslanan amca \"Arkaya doğru ilerleyelim!\" dedi ama kendisi ilerlemedi.",
+  "Vapurda simit attın, martı havada kaptı. Alkış aldın.",
+  "Yanındaki öğrenci telefondan Cıvıl'da senin hakkında bir gönderi okuyordu. Fark ettirmedin.",
+  "Turnikede kart okumadı, üç kere bastın. Arkadaki teyze iç çekti.",
+  "Biri bir koltuğa çanta, bir koltuğa poşet koymuş. Ayakta gittin.",
+  "Kemancı abi \"Üsküdar'a gider iken\"i 4. kez çaldı. Bahşiş verdin (zihinsel olarak)."
+ ]
+}

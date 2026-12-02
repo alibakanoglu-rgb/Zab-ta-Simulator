@@ -21,6 +21,40 @@
   "hub_ad": "Bodrum Otogarı",
   "gelis": "Bodrum Otogarı. Uykusuz yüzler, boyoz kokusu, 24 derece."
  },
+ "antalya": {
+  "ad": "Antalya",
+  "dir": "res://data/antalya",
+  "map_size": [
+   720,
+   420
+  ],
+  "hub": 2015,
+  "hub_ad": "Antalya Otogarı",
+  "gelis": "Antalya. Kapı açıldı, sıcak hava yüzüne çarptı. 'Hoş geldin' dedi sıcak."
+ },
+ "adana": {
+  "ad": "Adana",
+  "dir": "res://data/adana",
+  "map_size": [
+   640,
+   420
+  ],
+  "hub": 3013,
+  "hub_ad": "Adana Otogarı",
+  "gelis": "Adana. Otogarda biri şalgam uzattı, almadın, ısrar etti, aldın."
+ },
+ "yarimada": {
+  "ad": "Tarihi Yarımada (gerçek ölçek, deneme)",
+  "dir": "res://data/yarimada",
+  "map_size": [
+   1092,
+   758
+  ],
+  "hub": 5023,
+  "hub_ad": "Sirkeci Garı",
+  "acik": true,
+  "gelis": "Gerçek ölçekli Tarihi Yarımada denemesi: sokaklar, kıyı, parklar ve camiler gerçek haritadan. Harita verisi © OpenStreetMap katkıcıları (ODbL)."
+ },
  "_baglantilar": {
   "istanbul>bodrum": {
    "arac": "Gece otobüsü",
@@ -93,28 +127,18 @@
    "ucret": 1300,
    "sure": 900,
    "an": "Yol uzun, şalgam yanında. Yetti mi? Yetmedi."
+  },
+  "istanbul>yarimada": {
+   "arac": "Deneme geçişi (Marmaray)",
+   "ucret": 0,
+   "sure": 10,
+   "an": "Gerçek ölçekli yarımadaya geçtin. Sokaklar artık haritadaki gibi."
+  },
+  "yarimada>istanbul": {
+   "arac": "Deneme geçişi (Marmaray)",
+   "ucret": 0,
+   "sure": 10,
+   "an": "Eski haritaya döndün."
   }
- },
- "antalya": {
-  "ad": "Antalya",
-  "dir": "res://data/antalya",
-  "map_size": [
-   720,
-   420
-  ],
-  "hub": 2015,
-  "hub_ad": "Antalya Otogarı",
-  "gelis": "Antalya. Kapı açıldı, sıcak hava yüzüne çarptı. 'Hoş geldin' dedi sıcak."
- },
- "adana": {
-  "ad": "Adana",
-  "dir": "res://data/adana",
-  "map_size": [
-   640,
-   420
-  ],
-  "hub": 3013,
-  "hub_ad": "Adana Otogarı",
-  "gelis": "Adana. Otogarda biri şalgam uzattı, almadın, ısrar etti, aldın."
  }
 }

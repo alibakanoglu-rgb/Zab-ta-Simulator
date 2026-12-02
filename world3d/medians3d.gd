@@ -195,7 +195,7 @@ func _rebuild() -> void:
 	var sts: Dictionary = {}
 	for pi in paths.size():
 		var p: Dictionary = paths[pi]
-		if String(p["kind"]) != "yol" or bool(p.get("mb", false)):
+		if String(p["kind"]) != "yol" or bool(p.get("mb", false)) or bool(p.get("tek", false)):   # v172: tek yönlü yolda refüj yok
 			continue                                            # v80: D-100 koridorunun ortası metrobüs yolu (world/metrobus.gd)
 		_path(sts, grid, pi, p)
 	if SOLID:

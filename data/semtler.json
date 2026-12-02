@@ -1831,5 +1831,382 @@
     110
    ]
   }
+ },
+ "yarimada": {
+  "eminonu": {
+   "mix": [
+    [
+     "tas",
+     0.4
+    ],
+    [
+     "apartman",
+     0.85
+    ],
+    [
+     "eski",
+     0.95
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    3
+   ],
+   "plaza": 0.0,
+   "palet": "krem",
+   "tabela": 1.6,
+   "carsi": 0.9,
+   "not": "Han ve iş hanı dokusu, yoğun tabela, toptancı",
+   "ad": "Eminönü",
+   "rect": [
+    615,
+    295,
+    797,
+    397
+   ]
+  },
+  "sirkeci": {
+   "mix": [
+    [
+     "tas",
+     0.5
+    ],
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "eski",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    3
+   ],
+   "plaza": 0.0,
+   "palet": "krem",
+   "tabela": 1.4,
+   "carsi": 0.6,
+   "not": "Otel ve han cepheleri",
+   "ad": "Sirkeci",
+   "rect": [
+    783,
+    323,
+    979,
+    462
+   ]
+  },
+  "sultanahmet": {
+   "mix": [
+    [
+     "eski",
+     0.6
+    ],
+    [
+     "tas",
+     0.8
+    ],
+    [
+     "apartman",
+     1.0
+    ]
+   ],
+   "kat": [
+    2,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "sicak",
+   "tabela": 1.0,
+   "not": "Ahşap konak otelleri, alçak siluet (camiler öne çıksın)",
+   "ad": "Sultanahmet",
+   "rect": [
+    727,
+    453,
+    1007,
+    684
+   ]
+  },
+  "beyazit": {
+   "mix": [
+    [
+     "tas",
+     0.35
+    ],
+    [
+     "apartman",
+     0.85
+    ],
+    [
+     "eski",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    3
+   ],
+   "plaza": 0.0,
+   "palet": "krem",
+   "tabela": 1.5,
+   "not": "Kapalıçarşı çevresi hanlar",
+   "ad": "Beyazıt",
+   "rect": [
+    517,
+    397,
+    755,
+    554
+   ]
+  },
+  "suleymaniye": {
+   "mix": [
+    [
+     "eski",
+     0.65
+    ],
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    2,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "sicak",
+   "tabela": 0.6,
+   "not": "Ahşap evler, yokuş, sakin",
+   "ad": "Süleymaniye-Vefa",
+   "rect": [
+    419,
+    240,
+    671,
+    397
+   ]
+  },
+  "aksaray": {
+   "mix": [
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "tas",
+     0.95
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    5,
+    3
+   ],
+   "plaza": 0.06,
+   "palet": "beton",
+   "tabela": 1.7,
+   "carsi": 0.6,
+   "not": "Otel ve tekstil apartmanları, yüksek ve sık tabela",
+   "ad": "Aksaray-Laleli",
+   "rect": [
+    279,
+    369,
+    531,
+    610
+   ]
+  },
+  "kumkapi": {
+   "mix": [
+    [
+     "apartman",
+     0.75
+    ],
+    [
+     "eski",
+     0.9
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "sicak",
+   "tabela": 1.2,
+   "not": "Meyhane sokakları, eski Rum evleri",
+   "ad": "Kumkapı-Yenikapı",
+   "rect": [
+    377,
+    536,
+    755,
+    702
+   ]
+  },
+  "balat": {
+   "mix": [
+    [
+     "eski",
+     0.72
+    ],
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    2,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "balat",
+   "tabela": 0.8,
+   "not": "Renkli cumbalı evler, dar sokak",
+   "ad": "Fener-Balat",
+   "rect": [
+    237,
+    0,
+    531,
+    258
+   ]
+  },
+  "capa": {
+   "mix": [
+    [
+     "apartman",
+     0.9
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    4,
+    3
+   ],
+   "plaza": 0.03,
+   "palet": "beton",
+   "tabela": 1.0,
+   "not": "Ara sokak apartmanları, hastane çevresi",
+   "ad": "Çapa-Şehremini",
+   "rect": [
+    0,
+    240,
+    307,
+    517
+   ]
+  },
+  "samatya": {
+   "mix": [
+    [
+     "apartman",
+     0.7
+    ],
+    [
+     "eski",
+     0.9
+    ],
+    [
+     "kacak",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "pastel",
+   "tabela": 0.9,
+   "not": "Sahil mahallesi, eski ev + apartman",
+   "ad": "Samatya-Yedikule",
+   "rect": [
+    0,
+    517,
+    377,
+    758
+   ]
+  },
+  "edirnekapi": {
+   "mix": [
+    [
+     "apartman",
+     0.6
+    ],
+    [
+     "kacak",
+     0.85
+    ],
+    [
+     "eski",
+     1.0
+    ]
+   ],
+   "kat": [
+    3,
+    2
+   ],
+   "plaza": 0.0,
+   "palet": "beton",
+   "tabela": 0.8,
+   "not": "Surlar dibi, kenar dokusu",
+   "ad": "Edirnekapı-Karagümrük",
+   "rect": [
+    0,
+    0,
+    237,
+    240
+   ]
+  },
+  "karakoy": {
+   "mix": [
+    [
+     "tas",
+     0.72
+    ],
+    [
+     "apartman",
+     0.95
+    ],
+    [
+     "plaza",
+     1.0
+    ]
+   ],
+   "kat": [
+    4,
+    2
+   ],
+   "plaza": 0.04,
+   "palet": "krem",
+   "tabela": 1.3,
+   "not": "Banka hanları, taş bina, kafe",
+   "ad": "Karaköy-Galata",
+   "rect": [
+    671,
+    0,
+    1091,
+    295
+   ]
+  }
  }
 }

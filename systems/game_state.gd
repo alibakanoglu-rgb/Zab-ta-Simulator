@@ -306,7 +306,7 @@ func travel_options() -> Array:
 	var out: Array = []
 	var links: Dictionary = regions.get("_baglantilar", {})
 	for r in regions:
-		if String(r).begins_with("_") or r == region or not flags.has("bolge_" + String(r)):
+		if String(r).begins_with("_") or r == region or not (flags.has("bolge_" + String(r)) or bool(regions[r].get("acik", false))):
 			continue
 		var link: Dictionary = links.get("%s>%s" % [region, r], {"arac": "Otobüs", "ucret": 1000, "sure": 600, "an": ""})
 		out.append({"bolge": String(r), "ad": String(regions[r]["ad"]), "link": link})

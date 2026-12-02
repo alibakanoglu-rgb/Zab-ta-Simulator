@@ -2,6 +2,17 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v172 — 02.12.2026 (test bekliyor)
+- **Gerçek ölçekli Tarihi Yarımada (deneme bölgesi):** Sirkeci Garı'nda şehirler arası menüsünde (E) yeni seçenek: **"Tarihi Yarımada (gerçek ölçek, deneme)"** — ücretsiz, 10 dakika. Harita OpenStreetMap'ten: gerçek kıyı çizgisi, gerçek cadde ve sokak ağı (ara sokaklar, merdivenli yollar dahil), parklar, mezarlıklar, spor sahaları, Galata ve Atatürk köprüleri, gerçek T1 tramvay güzergâhı.
+- Alan: Samatya–Yedikule'den Sarayburnu'na, Haliç kıyısı ve karşıda Karaköy–Galata–Kabataş (6,6 × 4,5 km, 1 karo = 6 m, eski haritadan daha gerçekçi ölçek).
+- Simge yapılar gerçek yerinde (Ayasofya, Sultanahmet, Topkapı, Süleymaniye, Yeni Cami, Mısır Çarşısı, Kapalıçarşı, Galata Kulesi, Sirkeci Garı...), ayrıca OSM'deki 17 büyük cami (Fatih, Laleli, Şehzade, Rüstem Paşa...) otomatik eklendi → gerçek yarımada silueti. İstanbul'un bu semtlerdeki 194 mekânı taşındı; T1 durakları rayın üstünde.
+- Ana caddelerde trafik gerçek yol çizgisinde; **tek yönlü yollar artık tek yönde akıyor** (yeni: `world/vehicles.gd` `TEK_YON_ENABLED`).
+- Dönmek için Sirkeci Garı'nda yine şehirler arası menüsü → İstanbul.
+- **Test:** Sirkeci Garı'na git, E → yarımadaya geç; Sultanahmet, Eminönü, Kapalıçarşı çevresinde yürü, araçla ana caddelerde dolaş, T1'e bin. Haritayı (M) aç: gerçek İstanbul gibi görünmeli.
+- **Bilinen eksikler (deneme):** görevler ve telefon ihbarları bu bölgede çalışmaz, evin yok (uyku/kayıt İstanbul'da), arazi düz (7 tepe sonraki iş), vapur/metro yok, binalar hâlâ eski bina üreticisinden (parsel ~18 m).
+- **Kapatma:** bölgeyi gizlemek için `data/regions.json` içinde `yarimada` girdisinde `"acik": false`; tek yön akışı için `world/vehicles.gd` → `TEK_YON_ENABLED = false`. Risk: orta (yeni harita ilk kez Godot'ta açılıyor; sorun olursa İstanbul'a dönüş menüsü çalışır).
+- Harita verisi © OpenStreetMap katkıcıları (ODbL). Üretici: `tools/osm_bolge.py`.
+
 ## v171 — 02.12.2026 (test bekliyor)
 - **Grafik katmanı (`world3d/grafik_ek3d.gd`):** Orta ve Yüksek kalitede son görüntü işleme: hafif vinyet (kenarlar koyu), ince film greni, lens kenarında renk sapması, yumuşak S eğrisi (daha sinematik kontrast). Gece vinyet biraz güçlenir, yağmurda biraz koyulur.
 - **Hava perspektifi:** uzaktaki binalar mavimsi sisle eriyor (derinlik hissi) — Orta ve Yüksek.
