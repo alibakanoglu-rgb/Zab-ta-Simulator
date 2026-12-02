@@ -2,6 +2,11 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v127 — 02.12.2026 (test bekliyor)
+- **Anlamsız zebralar silindi (F2):** kavşakların ortasına rastgele boyanmış, hiçbir kaldırıma çıkmayan eski yaya geçidi çizgileri kalktı. Gerçek yaya geçitleri (ışıklı, kaldırımdan kaldırıma, v14'ten beri) aynen duruyor.
+- Kavşaklar daha temiz görünür; asfalt üstünde artık yalnız anlamı olan çizgiler var.
+- **Kapatma (eskiyi geri getirmek):** `world3d/city3d.gd` → `const OLD_ZEBRA: bool = false` satırını `true` yap. Riskler: çok düşük.
+
 ## v126 — 02.12.2026 (test bekliyor)
 - **Pazarda esnafla yüz yüze (F3):** hafta sonu pazarında bir tezgâhın önüne gel — ekranda o tezgâhın esnafı ve ürünü yazar ("Tezgâh · Domatesçi Remzi — Domates · 45 ₺/kg"). **E** ile denetim tam o tezgâhın kaydıyla açılır; her tezgâhın hep aynı esnafı var.
 - **Mukavva fiyat kartları:** yakındaki tezgâhların önünde ürün ve fiyat yazan kartlar. **Kartı olmayan tezgâhta etiket yok** — dikkatli zabıtaya ipucu.

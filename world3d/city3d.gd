@@ -68,6 +68,7 @@ const BR = preload("res://world3d/bridge_life3d.gd")      # v52 köprü hayatı:
 var _br = null
 const TR = preload("res://world3d/terrain3d.gd")          # v56 H6b tepeler ve merdivenli sokaklar (TR.ENABLED)
 const KD = preload("res://world3d/kaide3d.gd")            # v60 H6c sabit bina tabanı (KD.ENABLED)
+const OLD_ZEBRA: bool = false                              # v127 F2: eski rastgele (hash) kavşak zebraları; v14 gerçek geçitleri (crosswalks3d) var. Geri açmak için true.
 const MBX = preload("res://world/metrobus.gd")            # v80 U4b: D-100 koridorunda rastgele zebra/rögar çizilmez
 
 
@@ -453,7 +454,7 @@ func _build_chunk(k: Vector2i) -> void:
 					_box(sd, x0 + 1.0, z0 + 2.9, x0 + 4.0, z0 + 3.1, 0.0, 0.03, lane, lane)
 				elif vt2 and not hz2:
 					_box(sd, x0 + 2.9, z0 + 1.0, x0 + 3.1, z0 + 4.0, 0.0, 0.03, lane, lane)
-				elif hz2 and vt2 and _hash(tx, ty) > 0.82:
+				elif OLD_ZEBRA and hz2 and vt2 and _hash(tx, ty) > 0.82:
 					# kavşakta yaya geçidi (zebra)
 					for zi in 5:
 						var zz: float = z0 + 0.6 + float(zi) * 1.0

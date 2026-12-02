@@ -27,7 +27,6 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 
 ### FAZ 3 — SONRASI
 **F1. Karakter fabrikası (30.11 isteği; harita ve ulaşımdan sonra):** Karakterler dış platform (Gemini/Hunyuan) olmadan doğrudan oyuna girebilecek dosya olarak üretilsin. `tools/karakter_fabrikasi.py` (yalnız standart kütüphane + numpy): `data/karakterler.json`'daki tariften (boy, kilo, ten, saç/bıyık, kıyafet katmanları ve renkleri, aksesuar: kasket, başörtüsü, simit tablası, su kasası, mendil, poşet, sırt çantası, fotoğraf makinesi, tespih) **iskeletli .glb** üretir. Gövde düşük poligonlu ama yuvarlatılmış (silindir/küre/kapsül birleşimi, ~2-4k üçgen), vertex color ile boyalı (doku gerekmez), iskelet: hips, spine, chest, neck, head, upperarm/forearm/hand L-R, thigh/shin/foot L-R; her köşe tek kemiğe bağlı (rigid skin). `art/models/karakterler/<ad>.glb` olarak kaydedilir. Godot'ta `world3d/character_anim.gd` ile iskelet kemikleri koddan döndürülerek yürüme/durma/el sallama/çay içme animasyonu (`const ENABLED`). İlk parti: zabıta yedek modeli, simitçi, bakkal, teyze, öğrenci, taksici, turist, dilenci, su satan çocuk, mendil satan kadın. Konsept çizimler `art/concept/` renk/kıyafet referansı. Glb doğrulaması: Python ile glTF JSON + buffer tutarlılığını kontrol eden küçük test (`tools/glb_kontrol.py`). Yayalarda MultiMesh yerine yakındaki ~40 yaya için bu modeller (LOD: uzakta eski kutu modeller).
-**F2. Eski rastgele zebralar:** `city3d.gd`'deki karma (hash) ile çizilen eski zebra şeritleri artık anlamsız; v14 geçitleri test edildikten sonra kaldır.
 **F3b. Pazar tepkisi (v126 devamı, isteğe bağlı):** tutanak yazılan tezgâhın esnafı 3D'de tezgâhı toplasın / müşteriler dağılsın; denetim kararı semt esnaf itibarına yansısın.
 
 ## BEKLEYEN (kullanıcı gerektirir)
@@ -41,6 +40,7 @@ _(FAZ 1 işleri bitti — test geri bildirimi gelirse buraya eklenir.)_
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v127: F2 eski rastgele kavşak zebraları kapatıldı (`city3d.gd` `OLD_ZEBRA = false`).
 - v126: F3 pazar esnafıyla yüz yüze (`world3d/pazar_esnaf3d.gd` ENABLED): tezgâh önünde HUD + E ile o tezgâhın kaydı (`pazar_panel.open_rec`), fiyat kartları (etiketsizde yok), günlük karar damgası; pazar.json +10 İstanbul esnafı.
 - v125: U4c-2 Mecidiyeköy–Zincirlikuyu metrobüs kesiti (`routes.json` "mb2", `tools/metrobus_yol.py mb2`); `world/metrobus.gd` artık hat başına örnek (`path_id`), `main.metrobus` oyuncuya en yakın etkin hat (`main._mb_sec`). Kapatma: `main.gd` `MB_IKINCI_HAT`.
 - v124: U6b kısmi: gece park eden binek araçlarda dörtlü (turuncu, %35) ve torpido alarm LED'i (%40) (`world3d/park_isik3d.gd` ENABLED; 90 m, en fazla 48 araç).
