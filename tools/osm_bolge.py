@@ -274,6 +274,7 @@ for v in V0:
 		X0, Y0, X1, Y1 = semt_rect[sk]
 		nx, ny = X0 + u * (X1 - X0), Y0 + w2 * (Y1 - Y0)
 	e = dict(v)
+	e.pop('pier', None)            # v176: İstanbul haritasının iskele kökü (m) burada yanlış yerde; iskele_yerlestir yeniden bulur
 	e['kaynak'] = v['id']
 	e['id'] = v['id'] + ID_OFS
 	e['_x'], e['_y'] = nx, ny
@@ -620,7 +621,9 @@ for l in TR['lines']:
 		e['stops'] = st
 		lines.append(e)
 json.dump({'_not': 'Tarihi Yarımada (gerçek ölçek) hatları; durak = mekân id (İstanbul id + %d).' % ID_OFS, 'lines': lines,
-	'anlar': TR['anlar']}, open(OUT + '/transit.json', 'w'), ensure_ascii=False, indent=1)
+	'anlar': TR['anlar'], 'vapur_anlar': TR.get('vapur_anlar', []), 'halic_anlar': TR.get('halic_anlar', []),   # v176 Haliç hattı
+	'vapur_ucret': next((int(l.get('ucret', 30)) for l in TR['lines'] if l['n'] == 'Vapur'), 30)},
+	open(OUT + '/transit.json', 'w'), ensure_ascii=False, indent=1)
 DV = json.load(open('data/devriye.json'))
 sp = [dict(s, id=vid[s['id']]) for s in DV['spots'] if s['id'] in vid]
 json.dump({'_not': DV['_not'], 'spots': sp, 'kinds': DV['kinds']}, open(OUT + '/devriye.json', 'w'), ensure_ascii=False, indent=1)
@@ -655,4 +658,6 @@ print('karo türleri:', {k: int((T == k).sum()) for k in range(14) if (T == k).a
 
 # v174: karo haritası değişince arazi (yedi tepe) yeniden üretilmeli
 import subprocess
+subprocess.run([sys.executable, 'tools/iskele_yerlestir.py', '--bolge', 'yarimada', '--yaz'], check=True)   # v176 Haliç iskeleleri
+subprocess.run([sys.executable, 'tools/vapur_rota.py', 'yarimada', '--yaz'], check=True)                 # v176 Haliç hattı
 subprocess.run([sys.executable, 'tools/arazi_uret.py', 'yarimada'], check=True)

@@ -26,5 +26,31 @@
   "Turnikede kart okumadı, üç kere bastın. Arkadaki teyze iç çekti.",
   "Biri bir koltuğa çanta, bir koltuğa poşet koymuş. Ayakta gittin.",
   "Kemancı abi \"Üsküdar'a gider iken\"i 4. kez çaldı. Bahşiş verdin (zihinsel olarak)."
- ]
+ ],
+ "vapur_anlar": [
+  "Çaycı \"Çaaay, taze çaaay!\" diye geçti. Bardaklar tepside dans ediyor, bir damla bile dökülmüyor.",
+  "Bir martı kıç güvertedeki amcanın simidini havada kaptı. Amca martıyı alkışladı.",
+  "Kemancı \"Üsküdar'a gider iken\"i çalıyor. Vapur da gerçekten bir yere gidiyor, anlamlı.",
+  "Rüzgâr bir teyzenin eşarbını uçurdu, üç kişi aynı anda yakaladı. Teyze üçüne de teşekkür etti.",
+  "Bir turist martının fotoğrafını çekiyor; martı poz veriyor. Ücret: bir simit.",
+  "Arka sırada iki öğrenci \"Avrupa mı Asya mı?\" tartışıyor. Vapur tam ortada, tarafsız.",
+  "Kaptan düdüğü çaldı: \"Düüüt!\" Karşı vapur da cevap verdi. Kendi aralarında selamlaşıyorlar.",
+  "Yan banktaki amca balık tutanlara uzaktan akıl veriyor: \"Yemi değiştir!\" Duyan yok.",
+  "Bir çocuk martıya \"Simit Bey\" adını koydu. Martı bu isimden memnun görünüyor.",
+  "Dalga vurdu, çayın tabağa taştı. Çaycı uzaktan \"Dalgalı bugün abi\" dedi, yenisini getirdi.",
+  "Biri telefonda \"Vapurdayım, kapanabilir\" dedi. Kapanmadı, yarım saat konuştu."
+ ],
+ "halic_anlar": [
+  "Vapur Haliç'in durgun suyunda kayıyor. Boğaz'daki dalga burada yok; çay bardağı bile rahat.",
+  "Kıyıda Balat'ın renkli evleri sıralanmış. Bir turist her birini ayrı ayrı çekiyor, vapur bekliyor gibi yavaşladı.",
+  "Bir teyze pazar filesiyle bindi: \"Kasımpaşa'dan Balat'a otobüsle bir saat, vapurla on dakika evladım.\"",
+  "Haliç'te bir kürekçi takımı vapurun yanından geçti. Vapur korna çaldı, kürekçiler kürek salladı.",
+  "Kaptan iskeleye yanaşmadan önce halatçıya bağırdı: \"Yavaş, yavaş! Duba yeni boyandı!\"",
+  "Kıç güvertede bir amca oltasını sarkıtmaya kalktı. Çaycı \"Burası vapur abi, iskele değil\" dedi.",
+  "Eski tersane binaları önünden geçiyorsunuz. Biri \"Burada eskiden gemi yapılırmış\" dedi, öbürü \"Şimdi müze\" dedi, üçüncüsü \"Kafe\" dedi.",
+  "Yemiş'ten binen biri torbasından fındık ikram etti. Yarım güverte kuruyemiş yiyor, martılar kıskanç.",
+  "Haliç'in ortasından iki yakaya bakıyorsun: bir yanda kubbeler, bir yanda vinçler. Arada sen ve bir bardak çay.",
+  "Vapur o kadar kısa sürdü ki çayın soğumadı. Haliç hattının en büyük lüksü bu."
+ ],
+ "vapur_ucret": 30
 }

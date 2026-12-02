@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v176 — 03.12.2026 (test bekliyor)
+- **Yarımadada Haliç iskeleleri doğru yerde:** Yemiş, Kasımpaşa ve Balat'ın ahşap köşklü küçük iskeleleri eski haritanın koordinatlarını taşıyordu (yarımadada karada, alakasız yerlerde çıkıyordu). Artık her biri gerçek kıyıda, köşk ve duba suyun üstünde.
+- **Haliç Hattı: Kasımpaşa–Balat:** yarımadanın ilk vapur hattı. İskelede bekle, Haliç vapuru yanaşınca bin; yolculukta Haliç'e özgü güverte anları (Balat'ın renkli evleri, durgun su). Ücret eski haritadaki gibi.
+- Yemiş İskelesi iki köprü arasındaki havzada tek kaldığı için hattı yok (vapur köprü altından geçemiyor, eski haritadaki kural).
+- **Test:** yarımadada Balat İskelesi'ne git (haritada M), köşkün sudan taştığını gör, vapuru bekle ve Kasımpaşa'ya geç; Yemiş İskelesi'nde köşkün yanında kuruyemiş tezgâhları olmalı.
+- **Kapatma:** `tools/vapur_rota.py` içinde `'yarimada'` hattını silip `python3 tools/osm_bolge.py` → hat kalkar. Haliç köşkleri için `world3d/halic_iskele3d.gd` → `ENABLED = false`. Risk: düşük (Haliç sistemi eski haritada test edildi; yalnız veri eklendi).
+
 ## v175 — 03.12.2026 (test bekliyor)
 - **Simge yapıların içine giren binalar kaldırıldı:** Topkapı Sarayı, Aksaray Valide Sultan Camii, Dolmabahçe Sarayı, Adana Garı (16 karo!), Bodrum Kalesi, Hıdırlık Kulesi ve birkaç vapur iskelesinin içinden apartman çıkıyordu; o karolar artık meydan (5 bölgede toplam 59+25 karo).
 - **Yarımadada kıyı mantığı:** Balat, Kasımpaşa, Kabataş iskeleleri ve Samatya Sahil Çay Bahçesi, "Sahil Yolu" benzinliği artık gerçekten suyun kenarında (önceden 100-300 m içerideydi). Anadolu yakasına ait "Fenerbahçe Parkı" Balat'tan kaldırıldı; harita kenarında yarısı kilitli şeritte kalan 3 cami çıkarıldı.

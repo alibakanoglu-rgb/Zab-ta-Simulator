@@ -1,4 +1,5 @@
-# Kullanım (proje kökünden): python3 tools/iskele_yerlestir.py [--yaz]
+# Kullanım (proje kökünden): python3 tools/iskele_yerlestir.py [--yaz] [--bolge yarimada]
+# v176: --bolge yarimada → data/yarimada (mekân id + 5000; yalnız haritadaki Yemiş, Kasımpaşa, Balat).
 # v78 U3j: Haliç iskelelerinin (world3d/halic_iskele3d.gd) kıyıya oturacağı yeri ve yönü bulur. Kıyı tırtıklı
 # olduğundan "suya en yakın yön" taraması köşkü binaya ya da rıhtıma bindirebiliyordu. Bu araç her iskele için
 # hedef noktanın 45 m çevresinde rıhtım (8) karolarında kök noktası ve 48 yön dener; köşk + iskele + duba dikdörtgeni
@@ -10,13 +11,17 @@ import numpy as np
 from PIL import Image
 
 WRITE = '--yaz' in sys.argv
-T = np.array(Image.open('data/tiles.png'))[:, :, 0]
+BOLGE = sys.argv[sys.argv.index('--bolge') + 1] if '--bolge' in sys.argv else 'istanbul'
+DIR = 'data' if BOLGE == 'istanbul' else 'data/' + BOLGE
+T = np.array(Image.open(DIR + '/tiles.png'))[:, :, 0]
 H, W = T.shape
 WALK = (1, 2, 4, 5, 8)
 IDS = {356: 'Yemiş', 357: 'Kasımpaşa', 358: 'Balat', 359: 'Hasköy', 360: 'Ayvansaray'}
-s = open('data/venues.json', encoding='utf-8').read()
+s = open(DIR + '/venues.json', encoding='utf-8').read()
 V = json.loads(s)
 byid = {v['id']: v for v in V}
+if BOLGE == 'yarimada':
+    IDS = {k + 5000: n for k, n in IDS.items() if k + 5000 in byid}
 
 
 def tt(x, z):
@@ -83,5 +88,5 @@ for vid, nm in IDS.items():
     changed += 1
 if WRITE and changed:
     json.loads(s)
-    open('data/venues.json', 'w', encoding='utf-8').write(s)
-    print('yazıldı: data/venues.json')
+    open(DIR + '/venues.json', 'w', encoding='utf-8').write(s)
+    print('yazıldı:', DIR + '/venues.json')

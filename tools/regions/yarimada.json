@@ -1,0 +1,7 @@
+{
+ "ad": "Tarihi Yarımada (gerçek ölçek)",
+ "venues": "data/yarimada/venues.json",
+ "routes": "data/yarimada/routes.json",
+ "out": "data/yarimada",
+ "_not": "v176: yalnız vapur_rota.py kullanır; harita üreticisi tools/osm_bolge.py"
+}

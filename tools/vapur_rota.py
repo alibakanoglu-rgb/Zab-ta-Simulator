@@ -159,11 +159,16 @@ LINES = {
     'antalya': {
         'a_vapur1': ([422, 304], [612, 318], ['Kaleiçi Yat Limanı', 'Düden açıkları']),
     },
+    # v176 gerçek ölçekli yarımada: Atatürk Köprüsü'nün batısındaki Haliç havzası (Kasımpaşa ve Balat aynı gövdede;
+    # Yemiş iki köprü arasındaki havzada tek kaldığı için hattı yok).
+    'yarimada': {
+        'y_vapur1': (5357, 5358, ['Kasımpaşa', 'Balat'], 'Haliç Hattı: Kasımpaşa–Balat', 'Tersane duvarından Balat\'ın renkli evlerine: Haliç\'i çaprazlama geçen kısa sefer.'),
+    },
 }
 Vd = {v['id']: v for v in V}
 PIER_USE = {}
 PIER_REACH = 34.5                                    # m: 17 m yarım vapur + 15.7 m iskele + pay
-HALIC = ('vapur9', 'vapur10', 'vapur11', 'vapur12')    # v78: Haliç hattı bacakları (güverte anları ayrı)
+HALIC = ('vapur9', 'vapur10', 'vapur11', 'vapur12', 'y_vapur1')    # v78: Haliç hattı bacakları (güverte anları ayrı)
 sz = ndimage.sum(np.ones_like(water), lab, range(1, n + 1))
 BIG = [i + 1 for i, s in enumerate(sz) if s > 3000]
 
@@ -181,7 +186,10 @@ changed = 0
 byid = {r['id']: r for r in R}
 for rid, cfg in LINES.get(REGION, {}).items():
     if rid not in byid:
-        tmpl = next(r for r in R if r['k'] == 'vapur')
+        tmpl = next((r for r in R if r['k'] == 'vapur'), None)
+        if tmpl is None:                              # v176: bölgede henüz vapur hattı yok (yarımada)
+            tmpl = {'id': rid, 'n': cfg[2][0] + '–' + cfg[2][1], 'k': 'vapur', 'c': '#3ac0ff', 'w': 3, 'pts': [], 'd': '',
+                    'dash': True, 'lbl': None, 'kurp': True}
         nr = dict(tmpl)
         nr['id'] = rid
         R.append(nr)

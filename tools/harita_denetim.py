@@ -87,6 +87,8 @@ def denetle(bolge, ayrinti, duzelt=False):
 		etiket = f"#{v['id']} {ad}"
 		# H1 simge–bina
 		iz, _ = ayak_izi(ad, int(v.get("t", 2)))
+		if "pier" in v:
+			iz = None                 # Haliç iskelesi: köşk suda, yeri iskele_yerlestir.py denetler
 		if iz:
 			cx = v["x"] / 100.0 * ms[0] * TILE_M
 			cz = v["y"] / 100.0 * ms[1] * TILE_M
