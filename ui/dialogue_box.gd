@@ -82,6 +82,7 @@ func _show() -> void:
 		row.add_child(S.keycap(str(k + 1)))
 		row.add_child(S.wrap(S.label(String(ch[k]["t"]), 18, S.TEXT, "SemiBold"), 820))
 		_choices.add_child(row)
+		S.clickable(row, handle_key.bind(KEY_1 + k))   # v122 Ö7: seçeneğe tıkla
 	_choices.visible = false
 	_hint.text = "E / Boşluk  ▸" if ch.is_empty() else "1-%d ile seç" % ch.size()
 	_layout()
@@ -104,6 +105,11 @@ func _process(delta: float) -> void:
 			_text.visible_characters = -1
 			_choices.visible = true
 			_layout()
+
+
+# v122 Ö7: seçenekler görünürken fare serbest kalsın (main._physics_process).
+func wants_mouse() -> bool:
+	return active and _choices.visible and _choices.get_child_count() > 0
 
 
 func handle_key(k: int) -> void:

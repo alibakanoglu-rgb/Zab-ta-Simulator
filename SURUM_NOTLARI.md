@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v122 — 02.12.2026 (test bekliyor)
+- **Odak / nişan bakışı (Ö7):** yürürken **sağ fare tuşunu basılı tut** → kamera sağ omzunun üstüne yaklaşır, karakter baktığın yöne döner, ekranın ortasında küçük bir nişangâh çıkar.
+- **Baktığın şey vurgulanır:** nişangâhı bir yayaya, kaldırımı işgal eden esnafa ya da bir mekâna (22 m'ye kadar) getirince ayağında sarı halka, başının üstünde adı ve ne yapabileceğin yazar ("Teyze — [Sol tık] Seslen", "Kaldırım tezgâhı — [Sol tık] Topla · [Q] Uyar", "Mısır Çarşısı — 34 m · yaklaş").
+- **Odaktayken sol tık o hedefle etkileşir:** yayaya uzaktan seslenebilirsin (durup cevap verir); esnafa ve mekâna yaklaşman gerekir. **Q** artık en yakındaki değil, **odaktaki esnafı** uyarır — kalabalık tezgâh sırasında doğru kişiyi seçmek kolay.
+- Sağ tuşa **kısa basmak** eskisi gibi sözlü uyarı (Q). 1. kişi bakışta kamera değişmez, yalnız nişangâh ve vurgu çıkar.
+- **Pazar denetimi, pazar tezgâhı ve konuşma seçenekleri fareyle:** seçenekler artık tuş kapaklı satırlar; imleç görünür, satıra tıklamak seçer (1-4 / E tuşları da çalışır).
+- **Kapatma:** odak için `world3d/odak3d.gd` → `const ENABLED: bool = true` satırını `false` yap. Satır tıklama `ui/style.gd` → `CLICK_ROWS` (v121 ile ortak).
+- Riskler: orta-düşük. Çarşı içi ve vapur salonunda kamera omuza geçmez (dar mekân). Konuşmada seçenekler çıkınca imleç görünür, seçince kamera yeniden fareyi yakalar.
+
 ## v121 — 02.12.2026 (test bekliyor)
 - **Menüler ve telefon fareyle (Ö7):** seçenek menüsü (yemek, ulaşım, kask seçimi, taksi…) ya da telefon açıkken fare imleci görünür; satırın üstüne gelince parlar, **sol tık seçer** (1-9 tuşları da çalışmaya devam ediyor). Telefonda ana ekrandaki uygulama simgelerine ve listelerdeki satırlara (Harita hedefleri, Martaş scooter'ları, Doyurgan, Trendoş, sohbetler…) tıklanabilir. **Sağ tık** menüyü/telefonu kapatır.
 - **Kapatma:** `ui/style.gd` → `const CLICK_ROWS: bool = true` satırını `false` yap (fare yine yakalı kalır, yalnız tuşlar).

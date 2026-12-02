@@ -13,6 +13,25 @@ var _step := 0
 var _done := false
 var _panel := PanelContainer.new()
 var _text := Label.new()
+var _opts: VBoxContainer = null           # v122 Ö7: tıklanabilir seçenek satırları
+
+
+# v122 Ö7: seçenekleri satır olarak yaz (tuş kapağı + metin, fareyle tıklanır). items: [[tuş, metin], ...]
+func _set_opts(items: Array) -> void:
+	S.clear(_opts)
+	for it in items:
+		var a: Array = it
+		var k: int = int(a[0])
+		var row: HBoxContainer = S.hbox(10)
+		var cap: String = "E" if k == KEY_E else str(k - KEY_0)
+		row.add_child(S.keycap(cap))
+		row.add_child(S.wrap(S.label(String(a[1]), 18, S.TEXT, "SemiBold"), 600))
+		_opts.add_child(row)
+		S.clickable(row, handle_key.bind(k))
+
+
+func wants_mouse() -> bool:
+	return active
 
 
 func _ready() -> void:
@@ -27,7 +46,14 @@ func _ready() -> void:
 	_text.add_theme_constant_override("line_spacing", 4)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.custom_minimum_size = Vector2(660, 0)
-	_panel.add_child(_text)
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var vb: VBoxContainer = S.vbox(6)
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(_text)
+	_opts = S.vbox(4)
+	_opts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(_opts)
+	_panel.add_child(vb)
 	add_child(_panel)
 	_panel.visible = false
 
@@ -76,13 +102,18 @@ func _next() -> void:
 
 func _render() -> void:
 	var t = "PAZAR TEZGÂHI (ek iş) — Kasa: %d ₺\n\n" % _income
+	var o: Array = []
 	if _done:
-		t += _log + "\n[E] kapat"
+		t += _log
+		o.append([KEY_E, "Kapat"])
 	else:
 		t += "%s: \"%s\"\n(Ürünün piyasa fiyatı: %d ₺)\n\n" % [_cur["s"], _cur["t"], int(_cur["f"])]
-		t += "1) Kabul et (%d ₺)\n2) Pazarlık: %d ₺ iste\n3) Reddet\n\n" % [int(_cur["o"]), int(round(float(_cur["f"]) * 1.15))]
 		t += _log
-	_text.text = t
+		o.append([KEY_1, "Kabul et (%d ₺)" % int(_cur["o"])])
+		o.append([KEY_2, "Pazarlık: %d ₺ iste" % int(round(float(_cur["f"]) * 1.15))])
+		o.append([KEY_3, "Reddet"])
+	_text.text = t.strip_edges()
+	_set_opts(o)
 
 
 func handle_key(k: int) -> void:

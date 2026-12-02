@@ -317,7 +317,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			w3d.look(mm.relative)
 		return
 	var mb = event as InputEventMouseButton
+	if mb != null and not mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT and w3d.odak != null:
+		if w3d.odak.release():
+			_mouse_button(false)               # v122: kısa sağ tık = Q (basılı tutmak odak/nişan)
+		return
 	if mb != null and mb.pressed:
+		if mb.button_index == MOUSE_BUTTON_RIGHT and MOUSE_BUTTONS and w3d.odak != null and w3d.odak.press():
+			return                             # v122 Ö7: basılı tutulursa omuz üstü odak (world3d/odak3d.gd)
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
 			w3d.zoom(-0.8)
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -353,6 +359,8 @@ func _mouse_button(left: bool) -> void:
 		if not left:
 			_on_key(KEY_V)
 	else:
+		if left and w3d.odak != null and w3d.odak.click():
+			return                             # v122: odaktaki hedefle etkileş
 		_on_key(KEY_E if left else KEY_Q)
 
 
@@ -544,6 +552,15 @@ func _chat_ped() -> void:
 	var i: int = npcs.nearest(player.position, 70.0)
 	if i < 0:
 		return
+	chat_ped_at(i)
+
+
+# v122: belirli yayayla konuş (odak3d uzaktan seslenince de çağırır).
+func chat_ped_at(i: int) -> void:
+	if i < 0 or i >= npcs.peds.size():
+		return
+	npcs.peds[i]["v"] = Vector2.ZERO
+	npcs.peds[i]["t"] = 3.0
 	var types: Array = npc_lines.get("tipler", [])
 	var row = int(npcs.peds[i]["row"])
 	if types.is_empty():
@@ -557,11 +574,20 @@ func _chat_ped() -> void:
 
 # Devriye eylemi: sonuç hem bildirime hem esnafın konuşma balonuna gider.
 func _patrol_act(collect: bool) -> void:
-	var i: int = patrol.nearest(player.position)
+	var at: Vector2 = player.position
+	if w3d.odak != null:
+		var ot: Vector2 = w3d.odak.esnaf_target()
+		if ot != Vector2.INF and player.position.distance_to(ot) <= float(patrol.REACH):
+			at = ot                            # v122: odaktaki esnaf (en yakındaki değil)
+	patrol_act_at(at, collect)
+
+
+func patrol_act_at(at: Vector2, collect: bool) -> void:
+	var i: int = patrol.nearest(at)
 	if i < 0:
 		return
 	var ip: Vector2 = patrol.items[i]["pos"]
-	var msg: String = patrol.act(player.position, collect)
+	var msg: String = patrol.act(at, collect)
 	Sfx.play("topla" if collect else "duduk", -4.0)
 	var q = msg.find("\"")
 	if q >= 0:
@@ -974,7 +1000,7 @@ func _physics_process(delta: float) -> void:
 	_ambient_gulls(delta)
 	# fare: oyun sırasında yakalı (kamera), başlık/duraklatma ekranında serbest
 	var want_capture: bool = not title.active and not (map_open and harita_modu.ENABLED)   # v120: haritada fare serbest
-	if MOUSE_BUTTONS and preload("res://ui/style.gd").CLICK_ROWS and (menu.active or phone.active):
+	if MOUSE_BUTTONS and preload("res://ui/style.gd").CLICK_ROWS and (menu.active or phone.active or pazar.wants_mouse() or stall.wants_mouse() or dialogue.wants_mouse()):
 		want_capture = false                   # v121 Ö7: menü/telefon satırları fareyle seçilir
 	if want_capture and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

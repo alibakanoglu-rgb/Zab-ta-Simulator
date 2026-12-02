@@ -195,6 +195,9 @@ func setup(m) -> void:
 	bakis = preload("res://world3d/bakis3d.gd").new()   # v105 Ö0 1. kişi / sinematik bakış (ENABLED; C tuşu)
 	add_child(bakis)
 	bakis.setup(self)
+	odak = preload("res://world3d/odak3d.gd").new()   # v122 Ö7 sağ tık basılı: omuz üstü odak + hedef vurgusu (ENABLED)
+	add_child(odak)
+	odak.setup(self)
 	dolmus_ici = preload("res://world3d/dolmus_ici3d.gd").new()   # v94 Ö2 dolmuşun içi, içeriden kamera (ENABLED)
 	add_child(dolmus_ici)
 	dolmus_ici.setup(self)
@@ -655,6 +658,9 @@ func _update_camera(delta: float) -> void:
 	if driving:
 		spd_k = clampf(float(main.car.speed) / 240.0, 0.0, 1.0)
 	cam.fov = lerpf(cam.fov, 70.0 + 12.0 * spd_k, clampf(delta * 3.0, 0.0, 1.0))
+	if odak != null and odak.cam_on():
+		odak.camera(cam, delta)                # v122 Ö7: sağ tık basılı, omuz üstü odak
+		return
 	if bakis != null and bakis.cam_on():
 		bakis.camera(cam, delta)               # v105: 1. kişi / sinematik (yolculukta kendi kameraları önce gelir)
 		return
@@ -730,6 +736,7 @@ var guvercin = null                   # v72 güvercin sürüleri (v74: main E il
 var taksi_ici = null                 # v108 taksi içi (dolmus_ici ile aynı kancalar; gövde BiTaksim düğümü)
 var metrobus_ici = null               # v106 metrobüs içi (otobus_ici ile aynı kancalar)
 var otobus_ici = null                 # v95 otobüs içi (dolmus_ici ile aynı kancalar)
+var odak = null                       # v122 Ö7 odak/nişan bakışı (world3d/odak3d.gd)
 var bakis = null                      # v105 bakış açısı: 3. kişi / 1. kişi / sinematik (C)
 var dolmus_ici = null                 # v94 dolmuş içi (içeriden kamerada gövdeyi gizler, kamerayı koltuğa koyar)
 var vapur_salon = null                # v71 vapur salonu (içerideyken gövdeyi gizler, kamerayı içeride tutar)

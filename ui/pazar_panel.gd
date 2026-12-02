@@ -14,6 +14,25 @@ var _result := ""
 var _next_index := 0
 var _panel := PanelContainer.new()
 var _text := Label.new()
+var _opts: VBoxContainer = null           # v122 Ö7: tıklanabilir seçenek satırları
+
+
+# v122 Ö7: seçenekleri satır olarak yaz (tuş kapağı + metin, fareyle tıklanır). items: [[tuş, metin], ...]
+func _set_opts(items: Array) -> void:
+	S.clear(_opts)
+	for it in items:
+		var a: Array = it
+		var k: int = int(a[0])
+		var row: HBoxContainer = S.hbox(10)
+		var cap: String = "E" if k == KEY_E else str(k - KEY_0)
+		row.add_child(S.keycap(cap))
+		row.add_child(S.wrap(S.label(String(a[1]), 18, S.TEXT, "SemiBold"), 600))
+		_opts.add_child(row)
+		S.clickable(row, handle_key.bind(k))
+
+
+func wants_mouse() -> bool:
+	return active
 
 
 func _ready() -> void:
@@ -28,7 +47,14 @@ func _ready() -> void:
 	_text.add_theme_constant_override("line_spacing", 4)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.custom_minimum_size = Vector2(660, 0)
-	_panel.add_child(_text)
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var vb: VBoxContainer = S.vbox(6)
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(_text)
+	_opts = S.vbox(4)
+	_opts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(_opts)
+	_panel.add_child(vb)
 	add_child(_panel)
 	_panel.visible = false
 
@@ -59,13 +85,18 @@ func _render() -> void:
 		if _revealed:
 			t += "Kontrol tartısı: %.2f kg\n" % float(c["gercek"])
 	t += "\nEsnaf: \"%s\"\n\n" % String(c["laf"])
+	var o: Array = []
 	if _result != "":
-		t += _result + "\n\n[E] devam"
+		t += _result
+		o.append([KEY_E, "Devam"])
 	else:
 		if float(c["tarti"]) > 0.0 and not _revealed:
-			t += "1) Kontrol tartısında tart\n"
-		t += "2) Uygun\n3) Sözlü uyarı\n4) Tutanak yaz"
-	_text.text = t
+			o.append([KEY_1, "Kontrol tartısında tart"])
+		o.append([KEY_2, "Uygun"])
+		o.append([KEY_3, "Sözlü uyarı"])
+		o.append([KEY_4, "Tutanak yaz"])
+	_text.text = t.strip_edges()
+	_set_opts(o)
 
 
 func handle_key(k: int) -> void:
