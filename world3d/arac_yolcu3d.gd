@@ -17,6 +17,7 @@ const AYAKTA: Array = ["yaya_genc_1", "yaya_hoduk_1", "yaya_asosyal_2", "yaya_te
 	"ogrenci", "yaya_hoduk_3", "yaya_asosyal_1", "yaya_teyze_1", "yaya_genc_3", "yaya_esnaf_1", "yaya_amca_3", "yaya_afacan_3"]
 const ELLER: Array = ["", "telefon", "cam", "uyu", "telefon", "", "gazete", "telefon", "uyu", "cam"]
 
+var en_cok: int = EN_COK                     # v134: büyük salonlar (vapur) daha fazla model ister
 var _liste: Array = []                       # [durum sözlüğü, kip, tohum]
 var _bozuk: Dictionary = {}
 
@@ -26,7 +27,7 @@ static func acik() -> bool:
 
 
 func _yerlestir(parent: Node3D, ad: String) -> Dictionary:
-	if not acik() or _liste.size() >= EN_COK or _bozuk.has(ad) or parent == null:
+	if not acik() or _liste.size() >= en_cok or _bozuk.has(ad) or parent == null:
 		return {}
 	var n: Node3D = KR.yukle(ad)
 	if n == null:
@@ -60,13 +61,16 @@ func sofor(parent: Node3D, ad: String, hips: Vector3, sd: float = 1.3) -> Dictio
 
 
 # Koltukta oturan yolcu. i: koltuk sırası (tarif ve el hareketi bundan seçilir), cam: pencere hangi yanda (+1 sağ, −1 sol).
-func oturt(parent: Node3D, i: int, hips: Vector3, yaw: float, cam: float = 1.0) -> bool:
-	var ad: String = String(OTURAN[absi(i * 7 + 3) % OTURAN.size()])
+# v134: ad_zorla / el_zorla boş değilse tarif ve el hareketi onlardan (vapurda çaylı amca, başörtülü teyze).
+func oturt(parent: Node3D, i: int, hips: Vector3, yaw: float, cam: float = 1.0, ad_zorla: String = "", el_zorla: String = "") -> bool:
+	var ad: String = ad_zorla if ad_zorla != "" else String(OTURAN[absi(i * 7 + 3) % OTURAN.size()])
 	var d: Dictionary = _yerlestir(parent, ad)
 	if d.is_empty():
 		return false
 	_kalca_yeri(d, hips, yaw)
-	var el: String = String(ELLER[absi(i * 5 + 1) % ELLER.size()])
+	var el: String = el_zorla if el_zorla != "" else String(ELLER[absi(i * 5 + 1) % ELLER.size()])
+	if el == "-":
+		el = ""
 	d["el"] = el
 	if el == "cam":
 		# pencere tarafına dön (arkaya bakan koltukta yön ters)

@@ -12,6 +12,7 @@ extends Node3D
 
 const ENABLED: bool = true
 const VM = preload("res://world3d/vehicle_mesh.gd")
+const AY = preload("res://world3d/arac_yolcu3d.gd")   # v134 F1b-2d: salon yolcuları iskeletli model (AY.ENABLED kapatır)
 const VH = preload("res://world/vapur_hatti.gd")
 const TR = preload("res://world3d/terrain3d.gd")
 const HV = preload("res://world3d/halic_vapur3d.gd")   # v92: Haliç tipinde salon da ölçeklenir
@@ -41,6 +42,7 @@ var _waiter: Node3D
 var _dest: Label3D
 var _lights: Array = []
 var _t: float = 0.0
+var _ay = AY.new()
 var _dest_t: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -128,6 +130,27 @@ func _sitter(st: SurfaceTool, at: Vector3, shirt: Color, hair: Color, kind: int)
 			pass
 
 
+# v134: oturan yolcu iskeletli modelle; kutu kişideki "tip" korunur (0 gazete, 1 çay, 2 telefon, 3 başörtülü teyze).
+func _yolcu(at: Vector3, kind: int, i: int) -> bool:
+	var ad: String = ""
+	var el: String = ""
+	match kind % 5:
+		0:
+			el = "gazete"
+			ad = ["yaya_amca_1", "yaya_hoduk_2", "yaya_amca_3"][i % 3]
+		1:
+			el = "cay"
+		2:
+			el = "telefon"
+			ad = ["yaya_genc_1", "yaya_asosyal_1", "yaya_genc_2", "ogrenci"][i % 4]
+		3:
+			el = "-"
+			ad = ["yaya_teyze_1", "yaya_teyze_2", "teyze", "yaya_teyze_3"][i % 4]
+		_:
+			pass
+	return _ay.oturt(_root, i, Vector3(at.x, at.y + 0.55, at.z + 0.08), 0.0, -1.0 if at.x < 0.0 else 1.0, ad, el)
+
+
 func _build() -> void:
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -165,6 +188,8 @@ func _build() -> void:
 	_lb(st, -HX, FLOOR, Z1 - 0.02, HX, WIN0, Z1, panel)
 	# sıralar: koridorun iki yanında, yüzü pruvaya; arkalık kıça doğru
 	var seat_free: Array = []
+	var nsit: int = 0
+	_ay.en_cok = 64
 	for s0 in VH.SEATS:
 		var sa: Array = s0
 		if absf(float(sa[2]) - FLOOR) < 0.05:
@@ -192,7 +217,10 @@ func _build() -> void:
 				if not free and _rng.randf() < 0.45:
 					var shirt: Color = Color.from_hsv(_rng.randf(), 0.35 + _rng.randf() * 0.4, 0.3 + _rng.randf() * 0.5)
 					var hair: Color = [_c(0.1, 0.08, 0.06), _c(0.3, 0.2, 0.12), _c(0.6, 0.6, 0.58), _c(0.75, 0.6, 0.35)][_rng.randi() % 4]
-					_sitter(st, Vector3(sxp, FLOOR, zr), shirt, hair, _rng.randi() % 15)
+					var kd: int = _rng.randi() % 15
+					if not _yolcu(Vector3(sxp, FLOOR, zr), kd, nsit):
+						_sitter(st, Vector3(sxp, FLOOR, zr), shirt, hair, kd)
+					nsit += 1
 				sxp += 0.6
 	# çay ocağı (ön sol köşe): tezgâh, semaver, bardaklar, tost makinesi, ekmek dolabı
 	_lb(st, -HX, FLOOR, Z0, -0.9, FLOOR + 1.0, Z0 + 1.15, _c(0.62, 0.42, 0.24))
@@ -344,6 +372,8 @@ func _process(delta: float) -> void:
 	var ins: bool = inside()
 	for om in _lights:
 		(om as OmniLight3D).visible = ins
+	if ins:
+		_ay.guncelle(_t)                                                   # v134: yolcular yalnız salondayken kıpırdar
 	# çaycı koridorda kıçtan pruvaya gidip gelir, uçlarda döner
 	var span: float = 22.0
 	var ph: float = fmod(_t * 0.7, span * 2.0)

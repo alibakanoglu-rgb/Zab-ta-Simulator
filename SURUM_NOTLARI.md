@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v134 — 02.12.2026 (test bekliyor)
+- **Vapur salonu da gerçek insanlarla:** ahşap sıralardaki ~50 kutu yolcu iskeletli modellere döndü.
+- Salonun klasik tipleri korundu: gazetesini açmış amca, elinde ince belli bardakla ara ara çayını yudumlayan yolcu, telefona gömülmüş genç, kucağında poşetiyle başörtülü teyze; kimisi cama dönüp Boğaz'a bakıyor, kimisi uyukluyor.
+- Yolcular yalnız sen salondayken kıpırdar (güvertedeyken hesap yapılmaz, FPS korunur).
+- **Kapatma:** `world3d/arac_yolcu3d.gd` → `ENABLED = false` (dolmuş/otobüs/metrobüs ile birlikte vapur salonu da eski kutu yolculara döner). Riskler: düşük-orta — salon başına en fazla 64 model; çok kasarsa `vapur_salon3d.gd` içindeki `_ay.en_cok = 64` küçültülür (kalanlar kutu çizilir). Çay bardağı ayrıca çizilmedi, yalnız el hareketi var.
+
 ## v133 — 02.12.2026 (test bekliyor)
 - **Dolmuş, otobüs ve metrobüsün içi artık gerçek insanlarla dolu:** kutu yolcuların yerine teyzeler, amcalar, öğrenciler, kapüşonlu gençler, esnaf — sokaktaki yayalarla aynı iskeletli modeller koltuklarda oturuyor.
 - Oturanlar boş durmuyor: kimi telefona gömülmüş, kimi gazete okuyor, kimi cama dönmüş dışarı bakıyor, kimi uyuklayıp arada bir silkinip uyanıyor.

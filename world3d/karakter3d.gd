@@ -199,7 +199,7 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 		"koltuk":
 			# v133: araç koltuğunda oturan yolcu (world3d/arac_yolcu3d.gd). Kök, kalça oturak üstünde olacak şekilde konur.
 			# d["el"]: "" (eller kucakta), "telefon", "gazete", "uyu" (başı düşer, ara ara silkinip uyanır), "cam" (dışarı bakar;
-			# baş açısı d["bas_y"]).
+			# baş açısı d["bas_y"]), "cay" (v134: çay yudumlar).
 			th_l = 1.5
 			th_r = 1.45
 			sh_l = -1.4
@@ -236,6 +236,12 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 					fa_r = 0.7
 				"cam":
 					bak *= 0.2
+				"cay":
+					# v134: vapurda elinde ince belli bardak, ara ara yudumlar
+					var cy: float = _dalga(t, 7.0, sd)
+					ua_r = Vector2(0.4 + 0.35 * cy, 0.12)
+					fa_r = 1.1 + 1.0 * cy
+					head_x = 0.1 * cy
 		"tutun":
 			# v133: ayakta, sağ el tavan kayışında/boruda. d["kol"] üst kol açısı (alçak tavanlı dolmuşta küçük),
 			# ön kol yukarıyı gösterecek kadar bükülür; sol el aşağıda (poşet/çanta). Hafif ağırlık aktarımı.
