@@ -151,7 +151,7 @@ func otur(mk, i: int) -> void:
 	_tus = false
 	_dinlen = 0.0
 	m.player.position = mk._dunya(Vector2(hp.x, hp.z)) * PX
-	_pm = mk._model("zabita_yedek")
+	_pm = mk._model("zabita_kadin" if String(Game.hero) == "Elif" else "zabita_yedek")   # v158: Elif bölümünde kadın zabıta
 	if not _pm.is_empty():
 		var b: Basis = Basis(Vector3.UP, float(s["yaw"]))
 		(_pm["n"] as Node3D).transform = Transform3D(b, hp - b * Vector3(_pm["hips0"]))

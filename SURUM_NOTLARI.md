@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v158 — 02.12.2026 (test bekliyor)
+- **Amirler artık amirliğin önünde seni bekliyor:** Amir Rıza (gözlüklü, bıyıklı, göbekli), Amir Nermin, Amir Hülya, Amir Kenan (sakallı) ve Amir Selma kendi lacivert ceketli üniformalarıyla; yanlarında nöbetçi memur. Konuşma başlayınca amir sana dönüp el kol hareketiyle talimat veriyor.
+- **Kadın zabıta modeli:** Elif artık kendi modeliyle görünüyor (Adana otogarında misafir, finalde Sirkeci Garı'nda); Antalya bölümünde mekânda masaya oturduğunda da kadın zabıta modeli oturuyor.
+- 6 yeni iskeletli karakter modeli (her biri ~115 KB), karakter fabrikasından üretildi.
+- **Test:** Yeni oyun → ilk görevde amirliğe yürü → 70 m'de Amir Rıza ve nöbetçi memuru gör, yaklaş; el sallasın, konuşmada el kol hareketi yapsın.
+- **Kapatma:** kişiler için `world3d/gorev_kisi3d.gd` → `ENABLED = false`. Riskler: düşük — amirlik kapısı dar sokaktaysa kişiler duvara yakın durabilir.
+
 ## v157 — 02.12.2026 (test bekliyor)
 - **Garson gün içinde de masaları topluyor:** kalktığın ya da boşalan masada kalan çay bardağı, fincan, tabak ve şiş tabağı bir dakikadan eskiyse garson/çaycı boş vaktinde masaya gidip hepsini topluyor ("Bardaklar mutfağa!", "Masa temiz, buyurun oturun!").
 - Oturduğun masaya ve müşterisi olan masalara dokunmuyor; el kaldıran müşteri her zaman önce gelir.

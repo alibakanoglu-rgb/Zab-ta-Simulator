@@ -41,7 +41,19 @@
     {
      "type": "goto",
      "id": 19,
-     "obj": "Tarihi Yarımada Zabıta Amirliği'ne git (T1 Sirkeci yakın)"
+     "obj": "Tarihi Yarımada Zabıta Amirliği'ne git (T1 Sirkeci yakın)",
+     "kisiler": [
+      {
+       "m": "amir_riza",
+       "ad": "Amir Rıza",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Nöbetçi memur",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -565,7 +577,19 @@
     {
      "type": "goto",
      "id": 19,
-     "obj": "Amirliğe git: Amir Rıza seni çağırıyor"
+     "obj": "Amirliğe git: Amir Rıza seni çağırıyor",
+     "kisiler": [
+      {
+       "m": "amir_riza",
+       "ad": "Amir Rıza",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Nöbetçi memur",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -676,7 +700,19 @@
     {
      "type": "goto",
      "id": 172,
-     "obj": "Beyoğlu Zabıta Amirliği'ne git (Taksim)"
+     "obj": "Beyoğlu Zabıta Amirliği'ne git (Taksim)",
+     "kisiler": [
+      {
+       "m": "amir_nermin",
+       "ad": "Amir Nermin",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Nöbetçi memur",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1066,7 +1102,19 @@
     {
      "type": "goto",
      "id": 1007,
-     "obj": "Bodrum Zabıta Amirliği'ne git (Çarşı)"
+     "obj": "Bodrum Zabıta Amirliği'ne git (Çarşı)",
+     "kisiler": [
+      {
+       "m": "amir_hulya",
+       "ad": "Amir Hülya",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Nöbetçi memur",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1466,7 +1514,19 @@
     {
      "type": "goto",
      "id": 2011,
-     "obj": "Antalya Zabıta Amirliği'ne git (Kalekapısı)"
+     "obj": "Antalya Zabıta Amirliği'ne git (Kalekapısı)",
+     "kisiler": [
+      {
+       "m": "amir_kenan",
+       "ad": "Amir Kenan",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Nöbetçi memur",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1931,7 +1991,19 @@
     {
      "type": "goto",
      "id": 3008,
-     "obj": "Adana Zabıta Amirliği'ne git"
+     "obj": "Adana Zabıta Amirliği'ne git",
+     "kisiler": [
+      {
+       "m": "amir_selma",
+       "ad": "Amir Selma",
+       "kip": "dur"
+      },
+      {
+       "m": "zabita_yedek",
+       "ad": "Nöbetçi memur",
+       "kip": "dur"
+      }
+     ]
     },
     {
      "type": "talk",
@@ -1989,7 +2061,7 @@
      "obj": "Adana Otogarı'na git: misafir kuzen geliyor",
      "kisiler": [
       {
-       "m": "zabita_yedek",
+       "m": "zabita_kadin",
        "ad": "Elif",
        "kip": "dur"
       },
@@ -2347,7 +2419,7 @@
        "kip": "dur"
       },
       {
-       "m": "zabita_yedek",
+       "m": "zabita_kadin",
        "ad": "Elif",
        "kip": "dur"
       },
