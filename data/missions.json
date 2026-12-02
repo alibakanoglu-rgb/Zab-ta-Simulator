@@ -1249,6 +1249,44 @@
      "id": "v1057"
     },
     {
+     "type": "mekan",
+     "id": 1039,
+     "eylem": "Emekli kaptanlara Cemil'i sor",
+     "obj": "Emekli Kaptanlar Kahvesi'ne git, içeri gir: tezgâhta E → Cemil'i sor",
+     "lines": [
+      {
+       "s": "Emekli Kaptan Nuri",
+       "t": "Cemil mi? O kaptan değil evladım, o 'kaptan' tırnak içinde. Tekneyi otoparka park etmeyi bile bilmez."
+      },
+      {
+       "s": "Ocakçı Rüstem",
+       "t": "Necdet'in kulübüne her akşam bir defter girer, sabah çıkar. Defterin de şezlongu var herhalde."
+      },
+      {
+       "s": "Salih",
+       "t": "...",
+       "c": [
+        {
+         "t": "Çayları ben ödüyorum (60 ₺)",
+         "fx": {
+          "para": -60,
+          "esnaf": 1
+         },
+         "r": "Kaptan Nuri: \"Rüzgâr poyraz, şans senden yana evlat. Bir de şapkanı düzelt.\""
+        },
+        {
+         "t": "\"Defteri kim taşıyor?\" diye sor",
+         "fx": {
+          "amir": 1,
+          "flag": "kaptan_ipucu"
+         },
+         "r": "Rüstem: \"Güneş gözlüklü iki çocuk. Gece de gözlük takıyorlar, o yüzden hep bir yere çarpıyorlar.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
      "type": "reward",
      "fx": {},
      "msg": "Kaptan Cemil kaçak tur satıyor ama Necdet'ten de korkuyor. 'Defter kulüpte' dedi."
@@ -1296,7 +1334,12 @@
        "ad": "Komşu Teyze Melek",
        "kip": "dur"
       }
-     ]
+     ],
+     "sure": 30,
+     "basarisiz": "Barlar Sokağı'na geç kaldın: komşular şikâyeti valiliğe kadar taşıdı, DJ de 'son şarkı' diye 40 dakika daha çaldı.",
+     "basarisiz_fx": {
+      "amir": -1
+     }
     },
     {
      "type": "event",
@@ -1485,7 +1528,12 @@
        "ad": "Teyze Hayriye",
        "kip": "dur"
       }
-     ]
+     ],
+     "sure": 15,
+     "basarisiz": "Geç kaldın: teyze gölgeye kendi yürüdü, hırkayı yine çıkarmadı. Seyreden turistler videoya çekti: 'Zabıta geç kaldı.'",
+     "basarisiz_fx": {
+      "amir": -1
+     }
     },
     {
      "type": "event",
@@ -1562,6 +1610,44 @@
      "obj": "Kaleiçi'nde 6 tabela/tezgâh işgaline müdahale et"
     },
     {
+     "type": "mekan",
+     "id": 2036,
+     "eylem": "Halıcılarla barış çayı iç",
+     "obj": "Kalekapısı Kahvesi'nde Halıcı Mustafa seni bekliyor: içeri gir, tezgâhta E",
+     "lines": [
+      {
+       "s": "Halıcı Mustafa",
+       "t": "Zabıta hanım, kızgınım ama çayı reddetmek ayıp. Bir çay, bir de ufak bir kilim bakar mısın? Bakmak bedava."
+      },
+      {
+       "s": "Kahveci Durmuş",
+       "t": "Mustafa abi her gelene çay ısmarlar. Çay bedava, çıkış ücretli."
+      },
+      {
+       "s": "Elif",
+       "t": "...",
+       "c": [
+        {
+         "t": "Çayı iç, kilime bakma",
+         "fx": {
+          "esnaf": 1,
+          "vicdan": 1
+         },
+         "r": "Mustafa: \"Gözlerin baktı ama. Yarın yine gel, fiyat aynı: en iyisi.\""
+        },
+        {
+         "t": "Kurala bağla: turist 30 dakikada dükkândan çıkar",
+         "fx": {
+          "amir": 1,
+          "esnaf": -1
+         },
+         "r": "Mustafa: \"30 dakika mı? Çayın demi 20 dakika! ...Peki, peki. Kum saati alırım.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
      "type": "reward",
      "fx": {
       "amir": 1
@@ -1620,7 +1706,12 @@
        "ad": "",
        "kip": "dur"
       }
-     ]
+     ],
+     "sure": 20,
+     "basarisiz": "Geç kaldın: biri selfie için korkuluğun öbür yanına geçti, itfaiye çağrıldı. Herkes sağ salim, selfie çubuğu kayıp.",
+     "basarisiz_fx": {
+      "amir": -1
+     }
     },
     {
      "type": "event",
@@ -1942,6 +2033,47 @@
      "id": "c5_misafir"
     },
     {
+     "type": "mekan",
+     "id": 3030,
+     "eylem": "Misafirlere Adana çayı ısmarla",
+     "obj": "Misafirleri Kazancılar Kahvesi'ne götür: içeri gir, tezgâhta E",
+     "lines": [
+      {
+       "s": "Salih",
+       "t": "Yusuf, burada çay da mı acılı?"
+      },
+      {
+       "s": "Kahveci Hamdi",
+       "t": "Çay değil abi, çayın yanındaki ezme acılı. Çay masum."
+      },
+      {
+       "s": "Elif",
+       "t": "Ben 'az acı' ezme söyledim. Şu an kulaklarımdan buhar çıkıyor, Antalya'da bile bu kadar sıcak olmadı."
+      },
+      {
+       "s": "Yusuf",
+       "t": "...",
+       "c": [
+        {
+         "t": "Hesap benden (90 ₺)",
+         "fx": {
+          "para": -90,
+          "vicdan": 1
+         },
+         "r": "Hamdi: \"Misafirden para alınmaz. Senden alınır.\""
+        },
+        {
+         "t": "Onlara şalgam söyle",
+         "fx": {
+          "esnaf": 1
+         },
+         "r": "Salih şalgamı tek dikişte içti, on saniye konuşamadı. Elif videoya çekti, aile grubuna attı."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "type": "reward",
      "fx": {},
      "msg": "Misafir yerleşti. Gözyaşı vakaları sürüyor."
@@ -1974,6 +2106,44 @@
      "id": 3052,
      "count": 6,
      "obj": "Kebap sokağında yola taşan 6 masa/tabelaya müdahale et"
+    },
+    {
+     "type": "mekan",
+     "id": 3022,
+     "eylem": "Ustayla bacayı konuş",
+     "obj": "Kebapçı Mahmut'un Oğlu'na gir: tezgâhta E → ustayla bacayı konuş",
+     "lines": [
+      {
+       "s": "Kebapçı Mahmut'un Oğlu",
+       "t": "Abi baca filtresi taktık, ama filtre de ağladı. Adana'da duman bile acılı."
+      },
+      {
+       "s": "Usta Kadir",
+       "t": "Kömürü azaltırsam kebap küser. Kebap küserse müşteri küser. Müşteri küserse ben küserim."
+      },
+      {
+       "s": "Yusuf",
+       "t": "...",
+       "c": [
+        {
+         "t": "Bacayı iki metre yükselt, tutanak tut",
+         "fx": {
+          "amir": 1,
+          "esnaf": -1
+         },
+         "r": "Mahmut'un oğlu: \"Yükseltiriz abi. Duman artık 5. kattaki amcaya gider, o zaten koku almıyor.\""
+        },
+        {
+         "t": "Bir porsiyon ye, tadına bak (220 ₺)",
+         "fx": {
+          "para": -220,
+          "esnaf": 2
+         },
+         "r": "Usta Kadir: \"Bak gördün mü? Duman değil bu, reklam.\""
+        }
+       ]
+      }
+     ]
     },
     {
      "type": "reward",
@@ -2024,7 +2194,12 @@
        "ad": "Turist Ingrid",
        "kip": "dur"
       }
-     ]
+     ],
+     "sure": 20,
+     "basarisiz": "Geç kaldın: turistler kendi kendine ayran buldu ama biri 'bir acılı daha' dedi, şimdi o da ağlıyor.",
+     "basarisiz_fx": {
+      "amir": -1
+     }
     },
     {
      "type": "event",

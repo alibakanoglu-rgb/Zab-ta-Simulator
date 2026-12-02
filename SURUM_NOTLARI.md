@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v156 — 02.12.2026 (test bekliyor)
+- **Bodrum, Antalya ve Adana görevleri de mekânların içinde geçiyor:** *Kaptan Cemil'in Turu*'nun sonunda Emekli Kaptanlar Kahvesi'nde kaptanlara Cemil'i soruyorsun; *Kaleiçi'nde Halı*'da Kalekapısı Kahvesi'nde Halıcı Mustafa'yla barış çayı; *Kuzen Geldi*'de misafirleri Kazancılar Kahvesi'ne götürüp Adana çayı (ve ezmesi) ısmarlıyorsun; *Duman*'da Kebapçı Mahmut'un Oğlu'nun içinde ustayla bacayı konuşuyorsun.
+- **Dört görev artık süreli:** Barlar Sokağı gürültüsü (30 dk), sıcakta bayılmak üzere olan yün hırkalı teyze (15 dk), Düden falezindeki selfie kalabalığı (20 dk), Kazancılar'daki gözyaşı vakası (20 dk). Geç kalırsan kırmızı GÖREV BAŞARISIZ bandı, amir puanı −1, adım baştan.
+- Mekân kapalıysa (ocakbaşı 11:00'den önce gibi) konuşma kepenk önünde oynar; görev kilitlenmez.
+- **Test:** Bölüm 3'te *Kaptan Cemil'in Turu*'nu bitir → Emekli Kaptanlar Kahvesi'ne gir, tezgâhta E → "► Emekli kaptanlara Cemil'i sor (görev)". Bölüm 4'te *Yün Hırkalı Teyze*'yi al, HUD'da "[15 dk kaldı]" görünsün.
+- **Kapatma:** süre ve mekân içi için `systems/gorev_cila.gd` → `ENABLED = false` (mekân adımı kapıda konuşmaya döner). Riskler: düşük — yalnız veri (missions.json) değişti; eski kayıtta bu görevlerin ödül adımındaysan bir kez mekân adımına düşebilirsin.
+
 ## v155 — 02.12.2026 (test bekliyor)
 - **Görev kişileri canlandı:** yanlarına 7 m yaklaşınca sana dönüp el sallıyorlar, yakındayken başlarıyla seni izliyorlar.
 - **Konuşan konuşuyor:** konuşma kutusunda adı yazan kişi sana dönüp iki eliyle anlatıyor, başını sallıyor; diğerleri dönüp seni dinliyor. Oturan/olta tutan kişiler yalnız başını çevirir.
