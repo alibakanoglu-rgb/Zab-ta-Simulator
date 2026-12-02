@@ -30,7 +30,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 
 ### FAZ 4 — İÇ MEKÂNLAR (kullanıcı kararı 02.12)
 > Kullanıcı (02.12): mekânlar bitince içlerindeki etkinlikler, menüler, konuşmalar, garson/çalışanlar derinleştirilsin; o da bitince **görevlere** yoğunlaş, oyuna son halini ver (GTA 4 havası). Kredi harcayan hiçbir servis kullanılmaz.
-**İ3c. Masa hayatı ince ayar (v149 sonrası, test geri bildirimiyle):** oturan zabıta şimdilik `zabita_yedek` modeliyle; oyuncunun asıl üniformalı modeli iskeletli olursa o kullanılsın. Garson gün içinde de boş masalardaki eski bardakları toplasın; ters sandalye/sabit çay bardağı çakışması görülürse `_cevir` ofseti (0,52) ayarlanır.
+**İ3c. Masa hayatı ince ayar (v149 sonrası, test geri bildirimiyle):** oturan zabıta şimdilik `zabita_yedek` modeliyle; oyuncunun asıl üniformalı modeli iskeletli olursa o kullanılsın. (v157'de garson gündüz eski bardakları topluyor.) ters sandalye/sabit çay bardağı çakışması görülürse `_cevir` ofseti (0,52) ayarlanır.
 **İ4. Berber:** kullanıcıdan görsel bekleniyor (BEKLEYEN); gelirse aynı sistemle (`_berber`), tıraş ol (görünüm yok, enerji/itibar), dedikodu kanalı (ihbar ipucu).
 **G1. Görevlere geçiş (devam):** v150'de yan görev sistemi + 4 mekân görevi, v151'de (c) 5 açık hava görevi + (d) telefon ihbarı (Beyaz Hat) bitti. v152'de (b) ana zincir cilası bitti (`systems/gorev_cila.gd`: bantlar, süre/başarısızlık, `mekan` adımı; m02/c2m08 Yavuz'un içinde, m10 kahvehane ipucu, 4 süreli adım). (b2) v156'da Bodrum/Antalya/Adana'ya 4 mekan + 4 süreli adım eklendi. Kalan: (e3) v153-v155'te görev kişileri bitti (yerinde durma, el sallama, konuşan kişinin el kol hareketi, 30 ana görev adımında kişiler). Kalan (e4, test sonrası): amir odası sahneleri (m01/m11/c2m01/c3m01/c4m01/c5m01 Amir talk adımları) için masa başında amir modeli — amir binası iç mekânı yoksa kapıda.
 ## BEKLEYEN (kullanıcı gerektirir)
@@ -46,6 +46,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v157: İ3c gündüz toplama (`mekan_masa` TOPLA_ENABLED): eşyaya zaman damgası, boş koltukta 60 sn'den eski eşya → garson boşken o masaya gidip toplar (`_topla_var`/`_topla`), kapanış çevirmesi önceliğini korur.
 - v156: G1b2 diğer bölgeler — missions.json: c3m04 (1039 Emekli Kaptanlar Kahvesi), c4m03 (2036 Kalekapısı Kahvesi), c5m02 (3030 Kazancılar Kahvesi), c5m03 (3022 Kebapçı Mahmut'un Oğlu) mekan adımları; c3m06/c4m02/c4m05/c5m05 goto adımlarına sure + basarisiz.
 - v155: G1e3 canlı görev kişileri (`gorev_kisi3d` CANLI: 7 m'de selam + dönme, baş takibi, `dialogue_box.konusan()` ile konuşan kişi "konus" kipi; karakter3d yeni kipler "konus"/"selam"), missions.json 24 goto adımına daha kisiler (Bölüm 1-6).
 - v154: G1e2 görev kişileri ana görevde (`gorev_kisi3d._capa`: goto + ardından gelen talk/event), missions.json m09/m10/c2m02/c2m05/c2m03 ve yan y_muhbir goto adımına kisiler.

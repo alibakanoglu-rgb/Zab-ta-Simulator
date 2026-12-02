@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v157 — 02.12.2026 (test bekliyor)
+- **Garson gün içinde de masaları topluyor:** kalktığın ya da boşalan masada kalan çay bardağı, fincan, tabak ve şiş tabağı bir dakikadan eskiyse garson/çaycı boş vaktinde masaya gidip hepsini topluyor ("Bardaklar mutfağa!", "Masa temiz, buyurun oturun!").
+- Oturduğun masaya ve müşterisi olan masalara dokunmuyor; el kaldıran müşteri her zaman önce gelir.
+- **Test:** Kahvehaneye gir, bir masaya otur (E), çay söyle, bardak masaya gelsin → kalk, bir dakika bekle → çaycı masaya gidip bardağı alsın.
+- **Kapatma:** `world3d/mekan_masa.gd` → `TOPLA_ENABLED = false`. Riskler: düşük — garson kapı tarafındaki bir masaya giderken duvara sürtünebilir.
+
 ## v156 — 02.12.2026 (test bekliyor)
 - **Bodrum, Antalya ve Adana görevleri de mekânların içinde geçiyor:** *Kaptan Cemil'in Turu*'nun sonunda Emekli Kaptanlar Kahvesi'nde kaptanlara Cemil'i soruyorsun; *Kaleiçi'nde Halı*'da Kalekapısı Kahvesi'nde Halıcı Mustafa'yla barış çayı; *Kuzen Geldi*'de misafirleri Kazancılar Kahvesi'ne götürüp Adana çayı (ve ezmesi) ısmarlıyorsun; *Duman*'da Kebapçı Mahmut'un Oğlu'nun içinde ustayla bacayı konuşuyorsun.
 - **Dört görev artık süreli:** Barlar Sokağı gürültüsü (30 dk), sıcakta bayılmak üzere olan yün hırkalı teyze (15 dk), Düden falezindeki selfie kalabalığı (20 dk), Kazancılar'daki gözyaşı vakası (20 dk). Geç kalırsan kırmızı GÖREV BAŞARISIZ bandı, amir puanı −1, adım baştan.

@@ -7,6 +7,8 @@ extends RefCounted
 #    tabak, şiş tabağı, kahve fincanı ya da semaver konur (koltuk başına en çok 3, mekânda en çok 40 parça).
 #  * Kapanış: son 20 dakikada garson boş masaların sandalyelerini tek tek masaların üstüne ters çevirir
 #    (sandalyeler artık tek tek düğüm; oyun masaları ve dolu sandalyeler çevrilmez).
+#  * v157 Gündüz toplama: boş koltuktaki bardak/tabak 60 sn'den eskiyse garson boş vaktinde gidip o masayı toplar
+#    (oyuncunun oturduğu ve müşterili koltuklar dokunulmaz). KAPATMA (yalnız bu): TOPLA_ENABLED = false.
 # KAPATMA: ENABLED = false → sandalyeler eski toplu mesh'e döner, oturma / masaya servis / çevirme olmaz (v148 davranışı).
 
 const ENABLED: bool = true
@@ -15,6 +17,8 @@ const VM = preload("res://world3d/vehicle_mesh.gd")
 const PX: float = 8.0
 const OTUR_MESAFE: float = 1.0
 const EN_COK_ESYA: int = 40
+const TOPLA_ENABLED: bool = true
+const TOPLA_SN: float = 60.0
 
 var oturdu: int = -1                         # mk._seats indeksi (oturulmuyorsa −1)
 var _pm: Dictionary = {}                     # oturan zabıta modelinin karakter durumu
@@ -23,6 +27,7 @@ var _tus: bool = false                       # oturduktan sonra yön tuşları b
 var _dinlen: float = 0.0
 var _esya: Array = []                        # [{"n": Node3D, "s": koltuk}]
 var _is_i: int = -1                          # kapanışta garsonun gittiği sandalye
+var _topla_i: int = -1                       # v157: gündüz artık toplamaya gidilen koltuk
 var _mesh: Dictionary = {}                   # önbellek: sandalye / eşya mesh'leri
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -36,6 +41,7 @@ func temizle() -> void:
 	_pm = {}
 	_esya.clear()
 	_is_i = -1
+	_topla_i = -1
 
 
 # Oyuncu gövdesi gizlensin mi (world3d._update_player)
@@ -311,7 +317,7 @@ func esya_ekle(mk, si: int, tur: String) -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.transform = Transform3D(Basis(Vector3.UP, float(s["yaw"]) + _rng.randf_range(-0.15, 0.15)), Vector3(q.x, ust + 0.004, q.y))
 	mk._root.add_child(mi)
-	_esya.append({"n": mi, "s": si})
+	_esya.append({"n": mi, "s": si, "t": float(mk._t)})
 
 
 func _sil(e: Dictionary) -> void:
@@ -380,9 +386,14 @@ func _kapanista(mk) -> bool:
 
 
 func garson_isi(mk) -> bool:
-	if mk._garson.is_empty() or not _kapanista(mk):
+	if mk._garson.is_empty():
 		_is_i = -1
+		_topla_i = -1
 		return false
+	if not _kapanista(mk):
+		_is_i = -1
+		return _topla_var(mk)
+	_topla_i = -1
 	if _cevrilebilir(mk, _is_i):
 		return true
 	_is_i = -1
@@ -399,9 +410,15 @@ func garson_isi(mk) -> bool:
 
 
 func garson_hedefi(mk) -> Vector2:
-	if _is_i < 0 or _is_i >= mk._seats.size():
+	var hi: int = _is_i
+	if hi < 0:
+		hi = _topla_i
+	if hi < 0 or hi >= mk._seats.size():
 		return mk._garson["p"]
-	var s: Dictionary = mk._seats[_is_i]
+	var s: Dictionary = mk._seats[hi]
+	if not s.has("cp") or not s.has("nrm"):
+		var hp: Vector3 = s["p"]
+		return Vector2(clampf(hp.x, mk._x0 + 0.3, mk._x1 - 0.3), hp.z)
 	var q: Vector2 = (s["cp"] as Vector2) + (s["nrm"] as Vector2) * 0.35
 	return Vector2(clampf(q.x, mk._x0 + 0.3, mk._x1 - 0.3), q.y)
 
@@ -409,6 +426,9 @@ func garson_hedefi(mk) -> Vector2:
 func garson_vardi(mk) -> void:
 	var g: Dictionary = mk._garson
 	g["bekle"] = 0.9
+	if _is_i < 0 and _topla_i >= 0:
+		_topla(mk)
+		return
 	if _is_i < 0 or _is_i >= mk._seats.size():
 		_is_i = -1
 		return
@@ -428,3 +448,48 @@ func garson_vardi(mk) -> void:
 	if n > 0 and _rng.randf() < 0.35:
 		var l: Array = ["Hadi bakalım, sandalyeler masaya!", "Yarın erkenden açıyoruz abi.", "Paspas geliyor, ayaklar yukarı!"]
 		mk._balon({"p": g["p"], "ayakta": true}, String(l[_rng.randi() % l.size()]))
+
+
+# ---------- v157: gündüz boş masaların artıklarını toplama ----------
+func _artik(mk, si: int) -> bool:
+	return si >= 0 and si < mk._seats.size() and si != oturdu and not _dolu(mk, si)
+
+
+func _ayni_masa(mk, a: int, b: int) -> bool:
+	if a == b:
+		return true
+	var sa: Dictionary = mk._seats[a]
+	var sb: Dictionary = mk._seats[b]
+	return sa.has("mc") and sb.has("mc") and (sa["mc"] as Vector2).distance_to(sb["mc"]) < 0.05
+
+
+func _topla_var(mk) -> bool:
+	if not TOPLA_ENABLED:
+		_topla_i = -1
+		return false
+	if _topla_i >= 0:
+		for e in _esya:
+			if _ayni_masa(mk, int(e["s"]), _topla_i) and _artik(mk, int(e["s"])):
+				return true
+		_topla_i = -1
+	var simdi: float = float(mk._t)
+	for e in _esya:
+		var si: int = int(e["s"])
+		if simdi - float(e.get("t", simdi)) > TOPLA_SN and _artik(mk, si):
+			_topla_i = si
+			return true
+	return false
+
+
+func _topla(mk) -> void:
+	var n: int = 0
+	if _topla_i < mk._seats.size():
+		for e in _esya.duplicate():
+			var si: int = int(e["s"])
+			if _ayni_masa(mk, si, _topla_i) and _artik(mk, si):
+				_sil(e)
+				n += 1
+	_topla_i = -1
+	if n > 0 and _rng.randf() < 0.3:
+		var l: Array = ["Şunları bir alayım.", "Masa temiz, buyurun oturun!", "Bardaklar mutfağa!", "Bu masa boşaldı, silelim bari."]
+		mk._balon({"p": mk._garson["p"], "ayakta": true}, String(l[_rng.randi() % l.size()]))
