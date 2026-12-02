@@ -48,6 +48,7 @@ var gece_tr = preload("res://world/gece_trafik.gd").new()   # v91 U6b gece park 
 var metrobus = preload("res://world/metrobus.gd").new()   # v80 U4b metrobüs koridoru, üst geçitli istasyonlar (ENABLED)
 var metrobus2 = preload("res://world/metrobus.gd").new()   # v125 U4c-2 Mecidiyeköy–Zincirlikuyu kesiti (routes.json "mb2")
 var mb_aktarma = preload("res://world/metrobus_aktarma.gd").new()   # v138 U4c-3 köprü seferi (ENABLED)
+var esnaf_ihbar = preload("res://world/esnaf_ihbar.gd").new()   # v139 F3e pazar dışı esnaf ihbarı (ENABLED)
 const MB_IKINCI_HAT: bool = true             # v125 KAPATMA: false → ikinci kesit kurulmaz (yol karoları kalır, metrobüsler durmadan gider)
 var metrobus_hatlar: Array = []               # v125: tüm hatlar; "metrobus" o an oyuncuya en yakın (etkin) hat
 var ust_gecit = preload("res://world/ust_gecit.gd").new()   # v87 U4c-b metrobüs üst geçidinde yürüme (ENABLED)
@@ -185,6 +186,8 @@ func _build_world() -> void:
 		metrobus_hatlar.append(metrobus2)
 	add_child(mb_aktarma)
 	mb_aktarma.setup(self)
+	add_child(esnaf_ihbar)
+	esnaf_ihbar.setup(self)
 	add_child(ust_gecit)
 	ust_gecit.setup(self)
 	add_child(simit)

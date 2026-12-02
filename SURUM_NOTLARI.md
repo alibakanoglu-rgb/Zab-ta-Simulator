@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v139 — 02.12.2026 (test bekliyor)
+- **Pazar seni seviyorsa sokakta da arkanda:** itibarı "güler yüzlü" olan bir pazarın semtinde (pazarın dışında, ~300 m içinde) gezerken o pazarın esnafı ara ara telsizden ihbar eder: "Amirim, Hamdi Bakkal tarafında kaldırımı masa kaplamış, yayalar yola iniyor. Benden duymuş olma."
+- İhbar edilen yerde gerçekten bir işgal nesnesi (sandalye, masa, tezgâh, kasa ya da tabela) belirir; üstünde turuncu **!** yanar, telefon haritanda işaret boşsa oraya düşer (M haritası ve mini harita gösterir).
+- ~5 dakika içinde gidip Q ile uyarırsan ya da E ile toplarsan: pazarın itibarı +1, Amir +1, telsizden teşekkür. Yetişemezsen sahibi kendisi toplar, ceza yok.
+- Pazar başına günde en fazla 2 ihbar, saat 08-21 arası; araçta yolcuyken, menü/telefon açıkken ihbar gelmez.
+- **Test:** bir pazarda doğru kararlarla itibarı "güler yüzlü"ye çıkar (yeşil halka) → pazardan çıkıp 100-300 m uzaklaş, ~35 sn gez.
+- **Kapatma:** `world/esnaf_ihbar.gd` → `ENABLED = false`. Riskler: düşük — nesne bazen dar bir ara sokağa ya da duvar dibine düşebilir; işaret yerden 1.9 m yukarıda.
+
 ## v138 — 02.12.2026 (test bekliyor)
 - **Metrobüsle Boğaz'ı geç:** iki metrobüs kesiti artık bağlı. Zincirlikuyu peronunda E → "Köprü seferi: Boğaz'ı geç → Altunizade"; Altunizade peronunda da tersi (Zincirlikuyu, Avrupa yakası). Ek ücret yok, aynı kartla.
 - Seçince ekran kararır, "Boğaz Köprüsü" yazısının altında köprüdeki metrobüsten küçük bir an anlatılır (telefonlarını cama dayayan yolcular, klima kavgası, Ortaköy'e iç çeken teyze...), sonra karşı yakada metrobüsün içinde açılırsın. Metrobüs içeri doğru devam eder; kapılar açıkken E ile inebilir ya da yolculuğa devam edebilirsin.
