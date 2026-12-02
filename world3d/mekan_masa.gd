@@ -159,7 +159,7 @@ func otur(mk, i: int) -> void:
 		KR.poz(_pm, "koltuk", float(mk._t), 0.7)
 	var l: Dictionary = {
 		"kahvehane": "Boş bir sandalyeye ilistin. Yan masadaki amca gazetenin üstünden baktı, başıyla onayladı.",
-		"bahce": "Çınarın gölgesinde bir masaya kuruldun. Çaycı da, martılar da seni gördü.",
+		"bahce": "Çınarın gölgesinde bir masaya kuruldun. Çaycı da, %s seni gördü." % ("martılar da" if bool(mk.get("_deniz")) else "güvercinler de"),
 		"lokanta": "Masaya oturdun. Garson sen daha yerleşmeden ekmek sepetini koydu.",
 		"ocakbasi": "Ocağı gören bir yere oturdun. Közün sıcağı yüzüne vurdu.",
 		"borekci": "Mermer masaya oturdun. Börek kokusu masaya senden önce oturmuştu."}

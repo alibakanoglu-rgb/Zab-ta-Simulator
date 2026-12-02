@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v170 — 02.12.2026 (test bekliyor)
+- **Gülhane çay bahçesi artık deniz görmüyor** (kullanıcı hatası: parkın içinde Boğaz, vapur ve martı vardı). Neden: tek bir bahçe şablonu vardı, her çay bahçesine deniz + karşı kıyı + vapur + martı ekliyordu.
+- Deniz yalnız gerçekten kıyıdaki bahçelerde kaldı (Samatya Sahil, Moda, Kadıköy, Beşiktaş, Cihangir). **Gülhane, Güvercin (Yeni Cami meydanı)** gibi diğerlerinde korkuluğun ötesi: çim, ağaçlar, park yolu, bank ve lambalar, uzakta mahalle apartmanları ve cami silueti.
+- Park bahçesinde vapur/martı/Boğaz geçen replikler ve manzara metinleri değişti ("Park manzarası", güvercinler, tavla zarları).
+- **Test:** Gülhane Çay Bahçesi'ne gir, çite doğru yürü: çim ve ağaç görmelisin, su yok; Moda Çay Bahçesi'nde deniz eskisi gibi.
+- **Kapatma:** `world3d/cay_bahcesi3d.gd` içinde `DENIZLI_AD` listesine mekân adının bir parçasını eklersen o bahçe yine deniz görür. Riskler: düşük.
+
 ## v169 — 02.12.2026 (test bekliyor)
 - **F6: ekran görüntüsü (P6b):** hem normal oyunda hem hayalet modunda F6'ya basınca o anki görüntü `tarama` klasörüne kaydedilir (dosya adında gün, saat ve harita konumu var); ekranda tam yolu yazar.
 - Amaç: hayalet moduyla semt semt gezerken bozuk gördüğün yerleri (havada nesne, yol kopukluğu, bina içine giren araç) kaydetmek; dosya adındaki konumla oraya doğrudan dönülebilir.

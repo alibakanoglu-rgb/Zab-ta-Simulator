@@ -27,6 +27,17 @@ const BX1: float = 10.0
 const BD: float = 15.0
 const B_ACIK: Array = [7.0, 24.0]
 const CINAR: Array = [Vector3(-7.0, 11.6, 1.1), Vector3(-6.6, 4.6, 1.0), Vector3(-2.4, 6.2, 1.15), Vector3(7.0, 6.4, 1.05), Vector3(4.2, 12.9, 0.95)]
+# v166: yalnız gerçekten deniz kıyısında olan bahçelerde deniz/vapur/martı var; Gülhane, Güvercin (Yeni Cami) gibi
+# park/meydan bahçelerinde yeşil çim, ağaç, mahalle siluetleri ve cami silueti görünür.
+const DENIZLI_AD: Array = ["Sahil", "Moda", "Kadıköy", "Beşiktaş", "Cihangir"]
+const DENIZ_SOZ: Array = ["Vapur", "vapur", "kıyı", "martı", "Boğaz", "suya", "Martı"]
+const PARK_MANZARA: Array = ["Çınarın dalları rüzgârda salındı; yaprak tam çay bardağına düştü. Çaycı \"Demlik hediye\" dedi.",
+	"Parkta bir güvercin sürüsü havalandı, üç tanesi hemen dönüp masana kondu. Simit yok diye tek tek yüzüne baktılar.",
+	"Uzaktan bir ezan sesi, yakında tavla zarları. İstanbul bu: aynı anda iki ayrı huzur.",
+	"Yan masadaki amca tavlada mars oldu, ama \"Zar kötüydü\" diyerek durumu kurtardı."]
+const PARK_MANZARA_GECE: Array = ["Park lambaları yandı, çınarın gölgesi taşa uzandı. Bir kedi sessizce masaların altından geçti.",
+	"Gece park sakin; bir yerlerden tavla zarı sesi, bir yerlerden \"Mars!\" sesi geliyor.",
+	"Ampul zincirleri sallandı, semaver tek bir fokurtu daha attı. Çaycı \"Son çaylar\" diye seslendi."]
 const SIMIT_YOL: Array = [Vector2(0.0, 0.6), Vector2(0.0, 4.0), Vector2(-1.0, 8.0), Vector2(-1.4, 11.0), Vector2(-1.6, 13.0),
 	Vector2(-0.2, 11.4), Vector2(5.6, 11.6), Vector2(6.0, 7.5), Vector2(5.4, 4.5), Vector2(1.6, 3.6), Vector2(0.0, 0.6)]
 const SIMIT_DUR: Array = [2, 4, 7, 9]        # bu duraklarda 3 sn durup bağırır
@@ -53,6 +64,7 @@ var _sea_mat: ShaderMaterial = null
 var _pen_mat: StandardMaterial3D = null      # gece yanan pencereler (unshaded, renk gece_k ile açılır)
 var _isik_mat: StandardMaterial3D = null     # ampul zinciri / fener camı
 var _uz_mat: StandardMaterial3D = null       # uzak kıyı (gölge yok)
+var _deniz: bool = true                      # v166: bu bahçe deniz kıyısında mı (manzara ve metinler buna göre)
 var _gemiler: Array = []                     # {"n": Node3D, "x", "z", "v", "bati"}
 var _martilar: Array = []                    # {"n": Node3D, "c": Vector3, "r", "w", "ph"}
 var _kediler: Array = []                     # {"n": Node3D, "p": Vector2, "h": Vector2, "bekle"}
@@ -80,6 +92,31 @@ func setup(wd) -> void:
 
 
 # ---------- tip / saat / giriş ----------
+func _deniz_mi(v: Dictionary) -> bool:
+	var n: String = String(v.get("n", ""))
+	for k in DENIZLI_AD:
+		if n.contains(String(k)):
+			return true
+	var d: String = String(v.get("d", ""))
+	return d.contains("Deniz") or d.contains("Boğaz") or d.contains("Rıhtım")
+
+
+# Deniz yoksa denizle ilgili replikleri ayıkla.
+func _uygun(l: Array) -> Array:
+	if _deniz:
+		return l
+	var r: Array = []
+	for x in l:
+		var ok: bool = true
+		for w in DENIZ_SOZ:
+			if String(x).contains(String(w)):
+				ok = false
+				break
+		if ok:
+			r.append(x)
+	return r if not r.is_empty() else l
+
+
 func _bahce_mi(v: Dictionary) -> bool:
 	return ENABLED and BAHCE_ENABLED and String(v.get("c", "")) == "kahve" and String(v.get("n", "")).contains("Çay Bahçesi")
 
@@ -121,9 +158,9 @@ func gir(v: Dictionary) -> bool:
 	if bool(_wd.main.weather.raining):
 		Game.toast.emit("%s: yağmurda bile dolu. Çaycı tepsiyi naylonla örtmüş, çınarlar şemsiye yerine geçiyor." % n)
 	elif float(_wd.night_k) > 0.5:
-		Game.toast.emit("%s: ampul zincirleri yanmış, karşı kıyının ışıkları suda titriyor. Semaver hâlâ fokurduyor." % n)
+		Game.toast.emit(("%s: ampul zincirleri yanmış, karşı kıyının ışıkları suda titriyor. Semaver hâlâ fokurduyor." if _deniz else "%s: ampul zincirleri yanmış, park lambaları çınarların arasından titriyor. Semaver hâlâ fokurduyor.") % n)
 	else:
-		Game.toast.emit("%s'ne girdin. Çınar gölgesi, semaverin fokurtusu ve Boğaz'dan gelen vapur düdüğü aynı anda karşıladı." % n)
+		Game.toast.emit(("%s'ne girdin. Çınar gölgesi, semaverin fokurtusu ve Boğaz'dan gelen vapur düdüğü aynı anda karşıladı." if _deniz else "%s'ne girdin. Çınar gölgesi, semaverin fokurtusu ve tavla zarlarının sesi aynı anda karşıladı.") % n)
 	if yasam != null:
 		yasam.ziyaret(self)
 	return true
@@ -141,6 +178,7 @@ func _kur(v: Dictionary, t: String) -> void:
 	acik_hava = true
 	_v = v
 	tip = t
+	_deniz = _deniz_mi(v)
 	var c: Dictionary = _cerceve(v)
 	_a = c["a"]
 	_f = c["f"]
@@ -176,7 +214,10 @@ func _kur(v: Dictionary, t: String) -> void:
 	_masalar(st, gl)
 	_zincirler(st, isk)
 	_cicekler(st)
-	_kiyi(uz, pen)
+	if _deniz:
+		_kiyi(uz, pen)
+	else:
+		_park_manzara(uz, pen)
 	for pair in [[st, _mat, true], [gl, _glow, false], [pen, _pen_mat, false], [isk, _isik_mat, false], [uz, _uz_mat, false]]:
 		var mi: MeshInstance3D = MeshInstance3D.new()
 		mi.mesh = (pair[0] as SurfaceTool).commit()
@@ -184,14 +225,15 @@ func _kur(v: Dictionary, t: String) -> void:
 		if not bool(pair[2]):
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_root.add_child(mi)
-	var sea: MeshInstance3D = MeshInstance3D.new()
-	var pm: PlaneMesh = PlaneMesh.new()
-	pm.size = Vector2(4000.0, 4000.0)
-	sea.mesh = pm
-	sea.material_override = _sea_mat
-	sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	sea.position = Vector3(0.0, DENIZ_Y, 0.0)
-	_root.add_child(sea)
+	if _deniz:
+		var sea: MeshInstance3D = MeshInstance3D.new()
+		var pm: PlaneMesh = PlaneMesh.new()
+		pm.size = Vector2(4000.0, 4000.0)
+		sea.mesh = pm
+		sea.material_override = _sea_mat
+		sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		sea.position = Vector3(0.0, DENIZ_Y, 0.0)
+		_root.add_child(sea)
 	_soz = Label3D.new()
 	_soz.font = FONT
 	_soz.font_size = 40
@@ -209,8 +251,9 @@ func _kur(v: Dictionary, t: String) -> void:
 		Vector2(1.8, 4.4), Vector2(6.8, 4.0), Vector2(5.6, 7.0), Vector2(7.9, 9.8), Vector2(5.9, 11.8), Vector2(-0.8, 12.2), Vector2(-5.4, 12.6)])
 	_simitci_kur()
 	_kedi_kur()
-	_gemi_kur()
-	_marti_kur()
+	if _deniz:
+		_gemi_kur()
+		_marti_kur()
 	if yasam != null:
 		yasam.basla(self)
 
@@ -375,8 +418,13 @@ func _duvarlar(st: SurfaceTool, pen: SurfaceTool, gl: SurfaceTool) -> void:
 			_b(st, kx - 0.03, 2.25 + (0.1 if i % 2 == 0 else 0.0), zb - 0.03, kx + 0.03, 2.31 + (0.1 if i % 2 == 0 else 0.0), zb + 0.03, demir)
 		_blk(kx - 0.06, 0.0, kx + 0.06, 1.3)
 	# deniz tarafı: alçak taş korkuluk, demir parmaklık, aşağı inen rıhtım duvarı
-	_b(st, BX0 - 0.4, ALT_Y, BD, BX1, 0.85, BD + 0.45, tas.lightened(0.04))
-	_b(st, BX0 - 0.42, 0.85, BD - 0.03, BX1, 0.93, BD + 0.48, tas.lightened(0.12))
+	if _deniz:
+		_b(st, BX0 - 0.4, ALT_Y, BD, BX1, 0.85, BD + 0.45, tas.lightened(0.04))
+		_b(st, BX0 - 0.42, 0.85, BD - 0.03, BX1, 0.93, BD + 0.48, tas.lightened(0.12))
+	else:
+		_b(st, BX0 - 0.4, ALT_Y, BD, BX1, 0.3, BD + 0.45, tas.lightened(0.04))        # park tarafı: alçak taş set + çim kenarlık
+		_b(st, BX0 - 0.42, 0.3, BD - 0.03, BX1, 0.4, BD + 0.48, tas.lightened(0.12))
+		_b(st, BX0, 0.4, BD + 0.3, BX1, 0.95, BD + 1.1, Color(0.2, 0.36, 0.18))      # düzgün kesilmiş çit
 	var px: float = BX0
 	while px <= BX1 + 0.01:
 		_b(st, px - 0.025, 0.93, BD + 0.2, px + 0.025, 1.38, BD + 0.25, demir)
@@ -747,6 +795,60 @@ func _kiyi(uz: SurfaceTool, pen: SurfaceTool) -> void:
 
 
 # ---------- hareketli süsler ----------
+# v166: deniz olmayan bahçelerde korkuluğun ötesi: çim, ağaçlar, uzakta mahalle apartmanları ve bir cami silueti.
+# Çim düzlemi altındaki gerçek şehri örter (deniz düzlemi gibi).
+func _park_manzara(uz: SurfaceTool, pen: SurfaceTool) -> void:
+	var cim: Color = Color(0.3, 0.42, 0.24)
+	_q(uz, Vector3(-2000.0, -0.1, -7.5), Vector3(2000.0, -0.1, -7.5), Vector3(2000.0, -0.1, 2000.0), Vector3(-2000.0, -0.1, 2000.0), Vector3.UP, cim)
+	_q(uz, Vector3(-2000.0, -0.1, -2000.0), Vector3(2000.0, -0.1, -2000.0), Vector3(2000.0, -0.1, -7.5), Vector3(-2000.0, -0.1, -7.5), Vector3.UP, Color(0.34, 0.33, 0.31))
+	var yesil: Array = [Color(0.22, 0.4, 0.2), Color(0.28, 0.46, 0.22), Color(0.2, 0.36, 0.22), Color(0.34, 0.5, 0.24)]
+	# park yolu: kapı hattından uzağa giden açık taş şerit
+	_q(uz, Vector3(-1.1, -0.05, BD + 1.1), Vector3(1.1, -0.05, BD + 1.1), Vector3(2.6, -0.05, BD + 95.0), Vector3(-2.6, -0.05, BD + 95.0), Vector3.UP, Color(0.66, 0.62, 0.55))
+	for i in range(70):
+		var x: float = _rng.randf_range(-75.0, 75.0)
+		var z: float = BD + _rng.randf_range(5.0, 110.0)
+		if absf(x) < 4.0 and z < BD + 100.0:
+			continue                                         # yol üstünde ağaç yok
+		var h: float = _rng.randf_range(3.0, 6.5)
+		var r: float = _rng.randf_range(2.6, 4.8)
+		_prizma(uz, x, z, -0.1, h, 0.36, 0.26, Color(0.33, 0.25, 0.18), 6)
+		_kure(uz, Vector3(x, h + r * 0.55, z), Vector3(r, r * 0.85, r), yesil[_rng.randi() % yesil.size()], 4, 7)
+	# park bankları + lambaları
+	for k in range(6):
+		var bz: float = BD + 6.0 + float(k) * 14.0
+		for sd in [-1.0, 1.0]:
+			var bx: float = 3.6 * float(sd)
+			_b(uz, bx - 0.8, 0.0, bz - 0.25, bx + 0.8, 0.45, bz + 0.25, Color(0.4, 0.28, 0.18))
+			_b(uz, bx - 0.8, 0.45, bz + 0.22, bx + 0.8, 0.95, bz + 0.28, Color(0.4, 0.28, 0.18))
+		_b(uz, -2.9, 0.0, bz + 5.0 - 0.05, -2.8, 3.4, bz + 5.0 + 0.05, Color(0.12, 0.12, 0.13))
+		_b(pen, -2.98, 3.4, bz + 5.0 - 0.1, -2.72, 3.6, bz + 5.0 + 0.1, Color(1.0, 0.9, 0.65))
+	# uzak mahalle apartmanları halkası (karşıda ve iki yanda)
+	var evr: Array = [Color(0.92, 0.9, 0.84), Color(0.86, 0.8, 0.68), Color(0.9, 0.78, 0.62), Color(0.78, 0.74, 0.7), Color(0.95, 0.94, 0.9), Color(0.84, 0.66, 0.55)]
+	for i in range(34):
+		var ang: float = PI * (0.08 + 0.84 * float(i) / 33.0)
+		var rad: float = _rng.randf_range(150.0, 240.0)
+		var bx2: float = cos(ang) * rad * -1.0
+		var bz2: float = BD + sin(ang) * rad
+		var w: float = _rng.randf_range(14.0, 26.0)
+		var hh: float = _rng.randf_range(14.0, 42.0)
+		var c: Color = evr[_rng.randi() % evr.size()]
+		_b(uz, bx2 - w * 0.5, -0.1, bz2 - 9.0, bx2 + w * 0.5, hh, bz2 + 9.0, c)
+		_b(uz, bx2 - w * 0.5 - 0.6, hh, bz2 - 9.6, bx2 + w * 0.5 + 0.6, hh + 1.6, bz2 + 9.6, Color(0.62, 0.3, 0.2))
+		for wv in range(int(hh / 4.0)):
+			if _rng.randf() < 0.5:
+				_b(pen, bx2 - 3.0, 2.0 + float(wv) * 4.0, bz2 - 9.05, bx2 + 3.0, 3.4 + float(wv) * 4.0, bz2 - 9.0, Color(1.0, 0.84, 0.55))
+	# cami silueti: kubbe, yarım kubbeler ve iki minare
+	var cx: float = 70.0
+	var cz: float = BD + 170.0
+	var tas: Color = Color(0.74, 0.72, 0.68)
+	_b(uz, cx - 22.0, -0.1, cz - 22.0, cx + 22.0, 14.0, cz + 22.0, tas)
+	_kure(uz, Vector3(cx, 14.0, cz), Vector3(18.0, 16.0, 18.0), Color(0.5, 0.55, 0.58), 5, 10, true)
+	for o in [Vector2(-20.0, 24.0), Vector2(22.0, 24.0)]:
+		var ov: Vector2 = o
+		_prizma(uz, cx + ov.x, cz + ov.y, -0.1, 52.0, 1.8, 1.4, Color(0.92, 0.9, 0.86), 8)
+		_prizma(uz, cx + ov.x, cz + ov.y, 52.0, 60.0, 1.9, 0.0, Color(0.45, 0.5, 0.55), 8)
+
+
 func _gemi_kur() -> void:
 	if _ferry_mesh == null:
 		_ferry_mesh = VM.ferry()
@@ -1001,7 +1103,7 @@ func _laf_at() -> void:
 	if _npc.is_empty():
 		return
 	var e: Dictionary = _npc[_rng.randi() % _npc.size()]
-	var l: Array = _satirlar("laf", B_LAF)
+	var l: Array = _uygun(_satirlar("laf", B_LAF))
 	_balon(e, String(l[_rng.randi() % l.size()]))
 
 
@@ -1068,7 +1170,7 @@ func key_e() -> bool:
 			bd = dd
 			en = e
 	if not en.is_empty():
-		var sl: Array = _satirlar("sohbet", B_SOHBET)
+		var sl: Array = _uygun(_satirlar("sohbet", B_SOHBET))
 		var s: String = String(sl[_rng.randi() % sl.size()])
 		_balon(en, s.replace("\"", ""))
 		Game.toast.emit(s)
@@ -1101,7 +1203,7 @@ func hud_prompt() -> Dictionary:
 		if lp.distance_to(e["p"]) < 1.7:
 			return {"prompt": ad, "prompt_sub": "E: sohbet et", "prompt_key": "E"}
 	if lp.y > BD - 1.6:
-		return {"prompt": "Boğaz manzarası", "prompt_sub": "E: korkuluğa dayan (20 dk)", "prompt_key": "E"}
+		return {"prompt": "Boğaz manzarası" if _deniz else "Park manzarası", "prompt_sub": "E: korkuluğa dayan (20 dk)" if _deniz else "E: çite yaslan, parka bak (20 dk)", "prompt_key": "E"}
 	return {}
 
 
@@ -1142,7 +1244,7 @@ func _fal() -> void:
 func _manzara() -> void:
 	Game.advance_minutes(20)
 	var gece: bool = float(_wd.night_k) > 0.5
-	var l: Array = MANZARA_GECE if gece else MANZARA
+	var l: Array = (MANZARA_GECE if gece else MANZARA) if _deniz else (PARK_MANZARA_GECE if gece else PARK_MANZARA)
 	var k: String = "bahce_manzara_%d" % Game.day
 	var s: String = String(l[_rng.randi() % l.size()])
 	if not Game.flags.has(k):
