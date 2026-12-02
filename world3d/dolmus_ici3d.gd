@@ -14,6 +14,7 @@ extends Node3D
 const ENABLED: bool = true
 const DEFAULT_IN: bool = true              # binince içeriden kamerayla başla
 const VM = preload("res://world3d/vehicle_mesh.gd")
+const AY = preload("res://world3d/arac_yolcu3d.gd")   # v133 F1b-2c: şoför ve yolcular iskeletli model (AY.ENABLED kapatır)
 const TR = preload("res://world3d/terrain3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const FLOOR: float = 0.42
@@ -51,6 +52,8 @@ var _next_pass: float = 40.0
 var _radio_i: int = 0
 var _radio_t: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _ay = AY.new()
+var _sofor: Dictionary = {}                  # v133: model şoför (boşsa kutu şoför)
 
 
 func setup(wd) -> void:
@@ -144,6 +147,15 @@ func _sitter(st: SurfaceTool, at: Vector3, f: float, shirt: Color, hair: Color, 
 			pass
 
 
+# v133: oturan yolcu — önce iskeletli model (kalça oturak üstünde, sırtlığa yakın), olmazsa eski kutu kişi.
+func _yolcu(st: SurfaceTool, at: Vector3, f: float, shirt: Color, hair: Color, kind: int, i: int) -> void:
+	var yaw: float = 0.0 if f < 0.0 else PI
+	var hips: Vector3 = Vector3(at.x, FLOOR + 0.52, at.z + 0.1 * -f)
+	if _ay.oturt(_root, i, hips, yaw, -1.0 if at.x < 0.0 else 1.0):
+		return
+	_sitter(st, at, f, shirt, hair, kind, true)
+
+
 func _build() -> void:
 	var st: SurfaceTool = _new_st()
 	var cream: Color = _c(0.86, 0.83, 0.74)
@@ -205,23 +217,27 @@ func _build() -> void:
 	# yolcular: şoför, öndeki iki kişi, arkaya bakan sıra (bize dönük), 3. sıra, en arka
 	var shirts: Array = [_c(0.7, 0.2, 0.2), _c(0.2, 0.4, 0.6), _c(0.85, 0.8, 0.7), _c(0.3, 0.5, 0.3), _c(0.5, 0.3, 0.55), _c(0.9, 0.6, 0.2), _c(0.25, 0.25, 0.28)]
 	var hairs: Array = [_c(0.1, 0.08, 0.06), _c(0.6, 0.6, 0.6), _c(0.35, 0.22, 0.1), _c(0.08, 0.08, 0.08)]
-	_sitter(st, Vector3(0.3, FLOOR, -1.3), -1.0, shirts[1], hairs[0], 1, true)
-	_sitter(st, Vector3(0.68, FLOOR, -1.3), -1.0, shirts[5], hairs[2], 3, true)
-	_sitter(st, Vector3(-0.62, FLOOR, -0.5), 1.0, shirts[2], hairs[1], 2, true)      # teyze, bize bakıyor
-	_sitter(st, Vector3(-0.18, FLOOR, -0.5), 1.0, shirts[0], hairs[1], 0, true)      # gazeteli amca
-	_sitter(st, Vector3(-0.62, FLOOR, 0.45), -1.0, shirts[3], hairs[3], 4, true)     # yanımızdaki
-	_sitter(st, Vector3(-0.62, FLOOR, 1.35), -1.0, shirts[4], hairs[0], 6, true)
-	_sitter(st, Vector3(-0.18, FLOOR, 1.35), -1.0, shirts[6], hairs[2], 7, true)
+	_yolcu(st, Vector3(0.3, FLOOR, -1.3), -1.0, shirts[1], hairs[0], 1, 0)
+	_yolcu(st, Vector3(0.68, FLOOR, -1.3), -1.0, shirts[5], hairs[2], 3, 1)
+	_yolcu(st, Vector3(-0.62, FLOOR, -0.5), 1.0, shirts[2], hairs[1], 2, 2)      # teyze, bize bakıyor
+	_yolcu(st, Vector3(-0.18, FLOOR, -0.5), 1.0, shirts[0], hairs[1], 0, 6)      # gazeteli amca (i=6 → "gazete")
+	_yolcu(st, Vector3(-0.62, FLOOR, 0.45), -1.0, shirts[3], hairs[3], 4, 4)     # yanımızdaki
+	_yolcu(st, Vector3(-0.62, FLOOR, 1.35), -1.0, shirts[4], hairs[0], 6, 5)
+	_yolcu(st, Vector3(-0.18, FLOOR, 1.35), -1.0, shirts[6], hairs[2], 7, 7)
+	var bi: int = 8
 	for bx in [-0.6, -0.15, 0.3, 0.72]:
-		_sitter(st, Vector3(float(bx), FLOOR, 2.2), -1.0, shirts[(int(bx * 10.0) + 9) % 7], hairs[int(absf(bx) * 10.0) % 4], int(absf(bx) * 10.0), true)
+		_yolcu(st, Vector3(float(bx), FLOOR, 2.2), -1.0, shirts[(int(bx * 10.0) + 9) % 7], hairs[int(absf(bx) * 10.0) % 4], int(absf(bx) * 10.0), bi)
+		bi += 1
 	# oyuncu: zabıta lacivert gömlek, başsız (kamera başında)
 	_sitter(st, Vector3(ME.x, FLOOR, ME.z), -1.0, _c(0.16, 0.2, 0.34), _c(0.1, 0.1, 0.1), 4, false)
 	# şoför: bıyık, elleri direksiyonda
 	var drv: Vector3 = Vector3(-0.45, FLOOR, -1.3)
-	_sitter(st, drv, -1.0, _c(0.85, 0.85, 0.82), _c(0.12, 0.1, 0.08), 4, true)
-	VM.box(st, drv + Vector3(0.0, 1.3, -0.12), Vector3(0.12, 0.03, 0.02), _c(0.1, 0.08, 0.06))    # bıyık
-	for hx in [-0.16, 0.16]:
-		VM.box(st, drv + Vector3(float(hx), 0.98, -0.3), Vector3(0.09, 0.09, 0.36), _c(0.85, 0.85, 0.82))
+	_sofor = _ay.sofor(_root, "dolmuscu", Vector3(drv.x, FLOOR + 0.52, drv.z + 0.12))
+	if _sofor.is_empty():
+		_sitter(st, drv, -1.0, _c(0.85, 0.85, 0.82), _c(0.12, 0.1, 0.08), 4, true)
+		VM.box(st, drv + Vector3(0.0, 1.3, -0.12), Vector3(0.12, 0.03, 0.02), _c(0.1, 0.08, 0.06))    # bıyık
+		for hx in [-0.16, 0.16]:
+			VM.box(st, drv + Vector3(float(hx), 0.98, -0.3), Vector3(0.09, 0.09, 0.36), _c(0.85, 0.85, 0.82))
 	_mesh(_root, st, _mat)
 	# camlar: yan bantlar, ön cam, arka cam
 	var sg: SurfaceTool = _new_st()
@@ -260,6 +276,9 @@ func _build() -> void:
 		var sn: Node3D = Node3D.new()
 		sn.position = Vector3(0.5, FLOOR, -0.15 + float(k2) * 0.55)
 		_root.add_child(sn)
+		_standers.append(sn)
+		if _ay.ayakta(sn, 20 + k2, 1.35):
+			continue                                                                # v133: model yolcu (tavan alçak: kol yarı kalkık)
 		var ss: SurfaceTool = _new_st()
 		var sh: Color = [_c(0.3, 0.45, 0.65), _c(0.75, 0.55, 0.3)][k2]
 		var sk: Color = [_c(0.86, 0.66, 0.5), _c(0.72, 0.52, 0.38)][k2]
@@ -271,7 +290,6 @@ func _build() -> void:
 		if k2 == 1:
 			VM.box(ss, Vector3(-0.22, 0.85, 0.0), Vector3(0.14, 0.25, 0.08), _c(0.95, 0.95, 0.93))   # poşet
 		_mesh(sn, ss, _mat)
-		_standers.append(sn)
 	# elden ele giden para
 	_note = Node3D.new()
 	_root.add_child(_note)
@@ -383,6 +401,11 @@ func _process(delta: float) -> void:
 	for k in _standers.size():
 		var sn: Node3D = _standers[k]
 		sn.rotation = Vector3(sin(_t * 1.7 + float(k)) * 0.04, 0.0, sin(_t * 2.2 + float(k) * 1.3) * 0.06)
+	# v133: model şoför ve yolcular (şoför para gelince başını çevirir, direksiyon yolla oynar)
+	if not _sofor.is_empty():
+		_sofor["dir"] = sin(_t * 0.37) * 0.18 + sin(_t * 1.3) * 0.05
+		_sofor["bas_y"] = lerpf(float(_sofor.get("bas_y", 0.0)), -0.7 if _pass_t > 2.6 else 0.0, clampf(delta * 4.0, 0.0, 1.0))
+	_ay.guncelle(_t)
 	# radyo: istasyon yazısı kayar
 	_radio_t += delta
 	if _radio_t > 14.0:

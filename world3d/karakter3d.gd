@@ -4,7 +4,7 @@ extends RefCounted
 # Kemik eksenleri (fabrika kuralı): X'te + dönüş uzvu öne (−Z) salar; Z'de + dönüş sağ kolu (+X) dışa açar.
 # Kipler: "dur" (nefes, baş çevirme), "yuru" (adım, kol salınımı), "sat" (eli öne uzatıp mal gösterir, ara ara
 # el sallar), "kasa" (iki kol önde kasa tutar), "otur" (yere oturmuş, bacaklar önde, kupayı uzatır), "cay" (çay içer).
-# "it" (v130: simit arabası iter), "tasi" (v131: kasa taşır), "sur" (v132: direksiyonda). Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci),
+# "it" (v130: simit arabası iter), "tasi" (v131: kasa taşır), "sur" (v132: direksiyonda), "koltuk"/"tutun" (v133: araç içi yolcu). Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci),
 # world3d/yaya_model3d.gd (yayalar, pazar, simitçi arabası). Uzakta eski MultiMesh gövde kalır.
 # KAPATMA: ENABLED = false → hiçbir model yüklenmez, sokak hayatı eskisi gibi kutu gövdeyle çizilir.
 
@@ -196,6 +196,61 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			fa_r = 0.7
 			bak *= 0.15
 			head_x = 0.0
+		"koltuk":
+			# v133: araç koltuğunda oturan yolcu (world3d/arac_yolcu3d.gd). Kök, kalça oturak üstünde olacak şekilde konur.
+			# d["el"]: "" (eller kucakta), "telefon", "gazete", "uyu" (başı düşer, ara ara silkinip uyanır), "cam" (dışarı bakar;
+			# baş açısı d["bas_y"]).
+			th_l = 1.5
+			th_r = 1.45
+			sh_l = -1.4
+			sh_r = -1.35
+			spine = 0.04
+			ua_l = Vector2(0.45, -0.1)
+			ua_r = Vector2(0.45, 0.1)
+			fa_l = 0.95
+			fa_r = 0.95
+			bak *= 0.4
+			match String(d.get("el", "")):
+				"telefon":
+					ua_l = Vector2(0.35, -0.05)
+					ua_r = Vector2(0.35, 0.05)
+					fa_l = 1.7
+					fa_r = 1.9 + sin(t * 2.3 + sd) * 0.05
+					head_x = -0.4
+					bak *= 0.2
+				"gazete":
+					ua_l = Vector2(0.75, -0.25)
+					ua_r = Vector2(0.75, 0.25)
+					fa_l = 1.0
+					fa_r = 1.0
+					head_x = -0.25
+					bak = sin(t * 0.4 + sd) * 0.12
+				"uyu":
+					var uy: float = _dalga(t, 14.0, sd)
+					head_x = -0.55 + sin(t * 0.45 + sd) * 0.06 + uy * 0.5
+					bak = 0.25 * (1.0 - uy) * (1.0 if fmod(sd, 2.0) < 1.0 else -1.0)
+					spine = 0.1
+					ua_l = Vector2(0.3, -0.08)
+					ua_r = Vector2(0.3, 0.08)
+					fa_l = 0.7
+					fa_r = 0.7
+				"cam":
+					bak *= 0.2
+		"tutun":
+			# v133: ayakta, sağ el tavan kayışında/boruda. d["kol"] üst kol açısı (alçak tavanlı dolmuşta küçük),
+			# ön kol yukarıyı gösterecek kadar bükülür; sol el aşağıda (poşet/çanta). Hafif ağırlık aktarımı.
+			var kol: float = float(d.get("kol", 2.4))
+			ua_r = Vector2(kol, 0.14)
+			fa_r = clampf(PI - 0.15 - kol, 0.1, 1.4)
+			ua_l = Vector2(0.08, -0.1)
+			fa_l = 0.35
+			var ag: float = sin(t * 0.6 + sd) * 0.5
+			th_l = 0.04 + ag * 0.04
+			th_r = -0.04 - ag * 0.04
+			sh_l = -maxf(0.0, ag) * 0.08
+			sh_r = -maxf(0.0, -ag) * 0.08
+			hips_off.x = ag * 0.02
+			bak *= 0.6
 		"kasa":
 			ua_l = Vector2(0.4, 0.08)
 			ua_r = Vector2(0.4, -0.08)

@@ -16,6 +16,7 @@ extends Node3D
 const ENABLED: bool = true
 const DEFAULT_IN: bool = true
 const VM = preload("res://world3d/vehicle_mesh.gd")
+const AY = preload("res://world3d/arac_yolcu3d.gd")   # v133 F1b-2c: şoför ve yolcular iskeletli model (AY.ENABLED kapatır)
 const TR = preload("res://world3d/terrain3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const FLOOR: float = 0.35
@@ -62,6 +63,8 @@ var _lean: float = 0.0
 var _bend: float = 0.0
 var _bend_vy: float = 0.0               # körük için ayrı önceki yön (camera() _prev_vy'yi önce günceller)
 var _t: float = 0.0
+var _ay = AY.new()
+var _sofor: Dictionary = {}                  # v133: model şoför (boşsa kutu şoför)
 var _soz_t: float = 25.0
 var _door_k: float = 0.0
 var _door_side: float = 1.0
@@ -186,7 +189,9 @@ func _shell(st: SurfaceTool, sg: SurfaceTool, sl: SurfaceTool, z0: float, z1: fl
 			var an: float = float(k) * TAU / 14.0
 			VM.box(st, wc + Vector3(cos(an) * 0.24, sin(an) * 0.24 * 0.35, sin(an) * 0.24 * -0.94), Vector3(0.07, 0.05, 0.05), dark)
 		_seat(st, -0.68, z0 + 1.1, 0.5, 0.0)
-		_sitter(st, Vector3(-0.68, FLOOR, z0 + 1.1), _c(0.55, 0.68, 0.82), _c(0.12, 0.1, 0.08), 3)
+		_sofor = _ay.sofor(_root, "otobus_soforu", Vector3(-0.68, FLOOR + 0.56, z0 + 1.18))
+		if _sofor.is_empty():
+			_sitter(st, Vector3(-0.68, FLOOR, z0 + 1.1), _c(0.55, 0.68, 0.82), _c(0.12, 0.1, 0.08), 3)
 		_lb(st, -0.9, CEIL - 0.42, z0 + 0.5, 0.9, CEIL - 0.18, z0 + 0.55, _c(0.04, 0.04, 0.04))          # LED panosu
 
 
@@ -278,7 +283,10 @@ func _build() -> void:
 					_seat(s3, float(sx), z, 0.44, o2)
 					n += 1
 					if n % 4 != 0:
-						_sitter(s3, Vector3(float(sx), FLOOR, z + o2), shirts[n % 7], hairs[n % 4], n)
+						# v133: önce iskeletli model (ön bölüm _root, arka bölüm _rear yerel uzayında), olmazsa kutu kişi
+						var ypar: Node3D = _root if o2 == 0.0 else _rear
+						if not _ay.oturt(ypar, n, Vector3(float(sx), FLOOR + 0.56, z + o2 + 0.06), 0.0, -1.0 if float(sx) < 0.0 else 1.0):
+							_sitter(s3, Vector3(float(sx), FLOOR, z + o2), shirts[n % 7], hairs[n % 4], n)
 			z += 0.8
 	_mesh(_root, st, _mat)
 	_mesh(_root, sg, _glass_mat).sorting_offset = -1.0
@@ -403,6 +411,8 @@ func _build() -> void:
 			_root.add_child(sn)
 		sn.position = sp
 		sn.rotation = Vector3(0.0, float((i2 * 53) % 360) * PI / 180.0 * 0.6 - 0.9, 0.0)
+		if _ay.ayakta(sn, i2, 2.35):
+			sn.mesh = null                                                          # v133: kutu yerine model (sallanma tutucuda)
 		_standers.append([sn, sp, sn.rotation.y, mid])
 
 
@@ -544,6 +554,10 @@ func _process(delta: float) -> void:
 			continue
 		var sway: float = _bend * 0.35 if bool(e[3]) else 0.0
 		sn.rotation = Vector3(_lean * 0.12 + sin(_t * 1.5 + float(i2)) * 0.02, float(e[2]) + sway, sin(_t * 1.9 + float(i2) * 0.7) * 0.035 - _bend * 0.08)
+	# v133: model şoför direksiyonu körük açısıyla (dönüş hızı) çevirir, yolcular kipine göre kıpırdar
+	if not _sofor.is_empty():
+		_sofor["dir"] = clampf(_bend / BEND_MAX, -1.0, 1.0) * 0.7
+	_ay.guncelle(_t)
 	# kapılar: istasyonda yalnız perona bakan taraf
 	var si: int = int(v.get("at", -1)) if hold > 0.0 else -1
 	var open: bool = si >= 0 and hold > 0.4

@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v133 — 02.12.2026 (test bekliyor)
+- **Dolmuş, otobüs ve metrobüsün içi artık gerçek insanlarla dolu:** kutu yolcuların yerine teyzeler, amcalar, öğrenciler, kapüşonlu gençler, esnaf — sokaktaki yayalarla aynı iskeletli modeller koltuklarda oturuyor.
+- Oturanlar boş durmuyor: kimi telefona gömülmüş, kimi gazete okuyor, kimi cama dönmüş dışarı bakıyor, kimi uyuklayıp arada bir silkinip uyanıyor.
+- Ayaktakiler kolunu kaldırıp tavan kayışına tutunuyor; frende/virajda eskisi gibi öne-arkaya sallanıyorlar (dolmuşta tavan alçak, kol yarı kalkık).
+- **Yeni şoförler:** dolmuşta güneş gözlüklü, tespihli, bıyıklı "dolmuşçu"; otobüs ve metrobüste açık mavi gömlekli şoför. Direksiyonu virajla çeviriyorlar; dolmuşçu para elden ele gelince başını çevirip alıyor.
+- Model yüklenemezse o koltukta eski kutu yolcu çizilir; araç başına en fazla 48 model.
+- **Kapatma:** `world3d/arac_yolcu3d.gd` → `ENABLED = false` (araç içleri eski kutu kişilere döner; sokaktaki yayalar etkilenmez). Riskler: orta — oturma/tutunma pozları kafadan hesaplandı; diz koltuğa gömülebilir, kayışa uzanan el tavandan taşabilir → ekran görüntüsü at, `karakter3d.gd` "koltuk"/"tutun" kiplerindeki sayılar ve `arac_yolcu3d` kalça yüksekliği (+0.52..0.56) ayarlanır. Binerken ilk sefer kısa bir takılma olabilir (modeller oyun başında araç içlerine yükleniyor).
+
 ## v132 — 02.12.2026 (test bekliyor)
 - **Taksiye binince şoför gerçek karakter:** kutu şoför yerine bıyıklı, mavi gömlekli, tespihli "taksici" modeli koltukta oturuyor; iki eli direksiyonda, virajda kolları direksiyonla birlikte dönüyor.
 - Laf atarken başını arkaya, ara ara aynaya çeviriyor (eskisi gibi, artık modelin başı dönüyor).

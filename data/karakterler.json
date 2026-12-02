@@ -42,7 +42,13 @@
    "bas": "yok", "aksesuar": ["tespih"]},
   "zabita_yedek": {"boy": 1.78, "en": 1.04, "kilo": 1.05, "bas_oran": 1.0, "ten": [0.8, 0.6, 0.46], "sac": [0.1, 0.08, 0.07], "sac_tip": "kisa", "biyik": true,
    "ust": [0.35, 0.45, 0.62], "ust_tip": "ceket", "ust2": [0.13, 0.18, 0.32], "alt": [0.13, 0.18, 0.32], "ayakkabi": [0.08, 0.08, 0.08],
-   "bas": "kasket", "bas_renk": [0.13, 0.18, 0.32], "aksesuar": ["telsiz"]}
+   "bas": "kasket", "bas_renk": [0.13, 0.18, 0.32], "aksesuar": ["telsiz"]},
+  "dolmuscu": {"boy": 1.74, "en": 1.06, "kilo": 1.2, "bas_oran": 1.0, "ten": [0.72, 0.52, 0.38], "sac": [0.12, 0.1, 0.08], "sac_tip": "kisa", "biyik": true,
+   "ust": [0.9, 0.88, 0.82], "ust_tip": "gomlek", "alt": [0.26, 0.24, 0.22], "ayakkabi": [0.1, 0.1, 0.1],
+   "bas": "yok", "aksesuar": ["gozluk", "tespih"]},
+  "otobus_soforu": {"boy": 1.78, "en": 1.04, "kilo": 1.1, "bas_oran": 1.0, "ten": [0.8, 0.6, 0.46], "sac": [0.2, 0.18, 0.16], "sac_tip": "kisa", "biyik": true,
+   "ust": [0.58, 0.74, 0.9], "ust_tip": "gomlek", "alt": [0.12, 0.15, 0.28], "ayakkabi": [0.08, 0.08, 0.08],
+   "bas": "yok", "aksesuar": []}
  },
  "yayalar": {
    "_not": "v129 F1b: yaya tipleri (world3d/people_types.gd sırası). Fabrika taban + varyant → yaya_<ad>_<n>.glb; world3d/yaya_model3d.gd yakındaki yayalarda kullanır.",

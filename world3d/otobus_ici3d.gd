@@ -15,6 +15,7 @@ extends Node3D
 const ENABLED: bool = true
 const DEFAULT_IN: bool = true
 const VM = preload("res://world3d/vehicle_mesh.gd")
+const AY = preload("res://world3d/arac_yolcu3d.gd")   # v133 F1b-2c: şoför ve yolcular iskeletli model (AY.ENABLED kapatır)
 const TR = preload("res://world3d/terrain3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const FLOOR: float = 0.36
@@ -55,6 +56,9 @@ var _prev_vy: float = 0.0
 var _prev_speed: float = 0.0
 var _lean: float = 0.0
 var _t: float = 0.0
+var _ay = AY.new()
+var _sofor: Dictionary = {}                  # v133: model şoför (boşsa kutu şoför)
+var _sur_vy: float = 0.0
 var _soz_t: float = 25.0
 var _door_k: float = 0.0
 var _ldoors: Array = []                     # v109: sol orta kapı kanatları [ön, arka, z]
@@ -196,6 +200,13 @@ func _stander_mesh(shirt: Color, skin: Color, hair: Color, kind: int, head: bool
 	return st.commit()
 
 
+# v133: oturan yolcu — önce iskeletli model (kalça oturak üstünde, sırtlığa yakın), olmazsa eski kutu kişi.
+func _yolcu(st: SurfaceTool, at: Vector3, shirt: Color, hair: Color, n: int) -> void:
+	if _ay.oturt(_root, n, Vector3(at.x, at.y + 0.54, at.z + 0.06), 0.0, -1.0 if at.x < 0.0 else 1.0):
+		return
+	_sitter(st, at, shirt, hair, n)
+
+
 func _build() -> void:
 	var st: SurfaceTool = _new_st()
 	var wall: Color = _c(0.82, 0.82, 0.8)
@@ -248,8 +259,10 @@ func _build() -> void:
 	# şoför
 	var drv: Vector3 = Vector3(-0.72, FLOOR, ZF + 1.15)
 	_seat(st, drv.x, drv.z, 0.5)
-	_sitter(st, drv, _c(0.6, 0.72, 0.85), _c(0.15, 0.12, 0.1), 3)
-	VM.box(st, drv + Vector3(0, 1.33, -0.12), Vector3(0.12, 0.03, 0.02), _c(0.1, 0.08, 0.06))           # bıyık
+	_sofor = _ay.sofor(_root, "otobus_soforu", Vector3(drv.x, FLOOR + 0.54, drv.z + 0.08))
+	if _sofor.is_empty():
+		_sitter(st, drv, _c(0.6, 0.72, 0.85), _c(0.15, 0.12, 0.1), 3)
+		VM.box(st, drv + Vector3(0, 1.33, -0.12), Vector3(0.12, 0.03, 0.02), _c(0.1, 0.08, 0.06))           # bıyık
 	# kart okuyucu (ön kapı yanında)
 	_lb(st, 0.42, FLOOR, -4.42, 0.48, 1.9, -4.36, yellow)
 	_lb(st, 0.36, 1.02, -4.48, 0.54, 1.26, -4.32, _c(0.2, 0.2, 0.22))
@@ -281,13 +294,13 @@ func _build() -> void:
 			_seat(st, float(sx3), z, 0.42)
 			n += 1
 			if n % 3 != 0:
-				_sitter(st, Vector3(float(sx3), _floor_at(z), z), shirts[n % 7], hairs[n % 4], n)
+				_yolcu(st, Vector3(float(sx3), _floor_at(z), z), shirts[n % 7], hairs[n % 4], n)
 		if not _in_door(z) and z > -4.0:
 			for sx4 in [0.95, 0.53]:
 				_seat(st, float(sx4), z, 0.42)
 				n += 1
 				if n % 2 == 0:
-					_sitter(st, Vector3(float(sx4), _floor_at(z), z), shirts[n % 7], hairs[n % 4], n)
+					_yolcu(st, Vector3(float(sx4), _floor_at(z), z), shirts[n % 7], hairs[n % 4], n)
 		z += 0.85
 	if LEFT_DOOR:
 		_lb(st, -HX, FLOOR + 0.6, -0.28, -HX + 0.08, FLOOR + 0.66, 0.05, grey)                        # yaslanma barı (kapının önü boş)
@@ -398,6 +411,8 @@ func _build() -> void:
 		sn.position = sp
 		sn.rotation = Vector3(0.0, float((i2 * 53) % 360) * PI / 180.0 * 0.6 - 0.9, 0.0)
 		_root.add_child(sn)
+		if _ay.ayakta(sn, i2, 2.35):
+			sn.mesh = null                                                          # v133: kutu yerine model (sallanma tutucuda)
 		_standers.append([sn, sp, sn.rotation.y])
 
 
@@ -469,6 +484,7 @@ func _process(delta: float) -> void:
 		_wd.yaw = _veh_yaw()
 		_wd.pitch = 0.55
 		_prev_vy = _wd.yaw
+		_sur_vy = _veh_yaw()
 		_soz_t = _rng.randf_range(15.0, 30.0)
 		var many: int = N_STAND if _rush() else 5
 		for i in _standers.size():
@@ -499,6 +515,13 @@ func _process(delta: float) -> void:
 		if not sn.visible:
 			continue
 		sn.rotation = Vector3(_lean * 0.12 + sin(_t * 1.5 + float(i2)) * 0.02, float(e[2]), sin(_t * 1.9 + float(i2) * 0.7) * 0.035)
+	# v133: model şoför direksiyonu dönüş hızıyla çevirir, yolcular kipine göre kıpırdar
+	if not _sofor.is_empty():
+		var vy2: float = _veh_yaw()
+		var rate: float = wrapf(vy2 - _sur_vy, -PI, PI) / maxf(delta, 0.001)
+		_sur_vy = vy2
+		_sofor["dir"] = lerpf(float(_sofor.get("dir", 0.0)), clampf(-rate * 1.5, -1.0, 1.0), clampf(delta * 4.0, 0.0, 1.0))
+	_ay.guncelle(_t)
 	# kapılar: durakta açık (kanatlar dışa çıkıp yana kayar)
 	var open: bool = float(v.get("hold", 0.0)) > 0.0 and int(v.get("bus_at", -1)) >= 0
 	var face: float = _stop_face(_root.global_transform) if open and LEFT_DOOR else 1.0
