@@ -247,6 +247,9 @@ func setup(m) -> void:
 	carsi = preload("res://world3d/carsi_ici3d.gd").new()   # v75 U3i Mısır Çarşısı içi (ENABLED; eminonu'dan sonra)
 	add_child(carsi)
 	carsi.setup(self)
+	mekan = preload("res://world3d/mekan_ici3d.gd").new()   # v146 İ1 girilebilir mekânlar (ENABLED)
+	add_child(mekan)
+	mekan.setup(self)
 	var halic_metro = preload("res://world3d/halic_metro3d.gd").new()   # v81 U3m Haliç Metro Köprüsü (ENABLED)
 	add_child(halic_metro)
 	halic_metro.setup(self)
@@ -597,7 +600,7 @@ func _process(delta: float) -> void:
 		_update_signs()
 	_update_bubbles()
 	_update_beams()
-	rain.emitting = bool(main.weather.raining)
+	rain.emitting = bool(main.weather.raining) and not (mekan != null and mekan.inside)   # v146: içeride yağmur yok
 	rain.global_position = cam.global_position + Vector3(0.0, 16.0, 0.0)
 
 
@@ -637,6 +640,8 @@ func _update_player(delta: float) -> void:
 	player_root.position = p3(ppx, bob)
 	if carsi != null and carsi.inside:
 		player_root.position.y = float(carsi.floor_y) + bob    # v75: çarşı içi döşemesi
+	if mekan != null and mekan.inside:
+		player_root.position.y = float(mekan.floor_y) + bob    # v146: mekân içi (yer altı hücresi)
 	player_root.position.y += float(main.metrobus.plat_y())    # v80: metrobüs peronu zeminden 35 cm yüksek
 	player_root.position.y += float(main.ust_gecit.lift())     # v87: üst geçit merdiveni / döşemesi
 	if player_body:
@@ -733,6 +738,9 @@ func _update_camera(delta: float) -> void:
 	var pos: Vector3 = target + dir * use
 	if carsi != null and carsi.inside:
 		pos = carsi.cam_fix(target + dir * dist, target)   # v75: kamera çarşı koridorunda, tonozun altında
+	if mekan != null and mekan.inside:
+		pos = mekan.cam_fix(target + dir * dist, target)   # v146: kamera mekân odasının içinde
+	if (carsi != null and carsi.inside) or (mekan != null and mekan.inside):
 		if _cam_snap:
 			cam.global_position = pos
 			_cam_snap = false
@@ -763,6 +771,7 @@ var metro_giris = null                # v63 yer altı hat girişleri (main._open
 var tram3d = null                     # v107 eklemli T1 (world3d/tramvay3d.gd; hide_v iç mekân kancası)
 var vapur3d = null                    # v64 vapur iskeleleri + güverte (oyuncuyu güverteye koyar)
 var eminonu = null                    # v73 Eminönü (v75: tekneye E ile sipariş, çarşı tabanı)
+var mekan = null                      # v146 İ1 mekân içleri (kahvehane, lokanta, ocakbaşı, börekçi)
 var carsi = null                      # v75 Mısır Çarşısı içi (içerideyken kamera/zemin/yürünür alan)
 var guvercin = null                   # v72 güvercin sürüleri (v74: main E ile yem al / at)
 var tram_ici = null                   # v140 F1b-2f tramvay içi (otobus_ici ile aynı kancalar; gövde tramvay3d.hide_v)

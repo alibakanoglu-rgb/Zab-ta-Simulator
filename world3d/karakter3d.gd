@@ -319,6 +319,30 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			spine = -0.05 * at + 0.05 * kur
 			head_x = -0.18
 			bak *= 0.5
+		"okey":
+			# v146 İ1: kahvehanede okey/tavla masasında oturur — sol el istakada, sağ el ara ara taş çeker/atar
+			th_l = 1.5
+			th_r = 1.45
+			sh_l = -1.35
+			sh_r = -1.3
+			spine = 0.14
+			ua_l = Vector2(0.8, -0.15)
+			fa_l = 0.7
+			var ok: float = _dalga(t, 6.5, sd)
+			ua_r = Vector2(0.8 + 0.35 * ok, 0.15 - 0.1 * ok)
+			fa_r = 0.6 + 0.3 * ok
+			head_x = 0.3
+			bak *= 0.3
+		"izgara":
+			# v146 İ1: ocakbaşı ustası / börek kesen — ayakta, iki el tezgâhta, sağ el şişleri çevirir
+			ua_l = Vector2(0.7, -0.1)
+			fa_l = 0.9
+			var iz: float = sin(t * 2.2 + sd)
+			ua_r = Vector2(0.75 + 0.12 * iz, 0.1)
+			fa_r = 0.85 + 0.25 * iz
+			spine = 0.12
+			head_x = 0.25
+			bak *= 0.3
 		"kasa":
 			ua_l = Vector2(0.4, 0.08)
 			ua_r = Vector2(0.4, -0.08)

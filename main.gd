@@ -486,6 +486,9 @@ func _interact() -> void:
 	if taksi.riding:
 		taksi.key_e()                          # v108: takside E = şoföre seslen (yoldaki duraklar karışmasın)
 		return
+	if w3d != null and w3d.mekan != null and w3d.mekan.inside:
+		w3d.mekan.key_e()                      # v146 İ1: mekân içinde E yalnız mekâna (çıkış, tezgâh, sohbet)
+		return
 	if tram.key_e():
 		return                                 # v55: tramvaydayken E = durakta in
 	if vapur.key_e():
@@ -568,6 +571,8 @@ func _interact() -> void:
 	if patrol.nearest(pos) >= 0:
 		_patrol_act(true)
 		return
+	if not v.is_empty() and w3d.mekan != null and w3d.mekan.gir(v):
+		return                                 # v146 İ1: kahvehane/lokanta/ocakbaşı/börekçi kapısı → içeri gir
 	if not v.is_empty() and _open_food(v):
 		return
 	if w3d.guvercin != null and w3d.guvercin.key_e():
@@ -1181,6 +1186,8 @@ func _drive(delta: float) -> void:
 
 # Ayak hizasındaki kutunun dört köşesi de yürünebilir karoda mı?
 func _fits(p: Vector2) -> bool:
+	if w3d != null and w3d.mekan != null and w3d.mekan.inside:
+		return w3d.mekan.fits(p)               # v146 İ1: mekân içinde yalnız oda yürünür
 	if w3d.carsi != null and w3d.carsi.inside:
 		return w3d.carsi.fits(p)               # v75: çarşı içinde yalnız koridor yürünür
 	if ust_gecit.on:
@@ -1300,6 +1307,10 @@ func _update_hud() -> void:
 		var cpp2: Dictionary = w3d.carsi.hud_prompt()
 		if not cpp2.is_empty():
 			st.merge(cpp2, true)               # v75: çarşı kapısı / dükkân
+	if w3d.mekan != null:
+		var mkp: Dictionary = w3d.mekan.hud_prompt()
+		if not mkp.is_empty():
+			st.merge(mkp, true)                # v146 İ1: mekân kapısı / tezgâh / sohbet
 	if String(st.get("prompt", "")) == "" and w3d.eminonu != null:
 		var epp: Dictionary = w3d.eminonu.hud_prompt()
 		if not epp.is_empty():

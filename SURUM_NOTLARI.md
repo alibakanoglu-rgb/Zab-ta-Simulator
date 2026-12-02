@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v146 — 02.12.2026 (test bekliyor)
+- **Mekânlara girebiliyorsun:** kıraathaneler/kahvehaneler, esnaf lokantaları, kebapçı-ocakbaşı-köfteciler ve börekçi/pideciler artık birer iç mekân. Kapıda HUD'da "E: içeri gir" yazar; kapalı saatte "Kapalı" (kahvehane 07-24, lokanta 07-22, ocakbaşı 11-02, börekçi 05-20).
+- **Kahvehane:** L tezgâhta semaver ve demlik, arkada çaycı; sağda dört amcanın oynadığı okey masası, solda tavla, duvarda maç açık TV, "Hesap ödenmeden okey açılmaz" levhası. Garson tepsiyle masalar arasında dolaşır. Tezgâhta E: **çay söyle** (çaycı tepsiyle yanına yürüyüp getirir), **okeye dördüncü ol**, **tavla at**, gazete, maç gecesi maç izle.
+- **Lokanta, ocakbaşı, börekçi:** benmari ve aşçı, kasada patron, ekose örtülü masalar; bakır davlumbazlı ızgarada iki usta, U tezgâhta taburede müşteriler; taş fırında fırıncı, camekânda börek tepsileri, sabah kuyruğu. Her birinin kendi menüsü (tabldot, veresiye defteri, acılı Adana, ustayla laf, sıcak tepsiyi bekle).
+- **Zabıta işi:** her mekânda günde bir **denetim** (kahvehanede fiyat listesi/masada para, lokantada mutfak, ocakbaşında baca filtresi, fırında simit gramajı). Uyarı çıkarsa istatistiğe işlenir.
+- Müşteriler saate göre dolup boşalır (lokanta öğlen, ocakbaşı akşam, fırın sabah); ara ara biri laf atar (başının üstünde balon). Müşterinin yanında E → sohbet.
+- **Test:** Eminönü'nde Hasırcılar Kıraathanesi ya da Tahtakale Okey Salonu, Karaköy Börekçisi, Aksaray Kebapçısı, Ev Yemekleri Lokantası (Tarlabaşı) kapısına git, E → içeride dolaş, tezgâha yaklaşıp E; çıkmak için kapıya dönüp E.
+- **Kapatma:** `world3d/mekan_ici3d.gd` → `ENABLED = false` (kapıda eskisi gibi yemek/çay menüsü açılır). Riskler: orta — oda yönü kapının hangi tarafının bina olduğuna bakılarak seçiliyor, bazı mekânlarda oda yolun üstüne taşabilir (içeride sorun yok, yalnız 2D'de); güneşli saatte içerisi loş görünürse lamba gücü `_process` içindeki `0.7 + 1.1 * nk`; oturan müşterinin kalçası sandalyede birkaç cm havada/gömük olabilir (kalça y 0.53); oda kapının 80 m altında kurulduğu için içeriden dışarı yalnız ışıklı cam olarak görünür.
+
 ## v145 — 02.12.2026 (test bekliyor)
 - **Mısır Çarşısı'nın içi gerçek insanlarla dolu:** koridorda gezinen teyzeler, amcalar, gençler, turistler yakından artık iskeletli karakter modeli; yürürken adım atıp kol sallar, dükkân önünde durunca etrafa bakınır.
 - **Tezgâh arkasında önlüklü esnaf:** baharatçılar ve köşedeki çaycı yakından model; mal gösterir gibi elini uzatır, ara ara el sallar ("Buyrun abla, bakmak bedava!" çağrıları zaten vardı, şimdi kim çağırdığını görüyorsun).
