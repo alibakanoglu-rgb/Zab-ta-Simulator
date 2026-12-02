@@ -626,7 +626,7 @@ func _update_daylight() -> void:
 
 func _update_player(delta: float) -> void:
 	var driving: bool = bool(main.car.driving)
-	player_root.visible = not driving and not bool(main.tram.riding) and not bool(main.dolmus.riding) and not bool(main.otobus.riding) and not bool(main.metrobus.riding) and not bool(main.taksi.riding)     # v108 takside; v55: tramvayda, v65 dolmuşta, v80 metrobüste oyuncu görünmez
+	player_root.visible = not driving and not bool(main.tram.riding) and not bool(main.dolmus.riding) and not bool(main.otobus.riding) and not bool(main.metrobus.riding) and not bool(main.taksi.riding) and not (mekan != null and mekan.masa != null and mekan.masa.gizle())     # v149 mekânda oturan zabıta ayrı model; v108 takside; v55: tramvayda, v65 dolmuşta, v80 metrobüste oyuncu görünmez
 	var ppx: Vector2 = main.player.position
 	var moving: bool = main.last_move.length() > 0.01
 	var running: bool = Input.is_key_pressed(KEY_SHIFT)

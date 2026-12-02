@@ -17,6 +17,7 @@ const KR = preload("res://world3d/karakter3d.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const MY = preload("res://world3d/mekan_yasam.gd")   # v148 İ3: el kaldıran müşteri, mini-oyunlar, müdavim, kapanış, duman (MY.ENABLED)
+const MM = preload("res://world3d/mekan_masa.gd")    # v149 İ3b: oturma, masaya servis, kapanışta sandalye çevirme (MM.ENABLED)
 const PX: float = 8.0
 const DERIN: float = -80.0                  # oda döşemesi (dünya y, m)
 const KAPI_MESAFE: float = 4.5              # kapıya bu kadar yakınken (m) "içeri gir"
@@ -59,6 +60,7 @@ const SOHBET: Dictionary = {
 var _wd = null
 var inside: bool = false
 var yasam = null                            # v148: mekan_yasam.gd örneği (MY.ENABLED değilse null)
+var masa = null                             # v149: mekan_masa.gd örneği (MM.ENABLED değilse null)
 var acik_hava: bool = false                 # v147: açık hava mekânı (çay bahçesi) — yağmur yağar
 var floor_y: float = DERIN
 var tip: String = ""
@@ -108,6 +110,8 @@ func setup(wd) -> void:
 	_win.emission_energy_multiplier = 1.4
 	if MY.ENABLED:
 		yasam = MY.new()
+	if MM.ENABLED:
+		masa = MM.new()
 
 
 # ---------- mekân tipi / çerçeve ----------
@@ -237,6 +241,8 @@ func _bos() -> void:
 	_lights.clear()
 	_garson = {}
 	_soz = null
+	if masa != null:
+		masa.temizle()
 
 
 func _process(delta: float) -> void:
@@ -267,6 +273,8 @@ func _process(delta: float) -> void:
 		if yasam != null:
 			yasam.el_poz(self, ni, e)
 	_garson_adim(delta, lp)
+	if masa != null:
+		masa.adim(self, delta)                  # v149: oturma pozu / kalkma / dinlenme
 	if yasam != null and yasam.adim(self, delta):
 		return
 	_laf_t -= delta
@@ -303,6 +311,8 @@ func _devam_kontrol(m) -> void:
 
 # ---------- main kancaları ----------
 func fits(p: Vector2) -> bool:
+	if masa != null and masa.oturdu >= 0:
+		return false                           # v149: otururken yürünmez (yön tuşu kalkar)
 	var lp: Vector2 = _yerel(p / PX)
 	if lp.x < _x0 + 0.3 or lp.x > _x1 - 0.3 or lp.y < 0.3 or lp.y > _d - 0.3:
 		return false
@@ -331,6 +341,9 @@ func key_e() -> bool:
 		return false
 	var m = _wd.main
 	var lp: Vector2 = _yerel(m.player.position / PX)
+	if masa != null and masa.oturdu >= 0:
+		_menu()                                # v149: masadan sipariş
+		return true
 	if lp.y < 1.6 and absf(lp.x) < 1.6:
 		_cik()
 		var cik: Array = ["Dışarı çıktın. Sokağın gürültüsü kapı kapanınca yeniden yüzüne çarptı.",
@@ -341,6 +354,11 @@ func key_e() -> bool:
 	if lp.distance_to(_tezgah) < 1.8:
 		_menu()
 		return true
+	if masa != null:
+		var si: int = masa.yakin_bos(self, lp)
+		if si >= 0:
+			masa.otur(self, si)
+			return true
 	var en: Dictionary = {}
 	var bd: float = 1.7
 	for e in _npc:
@@ -371,12 +389,16 @@ func hud_prompt() -> Dictionary:
 			return {"prompt": String(v["n"]), "prompt_sub": "Kapalı", "prompt_key": ""}
 		return {"prompt": String(v["n"]), "prompt_sub": "E: içeri gir", "prompt_key": "E"}
 	var lp: Vector2 = _yerel(pm)
+	if masa != null and masa.oturdu >= 0:
+		return masa.hud(self)
 	if lp.y < 1.6 and absf(lp.x) < 1.6:
 		return {"prompt": String(_v.get("n", "")), "prompt_sub": "E: dışarı çık", "prompt_key": "E"}
 	if lp.distance_to(_tezgah) < 1.8:
 		var alt: Dictionary = {"kahvehane": "E: çay söyle · okey · tavla · gazete · denetim", "lokanta": "E: yemek seç · veresiye · mutfak denetimi",
 			"ocakbasi": "E: şiş söyle · ustayla laf · duman denetimi", "borekci": "E: börek / simit al · gramaj denetimi"}
 		return {"prompt": _tezgah_ad, "prompt_sub": String(alt.get(tip, "E")), "prompt_key": "E"}
+	if masa != null and masa.yakin_bos(self, lp) >= 0:
+		return {"prompt": "Boş sandalye", "prompt_sub": "E: otur", "prompt_key": "E"}
 	for e in _npc:
 		if lp.distance_to(e["p"]) < 1.7:
 			return {"prompt": String(_v.get("n", "")), "prompt_sub": "E: sohbet et", "prompt_key": "E"}
@@ -433,6 +455,8 @@ func _menu() -> void:
 		opts.append({"t": String(dt.get(tip, "Denetim")) + " (zabıta)", "cb": _denetim.bind(dk)})
 	if opts.is_empty():
 		return
+	if masa != null:
+		opts = masa.sarmala(self, opts)        # v149: otururken yiyecek/içecek masaya gelir
 	m.menu.open("%s — Enerji: %d/100   Cüzdan: %s ₺" % [String(_v.get("n", "")), Game.energy, Game.fmt(Game.money)], opts)
 
 
@@ -579,9 +603,14 @@ func _garson_adim(delta: float, me: Vector2) -> void:
 	var hedef: Vector2
 	var dur: Array = g["durak"]
 	if bool(g.get("siparis", false)):
-		hedef = me + (Vector2(0.0, 0.8) if me.y < _d - 1.2 else Vector2(0.0, -0.8))
+		if masa != null and masa.oturdu >= 0:
+			hedef = masa.yan_nokta(self)       # v149: oturan oyuncunun sandalyesinin yanı
+		else:
+			hedef = me + (Vector2(0.0, 0.8) if me.y < _d - 1.2 else Vector2(0.0, -0.8))
 	elif yasam != null and yasam.garson_mesgul():
 		hedef = yasam.garson_hedefi(self)       # v148: el kaldıran müşteriye / tezgâha
+	elif masa != null and masa.garson_isi(self):
+		hedef = masa.garson_hedefi(self)        # v149: kapanışta boş masanın sandalyesine
 	else:
 		hedef = dur[int(g["i"]) % dur.size()]
 	if float(g["bekle"]) > 0.0:
@@ -597,8 +626,15 @@ func _garson_adim(delta: float, me: Vector2) -> void:
 			Game.eat(15, 4)
 			_balon({"p": p, "ayakta": true}, "Buyur abi, tavşan kanı!")
 			Game.toast.emit("Çaycı bardağı önüne koydu: \"Afiyet olsun zabıta bey.\" (15 ₺, enerji +4)")
+			if masa != null:
+				masa.oyuncu_servis(self)
 		elif yasam != null and yasam.garson_mesgul():
+			var serv: int = int(yasam.cagiran) if int(yasam.asama) == 3 else -1
 			yasam.garson_vardi(self)
+			if masa != null and serv >= 0:
+				masa.npc_servis(self, serv)     # v149: servis edilen müşterinin masasına bardak/tabak
+		elif masa != null and masa.garson_isi(self):
+			masa.garson_vardi(self)
 		else:
 			g["i"] = int(g["i"]) + 1
 			g["bekle"] = _rng.randf_range(1.5, 4.0)
@@ -880,10 +916,16 @@ func _masa(st: SurfaceTool, x: float, z: float, w: float, dd: float, ust: Color,
 			var cp: Vector2 = Vector2(x, z) + nrm * mesafe + tan * off
 			var dv: Vector2 = Vector2(x, z) + tan * off - cp
 			var yaw: float = atan2(-dv.x, -dv.y)
-			_sandalye(st, cp.x, cp.y, yaw, tabure, sc)
+			var ek: Dictionary = {}
+			if masa != null:
+				ek = masa.sandalye(self, cp, yaw, tabure, sc, nrm, Vector2(x, z))   # v149: sandalye tek düğüm (çevrilebilir)
+			if ek.is_empty():
+				_sandalye(st, cp.x, cp.y, yaw, tabure, sc)
 			_blk(cp.x - 0.2, cp.y - 0.2, cp.x + 0.2, cp.y + 0.2)
 			var hp: Vector2 = cp - nrm * 0.03
-			_seats.append({"p": Vector3(hp.x, 0.53, hp.y), "yaw": yaw, "oyun": oyun, "m": Vector2(x, z)})
+			var sd: Dictionary = {"p": Vector3(hp.x, 0.53, hp.y), "yaw": yaw, "oyun": oyun, "m": Vector2(x, z)}
+			sd.merge(ek)
+			_seats.append(sd)
 			if cay:
 				var tp: Vector2 = Vector2(x, z) + nrm * ((dd if nrm.y != 0.0 else w) * 0.5 - 0.15) + tan * (off + 0.12)
 				_cay(st, tp.x, tp.y)
@@ -1067,7 +1109,7 @@ func _ocakbasi(st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 		var tx: float = -2.4 + float(k3) * 1.2
 		_sandalye(st, tx, 4.55, 0.0, true, Color(0.25, 0.2, 0.18))
 		_blk(tx - 0.2, 4.35, tx + 0.2, 4.75)
-		_seats.append({"p": Vector3(tx, 0.53, 4.5), "yaw": PI, "oyun": "", "m": Vector2(tx, 5.4)})
+		_seats.append({"p": Vector3(tx, 0.53, 4.5), "yaw": PI, "oyun": "", "m": Vector2(tx, 5.4), "ust": 1.05})
 		_b(st, tx - 0.15, 1.05, 5.1, tx + 0.15, 1.07, 5.4, Color(0.95, 0.95, 0.92))
 		_b(st, tx - 0.1, 1.07, 5.15, tx + 0.1, 1.1, 5.35, Color(0.7, 0.3, 0.12))
 	_tezgah = Vector2(3.9, 5.0)

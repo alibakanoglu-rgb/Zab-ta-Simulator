@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v149 — 02.12.2026 (test bekliyor)
+- **Masaya oturabiliyorsun:** kahvehane, lokanta, ocakbaşı, börekçi ve çay bahçesinde boş bir sandalyenin yanına gel, ekranda "Boş sandalye — E: otur" çıkar. E ile zabıta sandalyeye oturur (müşterilerle aynı oturma pozu). Otururken E = menü doğrudan masadan; "Çay söyle" dersen çaycı tepsiyle sandalyenin yanına gelir. Yürümeye başlayınca (W/A/S/D) kalkarsın. Otururken yavaşça dinlenirsin (enerji 70'e kadar yarım dakikada +1).
+- **Sipariş masaya gerçekten geliyor:** çaycı sana ya da el kaldıran müşteriye servis edince masaya çay bardağı (tabağı, kaşığıyla) konur; otururken yemek seçersen tabak (lokanta/börekçi), ocakbaşında lavaşlı şiş tabağı + ayran, kahve falında lokumlu fincan, çay bahçesinde semaver gelir. Boş bardaklar masada birikir (koltuk başına en çok 3).
+- **Kapanışta sandalyeler masaya:** kapanmaya 20 dk kala garson boş masaları tek tek dolaşıp sandalyeleri ters çevirip masaların üstüne koyar, o masadaki bardak/tabakları da toplar ("Paspas geliyor, ayaklar yukarı!"). Dolu masalara ve okey/tavla masalarına dokunmaz.
+- **Test:** bir kahvehaneye gir, boş sandalyeye yaklaş → E: otur → E: çay söyle → çaycı gelip bardağı önüne koymalı, zabıta çay yudumlamalı; W ile kalk. Ocakbaşında otur, Adana söyle (tabak). Kahvehanede saat 23:40'ı bekle (sandalyeler masaya).
+- **Kapatma:** `world3d/mekan_masa.gd` → `ENABLED = false` (sandalyeler eski toplu mesh'e döner; oturma, masaya servis, sandalye çevirme olmaz; v148 davranışı). Riskler: orta — oturan zabıta modeli `zabita_yedek` (eski yedek model, üniforma farklı görünebilir); ters sandalyenin sırtlığı masa kenarından sarkar, çok dar masada masa üstündeki sabit çay bardağıyla iç içe geçebilir; dört yanlı masalarda yalnız uzun kenardakiler çevrilir; sandalyeler artık gölge atmıyor.
+
 ## v148 — 02.12.2026 (test bekliyor)
 - **Müşteriler garson çağırıyor:** kahvehane, lokanta, ocakbaşı, börekçi ve çay bahçesinde ara ara biri elini kaldırıp "Çaycı, bakar mısın!" der; garson masaya gider, siparişi alır, tezgâha dönüp tepsiyle geri getirir ("Buyur abi, afiyet olsun"). Senin siparişin her zaman önce gelir.
 - **Tavla ve okey artık oynanıyor:** kahvehanede "Okey masasına dördüncü ol" → 4 tur boyunca soldakinin attığı / ortadaki taş / yerden kapalı taş arasından seç, aynı sayının dört rengini toplarsan "Okey!"; "Tavla at" (kahvehane ve çay bahçesi) → üç elden iki alan kazanır, zarlar Türkçe adlarıyla (şeş beş, düşeş, hep yek...), istersen zarı üfleyerek at. Kaybeden çayları ısmarlar.

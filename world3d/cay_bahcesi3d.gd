@@ -1035,6 +1035,9 @@ func key_e() -> bool:
 	if not inside or _wd == null or tip != "bahce":
 		return super.key_e()
 	var lp: Vector2 = _yerel(_wd.main.player.position / PX)
+	if masa != null and masa.oturdu >= 0:
+		_menu()                                # v149: masadan sipariş
+		return true
 	if lp.y < 1.6 and absf(lp.x) < 1.6:
 		_cik()
 		var cik: Array = ["Çay bahçesinden çıktın. Kapıdaki kedi seni yolcu etti, sonra fikrini değiştirip peşinden geldi.",
@@ -1052,6 +1055,11 @@ func key_e() -> bool:
 	if ki >= 0:
 		_kedi_sev(ki)
 		return true
+	if masa != null:
+		var si: int = masa.yakin_bos(self, lp)
+		if si >= 0:
+			masa.otur(self, si)
+			return true
 	var en: Dictionary = {}
 	var bd: float = 1.7
 	for e in _npc:
@@ -1077,6 +1085,8 @@ func hud_prompt() -> Dictionary:
 		return super.hud_prompt()
 	var lp: Vector2 = _yerel(_wd.main.player.position / PX)
 	var ad: String = String(_v.get("n", ""))
+	if masa != null and masa.oturdu >= 0:
+		return masa.hud(self)
 	if lp.y < 1.6 and absf(lp.x) < 1.6:
 		return {"prompt": ad, "prompt_sub": "E: dışarı çık", "prompt_key": "E"}
 	if lp.distance_to(_tezgah) < 1.8:
@@ -1085,6 +1095,8 @@ func hud_prompt() -> Dictionary:
 		return {"prompt": "Simitçi", "prompt_sub": "E: simit al · ruhsat sor", "prompt_key": "E"}
 	if _kedi_yakin(lp) >= 0:
 		return {"prompt": "Bahçenin kedisi", "prompt_sub": "E: sev", "prompt_key": "E"}
+	if masa != null and masa.yakin_bos(self, lp) >= 0:
+		return {"prompt": "Boş masa", "prompt_sub": "E: otur", "prompt_key": "E"}
 	for e in _npc:
 		if lp.distance_to(e["p"]) < 1.7:
 			return {"prompt": ad, "prompt_sub": "E: sohbet et", "prompt_key": "E"}
@@ -1109,6 +1121,8 @@ func _menu() -> void:
 	var dk: String = "mekan_denetim_%d_%d" % [id, Game.day]
 	if not Game.flags.has(dk):
 		opts.append({"t": "Denetim: fiyat listesi, kıyı/yol işgali, bardak hijyeni (zabıta)", "cb": _b_denetim.bind(dk)})
+	if masa != null:
+		opts = masa.sarmala(self, opts)        # v149: otururken semaver/tost/kahve masaya gelir
 	m.menu.open("%s — Enerji: %d/100   Cüzdan: %s ₺" % [String(_v.get("n", "")), Game.energy, Game.fmt(Game.money)], opts)
 
 
