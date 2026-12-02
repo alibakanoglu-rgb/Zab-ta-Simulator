@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v152 — 02.12.2026 (test bekliyor)
+- **Ana görevler artık GTA 4 gibi açılıp kapanıyor:** her görev başında ekranın ortasında mavi "BÖLÜM n · GÖREV" + başlık bandı, bitince altın sarısı **GÖREV TAMAMLANDI** bandı (art arda gelirse sırayla gösterilir).
+- **Süreli ana görev adımları:** *Taksi ve Simit Arabası* (kaza yerine 20 dk), *Kaçak Bahis Büfesi* (kepenk inmeden 30 dk), *Kafa Atma Ligi* (25 dk), *Kule Kuyruğu* (30 dk). Hedef satırında "[12 dk kaldı]" sayar; süre dolarsa kırmızı **GÖREV BAŞARISIZ** bandı, Amir -1 ve adım baştan (bahis büfesinde kahvehaneden yeniden iz sürersin).
+- **Ana görev mekânların içinde:** *Öğle Arası* ve *Kuzen Buluşması* artık Köfteci Yavuz'un içinde geçer (tezgâhta E → "► Yavuz'un masasına otur (görev)"). *Kaçak Bahis Büfesi* önce en yakın kahvehanede ocakçıyla konuşmayla başlar (yeni replikler).
+- Mekân o saatte kapalıysa görev kilitlenmez: kapıya gelince "Mekân kapalı; kepengin önünde konuştunuz" der ve konuşma dışarıda oynar.
+- **Test:** yeni oyun → Sicilin Başı bitince "Öğle Arası" bandını gör, Köfteci Yavuz'a gir, tezgâhta E. Süre için Taksi ve Simit Arabası'nda kaza yerine gitmeyip 20 dk bekle → başarısız bandı → tekrar git.
+- **Kapatma:** `systems/gorev_cila.gd` → `ENABLED = false` (bant/süre kalkar; "mekan" adımları kapıya varınca dışarıda konuşma olarak oynar). Riskler: orta-düşük — eski kayıtta Öğle Arası / Kuzen Buluşması'nın son adımındaysan görev kendiliğinden tamamlanır (adım sayısı kısaldı); süreli adımın sayacı kayıttan yüklenince baştan başlar.
+
 ## v151 — 02.12.2026 (test bekliyor)
 - **Telefonda yeni uygulama: Beyaz Hat (ilk sayfada ilk ikon).** Oyunda yaklaşık iki saatte bir (08:00-22:00 arası) "📱 Beyaz Hat: yeni ihbar" bildirimi gelir. Telefonu aç (P) → Beyaz Hat → **1 Kabul et** / **2 Reddet**. Kabul edince YAN GÖREV bandı çıkar, hedef haritada ve HUD'da görünür. Süren işi buradan **9** ile bırakabilirsin.
 - **Beş yeni sokak görevi (mekân dışı, açık havada):** *Kaldırımda Çay Bahçesi* (masalar kaldırımı kapatmış; 45 dk), *Kedi Maması Krizi* (akşamüstü parkta yönetici ile kedici teyzeyi barıştır, fırından eski tepsi al, parka dönüp mama noktası kur), *Terazi Hilesi* (pazar 08-18 arası, terazisi "umut" tartan pazarcı), *İskelede Güneşte Midye* (buzsuz midye tezgâhı; 40 dk), *Rayda Çorap Tezgâhı* (T1 durağında raya tezgâh açan çorapçı; 30 dk). Her birinde seçimli cevaplar Amir/Esnaf/Vicdan'ı etkiler.

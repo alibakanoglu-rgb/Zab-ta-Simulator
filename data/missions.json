@@ -1,5 +1,5 @@
 {
- "_not": "Bölüm 1 Perde 1-2 görev iskeleti. Replikler TASLAK, kullanıcı yazacak. Adım türleri: goto, talk, patrol, pazar, event, sleep, reward, msg.",
+ "_not": "Bölüm 1 Perde 1-2 görev iskeleti. Replikler TASLAK, kullanıcı yazacak. Adım türleri: goto, talk, patrol, pazar, event, sleep, reward, msg. v152 (systems/gorev_cila.gd): mekan adımı (id ya da tip, eylem, lines — mekân içinde tezgâhta E; kapalıysa kapıda oynar); her adımda isteğe bağlı sure (oyun dk), basarisiz (metin), basarisiz_fx, geri (yeniden başlanacak adım indeksi).",
  "missions": [
   {
    "id": "m01",
@@ -102,12 +102,10 @@
    "title": "Öğle Arası",
    "steps": [
     {
-     "type": "goto",
+     "type": "mekan",
      "id": 1,
-     "obj": "Köfteci Yavuz'un Yeri'ne git, öğle arası"
-    },
-    {
-     "type": "talk",
+     "eylem": "Yavuz'un masasına otur, öğle yemeği",
+     "obj": "Köfteci Yavuz'un Yeri'ne git, içeri gir: tezgâhta E → öğle yemeği",
      "lines": [
       {
        "s": "Köfteci Yavuz",
@@ -383,7 +381,12 @@
     {
      "type": "goto",
      "id": 26,
-     "obj": "Sirkeci taksi durağına git: bir kaza ihbarı var"
+     "obj": "Sirkeci taksi durağına git: bir kaza ihbarı var (acele!)",
+     "sure": 20,
+     "basarisiz": "Kaza yerine geç kaldın: trafik polisi tutanağı tuttu, simitleri martılar paylaştı. Amir Rıza telefonda iç çekti.",
+     "basarisiz_fx": {
+      "amir": -1
+     }
     },
     {
      "type": "event",
@@ -434,9 +437,46 @@
      "id": "is_bahis_ihbar"
     },
     {
+     "type": "mekan",
+     "tip": "kahvehane",
+     "eylem": "Ocakçıya büfeyi sor",
+     "obj": "Önce en yakın kahvehanede kulak kabart: tezgâhta E → ocakçıya büfeyi sor",
+     "lines": [
+      {
+       "s": "Ocakçı",
+       "t": "Bahis büfesi mi? Burada öyle bir yer yok zabıta bey. Biz okey oynuyoruz. Puanla. Puan da... puan işte."
+      },
+      {
+       "s": "Okey masasındaki amca",
+       "t": "Eminönü'ndeki büfe diyorsan, öğlen kepenk yarım iner, arkada televizyon açılır. Ben görmedim. Yeğenim gördü. Yeğenim yok."
+      },
+      {
+       "s": "Ahmet",
+       "t": "Sağ ol amca. Çayların benden.",
+       "c": [
+        {
+         "t": "Çayları öde (40 ₺)",
+         "fx": {
+          "para": -40,
+          "esnaf": 1
+         },
+         "r": "Ocakçı: \"Abi bu masa dört çay içti, dördü de demli. Sen iyi adamsın.\""
+        },
+        {
+         "t": "\"Bir dahaki sefere\" de",
+         "r": "Amca: \"Bir dahaki sefere de yeğenim görür.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
      "type": "goto",
      "id": 22,
-     "obj": "Eminönü Bahis Büfesi'ne git (ihbar)"
+     "obj": "Eminönü Bahis Büfesi'ne git: kepenk inmeden yetiş (ihbar)",
+     "sure": 30,
+     "basarisiz": "Kepenk indi, televizyon kapandı, içeride kimse yok. Kahvehaneden yeniden iz sür.",
+     "geri": 1
     },
     {
      "type": "event",
@@ -627,7 +667,12 @@
     {
      "type": "goto",
      "id": 158,
-     "obj": "İstiklal'de kaldırım kafa atma ihbarı"
+     "obj": "İstiklal'de kaldırım kafa atma ihbarı (acele!)",
+     "sure": 25,
+     "basarisiz": "Gençler dağıldı; kaldırım taşı yerinde, sadece biraz alnı kızarmış. Bir sonraki ihbarda daha hızlı ol.",
+     "basarisiz_fx": {
+      "amir": -1
+     }
     },
     {
      "type": "event",
@@ -730,7 +775,12 @@
     {
      "type": "goto",
      "id": 119,
-     "obj": "Galata Kulesi'ne git: kaçak bilet ihbarı"
+     "obj": "Galata Kulesi'ne git: kaçak bilet ihbarı (acele!)",
+     "sure": 30,
+     "basarisiz": "Sahte biletçi turistlerle birlikte kuyruktan kayboldu. Kule hâlâ orada; biletçi yeniden gelir.",
+     "basarisiz_fx": {
+      "amir": -1
+     }
     },
     {
      "type": "event",
@@ -806,12 +856,10 @@
      "id": "ahmet_bulusma"
     },
     {
-     "type": "goto",
+     "type": "mekan",
      "id": 1,
-     "obj": "Eminönü'ne geç, Köfteci Yavuz'da Ahmet'le buluş (Galata Köprüsü ya da T1)"
-    },
-    {
-     "type": "talk",
+     "eylem": "Emre'nin masasına otur",
+     "obj": "Eminönü'ne geç, Köfteci Yavuz'da Ahmet'le buluş: içeri gir, tezgâhta E (Galata Köprüsü ya da T1)",
      "lines": [
       {
        "s": "Ahmet",

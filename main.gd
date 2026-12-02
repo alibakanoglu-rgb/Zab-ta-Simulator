@@ -109,6 +109,8 @@ func _ready() -> void:
 	add_child(settings)
 	settings.setup(self)
 	missions.setup(dialogue, patrol)
+	missions.cila.mis = missions   # v152 G1b
+	missions.cila.main = self
 	add_child(missions)
 	yan_gorev.setup(self)
 	add_child(yan_gorev)

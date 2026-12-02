@@ -1,6 +1,6 @@
 extends Node
 # Görev yöneticisi: data/missions.json'daki adımları sırayla yürütür.
-# Adım türleri: chapter, goto, talk, msg, patrol, pazar, event, time, sleep, reward.
+# Adım türleri: chapter, goto, talk, msg, patrol, pazar, event, time, sleep, reward; v152: mekan (systems/gorev_cila.gd).
 # Durum (görev/adım indeksi) Game'de tutulur, böylece kayıt dosyasına girer.
 
 signal objective_changed(text: String)
@@ -15,6 +15,7 @@ var pazar_counts: Dictionary = {}   # venue id -> denetlenen tezgâh
 var _entered := false
 var _waiting_dialogue := false
 var _base := 0
+var cila = preload("res://systems/gorev_cila.gd").new()   # v152 G1b: bant, süre/başarısızlık, mekan adımı (cila.ENABLED)
 
 
 func setup(dlg: Node, ptr: Node) -> void:
@@ -54,6 +55,7 @@ func objective_text() -> String:
 			t += "  [%d/%d]" % [mini(patrol.count_at(int(s["id"])) - _base, int(s["count"])), int(s["count"])]
 		"pazar":
 			t += "  [%d/%d]" % [mini(int(pazar_counts.get(int(s["id"]), 0)) - _base, int(s["count"])), int(s["count"])]
+	t += cila.sure_ek(s)
 	if t == "":
 		t = "..."
 	var need = mission_region(m)
@@ -77,6 +79,8 @@ func target_pos() -> Variant:
 		return Game.pos_of(int(s["id"]))
 	if t == "sleep":
 		return Game.pos_of(Game.home_id)
+	if t == "mekan":
+		return cila.mekan_hedef(s)
 	return null
 
 
@@ -90,6 +94,7 @@ func _enter_step() -> void:
 			_base = int(pazar_counts.get(int(s["id"]), 0))
 		_:
 			_base = 0
+	cila.adim_basladi(current_mission(), s)
 	objective_changed.emit(objective_text())
 
 
@@ -99,6 +104,7 @@ func _advance() -> void:
 	var m = current_mission()
 	if not m.is_empty() and Game.mission_step >= (m["steps"] as Array).size():
 		Game.toast.emit("Görev tamamlandı: " + String(m["title"]))
+		cila.tamamlandi(m)
 		Sfx.play("para", -4.0, 0.9)
 		Game.mission_index += 1
 		Game.mission_step = 0
@@ -109,15 +115,20 @@ func _advance() -> void:
 
 # main.gd her karede çağırır.
 func update(player_pos: Vector2) -> void:
+	cila.tick()
 	if dialogue.active or _waiting_dialogue:
 		return
 	var s = current_step()
 	if s.is_empty():
+		if not current_mission().is_empty():
+			_advance()                         # v152: eski kayıtta adım sayısı kısalan görevde takılma
 		return
 	if not _entered:
 		_enter_step()
 	if String(s["type"]) != "chapter" and mission_region(current_mission()) != Game.region:
 		return   # görev başka şehirde; oyuncu dönene kadar bekle
+	if cila.kontrol(s):
+		return
 	match String(s["type"]):
 		"goto":
 			if player_pos.distance_to(Game.pos_of(int(s["id"]))) < GOTO_RADIUS:
@@ -156,6 +167,8 @@ func update(player_pos: Vector2) -> void:
 				_advance()
 		"sleep":
 			pass   # on_sleep() ile ilerler
+		"mekan":
+			cila.mekan_guncelle(s, player_pos)
 
 
 func _on_dialogue_done(_choice: String) -> void:

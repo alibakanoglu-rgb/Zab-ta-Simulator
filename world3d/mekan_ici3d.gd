@@ -455,6 +455,8 @@ func _menu() -> void:
 		opts.append({"t": String(dt.get(tip, "Denetim")) + " (zabıta)", "cb": _denetim.bind(dk)})
 	if opts.is_empty():
 		return
+	if _wd.main.get("missions") != null:
+		opts = _wd.main.missions.cila.mekan_secenekleri(self, opts)   # v152 G1b: ana görev "mekan" adımı
 	if _wd.main.get("yan_gorev") != null:
 		opts = _wd.main.yan_gorev.mekan_secenekleri(self, opts)   # v150 G1a: iş teklifi / görev eylemi
 	if masa != null:
