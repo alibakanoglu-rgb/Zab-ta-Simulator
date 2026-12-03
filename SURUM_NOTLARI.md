@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v209 — 03.12.2026 (test bekliyor)
+- **Kavşaklarda kayan yazılı LED ekran (D-REKLAM2 e).** Çevredeki cadde kavşaklarının bazılarında köşe kaldırımına 4 m'lik direğe asılı siyah çerçeveli belediye ekranı; iki yüzünde kehribar renkli **kayan yazı**: saat, hava ("Yağmurlu, şemsiyenizi unutmayınız"), duyurular ("Çöplerinizi 19.00-23.00 arası çıkarınız", "Kaldırım yayanındır", "Zabıta Alo 153", planlı su kesintisi, semt pazarı, Karagöz gecesi...).
+- Duyurular güne ve yarım saate göre değişir; gece ekran parlar. Ekranlar 48 m'lik hücre başına en fazla bir tane, toplam en fazla 5; direğe çarpılır.
+- **Test:** Aksaray/Vatan Caddesi kavşaklarında dolaş; ekranı bul, yazının aktığını ve saati doğru gösterdiğini kontrol et.
+- **Riskler:** düşük. Yazı Inter yazı tipiyle kaydığı için harf genişliği yüzünden hafif titreyebilir; ekran kaldırım ağacı/lambayla çakışırsa ekran görüntüsü at.
+- **Kapatma:** `world3d/led_ekran3d.gd` → `ENABLED = false`.
+
 ## v208 — 03.12.2026 (test bekliyor)
 - **Kurye motoru kaldırımdan geliyor (D6b).** 11.00-23.30 arası dışarıdayken ara ara yakındaki bir lokantanın önüne kırmızı "DOYURGAN" kutulu bir kurye motoru **kaldırımdan** gelir, kapının önüne kaldırıma park eder; kurye inip telefonuna bakarak siparişi bekler, 25-40 sn sonra yine kaldırımdan gider. Öğle (12-14) ve akşam (19-22) yemek saatinde daha sık.
 - Dibinden vızır geçerse baloncuk: "Kenara abi! Paket soğuyor!"
