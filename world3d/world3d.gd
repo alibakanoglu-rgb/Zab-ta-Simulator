@@ -161,6 +161,9 @@ func setup(m) -> void:
 	var rain_look = preload("res://world3d/rain_look3d.gd").new()   # ıslak zemin, gri gök, şemsiyeler
 	add_child(rain_look)
 	rain_look.setup(self)
+	var islak = preload("res://world3d/islak3d.gd").new()   # v188 ıslak yol yansıması, birikinti, damla halkaları (islak3d.gd ENABLED)
+	add_child(islak)
+	islak.setup(self)
 	var move_snd = preload("res://world3d/move_sounds.gd").new()   # adım ve motor sesleri
 	add_child(move_snd)
 	move_snd.setup(self)

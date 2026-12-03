@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v188 — 03.12.2026 (test bekliyor)
+- **Islak yollar artık parlıyor (grafik turu, D-GRAFİK a).** Yağmur başlayınca asfalt hafifçe, **su birikintileri ayna gibi** gökyüzünü ve güneşi yansıtıyor; kuruyunca parlaklık yavaşça kayboluyor.
+- **Damla halkaları:** birikintilerin içinde yağmur damlalarının açtığı küçük halkalar dalgalanıyor (yakın 45 m), oyuncunun çevresindeki zemine düşen damlalar da açılan halkalar bırakıyor.
+- **Yüksek kalitede (Esc → G) ekran-uzayı yansıması:** gece sokak lambaları, vitrinler ve araç farları ıslak yolda uzayan yansıma bırakıyor (GTA gecesi havası). Zemin kuruyunca bu efekt kendini kapatıyor (FPS).
+- **Kuru havada da:** cam plazalar (kind 4 cam cephe) güneşi ve göğü hafifçe yansıtıyor; ıslak sıva/kiremit hafif parlıyor.
+- **Test:** yağmur yağmasını bekle (ya da hava değişene kadar dolaş), birikintilere yakından bak; gece Yüksek kalitede bir caddede lambaların yoldaki yansımasına bak. FPS'i F3 ile kuru/ıslak karşılaştır.
+- **Riskler:** şehir shader'ında `specular_disabled` kalktı (SPECULAR varsayılan 0 olduğu için kuru zemin/duvar eskisi gibi görünmeli); cam plazalar öğlen fazla parlarsa `city.gdshader`'daki `spec = 0.32` düşürülür. Halkalar yokuşta zeminden birkaç cm kopuk görünebilir.
+- **Kapatma:** `world3d/islak3d.gd` → `ENABLED = false` (her şey eskiye döner); yalnız SSR için `SSR_ON = false`.
+
 ## v187 — 03.12.2026 (test bekliyor)
 - **Metro bilet holü (K7a, kullanıcının referans görseline göre).** Metro girişlerinde (Vezneciler, Şişhane, Taksim, Kadıköy) E artık önce merdivenden **bilet holüne** indiriyor: krem seramik duvarlar ve gri yatay şerit, açık gri granit zemin, metal ızgara asma tavan ve iki uzun LED şerit, solda Şehirkart dolum makinesi + "Tourist ticket" tabelası, ortada 6 paslanmaz turnike (yeşil ok) ve cam paneller, sağda engelli geçişi, sağ duvarda istasyona göre renkli **çini pano**, tavandan asılı lacivert yön tabelaları ("PERONLAR ↓", "← ÇIKIŞ / EXIT"), turnikelerin ardında perona inen yürüyen merdiven ağzı.
 - **Hayat:** güvenlik görevlisi, makinede uğraşan yolcu, tabelaya bakan turist, turnikelerin ardında gidip gelen yolcular; sabah 07-09.30 ve akşam 17-19.30 turnike kuyruğu ve kalabalık. Ortam anonsları ("sarı çizginin gerisinde...").

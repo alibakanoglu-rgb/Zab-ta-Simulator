@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, specular_disabled;
+render_mode cull_disabled;   // v188: specular açık ama SPECULAR varsayılan 0 (eski görünüm); ıslak zemin ve cam parlar (islak3d.gd)
 // Şehir binaları ve zemin: renk köşe renginden gelir. COLOR.a < 0.75 olan yüzler bina duvarıdır:
 // duvarlarda dünya konumuna göre pencere ızgarası çizilir, gece bazı pencereler yanar.
 
@@ -13,6 +13,7 @@ uniform sampler2D grafiti_tex : source_color, filter_linear_mipmap, repeat_enabl
 uniform sampler2D arazi_tex : filter_linear, repeat_disable;   // v56 H6b tepe yükseklikleri (terrain3d.gd)
 uniform float arazi_on = 0.0;
 uniform vec2 arazi_boyut = vec2(1.0, 1.0);
+uniform float islak_parlak = 0.0;        // v188 D-GRAFİK(a): 1 ise ıslak zemin/birikinti/cam yansır, birikintide damla halkası (islak3d.gd)
 uniform float kepenk = 0.0;              // v32: 1 ise gece dükkânların çoğu kepenk indirir (facade_life3d.gd)
 varying vec3 wpos;
 varying vec3 wnrm;
@@ -380,20 +381,51 @@ void fragment() {
 	if (kind == 8) {
 		em = night * 2.5;                       // sokak lambası
 	}
+	float spec = 0.0;                           // v188: varsayılan 0 = eski specular_disabled görünümü
+	if (islak_parlak > 0.5 && kind == 4 && vert) {
+		spec = 0.32;                            // cam plaza: güneş ve gök yansır
+		rough = min(rough, 0.28);
+	}
 	if (wet > 0.001) {
 		if (!wall && wnrm.y > 0.5 && wpos.y < 0.5) {
 			// zemin: koyulaşır, yer yer gökyüzünü yansıtan birikinti
 			float n = sin(wpos.x * 0.83 + sin(wpos.z * 0.31) * 2.0) * sin(wpos.z * 0.71 + sin(wpos.x * 0.27) * 2.0);
 			float pud = smoothstep(0.45, 0.75, n) * wet;
 			c *= 1.0 - 0.38 * wet;
-			c = mix(c, vec3(0.46, 0.5, 0.56) * (1.0 - night * 0.75), pud * 0.5);
+			c = mix(c, vec3(0.46, 0.5, 0.56) * (1.0 - night * 0.75), pud * (islak_parlak > 0.5 ? 0.3 : 0.5));
 			em += pud * night * 0.35;               // gece lamba ışığı birikintide parlar
 			rough = mix(rough, 0.25, wet);
+			if (islak_parlak > 0.5) {
+				// v188: ıslak asfalt hafif, birikinti ayna gibi yansır (SSR Yüksek'te lambaları da yansıtır)
+				spec = mix(0.18, 0.5, pud) * wet;
+				rough = mix(rough, 0.04, pud);
+				// birikintide yağmur damlası halkaları (yakında; dünya hücresi başına rastgele evre)
+				if (pud > 0.05 && cam_d < 45.0) {
+					vec2 rp = wpos.xz * 1.7;
+					vec2 ci = floor(rp);
+					vec2 cf = fract(rp) - 0.5;
+					float ph = fract(TIME * 1.25 + rnd(ci));
+					vec2 off = (vec2(rnd(ci + vec2(3.1, 0.7)), rnd(ci + vec2(7.7, 1.9))) - 0.5) * 0.5;
+					vec2 d = cf - off;
+					float r = length(d);
+					float rr = ph * 0.45;
+					float band = smoothstep(0.06, 0.0, abs(r - rr)) * (1.0 - ph);
+					float ring = sin((r - rr) * 55.0) * band;
+					vec2 g = (d / max(r, 0.0001)) * ring * 0.45 * pud * (1.0 - cam_d / 45.0);
+					NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(g.x, 0.0, g.y, 0.0)).xyz);
+					c += vec3(0.05) * band * pud;
+				}
+			}
 		} else {
 			c *= 1.0 - 0.12 * wet;                 // ıslak duvar ve çatı biraz koyu
+			if (islak_parlak > 0.5) {
+				spec = max(spec, 0.12 * wet);       // ıslak sıva/kiremit hafif parlar
+				rough = mix(rough, 0.55, wet * 0.6);
+			}
 		}
 	}
 	ALBEDO = c;
 	ROUGHNESS = rough;
+	SPECULAR = spec;
 	EMISSION = emc * em * 0.9;
 }
