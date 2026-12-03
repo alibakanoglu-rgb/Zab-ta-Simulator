@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v217 — 03.12.2026 (test bekliyor)
+- **Şantiye olayları (D-İNŞAAT b).** v210 şantiyeleri artık yaşıyor:
+- **Sabah yedide gürültü:** hafta içi ve Cumartesi 07.00-08.00 arası yakındaki bir şantiyede usta erkenden iskelede matkapla başlar ("VIIIZZZ!", "TAK TAK TAK!"), yan binanın ikinci kat balkonunda komşu teyze bağırır ("Saat yedi! Çocuk uyuyor!", yanına gidersen "Aa, zabıta buradaymış!"). Şantiye önünde **E**: gürültü tutanağı (Amir +1), ustayı sekize kadar çaya gönder (Vicdan +1) ya da teyzeyi dinle. Sekizde kendiliğinden biter: "Artık yasal gürültü!".
+- **Beton mikseri:** mesaide 10.00-15.00 arası günde bir kez turuncu tamburlu "ÖZ-BETON" mikseri şantiyenin önüne yanaşıp şeridi (dar sokakta tüm sokağı) kapatır; tambur döner, "Bip bip bip", arkadan taksi kornası. 3 dk kalır, çarpışması var. **E**: izin sor, tutanak (Amir +1), trafiği tek şeritten yönlendir (Vicdan +1).
+- **Düşen sıva:** mesaide iskelenin dibinden geçerken (şantiye başına günde %25) "Dikkaaat!" diye yukarıdan sıva parçası düşer, toz bulutu kalkar. İsabet ederse Enerji −5 ve 60 sn içinde E ile iş güvenliği tutanağı (Amir +1); kaçarsa usta "Pardon abi, kazara!".
+- **Kumda kedi:** mesai dışında yakındaki şantiyelerin kum yığınının tepesinde kıvrılıp uyuyan kedi.
+- **Test:** saat 07.10'da (hafta içi) yarımadada şantiye (yeşil fileli iskele) ara, 45 m'ye yaklaş; teyze ve matkap sesi gelsin, E menüsünü dene. 10.30'da başka bir şantiyeden 25 m+ uzakta dolaş, sonra dön: mikser. Mesaide iskele dibinde birkaç kez yürü. Akşam kum yığınına bak.
+- **Riskler:** orta-düşük. Komşu balkonu cepheye 5 cm gömük/ayrık durabilir, yan bina yoksa teyze kaldırımda durur. Mikser trafik araçlarıyla etkileşmez (araçlar içinden geçebilir; yalnız oyuncu çarpışır). Kedi kum yığınına havada/gömük oturabilir (yığın yüksekliği 0.75 m varsayıldı).
+- **Kapatma:** `world3d/santiye_olay3d.gd` → `ENABLED = false`.
+
 ## v216 — 03.12.2026 (test bekliyor)
 - **Mahalle ve şehirli yürüyüşçüler (D6).** Dışarıdayken 35-75 sn'de bir yakındaki bir kaldırımda saate ve güne göre yeni bir tip belirir (aynı anda en çok 2): **koşucu** (sabah/akşam, şort-tayt, nefes nefese "Sağdan abi, sağdan!"), **bebek arabası iten anne ya da baba** (ara ara durup arabayı sallar, "Bu kaldırıma araba sığmıyor ki!"), **köpek gezdiren genç** (tasmalı köpek; koklar, kuyruk sallar, bazen ağaç dibinde "işini görür"), **kol kola yaşlı çift** (ağır adım, "Şemsiye al demedim mi Hayri?"), **beyaz yakalı** (hafta içi işe gidiş/öğle/dönüş; laptop çantası, "Kahve Âlemi" bardağı, telefonla toplantı yürürken), **fotoğrafçı** (durup sehpa kurar, sokağı çeker; önüne girersen "Kadrajdasın!", akşam flaş patlar).
 - Yanlarında **E**: bebeği sev, kaldırımı kapatan aracı kaldırt (Vicdan +1), köpeği sev, **"Kardeşim, kakasını topla"** (Vicdan +1), yaşlı çifti karşıya geçir (Vicdan +1), fotoğrafını çektir (Esnaf +1, günde bir), beyaz yakalıya yol sor...
