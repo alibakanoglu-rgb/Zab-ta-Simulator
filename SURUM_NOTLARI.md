@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v184 — 03.12.2026 (test bekliyor)
+- **Yeni gökyüzü (grafik turu, D-GRAFİK b).** Düz renk geçişli gök yerine **hareketli bulutlar**: rüzgârla yavaşça kayar, her gün farklı (bir gün açık, bir gün parçalı bulutlu), güneşe yakın bulut kenarları parlar, altın saatte bulutlar turuncu-pembe.
+- **Güneş:** küçük parlak disk + çevresinde hale; yağmurda kaybolur.
+- **Gece:** kırpışan **yıldızlar**, **ay** (18.00'de doğudan doğar, gece yarısı tepede; 30 günlük evre döngüsü: hilal → dolunay), ufukta şehir ışıklarının turuncu parlaması, bulutların altı şehir ışığıyla turuncu.
+- **Yağmur:** gök kapanır, bulutlar griye döner ve koyulaşır; yağmur durunca yavaşça açılır.
+- **Test:** öğlen gökyüzüne bak (C sinematik kamera ya da F7 hayalet modu kolaylaştırır), 18.30'da batıya, 23.00'te yukarı bak (yıldız + ay). Yağmurlu bir günde gök kapanmalı.
+- **Riskler:** gökyüzü artık her 0.1 sn güncelleniyor; yansıma/ortam ışığı birkaç karede güncellenir (INCREMENTAL). Çok zayıf bilgisayarda FPS düşerse kapatın. Ay ve yıldız konumu gerçek gökbilim değil, sahne için.
+- **Kapatma:** `world3d/gokyuzu3d.gd` → `ENABLED = false` (eski gökyüzü birebir döner).
+
 ## v183 — 03.12.2026 (test bekliyor)
 - **Çok katlı binalar: iş hanları ve iş merkezleri (D-KAT).** 11 yeni bina (Mahmutpaşa İş Hanı, Aksaray Ticaret Merkezi, Sirkeci İş Hanı, Beyazıt İş Merkezi, Karaköy Kemeraltı İş Hanı, Çapa Tıp İş Merkezi, Kumkapı Çarşı Hanı, Kadıköy Söğütlü, Beşiktaş Çarşı, Mecidiyeköy Kule, Taksim Sıraselviler; 7'si yarımadada). Bir binada birden çok mekân var: **kat sayısı binanın dışarıdan görünen yüksekliğiyle aynı**.
 - **Giriş holü:** mermer zemin, posta kutuları, "Aidat ödemeyenler" listesi, kat panosu (hangi katta kim var), kapıcı Hasan Efendi, asansör ve mermer merdiven. Bazı günler girişe koli yığılmış (E: kaldırt).
