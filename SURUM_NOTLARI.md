@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v240 — 03.12.2026 (test bekliyor)
+- **Balkonlarda insanlar (D6 balkon tipleri).** Oyuncunun çevresindeki açık balkonlarda saate göre: 09.00-12.30 **halı silkeleyen teyze** (korkuluktan sarkan desenli kilim, kısa hamlelerle silkelenir, aşağı toz bulutu süzülür), sabah/öğle/akşam **çay-sigara molasındaki amca** (korkulukta ince belli bardak, ince duman), gündüz **telefonla konuşan** komşu. Yağmurda kimse çıkmaz; Orta kalitede en çok 4, Yüksek'te 6 kişi.
+- **Halının altından geçersen** tozu yersin: "Aaa, kusura bakma yavrum!" — üniforma kirlenir (çamaşırhanede temizlenir; günde bir).
+- **Balkonun altında E:** teyzeyi uyar ("Kırk yıldır silkelerim, yönetmelik dün çıktı!" — Amir +1) ya da tutanak tut (Amir +1, Vicdan −1), yukarı seslen; amcaya selam ver ya da izmarit uyarısı yap (ton balığı konservesinden küllüğünü gösterir); telefoncuya kulak misafiri ol.
+- Altyapı: binalar çizilirken açık balkonlar kaydediliyor (`BH.yakin_balkon()`); sepetli teyze gibi sistemler gerçek balkona oturabilecek.
+- **Test:** sabah 9-12 arası balkonlu apartmanların olduğu bir sokakta (Moda, Cihangir, yarımadada Aksaray çevresi) gez, yukarı bak; halının altına gir.
+- **Riskler:** orta. Balkona konan kişi saksı ya da kapalı balkon camıyla iç içe geçebilir; dar balkonlarda (1,6 m altı) kimse çıkmaz. Toz parçacıkları gölge atmaz.
+- **Kapatma:** `world3d/balkon_hayat3d.gd` → `ENABLED = false`.
+
 ## v239 — 03.12.2026 (test bekliyor)
 - **Postacı artık gerçek apartman kapılarına gidiyor (D5b).** Kaldırımda yürürken önünden geçtiği her apartman girişine sapıyor, kapının önünde durup binaya dönüyor, mektubu/tebligatı bırakıyor (4,5 sn), sonra kaldırım hattına geri dönüp yoluna devam ediyor. Eskiden rastgele duvar önlerinde duruyordu; kapısız cephelerde eski davranış sürüyor.
 - Kapıda yeni sesler: "*zırrr* Postaaa!", "Dört numara! Tebligat!", "Zil çalışmıyor, kapıyı çalıyorum!", "Kapıcı efendi? Yine yok."

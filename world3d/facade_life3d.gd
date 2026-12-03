@@ -16,6 +16,7 @@ const MO = preload("res://world3d/moda3d.gd")          # v100 Moda kafe tentesi 
 const ET = preload("res://world3d/esnaf_tabela3d.gd")    # v53 H10c esnaf tabelaları (ET.ENABLED)
 const KT = preload("res://world3d/kat_tabela3d.gd")      # v221 D-KAT2 üst kat ofis tabelaları (KT.ENABLED)
 const BR = preload("res://world3d/cephe_branda3d.gd")    # v223 D-REKLAM2(e) cepheye asılı dev branda (BR.ENABLED)
+const BH = preload("res://world3d/balkon_hayat3d.gd")    # v240 balkon kaydı (BH.ENABLED)
 const AK = preload("res://world3d/apartman_kapi3d.gd")      # v237 apartman kapısı kaydı (AK.ENABLED)
 const SW = preload("res://world3d/salinim3d.gd")         # v195 çamaşır salınımı (SW.ENABLED)
 const NRM4: Array = [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]   # buildings3d.NRM ile aynı
@@ -257,7 +258,9 @@ func balcony(sd: SurfaceTool, s: int, u0: float, u1: float, yb: float) -> void:
 		b._fb(sd, s, u - 0.14, u + 0.14, 0.7, 0.95, y, y + 0.26, pc, b._dk(pc, 0.85), false)
 		var lc: Color = Color(0.86, 0.16, 0.22) if rng.randf() < 0.5 else Color(0.24, 0.48, 0.2)
 		b._fb(sd, s, u - 0.18, u + 0.18, 0.66, 0.99, y + 0.26, y + 0.5, lc, Color(0.2, 0.42, 0.17), false)
-	if rng.randf() < (0.75 if b._worn else 0.3):
+	var ipli: bool = rng.randf() < (0.75 if b._worn else 0.3)
+	BH.kaydet(b, s, u0, u1, yb, ipli)                     # v240: balkon kaydı (balkon_hayat3d)
+	if ipli:
 		var p0: Vector3 = b._p(s, u0 + 0.1, 0.55, y + 1.75)
 		var p1: Vector3 = b._p(s, u1 - 0.1, 0.55, y + 1.75)
 		_sag(sd, p0, p1, 0.08, Color(0.8, 0.8, 0.78), true)
