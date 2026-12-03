@@ -11,6 +11,7 @@ const ENABLED: bool = true
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const TR = preload("res://world3d/terrain3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+const EKES = preload("res://world3d/elektrik_kesinti3d.gd")   # v249
 const PX: float = 8.0
 const T_STREET: int = 1
 const T_PLAZA: int = 2
@@ -80,6 +81,11 @@ func _process(delta: float) -> void:
 	for e in _ekranlar:
 		var p: Vector2 = e["p"]
 		if p.distance_to(me) > 70.0:
+			continue
+		if EKES.karanlik(p):                    # v249 elektrik kesintisinde ekran söner
+			if String((e["lb"][0] as Label3D).text) != "":
+				for lb in e["lb"]:
+					(lb as Label3D).text = ""
 			continue
 		var bas: int = (_ofs + int(e["sira"]) * 17) % L
 		var s: String = (_metin + _metin).substr(bas, PENCERE)

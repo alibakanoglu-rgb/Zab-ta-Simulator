@@ -16,6 +16,22 @@ const YELLOW: int = 1
 const RED: int = 2
 
 var traffic                          # world/vehicles.gd
+# v249 elektrik kesintisi (world3d/kesinti_ek3d.gd yazar): bu daire içindeki kavşakların ışığı söner, araçlar
+# kırmızıda durmaz; oyuncunun el işaretiyle yönettiği kavşak (YONETILEN) normal döngüye uyar.
+static var SONUK_C: Vector2 = Vector2.ZERO        # px
+static var SONUK_R: float = 0.0                   # px; 0 = kesinti yok
+static var YONETILEN: Vector2 = Vector2(1e9, 1e9) # px
+
+
+static func sonuk(jp: Vector2) -> bool:
+	return SONUK_R > 0.0 and jp.distance_to(SONUK_C) < SONUK_R and jp.distance_to(YONETILEN) > 30.0
+
+
+# direk (kaldırımdaki ışık direği, px) için yaklaşık sorgu: parıltı/yansıma katmanları kullanır
+static func sonuk_direk(q: Vector2) -> bool:
+	return SONUK_R > 0.0 and q.distance_to(SONUK_C) < SONUK_R and q.distance_to(YONETILEN) > 240.0
+
+
 var junctions: Array = []            # {p: Vector2, poles: Array[Vector2]}
 var revision: int = 0
 var clock: float = 0.0
@@ -59,6 +75,8 @@ func must_stop(pos: Vector2, dir: Vector2) -> bool:
 			continue
 		var ahead: float = rel.dot(dir)
 		if ahead > STOP_R and ahead < STOP_R + STOP_WIN and absf(rel.dot(side_v)) < 90.0:
+			if sonuk(jp):
+				continue
 			return true
 	return false
 

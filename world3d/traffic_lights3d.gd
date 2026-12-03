@@ -15,6 +15,9 @@ var _lamps: Array = [[[], [], []], [[], [], []]]   # eksen → renk → MeshInst
 var _on: Array = []
 var _off: Array = []
 var _last: Array = [-1, -1]
+var _pole_j: Array = []          # v249 direğin kavşak merkezi (px)
+var _pole_l: Array = []          # v249 direğin 6 lambası
+var _sonuk_anah: String = ""
 var _pole_mat: StandardMaterial3D
 var _head_mat: StandardMaterial3D
 
@@ -55,11 +58,14 @@ func _rebuild() -> void:
 	_poles.clear()
 	_lamps = [[[], [], []], [[], [], []]]
 	_last = [-1, -1]
+	_pole_j.clear()
+	_pole_l.clear()
 	if not TL.ENABLED:
 		return
 	for j in main.lights.junctions:
 		for q in j["poles"]:
 			var qp: Vector2 = q
+			var ll: Array = []
 			var root: Node3D = Node3D.new()
 			root.position = Vector3(qp.x / PX_PER_M, TR.at(qp.x / PX_PER_M, qp.y / PX_PER_M), qp.y / PX_PER_M)   # v56 yokuş
 			add_child(root)
@@ -71,12 +77,16 @@ func _rebuild() -> void:
 				var y: float = 3.72 - float(2 - c) * 0.32
 				var l: MeshInstance3D = _mi(root, Vector3(0.22, 0.22, 0.34), Vector3(0.0, y, 0.0), _off[c])
 				(_lamps[0][c] as Array).append(l)
+				ll.append(l)
 			# doğu-batı kafası: biraz aşağıda, lambalar X yüzlerinde
 			_mi(root, Vector3(0.3, 1.0, 0.36), Vector3(0.0, 2.3, 0.0), _head_mat)
 			for c2 in 3:
 				var y2: float = 2.62 - float(2 - c2) * 0.32
 				var l2: MeshInstance3D = _mi(root, Vector3(0.34, 0.22, 0.22), Vector3(0.0, y2, 0.0), _off[c2])
 				(_lamps[1][c2] as Array).append(l2)
+				ll.append(l2)
+			_pole_j.append(j["p"])
+			_pole_l.append(ll)
 
 
 func _process(_d: float) -> void:
@@ -85,13 +95,27 @@ func _process(_d: float) -> void:
 	if int(main.lights.revision) != _rev:
 		_rev = int(main.lights.revision)
 		_rebuild()
+	# v249 elektrik kesintisi: söndürme alanı değişince bütün lambalar yeniden boyanır
+	var anah: String = "%d|%d|%d|%d|%d" % [int(TL.SONUK_R), int(TL.SONUK_C.x), int(TL.SONUK_C.y), int(TL.YONETILEN.x), int(TL.YONETILEN.y)]
+	if anah != _sonuk_anah:
+		_sonuk_anah = anah
+		_last = [-1, -1]
+	var deg: bool = false
 	for axis in 2:
 		var s: int = main.lights.state(axis)
 		# kırmızı = 2, sarı = 1, yeşil = 0 → lamba sırası LAMP_COLS ile aynı
 		if s == int(_last[axis]):
 			continue
 		_last[axis] = s
+		deg = true
 		for c in 3:
 			var mat: Material = _on[c] if c == s else _off[c]
 			for l in _lamps[axis][c]:
 				(l as MeshInstance3D).material_override = mat
+	if deg and TL.SONUK_R > 0.0:
+		for i in _pole_l.size():
+			if not TL.sonuk(_pole_j[i]):
+				continue
+			var ll: Array = _pole_l[i]
+			for k in ll.size():
+				(ll[k] as MeshInstance3D).material_override = _off[k % 3]

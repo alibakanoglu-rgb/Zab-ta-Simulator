@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v249 — 03.12.2026 (test bekliyor)
+- **Kesintide trafik ışıkları söner (D-OLAY2).** Akşam elektrik gidince kesinti alanındaki kavşakların lambaları kararıyor; ışık direğinin parıltısı ve ıslak asfalttaki yansıması da gidiyor. Araçlar artık o kavşaklarda kırmızıda durmuyor; ilk yaklaştığında korna ve "kavşak karıştı" bildirimi. Sönük kavşakta kırmızıdan geçen oyuncuya ceza yok.
+- **El işaretiyle trafik yönet:** yayayken sönük kavşağın ortasına git, E → "El işaretiyle trafiği yönet". Sen orada durdukça o kavşak eski düzenine döner (araçlar sırayla durur), arada şoförlerden/balkonlardan replikler. 5 oyun dakikası dayanıp ayrılınca Amir +1, Vicdan +1.
+- **Balkona çıkan komşular:** kesinti başlayınca çevredeki 3-5 açık balkona telefon fenerli komşular çıkıyor.
+- **BOĞAZDAŞ arıza ekibi:** plansız kesintide 12 dk sonra (planlıda hemen) jeneratörlü bakkalın biraz ilerisine turuncu ışıklı beyaz kamyonet yanaşıyor; kaldırımda kapağı açık dağıtım panosu, ikaz konileri, çalışan iki teknisyen. E: ekibe sor, bakkaldan çay söylet (Vicdan +1) ya da "kaldırıma park" tutanağı (Amir +1, Vicdan −1; tartışma yüzünden kesinti 8 dk uzar).
+- Belediye LED ekranlarının kayan yazısı kesinti alanında kayboluyor.
+- **Test:** 2. günden sonra akşam 18.30-22.30 arası sokakta bekle (günlerin ~%40'ında kesinti olur); bir kavşağa yürü.
+- **Riskler:** orta-düşük. Kamyonet kaldırıma göre konumlandığı için dar sokakta binaya ya da trafik şeridine taşabilir; trafik araçları içinden geçebilir. Balkon kişisi balkon_hayat'ın kişisiyle aynı balkona düşebilir.
+- **Kapatma:** `world3d/kesinti_ek3d.gd` → `ENABLED = false` (ışıklar kesintide de yanar).
+
 ## v248 — 03.12.2026 (test bekliyor)
 - **Cuma öğlesi cami önü (D10b haftalık ritim, nötr ortam).** Cuma 12.30-14.00 arası camilerin (Süleymaniye, Sultanahmet, Yeni Camii…) önündeki meydanda: 12.30'da gelen gruplar, vakitte sakin bir ön (yalnız satıcılar bekliyor) ve kapı önünde ayakkabı sırası, 13.35'ten sonra çıkış kalabalığı: sohbet eden, el sallayan, tokalaşan gruplar.
 - **Üç seyyar tezgâh:** "Süzme bal · köy peyniri", "Takke · tespih · misvak", "3 çift çorap 100 ₺" — katlanır masa, kavanozlar, karton tabela.

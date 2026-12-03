@@ -24,6 +24,8 @@ const ESNAF_C: Array = ["market", "esnaf", "kahve", "yemek"]
 static var AKTIF: bool = false
 static var MERKEZ: Vector2 = Vector2.ZERO          # metre (dünya x, z)
 static var YARICAP: float = 0.0
+static var JEN: Dictionary = {}                 # v249: jeneratörlü dükkânın çerçevesi {a, f, r} (kesinti_ek3d arıza aracı)
+static var PLANLI: bool = false
 
 const BASLA: Array = [
 	"Bir anda bütün sokak karardı. Buzdolabı motorları aynı anda sustu; ardından bütün apartmanlardan aynı soru yükseldi: \"Bizde de mi gitti?\"",
@@ -87,6 +89,7 @@ static func karanlik(p: Vector2) -> bool:
 func setup(world) -> void:
 	w = world
 	AKTIF = false
+	JEN = {}
 	if not ENABLED:
 		set_process(false)
 		return
@@ -176,6 +179,7 @@ func _basla(kalan_dk: int) -> void:
 	YARICAP = YARICAP_M
 	AKTIF = true
 	_bolge = String(Game.region)
+	PLANLI = _planli
 	_bitis_abs = Game.abs_minute() + maxi(kalan_dk, 5)
 	_shader(YARICAP)
 	if _planli:
@@ -195,6 +199,7 @@ func _bitir(duyur: bool) -> void:
 	_isik = null
 	_kisiler.clear()
 	_jen = Vector2(1e9, 1e9)
+	JEN = {}
 	if duyur:
 		Game.toast.emit(String(BITIS[_rng.randi() % BITIS.size()]))
 
@@ -215,6 +220,7 @@ func _jenerator_kur() -> void:
 	var r: Vector2 = c["r"]
 	var jp: Vector2 = a - f * 1.6 + r * 1.2
 	_jen = jp
+	JEN = {"a": a, "f": f, "r": r}
 	var y0: float = TR3.at(jp.x, jp.y)
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -301,6 +307,12 @@ func _duman(p: Vector3) -> CPUParticles3D:
 	pr.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	pr.visibility_range_end = 60.0
 	return pr
+
+
+# v249 kesinti_ek3d: arıza ekibiyle tartışma kesintiyi uzatır
+func uzat(dk: int) -> void:
+	if AKTIF:
+		_bitis_abs += dk
 
 
 # ---------- etkileşim ----------

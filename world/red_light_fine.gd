@@ -57,7 +57,7 @@ func _process(delta: float) -> void:
 		# kavşağa bu karede girdi
 		if moved.length() / delta < MIN_SPEED or moved.length() > 200.0:   # çok büyük sıçrama = ışınlanma
 			continue
-		if int(lights.state(TL.axis_of(moved))) != TL.RED:
+		if int(lights.state(TL.axis_of(moved))) != TL.RED or TL.sonuk(jp):
 			continue
 		if _cool.has(i) or _global_cd > 0.0:
 			continue

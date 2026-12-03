@@ -234,6 +234,8 @@ func _isiklar(cp: Vector3, lim: int, wet: float) -> void:
 	aday.sort_custom(func(a, b) -> bool: return float(a[0]) < float(b[0]))
 	for e in aday:
 		var p: Vector3 = e[1]
+		if TL.sonuk_direk(Vector2(p.x, p.z) * 8.0):   # v249 kesintide ışık sönük
+			continue
 		var y0: float = TR.at(p.x, p.z)
 		for ax in 2:
 			if _n >= lim:
