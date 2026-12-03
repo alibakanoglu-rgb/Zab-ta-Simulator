@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v210: D-İNŞAAT kaldırıma taşan şantiye (`world3d/santiye3d.gd`: iskele, file, branda, malzeme, işçi/şef modelleri `insaatci`, `insaatci_2`, `santiye_sefi`, fabrika `baret`; E: ruhsat/tutanak/uyar; world3d `ek_etkilesim` ortak kanca).
 - v209: D-REKLAM2 (e) kavşak LED ekranı (`world3d/led_ekran3d.gd`: kayan yazı, saat/hava/duyuru, çarpışma "led_ekran").
 - v208: D6b kurye motoru (`world3d/kurye_motor3d.gd`: lokanta önüne kaldırımdan gelip park, tutanak/uyar/sohbet; main.gd 2 kanca).
 - v207: D-GRAFİK trafik araçlarının farları (`world3d/trafik_far3d.gd`: veh_mms dönüşümlerinden hüzme + asfalt havuzu + stop yansıması).

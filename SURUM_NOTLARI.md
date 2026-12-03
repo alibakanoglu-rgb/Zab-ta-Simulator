@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v210 — 03.12.2026 (test bekliyor)
+- **Kaldırıma taşan şantiye (yeni sokak olayı, zabıta işi).** Bazı düz cepheli binaların önünde tadilat şantiyesi: cephe boyunca boru iskele + tahta platformlar, ikinci kattan yukarı yeşil file, filede firma brandası ("YILDIRIM YAPI — Biz Yaparız!", "SAĞLAM-İŞ İNŞAAT — Teslim tarihi: Yakında"...).
+- Kaldırımda ve yol kenarında kum yığını (küreği saplı), streçli tuğla paleti, çimento torbaları, harç dolu el arabası, turuncu betoniyer; dubalar + kırmızı-beyaz şerit ve "DİKKAT! ŞANTİYE — KALDIRIM KAPALI" levhası. Gece orta dubada turuncu uyarı lambası yanıp söner. Malzemelere ve iskele dikmelerine çarpılır.
+- **Yeni insan tipleri:** baretli inşaat işçisi (2 çeşit) ve beyaz baretli şantiye şefi (karakter fabrikasına `baret` başlığı eklendi). Mesaide (08-18, Pazar hariç) en yakın iki şantiyede biri iskelede sıva yapar, biri kum başında harç karıştırır, biri çimento torbasında oturup çay içer, şef telefonla konuşur. Altından geçerken "Aşağıdakiler dikkaaat!" baloncuğu.
+- Şantiye önünde **E**: ruhsat/kaldırım işgal iznini sor, **tutanak** (Amir +1), **sözlü uyarı** (Vicdan +1), şefle sohbet. Denetimden sonra o gün kaldırım boşalır (yalnız iskele ve iki duba kalır), ertesi gün malzeme yine taşar.
+- Altyapı: yeni E etkileşimli sistemler artık `world3d.gd` içindeki `ek_etkilesim` listesine eklenir; `main.gd`'de tek kanca (`w3d.ek_e()` / `w3d.ek_prompt()`).
+- **Test:** yarımadada (Aksaray, Laleli, Vefa) ara sokaklarda dolaş; 48 m'lik hücrelerin ~%20'sinde şantiye var. Gündüz işçileri, gece lambayı gör; E menüsünü dene.
+- **Riskler:** düşük-orta. Malzeme yol karosunun kaldırım çizgisinin dışına taşıyor (bilerek) — trafik araçları dubanın içinden geçebilir. Bina 6 m'den kısaysa şantiye kurulmaz; iskele bina yüksekliğine göre (en çok ~16 m). Çapraz destekler kademeli kutu taklidi.
+- **Kapatma:** `world3d/santiye3d.gd` → `ENABLED = false`.
+
 ## v209 — 03.12.2026 (test bekliyor)
 - **Kavşaklarda kayan yazılı LED ekran (D-REKLAM2 e).** Çevredeki cadde kavşaklarının bazılarında köşe kaldırımına 4 m'lik direğe asılı siyah çerçeveli belediye ekranı; iki yüzünde kehribar renkli **kayan yazı**: saat, hava ("Yağmurlu, şemsiyenizi unutmayınız"), duyurular ("Çöplerinizi 19.00-23.00 arası çıkarınız", "Kaldırım yayanındır", "Zabıta Alo 153", planlı su kesintisi, semt pazarı, Karagöz gecesi...).
 - Duyurular güne ve yarım saate göre değişir; gece ekran parlar. Ekranlar 48 m'lik hücre başına en fazla bir tane, toplam en fazla 5; direğe çarpılır.

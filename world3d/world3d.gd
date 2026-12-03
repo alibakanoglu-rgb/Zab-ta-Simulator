@@ -80,6 +80,7 @@ var kedi_hayat = null              # v189 D7 gezen kediler + kedi teyzesi (kedi_
 var pamuk = null                   # v196 D7b kayıp kedi Pamuk + gece kedi kavgası (pamuk3d.gd ENABLED)
 var kaldirim = null                # v190 D8 rögar, yangın musluğu, kiralık ilanı, değnekçi (kaldirim3d.gd ENABLED)
 var sokak_tipleri = null           # v191 D6 sokak insan tipleri (sokak_tipleri3d.gd ENABLED)
+var ek_etkilesim: Array = []       # v210: E etkileşimli ek sistemler (key_e()/hud_prompt() sunar; main.gd tek kancayla sorar)
 var kurye_motor = null             # v208 D6b kaldırımdan gelen kurye motoru (kurye_motor3d.gd ENABLED)
 var okul_cikisi = null             # v205 D2b okul önü: servisler, hostes, öğrenci akını, satıcılar (okul_cikisi3d.gd ENABLED)
 var kopru_insan = null             # v143 F1b-2h köprü oltacıları + lokanta müşterileri (kopru_insan3d.gd ENABLED)
@@ -248,6 +249,10 @@ func setup(m) -> void:
 	var trafik_far = preload("res://world3d/trafik_far3d.gd").new()   # v207 gece trafik araçlarının far hüzmesi + asfalt ışık havuzu (trafik_far3d.gd ENABLED)
 	add_child(trafik_far)
 	trafik_far.setup(self)
+	var santiye = preload("res://world3d/santiye3d.gd").new()   # v210 kaldırıma taşan şantiye: iskele, malzeme, işçiler (santiye3d.gd ENABLED)
+	add_child(santiye)
+	santiye.setup(self)
+	ek_etkilesim.append(santiye)
 	var led = preload("res://world3d/led_ekran3d.gd").new()   # v209 kavşaklarda kayan yazılı belediye LED ekranı (led_ekran3d.gd ENABLED)
 	add_child(led)
 	led.setup(self)
@@ -326,6 +331,24 @@ func setup(m) -> void:
 
 
 # ---------- yapı yardımcıları ----------
+# v210: ek sistemlerin E tuşu ve HUD istemi (sırayla; ilk yanıt veren kazanır).
+func ek_e() -> bool:
+	for e in ek_etkilesim:
+		if e != null and e.key_e():
+			return true
+	return false
+
+
+func ek_prompt() -> Dictionary:
+	for e in ek_etkilesim:
+		if e == null:
+			continue
+		var d: Dictionary = e.hud_prompt()
+		if not d.is_empty():
+			return d
+	return {}
+
+
 func _mat(c: Color) -> StandardMaterial3D:
 	var m: StandardMaterial3D = StandardMaterial3D.new()
 	m.albedo_color = c

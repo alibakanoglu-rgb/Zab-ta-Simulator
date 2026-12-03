@@ -212,6 +212,12 @@ def karakter(t):
 			g.boru((hc[0], hc[1] + 0.035, hc[2]), (hc[0], hc[1] + 0.045, hc[2]), hr[0] * 2.3, hr[0] * 2.3, kc, 'head', 14, True)
 			g.elipsoit((hc[0], hc[1] + 0.05, hc[2]), tuple(hr * np.array((1.08, 0.75, 1.08))), kc, 'head', 5, 12, 0.5)
 			g.boru((hc[0], hc[1] + 0.045, hc[2]), (hc[0], hc[1] + 0.07, hc[2]), hr[0] * 1.1, hr[0] * 1.08, t.get('bas_desen', (0.3, 0.2, 0.15)), 'head', 12, False)
+		elif bas == 'baret':
+			# v210: inşaat bareti — yarım küre kabuk, ortada sırt, çevrede dar siper
+			kc = t.get('bas_renk', [0.98, 0.8, 0.1])
+			g.elipsoit((hc[0], hc[1] + 0.045, hc[2]), tuple(hr * np.array((1.16, 1.0, 1.18))), kc, 'head', 5, 12, 0.5)
+			g.boru((hc[0], hc[1] + 0.03, hc[2]), (hc[0], hc[1] + 0.04, hc[2]), hr[0] * 1.32, hr[0] * 1.3, kc, 'head', 14, True)
+			g.kutu((hc[0], hc[1] + 0.045 + hr[1] * 0.98, hc[2]), (0.012, 0.012, hr[2] * 0.9), tuple(np.array(kc) * 0.85), 'head')
 		elif bas == 'kapuson':
 			kc = t.get('bas_renk', t.get('ust2', ust))
 			g.elipsoit((hc[0], hc[1] + 0.01, hc[2] + 0.02), tuple(hr * np.array((1.2, 1.15, 1.18))), kc, 'head', 8, 14, 0.72, True)
