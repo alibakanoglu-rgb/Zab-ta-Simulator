@@ -13,6 +13,7 @@ uniform sampler2D grafiti_tex : source_color, filter_linear_mipmap, repeat_enabl
 uniform sampler2D arazi_tex : filter_linear, repeat_disable;   // v56 H6b tepe yükseklikleri (terrain3d.gd)
 uniform float arazi_on = 0.0;
 uniform vec2 arazi_boyut = vec2(1.0, 1.0);
+uniform float saat = -1.0;               // v192: 0-24 ise pencere ışıkları saate göre yanar/söner (pencere3d.gd); -1 eski sabit desen
 uniform float islak_parlak = 0.0;        // v188 D-GRAFİK(a): 1 ise ıslak zemin/birikinti/cam yansır, birikintide damla halkası (islak3d.gd)
 uniform float kepenk = 0.0;              // v32: 1 ise gece dükkânların çoğu kepenk indirir (facade_life3d.gd)
 varying vec3 wpos;
@@ -279,10 +280,33 @@ void fragment() {
 				if (fy > wb.w - 0.07) {
 					c *= 0.55;                                                    // girinti gölgesi
 				}
-				if (wid > 0.55) {
-					em = night;
-					if (wid > 0.93) {
-						emc = vec3(0.55, 0.7, 1.0);                               // televizyon ışığı
+				if (saat < 0.0) {
+					if (wid > 0.55) {
+						em = night;
+						if (wid > 0.93) {
+							emc = vec3(0.55, 0.7, 1.0);                           // televizyon ışığı
+						}
+					}
+				} else if (wid > 0.22) {
+					// v192: pencere ışıkları saate göre (pencere3d.gd): her hanenin akşam gelişi, yatış ve sabah kalkış saati ayrı
+					vec2 hid = vec2(fl, floor(along / M)) + vec2(float(kind) * 7.0, 0.0);
+					float gel = 16.8 + rnd(hid + vec2(1.1, 0.3)) * 2.4;            // akşam ışığı yakılır 16.8-19.2
+					float yat = 22.0 + rnd(hid + vec2(2.7, 5.1)) * 4.2;            // yatış 22.0-02.2 (24+ = gece yarısı sonrası)
+					float kalk = 5.4 + rnd(hid + vec2(4.4, 0.9)) * 2.4;            // sabah 05.4-07.8, 1 saat mutfak ışığı
+					float hh = saat < 12.0 ? saat + 24.0 : saat;                   // akşam-gece tek eksende
+					bool yanik = (hh >= gel && hh < yat) || (saat >= kalk && saat < kalk + 1.1);
+					if (yanik) {
+						em = night;
+						float tur = rnd(hid + vec2(9.3, 3.3));
+						if (tur > 0.82 && hh >= 19.0 && hh < yat) {
+							// televizyon: mavi titreşim (sahne değişimi)
+							float fl2 = rnd(vec2(floor(TIME * 1.7 + tur * 13.0), tur));
+							emc = vec3(0.5, 0.66, 1.0) * (0.7 + 0.45 * fl2);
+						} else if (tur > 0.55) {
+							emc = vec3(0.95, 0.93, 0.85);                         // beyaz LED avize
+						} else if (tur < 0.08 && hh > yat - 1.0) {
+							em = night * 0.35;                                    // gece lambası / koridor ışığı
+						}
 					}
 				}
 			}

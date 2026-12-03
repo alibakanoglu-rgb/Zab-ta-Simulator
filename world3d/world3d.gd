@@ -167,6 +167,9 @@ func setup(m) -> void:
 	var islak = preload("res://world3d/islak3d.gd").new()   # v188 ıslak yol yansıması, birikinti, damla halkaları (islak3d.gd ENABLED)
 	add_child(islak)
 	islak.setup(self)
+	var pencere = preload("res://world3d/pencere3d.gd").new()   # v192 pencere ışıkları saate göre (pencere3d.gd ENABLED)
+	add_child(pencere)
+	pencere.setup(self)
 	var move_snd = preload("res://world3d/move_sounds.gd").new()   # adım ve motor sesleri
 	add_child(move_snd)
 	move_snd.setup(self)

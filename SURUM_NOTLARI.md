@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v192 — 03.12.2026 (test bekliyor)
+- **Şehir akşam yavaş yavaş yanıyor (grafik turu).** Pencere ışıkları artık saate bağlı: her hane akşam 16.50-19.10 arası kendi saatinde ışığını yakar, gece 22.00-02.10 arası kendi saatinde yatar; sabah 05.30-07.50 arası bir saatliğine **mutfak ışıkları** yanar. Gece yarısından sonra şehir belirgin şekilde kararır.
+- **Ev ev farklı ışık:** sıcak sarı ampul, beyaz LED avize, saat 19.00'dan sonra bazı evlerde **televizyonun mavi titreşimi** (sahne değiştikçe parlaklık oynar), yatmadan önce bazı evlerde yalnız loş gece lambası.
+- **Test:** akşam 17.00'den gece 02.00'ye kadar bir apartman sırasına bak (zamanı hızlandırarak): pencereler tek tek yanmalı, gece yarısından sonra tek tek sönmeli; sabah 06.00 civarı birkaç pencere yeniden yanmalı.
+- **Riskler:** çok düşük (yalnız şehir shader'ında pencere ışığı kararı). Uzak (280 m+) cepheler eskisi gibi ortalama parıltıda.
+- **Kapatma:** `world3d/pencere3d.gd` → `ENABLED = false` (eski sabit desen).
+
 ## v191 — 03.12.2026 (test bekliyor)
 - **Sokağın yeni insanları (D6).** Karakter fabrikasıyla 10 yeni model üretildi ve saatine göre sokağa çıkıyor (oyuncunun 75 m çevresinde en fazla 7 kişi):
   - **Yürüyenler:** turuncu yelekli, süpürgeli **çöpçü** (06-11), ekmek poşetli **kapıcı** (07-10), sırtında semer ve kolilerle **hamal** (08-18), sırtında kırmızı kutuyla aceleci **kurye** (11-23), sırtında bakır güğümle **bozacı** (20-01, başının üstünde "Boozaaa!" baloncuğu), sarı bayraklı **rehber** ve peşinde 5 kişilik **turist grubu** (09-17).
