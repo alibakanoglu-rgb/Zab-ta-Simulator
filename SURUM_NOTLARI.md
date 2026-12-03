@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v231 — 03.12.2026 (test bekliyor)
+- **Gece ışık parıltısı (D-GRAFİK h devamı).** Gece yakındaki sokak lambalarının başında ve trafik ışıklarının yanan lambasında merceğe düşen küçük bir "yıldız" belirir: yumuşak parlak çekirdek, hafif hale ve ince dört ışın. Trafik ışığında renkli (kırmızı / sarı / yeşil, ışık değişince o da değişir).
+- **Yağmurda** ışınlar uzar (ıslak cam etkisi); v229'daki asfalt yansımalarıyla birlikte ıslak gece sokağı GTA havasına yaklaşır.
+- Binaların arkasında kalan lambaların parıltısı görünmez (derinlik testi); 60 m ötesi çizilmez. Gündüz ve iç mekânda kapalı.
+- Kalite: Düşük kapalı, Orta 24, Yüksek 40 parıltı; tek çizim çağrısı.
+- **Test:** gece 23.00'te bir caddede yürü, kavşağa yaklaş; yağmurlu bir gecede tekrar bak (ışınlar uzamalı).
+- **Riskler:** düşük. Lamba başı modeli farklı yükseklikteyse parıltı birkaç santim kayık görünebilir; çok yakında (2 m) kartın kenarı fark edilebilir.
+- **Kapatma:** `world3d/lamba_parilti3d.gd` → `ENABLED = false`.
+
 ## v230 — 03.12.2026 (test bekliyor)
 - **İnternet kafe + PS salonu (D17).** Aksaray ve Bahariye'deki mevcut internet kafelere artık girilebiliyor; yeni: Çapa İnternet Kafe, Samatya PS Salonu. Loş salon, tavanda mor LED, solda altı bilgisayar (mavi/yeşil ekran ışığı, RGB kasa), sağda iki PS köşesi (dev ekranda yeşil saha + kırmızı kanepe), önde kasa, kola dolabı ve "OKUL SAATİNDE 18 YAŞ ALTI ALINMAZ" levhası. 09.00-24.00.
 - **Kasada E:** bilgisayar 1 saat (e-Devlet macerası), **PS maçı** (rakip mahalleli genç; kazanma / elektrik kesintisiyle beraberlik / 4-0 yenilgi), tost + kola, zabıta **denetimi** (hafta içi okul saatinde eşofmanlı çocuk yakalanırsa Amir +1), sohbet. PS köşesinde E: maça bak ("PENALTI DEĞİL O!"). Okul saatinde salon tenha, akşam dolu.
