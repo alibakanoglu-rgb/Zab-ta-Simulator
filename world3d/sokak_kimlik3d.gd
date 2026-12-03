@@ -15,6 +15,7 @@ extends Node3D
 #    ad sokak eksenine bağlı, aynı sokak boyunca değişmez.
 # KAPATMA: ENABLED = false. Yalnız HUD: HUD_ON = false. Yalnız levha: LEVHA_ON = false.
 
+const AR = preload("res://world3d/agac_ruzgar3d.gd")
 const ENABLED: bool = true
 const HUD_ON: bool = true
 const LEVHA_ON: bool = true
@@ -350,7 +351,7 @@ func _kur(pm: Vector2) -> void:
 	if n_tac > 0:
 		var mt: MeshInstance3D = MeshInstance3D.new()
 		mt.mesh = sc.commit()
-		mt.material_override = _mat
+		mt.material_override = AR.malzeme(_mat)          # v238: rüzgârda salınım + mevsim (agac_ruzgar3d.gd ENABLED)
 		mt.visibility_range_end = 170.0
 		mt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		_root.add_child(mt)
@@ -464,7 +465,7 @@ func _agac(st: SurfaceTool, sc: SurfaceTool, r: Array, tur: String, hs: int, cap
 				var yan: Vector3 = Vector3(-dir.z, 0.0, dir.x) * 0.28
 				var orta: Vector3 = tepe + dir * 1.3 + Vector3(0, 0.35, 0)
 				var uc: Vector3 = tepe + dir * 2.5 + Vector3(0, -0.6, 0)
-				var yc: Color = Color(0.26, 0.42, 0.18) if i % 2 == 0 else Color(0.3, 0.47, 0.2)
+				var yc: Color = Color(0.26, 0.42, 0.18, 0.5) if i % 2 == 0 else Color(0.3, 0.47, 0.2, 0.5)   # a 0.5: palmiye işareti (v238)
 				_quad(sc, tepe, orta + yan, uc, orta - yan, Vector3.UP, yc)
 	caps.append([Vector2(p.x, p.y - 0.01) * PX, Vector2(p.x, p.y + 0.01) * PX, 0.24 * PX])
 

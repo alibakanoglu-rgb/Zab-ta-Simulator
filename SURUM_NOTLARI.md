@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v238 — 03.12.2026 (test bekliyor)
+- **Cadde ağaçları rüzgârda sallanıyor (D-ÇEŞİT + D-GRAFİK).** Çınar, ıhlamur ve akasya taçları rüzgâr yönünde hafifçe yatıp sallanıyor, yapraklar titriyor; palmiye yaprakları daha çok oynuyor. Komşu ağaçlar aynı anda sallanmaz; rüzgâr hamlelerle güçlenip diniyor, yağmurda sertleşiyor, yönü dakikalar içinde dönüyor.
+- **Mevsim:** oyun Aralık'ta başlıyor sayıldı. Aralık'ta çınarlar altın-kahve ve yarı seyrek (yer yer çıplak dallar görünür), Ocak-Şubat neredeyse çıplak, Mart körpe yeşil, yaz gür yeşil, Eylül'de sararma, Ekim-Kasım altın/turuncu. Ay içinde gün gün yumuşak geçiş. Palmiye her mevsim yeşil.
+- Seyrelen taçların gölgesi de seyreliyor (güneşte kaldırıma benekli gölge).
+- **Test:** Vatan Caddesi gibi ağaçlı bir caddede dur, taçları birkaç saniye izle; yağmur yağınca salınımın arttığını gör. Mevsimi görmek için uyuyarak 30+ gün ilerlet (Ocak'ta daha çıplak).
+- **Riskler:** düşük. Taçlar kuvvetli rüzgârda 10-15 cm kayar, gövdenin tepesi ince bir an görünebilir; seyrek taçta delikler 40 cm'lik "piksel" kümeleri gibi görünebilir (beğenilmezse `MEVSIM` tablosunda seyrek değeri düşürülür). Refüj ve park ağaçları henüz eski (durağan).
+- **Kapatma:** `world3d/agac_ruzgar3d.gd` → `ENABLED = false`.
+
 ## v237 — 03.12.2026 (test bekliyor)
 - **Apartman girişleri yaşıyor (D-KAT2 c + D6b kapıcı ekmeği).** Sıradan apartman kapılarının önünde E: **rastgele bir daireye zil çal** (12 gündüz, 4 gece tepkisi: "Biz bir şey sipariş etmedik!", sorgusuz vızıldayarak açılan kapı, "Ayşe sen misin?" diyen teyze...), **kapıcının ziline bas** (Remzi Efendi'den apartman dedikodusu), **camdaki ilanı oku**.
 - Kapı camlarında apartman yönetiminin ilanları: "KAPIYI SERT KAPATMAYINIZ!!", "ASANSÖR ARIZALIDIR (3. gün)", "KAYIP KEDİ — TEKİR, ADI BOŞVER"... Her ilanın altına mahallelinin eklediği notlar okununca çıkar.
