@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v243 — 03.12.2026 (test bekliyor)
+- **Asansör kapısı geçişi (D-KAT2 d).** İş hanlarında asansörle kat değiştirirken ekranın iki yanından fırçalanmış çelik kapı kanatları kapanıyor, ortada kırmızı kat göstergesi katları sayıyor ("↑ 1… 2… 3"), sonra kapılar yeni katta açılıyor. Kat, kapılar tam kapalıyken kuruluyor (artık ani "zıplama" yok).
+- **Merdivenle** çıkınca kısa bir karartma ve ortada "3. kat" yazısı.
+- **Test:** bir iş hanına (adında "İş Hanı / İş Merkezi" geçen mekân) gir, asansörde E ile birkaç kat yukarı çık; sonra merdiveni dene.
+- **Riskler:** düşük. Geçiş ~1-2,5 sn sürer; bu sırada oyuncu hareket edebilir (yeni katta kapı önünde başlar).
+- **Kapatma:** `world3d/asansor_gecis.gd` → `ENABLED = false` (kat anında değişir).
+
 ## v242 — 03.12.2026 (test bekliyor)
 - **Park ve refüj ağaçları da rüzgârda, mevsimiyle (v238 devamı, tutarlılık).** v238'de yalnız cadde ağaçları sonbahara dönmüştü; parklardaki ve yol ortası refüjlerdeki ağaçlar yaz yeşili kalıyordu. Artık hepsi aynı rüzgârla sallanıyor, aynı mevsim tonunu alıyor (Aralık altın-kahve, kışın seyrek dallar).
 - Rüzgâr yönü ve hamleleri bütün şehirde ortak: bir caddeden parka baktığında ağaçlar aynı yöne yatıyor.

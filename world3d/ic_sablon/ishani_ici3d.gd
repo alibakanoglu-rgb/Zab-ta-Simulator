@@ -11,6 +11,7 @@ extends RefCounted
 #  * Zabıta: kat panosu/tabela ruhsatı, girişe yığılmış koli, asansör etiketi, atölye ruhsatı, dershane kapasitesi.
 # KAPATMA: ic_temel3d.gd TURLER'den "ishani" satırını sil (ya da IC_ENABLED = false).
 
+const AG = preload("res://world3d/asansor_gecis.gd")    # v243 kat geçişi (AG.ENABLED)
 const KAT_H: float = 3.2
 const EN_COK: int = 22
 const SOYAD: Array = ["Yılmaz", "Kaya", "Demir", "Şahin", "Çelik", "Yıldız", "Aydın", "Öztürk", "Arslan", "Doğan", "Kılıç", "Korkmaz", "Erdem", "Koç", "Tekin", "Ünal"]
@@ -637,7 +638,7 @@ func _git(t, k: int, merdiven: bool) -> void:
 		Game.advance_minutes(1)
 		if t._rng.randf() < 0.45:
 			Game.toast.emit(String(ASANSOR_LAF[t._rng.randi() % ASANSOR_LAF.size()]))
-	t.call_deferred("ic_kat_degis", k)
+	AG.oynat(t, _k, k, merdiven, Callable(t, "ic_kat_degis").bind(k))   # v243: asansör kapısı / merdiven karartması
 
 
 func kat_giris(_t) -> String:
