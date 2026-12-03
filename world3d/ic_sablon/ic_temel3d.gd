@@ -22,6 +22,7 @@ const TURLER: Dictionary = {
 	"okul": preload("res://world3d/ic_sablon/okul_ici3d.gd"),         # v179 D2
 	"spor": preload("res://world3d/ic_sablon/spor_ici3d.gd"),         # v180 D3
 	"eczane": preload("res://world3d/ic_sablon/eczane_ici3d.gd"),     # v182 D4
+	"ishani": preload("res://world3d/ic_sablon/ishani_ici3d.gd"),     # v183 D-KAT (çok katlı bina)
 }
 
 var _ic = null                               # aktif tür modülü (içerideyken)
@@ -30,6 +31,7 @@ var _ic_cache: Dictionary = {}               # mekân id → tür ("" = bizim de
 var _dis_root: Node3D = null
 var _dis_key: String = ""
 var _dis_t: float = 0.0
+var ic_kat: int = 0                          # v183: çok katlı binada bulunulan kat (0 = zemin)
 var _md_kapali = null                        # kapalı saat menüsünün modülü (menü geri çağrıları bunu tutmaz)
 
 
@@ -124,6 +126,7 @@ func gir(v: Dictionary) -> bool:
 			return true
 		Game.toast.emit("%s kapalı (%s). Kepenk inik; camdaki kâğıtta \"Anlayışınız için teşekkürler\" yazıyor." % [String(v["n"]), saat_yazi(t)])
 		return true
+	ic_kat = 0
 	_kur(v, t)
 	_wd.main.player.position = _dunya(Vector2(0.0, 1.3)) * PX
 	_set_inside(true)
@@ -232,6 +235,8 @@ func key_e() -> bool:
 	if not inside or _ic == null or _wd == null:
 		return super.key_e()
 	var lp: Vector2 = _yerel(_wd.main.player.position / PX)
+	if _ic.has_method("kapi_e") and _ic.kapi_e(self, lp):
+		return true
 	if lp.y < 1.6 and absf(lp.x) < 1.6:
 		var cs: String = _ic.cikis()
 		_cik()
@@ -247,6 +252,20 @@ func key_e() -> bool:
 		Game.toast.emit(s)
 		return true
 	return true
+
+
+# v183: çok katlı binada kat değiştir (tür modülünden call_deferred ile; oda o katın planıyla yeniden kurulur).
+func ic_kat_degis(k: int) -> void:
+	if not inside or _ic == null or _v.is_empty() or _wd == null or _wd.main == null:
+		return
+	var v: Dictionary = _v
+	var tt: String = tip
+	ic_kat = k
+	_kur(v, tt)
+	_wd.main.player.position = _dunya(Vector2(0.0, 1.3)) * PX
+	_wd._cam_snap = true
+	if _ic != null and _ic.has_method("kat_giris"):
+		Game.toast.emit(String(_ic.kat_giris(self)))
 
 
 # Oyuncuya en yakın görünür kişi (mesafe < r), yoksa boş sözlük.
@@ -280,6 +299,10 @@ func hud_prompt() -> Dictionary:
 	if _ic == null:
 		return super.hud_prompt()
 	var lp: Vector2 = _yerel(pm)
+	if _ic.has_method("kapi_hud"):
+		var kh: Dictionary = _ic.kapi_hud(self, lp)
+		if not kh.is_empty():
+			return kh
 	if lp.y < 1.6 and absf(lp.x) < 1.6:
 		return {"prompt": String(_v.get("n", "")), "prompt_sub": "E: dışarı çık", "prompt_key": "E"}
 	var h: Dictionary = _ic.hud(self, lp)

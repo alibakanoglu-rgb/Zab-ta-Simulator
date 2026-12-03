@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v183 — 03.12.2026 (test bekliyor)
+- **Çok katlı binalar: iş hanları ve iş merkezleri (D-KAT).** 11 yeni bina (Mahmutpaşa İş Hanı, Aksaray Ticaret Merkezi, Sirkeci İş Hanı, Beyazıt İş Merkezi, Karaköy Kemeraltı İş Hanı, Çapa Tıp İş Merkezi, Kumkapı Çarşı Hanı, Kadıköy Söğütlü, Beşiktaş Çarşı, Mecidiyeköy Kule, Taksim Sıraselviler; 7'si yarımadada). Bir binada birden çok mekân var: **kat sayısı binanın dışarıdan görünen yüksekliğiyle aynı**.
+- **Giriş holü:** mermer zemin, posta kutuları, "Aidat ödemeyenler" listesi, kat panosu (hangi katta kim var), kapıcı Hasan Efendi, asansör ve mermer merdiven. Bazı günler girişe koli yığılmış (E: kaldırt).
+- **Katlar:** diş kliniği (bekleme salonu, sekreter, buzlu cam arkasında diş ünitesi), hukuk bürosu (kitaplık, dosya dolapları, müvekkil), etüt merkezi/dershane ("YKS'ye N gün", tahtada deneme, akşam sınıf dolu; E ile deneme sorusu çöz), mali müşavir (klasör rafı, çay ocağı, ayın 20-26'sı beyanname telaşı), sigorta/emlak ofisi, konfeksiyon atölyesi (8 dikiş makinesi, "Teslim: dün"); en üstte konut katları (iki daire kapısı, ayakkabılık; zile bas → komşu tepkileri). Ofisler mesai dışında kapalı ve boş.
+- **Asansör ve merdiven:** asansör anında (bazen esprili asansör anları), merdiven her kat için 1 dakika + çıkarken enerji. Asansörün periyodik kontrol etiketi var (yeşil/mavi/sarı/kırmızı); kırmızıysa **mühürleyebilirsin** → 3 gün herkes merdiven.
+- **Sokakta:** kapının yanında kat panosu, cephede her ticari katın hizasında renkli kat tabelası ("DT. ... DİŞ KLİNİĞİ · 2. KAT"), ilk ticari katta cepheye dik ışıklı dikey tabela. Zabıta denetimleri: kat panosu/tabela ruhsatı, ofis denetimi (tür başına ayrı kusurlar), asansör etiketi, girişteki koliler.
+- **Test:** hafta içi 10.00-17.00 arası yarımadada Mahmutpaşa İş Hanı ya da Aksaray Ticaret Merkezi'ne gir; kat panosunu oku, asansörde E ile bir kata çık, kapıya (asansör önü) dönüp E ile başka kata geç. Dışarıda binaya bakıp kat tabelalarının pencere hizasında durduğunu kontrol et.
+- **Riskler:** kat tabelaları cepheye 5 cm önde; bina cephesi kapıdan farklı uzaklıktaysa havada/gömülü görünebilir (eczane E levhasıyla aynı yerleşim). Kat değişiminde oda yeniden kurulur (kısa takılma olabilir).
+- **Kapatma:** `world3d/ic_sablon/ic_temel3d.gd` → TURLER'deki `"ishani"` satırını sil (binalara eskisi gibi girilemez, tabelalar kalkar).
+
 ## v182 — 03.12.2026 (test bekliyor)
 - **Eczaneler ve nöbetçi eczane sistemi (D4).** 11 yeni eczane (Şifa, Laleli, Beyazıt, Vefa, Balat, Kumkapı, Samatya, Karaköy, Kadıköy, Beşiktaş, Taksim; 8'i yarımadada) + eski Hastane ve Cihangir eczaneleri. Her birinin cephesinden sokağa uzanan, gece yanan yeşil **"E"** levhası var.
 - **İçeride:** iki duvar boyunca rengârenk ilaç/kozmetik rafları, çekmeceli ilaç dolabı, tezgâh + reçete ekranı, eczacı ve kalfa, sırada bekleyen müşteriler, ortada "Güneş kremi 2 al 1 öde" standı, tansiyon köşesi (bazen bir amca oturuyor), baskül.

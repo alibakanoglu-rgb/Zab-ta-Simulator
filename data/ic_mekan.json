@@ -32,6 +32,14 @@
 			"kategori": ["saglik", "esnaf", "market"],
 			"saat": [8.5, 19.0],
 			"kapali_gun": [6]
+		},
+		"ishani": {
+			"ad": "İş hanı / iş merkezi (çok katlı bina, v183 D-KAT)",
+			"anahtar": ["İş Hanı", "İş Merkezi", "Ticaret Merkezi", "Çarşı Hanı"],
+			"haric": [],
+			"kategori": ["esnaf", "kamu"],
+			"saat": [7.0, 22.0],
+			"kapali_gun": [6]
 		}
 	}
 }

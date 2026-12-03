@@ -83,6 +83,21 @@ ECZANE = [
 	("Taksim Eczanesi", "Taksim", "Gece nöbetinde kuyruğun yarısı turist, yarısı taksici."),
 ]
 
+# v183 D-KAT: çok katlı iş hanları / iş merkezleri (kat planı binanın yüksekliğinden; bkz. world3d/ic_sablon/ishani_ici3d.gd)
+ISHANI = [
+	("Mahmutpaşa İş Hanı", "Eminönü", "Zemin kat koli, üst katlar atölye; asansör 1985 model, kapıcı 1992 model."),
+	("Aksaray Ticaret Merkezi", "Aksaray-Laleli", "Diş hekimi, avukat, etüt merkezi aynı asansörde; herkes 'kaçıncı kat?' diye sorar."),
+	("Sirkeci İş Hanı", "Sirkeci", "Gar yolcularının sorduğu tek şey: 'Tuvalet var mı?' Yok."),
+	("Beyazıt İş Merkezi", "Beyazıt", "Öğrenciler etüt merkezine, sahaflar mali müşavire çıkar."),
+	("Karaköy Kemeraltı İş Hanı", "Karaköy-Galata", "Gümrükçüler, sigortacılar, bir de denize bakan bir terzi."),
+	("Çapa Tıp İş Merkezi", "Çapa-Şehremini", "Hastanenin karşısı: her katta bir klinik, girişte bir simitçi."),
+	("Kumkapı Çarşı Hanı", "Kumkapı-Yenikapı", "Konfeksiyon atölyeleri; dikiş makinesi sesi sokağa kadar."),
+	("Kadıköy Söğütlü İş Merkezi", "Kadıköy Çarşı", "Dershane katında sınav telaşı, diş katında freze, çatı katında kediler."),
+	("Beşiktaş Çarşı İş Merkezi", "Beşiktaş", "Maç günü asansör taraftar marşıyla iner."),
+	("Mecidiyeköy Kule İş Merkezi", "Mecidiyeköy", "Plazanın küçük kardeşi; kartlı turnike yok, kapıcı var."),
+	("Taksim Sıraselviler İş Hanı", "Taksim", "Avukatlar, emlakçılar ve gece yarısına kadar çalışan bir terzi."),
+]
+
 
 def yukle(bolge_dir):
 	vp = KOK / bolge_dir / "venues.json"
@@ -141,7 +156,7 @@ def main():
 	yp, yv, yt = yukle("data/yarimada")
 	nid = max(v["id"] for v in iv) + 1
 	ek_i = ek_y = 0
-	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE]
+	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI]
 	for ad, semt, acik, kat, onem in liste:
 		if any(v["n"] == ad for v in iv):
 			continue
