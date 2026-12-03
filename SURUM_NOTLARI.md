@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v229 — 03.12.2026 (test bekliyor)
+- **Islak asfaltta trafik ışığı yansıması (D-GRAFİK a devamı).** Yağmurlu gecede kavşaklardaki trafik ışıklarının yanan lambası asfaltta kameraya doğru uzanan, titreyen renkli bir şerit bırakır: kırmızıda kırmızı, yeşilde yeşil, sarıda sarı — ışık değişince yansıma da anında değişir (her direğin iki kafası ayrı).
+- **Vitrin yansıması:** yakındaki dükkân vitrinlerinin (cephe tabelası olan dükkânlar) önünde geniş, sıcak beyaz bir ışık lekesi asfalta/kaldırıma uzanır.
+- Öncelik sırası: araç farı/stop > trafik ışığı > vitrin > sokak lambası; toplam şerit sayısı değişmedi (Orta 40, Yüksek 72), FPS yükü aynı.
+- **Test:** gece 22.00'de yağmur yağarken (ya da hemen sonra) bir kavşağa yürü, kamerayı alçalt; kırmızı-yeşil değişimini asfaltta izle. Dükkânlı bir caddede vitrin önlerine bak.
+- **Riskler:** düşük. Vitrin yansıması bazı tabelalarda binanın iç tarafına düşebilir (tabela yönü ters kaydedilmişse); kuru zeminde ve gündüz hiçbir şey görünmez.
+- **Kapatma:** yalnız bu ek: `world3d/islak_yansima3d.gd` → `ISIK = false`; bütün ıslak yansıma: `ENABLED = false`.
+
 ## v228 — 03.12.2026 (test bekliyor)
 - **Oto tamirci / sanayi dükkânı (D11+).** Üç yeni atölye: Dolapdere Oto Tamir, Kumkapı Oto Elektrik, Karagümrük Oto Tamir (son ikisi yarımadada da); eski haritadaki "Oto Sanayi Tamircisi"ne de artık girilebiliyor. Pazar kapalı, 08.30-19.00.
 - **İçeride:** ortada iki sarı direkli **lift** üstünde 1,3 m kaldırılmış kırmızı araç (altından geçebilirsin; plakası 34 ZB 1453), solda üst üste lastik yığınları, sağda mengeneli tezgâh + takım panosu + radyo, arkada mavi/kırmızı **atık yağ** varilleri ve kompresör, sol arkada tüplü çay ocağı ve tabureler, duvarda üç yıl önceki ayda kalmış "TURKCEL" takvimi, betonda yağ lekeleri, "VERESİYE YOK" levhası.

@@ -7,10 +7,13 @@ extends Node3D
 #  * Kaynaklar world3d veh_mms MultiMesh'lerinden (trafik_far3d ile aynı okuma) ve lamba ızgarasından (isik_konisi3d
 #    ile aynı kural); araç/lamba sistemlerine dokunmaz. Kuru zeminde, gündüz ve iç mekânda tamamen kapalı.
 #  * Kalite: Düşük kapalı, Orta 40 şerit, Yüksek 72; 0.1 sn'de bir tazelenir. Tek MultiMesh, tek çizim çağrısı.
-# KAPATMA: ENABLED = false.
+#  * v229: trafik ışığı direklerinin yanan lambası (kırmızı/sarı/yeşil, ışık değişince şerit de değişir) ve yakın dükkân
+#    vitrinlerinin geniş sıcak yansıması eklendi (öncelik: araç > trafik ışığı > vitrin > sokak lambası).
+# KAPATMA: ENABLED = false. Yalnız v229 eki: ISIK = false.
 
 const ENABLED: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
+const TL = preload("res://world/traffic_lights.gd")
 const TURLER: Array = ["car", "classic", "taxi", "dolmus", "bus", "metrobus", "kurye", "kamyonet", "servis", "cop", "ambulans", "itfaiye"]
 const ADET: Array = [0, 40, 72]
 const ARAC_N: Array = [0, 8, 14]
@@ -21,6 +24,11 @@ const NB: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0,
 const LAMBA_R: Color = Color(1.0, 0.76, 0.45)
 const FAR_R: Color = Color(1.0, 0.95, 0.85)
 const STOP_R: Color = Color(1.0, 0.12, 0.06)
+const ISIK: bool = true                     # v229: trafik ışığı (kırmızı/sarı/yeşil) yansıması; false → yalnız lamba + araç
+const ISIK_N: Array = [0, 8, 14]
+const VITRIN_N: Array = [0, 6, 10]
+const VITRIN_R: Color = Color(1.0, 0.88, 0.7)
+const ISIK_R: Array = [Color(0.25, 1.0, 0.45), Color(1.0, 0.7, 0.12), Color(1.0, 0.12, 0.08)]
 
 var w = null
 var _mm: MultiMesh = null
@@ -28,6 +36,8 @@ var _mat: ShaderMaterial = null
 var _olcu: Dictionary = {}
 var _tara: float = 0.0
 var _n: int = 0
+var _direk: Array = []                       # v229 trafik ışığı direkleri (dünya, m)
+var _direk_rev: int = -1
 
 
 func setup(wd) -> void:
@@ -100,6 +110,9 @@ func _process(delta: float) -> void:
 	var cp: Vector3 = w.cam.global_position
 	var lim: int = int(ADET[q])
 	_araclar(cp, int(ARAC_N[q]), lim, wet)
+	if ISIK:
+		_isiklar(cp, mini(lim, _n + int(ISIK_N[q])), wet)
+		_vitrinler(cp, mini(lim, _n + int(VITRIN_N[q])), wet)
 	_lambalar(cp, lim, wet)
 	_mm.visible_instance_count = _n
 
@@ -194,6 +207,67 @@ func _araclar(cp: Vector3, n: int, lim: int, wet: float) -> void:
 				_serit(cp, xf2 * Vector3(sx, yy, o.y), yy, FAR_R * on_k, 0.42, wet, tohum)
 			if arka_k > 0.02:
 				_serit(cp, xf2 * Vector3(sx * 0.9, yy + 0.1, o.z), yy + 0.1, STOP_R * (0.7 * arka_k), 0.32, wet, tohum + 0.5)
+
+
+# v229: kameraya yakın trafik ışığı direklerinin yanan lambası (iki kafa: kuzey-güney üstte, doğu-batı altta;
+# yükseklikler traffic_lights3d.gd ile aynı). Kırmızıda kırmızı, yeşilde yeşil şerit asfaltta titrer.
+func _isiklar(cp: Vector3, lim: int, wet: float) -> void:
+	var ml = w.main.lights if w.main != null else null
+	if ml == null or not TL.ENABLED:
+		return
+	if int(ml.revision) != _direk_rev:
+		_direk_rev = int(ml.revision)
+		_direk.clear()
+		for j in ml.junctions:
+			for q in j["poles"]:
+				var qp: Vector2 = q
+				_direk.append(Vector3(qp.x / 8.0, 0.0, qp.y / 8.0))
+	if _direk.is_empty():
+		return
+	var aday: Array = []
+	for d in _direk:
+		var dp: Vector3 = d
+		var d2: float = Vector2(dp.x - cp.x, dp.z - cp.z).length_squared()
+		if d2 < UZAK * UZAK:
+			aday.append([d2, dp])
+	aday.sort_custom(func(a, b) -> bool: return float(a[0]) < float(b[0]))
+	for e in aday:
+		var p: Vector3 = e[1]
+		var y0: float = TR.at(p.x, p.z)
+		for ax in 2:
+			if _n >= lim:
+				return
+			var st: int = clampi(int(ml.state(ax)), 0, 2)
+			var h: float = (3.72 if ax == 0 else 2.62) - float(2 - st) * 0.32
+			_serit(cp, Vector3(p.x, y0 + h, p.z), h, ISIK_R[st], 0.42, wet, fmod(p.x * 0.13 + p.z * 0.07 + float(ax) * 0.5, 1.0))
+
+
+# v229: yakın dükkân vitrinlerinin (shop_signs3d tabela yuvaları; ayaklı tabelalar hariç) geniş, sıcak yansıması.
+func _vitrinler(cp: Vector3, lim: int, wet: float) -> void:
+	var ss = w.get("shop_signs")
+	if ss == null or ss.get("_slots") == null:
+		return
+	var aday: Array = []
+	for i in ss._slots.size():
+		var slot: Array = ss._slots[i]
+		var root: Node3D = slot[0]
+		if root == null or not root.visible:
+			continue
+		var l2: Label3D = slot[3]
+		if l2 != null and l2.visible:
+			continue
+		var d2: float = Vector2(root.position.x - cp.x, root.position.z - cp.z).length_squared()
+		if d2 < 45.0 * 45.0:
+			aday.append([d2, root.position, root.rotation.y, i])
+	aday.sort_custom(func(a, b) -> bool: return float(a[0]) < float(b[0]))
+	for e in aday:
+		if _n >= lim:
+			return
+		var rp: Vector3 = e[1]
+		var yaw: float = float(e[2])
+		var o: Vector3 = Vector3(sin(yaw), 0.0, cos(yaw)) * 0.4
+		var p: Vector3 = Vector3(rp.x + o.x, TR.at(rp.x, rp.z) + 1.4, rp.z + o.z)
+		_serit(cp, p, 1.4, VITRIN_R, 1.1, wet, float(int(e[3]) % 89) * 0.011)
 
 
 # Kameraya en yakın sokak lambaları (isik_konisi3d / atmosphere3d ile aynı kural).
