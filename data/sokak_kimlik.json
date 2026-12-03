@@ -1,0 +1,243 @@
+{
+ "_aciklama": "v232 D-ÇEŞİT sokak kimlik kartları. world3d/sokak_kimlik3d.gd okur. Birleştirme: varsayilan < semt (semtler.json 'ad') < sokak (routes.json 'n'). agac: yok/cinar/ihlamur/akasya/palmiye; agac_sik, fener, saksi, bank: kaldırım yuvası (karo yüzü) başına olasılık; levha: lacivert/kahve (tarihi alan); not: oyuncu caddeye girince sağ altta çıkan kısa tarif.",
+ "kisaltma": {
+  "Caddesi": "Cd.",
+  "Sokağı": "Sk.",
+  "Sokak": "Sk.",
+  "Bulvarı": "Blv.",
+  "Yokuşu": "Ykş.",
+  "Profesör": "Prof.",
+  "Doktor": "Dr."
+ },
+ "atla": [
+  "Ara cadde",
+  "Köprüsü",
+  "Kavşağı",
+  "Çevre Yolu"
+ ],
+ "varsayilan": {
+  "agac": "yok",
+  "agac_sik": 0.0,
+  "saksi": 0.06,
+  "fener": 0.0,
+  "bank": 0.04,
+  "levha": "lacivert",
+  "not": ""
+ },
+ "semt": {
+  "Sultanahmet": {
+   "levha": "kahve",
+   "fener": 0.4,
+   "saksi": 0.3,
+   "bank": 0.1
+  },
+  "Süleymaniye-Vefa": {
+   "levha": "kahve",
+   "fener": 0.25,
+   "saksi": 0.12
+  },
+  "Eminönü": {
+   "saksi": 0.15
+  },
+  "Sirkeci": {
+   "fener": 0.15,
+   "saksi": 0.15
+  },
+  "Beyazıt": {
+   "levha": "kahve",
+   "fener": 0.15
+  },
+  "Karaköy-Galata": {
+   "fener": 0.2,
+   "agac": "akasya",
+   "agac_sik": 0.15
+  },
+  "Fener-Balat": {
+   "saksi": 0.22
+  },
+  "Samatya-Yedikule": {
+   "agac": "cinar",
+   "agac_sik": 0.3,
+   "bank": 0.1
+  },
+  "Aksaray-Laleli": {
+   "agac": "ihlamur",
+   "agac_sik": 0.15
+  },
+  "Çapa-Şehremini": {
+   "agac": "akasya",
+   "agac_sik": 0.2
+  },
+  "Edirnekapı-Karagümrük": {
+   "agac": "akasya",
+   "agac_sik": 0.15
+  },
+  "Kumkapı-Yenikapı": {
+   "saksi": 0.1
+  }
+ },
+ "sokak": {
+  "Kennedy Caddesi": {
+   "agac": "palmiye",
+   "agac_sik": 0.35,
+   "bank": 0.15,
+   "saksi": 0.1,
+   "not": "Sahil yolu: bir yanda surlar, bir yanda Marmara. Palmiyeler biraz üşüyor."
+  },
+  "Adnan Menderes Vatan Bulvarı": {
+   "agac": "cinar",
+   "agac_sik": 0.7,
+   "saksi": 0.15,
+   "bank": 0.08,
+   "not": "Geniş, çınarlı bulvar. Trafiği de bulvar kadar geniş."
+  },
+  "Adnan Menderes Bulvarı": {
+   "agac": "cinar",
+   "agac_sik": 0.6,
+   "saksi": 0.12,
+   "not": "Geniş, çınarlı bulvar. Trafiği de bulvar kadar geniş."
+  },
+  "Turgut Özal Millet Caddesi": {
+   "agac": "ihlamur",
+   "agac_sik": 0.55,
+   "not": "Tramvayla otobüsün ortak hayatı. Haziran'da ıhlamur kokar."
+  },
+  "Fevzipaşa Caddesi": {
+   "agac": "cinar",
+   "agac_sik": 0.5,
+   "saksi": 0.2,
+   "not": "Fatih'in ana caddesi: gelinlikçiler, vitrin vitrin tül."
+  },
+  "Atatürk Bulvarı": {
+   "agac": "ihlamur",
+   "agac_sik": 0.5,
+   "bank": 0.1,
+   "not": "Bozdoğan Kemeri'nin altından geçen geniş bulvar."
+  },
+  "10. Yıl Caddesi": {
+   "agac": "cinar",
+   "agac_sik": 0.4,
+   "not": "Surlar boyunca otobüs kuyruğu ve çınar gölgesi."
+  },
+  "Ragıp Gümüşpala Caddesi": {
+   "saksi": 0.25,
+   "not": "Eminönü'nün toptancı damarı: el arabası trafiği, araba trafiğinden yoğun."
+  },
+  "Refik Saydam Caddesi": {
+   "agac": "akasya",
+   "agac_sik": 0.3,
+   "not": "Tepebaşı yokuşları, arada bir Haliç manzarası."
+  },
+  "Meşrutiyet Caddesi": {
+   "agac": "ihlamur",
+   "agac_sik": 0.25,
+   "fener": 0.5,
+   "saksi": 0.3,
+   "not": "Pera'nın taş konakları, eski oteller, kafeler."
+  },
+  "Tarlabaşı Bulvarı": {
+   "agac": "yok",
+   "bank": 0.0,
+   "saksi": 0.04,
+   "not": "Beyoğlu'nun arka bahçesi: geniş, gürültülü, dolmuşlu."
+  },
+  "Necatibey Caddesi": {
+   "agac": "akasya",
+   "agac_sik": 0.25,
+   "fener": 0.2,
+   "not": "Karaköy'ün banka hanları arasından Tophane'ye."
+  },
+  "Kemeraltı Caddesi": {
+   "saksi": 0.15,
+   "not": "Karaköy'de hırdavat, halat ve tekne malzemesi."
+  },
+  "Tersane Caddesi": {
+   "not": "Hırdavatçılar sokağı: \"Abi bunun bir boy büyüğü var mı?\""
+  },
+  "Hekimoğlu Alipaşa Caddesi": {
+   "agac": "akasya",
+   "agac_sik": 0.4,
+   "not": "Kocamustafapaşa'ya inen sakin cadde; çay ocağı sabah altıda açık."
+  },
+  "Abdülezelpaşa Caddesi": {
+   "agac": "cinar",
+   "agac_sik": 0.45,
+   "bank": 0.2,
+   "not": "Haliç kıyısı: oltacılar, çay tiryakileri, martılar."
+  },
+  "Mürselpaşa Caddesi": {
+   "agac": "cinar",
+   "agac_sik": 0.4,
+   "bank": 0.2,
+   "not": "Balat sahili: renkli evlerin önünde Haliç."
+  },
+  "Ayvansaray Caddesi": {
+   "agac": "akasya",
+   "agac_sik": 0.3,
+   "not": "Surların bittiği, Haliç'in başladığı köşe."
+  },
+  "Haliç Caddesi": {
+   "agac": "cinar",
+   "agac_sik": 0.3,
+   "bank": 0.15,
+   "not": "Haliç boyunca uzanan, martılı cadde."
+  },
+  "Küçük Langa Caddesi": {
+   "agac": "yok",
+   "saksi": 0.1,
+   "not": "Dar ve kalabalık: her şeyin toptancısı burada."
+  },
+  "Davutpaşa Caddesi": {
+   "agac": "akasya",
+   "agac_sik": 0.25,
+   "not": "Esnaf tezgâhları kaldırıma, kaldırım yola taşar."
+  },
+  "Kızılelma Caddesi": {
+   "agac": "ihlamur",
+   "agac_sik": 0.4,
+   "not": "Fındıkzade apartmanları: aşağı inen, yukarı çıkan, hep yokuş."
+  },
+  "Profesör Doktor Muammer Aksoy Caddesi": {
+   "agac": "ihlamur",
+   "agac_sik": 0.3
+  },
+  "Hacı Kadın Caddesi": {
+   "agac": "yok",
+   "fener": 0.3,
+   "levha": "kahve",
+   "not": "Vefa'nın ahşap evleri arasında dar, yokuş cadde."
+  },
+  "Otakçılar Caddesi": {
+   "agac": "akasya",
+   "agac_sik": 0.3,
+   "not": "Eyüp yolunda sakin mahalle caddesi."
+  },
+  "Silivrikapı Caddesi": {
+   "agac": "cinar",
+   "agac_sik": 0.35,
+   "not": "Sur kapısına çıkan mahalle caddesi."
+  },
+  "Mevlanakapı Caddesi": {
+   "agac": "cinar",
+   "agac_sik": 0.35,
+   "not": "Sur kapısına çıkan mahalle caddesi."
+  },
+  "Boğazkesen Caddesi": {
+   "agac": "akasya",
+   "agac_sik": 0.2,
+   "fener": 0.3,
+   "saksi": 0.2,
+   "not": "Tophane'nin galeri ve antikacı yokuşu."
+  },
+  "Bahriye Caddesi": {
+   "agac": "cinar",
+   "agac_sik": 0.3,
+   "not": "Kasımpaşa çarşısı: kahvehane, berber, tersane duvarı."
+  },
+  "Piyalepaşa Bulvarı": {
+   "agac": "cinar",
+   "agac_sik": 0.5,
+   "not": "Kasımpaşa'dan Okmeydanı'na geniş bulvar."
+  }
+ }
+}

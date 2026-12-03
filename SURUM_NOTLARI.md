@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v232 — 03.12.2026 (test bekliyor)
+- **Sokak kimliği (D-ÇEŞİT).** Ana caddelerin her biri artık kendine özgü: kimlik kartı `data/sokak_kimlik.json` (genel < semt < cadde). Vatan Bulvarı çınar tüneli, Turgut Özal Millet Cd. ve Atatürk Bulvarı ıhlamur, Kennedy Cd. sahilde palmiye + bank, Meşrutiyet Cd. klasik siyah fener + saksı, Karaköy akasya, Tarlabaşı Bulvarı çıplak ve gürültülü.
+- **Mavi sokak levhaları:** her caddede ~70 m'de bir kaldırımda direkli emaye levha ("KENNEDY CD.", üstte semt adı), iki yüzlü. Sultanahmet, Süleymaniye, Beyazıt ve Vefa'da kahverengi "tarihi alan" levhası.
+- Ağaçların dibinde ızgaralı ağaç çukuru; belediye saksılarında kış süsü (mor-beyaz süs lahanası + menekşe); klasik fenerlerin camı gece sarı yanar.
+- **Cadde adı:** adlı bir caddeye girince sağ altta (semt adının altında) küçük cadde adı ve bir satırlık tarifi belirir ("Fevzipaşa Cd. — gelinlikçiler, vitrin vitrin tül").
+- Eşyalar yalnız düz duvar önündeki kaldırıma konur (köşe, kavşak ve dükkân kapısı önü boş kalır); ağaç gövdesi, fener, levha, saksı ve bank çarpışır.
+- **Test:** yarımadada Vatan Bulvarı, Kennedy Cd. (Yenikapı sahili), Fevzipaşa Cd. ve Karaköy'de Necatibey Cd. boyunca yürü; levhayı oku, sağ alttaki cadde adını gör; gece fenerlere bak.
+- **Riskler:** orta-düşük. Eşya kaldırım hattı tahminiyle (duvardan 1 m) konduğu için dar kaldırımda bir ağaç yaya yoluna taşabilir; kose3d çınarlarıyla yan yana düşen ağaçlar kümelenebilir; levha yazısı uzun adda küçülür.
+- **Kapatma:** `world3d/sokak_kimlik3d.gd` → `ENABLED = false` (yalnız HUD: `HUD_ON`, yalnız levha: `LEVHA_ON`).
+
 ## v231 — 03.12.2026 (test bekliyor)
 - **Gece ışık parıltısı (D-GRAFİK h devamı).** Gece yakındaki sokak lambalarının başında ve trafik ışıklarının yanan lambasında merceğe düşen küçük bir "yıldız" belirir: yumuşak parlak çekirdek, hafif hale ve ince dört ışın. Trafik ışığında renkli (kırmızı / sarı / yeşil, ışık değişince o da değişir).
 - **Yağmurda** ışınlar uzar (ıslak cam etkisi); v229'daki asfalt yansımalarıyla birlikte ıslak gece sokağı GTA havasına yaklaşır.
