@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v204 — 03.12.2026 (test bekliyor)
+- **Çatılarda baca, bacalarda duman (D-GRAFİK).** Eski evlerde ve kaçak katlarda tuğla/briket soba bacası (dört ayaklı beton şapkalı; ahşap evde koyu sac şapka), düz çatılı apartmanlarda parapet kenarı boyunca dizili 2-5 ince galvaniz kombi borusu (T başlıklı), taş apartmanlarda sıvalı ocak bacası.
+- Bacalardan duman tütüyor: soba dumanı gri ve kalın, kombi buharı beyaz ve ince. Duman yükseldikçe büyür, rüzgârla yatar, söner; rüzgâr yönü dakikalar içinde yavaşça döner (lodos/poyraz hissi).
+- Şehrin ritmine bağlı: sabah 06-10 ve akşam 17'den sonra yoğun, öğlen seyrek, gece 02-06 kısık. Yağmurda buhar daha görünür. Gece duman koyulaşıp silik siluete döner. Bazı evlerde soba hiç yanmıyor.
+- Performans: duman tek MultiMesh, hareket tamamen shader'da; kameraya en yakın 10/22/34 baca (Düşük/Orta/Yüksek kalite), 170 m'den uzak çizilmez.
+- **Test:** sabah 07.00'de Fatih/Balat eski ev sokaklarına ve apartman bloklarına tepeden bak (C sinematik ya da tepeye çık); çatılarda baca + duman görünmeli. Öğlen azalmalı.
+- **Riskler:** orta-düşük. Bazı taş apartmanların mansard çatısı bacayı örtebilir; çatı yüksekliği farklı tiplerde baca havada ya da gömük görünürse ekran görüntüsü at.
+- **Kapatma:** `world3d/baca_dumani3d.gd` → `ENABLED = false` (baca da duman da kalkar).
+
 ## v203 — 03.12.2026 (test bekliyor)
 - **Hizmet insanları kendi kıyafetlerinde (D5).** Karakter fabrikasına 15 yeni tip: banka memuru (lacivert takım, kravat, yaka kartı) ve memure (etekli), güvenlik görevlisi (koyu üniforma, telsiz, kemer), öğretmen + kadın öğretmen (hırka, dosya), nöbetçi öğretmen (boynunda düdük), kantinci (beyaz önlük), eczacı + kalfa (beyaz önlük), antrenör (lacivert eşofman, yan şerit, düdük), spor salonu resepsiyonisti, muhtar (kasket, mühür, tespih), emlakçı (anahtarlık, telefon), servis şoförü + hostes abla (turuncu yelek).
 - Bankada veznedarlar memur/memure, kapıda güvenlik; metro bilet holünde ve döviz bürosunda güvenlik; okulda öğretmen, nöbetçi öğretmen, kantinci; spor salonunda antrenör + resepsiyonist; eczanede eczacı + kalfa; muhtarlıkta muhtar; emlakçıda emlakçı artık kendi modelinde (önceden genel yaya modelleri).

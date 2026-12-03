@@ -69,6 +69,7 @@ const AE = preload("res://world3d/ahsap_ev3d.gd")    # v102 Ö3 Üsküdar ahşap
 const CS = preload("res://world3d/carsi3d.gd")       # v103 Ö3 Eminönü çarşı zemin katı (CS.ENABLED)
 const KO = preload("res://world3d/kose3d.gd")        # v104 Ö3b kavisli köşe balkonu, Üsküdar köşe cumbası (KO.ENABLED)
 const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
+const BD = preload("res://world3d/baca_dumani3d.gd")  # v204 çatı bacaları + duman (BD.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
 var _pdir: int = 0             # parsel eşinin yönü (parcels3d.partner_dir)
@@ -101,6 +102,7 @@ func reset(w: int, h: int) -> void:
 	_type.fill(255)
 	_pc.reset(w, h)
 	KD.reset(city, _pc, w, h)
+	BD.sifirla()
 
 
 # Karonun bina tipi (önbellekli; aynı karo her zaman aynı tipi alır).
@@ -384,6 +386,66 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 			_plaza(st, sd, street, tx, ty, h, wall)
 		_:
 			_apt(st, sd, street, gh, fh, n, h, wall, roof, sty, hip)
+	if BD.ENABLED and k != PLAZA:
+		_baca(sd, k, h, hip, tx, ty)
+
+
+# v204: Çatı bacası (kendi rastgelesiyle; bina üretiminin rng sırasını bozmaz). Tepe noktası baca_dumani3d'ye kaydedilir.
+#  eski ev / kaçak: tuğla soba bacası + beton şapka; apartman: parapet kenarında 2-5 ince kombi borusu; taş: sıvalı ocak bacası.
+func _baca(sd: SurfaceTool, k: int, h: float, hip: bool, tx: int, ty: int) -> void:
+	var r0: float = city._hash(tx * 3 + 101, ty * 5 + 37)
+	var r1: float = city._hash(tx * 7 + 11, ty * 3 + 203)
+	var r2: float = city._hash(tx + 59, ty * 11 + 7)
+	var olas: float = 0.3
+	match k:
+		OLD, KACAK:
+			olas = 0.55
+		STONE:
+			olas = 0.4
+		_:
+			olas = 0.42
+	if r0 >= olas:
+		return
+	var x: float = _x0 + 1.4 + r1 * 3.2
+	var z: float = _z0 + 1.4 + r2 * 3.2
+	var kaideli: bool = KD.on()
+	if k == APT and not hip:
+		# kombi bacaları: parapet kenarı boyunca dizili ince galvaniz borular, uçta T başlık
+		var adet: int = 2 + int(r1 * 4.0)
+		var gal: Color = Color(0.72, 0.73, 0.75)
+		var kenar_x: bool = r2 < 0.5
+		var x0: float = _x0 + 0.6 if kenar_x else x
+		var z0: float = z if kenar_x else _z0 + 0.6
+		var ust: float = h + 0.7
+		for i in adet:
+			var bx: float = x0 + (0.0 if kenar_x else float(i) * 0.45)
+			var bz: float = z0 + (float(i) * 0.45 if kenar_x else 0.0)
+			bx = minf(bx, _x0 + 5.4)
+			bz = minf(bz, _z0 + 5.4)
+			var uy: float = ust + 0.15 * float(i % 2)
+			_box(sd, bx - 0.05, bz - 0.05, bx + 0.05, bz + 0.05, h - 0.5, uy, gal, _dk(gal, 0.85), false)
+			_box(sd, bx - 0.12, bz - 0.06, bx + 0.12, bz + 0.06, uy, uy + 0.1, gal, _dk(gal, 0.8), false)
+			if i == 0 or i == adet - 1:
+				BD.ekle(Vector2i(tx * 8 + i, ty), Vector3(bx, uy + 0.15 + _kb, bz), BD.KOMBI, kaideli)
+		return
+	var taban: float = h - 0.6
+	var tepe: float = h + 1.2
+	if k == OLD or hip:
+		taban = h
+		tepe = h + (2.5 if k == OLD else 1.9)    # kiremit çatının mahyasını aşsın
+	var tug: Color = Color(0.55, 0.3, 0.22) if k != STONE else Color(0.78, 0.74, 0.66)
+	if k == KACAK and r1 > 0.6:
+		tug = Color(0.62, 0.6, 0.56)              # briket baca
+	_box(sd, x - 0.25, z - 0.25, x + 0.25, z + 0.25, taban, tepe, _dk(tug, 0.9), tug, false)
+	# taç bilezik + dört ayaklı beton şapka (eski evde sac külah)
+	_box(sd, x - 0.3, z - 0.3, x + 0.3, z + 0.3, tepe, tepe + 0.08, Color(0.6, 0.6, 0.58), Color(0.55, 0.55, 0.53), false)
+	var sapka: Color = Color(0.58, 0.58, 0.56) if k != OLD else Color(0.35, 0.36, 0.38)
+	for q in 4:
+		var qx: float = x + (-0.2 if q % 2 == 0 else 0.16)
+		var qz: float = z + (-0.2 if q < 2 else 0.16)
+		_box(sd, qx, qz, qx + 0.04, qz + 0.04, tepe + 0.08, tepe + 0.3, sapka, sapka, false)
+	_box(sd, x - 0.36, z - 0.36, x + 0.36, z + 0.36, tepe + 0.3, tepe + 0.36, sapka, _dk(sapka, 0.85), false)
+	BD.ekle(Vector2i(tx * 8, ty), Vector3(x, tepe + 0.4 + _kb, z), BD.SOBA if k != STONE else BD.KOMBI, kaideli)
 
 
 # Düz çatı eşyaları: su deposu, güneş enerjili termosifon, çanak anten, merdiven kulesi.
