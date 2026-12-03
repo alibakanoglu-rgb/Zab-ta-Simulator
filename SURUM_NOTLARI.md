@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v207 — 03.12.2026 (test bekliyor)
+- **Trafikteki araçların farları yanıyor (D-GRAFİK).** Gece kameraya en yakın araçların (otomobil, taksi, dolmuş, otobüs, metrobüs, kamyonet, servis, kurye, çöp kamyonu, ambulans, itfaiye) önünde iki ince far hüzmesi ve asfaltta önde uzanan sarımsı ışık havuzu; arkada kısa kırmızı stop yansıması.
+- Park etmiş araçların farı sönük (gece trafiğinin park işaretini okur). Yağmurda hüzme belirginleşir, ıslak asfaltta ışık havuzu daha parlak ve uzun.
+- Gün batımında yavaş yavaş belirir; iç mekândayken çizilmez.
+- Performans: Düşük kalitede kapalı, Orta 10, Yüksek 18 araç; 85 m'den uzak araç yok, hesap saniyede ~8 kez.
+- **Test:** saat 22.00'de bir caddede (Vatan/Millet, Kennedy) dur ya da araçla gez; yaklaşan arabaların önünde yolda ışık havuzu ve havada hafif hüzme görünmeli; yağmur yağınca daha belirgin.
+- **Riskler:** düşük. Yokuşta havuz asfalta biraz gömülebilir/havada kalabilir (araç eğimiyle döner); büyük araçlarda far yüksekliği yaklaşık.
+- **Kapatma:** `world3d/trafik_far3d.gd` → `ENABLED = false`.
+
 ## v206 — 03.12.2026 (test bekliyor)
 - **Düğün salonuna girilebiliyor (D11).** Gül Düğün Salonu (Edirnekapı) Cuma-Pazar 18.00-00.30 açık: mor-pembe LED'li salon, parlak dans pisti, sahnede orgcu ve kırmızı yelekli sazcı, iki yanda kolon hoparlörler, çiçek kemerinin altında **gelin** (beyaz gelinlik, buket) ve **damat** (siyah takım), kurdeleli takı masası, beyaz örtülü yuvarlak masalarda misafirler.
 - Akşamın akışı: 18-19.30 misafir geliyor, 19.30-23.30 pistte 6-9 kişilik **halay** halkası ağır ağır döner (halaybaşı el sallar, kenarda kollar havada oynayanlar), 23.30 sonrası gelin-damat kapıda uğurlar.
