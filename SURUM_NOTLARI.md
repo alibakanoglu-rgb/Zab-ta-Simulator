@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v236 — 03.12.2026 (test bekliyor)
+- **Ara sokaklarda da levha (D-ÇEŞİT devamı).** v232'de yalnız ana caddelerde olan mavi emaye sokak levhası artık adsız ara sokaklarda da var: "Kuyulu Sk.", "Hacı Ahmet Sk.", "Tavukhane Sk.", "Su Terazisi Sk."... 50 yöresel ad havuzundan.
+- Ad sokağın eksenine bağlı: aynı düz sokak boyunca yürüdükçe hep aynı adı okursun, köşeyi dönünce başka sokak. Tarihi semtlerde levha kahverengi.
+- Oyuncunun 90 m çevresinde, ~42 m'lik hücrelerin yaklaşık yarısında bir levha (düz duvar önünde, köşe/kavşak değil).
+- **Test:** Balat ya da Kumkapı ara sokaklarında yürü; aynı sokakta iki levhanın aynı adı taşıdığını, kesişen sokakta adın değiştiğini gör.
+- **Riskler:** düşük. Paralel iki komşu sokak (aynı sütun) aynı adı alabilir; çok kısa sokakta levha hiç çıkmayabilir.
+- **Kapatma:** `world3d/sokak_kimlik3d.gd` → `ARA_LEVHA = false`.
+
 ## v235 — 03.12.2026 (test bekliyor)
 - **Tarihi duvar çeşmeleri (D8 kaldırım detayı).** Sultanahmet, Süleymaniye, Balat, Beyazıt, Karagümrük, Samatya, Kumkapı, Eminönü (ve eski haritada Üsküdar, Eyüp...) sokaklarında bina duvarına yaslı mermer Osmanlı çeşmeleri: yan pilastrlar, kemerli niş, yeşil zemin üstünde yaldızlı kitabe, kiremit örtülü saçak, pirinç musluktan akan ince su, önünde mermer yalak. Bazıları yıllanmış, kararmış mermer. Yanında levha: "TARİHİ ÇEŞME (17xx) — Suyu içilmez. Herkes içer." Diğer semtlerde seyrek.
 - **Su kesintisi günleri:** bazı günler bir semtte 10.00-18.00 planlı kesinti olur; o semtte en yakın çeşmenin önünde elinde bidonla 3-5 kişilik kuyruk (beyaz damacana, mavi bidon) ve duvarda kırmızı yazılı "PLANLI SU KESİNTİSİ" kâğıdı.

@@ -11,6 +11,8 @@ extends Node3D
 #    yüzünü bulur, düz duvar önündeki kaldırıma (köşe/kavşak değil) oturur; dükkân kapısı önüne ağaç/bank/saksı koymaz.
 #  * Yuva: yüz başına tek eşya; ağaç/fener u = 5.2, levha/saksı/bank u = 1.9 (lamba u = 3, sokak eşyası 0.7/3.5).
 #  * Çarpışma: Game "sokak_kimlik" (gövde, direk, saksı, bank).
+#  * v236: adsız ara sokaklarda da levha ("Kuyulu Sk.", "Hacı Ahmet Sk."): ~42 m hücrelerin yarısında, düz duvar önünde;
+#    ad sokak eksenine bağlı, aynı sokak boyunca değişmez.
 # KAPATMA: ENABLED = false. Yalnız HUD: HUD_ON = false. Yalnız levha: LEVHA_ON = false.
 
 const ENABLED: bool = true
@@ -31,6 +33,16 @@ const ADIM: float = 6.0
 const LEVHA_ARA: int = 12                    # 12 örnek × 6 m ≈ 72 m
 const WALK_Y: float = 0.15
 const HUD_SURE: float = 3.8
+# v236: adsız ara sokaklara da levha (sokak hattı boyunca aynı ad: sütun/satır karması). KAPATMA: ARA_LEVHA = false.
+const ARA_LEVHA: bool = true
+const ARA_R: float = 90.0
+const ARA_HUCRE: int = 7
+const ARA_P: float = 0.5
+const ARA_AD: Array = ["Gül", "Lale", "Menekşe", "Karanfil", "Sümbül", "Nergis", "Papatya", "Fesleğen", "Kiraz", "Ayva",
+	"Nar", "Dut", "İncir", "Ihlamur", "Çınar", "Servi", "Asma", "Kuyulu", "Çeşme", "Hamam", "Fırın", "Değirmen",
+	"Bostan", "Bahçe", "Yokuş", "Mektep", "Kemer", "Su Terazisi", "Kumbaracı", "Sakalar", "Hattat", "Mimar Kemal",
+	"Hacı Ahmet", "İmam Efendi", "Molla Şeref", "Kadı Çeşmesi", "Tavukhane", "Uzun Yusuf", "Kahveci", "Saraçhane",
+	"Simkeş", "Mumhane", "Çömlekçi", "Kalaycı", "Mısırlı", "Tiryaki", "Güvercin", "Martı", "Sarmaşık", "Yasemin"]
 const LACIVERT: Color = Color(0.08, 0.17, 0.42)
 const KAHVE: Color = Color(0.36, 0.21, 0.11)
 const KREM: Color = Color(0.98, 0.93, 0.78)
@@ -326,6 +338,8 @@ func _kur(pm: Vector2) -> void:
 						_saksi(st, r1, tx * 5 + ty * 11 + s, caps)
 					"bank":
 						_bank(st, r1, caps)
+	if ARA_LEVHA and LEVHA_ON:
+		_ara_levhalar(st, pm, dolu, caps)
 	Game.set_solids("sokak_kimlik", caps)
 	var mi: MeshInstance3D = MeshInstance3D.new()
 	mi.mesh = st.commit()
@@ -525,6 +539,52 @@ func _levha(st: SurfaceTool, r: Array, y: Dictionary, kart: Dictionary, c: Vecto
 		_yazi(ad, m + nr * 0.025 + Vector3(0, -0.035, 0), nr, 64, px_b, yazi)
 		if ust != "":
 			_yazi(ust, m + nr * 0.025 + Vector3(0, 0.115, 0), nr, 32, 0.0016, yazi)
+
+
+# Adsız ara sokaklar (STREET karosu): hücre başına en çok bir levha; ad sokak eksenine göre (dikey sokakta sütun, yatayda
+# satır) karmadan, böylece aynı sokak boyunca hep aynı ad okunur.
+func _ara_levhalar(st: SurfaceTool, pm: Vector2, dolu: Dictionary, caps: Array) -> void:
+	var city = w.city
+	var hm: float = float(ARA_HUCRE) * 6.0
+	var c0: Vector2i = Vector2i(int(floor((pm.x - ARA_R) / hm)), int(floor((pm.y - ARA_R) / hm)))
+	var c1: Vector2i = Vector2i(int(floor((pm.x + ARA_R) / hm)), int(floor((pm.y + ARA_R) / hm)))
+	for cy in range(c0.y, c1.y + 1):
+		for cx in range(c0.x, c1.x + 1):
+			if float(city._hash(cx * 43 + 7, cy * 59 + 13)) > ARA_P:
+				continue
+			var bul: Dictionary = {}
+			var en: float = -1.0
+			for ty in range(cy * ARA_HUCRE, cy * ARA_HUCRE + ARA_HUCRE):
+				for tx in range(cx * ARA_HUCRE, cx * ARA_HUCRE + ARA_HUCRE):
+					if int(city.t_at(tx, ty)) != T_STREET:
+						continue
+					for s in 4:
+						var nv: Vector2i = NB[s]
+						if int(city.t_at(tx + nv.x, ty + nv.y)) != T_BUILD:
+							continue
+						var yan: Vector2i = Vector2i(-nv.y, nv.x)
+						if int(city.t_at(tx + yan.x, ty + yan.y)) != T_STREET or int(city.t_at(tx - yan.x, ty - yan.y)) != T_STREET:
+							continue
+						if int(city.t_at(tx + nv.x + yan.x, ty + nv.y + yan.y)) != T_BUILD or int(city.t_at(tx + nv.x - yan.x, ty + nv.y - yan.y)) != T_BUILD:
+							continue
+						var hh: float = float(city._hash(tx * 29 + s, ty * 31 + 5))
+						if hh > en:
+							en = hh
+							bul = {"tx": tx, "ty": ty, "s": s}
+			if bul.is_empty():
+				continue
+			var anahtar: Vector3i = Vector3i(int(bul["tx"]), int(bul["ty"]), int(bul["s"]))
+			if dolu.has(anahtar):
+				continue
+			dolu[anahtar] = true
+			var sb: int = int(bul["s"])
+			var eksen: int = int(bul["tx"]) * 2 if sb < 2 else int(bul["ty"]) * 2 + 1
+			var ai: int = int(float(city._hash(eksen * 7 + 3, eksen * 13 + 101)) * 9973.0) % ARA_AD.size()
+			var r0: Array = _yer(int(bul["tx"]), int(bul["ty"]), sb, 1.9, 1.15)
+			var p0: Vector2 = r0[0]
+			if p0.distance_to(pm) > ARA_R:
+				continue
+			_levha(st, r0, {"kisa": "%s Sk." % String(ARA_AD[ai])}, _kart("", p0), p0, caps)
 
 
 func _yazi(t: String, p: Vector3, nr: Vector3, fs: int, px: float, col: Color) -> void:
