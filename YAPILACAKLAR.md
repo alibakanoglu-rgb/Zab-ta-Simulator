@@ -26,7 +26,7 @@ _(boş)_
 **K7a3. Metro girişi ince ayar (v194 sonrası):** platform/basamak çarpışması (oyuncu 30 cm yükselsin), yürüyen merdiven basamaklarının kayması (UV kaydırmalı shader), girişte gece 00.30-06.00 inik metal kepenk; F/T/Marmaray girişleri de aynı şablona (renk/sembol değişir). Peron + tren içi K7b (görsel bekliyor).
 **D5. İnsan tipleri paketi 1 (hizmet):** banka memuru, güvenlik, öğretmen, kantinci, servis şoförü + hostes, eczacı, antrenör, muhtar, emlakçı → `data/karakterler.json` tarifleri + replikler; ilgili iç mekânlara yerleşir.
 **D6b. Sokak tipleri devamı (v191 sonrası):** kurye **motorla** (kaldırıma çıkan motor = zabıta olayı; scooter3d/trafik ile), bozacının gerçek sesi (sfx "boza" kaydı yok: kullanıcıdan ya da sentez), semt ağırlığı (hamal yalnız Eminönü/Mahmutpaşa/Sirkeci, rehber yalnız Sultanahmet/Galata çevresi, midyeci kıyıya yakın), çöpçünün süpürürken toz parçacığı, kapıcının apartman kapısına ekmek bırakması.
-**D7b. Kediler devamı (v189 sonrası):** gece kedi kavgası sesi/olayı, kedinin konteynerden poşet çekmesi (cop_denetimi ile bağ), kayıp kedi "Pamuk" ilanı (v185 afişi) ile küçük arama olayı, mama kabı boşsa oyuncu doldurabilsin (marketten mama).
+**D7c. Kediler devamı (v196 sonrası):** (✔ v196 kayıp Pamuk + gece kavgası) kalan: kedinin konteynerden poşet çekmesi (cop_denetimi ile bağ), mama kabı boşsa oyuncu doldurabilsin (marketten mama, envanter gerekir), Pamuk bulununca kucakta taşınıp sahibine götürülmesi (şimdi anında teslim).
 **D8b. Kaldırım detayı devamı (v190 sonrası):** (✔ v195 çamaşır salınımı; aynı UV2 işaretiyle tente saçağı, bayrak, branda da sallanabilir), posta kutusu, apartman kapısının açılıp kapanması + kapıcının ekmek dağıtması (D6 kapıcı modeliyle), değnekçinin araba park ettirme animasyonu (yanına park aracı yanaşsın).
 **D9b. Mahalle dükkânları devamı (v193 sonrası):** aynı `dukkan_ici3d.gd` tabanına nalbur, çamaşırhane, emlakçı (Vefa Emlak var, girilemiyor), döviz bürosu eklenebilir (tür başına ~60 satır); muhtar modeli D5'te kasketli kendi modeline geçer; muhtarlık ilan panosundaki "kayıp kedi Pamuk" D7b arama olayına bağlanır.
 **D10. Şehir ritmi:** saat/gün tablosu (fırın kuyruğu, okul zili, öğle arası, akşam trafiği, gece bozacı, çöp kamyonu; Pazartesi pazar, Cumartesi düğün konvoyu) — mevcut sistemlerin yoğunluk çarpanlarını tek tablodan sürer.
@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v196: D7b kayıp kedi Pamuk (`world3d/pamuk3d.gd`: 3 günlük dönemde saklanma, muhtar ipucu → yaklaşık harita işareti, miyavla bulma, E teslim) + gece kedi kavgası.
 - v195: D-GRAFİK/D8b çamaşır salınımı (`world3d/salinim3d.gd` rüzgâr şiddeti + city.gdshader `salinim`; facade_life3d `_bez` UV2 işareti, kaide3d `sd_uv2` taban korunur).
 - v194: K7a2 metro sokak girişi (`world3d/metro_sacak3d.gd`: granit platform, cam saçak, iki yürüyen merdiven + sabit merdiven, eğimli cam çatı + LED, lacivert istasyon adı, M totemi).
 - v193: D9 muhtarlık + tek oda dükkânlar (`world3d/ic_sablon/dukkan_ici3d.gd`: muhtar/kırtasiye/terzi/kundura/çilingir; 15 yeni mekân `tools/mekan_ekle.py` MUHTAR/DUKKAN; muhtar ihbarı haritaya olay işaretler).

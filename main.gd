@@ -564,6 +564,8 @@ func _interact() -> void:
 		return                                 # v191 D6: çöpçü, hamal, midyeci, bozacı, müzisyen...
 	if w3d != null and w3d.kaldirim != null and w3d.kaldirim.key_e():
 		return                                 # v190 D8: açık rögar / kiralık ilanı / değnekçi
+	if w3d != null and w3d.pamuk != null and w3d.pamuk.key_e():
+		return                                 # v196 D7b: kayıp kedi Pamuk bulundu
 	if w3d != null and w3d.kedi_hayat != null and w3d.kedi_hayat.key_e():
 		return                                 # v189 D7: gezen kedi sev / kedi teyzesi
 	if flife.try_pet(pos):
@@ -1356,6 +1358,10 @@ func _update_hud() -> void:
 		var kdp: Dictionary = w3d.kaldirim.hud_prompt()
 		if not kdp.is_empty():
 			st.merge(kdp, true)                # v190: rögar / ilan / değnekçi
+	if String(st.get("prompt", "")) == "" and w3d != null and w3d.pamuk != null:
+		var pmp: Dictionary = w3d.pamuk.hud_prompt()
+		if not pmp.is_empty():
+			st.merge(pmp, true)                # v196: Pamuk
 	if String(st.get("prompt", "")) == "" and w3d != null and w3d.kedi_hayat != null:
 		var khp: Dictionary = w3d.kedi_hayat.hud_prompt()
 		if not khp.is_empty():

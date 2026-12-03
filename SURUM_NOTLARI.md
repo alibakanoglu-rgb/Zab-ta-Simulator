@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v196 — 03.12.2026 (test bekliyor)
+- **Kayıp kedi Pamuk (D7b).** İlan panolarındaki Pamuk (beyaz, bir gözü mavi) artık gerçekten kayıp: her 3 günde bir kaçıp bir mahalle dükkânının önüne saklanıyor.
+- **Nasıl bulunur:** bir muhtarlığa gir, muhtar masasında **"Kayıp kedi Pamuk'u gören oldu mu?"** → muhtar en son görüldüğü yeri söyler ve haritana **yaklaşık** işaretler (20-60 m sapmalı). Oraya gidince etrafı dinle: Pamuk 25 m içinde ara ara **miyavlıyor**; 30 m'ye girince görünüyor (mavi gözü hafif parlar).
+- Yanına gidip **E** → sahibi Gülten Hanım terlikle koşarak gelir, lokum tutuşturur (**Vicdan +2, +5 enerji**). O dönem bir daha kaybolmaz; üç gün sonra yine kaçar.
+- **Gece kedi kavgası:** 23.00-04.00 arası dışarıdayken ve yakında kedi köşesi varken gecede bir kez iki kedinin kavgası duyulur (üst üste miyavlar + "Kışt!" diyen balkon).
+- **Test:** 09-17 arası bir muhtarlıkta Pamuk'u sor, işaretli yere git, sesi takip et, E. Gece 23.30'da kedi köşesi olan bir ara sokakta 2-3 dakika dolaş.
+- **Riskler:** düşük. Pamuk'un yeri bir dükkânın 2 m yanında yürünebilir karo; nadiren bir tabure/tezgâhın içine düşebilir.
+- **Kapatma:** `world3d/pamuk3d.gd` → `ENABLED = false` (Pamuk kaybolmaz, kavga olmaz, muhtar seçeneği çıkmaz).
+
 ## v195 — 03.12.2026 (test bekliyor)
 - **Çamaşırlar rüzgârda sallanıyor (grafik turu, D8b).** Balkon iplerindeki ve dar sokakların üstüne gerilmiş iplerdeki çamaşırlar artık durağan değil: ipe bağlı kenar sabit, alt uç dalgalanıyor; komşu çamaşırlar aynı anda değil, sırayla sallanıyor.
 - **Rüzgâr değişken:** hafif esinti ile dakikalık "hamleler" arasında gidip geliyor (bir süre sakin, sonra bütün sokak birden dalgalanıyor); **yağmurda** rüzgâr belirgin sertleşiyor.

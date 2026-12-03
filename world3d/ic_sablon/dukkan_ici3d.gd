@@ -449,6 +449,8 @@ func key_e(t, lp: Vector2) -> bool:
 				{"t": "İkametgâh belgesi iste", "cb": _ikametgah},
 				{"t": "Mahallede ne var ne yok?", "cb": _dedikodu.bind(t)},
 				{"t": "İhbar var mı? (zabıta)", "cb": _ihbar.bind(t)}]
+			if t._wd.get("pamuk") != null and bool(t._wd.pamuk.kayip()):
+				ops.append({"t": "Kayıp kedi Pamuk'u gören oldu mu?", "cb": _pamuk.bind(t)})
 			m.menu.open("%s — Muhtar" % ad, ops)
 			return true
 		if lp.distance_to(MUHTAR_PANO) < 1.0:
@@ -656,6 +658,11 @@ func _ihbar(t) -> void:
 	Game.vicdan += 1
 	Game.stats_changed.emit()
 	Game.toast.emit("Muhtar defterini açtı: \"%s tarafında bir iş var, mahalle şikâyetçi. Ben söylemedim ama.\" Haritana işaretledin (%d m). (Vicdan +1)" % [String(en.get("n", "")), int(bd / 8.0)])
+
+
+func _pamuk(t) -> void:
+	Game.advance_minutes(5)
+	Game.toast.emit(String(t._wd.pamuk.ipucu()))
 
 
 func _cay(t) -> void:
