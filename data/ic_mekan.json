@@ -145,6 +145,14 @@
 			"saat": [0.0, 24.0],
 			"kapali_gun": []
 		},
+		"oto_tamir": {
+			"ad": "Oto tamirci (v228 D11+; lift, lastik yığını, tezgâh, kaldırım işgali denetimi)",
+			"anahtar": ["Oto Tamir", "Oto Elektrik", "Oto Sanayi"],
+			"haric": ["Galeri"],
+			"kategori": ["esnaf"],
+			"saat": [8.5, 19.0],
+			"kapali_gun": [6]
+		},
 		"dugun": {
 			"ad": "Düğün salonu (v206 D11; halay, takı töreni, orkestra)",
 			"anahtar": ["Düğün Salonu"],

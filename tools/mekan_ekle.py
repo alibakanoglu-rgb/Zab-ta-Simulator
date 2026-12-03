@@ -159,6 +159,13 @@ BENZIN = [
 	("Şel Benzin İstasyonu (Barbaros)", "Beşiktaş", "Pompacı herkesi \"abi\" diye karşılar; tost makinesi hiç soğumaz."),
 ]
 
+# v228 D11+: oto tamirci (world3d/ic_sablon/oto_tamir_ici3d.gd)
+OTO = [
+	("Dolapdere Oto Tamir", "Tarlabaşı-Dolapdere", "Sanayinin en eski ustası; arızayı motor sesinden, müşteriyi ayak sesinden tanır."),
+	("Kumkapı Oto Elektrik", "Kumkapı-Yenikapı", "Akü, marş, far; usta telefonu bile kablo ile şarj etmeyi reddeder: \"Akü varken neden?\""),
+	("Karagümrük Oto Tamir", "Edirnekapı-Karagümrük", "Önündeki kaldırım üç araçlık otopark; biri iki yıldır parça bekliyor."),
+]
+
 def yukle(bolge_dir):
 	vp = KOK / bolge_dir / "venues.json"
 	T = np.array(Image.open(KOK / bolge_dir / "tiles.png").convert("RGB"))[:, :, 0].astype(np.int32)
@@ -216,7 +223,7 @@ def main():
 	yp, yv, yt = yukle("data/yarimada")
 	nid = max(v["id"] for v in iv) + 1
 	ek_i = ek_y = 0
-	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in ESNAF2] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in KUYUMCU] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in HAMAM] + [(a, s_, d_, "ulasim", 2) for a, s_, d_ in BENZIN]
+	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in ESNAF2] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in KUYUMCU] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in HAMAM] + [(a, s_, d_, "ulasim", 2) for a, s_, d_ in BENZIN] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in OTO]
 	for ad, semt, acik, kat, onem in liste:
 		if any(v["n"] == ad for v in iv):
 			continue

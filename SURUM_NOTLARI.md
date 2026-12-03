@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v228 — 03.12.2026 (test bekliyor)
+- **Oto tamirci / sanayi dükkânı (D11+).** Üç yeni atölye: Dolapdere Oto Tamir, Kumkapı Oto Elektrik, Karagümrük Oto Tamir (son ikisi yarımadada da); eski haritadaki "Oto Sanayi Tamircisi"ne de artık girilebiliyor. Pazar kapalı, 08.30-19.00.
+- **İçeride:** ortada iki sarı direkli **lift** üstünde 1,3 m kaldırılmış kırmızı araç (altından geçebilirsin; plakası 34 ZB 1453), solda üst üste lastik yığınları, sağda mengeneli tezgâh + takım panosu + radyo, arkada mavi/kırmızı **atık yağ** varilleri ve kompresör, sol arkada tüplü çay ocağı ve tabureler, duvarda üç yıl önceki ayda kalmış "TURKCEL" takvimi, betonda yağ lekeleri, "VERESİYE YOK" levhası.
+- **Usta (E):** zabıta aracına baktır (300 ₺, günde bir; teşhis esprileri), çaya otur (ikram, kapkara sanayi çayı), zabıta **denetimi**: kaldırım işgali + atık yağ (işgal çıkarsa Amir +1, Esnaf −1), sohbet. Liftin altında E: aracın altına bak.
+- İçeride usta, tezgâhta çırak, önde "abi akşama yetişir mi?" diye bekleyen müşteri, öğlen komşu usta çaya gelir.
+- **Sokakta:** kapının üstünde sarı zemin siyah yazılı "OTO TAMİR · ELEKTRİK" tahtası ve kaldırıma taşan **lastik yığını** (içinden geçilmez — denetimin konusu gözle görülür).
+- **Test:** hafta içi 11.00'de yarımadada Kumkapı Oto Elektrik'e git; dışarıdaki lastik yığınına çarp, içeri gir, liftin altına ve ustaya E.
+- **Riskler:** düşük. Kaldırımdaki lastik yığını dar sokakta yolu daraltabilir (tek kapsül, 0,8 m); iç oda 10×9 m.
+- **Kapatma:** `world3d/ic_sablon/oto_tamir_ici3d.gd` → `ENABLED = false` ya da `ic_temel3d.gd` TURLER'den `"oto_tamir"` satırını sil.
+
 ## v227 — 03.12.2026 (test bekliyor)
 - **Benzinlik market (D16).** Haritadaki üç benzin istasyonunun (Şel Sahil Yolu, Opat Tarlabaşı, BeP Kadıköy) marketine artık girilebiliyor; iki yeni istasyon eklendi: Opat (Aksaray, yarımadada da) ve Şel (Barbaros). **7/24 açık.**
 - **İçeride:** solda dört kapılı ışıklı içecek dolabı (sıra sıra renkli kutular, "SOĞUK İÇECEK"), ortada iki sıra cips-bisküvi reyonu, arkada motor yağı / antifriz rafı ve yerde cam suyu bidonları, köşede "WC — ANAHTAR KASADA" kapısı, kasada turuncu ışıklı tost makinesi, "ÇAY 7/24" semaveri, araç kokusu standı, arkada şarj kablosu panosu; sağ duvarda LED **akaryakıt fiyat panosu** (benzin / motorin / LPG, her gün biraz kıpırdar).
