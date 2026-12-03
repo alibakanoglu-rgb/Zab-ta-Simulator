@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v211 — 03.12.2026 (test bekliyor)
+- **Eskici geldi (D6c, İstanbul'un sesi).** 07.30-19.00 arası (Pazar hariç) ara ara 30-60 m ötede kasketli bir eskici, önünde iki tekerli tahta el arabasıyla kaldırım boyunca cepheyi takip ederek yürür. Arabada tüplü televizyon, ters çevrilmiş sandalye, hurda borular, çuval ve bozuk bir kombi; yanında "ESKİ EŞYA ALINIR" kartonu.
+- 8-14 sn'de bir seslenir (baloncuk, 45 m içinde): "Eskiciii!", "Eski eşya alıyoruuum!", "Bozuk kombi, çalışmayan çamaşır makinesi alıyoruuum!", "Hurdacııı! Demir, bakır, alüminyum!"...
+- Bazen **balkondan bir teyze seslenir** (mavi baloncuk, ikinci kat hizasında: "Eskici, dur! Bir buzdolabı var!"); eskici durup binaya döner, pazarlık eder ("Yüz lira, son söz. Tamam yüz elli."), sonra yoluna devam eder. Köşede kısa mola verip yeni bir cephe boyunca sürer (en çok 4 hat), uzaklaşınca kaybolur.
+- Yanında **E**: ne alıp verdiğini sor, atık toplama belgesini sor (yarısında lamine 2009 tarihli kart var), **tutanak** (Amir +1, Vicdan −1; o gün bir daha gelmez), sohbet. Yeni model: `eskici`.
+- **Test:** gündüz yarımadanın ara sokaklarında 2-3 dakika dolaş; eskiciyi bulup arabayı ittiğini ve seslendiğini gör, E menüsünü dene.
+- **Riskler:** düşük. Eskici şantiye malzemesinin ya da kaldırım eşyasının içinden geçebilir (çarpışma denetimi yok). Kol pozu simit arabası "it" kipinden; kulp hizası gözle ayarlanabilir (`_mesh()` kulp z=−0.62).
+- **Kapatma:** `world3d/eskici3d.gd` → `ENABLED = false`.
+
 ## v210 — 03.12.2026 (test bekliyor)
 - **Kaldırıma taşan şantiye (yeni sokak olayı, zabıta işi).** Bazı düz cepheli binaların önünde tadilat şantiyesi: cephe boyunca boru iskele + tahta platformlar, ikinci kattan yukarı yeşil file, filede firma brandası ("YILDIRIM YAPI — Biz Yaparız!", "SAĞLAM-İŞ İNŞAAT — Teslim tarihi: Yakında"...).
 - Kaldırımda ve yol kenarında kum yığını (küreği saplı), streçli tuğla paleti, çimento torbaları, harç dolu el arabası, turuncu betoniyer; dubalar + kırmızı-beyaz şerit ve "DİKKAT! ŞANTİYE — KALDIRIM KAPALI" levhası. Gece orta dubada turuncu uyarı lambası yanıp söner. Malzemelere ve iskele dikmelerine çarpılır.
