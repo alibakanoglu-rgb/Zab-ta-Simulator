@@ -2,6 +2,17 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v206 — 03.12.2026 (test bekliyor)
+- **Düğün salonuna girilebiliyor (D11).** Gül Düğün Salonu (Edirnekapı) Cuma-Pazar 18.00-00.30 açık: mor-pembe LED'li salon, parlak dans pisti, sahnede orgcu ve kırmızı yelekli sazcı, iki yanda kolon hoparlörler, çiçek kemerinin altında **gelin** (beyaz gelinlik, buket) ve **damat** (siyah takım), kurdeleli takı masası, beyaz örtülü yuvarlak masalarda misafirler.
+- Akşamın akışı: 18-19.30 misafir geliyor, 19.30-23.30 pistte 6-9 kişilik **halay** halkası ağır ağır döner (halaybaşı el sallar, kenarda kollar havada oynayanlar), 23.30 sonrası gelin-damat kapıda uğurlar.
+- E ile: **takı tak** (çeyrek altın 2.400 ₺ / iğneyle banknot 200 ₺ — anons edilirsin, Vicdan +1 Esnaf +1) ya da tebrik et; orkestradan **istek parça** (halay hızlanır), 23.00 sonrası **ses denetimi** (şikâyet varsa tutanak, Amir +1); masada **düğün yemeği** (et-pilav, +8 enerji, günde bir); pistte **halaya katıl** (Esnaf +1, günde bir).
+- Hafta içi kapıda "rezervasyon" afişi, hafta sonu 18.00 öncesi ses provası mesajı. Sokakta kapının üstünde ışıklı bordo levha.
+- Yeni modeller: gelin, damat, sazcı; karakterlere yeni "halay" ve "oyna" hareketleri.
+- **Düzeltme (v205):** okul önünde öğretmen, satıcılar ve çocuklar artık cephe tarafındaki kaldırımda (önceden yola taşabiliyorlardı).
+- **Test:** Cumartesi 20.00'de Edirnekapı'daki Gül Düğün Salonu'na gir; halayı, takı masasını, orkestrayı dene.
+- **Riskler:** düşük-orta. Halay kollarının açısı modelde garip durabilir (ekran görüntüsü at, `karakter3d.gd` "halay" kipindeki 1.2 değeri ayarlanır).
+- **Kapatma:** `world3d/ic_sablon/ic_temel3d.gd` TURLER'den `"dugun"` satırını sil (kapı eskisi gibi davranır).
+
 ## v205 — 03.12.2026 (test bekliyor)
 - **Okul önü yaşıyor (D2b).** Hafta içi bir okulun 90 m yakınındaysan: sabah 07.40-08.35 servislerden inen öğrenciler kapıya yürür; öğleden sonra 15.20-16.30 kapının önündeki caddede 2-3 **servis minibüsü** (beyaz, sarı şerit, tavanda "OKUL TAŞITI" levhası) bekler.
 - Zil (15.30) çalınca öğrenciler kapıdan servislere akar (lisede öğrenci modeli, ilk/ortaokulda afacanlar); **hostes abla** kapıda liste okur, **servis şoförü** zilden önce çayını içer; kapıda düdüklü **nöbetçi öğretmen**. 16.30'da servisler kalkar.

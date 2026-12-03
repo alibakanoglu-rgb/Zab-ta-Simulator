@@ -33,6 +33,7 @@ const TURLER: Dictionary = {
 	"camasir": preload("res://world3d/ic_sablon/esnaf2_ici3d.gd"),
 	"emlak": preload("res://world3d/ic_sablon/esnaf2_ici3d.gd"),
 	"doviz": preload("res://world3d/ic_sablon/esnaf2_ici3d.gd"),
+	"dugun": preload("res://world3d/ic_sablon/dugun_ici3d.gd"),     # v206 D11 düğün salonu
 }
 
 var _ic = null                               # aktif tür modülü (içerideyken)

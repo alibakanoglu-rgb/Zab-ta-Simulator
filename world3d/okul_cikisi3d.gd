@@ -8,7 +8,7 @@ extends Node3D
 #  * Modeller v203 D5'ten: servis_soforu, hostes, nobetci_ogretmen; öğrenci (lise) ya da afacan (ilk/orta).
 #  * E: şoför (servis izin belgesi denetimi: çift sıra park / süresi geçmiş belge → tutanak), hostes (sohbet),
 #    çiğköfteci (dürüm al / ruhsat), pamuk şekerci (pamuk şeker al / ruhsat).
-#  * Yer seçimi: okul kapısından (mekan_ici3d._cerceve) sokağa doğru ilk cadde karosu (yoksa sokak karosunun ortası);
+#  * Yer seçimi: mekân noktası cephenin ~3 m önünde (mekan_ici3d._cerceve, f binaya doğru); okuldan sokağa doğru ilk cadde karosu (yoksa sokak karosunun ortası);
 #    bina/su karosuna araç konmaz. Satıcılar yalnız yürünebilir karoda.
 # KAPATMA: ENABLED = false.
 
@@ -233,8 +233,8 @@ func _kur(v: Dictionary, faz: String) -> void:
 			break
 		if tt == 0 or tt == 3 or tt == 9 or tt == 11 or tt < 0:
 			break
-	if yol_d < 0.0 and _yurunur(_a - _f * 3.5):
-		yol_d = 3.5
+	if yol_d < 0.0 and _yurunur(_a - _f * 1.6):
+		yol_d = 1.6                              # cadde yoksa sokak karosunun yol tarafı
 	var servis_var: bool = yol_d > 0.0 and not (faz == "cikis" and h >= 16.5)
 	if servis_var:
 		var adet: int = (1 + rr.randi() % 2) if faz == "giris" else (2 + rr.randi() % 2)
@@ -246,11 +246,11 @@ func _kur(v: Dictionary, faz: String) -> void:
 			_servis_koy(mp, j, rr)
 	# nöbetçi öğretmen kapıda (çıkışta zilden sonra, girişte hep)
 	if faz == "giris" or h >= ZIL - 0.05:
-		_kisi(PS.ad("nobetci_ogretmen", "yaya_amca_3"), "nobetci", _a - _f * 1.1 + _r * 1.2, -_f, "dur", 3.3)
+		_kisi(PS.ad("nobetci_ogretmen", "yaya_amca_3"), "nobetci", _a + _f * 1.6 + _r * 1.3, -_f, "dur", 3.3)
 	# seyyar satıcılar (yalnız çıkış)
 	if faz == "cikis":
-		_satici("cigkofte", _a - _f * 1.7 + _r * 7.0, rr)
-		_satici("pamuk", _a - _f * 1.7 - _r * 6.5, rr)
+		_satici("cigkofte", _a + _f * 0.9 + _r * 7.0, rr)
+		_satici("pamuk", _a + _f * 0.9 - _r * 6.5, rr)
 
 
 func _servis_koy(mp: Vector2, j: int, rr: RandomNumberGenerator) -> void:
@@ -417,7 +417,7 @@ func _cocuk_adim(delta: float) -> void:
 
 func _cocuk_dogur() -> void:
 	var kapi: Vector2 = _kapilar[_rng.randi() % _kapilar.size()]
-	var okul: Vector2 = _a - _f * 0.7 + _r * _rng.randf_range(-1.0, 1.0)
+	var okul: Vector2 = _a + _f * 1.9 + _r * _rng.randf_range(-1.0, 1.0)    # kapı önü (cepheden ~1 m)
 	var a: Vector2 = okul if _faz == "cikis" else kapi
 	var b: Vector2 = kapi if _faz == "cikis" else okul
 	var ad: String = "ogrenci" if _lise else "yaya_afacan_%d" % (1 + _rng.randi() % 3)

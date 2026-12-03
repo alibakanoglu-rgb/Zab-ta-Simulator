@@ -4,7 +4,7 @@ extends RefCounted
 # Kemik eksenleri (fabrika kuralı): X'te + dönüş uzvu öne (−Z) salar; Z'de + dönüş sağ kolu (+X) dışa açar.
 # Kipler: "dur" (nefes, baş çevirme), "yuru" (adım, kol salınımı), "sat" (eli öne uzatıp mal gösterir, ara ara
 # el sallar), "kasa" (iki kol önde kasa tutar), "otur" (yere oturmuş, bacaklar önde, kupayı uzatır), "cay" (çay içer).
-# "it" (v130: simit arabası iter), "tasi" (v131: kasa taşır), "sur" (v132: direksiyonda), "koltuk"/"tutun" (v133: araç içi yolcu), "tepsi" (v136: çaycı), "olta"/"masa" (v143: köprü oltacısı, lokanta müşterisi — world3d/kopru_insan3d.gd). Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci),
+# "halay"/"oyna" (v206: düğün salonu), "it" (v130: simit arabası iter), "tasi" (v131: kasa taşır), "sur" (v132: direksiyonda), "koltuk"/"tutun" (v133: araç içi yolcu), "tepsi" (v136: çaycı), "olta"/"masa" (v143: köprü oltacısı, lokanta müşterisi — world3d/kopru_insan3d.gd). Kullanan: world3d/street_life3d.gd (yakındaki ~10 sokak satıcısı/dilenci),
 # world3d/yaya_model3d.gd (yayalar, pazar, simitçi arabası). Uzakta eski MultiMesh gövde kalır.
 # KAPATMA: ENABLED = false → hiçbir model yüklenmez, sokak hayatı eskisi gibi kutu gövdeyle çizilir.
 
@@ -371,6 +371,35 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			fa_r = 0.45 + 0.25 * sin(t * 11.0 + 0.8)
 			head_x = -0.08
 			bak *= 0.2
+		"halay":
+			# v206: halay — kollar yanda omuz hizasında (komşunun serçe parmağı), adım-vuruş-adım, omuzlar zıplar
+			var hp: float = t * 4.4 + sd * 0.15
+			var hs: float = sin(hp)
+			th_l = maxf(0.0, hs) * 0.55
+			th_r = maxf(0.0, -hs) * 0.22
+			sh_l = -maxf(0.0, hs) * 0.75
+			sh_r = -maxf(0.0, -hs) * 0.35
+			ua_l = Vector2(0.2, -1.2 - 0.08 * absf(hs))
+			ua_r = Vector2(0.2, 1.2 + 0.08 * absf(hs))
+			fa_l = 0.35
+			fa_r = 0.35
+			hips_off.y = absf(hs) * 0.035 - 0.01
+			spine = 0.06 * hs
+			bak *= 0.2
+		"oyna":
+			# v206: pistte oyun havası — kollar havada, bilekler kıvrak, kalça iki yana
+			var op: float = t * 3.6 + sd
+			ua_l = Vector2(2.3 + 0.25 * sin(op), -0.45 - 0.15 * sin(op * 0.5))
+			ua_r = Vector2(2.3 + 0.25 * sin(op + 1.4), 0.45 + 0.15 * sin(op * 0.5))
+			fa_l = 0.7 + 0.35 * sin(op * 2.0)
+			fa_r = 0.7 + 0.35 * sin(op * 2.0 + 1.0)
+			th_l = 0.12 + 0.1 * sin(op)
+			th_r = 0.12 - 0.1 * sin(op)
+			sh_l = -0.25
+			sh_r = -0.25
+			hips_off = Vector3(sin(op) * 0.05, -0.04, 0.0)
+			spine = 0.05
+			head_x = sin(op * 2.0) * 0.05
 		"otur":
 			hips_off = Vector3(0.0, -(Vector3(d["hips0"]).y - 0.15), 0.0)
 			th_l = 1.5

@@ -120,6 +120,14 @@
 			"kategori": ["esnaf"],
 			"saat": [9.0, 19.0],
 			"kapali_gun": [6]
+		},
+		"dugun": {
+			"ad": "Düğün salonu (v206 D11; halay, takı töreni, orkestra)",
+			"anahtar": ["Düğün Salonu"],
+			"haric": [],
+			"kategori": ["eglence"],
+			"saat": [18.0, 24.5],
+			"kapali_gun": [0, 1, 2, 3]
 		}
 	}
 }

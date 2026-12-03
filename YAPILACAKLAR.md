@@ -30,7 +30,7 @@ _(boş)_
 **D8b. Kaldırım detayı devamı (v190 sonrası):** (✔ v195 çamaşır salınımı; aynı UV2 işaretiyle tente saçağı, bayrak, branda da sallanabilir), posta kutusu, apartman kapısının açılıp kapanması + kapıcının ekmek dağıtması (D6 kapıcı modeliyle), değnekçinin araba park ettirme animasyonu (yanına park aracı yanaşsın).
 **D9c. Mahalle dükkânları devamı (v198 sonrası):** (✔ v198 nalbur, çamaşırhane, emlakçı, döviz: `esnaf2_ici3d.gd`) kalan: muhtar modeli D5'te kasketli kendi modeline geçer; döviz bürosu güvenliği D5 güvenlik modeliyle; kuyumcu (Kapalıçarşı, camekân ışıkları) aynı dosyaya eklenebilir; çamaşırhanede `uniforma_temiz` bayrağı ileride amir/itibar tepkisine bağlanabilir (terzi `uniforma_paca` gibi).
 **D10b. Şehir ritmi devamı (v200 sonrası):** (✔ v200 tablo + okul zili, fırın kuyruğu, kepenk, çöp kamyonu, düğün konvoyu: `sehir_ritmi3d.gd`) kalan: tablodaki "yaya"/"trafik" kanallarını yaya (npc_layer/street_life) ve trafik araç sayısına bağlamak (şimdi yalnız toplu taşıma içleri okuyor); çöp kamyonu ve düğün konvoyu için görünür araç (trafik sistemine özel araç); (✔ v205 okul çıkışında servis kuyruğu); Pazartesi pazar yeri yoğunluğu ve Cuma öğle avlu kalabalığı tabloya.
-**D11+.** Defterdeki diğer türler sırayla: döviz/kuyumcu, hamam, oto sanayi, halı saha, düğün salonu içi, vergi dairesi numaratörü, emlakçı, benzinlik market.
+**D11+.** Defterdeki diğer türler sırayla: (✔ v206 düğün salonu `dugun_ici3d.gd`) kuyumcu (venue yok; Kapalıçarşı'ya mekân eklenmeli), hamam, oto sanayi (Dolapdere, eski harita), halı saha (Samatya; açık hava, cay_bahcesi şablonu gibi), vergi dairesi + PTT numaratörü (banka numaratörü ortak yardımcıya taşınabilir), benzinlik market (Şel). Düğün devamı: kına gecesi (Perşembe), düğün konvoyu salondan çıksın (sehir_ritmi ile), salon dışında havai fişek/maganda yok — "konfeti topu" esprisi.
 
 ### FAZ 5 — PROFESYONELLEŞME (kullanıcı kararı 02.12 akşam — şimdilik EN ÜST ÖNCELİK)
 > **GÜNCEL SIRA (kullanıcı, 02.12 gece — aşağıdaki sırayı geçersiz kılar):** 1) **Yol sistemi + bina yerleşimi, gerçek harita verisiyle** (K1-K3), 2) **binaların içi** (P3/P4), 3) **harita estetiği**. Çarpışma (P1) ve hayalet modu (v168) yapıldı; trafik/kalabalık (P5) **sonraya** ertelendi. Kullanıcı hataları tek tek bildirmesin: her oturum sorunları kendisi taramalı (K4).
@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v206: D11 düğün salonu (`world3d/ic_sablon/dugun_ici3d.gd`, ic_mekan "dugun", gelin/damat/kemanci modelleri, karakter3d "halay"/"oyna" kipleri; okul önü konum düzeltmesi).
 - v205: D2b okul önü (`world3d/okul_cikisi3d.gd`: servis minibüsü, hostes, şoför, nöbetçi öğretmen, öğrenci akışı, çiğköfteci/pamuk şekerci + E menüleri; main.gd 2 kanca).
 - v204: D-GRAFİK çatı bacaları + baca dumanı (`world3d/baca_dumani3d.gd` shader MultiMesh; `buildings3d.gd` `_baca`).
 - v203: D5 hizmet insan tipleri (15 tarif `data/karakterler.json`, 8 yeni aksesuar `tools/karakter_fabrikasi.py`, iç mekânlara `world3d/ic_sablon/personel3d.gd` PS.ad ile bağlandı).
