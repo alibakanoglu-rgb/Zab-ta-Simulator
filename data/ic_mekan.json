@@ -121,6 +121,14 @@
 			"saat": [9.0, 19.0],
 			"kapali_gun": [6]
 		},
+		"kuyumcu": {
+			"ad": "Kuyumcu (v224 D11; camekân, altın fiyat panosu, çeyrek altın)",
+			"anahtar": ["Kuyumcu"],
+			"haric": ["Döviz"],
+			"kategori": ["esnaf"],
+			"saat": [9.5, 19.5],
+			"kapali_gun": [6]
+		},
 		"dugun": {
 			"ad": "Düğün salonu (v206 D11; halay, takı töreni, orkestra)",
 			"anahtar": ["Düğün Salonu"],

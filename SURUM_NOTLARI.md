@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v224 — 03.12.2026 (test bekliyor)
+- **Kuyumcu (D11).** Haritaya dört kuyumcu eklendi: Nuruosmaniye (Kapalıçarşı yanı), Mahmutpaşa, Aksaray, Samatya. Kapıda E ile içeri girilir: önde krom çerçeveli camekânlı tezgâh (kadife zemin üstünde ışıl ışıl bilezik, künye, yüzük sıraları, arada gümüş), sol duvarda üç raflı boy vitrini, arkada kadife tepsi panosu + ayna + "HAYIRLI OLSUN", köşede çevirmeli çelik kasa, tezgâhta yeşil ekranlı hassas terazi.
+- **Canlı altın fiyat panosu:** gram, çeyrek, yarım, tam, cumhuriyet, 22 ayar bilezik; birkaç saniyede bir kıpırdar (yeşil ↑ / kırmızı ↓).
+- **Ustayla:** kutulu **çeyrek altın al** (cebe girer), gümüş yüzük, bileziklere bak, ayar damgası + fiyat etiketi **denetimi** (günde bir; etiketsiz camekân çıkarsa Amir +1), sohbet. Panoda E: fiyatlar.
+- **Düğün salonuyla bağ:** cebinde kuyumcudan aldığın çeyrek varsa düğünün takı masasında "Cebindeki çeyreği tak" seçeneği çıkar (para düşmez, anons "kutusuyla bir çeyrek!").
+- İçeride usta, arkada parlatma yapan çırak, öğleden sonra nişan yüzüğüne bakan genç çift, bileziğini tarttıran teyze; Cumartesi sıra. Sokakta siyah zemin altın harfli ışıklı dikey "KUYUMCU" levhası. Pazar kapalı (kepenkte "ALTIN ALINIR" yazısı).
+- **Test:** hafta içi 14.00'te yarımadada Nuruosmaniye Kuyumcusu'na (Beyazıt) git (harita M), içeri gir, panoya ve tezgâha E. Çeyrek al, sonra bir düğün salonuna gidip takı masasında dene.
+- **Riskler:** orta-düşük. Dar parselde oda komşu binaya taşmış görünebilir (diğer iç mekânlar gibi ayrı sahne); dış levha bazı cephelerde tente kenarına değebilir.
+- **Kapatma:** `world3d/ic_sablon/kuyumcu_ici3d.gd` → `ENABLED = false` ya da `ic_temel3d.gd` TURLER'den `"kuyumcu"` satırını sil. Düğün bağlantısı yalnız `cep_ceyrek` bayrağı varsa görünür.
+
 ## v223 — 03.12.2026 (test bekliyor)
 - **Cepheye asılı dev brandalar (D-REKLAM2 e).** Dört ve daha çok katlı, balkonsuz düz cepheli apartman ve taş binaların bir kısmında 2. kattan 3-4. kata kadar cepheyi kaplayan vinil branda: üstte/altta metal boru çerçeve ve duvara bağlantı kolları.
 - İçerik: parodi marka reklamları (Turkcel, Trendoş, Doyurgan...) ya da "MÜTEAHHİTTEN SATILIK DAİRELER — metroya 5 dk (koşarak)", "BU BİNADA GÜÇLENDİRME YAPILMAKTADIR", "DEVREN KİRALIK KATLAR", "BÜYÜK KAPANIŞ İNDİRİMİ (her yıl olduğu gibi)", "KENTSEL DÖNÜŞÜM PROJESİ (2 yıl → 5 yıl)". Büyük başlık uzaktan (140 m) okunur, gece de görünür.

@@ -235,10 +235,14 @@ func hud(_t, lp: Vector2) -> Dictionary:
 func key_e(t, lp: Vector2) -> bool:
 	var m = t._wd.main
 	if lp.distance_to(TAKI_P) < 1.1:
-		m.menu.open("Takı töreni — %s · Cüzdan: %s ₺" % [_isim, Game.fmt(Game.money)], [
+		var tops: Array = [
 			{"t": "Çeyrek altın tak — 2.400 ₺", "cb": _taki.bind(t, 2400)},
 			{"t": "İğneyle banknot tak — 200 ₺", "cb": _taki.bind(t, 200)},
-			{"t": "Sadece tebrik et", "cb": _taki.bind(t, 0)}])
+			{"t": "Sadece tebrik et", "cb": _taki.bind(t, 0)}]
+		var cep: int = int(Game.flags.get("cep_ceyrek", 0))
+		if cep > 0:
+			tops.insert(0, {"t": "Cebindeki çeyreği tak (kuyumcudan, %d adet)" % cep, "cb": _cep_taki.bind(t)})     # v224
+		m.menu.open("Takı töreni — %s · Cüzdan: %s ₺" % [_isim, Game.fmt(Game.money)], tops)
 		return true
 	if lp.distance_to(ORK_P) < 1.4:
 		var ops: Array = [{"t": "İstek parça: halay havası", "cb": _istek.bind(t)}]
@@ -265,6 +269,22 @@ func key_e(t, lp: Vector2) -> bool:
 		_halaya(t)
 		return true
 	return false
+
+
+# v224: kuyumcudan alınmış kutulu çeyrek (Game.flags "cep_ceyrek"); para düşmez.
+func _cep_taki(t) -> void:
+	var cep: int = int(Game.flags.get("cep_ceyrek", 0))
+	if cep <= 0:
+		return
+	Game.flags["cep_ceyrek"] = cep - 1
+	var tk: String = "dugun_taki_%d_%d" % [int(t._v.get("id", 0)), Game.day]
+	Game.advance_minutes(4)
+	if not Game.flags.has(tk):
+		Game.flags[tk] = true
+		Game.vicdan += 1
+		Game.esnaf += 1
+	Game.stats_changed.emit()
+	Game.toast.emit("Kırmızı kadife kutuyu açtın, fiyonklu çeyreği gelinin kurdelesine iğneledin. Anons: \"Zabıta ekibimizden, kutusuyla bir çeyrek!\" Gelinin annesi kutuyu ayrıca beğendi. (Vicdan +1, Esnaf +1)")
 
 
 func _taki(t, tutar: int) -> void:

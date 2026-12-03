@@ -136,6 +136,14 @@ ESNAF2 = [
 ]
 
 
+# v224 D11: kuyumcu (world3d/ic_sablon/kuyumcu_ici3d.gd)
+KUYUMCU = [
+	("Nuruosmaniye Kuyumcusu", "Beyazıt", "Vitrinde bilezikler ışıl ışıl; usta gram altını gözüyle tartar, teraziyle onaylar."),
+	("Mahmutpaşa Kuyumculuk", "Eminönü", "Düğün sezonunda kuyruk kapıya taşar; takı seti \"bütçeye göre\" hazırlanır."),
+	("Aksaray Kuyumcu", "Aksaray-Laleli", "Toptancının çeyrek altını, öğrencinin gümüş yüzüğü; aynı camekânda."),
+	("Samatya Kuyumcusu", "Samatya-Yedikule", "Mahallenin bütün nişan yüzükleri buradan; usta herkesin parmak ölçüsünü ezbere bilir."),
+]
+
 def yukle(bolge_dir):
 	vp = KOK / bolge_dir / "venues.json"
 	T = np.array(Image.open(KOK / bolge_dir / "tiles.png").convert("RGB"))[:, :, 0].astype(np.int32)
@@ -193,7 +201,7 @@ def main():
 	yp, yv, yt = yukle("data/yarimada")
 	nid = max(v["id"] for v in iv) + 1
 	ek_i = ek_y = 0
-	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in ESNAF2]
+	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in ESNAF2] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in KUYUMCU]
 	for ad, semt, acik, kat, onem in liste:
 		if any(v["n"] == ad for v in iv):
 			continue
