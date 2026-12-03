@@ -674,6 +674,9 @@ func camera(cam: Camera3D) -> void:
 
 
 func _rush() -> bool:
+	var RITIM = preload("res://world3d/sehir_ritmi3d.gd")      # v200 D10: saat tablosu (hafta sonu sabahı sakin)
+	if RITIM.ENABLED:
+		return RITIM.yogun_saat()
 	var h: float = Game.hour()
 	return (h >= 7.0 and h < 10.0) or (h >= 17.0 and h < 20.0)
 

@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v200 — 03.12.2026 (test bekliyor)
+- **Şehrin ritmi (D10).** Şehir artık saatle nefes alıyor; tek bir saat/gün tablosu (toplu taşıma, yaya, trafik, fırın) kuruldu ve anlar ona göre geliyor.
+- **Okul zili:** hafta içi 08.30, 10.10, 12.30, 13.20 ve 15.30'da 200 m içindeki okuldan elektrikli zil duyulur (uzaklaştıkça kısık). 15.30'da okul önündeysen çıkış anı: önlüklü sel, servis kornaları, simitçi.
+- **Fırın kuyruğu:** her sabah 06.30-08.30 (Pazar kahvaltısı için 08.00-10.30, akşam 18.00-19.00 kısa) en yakın fırının kapısında kapıya dönük 2-6 kişilik ekmek kuyruğu.
+- **Akşam kepenkleri** (21.00-23.00, dükkân yanında; takır takır... güm), **gece çöp kamyonu** (01.30-03.30; geri vites bip, hidrolik, konteyner tangırtısı) ve **hafta sonu düğün konvoyu** (Cumartesi-Pazar 15.00-20.00, cadde yakınında; korna dizisi "dıt dıt dıııt"). Yeni sesler koddan sentezlendi (`tools/ritim_sesleri.py`).
+- Otobüs, metrobüs ve tramvayın içindeki "iş saati kalabalığı" artık bu tablodan: **Cumartesi-Pazar sabahı araçlar tıklım tıklım değil**, Pazar genel olarak sakin.
+- **Test:** hafta içi 08.25'te bir okulun yanında bekle (zil); 07.00'de yarımadada bir fırın/simitçi önüne git (kuyruk); 21.30'da çarşıda dolaş (kepenk); 02.00'de sokakta 2-3 dakika bekle (çöp kamyonu); Cumartesi 16.00'da bir caddede bekle.
+- **Riskler:** düşük. Sesler ilk açılışta Godot'un içe aktarmasını bekler (sfx/zil.wav, kepenk.wav, cop_kamyonu.wav). Kuyruk kişileri kapının yanındaki kaldırım karosuna dizilir; dar sokakta 2 kişiye düşebilir, nadiren bir tezgâhla iç içe görünebilir.
+- **Kapatma:** `world3d/sehir_ritmi3d.gd` → `ENABLED = false` (anlar ve kuyruk olmaz, toplu taşıma içleri eski 07-10 / 17-20 kuralına döner).
+
 ## v199 — 03.12.2026 (test bekliyor)
 - **Gece sokak lambalarının ışık konisi (grafik turu, D-GRAFİK h).** Akşam karanlığı çökerken kameraya yakın sokak lambalarının başından kaldırıma inen yumuşak, sıcak sarı bir ışık konisi beliriyor; kenarları bakış açısıyla eriyor, lambaya yakın parlak, yere doğru sönük.
 - **Yağmurda belirgin:** yağmur yağarken koniler ~%70 daha görünür (havadaki su zerreciği hissi); gün batımında yavaş yavaş açılıyor.

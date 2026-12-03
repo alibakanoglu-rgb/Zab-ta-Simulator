@@ -29,7 +29,7 @@ _(boş)_
 **D7c. Kediler devamı (v196 sonrası):** (✔ v196 kayıp Pamuk + gece kavgası) kalan: kedinin konteynerden poşet çekmesi (cop_denetimi ile bağ), mama kabı boşsa oyuncu doldurabilsin (marketten mama, envanter gerekir), Pamuk bulununca kucakta taşınıp sahibine götürülmesi (şimdi anında teslim).
 **D8b. Kaldırım detayı devamı (v190 sonrası):** (✔ v195 çamaşır salınımı; aynı UV2 işaretiyle tente saçağı, bayrak, branda da sallanabilir), posta kutusu, apartman kapısının açılıp kapanması + kapıcının ekmek dağıtması (D6 kapıcı modeliyle), değnekçinin araba park ettirme animasyonu (yanına park aracı yanaşsın).
 **D9c. Mahalle dükkânları devamı (v198 sonrası):** (✔ v198 nalbur, çamaşırhane, emlakçı, döviz: `esnaf2_ici3d.gd`) kalan: muhtar modeli D5'te kasketli kendi modeline geçer; döviz bürosu güvenliği D5 güvenlik modeliyle; kuyumcu (Kapalıçarşı, camekân ışıkları) aynı dosyaya eklenebilir; çamaşırhanede `uniforma_temiz` bayrağı ileride amir/itibar tepkisine bağlanabilir (terzi `uniforma_paca` gibi).
-**D10. Şehir ritmi:** saat/gün tablosu (fırın kuyruğu, okul zili, öğle arası, akşam trafiği, gece bozacı, çöp kamyonu; Pazartesi pazar, Cumartesi düğün konvoyu) — mevcut sistemlerin yoğunluk çarpanlarını tek tablodan sürer.
+**D10b. Şehir ritmi devamı (v200 sonrası):** (✔ v200 tablo + okul zili, fırın kuyruğu, kepenk, çöp kamyonu, düğün konvoyu: `sehir_ritmi3d.gd`) kalan: tablodaki "yaya"/"trafik" kanallarını yaya (npc_layer/street_life) ve trafik araç sayısına bağlamak (şimdi yalnız toplu taşıma içleri okuyor); çöp kamyonu ve düğün konvoyu için görünür araç (trafik sistemine özel araç); okul çıkışında servis minibüsü kuyruğu (D2b ile); Pazartesi pazar yeri yoğunluğu ve Cuma öğle avlu kalabalığı tabloya.
 **D11+.** Defterdeki diğer türler sırayla: döviz/kuyumcu, hamam, oto sanayi, halı saha, düğün salonu içi, vergi dairesi numaratörü, emlakçı, benzinlik market.
 
 ### FAZ 5 — PROFESYONELLEŞME (kullanıcı kararı 02.12 akşam — şimdilik EN ÜST ÖNCELİK)
@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v200: D10 şehir ritmi (`world3d/sehir_ritmi3d.gd`: TABLO + carpan()/yogun_saat(); okul zili, fırın kuyruğu, kepenk, çöp kamyonu, düğün konvoyu; otobüs/metrobüs/tramvay `_rush` tablodan; sesler `tools/ritim_sesleri.py`).
 - v199: D-GRAFİK (h) gece lamba ışık konileri + oyuncu aracı far hüzmesi (`world3d/isik_konisi3d.gd`, MultiMesh toplamalı sahte hacim).
 - v198: D9b nalbur, çamaşırhane/kuru temizleme, emlakçı, döviz bürosu (`world3d/ic_sablon/esnaf2_ici3d.gd`, 11 yeni mekân `tools/mekan_ekle.py` ESNAF2; Vefa Emlak + Karaköy Hırdavatçısı girilebilir).
 - v197: D-REKLAM2 (c) durak camı reklamı (`street_furniture3d.gd` `DURAK_REKLAM`, parcels3d ads ile etiket; reklam3d Pamuk ilanı tutarlı hale getirildi).
