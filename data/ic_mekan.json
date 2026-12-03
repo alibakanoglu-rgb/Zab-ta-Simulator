@@ -153,6 +153,22 @@
 			"saat": [8.5, 19.0],
 			"kapali_gun": [6]
 		},
+		"netkafe": {
+			"ad": "İnternet kafe + PS salonu (v230 D17; PC, PS köşesi, yaş sınırı denetimi)",
+			"anahtar": ["İnternet Kafe", "PS Salonu"],
+			"haric": [],
+			"kategori": ["eglence"],
+			"saat": [9.0, 24.0],
+			"kapali_gun": []
+		},
+		"kutuphane": {
+			"ad": "Mahalle kütüphanesi (v230 D17; raflar, okuma masaları, ödünç, şşşt)",
+			"anahtar": ["Kütüphane"],
+			"haric": [],
+			"kategori": ["kamu"],
+			"saat": [8.5, 21.0],
+			"kapali_gun": []
+		},
 		"dugun": {
 			"ad": "Düğün salonu (v206 D11; halay, takı töreni, orkestra)",
 			"anahtar": ["Düğün Salonu"],

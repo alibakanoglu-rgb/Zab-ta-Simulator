@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v230 — 03.12.2026 (test bekliyor)
+- **İnternet kafe + PS salonu (D17).** Aksaray ve Bahariye'deki mevcut internet kafelere artık girilebiliyor; yeni: Çapa İnternet Kafe, Samatya PS Salonu. Loş salon, tavanda mor LED, solda altı bilgisayar (mavi/yeşil ekran ışığı, RGB kasa), sağda iki PS köşesi (dev ekranda yeşil saha + kırmızı kanepe), önde kasa, kola dolabı ve "OKUL SAATİNDE 18 YAŞ ALTI ALINMAZ" levhası. 09.00-24.00.
+- **Kasada E:** bilgisayar 1 saat (e-Devlet macerası), **PS maçı** (rakip mahalleli genç; kazanma / elektrik kesintisiyle beraberlik / 4-0 yenilgi), tost + kola, zabıta **denetimi** (hafta içi okul saatinde eşofmanlı çocuk yakalanırsa Amir +1), sohbet. PS köşesinde E: maça bak ("PENALTI DEĞİL O!"). Okul saatinde salon tenha, akşam dolu.
+- **Mahalle kütüphanesi (D17):** Süleymaniye, Beyazıt (öğrenci), Kadıköy. Sol ve arka duvar boyu renkli kitap sırtlı raflar, ortada iki uzun masa ve yeşil abajurlar, ders çalışan öğrenciler, gazete okuyan amca, uyuklayan biri, gazete standı, ödünç masası ve "SESSİZ OLUNUZ". 08.30-21.00.
+- **Kütüphanede E:** ücretsiz üye ol → günde bir kitap ödünç al (parodi kitaplar: "Kaldırımın Felsefesi — Bir Zabıtanın Anıları"), okuma masasında otur (30 dk, enerji +6), fısıltıyla sohbet; yüksek sesle sohbet = salon boyu "ŞŞŞŞT!".
+- Sokakta: internet kafede mor neon çerçeveli "İNTERNET · PS", kütüphanede taş renkli "HALK KÜTÜPHANESİ" levhası.
+- **Test:** hafta içi 11.00'de Çapa İnternet Kafe'ye (yarımada, Çapa-Şehremini) git, kasada denetim yap; akşam 20.00'de tekrar gir (dolu). Beyazıt Öğrenci Kütüphanesi'nde üye ol, kitap al, masada otur.
+- **Riskler:** düşük. Oturan modellerin kalçası masa/ekran hizasında biraz kayık görünebilir; oda 10×8 / 12×9 m.
+- **Kapatma:** `world3d/ic_sablon/netkafe_ici3d.gd` → `ENABLED = false` ya da `ic_temel3d.gd` TURLER'den `"netkafe"` / `"kutuphane"` satırları.
+
 ## v229 — 03.12.2026 (test bekliyor)
 - **Islak asfaltta trafik ışığı yansıması (D-GRAFİK a devamı).** Yağmurlu gecede kavşaklardaki trafik ışıklarının yanan lambası asfaltta kameraya doğru uzanan, titreyen renkli bir şerit bırakır: kırmızıda kırmızı, yeşilde yeşil, sarıda sarı — ışık değişince yansıma da anında değişir (her direğin iki kafası ayrı).
 - **Vitrin yansıması:** yakındaki dükkân vitrinlerinin (cephe tabelası olan dükkânlar) önünde geniş, sıcak beyaz bir ışık lekesi asfalta/kaldırıma uzanır.

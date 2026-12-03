@@ -61,14 +61,14 @@ Her satır: dış görünüş · iç düzen · insanlar · zabıta/oyuncu etkile
 **D7 Kırtasiye + fotokopi:** okul yakınında; fotokopi makinesi kuyruğu, "Islak imza" esprisi, dosya-poşet duvarı.
 **D8 Döviz bürosu / kuyumcu (Kapalıçarşı):** camekân ışıkları, kur panosu (yeşil-kırmızı LED), kapıda güvenlik.
 **D9 Hamam (✔ v225 `hamam_ici3d.gd`):** göbek taşı, kurna, natır, peştemal; turist + mahalleli; sabah erkek, öğleden sonra kadın saati (iç sahne kapalı alanla sınırlı, mahremiyet gözetilir).
-**D10 Oto sanayi / lastikçi:** hidrolik kriko, lastik yığını, çırak; kaldırım işgali + yağ akıtma denetimi.
+**D10 Oto sanayi / lastikçi (✔ v228 `oto_tamir_ici3d.gd`):** hidrolik kriko, lastik yığını, çırak; kaldırım işgali + yağ akıtma denetimi.
 **D11 Halı saha:** gece projektör ışığı, "abi bir kişi eksik" → oyuncu davet edilir (mini maç), maç sonu kavga/ses şikâyeti.
 **D12 Düğün salonu (mevcut "Gül Düğün Salonu"):** gece halay müziği, araba konvoyu korna olayı, takı töreni.
 **D13 Nüfus/vergi dairesi (mevcut Vergi Dairesi):** sıra fişi + "Bugün sistem çöktü" günleri; bankayla aynı numaratör kodu.
 **D14 Emlakçı:** vitrinde "Satılık 1+1 — Fiyat sorunuz", içeride çay; kira artışı dedikodusu.
 **D15 Çamaşırhane / terzi / ayakkabı tamircisi / çilingir / nalbur:** tek oda dükkân şablonları (D0 tabanıyla bir oturumda 3'ü birden).
 **D16 Benzinlik market + oto yıkama (✔ v227 market `benzinlik_ici3d.gd`; oto yıkama kalan):** gece açık, enerji içeceği dolabı, pompacı.
-**D17 Kütüphane / internet kafe (mevcut):** sessizlik, öğrenciler, PS salonu bağırışı.
+**D17 Kütüphane / internet kafe (✔ v230 `netkafe_ici3d.gd`):** sessizlik, öğrenciler, PS salonu bağırışı.
 
 ## 2. Yeni insan tipleri (karakter fabrikası tarifleri, `data/karakterler.json`)
 Her tip: kıyafet katmanı + renk + aksesuar + varsayılan animasyon + 3-6 replik (`data/npc_lines.json`).

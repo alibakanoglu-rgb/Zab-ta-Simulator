@@ -166,6 +166,17 @@ OTO = [
 	("Karagümrük Oto Tamir", "Edirnekapı-Karagümrük", "Önündeki kaldırım üç araçlık otopark; biri iki yıldır parça bekliyor."),
 ]
 
+# v230 D17: internet kafe / PS salonu ve mahalle kütüphanesi (world3d/ic_sablon/netkafe_ici3d.gd)
+NETKAFE = [
+	("Çapa İnternet Kafe", "Çapa-Şehremini", "Tıp öğrencilerinin gece yarısı çıktı aldığı, mahalle gençlerinin PS rövanşı yaptığı yer."),
+	("Samatya PS Salonu", "Samatya-Yedikule", "İki kanepe, iki ekran, bir efsane: mahallede kimse Hüseyin'i yenemedi."),
+]
+KUTUPHANE = [
+	("Süleymaniye Mahalle Kütüphanesi", "Süleymaniye-Vefa", "Sınav haftası prizler kapışılır; kütüphaneci herkesin adını bilir, kimse onun adını bilmez."),
+	("Beyazıt Öğrenci Kütüphanesi", "Beyazıt", "Üniversite öğrencilerinin ikinci evi; sessizlik kuralı yalnız fotokopi makinesini bağlamaz."),
+	("Kadıköy Halk Kütüphanesi", "Kadıköy Çarşı", "Gazete köşesinde emekliler, masalarda öğrenciler; çocuk bölümünde masal saati Cumartesi."),
+]
+
 def yukle(bolge_dir):
 	vp = KOK / bolge_dir / "venues.json"
 	T = np.array(Image.open(KOK / bolge_dir / "tiles.png").convert("RGB"))[:, :, 0].astype(np.int32)
@@ -223,7 +234,7 @@ def main():
 	yp, yv, yt = yukle("data/yarimada")
 	nid = max(v["id"] for v in iv) + 1
 	ek_i = ek_y = 0
-	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in ESNAF2] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in KUYUMCU] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in HAMAM] + [(a, s_, d_, "ulasim", 2) for a, s_, d_ in BENZIN] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in OTO]
+	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in ESNAF2] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in KUYUMCU] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in HAMAM] + [(a, s_, d_, "ulasim", 2) for a, s_, d_ in BENZIN] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in OTO] + [(a, s_, d_, "eglence", 2) for a, s_, d_ in NETKAFE] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in KUTUPHANE]
 	for ad, semt, acik, kat, onem in liste:
 		if any(v["n"] == ad for v in iv):
 			continue
