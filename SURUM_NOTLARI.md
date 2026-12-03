@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v187 — 03.12.2026 (test bekliyor)
+- **Metro bilet holü (K7a, kullanıcının referans görseline göre).** Metro girişlerinde (Vezneciler, Şişhane, Taksim, Kadıköy) E artık önce merdivenden **bilet holüne** indiriyor: krem seramik duvarlar ve gri yatay şerit, açık gri granit zemin, metal ızgara asma tavan ve iki uzun LED şerit, solda Şehirkart dolum makinesi + "Tourist ticket" tabelası, ortada 6 paslanmaz turnike (yeşil ok) ve cam paneller, sağda engelli geçişi, sağ duvarda istasyona göre renkli **çini pano**, tavandan asılı lacivert yön tabelaları ("PERONLAR ↓", "← ÇIKIŞ / EXIT"), turnikelerin ardında perona inen yürüyen merdiven ağzı.
+- **Hayat:** güvenlik görevlisi, makinede uğraşan yolcu, tabelaya bakan turist, turnikelerin ardında gidip gelen yolcular; sabah 07-09.30 ve akşam 17-19.30 turnike kuyruğu ve kalabalık. Ortam anonsları ("sarı çizginin gerisinde...").
+- **E ile:** makinede bakiye sorgula / kaybolan turistlere yardım (Vicdan +1); turnikede **kart bas → sefer menüsü** (eskisi gibi tünel ekranıyla yolculuk); turnike nöbeti (zabıta).
+- **Test:** yarımadada Vezneciler metrosunun girişinde E → hol; turnikede E → "Kart bas" → bir istasyon seç, yolculuk eskisi gibi çalışmalı.
+- **Riskler:** girişte E artık doğrudan sefer menüsü açmıyor (bir adım fazla). Peron ve tren içi henüz yok (görsel bekliyor, K7b).
+- **Kapatma:** `world3d/ic_sablon/ic_temel3d.gd` → TURLER'deki `"metro"` satırını sil (girişte E yine doğrudan sefer menüsü).
+
 ## v186 — 03.12.2026 (test bekliyor)
 - **Nöbetçi eczaneler haritada (D4b).** M haritasında bugünün nöbetçi eczaneleri **yeşil artı** ile işaretli (her gün değişir); yakınlaşınca "Nöbetçi: ... Eczanesi" yazısı çıkar. Mekânlar katmanıyla (1) açılıp kapanır.
 - **Navigasyon:** kapalı bir eczanenin kapısında E ya da eczacıya "bugünkü nöbetçiler" sorusu → en yakın nöbetçi eczane otomatik **hedef** olur (minimapte yürüme yolu + 3D hedef işareti), "Haritana işaretledin" der.

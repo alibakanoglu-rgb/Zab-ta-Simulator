@@ -23,6 +23,7 @@ const TURLER: Dictionary = {
 	"spor": preload("res://world3d/ic_sablon/spor_ici3d.gd"),         # v180 D3
 	"eczane": preload("res://world3d/ic_sablon/eczane_ici3d.gd"),     # v182 D4
 	"ishani": preload("res://world3d/ic_sablon/ishani_ici3d.gd"),     # v183 D-KAT (çok katlı bina)
+	"metro": preload("res://world3d/ic_sablon/metro_ici3d.gd"),       # v187 K7a (bilet holü)
 }
 
 var _ic = null                               # aktif tür modülü (içerideyken)

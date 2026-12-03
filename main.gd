@@ -578,6 +578,8 @@ func _interact() -> void:
 			else:
 				pazar.open(id)
 			return
+		if w3d.mekan != null and w3d.mekan.has_method("ic_tur_of") and String(w3d.mekan.ic_tur_of(v)) == "metro" and w3d.mekan.gir(v):
+			return                             # v187 K7a: metro girişinde önce bilet holü (turnikede sefer menüsü)
 		if _open_transit(id):
 			return
 		if id == int(Game.regions.get(Game.region, {}).get("hub", -1)):

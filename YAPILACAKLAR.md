@@ -23,7 +23,7 @@ _(boş)_
 
 **D1b. Banka ince ayar (v178 sonrası, test geri bildirimiyle):** güvenlik görevlisi ve veznedar D5'te kendi modeline geçer; dış ATM cephe hizası (gömülme/boşluk) gözlemle ayarlanır; dışarıda ATM kuyruğu (gündüz 1-2 kişi) ve kapalı saatte inik kepenk görseli eklenebilir.
 **D2b. Okul dışı (v179 sonrası):** okul çıkışında (15.30-16.30) kapı önünde servis minibüsü kuyruğu + seyyar satıcı modelleri (çiğköfteci, pamuk şekerci) sokakta görünsün; teneffüste bahçe (şimdilik okul içi tek oda). Servis şoförü + hostes D5 modelleriyle.
-**K7a. Metro girişi + bilet holü (görsel geldi: `art/referans/metro/`, gözlem defterde §4):** cam saçak + "M" totemi + yürüyen merdiven girişi ölçülere göre; içeride bilet holü (turnike ×6, kart makinesi, çini pano, yön tabelaları). Peron ve tren içi için görsel bekleniyor (K7b).
+**K7a2. Metro girişi dış yapısı (v187 sonrası):** bilet holü bitti (`metro_ici3d.gd`); sokak girişi `world3d/metro_giris3d.gd` referans ölçülerine göre yenilenecek: 6 × 3.5 × 3 m metal çerçeveli cam saçak (hafif eğimli çatı, alında beyaz-lacivert istasyon adı), içinde iki yürüyen merdiven + sabit merdiven, kaldırımdan 2 basamak granit platform, ~1 m granit yan duvarlar, önde 4-5 m direkte yuvarlak "M" totemi (kırmızı M, mavi halka). Peron + tren içi K7b (görsel bekliyor).
 **D5. İnsan tipleri paketi 1 (hizmet):** banka memuru, güvenlik, öğretmen, kantinci, servis şoförü + hostes, eczacı, antrenör, muhtar, emlakçı → `data/karakterler.json` tarifleri + replikler; ilgili iç mekânlara yerleşir.
 **D6. İnsan tipleri paketi 2 (sokak):** hamal, kurye motorcu, çöpçü, kapıcı, midyeci, kestaneci, bozacı (gece sesiyle), ayakkabı boyacısı, sokak müzisyeni, rehber + turist grubu → yaya havuzuna saat/semt ağırlığıyla.
 **D7. Kediler paketi:** kedi evleri, mama kapları, kaputta uyuyan kedi, kedi besleyen teyze rutini, oyuncu kediyi sever (+itibar).
@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v187: K7a metro bilet holü (`world3d/ic_sablon/metro_ici3d.gd`: turnike, Şehirkart makinesi, çini pano, yön tabelaları, yolcular; turnikede sefer menüsü, main.gd girişte önce hol).
 - v186: D4b nöbetçi eczaneler M haritasında yeşil artı (`ui/harita_modu.gd` NOBET_ENABLED), kapalı kapıda/eczacıda en yakın nöbetçi otomatik hedef.
 - v185: D-REKLAM (b) CLP/megalight cadde panoları + (f) kaçak afiş/ilan sökme-tutanak (`world3d/reklam3d.gd`, main E/HUD kancası).
 - v184: D-GRAFİK (b) bulutlu gökyüzü (`world3d/gokyuzu3d.gd` + `gokyuzu.gdshader`: fbm bulut, güneş halesi, yıldız, evreli ay, şehir ışığı parlaması, yağmurda kapalı gök).

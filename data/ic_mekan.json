@@ -40,6 +40,14 @@
 			"kategori": ["esnaf", "kamu"],
 			"saat": [7.0, 22.0],
 			"kapali_gun": [6]
+		},
+		"metro": {
+			"ad": "Metro istasyonu bilet holü (v187 K7a; turnikede sefer menüsü)",
+			"anahtar": ["metro ("],
+			"haric": [],
+			"kategori": ["ulasim"],
+			"saat": [0.0, 24.0],
+			"kapali_gun": []
 		}
 	}
 }
