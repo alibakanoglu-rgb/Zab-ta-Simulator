@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v233 — 03.12.2026 (test bekliyor)
+- **Kapalı halı saha (D11).** Yeni mekânlar: Samatya, Kumkapı, Karagümrük ve Kadıköy Kapalı Halı Saha (yarımadada ilk üçü). 18 x 26 m çadır salon: girişte kasa, semaver ve ince belli bardaklar, soyunma odası kapısı, fiyat panosu, yedek bankı ve asılı yelekler; tel çitin ardında yeşil şeritli çim, beyaz çizgiler, iki kale (direk + file), projektörler, arka duvarda skor tabelası ve parodi reklam bantları. 10.00-24.00.
+- **Canlı maç:** akşam 10 kişi (iki kaleci), hafta içi gündüz 6 kişilik "işten kaçanlar" maçı. Top yuvarlanır, duvardan seker; her takımdan topa en yakın olan koşar, diğerleri dizilişte kayar; pas, şut, aut ve **GOL** (oyuncunun üstünde "GOOOOL!" balonu, skor tabelası güncellenir).
+- **"Abi bir kişi eksik!"** Lobide çitin yanında bekleyen gence E → maç berabere bitti, penaltılar: nişan çubuğu sağa sola gider, E ile vurursun; kaleci rastgele köşeye atlar, kenara çok yakın vuruş direk/aut olabilir. 5'er atış, sonuç + enerji −12.
+- **Kasada E:** çay (maç sonu çay bizden), sohbet, **denetim**: 23.00 sonrası komşu gürültü şikâyeti (Amir +1, Esnaf −1) ya da acil çıkış önüne konmuş yedek kale. Çitte E: maçı izle (spiker esprileri).
+- Sokakta kapı üstünde yeşil "KAPALI HALI SAHA · DUŞ · KAFE" tabelası.
+- **Test:** akşam 21.00'de yarımadada Samatya Kapalı Halı Saha'ya gir, maçı izle, gol bekle; lobideki gence E ile penaltı at. Gece 23.30'da kasada denetim yap.
+- **Riskler:** düşük-orta. Oyuncular birbirinin içinden geçebilir (çarpışma yok); top kalecinin içinden geçebilir; 6 m tavandaki ışıklar zemini loş bırakırsa `omni_range` artırılmalı.
+- **Kapatma:** `world3d/ic_sablon/halisaha_ici3d.gd` → `ENABLED = false`.
+
 ## v232 — 03.12.2026 (test bekliyor)
 - **Sokak kimliği (D-ÇEŞİT).** Ana caddelerin her biri artık kendine özgü: kimlik kartı `data/sokak_kimlik.json` (genel < semt < cadde). Vatan Bulvarı çınar tüneli, Turgut Özal Millet Cd. ve Atatürk Bulvarı ıhlamur, Kennedy Cd. sahilde palmiye + bank, Meşrutiyet Cd. klasik siyah fener + saksı, Karaköy akasya, Tarlabaşı Bulvarı çıplak ve gürültülü.
 - **Mavi sokak levhaları:** her caddede ~70 m'de bir kaldırımda direkli emaye levha ("KENNEDY CD.", üstte semt adı), iki yüzlü. Sultanahmet, Süleymaniye, Beyazıt ve Vefa'da kahverengi "tarihi alan" levhası.

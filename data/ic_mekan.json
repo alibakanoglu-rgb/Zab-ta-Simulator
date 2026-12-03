@@ -153,6 +153,14 @@
 			"saat": [8.5, 19.0],
 			"kapali_gun": [6]
 		},
+		"halisaha": {
+			"ad": "Kapalı halı saha (v233 D11; canlı maç, penaltı mini oyunu, gece gürültü denetimi)",
+			"anahtar": ["Kapalı Halı Saha"],
+			"haric": [],
+			"kategori": ["eglence"],
+			"saat": [10.0, 24.0],
+			"kapali_gun": []
+		},
 		"netkafe": {
 			"ad": "İnternet kafe + PS salonu (v230 D17; PC, PS köşesi, yaş sınırı denetimi)",
 			"anahtar": ["İnternet Kafe", "PS Salonu"],

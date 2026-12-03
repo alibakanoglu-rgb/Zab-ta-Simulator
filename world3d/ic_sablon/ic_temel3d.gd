@@ -37,6 +37,7 @@ const TURLER: Dictionary = {
 	"hamam": preload("res://world3d/ic_sablon/hamam_ici3d.gd"),       # v225 D9 hamam
 	"benzinlik": preload("res://world3d/ic_sablon/benzinlik_ici3d.gd"),   # v227 D16 benzinlik market
 	"oto_tamir": preload("res://world3d/ic_sablon/oto_tamir_ici3d.gd"),   # v228 D11+ oto tamirci
+	"halisaha": preload("res://world3d/ic_sablon/halisaha_ici3d.gd"),   # v233 D11 kapalı halı saha
 	"netkafe": preload("res://world3d/ic_sablon/netkafe_ici3d.gd"),   # v230 D17 internet kafe + PS (iki tür tek dosyada)
 	"kutuphane": preload("res://world3d/ic_sablon/netkafe_ici3d.gd"),
 	"dugun": preload("res://world3d/ic_sablon/dugun_ici3d.gd"),     # v206 D11 düğün salonu
