@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v208 — 03.12.2026 (test bekliyor)
+- **Kurye motoru kaldırımdan geliyor (D6b).** 11.00-23.30 arası dışarıdayken ara ara yakındaki bir lokantanın önüne kırmızı "DOYURGAN" kutulu bir kurye motoru **kaldırımdan** gelir, kapının önüne kaldırıma park eder; kurye inip telefonuna bakarak siparişi bekler, 25-40 sn sonra yine kaldırımdan gider. Öğle (12-14) ve akşam (19-22) yemek saatinde daha sık.
+- Dibinden vızır geçerse baloncuk: "Kenara abi! Paket soğuyor!"
+- Park hâlindeki motorun yanında E: **tutanak** (kaldırım işgali — Amir +1, Vicdan −1; kurye derdini anlatır), **sözlü uyarı** (motoru yola indirir — Vicdan +1) ya da sohbet. Zabıtanın küçük vicdan sınavı.
+- Motor kodla çizildi: iki teker, kırmızı gövde, sele, gidon, far, arkada taşıma kutusu; kurye "sür" pozunda biner, parkta yan ayağında hafif yatık.
+- **Test:** öğlen 12.30'da Sirkeci/Eminönü lokantalarının çevresinde 1-2 dakika bekle; motor kaldırımdan gelip park etmeli, E menüsünü dene.
+- **Riskler:** düşük. Kaldırım hattı kontrolü karo düzeyinde; dar sokakta motor yol ile kaldırım sınırında gidebilir. Lokanta yoksa motor gelmez.
+- **Kapatma:** `world3d/kurye_motor3d.gd` → `ENABLED = false`.
+
 ## v207 — 03.12.2026 (test bekliyor)
 - **Trafikteki araçların farları yanıyor (D-GRAFİK).** Gece kameraya en yakın araçların (otomobil, taksi, dolmuş, otobüs, metrobüs, kamyonet, servis, kurye, çöp kamyonu, ambulans, itfaiye) önünde iki ince far hüzmesi ve asfaltta önde uzanan sarımsı ışık havuzu; arkada kısa kırmızı stop yansıması.
 - Park etmiş araçların farı sönük (gece trafiğinin park işaretini okur). Yağmurda hüzme belirginleşir, ıslak asfaltta ışık havuzu daha parlak ve uzun.
