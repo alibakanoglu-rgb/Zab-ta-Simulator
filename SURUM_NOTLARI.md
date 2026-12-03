@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v245 — 03.12.2026 (test bekliyor)
+- **Mahallede elektrik kesintisi (detay defteri "olaylar": elektrik kesintisinde sokak karanlığı).** Günlerin yaklaşık %40'ında akşam 18.30-22.30 arası, çevrende (~110 m) elektrik gidiyor: pencereler, vitrinler ve sokak lambaları sönüyor; lamba ışık havuzları, ışık konileri, lamba parıltısı ve ıslak asfalttaki lamba şeritleri de o bölgede kayboluyor. Birkaç pencerede titreyen turuncu **mum / şarjlı lamba** ışığı kalıyor.
+- Kesinti 35-80 dakika sürüyor. Yarısı **planlı**: aynı gün 10.00'da "BOĞAZDAŞ" (kurgusal dağıtım şirketi) SMS'i geliyor; diğerleri habersiz ("Bizde de mi gitti?"). Elektrik gelince bütün mahalleden "Oleeey!".
+- **Jeneratörlü bakkal:** kesinti merkezine en yakın bakkal/esnafın önünde takır takır çalışan sarı jeneratör, egzoz dumanı, kapıda mahallede yanan tek sıcak ışık; uzatma kablosuna telefonlarını takmış 2-4 komşu ve kapıda bakkal. **E:** telefonunu şarj et, şarj sırasını düzenle (Vicdan +1), gürültü/egzoz uyarısı (Amir +1, Vicdan −1), arıza hattını ara (bekleme müziği; kesinti 10 dk kısalır).
+- **Test:** akşam 18.30'dan sonra sokakta dolaş (birkaç gün dene; F-tuşlarıyla saat ilerletme varsa kullan). Işıklar gidince en yakın bakkal önünde jeneratörü bul, E'ye bas.
+- **Riskler:** orta. Şehir shader'ına (city.gdshader) küçük bir ek yapıldı (derleme hatası olursa şehir görünmez olur; dikkatle kontrol ettim). Tabelalar, LED ekranlar ve araç farları kesintide de yanar (jeneratörlü kabul edildi). Jeneratör, mekânın kapı yönü tahminine göre kaldırıma konur; bazı köşelerde duvara yakın durabilir.
+- **Kapatma:** `world3d/elektrik_kesinti3d.gd` → `ENABLED = false` (kesinti hiç olmaz, shader eklentisi devre dışı kalır).
+
 ## v244 — 03.12.2026 (test bekliyor)
 - **Balkonlarda üç yeni sahne (D5b balkon tipleri devamı).** 10-13 arası **cam silen teyze**: kırmızı plastik taburenin üstünde, yanında kova, elindeki gazete kâğıdı balkon kapısının camında gidip geliyor. E: "Teyze, düşeceksiniz!" uyarısı (Vicdan +1, "gazete + sirke, Avrupa'da yok bu teknoloji") ya da "Kolay gelsin".
 - **Hafta sonu balkon kahvaltısı** (Cumartesi-Pazar 08.30-11.30): balkonda küçük masa, iki plastik sandalye, karşılıklı oturan iki kişi; çaydanlık-demlik, beyaz peynir, zeytin, domates, bal tabakları, ince belli bardaklar. E: "Afiyet olsun!" → günde bir kez ipe bağlı sepetle simit + peynir iner (Enerji +8).

@@ -13,6 +13,7 @@ extends Node3D
 
 const ENABLED: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
+const EKES = preload("res://world3d/elektrik_kesinti3d.gd")   # v245
 const TL = preload("res://world/traffic_lights.gd")
 const TURLER: Array = ["car", "classic", "taxi", "dolmus", "bus", "metrobus", "kurye", "kamyonet", "servis", "cop", "ambulans", "itfaiye"]
 const ADET: Array = [0, 40, 72]
@@ -281,6 +282,8 @@ func _lambalar(cp: Vector3, lim: int, wet: float) -> void:
 	for ty in range(cty - 9, cty + 10):
 		for tx in range(ctx - 9, ctx + 10):
 			if (tx * 7 + ty * 3) % 4 != 0:
+				continue
+			if EKES.karanlik_karo(tx, ty):          # v245 elektrik kesintisi: lamba sönük
 				continue
 			var t: int = city.t_at(tx, ty)
 			if t != T_STREET and t != T_ROAD:

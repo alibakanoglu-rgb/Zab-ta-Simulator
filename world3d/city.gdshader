@@ -23,6 +23,8 @@ uniform vec2 agac_yon = vec2(0.8, 0.6);
 uniform vec3 agac_ton = vec3(0.4, 0.7, 0.25);
 uniform float agac_ton_k = 0.0;
 uniform float agac_seyrek = 0.0;
+uniform vec2 kesinti_c = vec2(0.0, 0.0);   // v245: elektrik kesintisi merkezi (elektrik_kesinti3d.gd)
+uniform float kesinti_r = 0.0;            // v245: >0 ise bu yarıçapta pencere/vitrin/lamba söner, birkaç pencerede mum kalır
 varying float agac_m;
 varying vec3 wpos;
 varying vec3 wnrm;
@@ -533,5 +535,14 @@ void fragment() {
 	ALBEDO = c;
 	ROUGHNESS = rough;
 	SPECULAR = spec;
+	if (kesinti_r > 0.0 && em > 0.0) {
+		float ic = 1.0 - smoothstep(kesinti_r - 12.0, kesinti_r, distance(wpos.xz, kesinti_c));
+		float mum = 0.0;
+		if (kind != 8 && rnd(floor(wpos.xz * 0.4) + vec2(floor(wpos.y / 3.0) * 7.1, 3.3)) > 0.92) {
+			mum = 0.16 * (0.8 + 0.2 * sin(TIME * 9.0 + wpos.x * 3.0) * sin(TIME * 5.3 + wpos.z));
+		}
+		emc = mix(emc, vec3(1.0, 0.6, 0.28), ic * step(0.001, mum));
+		em = mix(em, min(em, mum), ic);
+	}
 	EMISSION = emc * em * 0.9;
 }

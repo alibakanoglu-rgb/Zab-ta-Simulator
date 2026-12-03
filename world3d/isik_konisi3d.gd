@@ -11,6 +11,7 @@ extends Node3D
 const ENABLED: bool = true
 const FAR: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
+const EKES = preload("res://world3d/elektrik_kesinti3d.gd")   # v245
 const T_STREET: int = 1
 const T_ROAD: int = 5
 const NB: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
@@ -148,6 +149,8 @@ func _yerlestir(n: int) -> void:
 	for ty in range(cty - 10, cty + 11):
 		for tx in range(ctx - 10, ctx + 11):
 			if (tx * 7 + ty * 3) % 4 != 0:
+				continue
+			if EKES.karanlik_karo(tx, ty):          # v245 elektrik kesintisi: lamba sönük
 				continue
 			var t: int = city.t_at(tx, ty)
 			if t != T_STREET and t != T_ROAD:
