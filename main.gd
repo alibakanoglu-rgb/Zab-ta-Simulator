@@ -560,6 +560,8 @@ func _interact() -> void:
 	var pos = player.position
 	if street.interact(pos):
 		return
+	if w3d != null and w3d.kaldirim != null and w3d.kaldirim.key_e():
+		return                                 # v190 D8: açık rögar / kiralık ilanı / değnekçi
 	if w3d != null and w3d.kedi_hayat != null and w3d.kedi_hayat.key_e():
 		return                                 # v189 D7: gezen kedi sev / kedi teyzesi
 	if flife.try_pet(pos):
@@ -1344,6 +1346,10 @@ func _update_hud() -> void:
 		var rkp: Dictionary = w3d.reklam.hud_prompt()
 		if not rkp.is_empty():
 			st.merge(rkp, true)                # v185: kaçak afiş / pano
+	if String(st.get("prompt", "")) == "" and w3d != null and w3d.kaldirim != null:
+		var kdp: Dictionary = w3d.kaldirim.hud_prompt()
+		if not kdp.is_empty():
+			st.merge(kdp, true)                # v190: rögar / ilan / değnekçi
 	if String(st.get("prompt", "")) == "" and w3d != null and w3d.kedi_hayat != null:
 		var khp: Dictionary = w3d.kedi_hayat.hud_prompt()
 		if not khp.is_empty():

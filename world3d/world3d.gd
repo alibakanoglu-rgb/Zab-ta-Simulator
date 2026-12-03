@@ -77,6 +77,7 @@ var pazar3d = null                 # pazar3d.gd
 var pazar_esnaf = null             # v126 pazar_esnaf3d.gd
 var reklam = null                  # v185 D-REKLAM pano + kaçak afiş (reklam3d.gd ENABLED)
 var kedi_hayat = null              # v189 D7 gezen kediler + kedi teyzesi (kedi_hayat3d.gd ENABLED)
+var kaldirim = null                # v190 D8 rögar, yangın musluğu, kiralık ilanı, değnekçi (kaldirim3d.gd ENABLED)
 var kopru_insan = null             # v143 F1b-2h köprü oltacıları + lokanta müşterileri (kopru_insan3d.gd ENABLED)
 var pazar_tepki = null             # v131 F3b pazar_tepki3d.gd (tezgâh toplama, pazar itibarı)
 var pazar_itibar = null            # v135 F3c pazar_itibar3d.gd (itibarın sonuçları: açık kapatma, kaçma, ihbar)
@@ -189,6 +190,9 @@ func setup(m) -> void:
 	kedi_hayat = preload("res://world3d/kedi_hayat3d.gd").new()
 	add_child(kedi_hayat)
 	kedi_hayat.setup(self)
+	kaldirim = preload("res://world3d/kaldirim3d.gd").new()
+	add_child(kaldirim)
+	kaldirim.setup(self)
 	gorev_kisi = preload("res://world3d/gorev_kisi3d.gd").new()   # v153 G1e yan görev kişileri sokakta (ENABLED)
 	add_child(gorev_kisi)
 	gorev_kisi.setup(self)

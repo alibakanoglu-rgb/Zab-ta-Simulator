@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v190 — 03.12.2026 (test bekliyor)
+- **Kaldırım detayı (D8).** Yollarda yaklaşık her 36 m'de bir **rögar kapağı** (ızgara desenli döküm); bazıları **açık**: kapak yana kaymış, kara kuyu, çevresinde üç turuncu duba ve kırmızı-beyaz şerit. E → Alo 153'e ihbar (Vicdan +1, günde bir).
+- **Yangın musluğu:** kaldırımlarda kırmızı musluk, pirinç yan ağızlarıyla (çarpışması var).
+- **"SAHİBİNDEN KİRALIK / SATILIK" pankartları:** birinci kat pencerelerinde sarı zemin, kırmızı yazı, telefon ("Emlakçılar aramasın"). Bazı binaların zemin katında kapı camına yapışık **"KİRALIK DÜKKAN"** kâğıdı → E: numarayı ara (depozito üç kira, "zabıta mısın?!" diye kapatılan telefon, mülakat gibi çay daveti...).
+- **Değnekçi (korsan otopark):** 09.00-23.00 arası yakındaki bir caddede elinde değnek, yola dönüp "gel gel" diye arabaları çağıran adam. E → **tutanak** (Amir +1, "Ne değneği abi, bu baston"), **uyar** (Vicdan +1, köşeyi döner) ya da **"Kaç para?"** sohbeti. Tutanak/uyarı sonrası o köşe bugün boş kalır.
+- **Test:** yarımadada geniş bir caddede yürü; yol ortasında rögarlara, kaldırımda kırmızı musluklara, birinci kat pencerelerinde sarı ilanlara bak. Gündüz değnekçiyi bul (yakındaki caddelerden birinde), E ile konuş.
+- **Riskler:** pankart cumba/balkonlu cephede balkonun arkasında kalabilir; rögar nadiren refüjün altına düşebilir. Yalnız oyuncunun 110 m çevresi kurulur (60 m yürüyünce yenilenir).
+- **Kapatma:** `world3d/kaldirim3d.gd` → `ENABLED = false`.
+
 ## v189 — 03.12.2026 (test bekliyor)
 - **Kediler canlandı (D7).** Kedi köşelerinin (mama kabı, kedi evi olan yerler) çevresinde artık **dolaşan kediler** var: yuvası çevresinde gezer, oturur, bekler; yanından geçince bazen ayağına sokulur. Oyuncunun ~55 m çevresinde en fazla 6 kedi.
 - **Sev → peşine takılır:** gezen kedinin yanında E → sev (eski ödül: günün ilk sevgileri enerji/vicdan) ve kedi çoğu zaman 25 saniye **peşinden gelir**, sonra durduğu yerde yeni köşesini kurar.

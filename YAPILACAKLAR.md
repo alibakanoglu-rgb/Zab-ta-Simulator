@@ -27,7 +27,7 @@ _(boş)_
 **D5. İnsan tipleri paketi 1 (hizmet):** banka memuru, güvenlik, öğretmen, kantinci, servis şoförü + hostes, eczacı, antrenör, muhtar, emlakçı → `data/karakterler.json` tarifleri + replikler; ilgili iç mekânlara yerleşir.
 **D6. İnsan tipleri paketi 2 (sokak):** hamal, kurye motorcu, çöpçü, kapıcı, midyeci, kestaneci, bozacı (gece sesiyle), ayakkabı boyacısı, sokak müzisyeni, rehber + turist grubu → yaya havuzuna saat/semt ağırlığıyla.
 **D7b. Kediler devamı (v189 sonrası):** gece kedi kavgası sesi/olayı, kedinin konteynerden poşet çekmesi (cop_denetimi ile bağ), kayıp kedi "Pamuk" ilanı (v185 afişi) ile küçük arama olayı, mama kabı boşsa oyuncu doldurabilsin (marketten mama).
-**D8. Apartman/kaldırım detay paketi:** zil paneli, çamaşır ipi (rüzgârda), saksı, klima ünitesi, "Kiralık" kâğıdı; rögar, yangın musluğu, çöp konteyneri, değnekçi (korsan otopark olayı).
+**D8b. Kaldırım detayı devamı (v190 sonrası):** çamaşırların rüzgârda sallanması (facade_life3d şimdi durağan; vertex shader ile salınım), posta kutusu, apartman kapısının açılıp kapanması + kapıcının ekmek dağıtması (D6 kapıcı modeliyle), değnekçinin araba park ettirme animasyonu (yanına park aracı yanaşsın).
 **D9. Muhtarlık + tek oda dükkân şablonları:** muhtarlık (dedikodu/ihbar), kırtasiye-fotokopi, terzi, ayakkabı tamircisi, çilingir (D0 tabanıyla).
 **D10. Şehir ritmi:** saat/gün tablosu (fırın kuyruğu, okul zili, öğle arası, akşam trafiği, gece bozacı, çöp kamyonu; Pazartesi pazar, Cumartesi düğün konvoyu) — mevcut sistemlerin yoğunluk çarpanlarını tek tablodan sürer.
 **D11+.** Defterdeki diğer türler sırayla: döviz/kuyumcu, hamam, oto sanayi, halı saha, düğün salonu içi, vergi dairesi numaratörü, emlakçı, benzinlik market.
@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v190: D8 kaldırım detayı (`world3d/kaldirim3d.gd`: rögar + açık rögar/duba/ihbar, yangın musluğu, kiralık/satılık pankartı + kapı ilanı araması, değnekçi menüsü).
 - v189: D7 kediler (`world3d/kedi_hayat3d.gd`: yuva çevresinde gezen kediler, sevilince peşe takılma, kedi teyzesi Saadet Hanım rutini + menü, street_furniture3d kaput kedisi).
 - v188: D-GRAFİK (a) ıslak yol yansıması (`world3d/islak3d.gd` + city.gdshader `islak_parlak`: birikinti aynası, damla halkaları, Yüksek'te SSR, cam plaza parlaması).
 - v187: K7a metro bilet holü (`world3d/ic_sablon/metro_ici3d.gd`: turnike, Şehirkart makinesi, çini pano, yön tabelaları, yolcular; turnikede sefer menüsü, main.gd girişte önce hol).
