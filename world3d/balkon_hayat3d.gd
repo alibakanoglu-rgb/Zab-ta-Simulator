@@ -152,7 +152,7 @@ func _process(delta: float) -> void:
 	if _icerde():
 		return
 	var h: int = int(Game.hour() * 2.0)
-	var durum: String = "%d|%d|%s|%d" % [Game.day, h, str(_yagmur()), BALKON.size()]
+	var durum: String = "%d|%d|%s|%d" % [Game.day, h, str(_yagmur()), BALKON.size() / 40]
 	if pm.distance_to(_merkez) > YENILE_M or durum != _durum:
 		_durum = durum
 		_kur(pm)

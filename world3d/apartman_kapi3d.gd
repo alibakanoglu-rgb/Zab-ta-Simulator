@@ -190,7 +190,7 @@ func _process(delta: float) -> void:
 	elif h >= 10.0 and h < 19.0:
 		dilim = 2
 	var kp: bool = h >= 7.0 and h < 9.5
-	var durum: String = "%d|%d|%s|%d" % [Game.day, dilim, str(kp), KAPILAR.size()]
+	var durum: String = "%d|%d|%s|%d" % [Game.day, dilim, str(kp), KAPILAR.size() / 100]
 	if pm.distance_to(_merkez) > YENILE_M or durum != _durum:
 		_durum = durum
 		_kur(pm, dilim, kp)
