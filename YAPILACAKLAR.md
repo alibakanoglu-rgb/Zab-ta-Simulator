@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v214: D5c postacı (`world3d/postaci3d.gd`: cephe boyu yürüyüş, kapıya bırakma, seslenme, E: mektup/tebligat yardımı/sohbet; model `postaci`).
 - v213: D8c balkondan sepet sarkıtan teyze (`world3d/sepet3d.gd`: balkon, ipli sepet, bakkal çırağı, E: liste/seslen/ben götürürüm).
 - v212: D-GRAFİK ocakbaşı/ızgara davlumbaz kanalı + duman (`world3d/ocak_dumani3d.gd`), çöpçü süpürge tozu (`sokak_tipleri3d.gd` `COPCU_TOZ`).
 - v211: D6c eskici (`world3d/eskici3d.gd`: el arabası + hurda, seslenme baloncukları, balkondan teyze pazarlığı, E: belge/tutanak/sohbet; model `eskici`).

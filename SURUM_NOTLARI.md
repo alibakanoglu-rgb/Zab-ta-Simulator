@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v214 — 03.12.2026 (test bekliyor)
+- **Postacı mahallede (D5c, kamu tipi).** Hafta içi 09.30-13.00 ve 14.00-16.30 arası ara ara yakındaki bir cephe boyunca kaldırımdan postacı yürür: lacivert gömlek, sarı yelek, lacivert kasket, omuz çantası, sarı ipli yaka kartı, elinde mektup destesi (parodi kurum "POSTAŞ").
+- 5-9 m'de bir durup binaya döner, kapıya mektup/tebligat bırakır; arada seslenir: "Postaaa!", "Ayşe Yılmaz? İmza lazım!", "Kargo değil abla, tebligat!", "Üçüncü kat, zil çalışmıyor yine!". Köşede yeni cepheye geçer, uzaklaşınca kaybolur.
+- Yanında **E**: "Bana mektup var mı?" (Zabıta Müdürlüğü'nden fazla mesai cetveli, belediyeden "Zabıtadan memnun musunuz?" anketi, adressiz kartpostal...), **tebligatta yardım** (kapıyı açmayan daireye haber ver: Vicdan +1, günde bir), sohbet. Yeni model: `postaci`.
+- **Test:** hafta içi saat 10.00'da apartmanlı sokaklarda 2-4 dakika dolaş; sarı baloncukla seslenen postacıyı bul, kapı önünde durup mektup bıraktığını gör, E menüsünü dene.
+- **Riskler:** düşük. Postacı kaldırım eşyalarının (şantiye malzemesi, kiralık ilanı) içinden geçebilir; "kapıya bırakma" gerçek kapı konumuna değil cepheye dönüktür.
+- **Kapatma:** `world3d/postaci3d.gd` → `ENABLED = false`.
+
 ## v213 — 03.12.2026 (test bekliyor)
 - **Balkondan sepet sarkıtan teyze (D8c).** Sabah (08-12) ve akşamüstü (16-19) ara ara yakındaki üç katlı ya da daha yüksek bir binanın ikinci katında balkona bir teyze çıkar, "Cemaaal! Bir ekmek, yarım peynir!" diye seslenip ipli hasır sepeti yavaşça kaldırıma indirir (balkon: döşeme, demir korkuluk, saksı, balkon kapısı).
 - Sepette kâğıda yazılmış liste ve para var. Bir süre sonra **bakkal çırağı** kaldırım boyunca gelir, sepete ekmek ve poşeti koyar, döner; teyze sepeti çeker ("Allah razı olsun evladım!"), içeri girer.
