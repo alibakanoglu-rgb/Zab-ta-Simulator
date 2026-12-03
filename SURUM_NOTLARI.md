@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v244 — 03.12.2026 (test bekliyor)
+- **Balkonlarda üç yeni sahne (D5b balkon tipleri devamı).** 10-13 arası **cam silen teyze**: kırmızı plastik taburenin üstünde, yanında kova, elindeki gazete kâğıdı balkon kapısının camında gidip geliyor. E: "Teyze, düşeceksiniz!" uyarısı (Vicdan +1, "gazete + sirke, Avrupa'da yok bu teknoloji") ya da "Kolay gelsin".
+- **Hafta sonu balkon kahvaltısı** (Cumartesi-Pazar 08.30-11.30): balkonda küçük masa, iki plastik sandalye, karşılıklı oturan iki kişi; çaydanlık-demlik, beyaz peynir, zeytin, domates, bal tabakları, ince belli bardaklar. E: "Afiyet olsun!" → günde bir kez ipe bağlı sepetle simit + peynir iner (Enerji +8).
+- **Üst-alt kat balkon kavgası** (17.00-20.30): üst üste iki balkonda iki komşu el kol hareketleriyle bağırışıyor, aralarında bağırılan replik havada yazıyor (çamaşır suyu, sigara dumanı, saksı çamuru, mangal kokusu, halı tozu). E: arabulucu ol (Vicdan +1), gürültü tutanağı (Amir +1, Vicdan −1) ya da dinle.
+- Aynı balkona iki sahne düşmüyor; her yeni türden çevrede en çok bir tane.
+- **Test:** saati 10-13 arası ya da Cumartesi sabahı / akşam 17-20 yap, balkonlu bir mahalle sokağında (Kadıköy, Cihangir) yürü; balkonun altında E'ye bas.
+- **Riskler:** düşük-orta. Oturan kişilerin dizleri masaya biraz girebilir; kavgada üst balkon eşleşmesi cephe kaydına bağlı, bazı binalarda hiç kavga çıkmayabilir.
+- **Kapatma:** `world3d/balkon_hayat3d.gd` → `EK_TIPLER = false` (yalnız v240 tipleri kalır), tamamı `ENABLED = false`.
+
 ## v243 — 03.12.2026 (test bekliyor)
 - **Asansör kapısı geçişi (D-KAT2 d).** İş hanlarında asansörle kat değiştirirken ekranın iki yanından fırçalanmış çelik kapı kanatları kapanıyor, ortada kırmızı kat göstergesi katları sayıyor ("↑ 1… 2… 3"), sonra kapılar yeni katta açılıyor. Kat, kapılar tam kapalıyken kuruluyor (artık ani "zıplama" yok).
 - **Merdivenle** çıkınca kısa bir karartma ve ortada "3. kat" yazısı.
