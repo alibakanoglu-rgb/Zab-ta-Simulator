@@ -562,6 +562,8 @@ func _interact() -> void:
 		return
 	if w3d != null and w3d.sokak_tipleri != null and w3d.sokak_tipleri.key_e():
 		return                                 # v191 D6: çöpçü, hamal, midyeci, bozacı, müzisyen...
+	if w3d != null and w3d.okul_cikisi != null and w3d.okul_cikisi.key_e():
+		return                                 # v205 D2b: servis şoförü, hostes, okul önü satıcıları
 	if w3d != null and w3d.kaldirim != null and w3d.kaldirim.key_e():
 		return                                 # v190 D8: açık rögar / kiralık ilanı / değnekçi
 	if w3d != null and w3d.pamuk != null and w3d.pamuk.key_e():
@@ -1354,6 +1356,10 @@ func _update_hud() -> void:
 		var stp: Dictionary = w3d.sokak_tipleri.hud_prompt()
 		if not stp.is_empty():
 			st.merge(stp, true)                # v191: sokak insan tipleri
+	if String(st.get("prompt", "")) == "" and w3d != null and w3d.okul_cikisi != null:
+		var okp: Dictionary = w3d.okul_cikisi.hud_prompt()
+		if not okp.is_empty():
+			st.merge(okp, true)                # v205: okul önü
 	if String(st.get("prompt", "")) == "" and w3d != null and w3d.kaldirim != null:
 		var kdp: Dictionary = w3d.kaldirim.hud_prompt()
 		if not kdp.is_empty():

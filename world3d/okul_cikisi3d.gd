@@ -1,0 +1,517 @@
+extends Node3D
+# v205 D2b + D10b: Okul önü — servis minibüsü kuyruğu, hostes abla, öğrenci akını, okul çıkışı seyyar satıcıları.
+#  * Hafta içi, oyuncu bir okulun (Game.venues adında Okulu/Lisesi/İlkokulu/Ortaokulu) 90 m yakınındayken:
+#      giriş 07.40-08.35: 1-2 servis yol kenarında, öğrenciler servisten kapıya yürür, hostes kapıda liste okur.
+#      çıkış 15.20-16.30: 2-3 servis (beyaz minibüs, sarı şerit, tavanda "OKUL TAŞITI" levhası), zilden (15.30)
+#        sonra öğrenciler kapıdan servislere akar; nöbetçi öğretmen kapıda düdükle; kapının iki yanında
+#        çiğköfteci ve pamuk şekerci arabası (15.20-16.45).
+#  * Modeller v203 D5'ten: servis_soforu, hostes, nobetci_ogretmen; öğrenci (lise) ya da afacan (ilk/orta).
+#  * E: şoför (servis izin belgesi denetimi: çift sıra park / süresi geçmiş belge → tutanak), hostes (sohbet),
+#    çiğköfteci (dürüm al / ruhsat), pamuk şekerci (pamuk şeker al / ruhsat).
+#  * Yer seçimi: okul kapısından (mekan_ici3d._cerceve) sokağa doğru ilk cadde karosu (yoksa sokak karosunun ortası);
+#    bina/su karosuna araç konmaz. Satıcılar yalnız yürünebilir karoda.
+# KAPATMA: ENABLED = false.
+
+const ENABLED: bool = true
+const PX: float = 8.0
+const KR = preload("res://world3d/karakter3d.gd")
+const TR = preload("res://world3d/terrain3d.gd")
+const VM = preload("res://world3d/vehicle_mesh.gd")
+const PS = preload("res://world3d/ic_sablon/personel3d.gd")
+const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+const YAKIN_M: float = 90.0
+const ZIL: float = 15.5
+const COCUK_EN_COK: int = 7
+
+const AD: Dictionary = {"sofor": "Servis şoförü", "hostes": "Hostes abla", "cigkofte": "Çiğköfteci", "pamuk": "Pamuk şekerci",
+	"nobetci": "Nöbetçi öğretmen"}
+const SOZ: Dictionary = {
+	"sofor": ["\"Kırk dakikadır bekliyorum zabıta bey, zil çalınca ilk çıkan hep benim servisin çocuğu değil.\"",
+		"\"Sabah altıda yola çıktım; Ataşehir, Ümraniye, sonra buraya. Akşam aynı yol ters. Navigasyon beni tanıyor artık.\"",
+		"\"Veliler WhatsApp grubunda 'neredesiniz' yazıyor. Kırmızı ışıktayım, ne diyeyim.\""],
+	"hostes": ["\"Kerem! Kerem! ...Kerem bugün gelmemiş mi? Gelmiş, kantinde tost bekliyormuş.\"",
+		"\"On dört çocuk, on dört çanta, on üç mont. Biri her gün montunu unutur, hangisi bilmem.\"",
+		"\"Kemerleri ben takarım, onlar çıkarır. Sonra yine ben takarım. Spor gibi.\""],
+	"cigkofte": ["\"Acılı mı acısız mı? Çocuklara acısız, öğretmenlere 'orta' diyorum, hepsi acılı istiyor.\"",
+		"\"Okul çıkışı benim mesaim. Bir saatte sabahki simitçinin bütün gününü yaparım.\""],
+	"pamuk": ["\"Pembe mi beyaz mı? Beyaz şeker ama pembe daha çok satar. Çocuk gözüyle yer.\"",
+		"\"Makineyi babamdan aldım; o da kırk yıl bu okulun önündeydi. Şimdiki müdür ondan almış.\""],
+	"nobetci": ["\"Koşma! ...Koşmuyorum diyor, hızlı yürüyormuş. Peki.\"",
+		"\"Nöbet günüm Çarşamba, ama Karaca hocanın yerine Perşembe de ben. Düdük benden ayrılmıyor.\""],
+}
+
+var w = null
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _t: float = 1.0
+var _an: float = 0.0
+var _key: String = ""
+var _okullar: Array = []                     # mekân sözlükleri
+var _aktif: String = ""                      # "id|faz"
+var _okul: Dictionary = {}
+var _faz: String = ""
+var _a: Vector2 = Vector2.ZERO
+var _f: Vector2 = Vector2.ZERO
+var _r: Vector2 = Vector2.ZERO
+var _lise: bool = false
+var _parca: Array = []                       # Node3D (araç, araba, yazı)
+var _kisiler: Array = []                     # {d, n, tip, p, kip, sd}
+var _cocuklar: Array = []                    # {d, n, a, b, s, v, sd}
+var _kapilar: Array = []                     # servis kapı noktaları (metre)
+var _mat: StandardMaterial3D = null
+var _minibus: ArrayMesh = null
+var _bozuk: Dictionary = {}
+
+
+func setup(wd) -> void:
+	w = wd
+	if not ENABLED:
+		set_process(false)
+		return
+	_rng.randomize()
+	_mat = StandardMaterial3D.new()
+	_mat.vertex_color_use_as_albedo = true
+	_mat.roughness = 0.75
+
+
+# ---------- yardımcılar ----------
+func _icerde() -> bool:
+	return w.mekan != null and bool(w.mekan.get("inside"))
+
+
+func _tt(pm: Vector2) -> int:
+	return Game.tile_type(pm * PX)
+
+
+func _yurunur(pm: Vector2) -> bool:
+	var k: int = _tt(pm)
+	return k == 1 or k == 2 or k == 7 or k == 8
+
+
+func _zemin(pm: Vector2) -> float:
+	return TR.at(pm.x, pm.y) + (0.0 if _tt(pm) == 5 else 0.15)
+
+
+func _yon(n: Node3D, d: Vector2) -> void:
+	n.rotation.y = atan2(-d.x, -d.y)
+
+
+func _model(ad: String) -> Dictionary:
+	if _bozuk.has(ad):
+		return {}
+	var n: Node3D = KR.yukle(ad)
+	if n == null:
+		_bozuk[ad] = true
+		return {}
+	add_child(n)
+	var d: Dictionary = KR.hazirla(n)
+	if d.get("sk") == null:
+		n.queue_free()
+		_bozuk[ad] = true
+		return {}
+	return d
+
+
+func _listele() -> void:
+	var k: String = "%s|%d" % [Game.region, Game.venues.size()]
+	if k == _key:
+		return
+	_key = k
+	_okullar.clear()
+	_temizle()
+	for v in Game.venues:
+		var n: String = String(v.get("n", ""))
+		if n.contains("Okulu") or n.contains("Lisesi") or n.contains("İlkokulu") or n.contains("Ortaokulu"):
+			if not n.contains("Sürücü") and not n.contains("Dil Okulu"):
+				_okullar.append(v)
+
+
+func _faz_of(h: float) -> String:
+	if Game.weekday() >= 5:
+		return ""
+	if h >= 7.67 and h < 8.58:
+		return "giris"
+	if h >= 15.33 and h < 16.75:
+		return "cikis"
+	return ""
+
+
+# ---------- döngü ----------
+func _process(delta: float) -> void:
+	if w == null or w.main == null or Game.paused:
+		return
+	_an += delta
+	for e in _kisiler:
+		KR.poz(e["d"], String(e["kip"]), _an, float(e["sd"]))
+	_cocuk_adim(delta)
+	_t -= delta
+	if _t > 0.0:
+		return
+	_t = 1.0
+	_listele()
+	var h: float = Game.hour()
+	var faz: String = _faz_of(h)
+	var en: Dictionary = {}
+	if faz != "" and not _icerde() and w.mekan != null and w.mekan.has_method("_cerceve"):
+		var me: Vector2 = w.main.player.position / PX
+		var bd: float = YAKIN_M
+		for v in _okullar:
+			var d: float = me.distance_to(Game.venue_pos(v) / PX)
+			if d < bd:
+				bd = d
+				en = v
+	if en.is_empty():
+		if _aktif != "":
+			_temizle()
+		return
+	var anahtar: String = "%d|%s" % [int(en.get("id", -1)), faz]
+	if anahtar != _aktif:
+		_temizle()
+		_aktif = anahtar
+		_kur(en, faz)
+	# satıcılar 16.45'te toplanır, servisler 16.30'da kalkar
+	if faz == "cikis" and h >= 16.5 and not _kapilar.is_empty():
+		_servisler_kalkti()
+
+
+func _temizle() -> void:
+	for n in _parca:
+		if is_instance_valid(n):
+			(n as Node).queue_free()
+	_parca.clear()
+	for e in _kisiler:
+		if is_instance_valid(e["n"]):
+			(e["n"] as Node).queue_free()
+	_kisiler.clear()
+	for c in _cocuklar:
+		if is_instance_valid(c["n"]):
+			(c["n"] as Node).queue_free()
+	_cocuklar.clear()
+	_kapilar.clear()
+	_aktif = ""
+
+
+func _servisler_kalkti() -> void:
+	# araçlar, şoför, hostes ve çocuklar gider; satıcılar ve öğretmen kalır
+	for n in _parca:
+		if is_instance_valid(n) and bool((n as Node).get_meta("servis", false)):
+			(n as Node).queue_free()
+	var kalan: Array = []
+	for e in _kisiler:
+		if String(e["tip"]) == "sofor" or String(e["tip"]) == "hostes":
+			if is_instance_valid(e["n"]):
+				(e["n"] as Node).queue_free()
+		else:
+			kalan.append(e)
+	_kisiler = kalan
+	for c in _cocuklar:
+		if is_instance_valid(c["n"]):
+			(c["n"] as Node).queue_free()
+	_cocuklar.clear()
+	_kapilar.clear()
+
+
+# ---------- kurulum ----------
+func _kur(v: Dictionary, faz: String) -> void:
+	_okul = v
+	_faz = faz
+	var c: Dictionary = w.mekan._cerceve(v)
+	_a = c["a"]
+	_f = c["f"]
+	_r = c["r"]
+	var ad: String = String(v.get("n", ""))
+	_lise = ad.contains("Lisesi")
+	var rr: RandomNumberGenerator = RandomNumberGenerator.new()
+	rr.seed = int(v.get("id", 0)) * 4099 + Game.day
+	var h: float = Game.hour()
+	# servis hattı: kapıdan sokağa doğru ilk cadde karosu; yoksa sokak ortası
+	var yol_d: float = -1.0
+	for i in range(3, 29):
+		var d: float = float(i) * 0.5
+		var tt: int = _tt(_a - _f * d)
+		if tt == 5:
+			yol_d = d + 1.4
+			break
+		if tt == 0 or tt == 3 or tt == 9 or tt == 11 or tt < 0:
+			break
+	if yol_d < 0.0 and _yurunur(_a - _f * 3.5):
+		yol_d = 3.5
+	var servis_var: bool = yol_d > 0.0 and not (faz == "cikis" and h >= 16.5)
+	if servis_var:
+		var adet: int = (1 + rr.randi() % 2) if faz == "giris" else (2 + rr.randi() % 2)
+		for j in range(adet):
+			var mp: Vector2 = _a - _f * yol_d + _r * (-3.5 + 6.6 * float(j))
+			var tt2: int = _tt(mp)
+			if tt2 == 0 or tt2 == 3 or tt2 == 9 or tt2 == 11 or tt2 < 0:
+				continue
+			_servis_koy(mp, j, rr)
+	# nöbetçi öğretmen kapıda (çıkışta zilden sonra, girişte hep)
+	if faz == "giris" or h >= ZIL - 0.05:
+		_kisi(PS.ad("nobetci_ogretmen", "yaya_amca_3"), "nobetci", _a - _f * 1.1 + _r * 1.2, -_f, "dur", 3.3)
+	# seyyar satıcılar (yalnız çıkış)
+	if faz == "cikis":
+		_satici("cigkofte", _a - _f * 1.7 + _r * 7.0, rr)
+		_satici("pamuk", _a - _f * 1.7 - _r * 6.5, rr)
+
+
+func _servis_koy(mp: Vector2, j: int, rr: RandomNumberGenerator) -> void:
+	if _minibus == null:
+		_minibus = _minibus_mesh()
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = _minibus
+	mi.material_override = w.veh_mat if w.get("veh_mat") != null and w.veh_mat != null else _mat
+	mi.position = Vector3(mp.x, TR.at(mp.x, mp.y), mp.y)
+	_yon(mi, _r)
+	mi.set_meta("servis", true)
+	add_child(mi)
+	_parca.append(mi)
+	# tavan levhası yazısı (önde ve arkada)
+	for sd in [-1.0, 1.0]:
+		var lb: Label3D = Label3D.new()
+		lb.font = FONT
+		lb.text = "OKUL TAŞITI"
+		lb.font_size = 48
+		lb.pixel_size = 0.006
+		lb.modulate = Color(0.08, 0.08, 0.1)
+		lb.outline_size = 0
+		lb.position = Vector3(0.0, 2.82, 0.07 * sd)
+		lb.rotation.y = 0.0 if sd > 0.0 else PI
+		lb.visibility_range_end = 45.0
+		mi.add_child(lb)
+	var kapi: Vector2 = mp + _f * 1.35 + _r * 0.6               # kaldırım tarafındaki sürgülü kapı
+	_kapilar.append(kapi)
+	var once: bool = Game.hour() < ZIL
+	_kisi(PS.ad("servis_soforu", "yaya_esnaf_1"), "sofor", mp + _f * 1.5 + _r * 3.4, -_f if j % 2 == 0 else _r, "cay" if once and _faz == "cikis" else "konus", 1.1 + float(j))
+	if j == 0 or rr.randf() < 0.5:
+		_kisi(PS.ad("hostes", "yaya_teyze_1"), "hostes", kapi + _f * 0.5 - _r * 0.6, _f, "konus" if not once else "dur", 2.4 + float(j))
+
+
+func _kisi(model: String, tip: String, p: Vector2, bak: Vector2, kip: String, sd: float) -> void:
+	if not _yurunur(p) and _tt(p) != 5:
+		return
+	var d: Dictionary = _model(model)
+	if d.is_empty():
+		return
+	var n: Node3D = d["n"]
+	n.position = Vector3(p.x, _zemin(p), p.y)
+	_yon(n, bak)
+	if tip == "sofor" or tip == "hostes":
+		n.set_meta("servis", true)
+	_kisiler.append({"d": d, "n": n, "tip": tip, "p": p, "kip": kip, "sd": sd})
+
+
+func _satici(tip: String, p: Vector2, rr: RandomNumberGenerator) -> void:
+	if not _yurunur(p) or not _yurunur(p - _f * 1.0):
+		return
+	var arac: Node3D = _araba(tip)
+	arac.position = Vector3(p.x, _zemin(p), p.y)
+	_yon(arac, -_f)
+	add_child(arac)
+	_parca.append(arac)
+	var sp: Vector2 = p + _f * 0.9
+	_kisi("yaya_esnaf_2" if tip == "cigkofte" else "yaya_amca_1", tip, sp, -_f, "sat", 5.0 + rr.randf() * 3.0)
+	# arabanın önünde 0-2 müşteri çocuk
+	if Game.hour() >= ZIL:
+		var m: int = rr.randi() % 3
+		for i in range(m):
+			var cp: Vector2 = p - _f * 1.1 + _r * (float(i) * 0.7 - 0.35)
+			_kisi("ogrenci" if _lise else "yaya_afacan_%d" % (1 + rr.randi() % 3), "musteri", cp, _f, "dur" if i > 0 else "konus", 7.0 + float(i))
+
+
+# Satıcı arabası: çiğköfte (camlı tezgâh, kırmızı tente, tabela) / pamuk şeker (makine kazanı, pembe toplar).
+func _araba(tip: String) -> Node3D:
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var demir: Color = Color(0.35, 0.36, 0.38, 1.0)
+	VM.box(st, Vector3(0, 0.85, 0), Vector3(1.3, 0.1, 0.7), Color(0.85, 0.85, 0.83, 1.0))
+	VM.box(st, Vector3(0, 0.5, 0), Vector3(1.25, 0.6, 0.65), Color(0.82, 0.2, 0.15, 1.0) if tip == "cigkofte" else Color(0.95, 0.75, 0.82, 1.0))
+	for sx in [-0.5, 0.5]:
+		VM.box(st, Vector3(sx, 0.17, 0.32), Vector3(0.05, 0.34, 0.34), Color(0.12, 0.12, 0.12, 1.0))   # tekerlek
+	VM.box(st, Vector3(0.0, 0.85, -0.55), Vector3(1.2, 0.04, 0.04), demir)                          # itme kolu
+	if tip == "cigkofte":
+		VM.box(st, Vector3(0, 1.05, 0.05), Vector3(1.1, 0.3, 0.5), Color(0.75, 0.85, 0.9, 1.0))     # camlı tezgâh
+		for k in 5:
+			VM.box(st, Vector3(-0.4 + 0.2 * float(k), 0.95, 0.05), Vector3(0.12, 0.06, 0.25), Color(0.62, 0.22, 0.12, 1.0))
+		for sx in [-0.6, 0.6]:
+			VM.box(st, Vector3(sx, 1.4, 0.0), Vector3(0.04, 1.1, 0.04), demir)
+		VM.box(st, Vector3(0, 1.98, 0.0), Vector3(1.4, 0.06, 0.9), Color(0.85, 0.12, 0.1, 1.0))     # tente
+	else:
+		VM.box(st, Vector3(0, 1.05, 0.0), Vector3(0.6, 0.3, 0.6), Color(0.8, 0.8, 0.82, 1.0))       # kazan
+		VM.box(st, Vector3(0.0, 1.5, 0.0), Vector3(0.04, 0.9, 0.04), demir)
+		for k in 7:
+			var a: float = float(k) * TAU / 7.0
+			VM.box(st, Vector3(cos(a) * 0.3, 1.75 + 0.12 * float(k % 2), sin(a) * 0.3), Vector3(0.22, 0.22, 0.22),
+				Color(0.98, 0.7, 0.85, 1.0) if k % 3 != 0 else Color(0.97, 0.97, 0.98, 1.0))
+	st.generate_normals()
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = _mat
+	mi.visibility_range_end = 70.0
+	var lb: Label3D = Label3D.new()
+	lb.font = FONT
+	lb.text = "ÇİĞ KÖFTE\nDürüm 70 TL" if tip == "cigkofte" else "PAMUK ŞEKER\n30 TL"
+	lb.font_size = 40
+	lb.pixel_size = 0.005
+	lb.outline_size = 8
+	lb.modulate = Color(1.0, 0.95, 0.7)
+	lb.position = Vector3(0.0, 2.25 if tip == "cigkofte" else 2.2, 0.0)
+	lb.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	lb.visibility_range_end = 40.0
+	mi.add_child(lb)
+	return mi
+
+
+# Servis minibüsü: beyaz uzun gövde, yan sarı şerit, cam bandı, tavanda sarı "OKUL TAŞITI" levhası (önü −Z).
+func _minibus_mesh() -> ArrayMesh:
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var wd: float = 2.0
+	var l: float = 6.0
+	var beyaz: Color = VM.WHITE
+	var sari: Color = Color(0.98, 0.78, 0.1, 0.5)
+	VM.box(st, Vector3(0, 0.95, 0.3), Vector3(wd, 1.2, l - 0.6), beyaz)
+	VM.box(st, Vector3(0, 0.8, -2.6), Vector3(wd - 0.04, 0.9, 0.6), beyaz)                         # kaput
+	VM.box(st, Vector3(0, 0.95, 0.3), Vector3(wd + 0.02, 0.22, l - 0.62), sari)                    # yan şerit
+	VM.box(st, Vector3(0, 1.95, 0.3), Vector3(wd, 0.8, l - 0.6), VM.GLASS)                         # cam bandı
+	VM.box(st, Vector3(0, 2.5, 0.3), Vector3(wd, 0.32, l - 0.6), beyaz)                            # tavan
+	for i in 6:
+		VM.box(st, Vector3(0, 1.95, -2.0 + float(i) * 1.0), Vector3(wd + 0.01, 0.8, 0.09), beyaz)
+	VM.box(st, Vector3(0, 2.82, 0.0), Vector3(1.4, 0.3, 0.12), sari)                               # tavan levhası
+	VM.box(st, Vector3(0, 2.7, 0.0), Vector3(0.1, 0.1, 0.1), VM.TRIM)
+	VM.box(st, Vector3(0, 0.45, -2.92), Vector3(wd + 0.04, 0.22, 0.1), VM.TRIM)                     # tampon
+	VM.box(st, Vector3(0, 0.45, l / 2.0 + 0.32), Vector3(wd + 0.04, 0.22, 0.1), VM.TRIM)
+	for sx in [-0.72, 0.72]:
+		VM.box(st, Vector3(sx, 0.95, -2.92), Vector3(0.3, 0.16, 0.04), VM.HEAD)
+		VM.box(st, Vector3(sx, 1.1, l / 2.0 + 0.32), Vector3(0.16, 0.3, 0.04), VM.TAIL)
+	VM.box(st, Vector3(0, 1.6, l / 2.0 + 0.31), Vector3(1.0, 0.25, 0.02), sari)                    # arka "OKUL TAŞITI" bandı
+	VM._wheels(st, wd / 2.0 - 0.08, [-1.9, 1.9], 0.38)
+	return st.commit()
+
+
+# ---------- öğrenci akışı ----------
+func _cocuk_adim(delta: float) -> void:
+	if _aktif == "":
+		return
+	var h: float = Game.hour()
+	var akis: bool = not _kapilar.is_empty() and ((_faz == "cikis" and h >= ZIL and h < 16.3) or (_faz == "giris" and h < 8.5))
+	if akis and _cocuklar.size() < COCUK_EN_COK and _rng.randf() < delta * 1.4:
+		_cocuk_dogur()
+	var kalan: Array = []
+	for c in _cocuklar:
+		var n: Node3D = c["n"]
+		if not is_instance_valid(n):
+			continue
+		var s: float = float(c["s"]) + float(c["v"]) * delta
+		var a: Vector2 = c["a"]
+		var b: Vector2 = c["b"]
+		var L: float = maxf(a.distance_to(b), 0.01)
+		if s >= L:
+			n.queue_free()                       # servise bindi / okula girdi
+			continue
+		c["s"] = s
+		var p: Vector2 = a.lerp(b, s / L)
+		n.position = Vector3(p.x, _zemin(p), p.y)
+		KR.poz(c["d"], "yuru", _an, float(c["sd"]))
+		kalan.append(c)
+	_cocuklar = kalan
+
+
+func _cocuk_dogur() -> void:
+	var kapi: Vector2 = _kapilar[_rng.randi() % _kapilar.size()]
+	var okul: Vector2 = _a - _f * 0.7 + _r * _rng.randf_range(-1.0, 1.0)
+	var a: Vector2 = okul if _faz == "cikis" else kapi
+	var b: Vector2 = kapi if _faz == "cikis" else okul
+	var ad: String = "ogrenci" if _lise else "yaya_afacan_%d" % (1 + _rng.randi() % 3)
+	var d: Dictionary = _model(ad)
+	if d.is_empty():
+		return
+	var n: Node3D = d["n"]
+	n.position = Vector3(a.x, _zemin(a), a.y)
+	_yon(n, b - a)
+	_cocuklar.append({"d": d, "n": n, "a": a, "b": b, "s": 0.0, "v": _rng.randf_range(1.1, 1.9), "sd": _rng.randf() * 10.0})
+
+
+# ---------- etkileşim ----------
+func _yakin() -> Dictionary:
+	if not ENABLED or w == null or w.main == null or bool(w.main.car.driving) or _aktif == "":
+		return {}
+	if _icerde():
+		return {}
+	var me: Vector2 = w.main.player.position / PX
+	var en: Dictionary = {}
+	var bd: float = 2.0
+	for k in _kisiler:
+		if not AD.has(String(k["tip"])) or not is_instance_valid(k["n"]):
+			continue
+		var dd: float = (k["p"] as Vector2).distance_to(me)
+		if dd < bd:
+			bd = dd
+			en = k
+	return en
+
+
+func hud_prompt() -> Dictionary:
+	var k: Dictionary = _yakin()
+	if k.is_empty():
+		return {}
+	return {"prompt": String(AD.get(String(k["tip"]), "")), "prompt_sub": "E: konuş", "prompt_key": "E"}
+
+
+func key_e() -> bool:
+	var k: Dictionary = _yakin()
+	if k.is_empty():
+		return false
+	var tip: String = String(k["tip"])
+	var ops: Array = [{"t": "Sohbet et", "cb": _sohbet.bind(tip)}]
+	match tip:
+		"sofor":
+			ops.append({"t": "Denetim: servis izin belgesi ve park yeri", "cb": _denetim.bind(tip)})
+		"cigkofte":
+			ops.push_front({"t": "Bir dürüm al (70 TL, +6 enerji)", "cb": _al.bind(70, 6, "Acılı dürüm, yanında nar ekşisi. Okul çıkışı kalabalığında ayakta yedin; tam istediğin gibi.")})
+			ops.append({"t": "Denetim: seyyar satıcı ruhsatı", "cb": _denetim.bind(tip)})
+		"pamuk":
+			ops.push_front({"t": "Pamuk şeker al (30 TL, +2 enerji)", "cb": _al.bind(30, 2, "Pembe bir bulut aldın. Üniformayla pamuk şeker yemek itibarı sarsar mı? Çocuklar el salladı, sarsmadı.")})
+			ops.append({"t": "Denetim: seyyar satıcı ruhsatı", "cb": _denetim.bind(tip)})
+	w.main.menu.open(String(AD.get(tip, tip)), ops)
+	return true
+
+
+func _sohbet(tip: String) -> void:
+	Game.advance_minutes(3)
+	var l: Array = SOZ.get(tip, ["\"Kolay gelsin.\""])
+	Game.toast.emit(String(l[_rng.randi() % l.size()]))
+
+
+func _al(fiyat: int, enerji: int, txt: String) -> void:
+	if Game.money < fiyat:
+		Game.toast.emit("Cebinde %d TL yok. Çocuklar sana acıyarak baktı." % fiyat)
+		return
+	Game.money -= fiyat
+	Game.energy = mini(100, Game.energy + enerji)
+	Game.advance_minutes(4)
+	Game.stats_changed.emit()
+	Game.toast.emit("%s (−%d TL, +%d enerji)" % [txt, fiyat, enerji])
+
+
+func _denetim(tip: String) -> void:
+	Game.advance_minutes(6)
+	Game.stat("denetim")
+	var anahtar: String = "okul_den_%s_%d_%d" % [tip, int(_okul.get("id", 0)), Game.day]
+	if Game.flags.has(anahtar):
+		Game.toast.emit("Bugün zaten denetledin. Seni görünce belgeleri kendiliğinden uzattı.")
+		return
+	Game.flags[anahtar] = true
+	var sans: float = fposmod(float(int(_okul.get("id", 0)) * 13 + Game.day * 7 + tip.length()) * 0.618, 1.0)
+	if sans > 0.4:
+		var iyi: Dictionary = {"sofor": "Servis izin belgesi, araç muayenesi, rehber personel kartı tamam. Hostes abla dosyayı senden önce açtı.",
+			"cigkofte": "Seyyar satıcı belgesi geçerli, eldivenli çalışıyor. \"Çocuklara satıyoruz abi, temizlik şart.\"",
+			"pamuk": "Belge geçerli, makine temiz. Pamuk şekerci sana ufak bir pembe bulut ikram etti; nezaketen reddettin."}
+		Game.toast.emit(String(iyi.get(tip, "Belgeler tamam.")))
+		return
+	Game.stat("ceza")
+	Game.amir += 1
+	Game.esnaf -= 1
+	Game.stats_changed.emit()
+	var kot: Dictionary = {"sofor": "Servis aracı otobüs durağına çift sıra park etmiş, izin belgesinin süresi geçen ay dolmuş. Tutanak tuttun; şoför \"Çocuklar bekliyor abi\" dedi, haklıydı da. (Amir +1)",
+		"cigkofte": "Ruhsat yok, tezgâh okul kapısına üç metre. Tutanak tuttun; çocuklar seni yuhaladı. Zabıtalık zor zanaat. (Amir +1)",
+		"pamuk": "Ruhsat yok, makinenin kablosu okulun bahçe prizinden geliyor. Tutanak tuttun. Müdür yardımcısı pencereden alkışladı. (Amir +1)"}
+	Game.toast.emit(String(kot.get(tip, "Tutanak tuttun. (Amir +1)")))

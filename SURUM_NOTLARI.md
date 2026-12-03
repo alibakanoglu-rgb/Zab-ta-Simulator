@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v205 — 03.12.2026 (test bekliyor)
+- **Okul önü yaşıyor (D2b).** Hafta içi bir okulun 90 m yakınındaysan: sabah 07.40-08.35 servislerden inen öğrenciler kapıya yürür; öğleden sonra 15.20-16.30 kapının önündeki caddede 2-3 **servis minibüsü** (beyaz, sarı şerit, tavanda "OKUL TAŞITI" levhası) bekler.
+- Zil (15.30) çalınca öğrenciler kapıdan servislere akar (lisede öğrenci modeli, ilk/ortaokulda afacanlar); **hostes abla** kapıda liste okur, **servis şoförü** zilden önce çayını içer; kapıda düdüklü **nöbetçi öğretmen**. 16.30'da servisler kalkar.
+- Kapının iki yanında **çiğköfteci** (kırmızı tenteli camlı araba) ve **pamuk şekerci** (pembe bulutlu makine) — önlerinde 0-2 çocuk müşteri.
+- E ile: şoföre servis izin belgesi denetimi (çift sıra park / süresi geçmiş belge → tutanak, Amir +1), hostesle ve öğretmenle sohbet, çiğköfte dürüm (70 TL) ve pamuk şeker (30 TL) al, satıcılara ruhsat denetimi.
+- **Test:** hafta içi bir gün saati 15.15'e getirip bir ilkokul/lise önüne git; 15.30 zilinden sonra çocukların servislere yürüdüğünü, satıcıları ve E menülerini dene; 16.30'da servisler gitmeli.
+- **Riskler:** orta-düşük. Okul kapısı dar sokağa bakıyorsa servis sokak ortasına konur, yaya/trafikle üst üste binebilir (trafik sistemine bağlı değil, statik araç). Yer bulunamazsa servis konmaz, yalnız satıcılar/öğretmen çıkar.
+- **Kapatma:** `world3d/okul_cikisi3d.gd` → `ENABLED = false`.
+
 ## v204 — 03.12.2026 (test bekliyor)
 - **Çatılarda baca, bacalarda duman (D-GRAFİK).** Eski evlerde ve kaçak katlarda tuğla/briket soba bacası (dört ayaklı beton şapkalı; ahşap evde koyu sac şapka), düz çatılı apartmanlarda parapet kenarı boyunca dizili 2-5 ince galvaniz kombi borusu (T başlıklı), taş apartmanlarda sıvalı ocak bacası.
 - Bacalardan duman tütüyor: soba dumanı gri ve kalın, kombi buharı beyaz ve ince. Duman yükseldikçe büyür, rüzgârla yatar, söner; rüzgâr yönü dakikalar içinde yavaşça döner (lodos/poyraz hissi).
