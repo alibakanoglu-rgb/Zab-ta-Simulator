@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v212: D-GRAFİK ocakbaşı/ızgara davlumbaz kanalı + duman (`world3d/ocak_dumani3d.gd`), çöpçü süpürge tozu (`sokak_tipleri3d.gd` `COPCU_TOZ`).
 - v211: D6c eskici (`world3d/eskici3d.gd`: el arabası + hurda, seslenme baloncukları, balkondan teyze pazarlığı, E: belge/tutanak/sohbet; model `eskici`).
 - v210: D-İNŞAAT kaldırıma taşan şantiye (`world3d/santiye3d.gd`: iskele, file, branda, malzeme, işçi/şef modelleri `insaatci`, `insaatci_2`, `santiye_sefi`, fabrika `baret`; E: ruhsat/tutanak/uyar; world3d `ek_etkilesim` ortak kanca).
 - v209: D-REKLAM2 (e) kavşak LED ekranı (`world3d/led_ekran3d.gd`: kayan yazı, saat/hava/duyuru, çarpışma "led_ekran").

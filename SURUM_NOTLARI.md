@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v212 — 03.12.2026 (test bekliyor)
+- **Ocakbaşı ve ızgara dumanı (D-GRAFİK).** Adı ızgara/mangal çağrıştıran yemek mekânlarının (köfteci, kebapçı, balıkçı, dönerci, tantunici, ocak, pide, meyhane...) cephesinde kapının yanında **paslanmaz çelik davlumbaz kanalı**: duvardan çıkan dirsek, 2 m dikey boru, kelepçeler, yağmur şapkası. Şapkanın ağzından sıcak gri-kahve **ızgara dumanı** yükselir, rüzgârla yatar, dağılır.
+- Gece dumanın çıkış ağzı ızgara ateşinin turuncusunu alır; yoğunluk saate göre: öğle (11-15) ve akşam (18-23) dolu, ikindi yarı, gece söner. Balık-ekmek teknesi gibi cephesi olmayan mekânlarda duman ızgara hizasından (1.2 m) çıkar, balıkçılar 10-22 tüter.
+- **Çöpçünün süpürge tozu:** sabah süpüren çöpçü yürürken süpürgesinin ucundan bej toz bulutu kalkar, arkasında iz bırakır; durunca biter.
+- Duman tek MultiMesh ve tamamen shader'da (baca dumanı yöntemi); en yakın 16 mekân, mekân başına 8 topak.
+- **Test:** öğlen Eminönü (Köfteci Yavuz, balık-ekmek teknesi) ve Aksaray Kebapçısı önüne git; kanalı ve dumanı gör, akşam 20.00'de turuncu ağzı kontrol et. Sabah 07-10 arası çöpçüyü bul.
+- **Riskler:** düşük. Cephe arama mekân noktasından karo düzeyinde yapılır; kanal birkaç santim duvardan ayrık ya da gömük görünebilir. Duman katmanı baca dumanıyla aynı şeffaflık sırasında, çakışırsa önde/arkada titreme olabilir.
+- **Kapatma:** `world3d/ocak_dumani3d.gd` → `ENABLED = false`; toz: `world3d/sokak_tipleri3d.gd` → `COPCU_TOZ = false`.
+
 ## v211 — 03.12.2026 (test bekliyor)
 - **Eskici geldi (D6c, İstanbul'un sesi).** 07.30-19.00 arası (Pazar hariç) ara ara 30-60 m ötede kasketli bir eskici, önünde iki tekerli tahta el arabasıyla kaldırım boyunca cepheyi takip ederek yürür. Arabada tüplü televizyon, ters çevrilmiş sandalye, hurda borular, çuval ve bozuk bir kombi; yanında "ESKİ EŞYA ALINIR" kartonu.
 - 8-14 sn'de bir seslenir (baloncuk, 45 m içinde): "Eskiciii!", "Eski eşya alıyoruuum!", "Bozuk kombi, çalışmayan çamaşır makinesi alıyoruuum!", "Hurdacııı! Demir, bakır, alüminyum!"...

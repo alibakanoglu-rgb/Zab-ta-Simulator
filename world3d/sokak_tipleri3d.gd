@@ -50,6 +50,7 @@ const SEMT_AGIRLIK: Dictionary = {
 	"kapici": {"Cihangir": 2.0, "Moda": 2.0, "Yeldeğirmeni": 1.5, "Süleymaniye": 1.5, "Samatya": 1.5, "Fener-Balat": 1.2, "Bahariye": 1.5, "Eminönü": 0.3, "Sirkeci": 0.3, "_": 1.0},
 	"bozaci": {"Süleymaniye": 2.0, "Fener-Balat": 2.0, "Samatya": 1.5, "Çapa": 1.5, "Edirnekapı": 1.5, "Üsküdar": 1.5, "Yeldeğirmeni": 1.5, "Zincirlikuyu": 0.3, "Mecidiyeköy": 0.4, "_": 1.0},
 }
+const COPCU_TOZ: bool = true                 # v212: çöpçünün süpürge tozu (false → toz yok)
 const BOZA_SES: Array = ["Boozaaa!", "Ekşi, tatlı bozaaa!", "Leblebisi de vaaar!"]
 const SOZ: Dictionary = {
 	"copcu": ["\"Sabah beşten beri buradayım evladım. Sokak temiz, ama yarım saat sonra yine aynı.\"",
@@ -370,6 +371,40 @@ func _ekler(k: Dictionary) -> void:
 			mi3.material_override = _mat
 			add_child(mi3)
 			k["ek"].append(mi3)
+		"copcu":
+			if COPCU_TOZ:
+				# v212 D-GRAFİK: süpürgenin ucundan kalkan toz (modele bağlı; dünya uzayında kalır, iz bırakır)
+				var toz: CPUParticles3D = CPUParticles3D.new()
+				toz.amount = 18
+				toz.lifetime = 1.6
+				toz.local_coords = false
+				toz.direction = Vector3(0.0, 0.4, 1.0)
+				toz.spread = 55.0
+				toz.initial_velocity_min = 0.15
+				toz.initial_velocity_max = 0.45
+				toz.gravity = Vector3(0.0, 0.05, 0.0)
+				toz.damping_min = 0.3
+				toz.damping_max = 0.6
+				toz.scale_amount_min = 0.6
+				toz.scale_amount_max = 1.5
+				var tg: Gradient = Gradient.new()
+				tg.set_color(0, Color(0.72, 0.66, 0.55, 0.32))
+				tg.set_color(1, Color(0.75, 0.7, 0.6, 0.0))
+				toz.color_ramp = tg
+				var tq: QuadMesh = QuadMesh.new()
+				tq.size = Vector2(0.3, 0.3)
+				var tm: StandardMaterial3D = StandardMaterial3D.new()
+				tm.vertex_color_use_as_albedo = true
+				tm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				tm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				tm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+				tq.material = tm
+				toz.mesh = tq
+				toz.position = Vector3(0.25, 0.08, -0.55)
+				toz.emitting = false
+				var dn: Node3D = k["d"]["n"]
+				dn.add_child(toz)
+				k["toz"] = toz
 		"bozaci":
 			var lb: Label3D = Label3D.new()
 			lb.font = FONT
@@ -457,6 +492,10 @@ func _adim(k: Dictionary, delta: float, me: Vector2) -> void:
 			"muzisyen", "kestaneci":
 				kip = "sat"
 	n.position = Vector3(p.x, _zemin(p), p.y)
+	if k.has("toz"):
+		var tz: CPUParticles3D = k["toz"]
+		if is_instance_valid(tz):
+			tz.emitting = kip == "yuru"
 	KR.poz(d, kip, _t, float(k["seed"]))
 	if k["balon"] != null:
 		var lb: Label3D = k["balon"]
