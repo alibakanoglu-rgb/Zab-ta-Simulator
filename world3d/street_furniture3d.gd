@@ -11,6 +11,7 @@ const ENABLED: bool = true
 const T_STREET: int = 1
 const T_ROAD: int = 5
 const NB: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+const KH = preload("res://world3d/kedi_hayat3d.gd")   # v189 D7 kaput kedisi (KH.ENABLED)
 const KINDS: Array = ["konteyner", "direk", "durak", "bufe", "atm", "cay", "bariyer", "arac", "motor", "kedi", "kopek"]
 const CAR_COLS: Array = [Color(0.92, 0.92, 0.9), Color(0.15, 0.15, 0.16), Color(0.55, 0.57, 0.6), Color(0.62, 0.1, 0.1),
 	Color(0.16, 0.25, 0.48), Color(0.95, 0.8, 0.15), Color(0.75, 0.73, 0.66)]
@@ -344,6 +345,11 @@ func _car(sd: SurfaceTool, perp: bool, us: float) -> void:
 	var col: Color = CAR_COLS[rng.randi() % CAR_COLS.size()]
 	var glass: Color = Color(0.18, 0.22, 0.27)
 	var dark: Color = Color(0.08, 0.08, 0.08)
+	# v189 D7: arabaların ~%18'inin kaputunda uyuyan kedi (konumdan türetilen sayı: rng sırası bozulmasın)
+	var kp: Vector2 = _w(3.0, us + 1.0)
+	var kh: float = absf(fmod(sin(kp.x * 12.9898 + kp.y * 78.233) * 43758.5453, 1.0))
+	var kaput_kedi: bool = KH.ENABLED and kh < 0.18
+	var kcol: Color = CAT_COLS[int(kh * 1000.0) % CAT_COLS.size()]
 	if perp:
 		var ua: float = us + 0.35
 		var ub2: float = us + 2.1
@@ -353,6 +359,12 @@ func _car(sd: SurfaceTool, perp: bool, us: float) -> void:
 		_b(sd, 2.65, 4.55, ua + 0.14, ub2 - 0.14, 1.42, 1.48, col, col)
 		for c in [2.0, 5.2]:
 			_b(sd, float(c) - 0.3, float(c) + 0.3, ua - 0.02, ub2 + 0.02, 0.0, 0.6, dark, dark)
+		if kaput_kedi:
+			var um: float = (ua + ub2) * 0.5
+			_b(sd, 4.85, 5.27, um - 0.1, um + 0.1, 0.9, 1.03, kcol, kcol.darkened(0.1))          # kıvrılmış gövde
+			_b(sd, 4.72, 4.86, um - 0.08, um + 0.08, 0.9, 1.04, kcol.lightened(0.05), kcol)      # baş (cama yaslı)
+			_b(sd, 4.9, 5.25, um + 0.1, um + 0.14, 0.9, 0.94, kcol.darkened(0.15), kcol.darkened(0.15))   # kuyruk
+			_animal(5.05, um, false)
 		return
 	_b(sd, 1.55, 3.3, 0.8, 5.1, 0.28, 0.9, col, col.darkened(0.08))
 	_solid(1.55, 3.3, 0.8, 5.1)
@@ -360,6 +372,11 @@ func _car(sd: SurfaceTool, perp: bool, us: float) -> void:
 	_b(sd, 1.69, 3.16, 1.95, 3.85, 1.42, 1.48, col, col)
 	for u in [1.4, 4.4]:
 		_b(sd, 1.53, 3.32, float(u) - 0.3, float(u) + 0.3, 0.0, 0.6, dark, dark)
+	if kaput_kedi:
+		_b(sd, 2.32, 2.52, 4.1, 4.52, 0.9, 1.03, kcol, kcol.darkened(0.1))
+		_b(sd, 2.34, 2.5, 3.96, 4.1, 0.9, 1.04, kcol.lightened(0.05), kcol)
+		_b(sd, 2.52, 2.56, 4.15, 4.5, 0.9, 0.94, kcol.darkened(0.15), kcol.darkened(0.15))
+		_animal(2.42, 4.3, false)
 
 
 # Motosiklet / kurye motoru: kaldırımda binaya paralel; arada bir arkada kırmızı kurye kutusu.

@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v189 — 03.12.2026 (test bekliyor)
+- **Kediler canlandı (D7).** Kedi köşelerinin (mama kabı, kedi evi olan yerler) çevresinde artık **dolaşan kediler** var: yuvası çevresinde gezer, oturur, bekler; yanından geçince bazen ayağına sokulur. Oyuncunun ~55 m çevresinde en fazla 6 kedi.
+- **Sev → peşine takılır:** gezen kedinin yanında E → sev (eski ödül: günün ilk sevgileri enerji/vicdan) ve kedi çoğu zaman 25 saniye **peşinden gelir**, sonra durduğu yerde yeni köşesini kurar.
+- **Kedi teyzesi Saadet Hanım:** sabah 07.00-09.30 ve akşam 17.30-19.30 arasında yakındaki kedi köşelerini sırayla dolaşır, turuncu mama poşetiyle her köşede eğilip mama döker; **peşinde üç kedi** kuyruk olur, durunca çevresinde halka olurlar. E → **yardım et** (günde bir: +3 enerji, Vicdan +1), **sohbet** (mahalle dedikodusu), ya da "kaldırıma mama dökmek yönetmeliğe aykırı" (azar yersin, Vicdan −1).
+- **Kaputta uyuyan kedi:** park etmiş arabaların yaklaşık beşte birinin kaputunda kıvrılmış kedi; E ile sevilir.
+- **Test:** Sabah 8 civarı ara sokaklarda dolaş; mama kabı olan köşelerde gezen kedileri ve teyzeyi ara. Bir kediye E → peşinden gelmeli. Park arabalarının kaputlarına bak.
+- **Riskler:** kediler yuva çevresinde 2,6 m dolaşır, yol şeridine kayabilir (kaldırım yüksekliği yolda 0'a iner); teyze yalnız aralarında bina olmayan köşeleri dolaşır, yine de duvar köşesini sıyırabilir. Teyze modeli bulunamazsa rutin sessizce kapanır.
+- **Kapatma:** `world3d/kedi_hayat3d.gd` → `ENABLED = false` (gezen kedi, teyze ve kaput kedisi birlikte kapanır).
+
 ## v188 — 03.12.2026 (test bekliyor)
 - **Islak yollar artık parlıyor (grafik turu, D-GRAFİK a).** Yağmur başlayınca asfalt hafifçe, **su birikintileri ayna gibi** gökyüzünü ve güneşi yansıtıyor; kuruyunca parlaklık yavaşça kayboluyor.
 - **Damla halkaları:** birikintilerin içinde yağmur damlalarının açtığı küçük halkalar dalgalanıyor (yakın 45 m), oyuncunun çevresindeki zemine düşen damlalar da açılan halkalar bırakıyor.
