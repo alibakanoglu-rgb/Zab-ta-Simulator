@@ -27,7 +27,7 @@ const R_AFIS: float = 110.0
 const YENILE_M: float = 70.0
 const WALK_Y: float = 0.15
 const ILAN: Array = [
-	["KAYIP KEDİ", "Adı Pamuk. Tekir değil, sarman. Bulana ödül: sonsuz minnet."],
+	["KAYIP KEDİ", "Adı Pamuk. Beyaz, bir gözü mavi. Bulana ödül: sonsuz minnet."],
 	["EVDEN EVE NAKLİYAT", "Asansörlü, sigortalı, sabırlı. 5. kat ve piyano: ek ücret."],
 	["ÖZEL DERS", "Matematik, fizik, hayat. İlk ders ücretsiz, ikinci ders de pazarlıkla."],
 	["ARABESK GECESİ", "Cuma 21.00, Kumkapı. Giriş serbest, çıkış duygusal."],

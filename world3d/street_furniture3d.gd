@@ -17,6 +17,18 @@ const CAR_COLS: Array = [Color(0.92, 0.92, 0.9), Color(0.15, 0.15, 0.16), Color(
 	Color(0.16, 0.25, 0.48), Color(0.95, 0.8, 0.15), Color(0.75, 0.73, 0.66)]
 const CAT_COLS: Array = [Color(0.86, 0.52, 0.22), Color(0.12, 0.12, 0.12), Color(0.92, 0.91, 0.88), Color(0.5, 0.5, 0.52), Color(0.62, 0.5, 0.38)]
 const LIT: Color = Color(1.0, 0.95, 0.82, 0.9)      # alfa 0.9: gece yanan yüzey (shader lamba türü)
+# v197 D-REKLAM2(c): durak camının ışıklı reklam yüzüne parodi marka afişi. KAPATMA: DURAK_REKLAM_ON = false.
+const DURAK_REKLAM_ON: bool = true
+const DURAK_REKLAM: Array = [
+	["TURKCEL", "Her yerde çeker.\n(Tünelde hariç)", Color(0.1, 0.3, 0.75)],
+	["TRENDOŞ", "Kargo yarın kapında!\nYarın da yarın.", Color(0.95, 0.45, 0.1)],
+	["DOYURGAN", "Acıktın mı?\n20 dakikada kapında.", Color(0.85, 0.1, 0.15)],
+	["KAHVE ÂLEMİ", "Kış menüsü geldi:\nsalep, salep, salep.", Color(0.4, 0.22, 0.1)],
+	["CIVIL", "Ne düşünüyorsun?\nYaz, herkes duysun.", Color(0.1, 0.55, 0.9)],
+	["ŞEHİRKART", "Bakiyen az mı?\nYükle, sonra bas.", Color(0.0, 0.5, 0.5)],
+	["MARTAŞ", "Kaldırıma değil,\nparka bırak.", Color(0.15, 0.6, 0.3)],
+	["HİÇ BANKASI", "Kredi kartına\n3 taksit, 3 dert.", Color(0.55, 0.1, 0.45)],
+]
 const WALK_Y: float = 0.15                           # kaldırım üstü
 const FLIFE = preload("res://world/furniture_life.gd")
 const KO = preload("res://world3d/kose3d.gd")       # v104 Ö3b (KO.ENABLED)
@@ -264,6 +276,14 @@ func _stop(st: SurfaceTool, sd: SurfaceTool) -> void:
 	_face(sd, 1.21, 4.47, 4.58, 0.5, 2.2, LIT)
 	var ud: Vector3 = _v(0.0, 0.0, 0.0) - _v(0.0, 1.0, 0.0)
 	city._quad(sd, _v(0.3, 4.44, 0.5), _v(1.15, 4.44, 0.5), _v(1.15, 4.44, 2.2), _v(0.3, 4.44, 2.2), ud, LIT)
+	if DURAK_REKLAM_ON and city.get("_bld") != null and city._bld.get("_pc") != null:
+		var rp: Vector3 = _v(0.725, 4.425, 1.35)
+		var ri: int = int(absf(rp.x * 7.0 + rp.z * 13.0)) % DURAK_REKLAM.size()
+		var rk: Array = DURAK_REKLAM[ri]
+		var rn: Vector3 = ud.normalized()
+		var ads: Array = city._bld._pc.ads
+		ads.append([rp + Vector3(0, 0.55, 0), rn, String(rk[0]), 0.0012, rk[2], 70.0, false])
+		ads.append([rp + Vector3(0, 0.05, 0), rn, String(rk[1]), 0.00068, Color(0.15, 0.15, 0.18), 45.0, false])
 	_b(sd, 1.26, 1.32, 0.45, 0.51, WALK_Y, 3.0, frame, frame)
 	_b(sd, 1.24, 1.34, 0.2, 0.76, 2.55, 2.95, Color(0.95, 0.76, 0.1), Color(0.12, 0.2, 0.4))
 	# v42: arka cam + reklam panosu + tabela direği katı (çatının altından yürünür); bekleme noktası bankın önü

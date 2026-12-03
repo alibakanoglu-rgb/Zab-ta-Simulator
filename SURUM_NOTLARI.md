@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v197 — 03.12.2026 (test bekliyor)
+- **Otobüs durağı camında reklam (D-REKLAM2 c).** Durakların arka ucundaki ışıklı panoda artık parodi marka afişi var: büyük renkli marka adı + iki satır slogan; gece pano ile birlikte okunur.
+- 8 afiş, durağın konumuna göre seçilir (her durak hep aynı afişi gösterir): **Turkcel** ("Her yerde çeker. (Tünelde hariç)"), **Trendoş** ("Kargo yarın kapında! Yarın da yarın."), **Doyurgan**, **Kahve Âlemi** (salep, salep, salep), **Cıvıl**, **Şehirkart**, **Martaş** ("Kaldırıma değil, parka bırak."), **Hiç Bankası** ("3 taksit, 3 dert").
+- Tutarlılık: kaçak afişlerdeki kayıp kedi ilanı Pamuk'un yeni tarifine uyduruldu (beyaz, bir gözü mavi).
+- **Test:** herhangi bir cadde durağının yol tarafındaki ışıklı panosuna bak (gündüz + gece); yazı panonun içinde kalmalı, taşmamalı.
+- **Riskler:** çok düşük. Yazılar şehir parçasıyla birlikte kurulur; yokuşta pano yazısı birkaç cm kayabilir.
+- **Kapatma:** `world3d/street_furniture3d.gd` → `DURAK_REKLAM_ON = false`.
+
 ## v196 — 03.12.2026 (test bekliyor)
 - **Kayıp kedi Pamuk (D7b).** İlan panolarındaki Pamuk (beyaz, bir gözü mavi) artık gerçekten kayıp: her 3 günde bir kaçıp bir mahalle dükkânının önüne saklanıyor.
 - **Nasıl bulunur:** bir muhtarlığa gir, muhtar masasında **"Kayıp kedi Pamuk'u gören oldu mu?"** → muhtar en son görüldüğü yeri söyler ve haritana **yaklaşık** işaretler (20-60 m sapmalı). Oraya gidince etrafı dinle: Pamuk 25 m içinde ara ara **miyavlıyor**; 30 m'ye girince görünüyor (mavi gözü hafif parlar).
