@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v235 — 03.12.2026 (test bekliyor)
+- **Tarihi duvar çeşmeleri (D8 kaldırım detayı).** Sultanahmet, Süleymaniye, Balat, Beyazıt, Karagümrük, Samatya, Kumkapı, Eminönü (ve eski haritada Üsküdar, Eyüp...) sokaklarında bina duvarına yaslı mermer Osmanlı çeşmeleri: yan pilastrlar, kemerli niş, yeşil zemin üstünde yaldızlı kitabe, kiremit örtülü saçak, pirinç musluktan akan ince su, önünde mermer yalak. Bazıları yıllanmış, kararmış mermer. Yanında levha: "TARİHİ ÇEŞME (17xx) — Suyu içilmez. Herkes içer." Diğer semtlerde seyrek.
+- **Su kesintisi günleri:** bazı günler bir semtte 10.00-18.00 planlı kesinti olur; o semtte en yakın çeşmenin önünde elinde bidonla 3-5 kişilik kuyruk (beyaz damacana, mavi bidon) ve duvarda kırmızı yazılı "PLANLI SU KESİNTİSİ" kâğıdı.
+- **Çeşmede E:** su iç (enerji +2), kitabeyi oku (mahallelinin birbirini tutmayan "tercümeleri"), kesinti günü **kuyruğu düzenle** (günde bir, Vicdan +1), sohbet.
+- Dükkân kapısı önüne ve köşelere çeşme konmaz; gövde ve yalak çarpışır.
+- **Test:** yarımadada Süleymaniye ya da Balat ara sokaklarında yürü, duvardaki çeşmeyi bul, E ile kitabeyi oku. Kuyruğu görmek için birkaç farklı gün 10.00-18.00 arası tarihi semtleri gez.
+- **Riskler:** düşük-orta. Aynı kaldırım yuvasına düşen sokak eşyasıyla (konteyner, bank) iç içe geçebilir; kuyruktaki kişiler yokuşta bir iki santim havada görünebilir.
+- **Kapatma:** `world3d/cesme3d.gd` → `ENABLED = false`.
+
 ## v234 — 03.12.2026 (test bekliyor)
 - **Araç farlarında parıltı (D-GRAFİK h devamı).** Gece karşıdan gelen araçların iki ön farında merceğe düşen sıcak beyaz "yıldız" (v231 lamba parıltısının aynısı); araç sana ne kadar dönükse o kadar parlak. Uzaklaşan araçların stop lambalarında küçük kırmızı yıldız. Park etmiş araçlar sönük kalır. Yağmurda ışınlar uzar.
 - **Bulut geçince güneş parlaması kısılır (v226 devamı).** Günün bulut karakterine göre (açık / parçalı / yağmurlu) güneşin önünden geçen bulut lens parlamasını yumuşakça söndürüp geri açar; yağmurlu günde neredeyse hiç parlama yok.
