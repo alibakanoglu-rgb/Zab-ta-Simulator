@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v216 — 03.12.2026 (test bekliyor)
+- **Mahalle ve şehirli yürüyüşçüler (D6).** Dışarıdayken 35-75 sn'de bir yakındaki bir kaldırımda saate ve güne göre yeni bir tip belirir (aynı anda en çok 2): **koşucu** (sabah/akşam, şort-tayt, nefes nefese "Sağdan abi, sağdan!"), **bebek arabası iten anne ya da baba** (ara ara durup arabayı sallar, "Bu kaldırıma araba sığmıyor ki!"), **köpek gezdiren genç** (tasmalı köpek; koklar, kuyruk sallar, bazen ağaç dibinde "işini görür"), **kol kola yaşlı çift** (ağır adım, "Şemsiye al demedim mi Hayri?"), **beyaz yakalı** (hafta içi işe gidiş/öğle/dönüş; laptop çantası, "Kahve Âlemi" bardağı, telefonla toplantı yürürken), **fotoğrafçı** (durup sehpa kurar, sokağı çeker; önüne girersen "Kadrajdasın!", akşam flaş patlar).
+- Yanlarında **E**: bebeği sev, kaldırımı kapatan aracı kaldırt (Vicdan +1), köpeği sev, **"Kardeşim, kakasını topla"** (Vicdan +1), yaşlı çifti karşıya geçir (Vicdan +1), fotoğrafını çektir (Esnaf +1, günde bir), beyaz yakalıya yol sor...
+- 8 yeni karakter modeli (koşucu ×2, bebek arabalı anne/baba, köpekli genç, beyaz yaka ×2, fotoğrafçı); fabrikaya şort/tayt, kahve bardağı, laptop çantası, bel çantası aksesuarları; karakter animasyonuna **koşu** ve **yürürken telefonla konuşma** kipleri eklendi.
+- **Test:** sabah 07.30'da (hafta içi) ve akşam 18.30'da apartmanlı sokaklarda 2-3 dakika dolaş; koşucu, köpekli genç ve beyaz yakalıyı bul. Öğleden önce 10.30'da bebek arabası ve yaşlı çift, öğleden sonra fotoğrafçı. Köpek durduğunda kaka bırakırsa sahibine E ile topla de.
+- **Riskler:** düşük-orta. Bebek arabası ve köpek kaldırım eşyalarının içinden geçebilir; köpek modelin sağ önünde sabit mesafede yürür (köşe dönüşlerinde zıplar). "tel" kipinde el kulağa tam oturmayabilir (açı ayarı `karakter3d.gd` "tel"). Yaşlı çiftin ikinci modeli kaldırım kenarına 0.5 m taşar.
+- **Kapatma:** `world3d/mahalle_tipleri3d.gd` → `ENABLED = false`.
+
 ## v215 — 03.12.2026 (test bekliyor)
 - **Karakterlere ayak altı gölgesi (D-GRAFİK "kalabalıkta gölgeler").** İskeletli karakter modelleri performans için gölge düşürmediğinden yerde "yüzüyor" gibi duruyordu. Artık kameranın 45 m çevresindeki her görünür karakterin (yayalar, esnaf, sokak tipleri, işçiler, eskici, postacı, kahvehane/banka/düğün salonu içindekiler, Ahmet...) ayak altına yumuşak kenarlı koyu bir **temas gölgesi** çizilir.
 - Gündüz gölge güneşin tersine kayar; öğlen kısa ve koyu, sabah-akşam uzun ve silik. Gece ve iç mekânda ortada, yuvarlak ve yumuşak. Uzaklaştıkça sönerek kaybolur (pırpır yok).

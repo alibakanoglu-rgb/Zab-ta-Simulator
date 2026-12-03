@@ -129,8 +129,11 @@ def karakter(t):
 	for sd, L in ((-1, 'L'), (1, 'R')):
 		x = 0.1 * sd
 		g.boru(P(x * 0.95, 0.93), P(x, 0.52), 0.085 * W * (0.9 + 0.1 * K), 0.062 * W, alt, 'thigh_' + L)
-		g.elipsoit(P(x, 0.51), (0.064 * W, 0.06 * sy, 0.066 * W), alt, 'shin_' + L, 4, 8)
-		g.boru(P(x, 0.5), P(x, 0.1), 0.06 * W, 0.045 * W, alt, 'shin_' + L)
+		bc = ten if t.get('sort') else alt      # v216: şort — diz altı çıplak bacak
+		if t.get('tayt'):
+			bc = t['tayt']
+		g.elipsoit(P(x, 0.51), (0.064 * W, 0.06 * sy, 0.066 * W), bc, 'shin_' + L, 4, 8)
+		g.boru(P(x, 0.5), P(x, 0.1), 0.06 * W, 0.045 * W, bc, 'shin_' + L)
 		g.kutu(P(x, 0.045, -0.04), (0.055 * W, 0.045 * sy, 0.13 * W), ayk, 'foot_' + L)
 	# kalça + gövde
 	g.elipsoit(P(0, 0.95), (0.19 * W * (0.9 + 0.1 * K), 0.12 * sy, 0.13 * W * K), alt, 'hips')
@@ -361,6 +364,22 @@ def karakter(t):
 			for sd, L in ((-1, 'L'), (1, 'R')):
 				g.kutu((0.27 * W * sd, 1.28 * sy, 0.0), (0.006, 0.12 * sy, 0.012), sc, 'upperarm_' + L)
 				g.kutu((0.173 * W * sd, 0.72 * sy, 0.0), (0.006, 0.18 * sy, 0.012), sc, 'thigh_' + L)
+		# v216 D6 mahalle/şehirli tipleri
+		elif a == 'kahve':
+			# sol elde karton kahve bardağı (beyaz, kahverengi kılıf, siyah kapak)
+			g.boru((-0.222 * W, hy - 0.04, -0.06), (-0.222 * W, hy + 0.1, -0.06), 0.032, 0.04, (0.96, 0.95, 0.92), 'hand_L', 8, True)
+			g.boru((-0.222 * W, hy + 0.0, -0.06), (-0.222 * W, hy + 0.05, -0.06), 0.037, 0.04, (0.5, 0.32, 0.18), 'hand_L', 8, True)
+			g.boru((-0.222 * W, hy + 0.1, -0.06), (-0.222 * W, hy + 0.115, -0.06), 0.042, 0.04, (0.08, 0.08, 0.08), 'hand_L', 8, True)
+		elif a == 'laptop_canta':
+			# omuzdan çapraz askılı ince laptop çantası (sol kalçada)
+			cc = t.get('canta_renk', (0.12, 0.12, 0.14))
+			g.kutu((-0.24 * W, 0.98 * sy, 0.0), (0.03, 0.15, 0.2), cc, 'hips')
+			g.kutu((0.0, 1.3 * sy, -0.128 * W - 0.004), (0.012, 0.26 * sy, 0.004), cc, 'chest')
+			g.kutu((0.0, 1.3 * sy, 0.128 * W + 0.004), (0.012, 0.26 * sy, 0.004), cc, 'chest')
+		elif a == 'bel_cantasi':
+			g.kutu((0.0, 0.98 * sy, -0.14 * W * K), (0.09, 0.04, 0.035), t.get('canta_renk', (0.1, 0.1, 0.12)), 'hips')
+		elif a == 'tote':
+			g.kutu((0.25 * W, 1.05 * sy, 0.04), (0.02, 0.17, 0.15), t.get('canta_renk', (0.88, 0.84, 0.72)), 'chest')
 		elif a == 'kurye_kutu':
 			g.kutu((0.0, 1.3 * sy, 0.3 * W), (0.2, 0.2, 0.15), t.get('kutu_renk', (0.85, 0.15, 0.12)), 'chest')
 			g.kutu((0.0, 1.3 * sy, 0.455 * W), (0.12, 0.08, 0.004), (0.95, 0.95, 0.92), 'chest')

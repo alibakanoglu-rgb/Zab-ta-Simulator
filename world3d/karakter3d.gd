@@ -168,6 +168,35 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			spine = 0.12
 			hips_off.y = absf(cos(ph2)) * 0.02 - 0.02
 			bak *= 0.2
+		"kos":
+			# v216: koşu — büyük adım, diz bükük, dirsekler 90°, gövde öne
+			var ph5: float = t * 9.5 + sd
+			var s5: float = sin(ph5)
+			th_l = s5 * 0.75
+			th_r = -s5 * 0.75
+			sh_l = -maxf(0.0, cos(ph5)) * 1.25 - 0.15
+			sh_r = -maxf(0.0, -cos(ph5)) * 1.25 - 0.15
+			ua_l = Vector2(-s5 * 0.6, -0.1)
+			ua_r = Vector2(s5 * 0.6, 0.1)
+			fa_l = 1.45
+			fa_r = 1.45
+			spine = 0.14
+			hips_off.y = absf(cos(ph5)) * 0.06 - 0.03
+			bak *= 0.1
+		"tel":
+			# v216: yürürken telefonla konuşur — sağ el kulakta, sol kol sallanır
+			var ph6: float = t * 5.6 + sd
+			var s6: float = sin(ph6)
+			th_l = s6 * 0.42
+			th_r = -s6 * 0.42
+			sh_l = -maxf(0.0, cos(ph6)) * 0.65
+			sh_r = -maxf(0.0, -cos(ph6)) * 0.65
+			ua_l.x = -s6 * 0.3
+			fa_l = 0.3
+			ua_r = Vector2(0.45, 0.32)
+			fa_r = 2.35
+			hips_off.y = absf(cos(ph6)) * 0.03 - 0.02
+			bak = sin(t * 0.7 + sd) * 0.15
 		"tasi":
 			# v131: elinde kasa yürür (kasa kolları + yürüme bacakları)
 			var ph3: float = t * 5.5 + sd
