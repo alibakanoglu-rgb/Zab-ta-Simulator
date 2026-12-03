@@ -78,6 +78,7 @@ var _an: float = 0.0
 var _durum: String = ""
 var _kapilar: Array = []                    # yakın kapılar: {"on": Vector2 m, "ilan": int, "kargo": bool, "kapici": bool, "id": Vector2i}
 var _kapici: Dictionary = {}
+var _dukkan: Dictionary = {}                  # karo → yakında mekân var mı (bölge değişince silinir)
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -178,6 +179,7 @@ func _process(delta: float) -> void:
 	if Game.region != _bolge:
 		_bolge = Game.region
 		_merkez = Vector2(1e9, 1e9)
+		_dukkan.clear()
 	if _icerde():
 		return
 	var pm: Vector2 = w.main.player.position / PX
@@ -237,8 +239,10 @@ func _kur(pm: Vector2, dilim: int, kp: bool) -> void:
 			var on: Vector2 = (a[0] as Vector2) + DIS[int(a[1])] * 0.9
 			if on.distance_to(pm) > R_KUR:
 				continue
-			if not Game.nearest_venue(on * PX, 4.0 * PX).is_empty():
-				continue                                   # dükkân kapısı önceliklidir
+			if not _dukkan.has(k):
+				_dukkan[k] = not Game.nearest_venue(on * PX, 4.0 * PX).is_empty()
+			if bool(_dukkan[k]):
+				continue                                   # dükkân kapısı önceliklidir (sonuç karo başına önbellekte)
 			e["on"] = on
 			var hi: float = _h(tx * 41 + 7, ty * 19 + 3)
 			e["ilan"] = int(hi * 9973.0) % ILAN.size() if hi < 0.6 else -1
