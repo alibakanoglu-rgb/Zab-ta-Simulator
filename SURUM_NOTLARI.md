@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v199 — 03.12.2026 (test bekliyor)
+- **Gece sokak lambalarının ışık konisi (grafik turu, D-GRAFİK h).** Akşam karanlığı çökerken kameraya yakın sokak lambalarının başından kaldırıma inen yumuşak, sıcak sarı bir ışık konisi beliriyor; kenarları bakış açısıyla eriyor, lambaya yakın parlak, yere doğru sönük.
+- **Yağmurda belirgin:** yağmur yağarken koniler ~%70 daha görünür (havadaki su zerreciği hissi); gün batımında yavaş yavaş açılıyor.
+- **Araç farları:** gece araç kullanırken aracın önünde yola uzanan iki ince, soğuk beyaz far hüzmesi; yağmurda sisli gece sürüşü havası.
+- Kalite: Düşük'te kapalı, Orta'da 20, Yüksek'te 36 koni (Yüksek'te hacimsel sis zaten var, koniler biraz daha hafif). Tek çizim çağrısı, FPS etkisi çok küçük.
+- **Test:** saat 21.00 sonrası bir cadde/sokakta yürü, sonra yağmurlu bir gecede tekrar bak; araca bin, farları izle. Lambanın dibine girince koni kaybolmalı (yakın sönme), 45-60 m ötede de sönmeli.
+- **Riskler:** düşük. Koni kaldırım lambalarının yerini atmosphere3d ile aynı kuralla buluyor; refüj direklerinde koni yok. Far hüzmesinin ucu yokuşta yere gömülebilir (görünmez olur, sorun değil).
+- **Kapatma:** `world3d/isik_konisi3d.gd` → `ENABLED = false` (yalnız farları kapatmak için `FAR = false`).
+
 ## v198 — 03.12.2026 (test bekliyor)
 - **Dört yeni mahalle dükkânı, içine girilebilir (D9b).** Nalbur, çamaşırhane/kuru temizleme, emlakçı ve döviz bürosu; 11 yeni mekân (hepsi yarımadada da var) + eski **Vefa Emlak** ve **Karaköy Hırdavatçısı** artık girilebiliyor.
 - **Nalbur:** tavana kadar çekmeceli vida dolabı, askıda hortum-kürek-zincir, boya kovası piramidi + renk kartelası (40 ton beyaz), tezgâhta terazi. E: vida, ampul, silikon al ya da ustaya **el hareketiyle parça tarif et** ("Dübel." — "Hayır, öbür türlüsü." — "Kelebek dübel.").
