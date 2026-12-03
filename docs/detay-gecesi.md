@@ -60,7 +60,7 @@ Her satır: dış görünüş · iç düzen · insanlar · zabıta/oyuncu etkile
 **D6 Kuaför / Berber:** (İ4 bekliyor — berber görseli gelince).
 **D7 Kırtasiye + fotokopi:** okul yakınında; fotokopi makinesi kuyruğu, "Islak imza" esprisi, dosya-poşet duvarı.
 **D8 Döviz bürosu / kuyumcu (Kapalıçarşı):** camekân ışıkları, kur panosu (yeşil-kırmızı LED), kapıda güvenlik.
-**D9 Hamam:** göbek taşı, kurna, natır, peştemal; turist + mahalleli; sabah erkek, öğleden sonra kadın saati (iç sahne kapalı alanla sınırlı, mahremiyet gözetilir).
+**D9 Hamam (✔ v225 `hamam_ici3d.gd`):** göbek taşı, kurna, natır, peştemal; turist + mahalleli; sabah erkek, öğleden sonra kadın saati (iç sahne kapalı alanla sınırlı, mahremiyet gözetilir).
 **D10 Oto sanayi / lastikçi:** hidrolik kriko, lastik yığını, çırak; kaldırım işgali + yağ akıtma denetimi.
 **D11 Halı saha:** gece projektör ışığı, "abi bir kişi eksik" → oyuncu davet edilir (mini maç), maç sonu kavga/ses şikâyeti.
 **D12 Düğün salonu (mevcut "Gül Düğün Salonu"):** gece halay müziği, araba konvoyu korna olayı, takı töreni.
@@ -127,6 +127,7 @@ Uygulama (K7): `world3d/metro_giris3d.gd` (var) bu ölçülere göre saçak + to
 8. Simge yapılar (K2): Sultanahmet, Ayasofya, Süleymaniye, Yeni Cami, Galata Kulesi, Sirkeci Garı — 45° kuşbakışı + sokak seviyesi.
 9. İnsan tipleri: tam boy, önden ve yandan, düz arka plan (karakter fabrikası tarifine çevrilir): hamal, kurye, öğretmen, güvenlik görevlisi,
    banka memuru, kedi besleyen teyze, servis hostesi, bozacı.
+10. Hamam (v225 kodlandı, görsel gelirse iyileşir): camekân içi (şadırvan, seki) + sıcaklık kubbesi içten (fil gözleri) + peştemalli tellak/müşteri tam boy (karakter fabrikası "peştemal" aksesuarı).
 
 ## 6. Çok amaçlı bina ve reklam (kullanıcı 03.12 gece eklemesi; ayrıntı YAPILACAKLAR "D-KAT", "D-REKLAM")
 - Gerçek İstanbul'da bir bina = birden çok işlev: zemin dükkân/banka, üst katlar klinik, avukat, dershane, ofis, en üstte konut. Kat panosu girişte, her pencerede farklı perde/film/ışık; dikey kat tabelaları ("Dr. Ayşe Yılmaz Diş Kliniği — 2. Kat").

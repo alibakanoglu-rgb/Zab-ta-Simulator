@@ -129,6 +129,14 @@
 			"saat": [9.5, 19.5],
 			"kapali_gun": [6]
 		},
+		"hamam": {
+			"ad": "Hamam (v225 D9; camekân, şadırvan, göbek taşı, kurna, kese-köpük; 07-15 erkekler, 15-22 kadınlar saati)",
+			"anahtar": ["Hamamı", "Hamam"],
+			"haric": [],
+			"kategori": ["eglence"],
+			"saat": [7.0, 15.0],
+			"kapali_gun": []
+		},
 		"dugun": {
 			"ad": "Düğün salonu (v206 D11; halay, takı töreni, orkestra)",
 			"anahtar": ["Düğün Salonu"],

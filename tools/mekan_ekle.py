@@ -144,6 +144,15 @@ KUYUMCU = [
 	("Samatya Kuyumcusu", "Samatya-Yedikule", "Mahallenin bütün nişan yüzükleri buradan; usta herkesin parmak ölçüsünü ezbere bilir."),
 ]
 
+# v225 D9: hamam (world3d/ic_sablon/hamam_ici3d.gd) — kurgu adlar
+HAMAM = [
+	("Vefa Çifte Hamamı", "Süleymaniye-Vefa", "Üç yüz yıllık kubbe, yeni kazan. Sabah erkekler, öğleden sonra kadınlar; kese her saat."),
+	("Kubbeli Hamam", "Sultanahmet", "Turist ile mahalleli aynı göbek taşında: biri fotoğraf çeker, öteki horlar."),
+	("Balat Mahalle Hamamı", "Fener-Balat", "Natır abla bütün mahallenin gelin hamamını yaptı; kurnalar hâlâ türkü söyler."),
+	("Yeldeğirmeni Eski Hamam", "Yeldeğirmeni", "Kadıköy yakasının son mahalle hamamı; tellak hem keseci hem filozof."),
+	("Kasımpaşa Kurna Hamamı", "Kasımpaşa-Tepebaşı", "Peştemaller ipte, nalınlar rafta, çay semaverde. Fiyat listesi tek dilde (şimdilik)."),
+]
+
 def yukle(bolge_dir):
 	vp = KOK / bolge_dir / "venues.json"
 	T = np.array(Image.open(KOK / bolge_dir / "tiles.png").convert("RGB"))[:, :, 0].astype(np.int32)
@@ -201,7 +210,7 @@ def main():
 	yp, yv, yt = yukle("data/yarimada")
 	nid = max(v["id"] for v in iv) + 1
 	ek_i = ek_y = 0
-	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in ESNAF2] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in KUYUMCU]
+	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in ESNAF2] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in KUYUMCU] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in HAMAM]
 	for ad, semt, acik, kat, onem in liste:
 		if any(v["n"] == ad for v in iv):
 			continue

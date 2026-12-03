@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v225 — 03.12.2026 (test bekliyor)
+- **Hamam (D9).** Haritaya beş mahalle hamamı eklendi: Vefa Çifte Hamamı, Kubbeli Hamam (Sultanahmet), Balat Mahalle Hamamı, Yeldeğirmeni Eski Hamam, Kasımpaşa Kurna Hamamı (yarımadada ilk üçü). Kapıda E ile içeri girilir.
+- **Camekân (soyunmalık):** ortada pirinç lüleli mermer şadırvan, solda minderli seki ve ipte kırmızı/mavi/mor çizgili peştemaller (sekide çay içen, gazete okuyan, uyuklayan amcalar ve turistler), sağda numaralı ahşap soyunma kabinleri, kapı yanında nalın rafı, kasada semaver ve **iki fiyat panosu** (Türkçe ₺, İngilizce "PRICE LIST" €).
+- **Sıcaklık:** kemerli kapıdan geçince sekizgen mermer **göbek taşı**, duvar diplerinde pirinç musluklu kurnalar ve taslar, tavanda yıldız yıldız **fil gözü** ışıkları, yavaşça yükselen **buhar**; başında tellak.
+- **Etkileşim:** kasada hamam (350 ₺, enerji +10) / **kese-köpük** (650 ₺, 1 saat, enerji +35) / çay / sohbet / zabıta **denetimi** (iki fiyat listesi yakalanırsa Amir +1). Bilet aldıysan göbek taşına uzan (günde bir, enerji +15); kurnada tasla su dök.
+- **Saatler:** 07-15 erkekler; 15-22 **kadınlar saati** — kapıda natır abla nazikçe geri çevirir (mahremiyet: içeride yalnız erkekler saati oynanır). Sokakta kapı üstünde küçük kubbe + alemli "HAMAM" levhası ve saat tabelası.
+- **Test:** sabah 10.00'da yarımadada Vefa Çifte Hamamı'na (Süleymaniye-Vefa, harita M) git, içeri gir; kasada E → kese-köpük, sonra sıcaklıkta göbek taşına ve kurnaya E. 16.00'da kapıya tekrar git (kadınlar saati).
+- **Riskler:** orta-düşük. Buhar kartları (36 yarı saydam parçacık) zayıf ekran kartında hafif yük; içerideki oda 12×13 m, dar parselde komşu binaya taşmış görünebilir (iç mekânlar ayrı sahne). Dış levha tente kenarına değebilir.
+- **Kapatma:** `world3d/ic_sablon/hamam_ici3d.gd` → `ENABLED = false` ya da `ic_temel3d.gd` TURLER'den `"hamam"` satırını sil.
+
 ## v224 — 03.12.2026 (test bekliyor)
 - **Kuyumcu (D11).** Haritaya dört kuyumcu eklendi: Nuruosmaniye (Kapalıçarşı yanı), Mahmutpaşa, Aksaray, Samatya. Kapıda E ile içeri girilir: önde krom çerçeveli camekânlı tezgâh (kadife zemin üstünde ışıl ışıl bilezik, künye, yüzük sıraları, arada gümüş), sol duvarda üç raflı boy vitrini, arkada kadife tepsi panosu + ayna + "HAYIRLI OLSUN", köşede çevirmeli çelik kasa, tezgâhta yeşil ekranlı hassas terazi.
 - **Canlı altın fiyat panosu:** gram, çeyrek, yarım, tam, cumhuriyet, 22 ayar bilezik; birkaç saniyede bir kıpırdar (yeşil ↑ / kırmızı ↓).
