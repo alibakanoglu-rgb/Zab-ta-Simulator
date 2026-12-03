@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v221 — 03.12.2026 (test bekliyor)
+- **Apartmanların üst katlarında ofisler (D-KAT2 a/b).** Mekân kaydı olmayan sıradan apartman ve taş binaların bir kısmında 1-3. katlar artık ofis: pencere üstünde ışıklı kutu tabela ("DT. ZEYNEP KAYA DİŞ KLİNİĞİ • 2. KAT", "BAŞARI ETÜT MERKEZİ • 1. KAT", "SMMM ... MALİ MÜŞAVİRLİK"). Cephede balkon/cumba varsa tabela yandaki düz duvara, yer yoksa balkon korkuluğunun önüne asılı.
+- **Cam folyosu:** ofis katının orta pencerelerinde türün renginde alt bant ve kısa yazı (LGS-YKS, İMPLANT, KASKO, VİZE, VESİKALIK, TOPTAN...).
+- **Dikey tabela:** diş kliniği, etüt merkezi, dil okulu ve kuaförde cephenin sağ ucunda cepheye dik "D/İ/Ş", "E/T/Ü/T" tabelası.
+- **Kat panosu:** ofisli apartmanın girişinde, zil panelinin sağında küçük pirinç çerçeveli pano ("2  AVUKAT / 1  DİŞ KLİNİĞİ").
+- **Semt kimliği:** Aksaray-Laleli'de toptan tekstil + tercüme + seyahat acentesi, Eminönü/Sirkeci'de toptancı ve acente, Beyazıt'ta etüt merkezi + yayınevi + matbaa, Çapa'da diş + fizik tedavi + diyetisyen, Karaköy'de mimarlık + fotoğraf stüdyosu. Yoğunluk semtin tabela çarpanıyla (Aksaray yoğun, Süleymaniye sakin).
+- **Test:** yarımadada Aksaray, Beyazıt ve Çapa'da bir caddede 1-3. kat hizasına bak (gündüz ve gece; tabela yazıları gece de okunur). Bir apartman girişinde kat panosunu bul.
+- **Riskler:** düşük-orta. Klima/çiçeklik ile tabela kutusu yer yer iç içe görünebilir; köşe pahlı binada tabela kısa kalabilir; çok uzun isimlerde yazı küçülür. Yalnız görsel (çarpışma yok).
+- **Kapatma:** `world3d/kat_tabela3d.gd` → `ENABLED = false` (yoğunluk: `BASE_P`).
+
 ## v220 — 03.12.2026 (test bekliyor)
 - **Vergi Dairesi ve POSTAŞ şubesi içi (D13).** "Vergi Dairesi (Cağaloğlu)" ve "PTT Sirkeci" kapısında E ile içeri girilir: 12 x 9 m gişe salonu, arkada camlı 3 gişe (numara levhalı), tavandan kırmızı LED sıra ekranı, sağ önde sıra numaratörü, ortada iki sıra metal bekleme koltuğu (saate göre 3-9 kişi oturur, öğle arası ve Pazartesi sabahı dolu), su sebili.
 - **Sıra sistemi:** numaratörden numara al, ekran 7-13 sn'de bir ilerler; numaran gelince "Ding! A047 → 2" — 45 sn içinde o gişeye gitmezsen numaran yanar. Öğle arası bir gişe kapalı.

@@ -14,6 +14,7 @@ const RF = preload("res://world3d/region_facade3d.gd")   # v51 H11b bölgesel ce
 const CS = preload("res://world3d/carsi3d.gd")         # v103 çarşı tente dizisi + dükkân önü (CS.ENABLED)
 const MO = preload("res://world3d/moda3d.gd")          # v100 Moda kafe tentesi + masalar (MO.ENABLED)
 const ET = preload("res://world3d/esnaf_tabela3d.gd")    # v53 H10c esnaf tabelaları (ET.ENABLED)
+const KT = preload("res://world3d/kat_tabela3d.gd")      # v221 D-KAT2 üst kat ofis tabelaları (KT.ENABLED)
 const SW = preload("res://world3d/salinim3d.gd")         # v195 çamaşır salınımı (SW.ENABLED)
 const NRM4: Array = [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]   # buildings3d.NRM ile aynı
 const TENTE_SALINIM: bool = true                         # v218: dükkân tentesi + çarşı tekstili rüzgârda (false → durağan)
@@ -198,6 +199,7 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 		b._fq(sd, s, eo + 4.64, eo + 4.9, 0.04, 2.12, 2.28, Color(0.1, 0.25, 0.6))
 		b._fq(sd, s, eo + 4.65, eo + 4.83, 0.03, 1.2, 1.5, Color(0.75, 0.75, 0.73))
 	ET.side(b, sd, s, k, gh, fh, n, entrance, cu0, cu1)    # v53: dükkân tabelası, bayrak tabela, afiş, kiralık levhası
+	KT.side(b, sd, s, k, gh, fh, n, entrance, cu0, cu1)    # v221: üst kat ofis tabelası, cam folyosu, kat panosu
 	RF.side(b, sd, s, k, gh, fh, n, cu0, cu1, dd)          # v51: Bodrum pancur + begonvil
 	# sokağın karşısına: elektrik kablosu / çamaşır ipi (yalnız doğu ve güney cepheden, çift çizilmesin)
 	if s == 1 or s == 3:
