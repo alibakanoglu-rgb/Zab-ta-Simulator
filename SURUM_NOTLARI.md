@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v247 — 03.12.2026 (test bekliyor)
+- **Paramatik önünde kuyruk (D1b).** Banka kapısının yanındaki sokak ATM'sinin önünde, kaldırım boyunca dizilen kuyruk: baştaki makineye eğilmiş tuşlara basıyor, arkadakiler telefonla bekliyor. Sayı saate ve takvime göre: gece boş, gündüz 1-2 kişi, öğle arası ve Cuma akşamüstü kalabalık, ayın 1-3'ü (maaş günleri) uzun, **ayın 17'si emekli maaş günü** 4-6 teyze-amca.
+- **ATM kuyruğunda tartışma (detay defteri olayı):** bazen öndeki "bütün apartmanın faturasını" ödüyor, ikinci sıradaki bağırıyor; replikler havada yazıyor. E: araya girip sırayı düzenle (Vicdan +1) ya da ikisine de uyarı (Amir +1).
+- **"Paramatik kartımı yuttu!":** baştaki makineye vuruyor. E: teselli et ya da bankayı çağır — mesai saatindeyse güvenlik çıkıp kartı kurtarır (Vicdan +1), değilse "beş iş günü" esprisi.
+- Her kuyrukta E ile "kuyruğu dinle": 50'lik veren makine, komisyon için üç sokak yürüyenler; maaş gününde "Yattı mı?" sohbeti.
+- **Test:** gündüz bir bankanın (Esnaf Bankası, Halkın Bankası…) kapısına git, sağındaki Paramatik'in önüne bak; ayın 17'sinde ya da 1-3'ünde tekrar gel.
+- **Riskler:** düşük. Kuyruk cepheye paralel dizildiği için köşe binalarda son kişiler köşeyi dönmeden duvara yakın durabilir.
+- **Kapatma:** `world3d/atm_kuyruk3d.gd` → `ENABLED = false`.
+
 ## v246 — 03.12.2026 (test bekliyor)
 - **Dökülen yapraklar (D-ÇEŞİT + grafik turu).** Cadde ağaçlarının dibinde ve kaldırım boyunca yassı yaprak kümeleri: ağaç çukurunda yoğun, cadde boyunca seyrelen, rüzgâr altına doğru kaymış. Sarı, turuncu, kızıl, kahve tonlar karışık.
 - **Mevsimle değişir:** Eylül'de birkaç sarı yaprak, Ekim-Kasım'da halı gibi, Aralık'ta (oyunun başladığı ay) hâlâ bol ama kahveleşmiş, Ocak-Şubat'ta çürümüş koyu kalıntı, bahar-yaz boyunca yok. Gün gün bir sonraki aya kayıyor (ağaç taçlarının rengiyle aynı takvim).
