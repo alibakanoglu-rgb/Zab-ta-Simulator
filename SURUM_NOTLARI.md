@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v191 — 03.12.2026 (test bekliyor)
+- **Sokağın yeni insanları (D6).** Karakter fabrikasıyla 10 yeni model üretildi ve saatine göre sokağa çıkıyor (oyuncunun 75 m çevresinde en fazla 7 kişi):
+  - **Yürüyenler:** turuncu yelekli, süpürgeli **çöpçü** (06-11), ekmek poşetli **kapıcı** (07-10), sırtında semer ve kolilerle **hamal** (08-18), sırtında kırmızı kutuyla aceleci **kurye** (11-23), sırtında bakır güğümle **bozacı** (20-01, başının üstünde "Boozaaa!" baloncuğu), sarı bayraklı **rehber** ve peşinde 5 kişilik **turist grubu** (09-17).
+  - **Duranlar:** tepsili **midyeci** (18-02), közü parlayan, bacası tüten arabasıyla **kestaneci** (10-22), yerde oturan **ayakkabı boyacısı** (09-18, önünde sandık), bağlamalı **sokak müzisyeni** (12-22, önünde açık kılıf).
+- **E ile:** her birine özel menü: boza/midye/kestane satın al (para ↔ enerji), ayakkabı boyat, müzisyene bahşiş (Vicdan +1), turistlere yol tarif et (Vicdan +1), sohbet; midyeci/kestaneci/müzisyen/rehber için **denetim** (soğuk zincir, seyyar ruhsatı, amfi izni, rehber kokartı) → çoğu belgeli, bazıları tutanak (Amir +1, Esnaf −1).
+- **Test:** sabah 8'de ara sokaklarda çöpçü/kapıcı, öğlen hamal/kurye/rehber, akşam midyeci/kestaneci, gece bozacı ara. Bir kişiye yaklaşınca "E: konuş" çıkmalı.
+- **Riskler:** yürüyenler yol karolarında yolun ortasından yürüyebilir (kaldırıma oturtma henüz yok); kestane arabası yola göre döndürülmüyor (eksen hizalı). Yeni .glb'ler ilk açılışta Godot içe aktarana kadar çalışma anında GLTF ile yüklenir (bir kez kısa takılma).
+- **Kapatma:** `world3d/sokak_tipleri3d.gd` → `ENABLED = false`.
+
 ## v190 — 03.12.2026 (test bekliyor)
 - **Kaldırım detayı (D8).** Yollarda yaklaşık her 36 m'de bir **rögar kapağı** (ızgara desenli döküm); bazıları **açık**: kapak yana kaymış, kara kuyu, çevresinde üç turuncu duba ve kırmızı-beyaz şerit. E → Alo 153'e ihbar (Vicdan +1, günde bir).
 - **Yangın musluğu:** kaldırımlarda kırmızı musluk, pirinç yan ağızlarıyla (çarpışması var).

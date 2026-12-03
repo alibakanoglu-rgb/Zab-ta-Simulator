@@ -25,7 +25,7 @@ _(boş)_
 **D2b. Okul dışı (v179 sonrası):** okul çıkışında (15.30-16.30) kapı önünde servis minibüsü kuyruğu + seyyar satıcı modelleri (çiğköfteci, pamuk şekerci) sokakta görünsün; teneffüste bahçe (şimdilik okul içi tek oda). Servis şoförü + hostes D5 modelleriyle.
 **K7a2. Metro girişi dış yapısı (v187 sonrası):** bilet holü bitti (`metro_ici3d.gd`); sokak girişi `world3d/metro_giris3d.gd` referans ölçülerine göre yenilenecek: 6 × 3.5 × 3 m metal çerçeveli cam saçak (hafif eğimli çatı, alında beyaz-lacivert istasyon adı), içinde iki yürüyen merdiven + sabit merdiven, kaldırımdan 2 basamak granit platform, ~1 m granit yan duvarlar, önde 4-5 m direkte yuvarlak "M" totemi (kırmızı M, mavi halka). Peron + tren içi K7b (görsel bekliyor).
 **D5. İnsan tipleri paketi 1 (hizmet):** banka memuru, güvenlik, öğretmen, kantinci, servis şoförü + hostes, eczacı, antrenör, muhtar, emlakçı → `data/karakterler.json` tarifleri + replikler; ilgili iç mekânlara yerleşir.
-**D6. İnsan tipleri paketi 2 (sokak):** hamal, kurye motorcu, çöpçü, kapıcı, midyeci, kestaneci, bozacı (gece sesiyle), ayakkabı boyacısı, sokak müzisyeni, rehber + turist grubu → yaya havuzuna saat/semt ağırlığıyla.
+**D6b. Sokak tipleri devamı (v191 sonrası):** kurye **motorla** (kaldırıma çıkan motor = zabıta olayı; scooter3d/trafik ile), bozacının gerçek sesi (sfx "boza" kaydı yok: kullanıcıdan ya da sentez), semt ağırlığı (hamal yalnız Eminönü/Mahmutpaşa/Sirkeci, rehber yalnız Sultanahmet/Galata çevresi, midyeci kıyıya yakın), çöpçünün süpürürken toz parçacığı, kapıcının apartman kapısına ekmek bırakması.
 **D7b. Kediler devamı (v189 sonrası):** gece kedi kavgası sesi/olayı, kedinin konteynerden poşet çekmesi (cop_denetimi ile bağ), kayıp kedi "Pamuk" ilanı (v185 afişi) ile küçük arama olayı, mama kabı boşsa oyuncu doldurabilsin (marketten mama).
 **D8b. Kaldırım detayı devamı (v190 sonrası):** çamaşırların rüzgârda sallanması (facade_life3d şimdi durağan; vertex shader ile salınım), posta kutusu, apartman kapısının açılıp kapanması + kapıcının ekmek dağıtması (D6 kapıcı modeliyle), değnekçinin araba park ettirme animasyonu (yanına park aracı yanaşsın).
 **D9. Muhtarlık + tek oda dükkân şablonları:** muhtarlık (dedikodu/ihbar), kırtasiye-fotokopi, terzi, ayakkabı tamircisi, çilingir (D0 tabanıyla).
@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v191: D6 sokak insan tipleri (10 yeni fabrika modeli + aksesuar: semer, süpürge, reflektör, midye tepsisi, güğüm, boya sandığı, saz, bayrak, kurye kutusu; `world3d/sokak_tipleri3d.gd` saat çizelgesi, kestane arabası, turist grubu, E menüleri/denetim).
 - v190: D8 kaldırım detayı (`world3d/kaldirim3d.gd`: rögar + açık rögar/duba/ihbar, yangın musluğu, kiralık/satılık pankartı + kapı ilanı araması, değnekçi menüsü).
 - v189: D7 kediler (`world3d/kedi_hayat3d.gd`: yuva çevresinde gezen kediler, sevilince peşe takılma, kedi teyzesi Saadet Hanım rutini + menü, street_furniture3d kaput kedisi).
 - v188: D-GRAFİK (a) ıslak yol yansıması (`world3d/islak3d.gd` + city.gdshader `islak_parlak`: birikinti aynası, damla halkaları, Yüksek'te SSR, cam plaza parlaması).

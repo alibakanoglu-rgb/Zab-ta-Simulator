@@ -560,6 +560,8 @@ func _interact() -> void:
 	var pos = player.position
 	if street.interact(pos):
 		return
+	if w3d != null and w3d.sokak_tipleri != null and w3d.sokak_tipleri.key_e():
+		return                                 # v191 D6: çöpçü, hamal, midyeci, bozacı, müzisyen...
 	if w3d != null and w3d.kaldirim != null and w3d.kaldirim.key_e():
 		return                                 # v190 D8: açık rögar / kiralık ilanı / değnekçi
 	if w3d != null and w3d.kedi_hayat != null and w3d.kedi_hayat.key_e():
@@ -1346,6 +1348,10 @@ func _update_hud() -> void:
 		var rkp: Dictionary = w3d.reklam.hud_prompt()
 		if not rkp.is_empty():
 			st.merge(rkp, true)                # v185: kaçak afiş / pano
+	if String(st.get("prompt", "")) == "" and w3d != null and w3d.sokak_tipleri != null:
+		var stp: Dictionary = w3d.sokak_tipleri.hud_prompt()
+		if not stp.is_empty():
+			st.merge(stp, true)                # v191: sokak insan tipleri
 	if String(st.get("prompt", "")) == "" and w3d != null and w3d.kaldirim != null:
 		var kdp: Dictionary = w3d.kaldirim.hud_prompt()
 		if not kdp.is_empty():
