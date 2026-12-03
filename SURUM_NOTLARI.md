@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v226 — 03.12.2026 (test bekliyor)
+- **Güneş lens parlaması (D-GRAFİK h).** Güneş ekrandayken etrafında sıcak bir hale, yatay ince bir ışık çizgisi ve güneşten ekran ortasına uzanan hatta beş renkli "mercek yansıması" (halka ve diskler) belirir — GTA'daki kameraya vuran güneş hissi.
+- **Örtülme:** bina, ağaç, köprü, uzak şehir silueti ya da iç mekân duvarı güneşi kapatınca parlama söner; güneş bir kornişin arkasından çıkarken yumuşakça doğar (derinlik dokusundan okunur, fizik gerekmez).
+- Gün batımında güneşin rengini alır (turuncu), gece / alacakaranlık sonu / yağmurda (güneş zayıfken) görünmez; ekran kenarına yaklaşınca söner.
+- Kalite: Düşük kapalı, Orta yumuşak, Yüksek tam (Esc → G).
+- **Test:** sabah 08.00-09.00 ya da akşamüstü 17.00 civarı açık havada kamerayı güneşe çevir (fareyle), sonra bir binanın arkasına geç; parlama binanın kenarında kaybolup tekrar belirmeli.
+- **Riskler:** düşük-orta. Ekran kartı derinlik dokusunu farklı tutarsa (ters Z dışında) parlama hiç görünmeyebilir ya da hep görünür; ekranın baş aşağı bir yere çıkması (y ekseni) olası tek görsel hata — o zaman kapat ve haber ver.
+- **Kapatma:** `world3d/lens_parlama3d.gd` → `ENABLED = false` (ya da `world3d.gd`'deki `lens` üç satırını sil).
+
 ## v225 — 03.12.2026 (test bekliyor)
 - **Hamam (D9).** Haritaya beş mahalle hamamı eklendi: Vefa Çifte Hamamı, Kubbeli Hamam (Sultanahmet), Balat Mahalle Hamamı, Yeldeğirmeni Eski Hamam, Kasımpaşa Kurna Hamamı (yarımadada ilk üçü). Kapıda E ile içeri girilir.
 - **Camekân (soyunmalık):** ortada pirinç lüleli mermer şadırvan, solda minderli seki ve ipte kırmızı/mavi/mor çizgili peştemaller (sekide çay içen, gazete okuyan, uyuklayan amcalar ve turistler), sağda numaralı ahşap soyunma kabinleri, kapı yanında nalın rafı, kasada semaver ve **iki fiyat panosu** (Türkçe ₺, İngilizce "PRICE LIST" €).
