@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v185 — 03.12.2026 (test bekliyor)
+- **Cadde reklam panoları (D-REKLAM b).** Geniş caddelerin kaldırım kenarında, yaklaşık her 100 m'de bir reklam panosu: çoğu insan boyu **CLP** (1,2 × 1,8 m), bazıları iki ayak üstünde dev **megalight** (3,2 × 2,4 m). İki yüzlü, arkadan ışıklı (gece parlıyor), parodi markalar (Turkcel, Trendoş, Doyurgan, Cıvıl Market...) ve sloganlar; reklamlar haftada bir değişir. Panolar yola paralel, kavşakta/köşede, sokak lambasının dibinde ve mekân kapısının önünde durmaz; çarpışmaları var.
+- **Pano denetimi:** panonun önünde E → ruhsat etiketi ve ölçü kontrolü. Çoğunun köşesinde sarı ruhsat etiketi var; yaklaşık dörtte biri ruhsatsız → tutanak + söküm süresi (Amir +1).
+- **Kaçak afiş ve ilanlar (D-REKLAM f).** Bina duvarlarında yer yer 3-6 kâğıtlık ilan kümeleri (kayıp kedi "Pamuk", evden eve nakliyat, özel ders, arabesk gecesi, 2019 tarihli su kesintisi duyurusu, "tepsi taşıma yeteneği şart" iş ilanı...). E → **sök** (Vicdan +1) ya da **tutanak** (numarayı ara, ceza; Amir +1, Esnaf −1). Söktüğün duvar 3 gün temiz kalır, sonra yeni ilanlar gelir.
+- **Test:** Aksaray ya da Vatan Caddesi gibi geniş bir caddede yürü; kaldırım kenarındaki panoya yaklaş, E ile denetle. Ara sokaklarda duvar dibinde renkli kâğıtları ara, E ile sök. Gece panoların ışıklı olduğunu gör.
+- **Riskler:** pano, aynı karodaki otobüs durağı/büfe ile nadiren üst üste gelebilir; afiş kümesi cephe girintili binalarda duvardan birkaç cm önde kalabilir. Yalnız oyuncunun ~240 m çevresi kurulur (70 m yürüyünce yenilenir).
+- **Kapatma:** `world3d/reklam3d.gd` → `ENABLED = false`.
+
 ## v184 — 03.12.2026 (test bekliyor)
 - **Yeni gökyüzü (grafik turu, D-GRAFİK b).** Düz renk geçişli gök yerine **hareketli bulutlar**: rüzgârla yavaşça kayar, her gün farklı (bir gün açık, bir gün parçalı bulutlu), güneşe yakın bulut kenarları parlar, altın saatte bulutlar turuncu-pembe.
 - **Güneş:** küçük parlak disk + çevresinde hale; yağmurda kaybolur.

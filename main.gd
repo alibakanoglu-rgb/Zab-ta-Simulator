@@ -555,6 +555,8 @@ func _interact() -> void:
 		return                                 # v126 F3: tezgâhın önünde o esnafı denetle
 	if w3d != null and w3d.kopru_insan != null and w3d.kopru_insan.key_e():
 		return                                 # v143: köprüde oltacı (selam / istavrit / olta denetimi)
+	if w3d != null and w3d.reklam != null and w3d.reklam.key_e():
+		return                                 # v185: kaçak afiş / reklam panosu denetimi
 	var pos = player.position
 	if street.interact(pos):
 		return
@@ -1334,6 +1336,10 @@ func _update_hud() -> void:
 		var kip: Dictionary = w3d.kopru_insan.hud_prompt()
 		if not kip.is_empty():
 			st.merge(kip, true)                # v143: köprü oltacısı
+	if String(st.get("prompt", "")) == "" and w3d != null and w3d.reklam != null:
+		var rkp: Dictionary = w3d.reklam.hud_prompt()
+		if not rkp.is_empty():
+			st.merge(rkp, true)                # v185: kaçak afiş / pano
 	var ugp: Dictionary = ust_gecit.hud_prompt()
 	if not ugp.is_empty():
 		st.merge(ugp, true)                    # v87: üst geçitte yürürken
