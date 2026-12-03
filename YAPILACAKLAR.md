@@ -23,7 +23,7 @@ _(boş)_
 
 **D1b. Banka ince ayar (v178 sonrası, test geri bildirimiyle):** güvenlik görevlisi ve veznedar D5'te kendi modeline geçer; dış ATM cephe hizası (gömülme/boşluk) gözlemle ayarlanır; dışarıda ATM kuyruğu (gündüz 1-2 kişi) ve kapalı saatte inik kepenk görseli eklenebilir.
 **D2b. Okul dışı (v179 sonrası):** okul çıkışında (15.30-16.30) kapı önünde servis minibüsü kuyruğu + seyyar satıcı modelleri (çiğköfteci, pamuk şekerci) sokakta görünsün; teneffüste bahçe (şimdilik okul içi tek oda). Servis şoförü + hostes D5 modelleriyle.
-**K7a2. Metro girişi dış yapısı (v187 sonrası):** bilet holü bitti (`metro_ici3d.gd`); sokak girişi `world3d/metro_giris3d.gd` referans ölçülerine göre yenilenecek: 6 × 3.5 × 3 m metal çerçeveli cam saçak (hafif eğimli çatı, alında beyaz-lacivert istasyon adı), içinde iki yürüyen merdiven + sabit merdiven, kaldırımdan 2 basamak granit platform, ~1 m granit yan duvarlar, önde 4-5 m direkte yuvarlak "M" totemi (kırmızı M, mavi halka). Peron + tren içi K7b (görsel bekliyor).
+**K7a3. Metro girişi ince ayar (v194 sonrası):** platform/basamak çarpışması (oyuncu 30 cm yükselsin), yürüyen merdiven basamaklarının kayması (UV kaydırmalı shader), girişte gece 00.30-06.00 inik metal kepenk; F/T/Marmaray girişleri de aynı şablona (renk/sembol değişir). Peron + tren içi K7b (görsel bekliyor).
 **D5. İnsan tipleri paketi 1 (hizmet):** banka memuru, güvenlik, öğretmen, kantinci, servis şoförü + hostes, eczacı, antrenör, muhtar, emlakçı → `data/karakterler.json` tarifleri + replikler; ilgili iç mekânlara yerleşir.
 **D6b. Sokak tipleri devamı (v191 sonrası):** kurye **motorla** (kaldırıma çıkan motor = zabıta olayı; scooter3d/trafik ile), bozacının gerçek sesi (sfx "boza" kaydı yok: kullanıcıdan ya da sentez), semt ağırlığı (hamal yalnız Eminönü/Mahmutpaşa/Sirkeci, rehber yalnız Sultanahmet/Galata çevresi, midyeci kıyıya yakın), çöpçünün süpürürken toz parçacığı, kapıcının apartman kapısına ekmek bırakması.
 **D7b. Kediler devamı (v189 sonrası):** gece kedi kavgası sesi/olayı, kedinin konteynerden poşet çekmesi (cop_denetimi ile bağ), kayıp kedi "Pamuk" ilanı (v185 afişi) ile küçük arama olayı, mama kabı boşsa oyuncu doldurabilsin (marketten mama).
@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v194: K7a2 metro sokak girişi (`world3d/metro_sacak3d.gd`: granit platform, cam saçak, iki yürüyen merdiven + sabit merdiven, eğimli cam çatı + LED, lacivert istasyon adı, M totemi).
 - v193: D9 muhtarlık + tek oda dükkânlar (`world3d/ic_sablon/dukkan_ici3d.gd`: muhtar/kırtasiye/terzi/kundura/çilingir; 15 yeni mekân `tools/mekan_ekle.py` MUHTAR/DUKKAN; muhtar ihbarı haritaya olay işaretler).
 - v192: D-GRAFİK pencere ışıkları saate göre (`world3d/pencere3d.gd` + city.gdshader `saat`: hane başına yakma/yatma/kalkma saati, TV titreşimi, LED/ampul/gece lambası).
 - v191: D6 sokak insan tipleri (10 yeni fabrika modeli + aksesuar: semer, süpürge, reflektör, midye tepsisi, güğüm, boya sandığı, saz, bayrak, kurye kutusu; `world3d/sokak_tipleri3d.gd` saat çizelgesi, kestane arabası, turist grubu, E menüleri/denetim).

@@ -8,6 +8,7 @@ extends Node3D
 
 const ENABLED: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
+const MS = preload("res://world3d/metro_sacak3d.gd")   # v194 K7a2: referans görsele göre cam saçaklı giriş
 const UG: Array = ["Metro", "M2", "F1", "Füniküler", "Tünel", "Marmaray", "Antray", "metro"]
 const TILE_PX: float = 48.0
 const ANONS: Array = [
@@ -152,6 +153,9 @@ func _entrance(st: SurfaceTool, id: int, ln: String) -> void:
 	var glass: Color = Color(0.45, 0.6, 0.66)
 	var badge: Array = _badge(ln)
 	var bc: Color = badge[1]
+	if MS.ENABLED and String(badge[0]) == "M":
+		MS.kur(self, st, c, bas, _ad(id))
+		return
 	# merdiven ağzı: 2.4 m geniş, 4 m uzun karanlık çukur; basamak çizgileri içeri doğru koyulaşır
 	_box(st, bas, c, Vector3(0, 0.02, -0.6), Vector3(2.4, 0.04, 4.0), dark)
 	for i in 9:
@@ -175,11 +179,7 @@ func _entrance(st: SurfaceTool, id: int, ln: String) -> void:
 	var sw: float = 2.2 if String(badge[0]).length() > 2 else 0.8
 	_box(st, bas, c, Vector3(1.9, 3.5, 1.6), Vector3(sw, 0.8, 0.16), bc)
 	# yazılar
-	var nm: String = String(Game.by_id[id]["n"])
-	for cut in [" metro", " Aktarma", " (", " ve ", " –", " Füniküler"]:
-		var i2: int = nm.find(String(cut))
-		if i2 > 0:
-			nm = nm.substr(0, i2)
+	var nm: String = _ad(id)
 	var fwd: Vector3 = bas * Vector3(0, 0, 1)
 	for side in [1.0, -1.0]:
 		var lb: Label3D = Label3D.new()
@@ -203,6 +203,16 @@ func _entrance(st: SurfaceTool, id: int, ln: String) -> void:
 	ln2.visibility_range_end = 120.0
 	ln2.transform = Transform3D(Basis.looking_at(-fwd, Vector3.UP), c + bas * Vector3(0, 2.44, 1.42))
 	_root.add_child(ln2)
+
+
+# İstasyon adı: mekân adından ek kelimeler atılır ("Vezneciler metro (M2)" → "Vezneciler").
+func _ad(id: int) -> String:
+	var nm: String = String(Game.by_id[id]["n"])
+	for cut in [" metro", " Aktarma", " (", " ve ", " –", " Füniküler"]:
+		var i2: int = nm.find(String(cut))
+		if i2 > 0:
+			nm = nm.substr(0, i2)
+	return nm
 
 
 # Yolculuk: tünel ekranı aç, kararıkken asıl yolculuğu (main._travel) çağır, sonra ekranı kapat.

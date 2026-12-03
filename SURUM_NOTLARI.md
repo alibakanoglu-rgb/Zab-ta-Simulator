@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v194 — 03.12.2026 (test bekliyor)
+- **Metro girişleri yenilendi (K7a2, kullanıcının Vezneciler referansına göre).** Metro durağı olan sokaklarda artık 6 m boyunda, 4 m genişliğinde **cam saçaklı giriş**: kaldırımdan iki basamakla çıkılan açık gri granit platform, iki yanda ~1 m granit duvar ve üstünde metal çerçeveli cam paneller, arkası camla kapalı, önü açık.
+- **İçeride iki yürüyen merdiven** (paslanmaz yan paneller içeri doğru alçalır, siyah kauçuk küpeşte, oluklu basamaklar) ve ortada sabit merdiven; derinlik hissi için basamaklar içeri doğru koyulaşıyor.
+- **Hafif eğimli cam çatı** (önde 3 m, arkada 2,75 m), altında iki **LED şerit**; ön alında beyaz zemin üstüne lacivert **istasyon adı** (VEZNECİLER, ŞİŞHANE...). Gece alın ve LED'ler aydınlık.
+- Sağ önde 4,6 m direk üstünde yuvarlak **"M" totemi** (beyaz zemin, mavi halka, kırmızı M), iki yüzlü ve gece aydınlık — uzaktan metroyu bulmak kolaylaştı.
+- Füniküler (F), Tünel (T) ve Marmaray girişleri eski görünümde.
+- **Test:** yarımadada Vezneciler metro girişine git (gündüz + gece); E ile bilet holüne inmek eskisi gibi çalışmalı.
+- **Riskler:** düşük (yalnız görsel). Platform 30 cm yüksek, çarpışması yok: oyuncu basamakları "içinden" yürür gibi görünebilir. Giriş karosu yokuştaysa platform bir ucunda zemine gömülebilir.
+- **Kapatma:** `world3d/metro_sacak3d.gd` → `ENABLED = false` (v63 merdiven ağzı görünümü).
+
 ## v193 — 03.12.2026 (test bekliyor)
 - **Muhtarlık + mahalle dükkânları (D9).** Yarımadaya (ve eski İstanbul haritasına) 7 **muhtarlık** ve 8 yeni dükkân eklendi; mevcut "Fotokopici ve kırtasiye", "Karagümrük Terzisi" de artık girilebilir. Kapıda cepheye dik levha (MUHTARLIK lacivert, KIRTASİYE kırmızı ışıklı, ÇİLİNGİR 7/24 sarı ışıklı...).
 - **Muhtarlık içi:** yeşil çuhalı masa, mühür ve ıstampa, bekleme sandalyelerinde teyzeler, köşede çay ocağı ve aza, sağ duvarda 1978 baskı mahalle haritası, ilan panosu (kayıp kedi Pamuk, satılık kanepe, su kesintisi...). E: **ikametgâh**, **dedikodu**, **"İhbar var mı?"** → yakındaki bir sokak olayını haritana işaretler (günde bir, Vicdan +1), çay ikramı (+5 enerji).
