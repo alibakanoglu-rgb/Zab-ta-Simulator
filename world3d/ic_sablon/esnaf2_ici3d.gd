@@ -11,6 +11,7 @@ extends RefCounted
 #  Oda: 7 x 6 m (yerel x simetrik, kapı z = 0). Sokakta kapının yanında cepheye dik levha (döviz/çamaşırhane ışıklı).
 # KAPATMA: ENABLED = false → bu dört türe girilmez (kapıları eskisi gibi davranır). Tek tür için ic_temel3d.gd TURLER satırını sil.
 
+const PS = preload("res://world3d/ic_sablon/personel3d.gd")   # v203 D5 çalışan modelleri
 const ENABLED: bool = true
 const EN_COK: int = 12
 # etkileşim noktaları (yerel x, z)
@@ -356,14 +357,14 @@ func insanlar(t) -> void:
 			if rng.randf() < 0.5:
 				t._isci("yaya_teyze_3", -0.5, 3.35, PI, "konus")
 		"emlak":
-			_oturt(t, "yaya_esnaf_2", 0.0, 4.85, 0.0)
+			_oturt(t, PS.ad("emlakci", "yaya_esnaf_2"), 0.0, 4.85, 0.0)
 			if rng.randf() < 0.7:
 				_oturt(t, "yaya_genc_3" if rng.randf() < 0.5 else "yaya_teyze_1", -0.55, 2.95, PI)
 			if rng.randf() < 0.35:
 				_oturt(t, "yaya_genc_1", 0.55, 2.95, PI)
 		_:
-			t._isci("yaya_esnaf_1", 0.0, 5.0, 0.0, "kasa")                                    # gişe memuru
-			t._isci("yaya_amca_3", 2.9, 0.9, -PI * 0.75, "dur")                               # güvenlik (kapı yanı)
+			t._isci(PS.ad("banka_memure", "yaya_esnaf_1"), 0.0, 5.0, 0.0, "kasa")            # gişe memuru
+			t._isci(PS.ad("guvenlik", "yaya_amca_3"), 2.9, 0.9, -PI * 0.75, "dur")                               # güvenlik (kapı yanı)
 			var kuyruk: int = 1 + rng.randi() % 3 if h >= 10.0 and h < 16.0 else rng.randi() % 2
 			for i2 in range(kuyruk):
 				var ad: String = "turist" if rng.randf() < 0.45 else ["yaya_amca_2", "yaya_teyze_3", "yaya_genc_2"][rng.randi() % 3]

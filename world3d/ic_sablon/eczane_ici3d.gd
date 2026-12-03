@@ -11,6 +11,7 @@ extends RefCounted
 #  * Sokakta: cepheye dik yeşil "E" levhası (gece yanar) ve kapının yanında küçük nöbet listesi panosu.
 # KAPATMA: ic_temel3d.gd TURLER'den "eczane" satırını sil (ya da IC_ENABLED = false).
 
+const PS = preload("res://world3d/ic_sablon/personel3d.gd")   # v203 D5 çalışan modelleri
 const TEZ_P: Vector2 = Vector2(0.0, 4.4)
 const TANS_P: Vector2 = Vector2(3.6, 2.0)
 const BASKUL_P: Vector2 = Vector2(-3.9, 1.6)
@@ -120,8 +121,8 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 
 func insanlar(t) -> void:
 	var rng: RandomNumberGenerator = t._rng
-	t._isci("yaya_asosyal_3" if rng.randf() < 0.5 else "yaya_teyze_2", 0.6, 6.0, 0.0, "kasa")     # eczacı
-	t._isci("yaya_genc_2", -2.0, 6.0, 0.0, "dur")                                                  # kalfa
+	t._isci(PS.ad("eczaci", "yaya_asosyal_3" if rng.randf() < 0.5 else "yaya_teyze_2"), 0.6, 6.0, 0.0, "kasa")     # eczacı
+	t._isci(PS.ad("eczaci_kalfa", "yaya_genc_2"), -2.0, 6.0, 0.0, "dur")                                                  # kalfa
 	var h: float = Game.hour()
 	var adet: int = 1 + rng.randi() % 3 if (h >= 8.5 and h < 19.0) else rng.randi() % 2
 	var havuz: Array = ["yaya_teyze_1", "yaya_amca_1", "yaya_teyze_3", "yaya_amca_2", "yaya_genc_1", "yaya_esnaf_1"]

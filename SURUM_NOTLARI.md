@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v203 — 03.12.2026 (test bekliyor)
+- **Hizmet insanları kendi kıyafetlerinde (D5).** Karakter fabrikasına 15 yeni tip: banka memuru (lacivert takım, kravat, yaka kartı) ve memure (etekli), güvenlik görevlisi (koyu üniforma, telsiz, kemer), öğretmen + kadın öğretmen (hırka, dosya), nöbetçi öğretmen (boynunda düdük), kantinci (beyaz önlük), eczacı + kalfa (beyaz önlük), antrenör (lacivert eşofman, yan şerit, düdük), spor salonu resepsiyonisti, muhtar (kasket, mühür, tespih), emlakçı (anahtarlık, telefon), servis şoförü + hostes abla (turuncu yelek).
+- Bankada veznedarlar memur/memure, kapıda güvenlik; metro bilet holünde ve döviz bürosunda güvenlik; okulda öğretmen, nöbetçi öğretmen, kantinci; spor salonunda antrenör + resepsiyonist; eczanede eczacı + kalfa; muhtarlıkta muhtar; emlakçıda emlakçı artık kendi modelinde (önceden genel yaya modelleri).
+- Yeni aksesuarlar: yaka kartı, kravat, dosya, düdük, anahtarlık, mühür, yelek şeridi, eşofman şeridi.
+- Servis şoförü ve hostes modelleri hazır; okul çıkışı servis kuyruğu (D2b) gelince sokağa çıkacaklar.
+- **Test:** bir bankaya, okula, eczaneye, spor salonuna ve muhtarlığa gir; çalışanların kıyafeti işine uyuyor mu? (İlk açılışta Godot yeni .glb'leri içe aktarır, birkaç saniye sürebilir.)
+- **Riskler:** düşük. Model dosyası bulunamazsa eski yaya modeli kullanılır.
+- **Kapatma:** `world3d/ic_sablon/personel3d.gd` → `ENABLED = false` (çalışanlar eski genel modellerine döner).
+
 ## v202 — 03.12.2026 (test bekliyor)
 - **Metro gece kapanıyor (K7a3).** Cam saçaklı metro girişlerinin ağzına gece **00.30-06.00** arası galvaniz kepenk iniyor: lameller, alt profil, yan kızaklar, asma kilit ve üstünde "SEFERLER 06.00'DA BAŞLAR · Gece: otobüs / taksi" kâğıdı.
 - Kapalıyken girişte E: "kepenk inik, merdivenin dibinden temizlik makinesinin uğultusu geliyor" — bilet holüne inilmez; sabah 06.00'da kepenk kalkar.

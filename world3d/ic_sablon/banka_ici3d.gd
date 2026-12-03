@@ -13,6 +13,7 @@ extends RefCounted
 #  * Sokakta: her banka kapısının yanında ATM (kurum renginde başlık, gece parlayan ekran), çarpışma kapsülü.
 # KAPATMA: ic_temel3d.gd IC_ENABLED = false (tüm yeni türler) ya da TURLER'den "banka" satırını sil.
 
+const PS = preload("res://world3d/ic_sablon/personel3d.gd")   # v203 D5 çalışan modelleri
 const KR = preload("res://world3d/karakter3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const VEZNE_X: Array = [-4.8, -2.4, 0.0, 2.4]
@@ -198,7 +199,7 @@ func _vezneler(t, st: SurfaceTool, gl: SurfaceTool, cam: SurfaceTool, rng: Rando
 		t._b(st, vx - 0.25, 2.15, 7.56, vx + 0.25, 2.45, 7.6, marka)
 		t._yazi(str(i + 1), Vector3(vx, 2.3, 7.55), PI, 64, Color(1, 1, 1))
 		if _acik.has(i):
-			t._isci(String(VEZNEDAR[i]), vx, 8.85, 0.0, "kasa")
+			t._isci(PS.ad("banka_memure" if i % 2 == 0 else "banka_memuru", String(VEZNEDAR[i])), vx, 8.85, 0.0, "kasa")
 		else:
 			t._yazi("VEZNE KAPALI" if not _ogle else "ÖĞLE ARASI", Vector3(vx, 1.55, 7.86), PI, 30, Color(0.8, 0.1, 0.1))
 	# sıra ekranı (tavandan sarkar)
@@ -330,7 +331,7 @@ func _yogun() -> float:
 
 func insanlar(t) -> void:
 	var rng: RandomNumberGenerator = t._rng
-	t._isci("yaya_esnaf_3", GUV_P.x, GUV_P.y, 0.0, "dur")                # güvenlik görevlisi (D5'te kendi modeli)
+	t._isci(PS.ad("guvenlik", "yaya_esnaf_3"), GUV_P.x, GUV_P.y, 0.0, "dur")      # güvenlik görevlisi (v203 D5 modeli)
 	var yog: float = _yogun()
 	var els: Array = ["telefon", "", "gazete", "uyu", "telefon", "", "cam"]
 	var sec: Array = []

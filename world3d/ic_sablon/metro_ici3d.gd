@@ -10,6 +10,7 @@ extends RefCounted
 #  * Saat: sabah 07-09.30 ve akşam 17-19.30 kalabalık.
 # KAPATMA: ic_temel3d.gd TURLER'den "metro" satırını sil (girişte E eskisi gibi doğrudan sefer menüsü açar).
 
+const PS = preload("res://world3d/ic_sablon/personel3d.gd")   # v203 D5 çalışan modelleri
 const MAKINE_P: Vector2 = Vector2(-5.0, 3.3)
 const TURNIKE_P: Vector2 = Vector2(0.0, 4.7)
 const GUV_P: Vector2 = Vector2(5.6, 4.6)
@@ -122,7 +123,7 @@ func insanlar(t) -> void:
 	_yolcu.clear()
 	var h: float = Game.hour()
 	var yogun: bool = (h >= 7.0 and h < 9.5) or (h >= 17.0 and h < 19.5)
-	t._isci("yaya_esnaf_3", GUV_P.x, GUV_P.y, -PI * 0.5, "dur")                     # güvenlik görevlisi (D5'te kendi modeli)
+	t._isci(PS.ad("guvenlik", "yaya_esnaf_3"), GUV_P.x, GUV_P.y, -PI * 0.5, "dur")      # güvenlik görevlisi (v203 D5 modeli)
 	var hav: Array = ["yaya_genc_1", "yaya_genc_2", "yaya_teyze_1", "yaya_amca_1", "yaya_asosyal_1", "yaya_asosyal_2", "yaya_turist_1", "yaya_turist_2", "ogrenci"]
 	var rng: RandomNumberGenerator = t._rng
 	if rng.randf() < 0.7:

@@ -12,6 +12,7 @@ extends RefCounted
 #  * İlkokul/ortaokulda küçük öğrenciler (yaya_afacan), lisede genç öğrenciler (ogrenci); çocuklar yalnız okul hayatı içinde.
 # KAPATMA: ic_temel3d.gd TURLER'den "okul" satırını sil (ya da IC_ENABLED = false: tüm yeni türler).
 
+const PS = preload("res://world3d/ic_sablon/personel3d.gd")   # v203 D5 çalışan modelleri
 const ZIL: Array = [[8.5, 9.1667], [9.3333, 10.0], [10.1667, 10.8333], [11.0, 11.6667], [11.8333, 12.5],
 	[13.3333, 14.0], [14.1667, 14.8333], [15.0, 15.6667]]     # ders saatleri (saat, ondalık)
 const OGLE: Array = [12.5, 13.3333]
@@ -213,10 +214,11 @@ func _sinif(t, st: SurfaceTool, gl: SurfaceTool) -> void:
 # ---------- insanlar ----------
 func insanlar(t) -> void:
 	var rng: RandomNumberGenerator = t._rng
-	t._isci("yaya_teyze_2" if rng.randf() < 0.5 else "yaya_amca_3", NOBET_P.x, NOBET_P.y, 0.0, "dur")   # nöbetçi öğretmen
-	t._isci("yaya_esnaf_2", -5.0, 10.3, 0.0, "kasa")                                                  # kantinci
+	t._isci(PS.ad("nobetci_ogretmen", "yaya_teyze_2" if rng.randf() < 0.5 else "yaya_amca_3"), NOBET_P.x, NOBET_P.y, 0.0, "dur")   # nöbetçi öğretmen
+	t._isci(PS.ad("kantinci", "yaya_esnaf_2"), -5.0, 10.3, 0.0, "kasa")                                                  # kantinci
 	_kantinci = t._npc[t._npc.size() - 1] if t._npc.size() > 0 else {}
-	var od: Dictionary = t._model("yaya_teyze_1" if rng.randf() < 0.5 else "yaya_esnaf_1")
+	var ok: bool = rng.randf() < 0.5
+	var od: Dictionary = t._model(PS.ad("ogretmen_kadin" if ok else "ogretmen", "yaya_teyze_1" if ok else "yaya_esnaf_1"))
 	if not od.is_empty():
 		var n: Node3D = od["n"]
 		n.transform = Transform3D(Basis(Vector3.UP, 0.0), Vector3(OGRETMEN_P.x, 0.0, OGRETMEN_P.y))

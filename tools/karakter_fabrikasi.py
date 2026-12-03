@@ -319,6 +319,42 @@ def karakter(t):
 		elif a == 'bayrak':
 			g.boru((0.222 * W, hy - 0.05, -0.06), (0.24 * W, hy + 0.75, -0.06), 0.012, 0.01, (0.75, 0.75, 0.78), 'hand_R', 6, True)
 			g.kutu((0.24 * W + 0.1, hy + 0.68, -0.06), (0.1, 0.07, 0.006), t.get('bayrak_renk', (0.95, 0.75, 0.1)), 'hand_R')
+		# v203 D5 hizmet tipleri
+		elif a == 'yaka_karti':
+			# boyun ipi + göğüste beyaz kart (banka, okul, eczane personeli)
+			kz = -0.125 * W - 0.008
+			g.kutu((0.0, 1.43 * sy, kz + 0.01), (0.07 * W, 0.006, 0.006), t.get('ip_renk', (0.15, 0.3, 0.7)), 'chest')
+			g.kutu((0.0, 1.26 * sy, kz), (0.035, 0.05, 0.004), (0.96, 0.96, 0.95), 'chest')
+			g.kutu((0.0, 1.29 * sy, kz - 0.002), (0.035, 0.01, 0.003), t.get('ip_renk', (0.15, 0.3, 0.7)), 'chest')
+		elif a == 'kravat':
+			kz = -0.124 * W - 0.006
+			g.kutu((0.0, 1.32 * sy, kz), (0.022, 0.14 * sy, 0.006), t.get('kravat_renk', (0.55, 0.1, 0.12)), 'chest')
+			g.kutu((0.0, 1.45 * sy, kz + 0.004), (0.026, 0.02, 0.008), t.get('kravat_renk', (0.55, 0.1, 0.12)), 'chest')
+		elif a == 'dosya':
+			g.kutu((-0.25 * W, hy - 0.02, -0.04), (0.012, 0.15, 0.11), t.get('dosya_renk', (0.2, 0.45, 0.75)), 'hand_L')
+		elif a == 'duduk':
+			kz = -0.125 * W - 0.008
+			for k in range(4):
+				g.kutu((0.0, (1.44 - 0.04 * k) * sy, kz + 0.006), (0.05 * W * (1.0 - 0.2 * k), 0.004, 0.004), (0.85, 0.15, 0.12), 'chest')
+			g.boru((0.0, 1.27 * sy, kz - 0.01), (0.0, 1.27 * sy, kz - 0.05), 0.012, 0.016, (0.8, 0.8, 0.82), 'chest', 6, True)
+		elif a == 'anahtarlik':
+			g.elipsoit((0.235 * W, hy - 0.06, -0.03), (0.02, 0.02, 0.006), (0.8, 0.7, 0.3), 'hand_R', 2, 6)
+			for k in range(3):
+				g.kutu((0.235 * W + 0.01 * (k - 1), hy - 0.1, -0.03), (0.004, 0.03, 0.002), (0.75, 0.75, 0.78), 'hand_R')
+		elif a == 'muhur':
+			g.boru((0.222 * W, hy - 0.04, -0.06), (0.222 * W, hy + 0.06, -0.06), 0.02, 0.03, (0.3, 0.18, 0.1), 'hand_R', 8, True)
+			g.kutu((0.222 * W, hy - 0.05, -0.06), (0.04, 0.01, 0.04), (0.15, 0.15, 0.4), 'hand_R')
+		elif a == 'kalkan_logo':
+			# yelek sırtında ve göğsünde renkli şerit (servis hostesi, güvenlik)
+			lc = t.get('logo_renk', (0.95, 0.8, 0.1))
+			g.kutu((0.0, 1.3 * sy, 0.132 * W), (0.14 * W, 0.04 * sy, 0.006), lc, 'chest')
+			g.kutu((0.1 * W, 1.34 * sy, -0.135 * W), (0.035, 0.02, 0.005), lc, 'chest')
+		elif a == 'serit':
+			# eşofman yan şeridi (kollar + bacaklar)
+			sc = t.get('serit_renk', (0.95, 0.95, 0.95))
+			for sd, L in ((-1, 'L'), (1, 'R')):
+				g.kutu((0.27 * W * sd, 1.28 * sy, 0.0), (0.006, 0.12 * sy, 0.012), sc, 'upperarm_' + L)
+				g.kutu((0.173 * W * sd, 0.72 * sy, 0.0), (0.006, 0.18 * sy, 0.012), sc, 'thigh_' + L)
 		elif a == 'kurye_kutu':
 			g.kutu((0.0, 1.3 * sy, 0.3 * W), (0.2, 0.2, 0.15), t.get('kutu_renk', (0.85, 0.15, 0.12)), 'chest')
 			g.kutu((0.0, 1.3 * sy, 0.455 * W), (0.12, 0.08, 0.004), (0.95, 0.95, 0.92), 'chest')

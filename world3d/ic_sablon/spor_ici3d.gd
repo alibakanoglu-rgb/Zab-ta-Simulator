@@ -12,6 +12,7 @@ extends RefCounted
 #  * Sokakta: kapının önünde kaldırıma taşan "Kayıtlar başladı %50" A-tabelası (zabıta için klasik işgal).
 # KAPATMA: ic_temel3d.gd TURLER'den "spor" satırını sil (ya da IC_ENABLED = false).
 
+const PS = preload("res://world3d/ic_sablon/personel3d.gd")   # v203 D5 çalışan modelleri
 const RES_P: Vector2 = Vector2(-5.7, 2.6)
 const ISTASYON: Array = [
 	["Koşu bandı", Vector2(1.2, 2.9)], ["Dambıl rafı", Vector2(5.6, 6.0)], ["Bench press", Vector2(1.0, 6.0)],
@@ -177,7 +178,7 @@ func _yogun() -> float:
 func insanlar(t) -> void:
 	var rng: RandomNumberGenerator = t._rng
 	var h: float = Game.hour()
-	t._isci("yaya_genc_2", RES_P.x, RES_P.y, 0.0, "kasa")                                    # resepsiyonist
+	t._isci(PS.ad("resepsiyonist", "yaya_genc_2"), RES_P.x, RES_P.y, 0.0, "kasa")                                    # resepsiyonist
 	var sabah: bool = h < 10.0
 	var havuz: Array = ["yaya_amca_1", "yaya_teyze_1", "yaya_amca_2", "yaya_teyze_3"] if sabah else \
 		(["yaya_asosyal_1", "yaya_genc_1", "yaya_asosyal_2", "yaya_esnaf_1"] if h < 17.0 else ["yaya_genc_1", "yaya_genc_3", "yaya_hoduk_1", "yaya_hoduk_2", "yaya_asosyal_3", "ogrenci"])
@@ -202,7 +203,7 @@ func insanlar(t) -> void:
 	if rng.randf() < yog:
 		_koy(t, String(havuz[rng.randi() % havuz.size()]), Vector2(-4.4, 8.3), 0.0, "kasa")
 	# antrenör
-	var d: Dictionary = t._model("yaya_genc_1")
+	var d: Dictionary = t._model(PS.ad("antrenor", "yaya_genc_1"))
 	if not d.is_empty() and t._npc.size() < EN_COK:
 		var p: Vector2 = ANTR_YOL[0]
 		(d["n"] as Node3D).position = Vector3(p.x, 0.0, p.y)

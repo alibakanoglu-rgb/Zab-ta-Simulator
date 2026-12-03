@@ -10,6 +10,7 @@ extends RefCounted
 #  Oda: muhtarlık 8 x 6.5 m, dükkânlar 7 x 6 m (yerel x simetrik, kapı z = 0). Sokakta kapının yanında cepheye dik levha.
 # KAPATMA: ENABLED = false → bu beş türe girilmez (kapıları eskisi gibi davranır). Tek tür için ic_temel3d.gd TURLER satırını sil.
 
+const PS = preload("res://world3d/ic_sablon/personel3d.gd")   # v203 D5 çalışan modelleri
 const ENABLED: bool = true
 const EN_COK: int = 14
 # etkileşim noktaları (yerel x, z)
@@ -361,7 +362,7 @@ func insanlar(t) -> void:
 	var h: float = Game.hour()
 	match String(t.tip):
 		"muhtar":
-			_oturt(t, "yaya_amca_3" if rng.randf() < 0.6 else "yaya_amca_1", 0.0, 5.55, 0.0)
+			_oturt(t, PS.ad("muhtar", "yaya_amca_3" if rng.randf() < 0.6 else "yaya_amca_1"), 0.0, 5.55, 0.0)
 			t._isci("yaya_esnaf_2", -2.95, 5.1, PI * 0.15, "cay")                         # aza / çaycı
 			var adet: int = rng.randi() % 4
 			var havuz: Array = ["yaya_teyze_1", "yaya_amca_2", "yaya_teyze_3", "yaya_teyze_2", "yaya_amca_1"]
