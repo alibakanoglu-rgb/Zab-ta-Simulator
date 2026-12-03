@@ -1289,7 +1289,7 @@ func _update_daylight() -> void:
 func _update_hud() -> void:
 	var st: Dictionary = {
 		"time": Game.clock_text(),
-		"day": "%s\n%d. gün · ayın %d'i" % [Game.weekday_name(), Game.day, Game.day_of_month()],
+		"day": "%s\n%d. gün · %d %s" % [Game.weekday_name(), Game.day, Game.day_of_month(), ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"][preload("res://world3d/agac_ruzgar3d.gd").takvim_ayi() - 1]],   # v246 takvim ayı
 		"money": "%s ₺" % Game.fmt(Game.money),
 		"energy": Game.energy,
 		"stats": "Amir %d   ·   Esnaf %d   ·   Vicdan %d" % [Game.amir, Game.esnaf, Game.vicdan],

@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v246 — 03.12.2026 (test bekliyor)
+- **Dökülen yapraklar (D-ÇEŞİT + grafik turu).** Cadde ağaçlarının dibinde ve kaldırım boyunca yassı yaprak kümeleri: ağaç çukurunda yoğun, cadde boyunca seyrelen, rüzgâr altına doğru kaymış. Sarı, turuncu, kızıl, kahve tonlar karışık.
+- **Mevsimle değişir:** Eylül'de birkaç sarı yaprak, Ekim-Kasım'da halı gibi, Aralık'ta (oyunun başladığı ay) hâlâ bol ama kahveleşmiş, Ocak-Şubat'ta çürümüş koyu kalıntı, bahar-yaz boyunca yok. Gün gün bir sonraki aya kayıyor (ağaç taçlarının rengiyle aynı takvim).
+- **Uçuşan yapraklar:** en yakın birkaç ağacın tacından dönerek süzülen yapraklar, şehirdeki rüzgârın yönüne savruluyor. Yağmurda yerdeki yapraklar koyulaşıp parlıyor, düşenler daha hızlı iniyor. Palmiyeden yaprak dökülmüyor.
+- **HUD'da takvim ayı:** gün kutusunda artık "ayın 3'ü" yerine "3 Aralık" yazıyor.
+- **Test:** ağaçlı bir caddede (Bağdat Caddesi, Moda, Nişantaşı gibi çınarlı/ıhlamurlu) yürü; yere ve taçlara bak. Grafik kalitesi Düşük'te kapalı.
+- **Riskler:** düşük. Yapraklar kaldırım yüksekliğine konuyor; yokuşta ya da dar kaldırımda bir kısmı hafif havada/yolda görünebilir. Uzak yaprak kümeleri 75 m'den sonra çizilmez.
+- **Kapatma:** `world3d/yaprak3d.gd` → `ENABLED = false` (hiç yaprak yok), yalnız uçuşanlar `UCUSAN = false`. HUD ay adı `main.gd` `_update_hud` satırında.
+
 ## v245 — 03.12.2026 (test bekliyor)
 - **Mahallede elektrik kesintisi (detay defteri "olaylar": elektrik kesintisinde sokak karanlığı).** Günlerin yaklaşık %40'ında akşam 18.30-22.30 arası, çevrende (~110 m) elektrik gidiyor: pencereler, vitrinler ve sokak lambaları sönüyor; lamba ışık havuzları, ışık konileri, lamba parıltısı ve ıslak asfalttaki lamba şeritleri de o bölgede kayboluyor. Birkaç pencerede titreyen turuncu **mum / şarjlı lamba** ışığı kalıyor.
 - Kesinti 35-80 dakika sürüyor. Yarısı **planlı**: aynı gün 10.00'da "BOĞAZDAŞ" (kurgusal dağıtım şirketi) SMS'i geliyor; diğerleri habersiz ("Bizde de mi gitti?"). Elektrik gelince bütün mahalleden "Oleeey!".

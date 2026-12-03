@@ -49,6 +49,8 @@ const KAHVE: Color = Color(0.36, 0.21, 0.11)
 const KREM: Color = Color(0.98, 0.93, 0.78)
 
 var w = null
+static var AGACLAR: Array = []              # v246: kurulan cadde ağaçları [p, y0, yola, boy, tür] (yaprak3d.gd okur)
+static var AGAC_SURUM: int = 0
 var _mat: StandardMaterial3D = null
 var _cam_mat: StandardMaterial3D = null
 var _root: Node3D = null
@@ -246,6 +248,8 @@ func _kur(pm: Vector2) -> void:
 	_root = Node3D.new()
 	_root.name = "SokakKimlik"
 	add_child(_root)
+	AGACLAR = []
+	AGAC_SURUM += 1
 	var caps: Array = []
 	if _yol.is_empty():
 		Game.set_solids("sokak_kimlik", caps)
@@ -436,6 +440,7 @@ func _agac(st: SurfaceTool, sc: SurfaceTool, r: Array, tur: String, hs: int, cap
 	var boy: Vector3 = r[2]
 	var y0: float = _y(p)
 	var b: Vector3 = Vector3(p.x, y0, p.y)
+	AGACLAR.append([p, y0, r[1], boy, tur])
 	# ızgaralı ağaç çukuru
 	_kutu(st, b + Vector3(0, 0.005, 0), boy, Vector3(1.05, 0.02, 1.05), Color(0.36, 0.36, 0.37))
 	_kutu(st, b + Vector3(0, 0.012, 0), boy, Vector3(0.85, 0.02, 0.85), Color(0.17, 0.14, 0.11))
