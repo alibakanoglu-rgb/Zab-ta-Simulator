@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v220 — 03.12.2026 (test bekliyor)
+- **Vergi Dairesi ve POSTAŞ şubesi içi (D13).** "Vergi Dairesi (Cağaloğlu)" ve "PTT Sirkeci" kapısında E ile içeri girilir: 12 x 9 m gişe salonu, arkada camlı 3 gişe (numara levhalı), tavandan kırmızı LED sıra ekranı, sağ önde sıra numaratörü, ortada iki sıra metal bekleme koltuğu (saate göre 3-9 kişi oturur, öğle arası ve Pazartesi sabahı dolu), su sebili.
+- **Sıra sistemi:** numaratörden numara al, ekran 7-13 sn'de bir ilerler; numaran gelince "Ding! A047 → 2" — 45 sn içinde o gişeye gitmezsen numaran yanar. Öğle arası bir gişe kapalı.
+- **Vergi Dairesi:** dosya dolapları, "Fiş istemek hakkınız" afişi, "e-Vergi ile sıra beklemeyin (şifre için sıra alınız)". Bazı günler **SİSTEM ARIZASI**: monitörler mavi, memurlar çay içer, ekran yanıp söner, salon söylenir; gişede "sistemi bekle (30 dk)". İşlemler: MTV taksiti, esnaf vergi levhası sorgusu (denetim defterine; Amir +1, günde bir), gecikme zammına itiraz.
+- **POSTAŞ (PTT'nin parodisi):** sarı bant, posta kutusu (PK) dolapları, arkada koli rafları, gişede kargo terazisi; memurlardan biri postacı üniformalı. İşlemler: fatura, annene kargo, iadeli taahhütlü tebligat (v214 postacısının "fazla mesai cetveli" tebligatı burada kapanır), koleksiyon pulu. Sokakta kapının yanında **sarı posta kutusu** (çarpışmalı); Vergi Dairesi cephesinde pirinç levha.
+- Her iki salonda zabıta **sırasız resmî yazı** teslim edebilir (günde bir, Amir +1) — koltuklardan "Torpil!" sesi gelir. Kapalı saatte kapıda E: duyuru.
+- **Test:** hafta içi 10.00'da Cağaloğlu'ndaki Vergi Dairesi'ne ve Sirkeci'deki PTT'ye gir; numara al, ekranı izle, çağrılınca gişeye git ve E. Birkaç farklı gün dene (sistem arızası günü).
+- **Riskler:** orta-düşük. Oda 12 m genişliğinde; dar parsellerde komşu binanın içine taşmış gibi görünebilir (diğer iç mekânlar gibi ayrı sahne). Koltuktaki modeller koltuk hizasında birkaç cm kayık oturabilir. Posta kutusu kaldırım eşyalarıyla çakışabilir.
+- **Kapatma:** `world3d/ic_sablon/ic_temel3d.gd` → TURLER'den `"vergi"` ve `"ptt"` satırlarını sil.
+
 ## v219 — 03.12.2026 (test bekliyor)
 - **Şehrin nefesi: yaya ve trafik saat tablosuna bağlandı (D10b).** v200'deki şehir ritmi tablosu artık yalnız toplu taşıma içlerini değil sokağı da yönetiyor. Sokaktaki yaya sayısı saate göre değişir: sabah 07-09 işe gidiş kalabalığı, 12.00 öğle arası zirvesi, 17-19 akşam dönüşü dolu; öğleden önce biraz seyrek, gece 23'ten sonra azalır, 03-05 arası sokaklar neredeyse boş (eskiden 00-06 arası sabit %40'tı, gündüz hep aynıydı).
 - **Gündüz de park eden araçlar:** trafiğin sakin olduğu saatlerde (öğleden önce, öğleden sonra 14-15) caddedeki arabaların bir kısmı kaldırım kenarına yanaşıp park eder, zirve saatlerde (08-09, 17-19) hepsi yola çıkar; Pazar sabahı yollar boş, kenarlar dolu. Gece park düzeni eskisi gibi.
