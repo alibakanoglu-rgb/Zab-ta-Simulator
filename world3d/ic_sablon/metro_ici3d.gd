@@ -240,8 +240,10 @@ func cikis() -> String:
 	return "Merdivenden sokağa çıktın. Gün ışığı ve korna sesleri aynı anda yüzüne çarptı."
 
 
-func kapali(_t, _v: Dictionary) -> bool:
-	return false
+func kapali(_t, v: Dictionary) -> bool:
+	Game.advance_minutes(1)
+	Game.toast.emit("%s kapalı: kepenk inik, üstünde \"SEFERLER 06.00'DA BAŞLAR\" yazıyor. Merdivenin dibinden temizlik makinesinin uğultusu geliyor. Gece için otobüs ya da taksi." % String(v.get("n", "Metro")))
+	return true
 
 
 func kapali_hud(_v: Dictionary) -> String:

@@ -23,7 +23,7 @@ _(boş)_
 
 **D1b. Banka ince ayar (v178 sonrası, test geri bildirimiyle):** güvenlik görevlisi ve veznedar D5'te kendi modeline geçer; dış ATM cephe hizası (gömülme/boşluk) gözlemle ayarlanır; dışarıda ATM kuyruğu (gündüz 1-2 kişi) ve kapalı saatte inik kepenk görseli eklenebilir.
 **D2b. Okul dışı (v179 sonrası):** okul çıkışında (15.30-16.30) kapı önünde servis minibüsü kuyruğu + seyyar satıcı modelleri (çiğköfteci, pamuk şekerci) sokakta görünsün; teneffüste bahçe (şimdilik okul içi tek oda). Servis şoförü + hostes D5 modelleriyle.
-**K7a3. Metro girişi ince ayar (v194 sonrası):** platform/basamak çarpışması (oyuncu 30 cm yükselsin), yürüyen merdiven basamaklarının kayması (UV kaydırmalı shader), girişte gece 00.30-06.00 inik metal kepenk; F/T/Marmaray girişleri de aynı şablona (renk/sembol değişir). Peron + tren içi K7b (görsel bekliyor).
+**K7a3. Metro girişi ince ayar (v194 sonrası):** platform/basamak çarpışması (oyuncu 30 cm yükselsin), yürüyen merdiven basamaklarının kayması (UV kaydırmalı shader), ✔ v202 girişte gece 00.30-06.00 inik metal kepenk (Cumartesi gecesi 24 saat sefer istenirse `MS.kapali_saat`); F/T/Marmaray girişleri de aynı şablona (renk/sembol değişir). Peron + tren içi K7b (görsel bekliyor).
 **D5. İnsan tipleri paketi 1 (hizmet):** banka memuru, güvenlik, öğretmen, kantinci, servis şoförü + hostes, eczacı, antrenör, muhtar, emlakçı → `data/karakterler.json` tarifleri + replikler; ilgili iç mekânlara yerleşir.
 **D6b. Sokak tipleri devamı (v191 sonrası):** kurye **motorla** (kaldırıma çıkan motor = zabıta olayı; scooter3d/trafik ile), bozacının gerçek sesi (sfx "boza" kaydı yok: kullanıcıdan ya da sentez), ✔ v201 semt ağırlığı (`SEMT_AGIRLIK`), çöpçünün süpürürken toz parçacığı, kapıcının apartman kapısına ekmek bırakması.
 **D7c. Kediler devamı (v196 sonrası):** (✔ v196 kayıp Pamuk + gece kavgası) kalan: kedinin konteynerden poşet çekmesi (cop_denetimi ile bağ), mama kabı boşsa oyuncu doldurabilsin (marketten mama, envanter gerekir), Pamuk bulununca kucakta taşınıp sahibine götürülmesi (şimdi anında teslim).
@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v202: K7a3 metro gece kepengi (`world3d/metro_sacak3d.gd` `KEPENK_ON`, `kapali_saat()`; metro_giris3d grup görünürlüğü; metro_ici3d kapalı mesajı; ic_mekan metro saati [6, 24.5]).
 - v201: D6b semt ağırlığı (`world3d/sokak_tipleri3d.gd` `SEMT_AGIRLIK`: hamal/rehber/midyeci/müzisyen/boyacı/kestaneci/kapıcı/bozacı semte göre).
 - v200: D10 şehir ritmi (`world3d/sehir_ritmi3d.gd`: TABLO + carpan()/yogun_saat(); okul zili, fırın kuyruğu, kepenk, çöp kamyonu, düğün konvoyu; otobüs/metrobüs/tramvay `_rush` tablodan; sesler `tools/ritim_sesleri.py`).
 - v199: D-GRAFİK (h) gece lamba ışık konileri + oyuncu aracı far hüzmesi (`world3d/isik_konisi3d.gd`, MultiMesh toplamalı sahte hacim).

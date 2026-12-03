@@ -16,6 +16,14 @@ const CELIK: Color = Color(0.55, 0.57, 0.6)
 const KOYU: Color = Color(0.05, 0.05, 0.06)
 const CAM: Color = Color(0.5, 0.66, 0.72)
 const LACI: Color = Color(0.08, 0.14, 0.38)
+const KEPENK_ON: bool = true                  # v202 K7a3: gece 00.30-06.00 önde inik metal kepenk (false: hep açık görünür)
+const KEPENK_GRUP: String = "metro_kepenk"
+
+
+# v202: metro gece kapalı mı (00.30-06.00). ic_mekan.json "metro" saati de [6, 24.5].
+static func kapali_saat() -> bool:
+	var h: float = fposmod(Game.hour(), 24.0)
+	return h >= 0.5 and h < 6.0
 
 
 static func _glow_mat() -> StandardMaterial3D:
@@ -125,6 +133,46 @@ static func kur(owner, st: SurfaceTool, c: Vector3, bas: Basis, nm: String) -> v
 	mi.material_override = _glow_mat()
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.visibility_range_end = 260.0
+	owner._root.add_child(mi)
+	if KEPENK_ON:
+		_kepenk(owner, c, bas, hp)
+
+
+# v202 K7a3: saçağın ön ağzında (z = 2.1) aşağı inmiş galvaniz kepenk: lameller, alt profil, asma kilit, saat yazısı.
+# Ayrı düğüm, "metro_kepenk" grubunda; metro_giris3d saatle görünürlüğünü değiştirir.
+static func _kepenk(owner, c: Vector3, bas: Basis, hp: float) -> void:
+	var kp: SurfaceTool = SurfaceTool.new()
+	kp.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var z: float = 2.16
+	var boy: float = 2.55
+	owner._box(kp, bas, c, Vector3(0, hp + boy * 0.5, z), Vector3(3.88, boy, 0.035), Color(0.6, 0.62, 0.63))
+	var n: int = int(boy / 0.09)
+	for i in n:
+		var y: float = hp + 0.06 + float(i) * 0.09
+		owner._box(kp, bas, c, Vector3(0, y, z + 0.02), Vector3(3.88, 0.018, 0.012), Color(0.45, 0.47, 0.48))
+	owner._box(kp, bas, c, Vector3(0, hp + 0.05, z + 0.02), Vector3(3.9, 0.1, 0.05), Color(0.32, 0.33, 0.35))     # alt profil
+	owner._box(kp, bas, c, Vector3(-1.94, hp + boy * 0.5, z), Vector3(0.08, boy, 0.08), Color(0.35, 0.36, 0.38))  # kızaklar
+	owner._box(kp, bas, c, Vector3(1.94, hp + boy * 0.5, z), Vector3(0.08, boy, 0.08), Color(0.35, 0.36, 0.38))
+	owner._box(kp, bas, c, Vector3(0.9, hp + 0.12, z + 0.06), Vector3(0.09, 0.11, 0.04), Color(0.75, 0.6, 0.25))  # asma kilit
+	owner._box(kp, bas, c, Vector3(0, hp + 1.55, z + 0.025), Vector3(1.7, 0.36, 0.01), Color(0.95, 0.95, 0.92))   # bilgi kâğıdı
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = kp.commit()
+	mi.material_override = owner._mat
+	mi.visibility_range_end = 160.0
+	mi.add_to_group(KEPENK_GRUP)
+	var fwd: Vector3 = bas * Vector3(0, 0, 1)
+	var lb: Label3D = Label3D.new()
+	lb.text = "SEFERLER 06.00'DA BAŞLAR\nİlk tren 06.00 · Gece: otobüs / taksi"
+	lb.font_size = 28
+	lb.pixel_size = 0.0042
+	lb.outline_size = 0
+	lb.modulate = Color(0.08, 0.14, 0.38)
+	lb.shaded = false
+	lb.double_sided = false
+	lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lb.transform = Transform3D(Basis.looking_at(-fwd, Vector3.UP), c + bas * Vector3(0, hp + 1.55, z + 0.04))
+	mi.add_child(lb)
+	mi.visible = kapali_saat()
 	owner._root.add_child(mi)
 
 

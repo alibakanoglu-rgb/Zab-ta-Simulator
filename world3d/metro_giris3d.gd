@@ -29,6 +29,10 @@ var _mat: StandardMaterial3D
 var _busy: bool = false
 
 
+var _kp_t: float = 0.0
+var _kp_son: bool = false
+
+
 func setup(world) -> void:
 	w = world
 	_mat = StandardMaterial3D.new()
@@ -52,6 +56,14 @@ static func underground(line_name: String) -> bool:
 func _process(_d: float) -> void:
 	if w == null or w.main == null:
 		return
+	_kp_t -= _d
+	if _kp_t <= 0.0:
+		_kp_t = 1.0
+		var kap: bool = MS.ENABLED and MS.KEPENK_ON and MS.kapali_saat()     # v202 K7a3: gece kepengi
+		if kap != _kp_son:
+			_kp_son = kap
+			for n in get_tree().get_nodes_in_group(MS.KEPENK_GRUP):
+				(n as Node3D).visible = kap
 	var lines: Array = w.main.transit.get("lines", [])
 	var key: String = "%s|%d" % [Game.region, lines.size()]
 	if key == _key:

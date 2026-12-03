@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v202 — 03.12.2026 (test bekliyor)
+- **Metro gece kapanıyor (K7a3).** Cam saçaklı metro girişlerinin ağzına gece **00.30-06.00** arası galvaniz kepenk iniyor: lameller, alt profil, yan kızaklar, asma kilit ve üstünde "SEFERLER 06.00'DA BAŞLAR · Gece: otobüs / taksi" kâğıdı.
+- Kapalıyken girişte E: "kepenk inik, merdivenin dibinden temizlik makinesinin uğultusu geliyor" — bilet holüne inilmez; sabah 06.00'da kepenk kalkar.
+- Kepenk saatle kendiliğinden iner/kalkar (saniyede bir kontrol, tüm girişler birlikte).
+- **Test:** 00.45'te Vezneciler metro girişine git (kepenk inik, E ile kapalı mesajı), saati 06.00'ya ilerlet (kepenk kalkar, E ile bilet holüne iniş çalışır).
+- **Riskler:** düşük. Metro iç mekânının açılış saati `data/ic_mekan.json` içinde [6, 24.5] oldu; kapıdaki "Kapalı (06.00-00.00)" yazısı kapanışı 00.00 gösterir (gerçek kapanış 00.30).
+- **Kapatma:** `world3d/metro_sacak3d.gd` → `KEPENK_ON = false` (kepenk hiç inmez); metroyu gece de açık tutmak için `data/ic_mekan.json` metro `"saat": [0.0, 24.0]`.
+
 ## v201 — 03.12.2026 (test bekliyor)
 - **Sokak tipleri semtine göre (D6b, çeşitlilik).** v191'in sokak insanları artık her semtte aynı karışımda çıkmıyor; bulunduğun semte göre kim çıkacağı değişiyor:
 - **Hamal** yalnız Eminönü, Sirkeci, Aksaray, Karaköy ve Kadıköy Çarşı'da (Moda'da sırtında 90 kilo koli taşıyan hamal yok artık). **Rehber + turist grubu** yalnız Sultanahmet, Galata, Eminönü, Beyazıt, İstiklal, Süleymaniye ve Balat'ta.
