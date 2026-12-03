@@ -14,6 +14,7 @@ const RF = preload("res://world3d/region_facade3d.gd")   # v51 H11b bölgesel ce
 const CS = preload("res://world3d/carsi3d.gd")         # v103 çarşı tente dizisi + dükkân önü (CS.ENABLED)
 const MO = preload("res://world3d/moda3d.gd")          # v100 Moda kafe tentesi + masalar (MO.ENABLED)
 const ET = preload("res://world3d/esnaf_tabela3d.gd")    # v53 H10c esnaf tabelaları (ET.ENABLED)
+const SW = preload("res://world3d/salinim3d.gd")         # v195 çamaşır salınımı (SW.ENABLED)
 
 const CLOTHES: Array = [Color(0.95, 0.95, 0.93), Color(0.25, 0.4, 0.75), Color(0.8, 0.2, 0.2), Color(0.95, 0.8, 0.3),
 	Color(0.9, 0.6, 0.7), Color(0.15, 0.18, 0.3), Color(0.4, 0.65, 0.4), Color(0.6, 0.6, 0.62)]
@@ -64,8 +65,33 @@ func _sag(sd: SurfaceTool, p0: Vector3, p1: Vector3, sag: float, col: Color, clo
 		var hgt: float = 0.35 + b.rng.randf() * 0.4
 		var c: Vector3 = p0.lerp(p1, t2) - Vector3(0, sag * 4.0 * t2 * (1.0 - t2), 0)
 		var col2: Color = CLOTHES[b.rng.randi() % CLOTHES.size()]
-		b._q(sd, c - fd * w, c + fd * w, c + fd * w - Vector3(0, hgt, 0), c - fd * w - Vector3(0, hgt, 0), nrm, col2)
+		if SW.ENABLED:
+			_bez(sd, c - fd * w, c + fd * w, c + fd * w - Vector3(0, hgt, 0), c - fd * w - Vector3(0, hgt, 0), nrm, col2)
+		else:
+			b._q(sd, c - fd * w, c + fd * w, c + fd * w - Vector3(0, hgt, 0), c - fd * w - Vector3(0, hgt, 0), nrm, col2)
 		t2 += (w * 2.0 + 0.15) / span + b.rng.randf() * 0.1
+
+
+# v195: asılı çamaşır (a, b2 ipte; c, d alt uç). UV2.y = −1 − ağırlık (ipte 0, alt uçta 1) → city.gdshader rüzgârda
+# sallar; UV2.x = karonun parsel tabanı (kaide3d), taban yoksa −9999 (köşe tepe dokusuyla kalkar). Sonra eski UV2'ye döner.
+func _bez(sd: SurfaceTool, a: Vector3, b2: Vector3, c: Vector3, d: Vector3, n: Vector3, col: Color) -> void:
+	sd.set_color(col)
+	sd.set_normal(n)
+	var onceki: Vector2 = KD.sd_uv2
+	var taban: float = onceki.x if onceki.y > 0.5 else -9999.0
+	var ust: Vector2 = Vector2(taban, -1.0)
+	var alt: Vector2 = Vector2(taban, -2.0)
+	sd.set_uv2(ust)
+	sd.add_vertex(a)
+	sd.add_vertex(b2)
+	sd.set_uv2(alt)
+	sd.add_vertex(c)
+	sd.set_uv2(ust)
+	sd.add_vertex(a)
+	sd.set_uv2(alt)
+	sd.add_vertex(c)
+	sd.add_vertex(d)
+	sd.set_uv2(onceki)
 
 
 # Bir sokak cephesi. cu0..cu1 = cumba aralığı (oraya klima konmaz), entrance = apartman girişi bu cephede.

@@ -170,6 +170,9 @@ func setup(m) -> void:
 	var pencere = preload("res://world3d/pencere3d.gd").new()   # v192 pencere ışıkları saate göre (pencere3d.gd ENABLED)
 	add_child(pencere)
 	pencere.setup(self)
+	var salinim = preload("res://world3d/salinim3d.gd").new()   # v195 rüzgârda sallanan çamaşırlar (salinim3d.gd ENABLED)
+	add_child(salinim)
+	salinim.setup(self)
 	var move_snd = preload("res://world3d/move_sounds.gd").new()   # adım ve motor sesleri
 	add_child(move_snd)
 	move_snd.setup(self)

@@ -15,6 +15,7 @@ uniform float arazi_on = 0.0;
 uniform vec2 arazi_boyut = vec2(1.0, 1.0);
 uniform float saat = -1.0;               // v192: 0-24 ise pencere ışıkları saate göre yanar/söner (pencere3d.gd); -1 eski sabit desen
 uniform float islak_parlak = 0.0;        // v188 D-GRAFİK(a): 1 ise ıslak zemin/birikinti/cam yansır, birikintide damla halkası (islak3d.gd)
+uniform float salinim = 0.0;             // v195: >0 ise çamaşırlar rüzgârda sallanır (UV2.y < -0.5 işaretli köşeler; salinim3d.gd)
 uniform float kepenk = 0.0;              // v32: 1 ise gece dükkânların çoğu kepenk indirir (facade_life3d.gd)
 varying vec3 wpos;
 varying vec3 wnrm;
@@ -63,8 +64,18 @@ void vertex() {
 	arazi_y = 0.0;
 	if (arazi_on > 0.5) {
 		// v60 H6c: bina köşeleri (UV2.y = 1) parsel başına sabit tabanla kalkar (kaide3d.gd): kat sıraları yatay
-		arazi_y = UV2.y > 0.5 ? UV2.x : textureLod(arazi_tex, wpos.xz / arazi_boyut, 0.0).r;
+		// v195: salınan çamaşır (UV2.y < -0.5) da tabanı taşır; UV2.x < -9000 ise tabansız (tepe dokusu)
+		bool tabanli = UV2.y > 0.5 || (UV2.y < -0.5 && UV2.x > -9000.0);
+		arazi_y = tabanli ? UV2.x : textureLod(arazi_tex, wpos.xz / arazi_boyut, 0.0).r;
 		VERTEX.y += arazi_y;
+	}
+	// v195: çamaşır salınımı — ağırlık = −UV2.y − 1: 0 (ipte, sabit) .. 1 (alt uç); yüzey normali yönünde dalgalanır
+	if (salinim > 0.0 && UV2.y < -0.5) {
+		float sw = clamp(-UV2.y - 1.0, 0.0, 1.0);
+		float ph = TIME * (1.7 + salinim * 1.3) + wpos.x * 0.83 + wpos.z * 1.21;
+		float dalga = sin(ph) * 0.7 + sin(ph * 2.3 + 1.7) * 0.3;
+		VERTEX += NORMAL * dalga * 0.11 * salinim * sw;
+		VERTEX.y += (abs(dalga) * 0.04 * salinim) * sw;
 	}
 }
 

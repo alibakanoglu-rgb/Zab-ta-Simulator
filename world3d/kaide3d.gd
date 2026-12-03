@@ -113,6 +113,10 @@ static func _is_bld(tx: int, ty: int) -> bool:
 	return _city != null and _city.t_at(tx, ty) == _city.BUILD
 
 
+# v195: ayrıntı mesh'inin (sd) o anki UV2 durumu — salınan çamaşır (facade_life3d._bez) tabanı korusun diye.
+static var sd_uv2: Vector2 = Vector2.ZERO
+
+
 # build_tile başında: bu karonun bütün köşeleri sabit tabanla kalksın.
 static func tile_begin(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> float:
 	if not on():
@@ -121,6 +125,7 @@ static func tile_begin(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> fl
 	st.set_uv2(Vector2(b, 1.0))
 	if sd != st:
 		sd.set_uv2(Vector2(b, 1.0))
+	sd_uv2 = Vector2(b, 1.0)
 	return b
 
 
@@ -132,6 +137,7 @@ static func tile_end(st: SurfaceTool, sd: SurfaceTool, ads: Array, from: int, b:
 	st.set_uv2(Vector2.ZERO)
 	if sd != st:
 		sd.set_uv2(Vector2.ZERO)
+	sd_uv2 = Vector2.ZERO
 	for i in range(from, ads.size()):
 		var a: Array = ads[i]
 		var pos: Vector3 = a[0]

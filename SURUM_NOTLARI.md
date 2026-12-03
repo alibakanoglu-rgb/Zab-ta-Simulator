@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v195 — 03.12.2026 (test bekliyor)
+- **Çamaşırlar rüzgârda sallanıyor (grafik turu, D8b).** Balkon iplerindeki ve dar sokakların üstüne gerilmiş iplerdeki çamaşırlar artık durağan değil: ipe bağlı kenar sabit, alt uç dalgalanıyor; komşu çamaşırlar aynı anda değil, sırayla sallanıyor.
+- **Rüzgâr değişken:** hafif esinti ile dakikalık "hamleler" arasında gidip geliyor (bir süre sakin, sonra bütün sokak birden dalgalanıyor); **yağmurda** rüzgâr belirgin sertleşiyor.
+- Maliyet yok denecek kadar az: hesap şehir shader'ında, yalnız çamaşır köşelerinde (CPU tarafı her saniyede bir sayı).
+- **Test:** Balat/Fener ya da Tarlabaşı tarzı dar bir sokakta yukarı bak, balkonlardaki çamaşırlara yaklaş; bir dakika izle (hamle gelince sallanma artmalı). Yokuşlu sokakta çamaşırlar ipten kopuk görünmemeli.
+- **Riskler:** düşük. Yokuşta çamaşırın yükseklik tabanı parsel tabanından alınıyor (kaide3d), eskisiyle aynı olmalı; bir sorun görülürse kapat.
+- **Kapatma:** `world3d/salinim3d.gd` → `ENABLED = false` (çamaşırlar eski durağan haliyle kurulur).
+
 ## v194 — 03.12.2026 (test bekliyor)
 - **Metro girişleri yenilendi (K7a2, kullanıcının Vezneciler referansına göre).** Metro durağı olan sokaklarda artık 6 m boyunda, 4 m genişliğinde **cam saçaklı giriş**: kaldırımdan iki basamakla çıkılan açık gri granit platform, iki yanda ~1 m granit duvar ve üstünde metal çerçeveli cam paneller, arkası camla kapalı, önü açık.
 - **İçeride iki yürüyen merdiven** (paslanmaz yan paneller içeri doğru alçalır, siyah kauçuk küpeşte, oluklu basamaklar) ve ortada sabit merdiven; derinlik hissi için basamaklar içeri doğru koyulaşıyor.
