@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v234 — 03.12.2026 (test bekliyor)
+- **Araç farlarında parıltı (D-GRAFİK h devamı).** Gece karşıdan gelen araçların iki ön farında merceğe düşen sıcak beyaz "yıldız" (v231 lamba parıltısının aynısı); araç sana ne kadar dönükse o kadar parlak. Uzaklaşan araçların stop lambalarında küçük kırmızı yıldız. Park etmiş araçlar sönük kalır. Yağmurda ışınlar uzar.
+- **Bulut geçince güneş parlaması kısılır (v226 devamı).** Günün bulut karakterine göre (açık / parçalı / yağmurlu) güneşin önünden geçen bulut lens parlamasını yumuşakça söndürüp geri açar; yağmurlu günde neredeyse hiç parlama yok.
+- Kalite: Orta en çok 32, Yüksek 54 parıltı (lamba + trafik ışığı + far); Düşük kapalı.
+- **Test:** gece bir caddede kaldırımda dur, karşıdan gelen trafiğe bak; sonra giden araçların arkasına bak. Gündüz açık bir günde güneşe dönüp birkaç oyun saati bekle (parlama zaman zaman kısılmalı).
+- **Riskler:** düşük. Far yüksekliği tür başına sabit (otobüs 0,95 m, diğerleri 0,72 m); bazı modellerde parıltı farın birkaç santim üstünde/altında görünebilir.
+- **Kapatma:** `world3d/lamba_parilti3d.gd` → `FAR_ON = false`; bulut kısılması `world3d/lens_parlama3d.gd` → `BULUT_ON = false`.
+
 ## v233 — 03.12.2026 (test bekliyor)
 - **Kapalı halı saha (D11).** Yeni mekânlar: Samatya, Kumkapı, Karagümrük ve Kadıköy Kapalı Halı Saha (yarımadada ilk üçü). 18 x 26 m çadır salon: girişte kasa, semaver ve ince belli bardaklar, soyunma odası kapısı, fiyat panosu, yedek bankı ve asılı yelekler; tel çitin ardında yeşil şeritli çim, beyaz çizgiler, iki kale (direk + file), projektörler, arka duvarda skor tabelası ve parodi reklam bantları. 10.00-24.00.
 - **Canlı maç:** akşam 10 kişi (iki kaleci), hafta içi gündüz 6 kişilik "işten kaçanlar" maçı. Top yuvarlanır, duvardan seker; her takımdan topa en yakın olan koşar, diğerleri dizilişte kayar; pas, şut, aut ve **GOL** (oyuncunun üstünde "GOOOOL!" balonu, skor tabelası güncellenir).

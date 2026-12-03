@@ -11,6 +11,7 @@ extends Node3D
 # KAPATMA: ENABLED = false.
 
 const ENABLED: bool = true
+const BULUT_ON: bool = true                   # v234 bulut geçişinde kısılma (KAPATMA: false)
 const GUC: Array = [0.0, 0.7, 1.0]
 
 var w = null
@@ -94,6 +95,18 @@ void fragment() {
 	add_child(_mi)
 
 
+# v234: bulut güneşin önünden geçince parlama kısılır. gokyuzu3d ile aynı günlük kapsama (açık 0.25 .. parçalı 0.55,
+# yağmurda 0.95); bulut geçişi oyun saatine bağlı yavaş dalga (gökyüzündeki bulutlar da oyun saatiyle kayar).
+func _bulut_carpan() -> float:
+	var g: float = fposmod(sin(float(Game.day) * 12.9898) * 43758.5453, 1.0)
+	var yag: bool = w.main != null and w.main.get("weather") != null and bool(w.main.weather.raining)
+	var kapsama: float = 0.95 if yag else 0.25 + 0.3 * g
+	var z: float = (float(Game.day) * 1440.0 + Game.hour() * 60.0) * 0.6
+	var dalga: float = 0.5 + 0.3 * sin(z * 0.021 + g * 6.0) + 0.2 * sin(z * 0.053 + 1.7)
+	var perde: float = smoothstep(1.0 - kapsama - 0.12, 1.0 - kapsama + 0.12, dalga)
+	return lerpf(1.0, 0.15, perde)
+
+
 func _kalite() -> int:
 	if w != null and w.gfx != null and w.gfx.get("_q") != null:
 		return clampi(int(w.gfx.get("_q")), 0, 2)
@@ -114,6 +127,8 @@ func _process(delta: float) -> void:
 			var kenar: float = minf(minf(_uv.x, 1.0 - _uv.x), minf(_uv.y, 1.0 - _uv.y))
 			var gun: float = clampf((float(w.sun.light_energy) - 0.35) / 0.55, 0.0, 1.0)
 			hedef = float(GUC[_kalite()]) * gun * smoothstep(-0.04, 0.12, kenar) * 0.6
+			if BULUT_ON:
+				hedef *= _bulut_carpan()
 	_k = move_toward(_k, hedef, delta * 1.5)
 	_mi.visible = _k > 0.002
 	if not _mi.visible:

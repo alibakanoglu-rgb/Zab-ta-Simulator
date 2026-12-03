@@ -6,18 +6,27 @@ extends Node3D
 #    testiyle örtülür (kart ışığın 0,4 m önüne çekilir, direğe gömülmez).
 #  * Uzaktakiler küçülmez gibi durur (boy mesafeyle hafif büyür), 60 m ötesi yok. Gündüz ve iç mekânda kapalı.
 #  * Kalite: Düşük kapalı, Orta 24, Yüksek 40 kart; 0.15 sn'de bir tazelenir.
-# KAPATMA: ENABLED = false.
+#  * v234: trafik araçlarının farları da parıldar: kameraya bakan ön farlar sıcak beyaz (karşıdan gelen araç), uzaklaşan
+#    aracın stopları küçük kırmızı yıldız. Park etmiş araçlar sönük. Orta +8, Yüksek +14 kart.
+# KAPATMA: ENABLED = false (yalnız farlar: FAR_ON = false).
 
 const ENABLED: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
 const TL = preload("res://world/traffic_lights.gd")
-const ADET: Array = [0, 24, 40]
+const ADET: Array = [0, 32, 54]
 const UZAK: float = 60.0
 const T_STREET: int = 1
 const T_ROAD: int = 5
 const NB: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
 const LAMBA_R: Color = Color(1.0, 0.8, 0.55)
 const ISIK_R: Array = [Color(0.3, 1.0, 0.5), Color(1.0, 0.72, 0.15), Color(1.0, 0.18, 0.1)]
+# v234: trafik araçlarının farları (kameraya bakan ön far: beyaz-sarı, arkası dönük: küçük kırmızı stop). KAPATMA: FAR_ON = false.
+const FAR_ON: bool = true
+const FAR_ADET: Array = [0, 8, 14]
+const FAR_UZAK: float = 55.0
+const FAR_TUR: Array = ["car", "classic", "taxi", "dolmus", "bus", "metrobus", "kurye", "kamyonet", "servis", "cop", "ambulans", "itfaiye"]
+const FAR_R: Color = Color(1.0, 0.93, 0.78)
+const STOP_R: Color = Color(1.0, 0.12, 0.08)
 
 var w = null
 var _mm: MultiMesh = null
@@ -26,6 +35,7 @@ var _tara: float = 0.0
 var _n: int = 0
 var _direk: Array = []
 var _direk_rev: int = -1
+var _olcu: Dictionary = {}                   # araç türü → Vector3(yarı genişlik, ön z, arka z)
 
 
 func setup(wd) -> void:
@@ -112,6 +122,8 @@ func _process(delta: float) -> void:
 	var cp: Vector3 = w.cam.global_position
 	var lim: int = int(ADET[q])
 	_isiklar(cp, mini(lim, 10))
+	if FAR_ON:
+		_farlar(cp, mini(lim, _n + int(FAR_ADET[q])))
 	_lambalar(cp, lim)
 	_mm.visible_instance_count = _n
 
@@ -151,6 +163,60 @@ func _isiklar(cp: Vector3, lim: int) -> void:
 			var st: int = clampi(int(ml.state(ax)), 0, 2)
 			var h: float = (3.72 if ax == 0 else 2.62) - float(2 - st) * 0.32
 			_koy(Vector3(p.x, y0 + h, p.z), ISIK_R[st], 0.3)
+
+
+func _far_olcu(k: String, m: MultiMesh) -> Vector3:
+	if _olcu.has(k):
+		return _olcu[k]
+	var o: Vector3 = Vector3(0.9, -2.3, 2.3)
+	if m.mesh != null:
+		var bb: AABB = m.mesh.get_aabb()
+		o = Vector3(bb.size.x * 0.5 - 0.25, bb.position.z + 0.05, bb.position.z + bb.size.z - 0.05)
+	_olcu[k] = o
+	return o
+
+
+# Gece giden araçların farları: trafik_far3d ile aynı kaynak (world3d veh_mms), park etmişler (custom.a 0.5..0.85) yok.
+func _farlar(cp: Vector3, lim: int) -> void:
+	if w.get("veh_mms") == null:
+		return
+	var aday: Array = []
+	for k in FAR_TUR:
+		if not (w.veh_mms as Dictionary).has(k):
+			continue
+		var mi: MultiMeshInstance3D = w.veh_mms[k]
+		if mi == null or not mi.visible:
+			continue
+		var m: MultiMesh = mi.multimesh
+		var say: int = m.instance_count if m.visible_instance_count < 0 else mini(m.visible_instance_count, m.instance_count)
+		for i in range(say):
+			var xf: Transform3D = m.get_instance_transform(i)
+			if xf.origin.y < -20.0:
+				continue
+			var d2: float = xf.origin.distance_squared_to(cp)
+			if d2 > FAR_UZAK * FAR_UZAK or d2 < 9.0:
+				continue
+			if m.use_custom_data:
+				var cd: Color = m.get_instance_custom_data(i)
+				if cd.a > 0.5 and cd.a < 0.85:
+					continue
+			aday.append([d2, k, xf])
+	aday.sort_custom(func(a, b) -> bool: return float(a[0]) < float(b[0]))
+	for e in aday:
+		if _n + 2 > lim:
+			return
+		var k2: String = e[1]
+		var xf2: Transform3D = e[2]
+		var o: Vector3 = _far_olcu(k2, (w.veh_mms[k2] as MultiMeshInstance3D).multimesh)
+		var ileri: Vector3 = -xf2.basis.z.normalized()
+		var kama: Vector3 = (cp - xf2.origin).normalized()
+		var bakis: float = ileri.dot(kama)
+		var yy: float = 0.72 if k2 != "bus" and k2 != "metrobus" else 0.95
+		for sgn in [-1.0, 1.0]:
+			if bakis > 0.15:
+				_koy(xf2 * Vector3(o.x * float(sgn), yy, o.y - 0.08), FAR_R, clampf(0.2 + bakis * 0.6, 0.0, 0.8))
+			elif bakis < -0.3:
+				_koy(xf2 * Vector3(o.x * float(sgn), yy + 0.1, o.z + 0.06), STOP_R, 0.05)
 
 
 func _lambalar(cp: Vector3, lim: int) -> void:
