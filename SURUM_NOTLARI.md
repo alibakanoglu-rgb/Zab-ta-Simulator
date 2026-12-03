@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v223 — 03.12.2026 (test bekliyor)
+- **Cepheye asılı dev brandalar (D-REKLAM2 e).** Dört ve daha çok katlı, balkonsuz düz cepheli apartman ve taş binaların bir kısmında 2. kattan 3-4. kata kadar cepheyi kaplayan vinil branda: üstte/altta metal boru çerçeve ve duvara bağlantı kolları.
+- İçerik: parodi marka reklamları (Turkcel, Trendoş, Doyurgan...) ya da "MÜTEAHHİTTEN SATILIK DAİRELER — metroya 5 dk (koşarak)", "BU BİNADA GÜÇLENDİRME YAPILMAKTADIR", "DEVREN KİRALIK KATLAR", "BÜYÜK KAPANIŞ İNDİRİMİ (her yıl olduğu gibi)", "KENTSEL DÖNÜŞÜM PROJESİ (2 yıl → 5 yıl)". Büyük başlık uzaktan (140 m) okunur, gece de görünür.
+- **Rüzgârda:** brandanın ortası hafifçe şişip iner (çamaşır ve tente ile aynı rüzgâr; yağmurda sert), kenarları çerçevede sabit.
+- Yoğunluk semtin tabela çarpanıyla (Aksaray/Eminönü daha çok); v221 ofis tabelalı cephelerde branda yok, klima ve çiçeklikler brandanın arkasında kalır.
+- **Test:** Aksaray, Eminönü ve Beyazıt'ta caddelerde yüksek apartmanlara bak; rüzgârlı/yağmurlu havada brandanın ortasına dikkat et.
+- **Riskler:** düşük. Sokak üstü kablo/çamaşır ipi brandadan çıkabilir; çok dar parselde başlık küçük kalabilir. Yalnız görsel.
+- **Kapatma:** `world3d/cephe_branda3d.gd` → `ENABLED = false` (yalnız salınım: `SALINIM = false`, yoğunluk `P`).
+
 ## v222 — 03.12.2026 (test bekliyor)
 - **Islak asfaltta ışık çizgileri (D-GRAFİK a devamı).** Yağmurlu gecelerde (ve yağmur dindikten sonra zemin kuruyana kadar) sokak lambalarının, sana doğru gelen arabaların farlarının ve önünden uzaklaşan arabaların stop lambalarının asfaltta **kameraya doğru uzanan, hafifçe dalgalanan ışık şeritleri** — GTA'nın yağmurlu gece görüntüsü.
 - Şerit ışığın yere yansıdığı noktadan başlar (yüksek lamba uzakta, alçak far yakında), ıslaklık arttıkça uzar ve parlar; kameranın dibine kadar gelmez, binaların arkasında kalanı görünmez. Araç yan döndükçe far yansıması söner, stop yansıması belirir.
