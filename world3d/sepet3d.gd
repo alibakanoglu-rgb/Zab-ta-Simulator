@@ -1,0 +1,433 @@
+extends Node3D
+# v213 D8c: Balkondan sepet sarkıtan teyze (bakkala ipli sepet).
+#  * 08.00-12.00 ve 16.00-19.00 arası, oyuncu dışarıdayken 2-4 dakikada bir, 15-45 m içindeki düz cepheli ve en az üç katlı
+#    bir binanın ikinci katında (6.4 m) küçük bir balkon belirir; teyze balkona çıkar, "Cemaaal! Bir ekmek!" diye seslenip
+#    ipli hasır sepeti yavaş yavaş kaldırıma indirir. Sepette para ve kâğıda yazılmış liste vardır.
+#  * Bir süre sonra bakkal çırağı (önlüklü bakkal modeli) kaldırım boyunca gelir, sepete ekmek ve poşeti koyar, döner;
+#    teyze sepeti çeker, "Allah razı olsun!" der, içeri girer. Balkon kalır, teyze ve sepet kaybolur.
+#  * Sepet yerdeyken E: listeyi oku, teyzeye seslen, "Ben götürürüm" (bakkala sen gidersin: 10 dk, Vicdan +2, çırak gelmez,
+#    sepet dolu çıkar).
+# KAPATMA: ENABLED = false.
+
+const ENABLED: bool = true
+const PX: float = 8.0
+const KR = preload("res://world3d/karakter3d.gd")
+const TR3 = preload("res://world3d/terrain3d.gd")
+const VM = preload("res://world3d/vehicle_mesh.gd")
+const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+const T_STREET: int = 1
+const T_BUILD: int = 3
+const T_ROAD: int = 5
+const NB: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+const WALK_Y: float = 0.15
+const KAT_Y: float = 6.4
+const SESLEN: Array = ["Cemaaal! Bir ekmek, yarım peynir!", "Bakkaaal! Sepet iniyor, bak!", "Oğlum Cemal! Sigara değil, süt!",
+	"Cemal! Dünkü veresiyeyi de yaz!"]
+const LISTE: Array = ["Sepetteki kâğıtta, el yazısıyla: \"1 ekmek (kepekli değil), yarım kilo beyaz peynir (Ezine olsun, Cemal bilir), 1 süt. Para üstünü sepete koy.\" Altında 100 lira.",
+	"Kâğıtta: \"2 ekmek, 10 yumurta, maydanoz. Torun geliyor, çikolata da koy.\" Kâğıdın arkasında çocuk çizimi bir kedi.",
+	"Kâğıtta: \"Ekmek. Domates (sert olsun). Dünkü borcu da al.\" Sepette iki tane 50 lira, biri yırtık bantlanmış.",
+	"Kâğıtta büyük harflerle: \"CEMAL OĞLUM BUGÜN GAZETE DE\". Altında bozuk paralar, bir de toka."]
+const TEYZE_SOZ: Array = ["\"Zabıta oğlum sen misin? Merdiven çıkmak zor yavrum, dizlerim. Sepet olmasa aç kalırdım.\"",
+	"\"Kırk yıldır bu sepetle alışveriş yaparım. İnternetten mi? İnternet bana ekmek getirmez, Cemal getirir.\"",
+	"\"Bir keresinde sepete kedi girdi, yukarı kadar çektim. Şimdi bizim kedi oldu, adı Sepet.\""]
+const CIRAK_GEL: float = 25.0                # sepet indikten sonra çırağın yola çıkma süresi (sn)
+
+var w = null
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _bekle: float = 40.0
+var _mat: StandardMaterial3D = null
+var _e: Dictionary = {}
+var _an: float = 0.0
+var _soz: Label3D = null
+var _soz_t: float = 0.0
+
+
+func setup(wd) -> void:
+	w = wd
+	if not ENABLED:
+		set_process(false)
+		return
+	_rng.randomize()
+	_mat = StandardMaterial3D.new()
+	_mat.vertex_color_use_as_albedo = true
+	_mat.roughness = 0.85
+
+
+func _icerde() -> bool:
+	return w.mekan != null and bool(w.mekan.get("inside"))
+
+
+func _saat() -> bool:
+	var h: float = Game.hour()
+	return (h >= 8.0 and h < 12.0) or (h >= 16.0 and h < 19.0)
+
+
+func _process(delta: float) -> void:
+	if w == null or w.main == null or w.city == null or Game.paused:
+		return
+	_an += delta
+	if _soz != null:
+		_soz_t -= delta
+		_soz.visible = _soz_t > 0.0
+	if not _e.is_empty():
+		_adim(delta)
+		return
+	_bekle -= delta
+	if _bekle > 0.0:
+		return
+	_bekle = _rng.randf_range(120.0, 240.0)
+	if not _saat() or _icerde() or bool(w.main.car.driving):
+		return
+	var yer: Dictionary = _yer_bul(w.main.player.position / PX)
+	if yer.is_empty():
+		_bekle = 25.0
+		return
+	_kur(yer)
+
+
+func _yer_bul(pm: Vector2) -> Dictionary:
+	var c = w.city
+	for _i in range(40):
+		var aci: float = _rng.randf() * TAU
+		var r: float = _rng.randf_range(15.0, 45.0)
+		var q: Vector2 = pm + Vector2(cos(aci), sin(aci)) * r
+		var tx: int = int(floor(q.x / 6.0))
+		var ty: int = int(floor(q.y / 6.0))
+		var t: int = int(c.t_at(tx, ty))
+		if t != T_ROAD and t != T_STREET:
+			continue
+		for s in 4:
+			var nv: Vector2i = NB[s]
+			if int(c.t_at(tx + nv.x, ty + nv.y)) != T_BUILD:
+				continue
+			var yan: Vector2i = Vector2i(-nv.y, nv.x)
+			# çırağın yürüyeceği düz kaldırım: iki yönde en az 2 karo
+			var ok: bool = true
+			for k in [-2, -1, 1, 2]:
+				if int(c.t_at(tx + yan.x * int(k), ty + yan.y * int(k))) != t:
+					ok = false
+					break
+			if not ok:
+				continue
+			if float(c.height_at(tx + nv.x, ty + nv.y)) < 9.5:
+				continue
+			var p: Vector2 = Vector2(float(tx) * 6.0 + 3.0, float(ty) * 6.0 + 3.0)
+			if not Game.nearest_venue(p * PX, 6.0 * PX).is_empty():
+				continue
+			return {"c": p, "n": Vector2(nv), "al": Vector2(yan)}
+	return {}
+
+
+func _kutu(st: SurfaceTool, p: Vector2, a: Vector2, n: Vector2, ha: float, hn: float, y0: float, y1: float, col: Color) -> void:
+	var q0: Vector2 = p - a * ha - n * hn
+	var q1: Vector2 = p + a * ha + n * hn
+	var mn: Vector2 = Vector2(minf(q0.x, q1.x), minf(q0.y, q1.y))
+	var mx: Vector2 = Vector2(maxf(q0.x, q1.x), maxf(q0.y, q1.y))
+	VM.box(st, Vector3((mn.x + mx.x) * 0.5, (y0 + y1) * 0.5, (mn.y + mx.y) * 0.5), Vector3(mx.x - mn.x, y1 - y0, mx.y - mn.y), col)
+
+
+func _model(ad: String, parent: Node3D) -> Dictionary:
+	var nd: Node3D = KR.yukle(ad)
+	if nd == null:
+		return {}
+	parent.add_child(nd)
+	var d: Dictionary = KR.hazirla(nd)
+	if d.get("sk") == null:
+		nd.queue_free()
+		return {}
+	return d
+
+
+func _kur(yer: Dictionary) -> void:
+	var c: Vector2 = yer["c"]
+	var n: Vector2 = yer["n"]
+	var al: Vector2 = yer["al"]
+	var y0: float = TR3.at(c.x + n.x * 2.6, c.y + n.y * 2.6) + WALK_Y
+	var kok: Node3D = Node3D.new()
+	add_child(kok)
+	# balkon: cepheden 0.85 m taşan döşeme + demir korkuluk + saksı
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var bp: Vector2 = c + n * 2.55
+	var by: float = y0 + KAT_Y
+	_kutu(st, bp, al, n, 1.0, 0.45, by - 0.14, by, Color(0.78, 0.76, 0.72))
+	var dem: Color = Color(0.18, 0.18, 0.2)
+	_kutu(st, bp - n * 0.42, al, n, 1.0, 0.02, by + 0.92, by + 0.97, dem)
+	for i in range(11):
+		var u: float = -0.95 + 0.19 * float(i)
+		_kutu(st, bp - n * 0.42 + al * u, al, n, 0.012, 0.012, by, by + 0.95, dem)
+	for sg in [-1.0, 1.0]:
+		_kutu(st, bp + al * 0.98 * float(sg), al, n, 0.02, 0.42, by + 0.92, by + 0.97, dem)
+	_kutu(st, bp + al * 0.75 - n * 0.25, al, n, 0.12, 0.12, by, by + 0.22, Color(0.7, 0.35, 0.2))     # saksı
+	_kutu(st, bp + al * 0.75 - n * 0.25, al, n, 0.16, 0.16, by + 0.22, by + 0.45, Color(0.2, 0.5, 0.2))
+	_kutu(st, bp - al * 0.2 + n * 0.43, al, n, 0.42, 0.02, by, by + 2.1, Color(0.35, 0.25, 0.18))     # balkon kapısı
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = _mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 120.0
+	kok.add_child(mi)
+	# sepet + ip (ayrı düğümler, boyu kodla değişir)
+	var sepet: MeshInstance3D = MeshInstance3D.new()
+	var s2: SurfaceTool = SurfaceTool.new()
+	s2.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var has: Color = Color(0.72, 0.56, 0.3)
+	VM.box(s2, Vector3(0.0, 0.14, 0.0), Vector3(0.42, 0.26, 0.32), has)
+	VM.box(s2, Vector3(0.0, 0.27, 0.0), Vector3(0.44, 0.03, 0.34), has.darkened(0.2))
+	VM.box(s2, Vector3(0.0, 0.42, 0.0), Vector3(0.03, 0.3, 0.03), has.darkened(0.25))                # sap
+	VM.box(s2, Vector3(0.0, 0.56, 0.0), Vector3(0.3, 0.03, 0.03), has.darkened(0.25))
+	VM.box(s2, Vector3(0.06, 0.29, 0.04), Vector3(0.14, 0.02, 0.1), Color(0.97, 0.97, 0.95))          # kâğıt liste
+	s2.generate_normals()
+	sepet.mesh = s2.commit()
+	sepet.material_override = _mat
+	sepet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	kok.add_child(sepet)
+	var dolu: MeshInstance3D = MeshInstance3D.new()                        # çırağın koyduğu ekmek + poşet
+	var s3: SurfaceTool = SurfaceTool.new()
+	s3.begin(Mesh.PRIMITIVE_TRIANGLES)
+	VM.box(s3, Vector3(-0.06, 0.33, 0.0), Vector3(0.34, 0.1, 0.12), Color(0.85, 0.62, 0.3))
+	VM.box(s3, Vector3(0.1, 0.36, 0.05), Vector3(0.16, 0.18, 0.12), Color(0.95, 0.95, 0.97))
+	s3.generate_normals()
+	dolu.mesh = s3.commit()
+	dolu.material_override = _mat
+	dolu.visible = false
+	sepet.add_child(dolu)
+	var ip: MeshInstance3D = MeshInstance3D.new()
+	var bm: BoxMesh = BoxMesh.new()
+	bm.size = Vector3(0.012, 1.0, 0.012)
+	ip.mesh = bm
+	var im: StandardMaterial3D = StandardMaterial3D.new()
+	im.albedo_color = Color(0.85, 0.82, 0.7)
+	ip.material_override = im
+	kok.add_child(ip)
+	var teyze: Dictionary = _model("teyze", kok)
+	if not teyze.is_empty():
+		var tn: Node3D = teyze["n"]
+		var tp: Vector2 = bp + n * 0.05
+		tn.position = Vector3(tp.x, by, tp.y)
+		tn.rotation.y = atan2(n.x, n.y)                       # sokağa (−n) bak
+	var cikis: Vector2 = c + n * 1.95
+	var ust: Vector3 = Vector3(bp.x - n.x * 0.5, by + 0.95, bp.y - n.y * 0.5)
+	_e = {"kok": kok, "sepet": sepet, "dolu": dolu, "ip": ip, "teyze": teyze, "cirak": {}, "ust": ust,
+		"alt_y": TR3.at(ust.x, ust.z) + WALK_Y,
+		"hal": "seslen", "t": 3.0, "y": ust.y - 0.6, "c": c, "n": n, "al": al, "cikis": cikis,
+		"liste": _rng.randi() % LISTE.size(), "ben": false, "cp": Vector2.ZERO, "cyon": 1.0}
+	_sepet_ciz()
+	_balon(String(SESLEN[_rng.randi() % SESLEN.size()]), Vector3(ust.x, ust.y + 1.3, ust.z))
+
+
+func _sepet_ciz() -> void:
+	var ust: Vector3 = _e["ust"]
+	var y: float = float(_e["y"])
+	var sepet: MeshInstance3D = _e["sepet"]
+	sepet.position = Vector3(ust.x, y, ust.z)
+	var ip: MeshInstance3D = _e["ip"]
+	var L: float = maxf(ust.y - (y + 0.56), 0.02)
+	ip.scale = Vector3(1.0, L, 1.0)
+	ip.position = Vector3(ust.x, y + 0.56 + L * 0.5, ust.z)
+
+
+func _kaldir() -> void:
+	if not _e.is_empty():
+		var kok: Node3D = _e["kok"]
+		if is_instance_valid(kok):
+			kok.queue_free()
+	_e = {}
+
+
+func _adim(delta: float) -> void:
+	var kok: Node3D = _e["kok"]
+	if not is_instance_valid(kok):
+		_e = {}
+		return
+	kok.visible = not _icerde()
+	var pm: Vector2 = w.main.player.position / PX
+	var c: Vector2 = _e["c"]
+	if pm.distance_to(c) > 110.0:
+		_kaldir()
+		return
+	var teyze: Dictionary = _e["teyze"]
+	var hal: String = String(_e["hal"])
+	if not teyze.is_empty():
+		KR.poz(teyze, "konus" if hal == "seslen" or hal == "cek" else "dur", _an, 0.7)
+	var ust: Vector3 = _e["ust"]
+	var alt: float = float(_e["alt_y"])
+	match hal:
+		"seslen":
+			_e["t"] = float(_e["t"]) - delta
+			if float(_e["t"]) <= 0.0:
+				_e["hal"] = "indir"
+		"indir":
+			_e["y"] = maxf(alt, float(_e["y"]) - 0.9 * delta)
+			_sepet_ciz()
+			if float(_e["y"]) <= alt + 0.001:
+				_e["hal"] = "bekle"
+				_e["t"] = CIRAK_GEL
+		"bekle":
+			_e["t"] = float(_e["t"]) - delta
+			if float(_e["t"]) <= 0.0:
+				if bool(_e["ben"]):
+					_e["hal"] = "cek"
+					_e["t"] = 2.0
+				else:
+					_cirak_kur()
+		"cirak":
+			_cirak_adim(delta)
+		"cek":
+			_e["t"] = float(_e["t"]) - delta
+			if float(_e["t"]) > 0.0:
+				return
+			_e["y"] = minf(ust.y - 0.6, float(_e["y"]) + 0.7 * delta)
+			_sepet_ciz()
+			if float(_e["y"]) >= ust.y - 0.601:
+				_e["hal"] = "bitti"
+				_e["t"] = 4.0
+				if pm.distance_to(c) < 45.0:
+					_balon("Allah razı olsun evladım!", Vector3(ust.x, ust.y + 1.3, ust.z))
+		"bitti":
+			_e["t"] = float(_e["t"]) - delta
+			if float(_e["t"]) <= 0.0:
+				# teyze ve sepet içeri; balkon bir süre kalsın diye düğümü 20 sn sonra sil
+				if not teyze.is_empty() and is_instance_valid(teyze["n"]):
+					(teyze["n"] as Node3D).visible = false
+				(_e["sepet"] as Node3D).visible = false
+				(_e["ip"] as Node3D).visible = false
+				_e["hal"] = "son"
+				_e["t"] = 20.0
+		"son":
+			_e["t"] = float(_e["t"]) - delta
+			if float(_e["t"]) <= 0.0:
+				_kaldir()
+
+
+func _cirak_kur() -> void:
+	var kok: Node3D = _e["kok"]
+	var d: Dictionary = _model("bakkal", kok)
+	_e["hal"] = "cirak"
+	if d.is_empty():
+		(_e["dolu"] as Node3D).visible = true
+		_e["hal"] = "cek"
+		_e["t"] = 1.0
+		return
+	var al: Vector2 = _e["al"]
+	var cikis: Vector2 = _e["cikis"]
+	var yon: float = 1.0 if _rng.randf() < 0.5 else -1.0
+	_e["cirak"] = d
+	_e["cyon"] = yon
+	_e["cp"] = cikis + al * yon * 11.0
+	_e["chal"] = "gel"
+	_e["t"] = 0.0
+
+
+func _cirak_adim(delta: float) -> void:
+	var d: Dictionary = _e["cirak"]
+	if d.is_empty():
+		return
+	var nd: Node3D = d["n"]
+	var cikis: Vector2 = _e["cikis"]
+	var al: Vector2 = _e["al"]
+	var p: Vector2 = _e["cp"]
+	var ch: String = String(_e["chal"])
+	var hedef: Vector2 = cikis - al * float(_e["cyon"]) * 0.6
+	if ch == "don":
+		hedef = cikis + al * float(_e["cyon"]) * 12.0
+	if ch == "koy":
+		KR.poz(d, "sat", _an, 1.1)
+		var u3: Vector3 = _e["ust"]
+		var yn: Vector2 = Vector2(u3.x, u3.z) - p
+		nd.rotation.y = atan2(-yn.x, -yn.y)
+		_e["t"] = float(_e["t"]) - delta
+		if float(_e["t"]) <= 0.0:
+			(_e["dolu"] as Node3D).visible = true
+			_e["chal"] = "don"
+			_e["hal"] = "cirak"
+			_e["cek_bas"] = true
+		nd.position = Vector3(p.x, TR3.at(p.x, p.y) + WALK_Y, p.y)
+		return
+	var dv: Vector2 = hedef - p
+	if dv.length() < 0.15:
+		if ch == "gel":
+			_e["chal"] = "koy"
+			_e["t"] = 4.0
+			return
+		nd.visible = false
+		_e["hal"] = "cek"
+		_e["t"] = 1.0
+		return
+	p += dv.normalized() * minf(dv.length(), 1.15 * delta)
+	_e["cp"] = p
+	nd.position = Vector3(p.x, TR3.at(p.x, p.y) + WALK_Y, p.y)
+	nd.rotation.y = atan2(-dv.x, -dv.y)
+	KR.poz(d, "yuru", _an, 1.1)
+	# çırak dönerken teyze sepeti çekmeye başlasın
+	if ch == "don" and bool(_e.get("cek_bas", false)) and p.distance_to(cikis) > 3.0:
+		_e["cek_bas"] = false
+		var ust: Vector3 = _e["ust"]
+		if (w.main.player.position / PX).distance_to(Vector2(_e["c"])) < 45.0:
+			_balon("Cemal'e selam söyle!", Vector3(ust.x, ust.y + 1.3, ust.z))
+
+
+func _balon(s: String, p: Vector3) -> void:
+	if _soz == null:
+		_soz = Label3D.new()
+		_soz.font = FONT
+		_soz.font_size = 40
+		_soz.pixel_size = 0.0045
+		_soz.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_soz.outline_size = 10
+		_soz.modulate = Color(0.85, 0.95, 1.0)
+		add_child(_soz)
+	_soz.text = s
+	_soz.position = p
+	_soz_t = 3.5
+	_soz.visible = true
+
+
+# ---------- etkileşim ----------
+func _yakin() -> bool:
+	if not ENABLED or _e.is_empty() or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
+		return false
+	if String(_e["hal"]) != "bekle":
+		return false
+	var ust: Vector3 = _e["ust"]
+	var pm: Vector2 = w.main.player.position / PX
+	return pm.distance_to(Vector2(ust.x, ust.z)) < 2.2
+
+
+func hud_prompt() -> Dictionary:
+	if not _yakin():
+		return {}
+	return {"prompt": "Balkondan inen sepet", "prompt_sub": "E: listeyi oku · teyzeye seslen · ben götürürüm", "prompt_key": "E"}
+
+
+func key_e() -> bool:
+	if not _yakin():
+		return false
+	_e["t"] = maxf(float(_e["t"]), 12.0)                   # oyuncu ilgilenirken çırak gelmesin
+	w.main.menu.open("İpe bağlı hasır sepet kaldırımda bekliyor. Yukarıdan teyze bakıyor.", [
+		{"t": "Listeyi oku", "cb": _liste},
+		{"t": "Teyzeye seslen", "cb": _seslen},
+		{"t": "\"Teyze, ben götürürüm!\" (bakkala sen git)", "cb": _gotur}])
+	return true
+
+
+func _liste() -> void:
+	Game.advance_minutes(1)
+	Game.toast.emit(String(LISTE[int(_e.get("liste", 0)) % LISTE.size()]))
+
+
+func _seslen() -> void:
+	Game.advance_minutes(3)
+	Game.toast.emit(String(TEYZE_SOZ[_rng.randi() % TEYZE_SOZ.size()]))
+
+
+func _gotur() -> void:
+	if _e.is_empty() or bool(_e["ben"]):
+		return
+	_e["ben"] = true
+	Game.advance_minutes(10)
+	Game.vicdan += 2
+	Game.stats_changed.emit()
+	(_e["dolu"] as Node3D).visible = true
+	_e["t"] = 0.5
+	Game.toast.emit("Listeyi alıp köşedeki bakkala gittin. Cemal \"Ayşe teyzenin sepeti mi? Peyniri Ezine olacak\" deyip paketledi, para üstünü saydı. Sepete koydun; teyze yukarıdan \"Zabıta da olsa iyi çocuk\" dedi. (Vicdan +2)")

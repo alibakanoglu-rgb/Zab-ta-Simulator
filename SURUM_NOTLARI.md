@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v213 — 03.12.2026 (test bekliyor)
+- **Balkondan sepet sarkıtan teyze (D8c).** Sabah (08-12) ve akşamüstü (16-19) ara ara yakındaki üç katlı ya da daha yüksek bir binanın ikinci katında balkona bir teyze çıkar, "Cemaaal! Bir ekmek, yarım peynir!" diye seslenip ipli hasır sepeti yavaşça kaldırıma indirir (balkon: döşeme, demir korkuluk, saksı, balkon kapısı).
+- Sepette kâğıda yazılmış liste ve para var. Bir süre sonra **bakkal çırağı** kaldırım boyunca gelir, sepete ekmek ve poşeti koyar, döner; teyze sepeti çeker ("Allah razı olsun evladım!"), içeri girer.
+- Sepet yerdeyken **E**: listeyi oku ("Yarım kilo beyaz peynir, Ezine olsun, Cemal bilir"...), teyzeye seslen, ya da **"Teyze, ben götürürüm!"** — bakkala sen gidersin (10 dk, **Vicdan +2**), sepet dolu çıkar.
+- **Test:** sabah 09.00'da yarımadanın apartmanlı sokaklarında 2-4 dakika dolaş; mavi baloncukla seslenen teyzeyi bul, sepetin inişini ve çırağı izle, E menüsünü dene.
+- **Riskler:** düşük. Balkon mevcut cephe balkonları/cumbalarıyla üst üste binebilir; teyze modeli balkon korkuluğunun arkasında yarım görünür. Çırak kaldırımda düz yürür, kaldırım eşyalarının içinden geçebilir.
+- **Kapatma:** `world3d/sepet3d.gd` → `ENABLED = false`.
+
 ## v212 — 03.12.2026 (test bekliyor)
 - **Ocakbaşı ve ızgara dumanı (D-GRAFİK).** Adı ızgara/mangal çağrıştıran yemek mekânlarının (köfteci, kebapçı, balıkçı, dönerci, tantunici, ocak, pide, meyhane...) cephesinde kapının yanında **paslanmaz çelik davlumbaz kanalı**: duvardan çıkan dirsek, 2 m dikey boru, kelepçeler, yağmur şapkası. Şapkanın ağzından sıcak gri-kahve **ızgara dumanı** yükselir, rüzgârla yatar, dağılır.
 - Gece dumanın çıkış ağzı ızgara ateşinin turuncusunu alır; yoğunluk saate göre: öğle (11-15) ve akşam (18-23) dolu, ikindi yarı, gece söner. Balık-ekmek teknesi gibi cephesi olmayan mekânlarda duman ızgara hizasından (1.2 m) çıkar, balıkçılar 10-22 tüter.
