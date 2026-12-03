@@ -48,6 +48,46 @@
 			"kategori": ["ulasim"],
 			"saat": [0.0, 24.0],
 			"kapali_gun": []
+		},
+		"muhtar": {
+			"ad": "Muhtarlık (v193 D9, world3d/ic_sablon/dukkan_ici3d.gd)",
+			"anahtar": ["Muhtarlığı"],
+			"haric": [],
+			"kategori": ["kamu"],
+			"saat": [9.0, 17.0],
+			"kapali_gun": [5, 6]
+		},
+		"kirtasiye": {
+			"ad": "Kırtasiye + fotokopi (v193 D9)",
+			"anahtar": ["Kırtasiye", "kırtasiye", "Fotokopi"],
+			"haric": [],
+			"kategori": ["esnaf"],
+			"saat": [8.0, 20.0],
+			"kapali_gun": [6]
+		},
+		"terzi": {
+			"ad": "Terzi (v193 D9)",
+			"anahtar": ["Terzi"],
+			"haric": ["İş Hanı"],
+			"kategori": ["esnaf"],
+			"saat": [9.0, 19.0],
+			"kapali_gun": [6]
+		},
+		"kundura": {
+			"ad": "Ayakkabı tamircisi (v193 D9)",
+			"anahtar": ["Kundura", "Ayakkabı Tamir"],
+			"haric": [],
+			"kategori": ["esnaf"],
+			"saat": [8.5, 19.0],
+			"kapali_gun": [6]
+		},
+		"cilingir": {
+			"ad": "Çilingir (v193 D9; kapalıyken camda 7/24 acil numara)",
+			"anahtar": ["Çilingir"],
+			"haric": [],
+			"kategori": ["esnaf"],
+			"saat": [8.0, 21.0],
+			"kapali_gun": []
 		}
 	}
 }

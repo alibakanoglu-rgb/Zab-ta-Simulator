@@ -28,7 +28,7 @@ _(boş)_
 **D6b. Sokak tipleri devamı (v191 sonrası):** kurye **motorla** (kaldırıma çıkan motor = zabıta olayı; scooter3d/trafik ile), bozacının gerçek sesi (sfx "boza" kaydı yok: kullanıcıdan ya da sentez), semt ağırlığı (hamal yalnız Eminönü/Mahmutpaşa/Sirkeci, rehber yalnız Sultanahmet/Galata çevresi, midyeci kıyıya yakın), çöpçünün süpürürken toz parçacığı, kapıcının apartman kapısına ekmek bırakması.
 **D7b. Kediler devamı (v189 sonrası):** gece kedi kavgası sesi/olayı, kedinin konteynerden poşet çekmesi (cop_denetimi ile bağ), kayıp kedi "Pamuk" ilanı (v185 afişi) ile küçük arama olayı, mama kabı boşsa oyuncu doldurabilsin (marketten mama).
 **D8b. Kaldırım detayı devamı (v190 sonrası):** çamaşırların rüzgârda sallanması (facade_life3d şimdi durağan; vertex shader ile salınım), posta kutusu, apartman kapısının açılıp kapanması + kapıcının ekmek dağıtması (D6 kapıcı modeliyle), değnekçinin araba park ettirme animasyonu (yanına park aracı yanaşsın).
-**D9. Muhtarlık + tek oda dükkân şablonları:** muhtarlık (dedikodu/ihbar), kırtasiye-fotokopi, terzi, ayakkabı tamircisi, çilingir (D0 tabanıyla).
+**D9b. Mahalle dükkânları devamı (v193 sonrası):** aynı `dukkan_ici3d.gd` tabanına nalbur, çamaşırhane, emlakçı (Vefa Emlak var, girilemiyor), döviz bürosu eklenebilir (tür başına ~60 satır); muhtar modeli D5'te kasketli kendi modeline geçer; muhtarlık ilan panosundaki "kayıp kedi Pamuk" D7b arama olayına bağlanır.
 **D10. Şehir ritmi:** saat/gün tablosu (fırın kuyruğu, okul zili, öğle arası, akşam trafiği, gece bozacı, çöp kamyonu; Pazartesi pazar, Cumartesi düğün konvoyu) — mevcut sistemlerin yoğunluk çarpanlarını tek tablodan sürer.
 **D11+.** Defterdeki diğer türler sırayla: döviz/kuyumcu, hamam, oto sanayi, halı saha, düğün salonu içi, vergi dairesi numaratörü, emlakçı, benzinlik market.
 
@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v193: D9 muhtarlık + tek oda dükkânlar (`world3d/ic_sablon/dukkan_ici3d.gd`: muhtar/kırtasiye/terzi/kundura/çilingir; 15 yeni mekân `tools/mekan_ekle.py` MUHTAR/DUKKAN; muhtar ihbarı haritaya olay işaretler).
 - v192: D-GRAFİK pencere ışıkları saate göre (`world3d/pencere3d.gd` + city.gdshader `saat`: hane başına yakma/yatma/kalkma saati, TV titreşimi, LED/ampul/gece lambası).
 - v191: D6 sokak insan tipleri (10 yeni fabrika modeli + aksesuar: semer, süpürge, reflektör, midye tepsisi, güğüm, boya sandığı, saz, bayrak, kurye kutusu; `world3d/sokak_tipleri3d.gd` saat çizelgesi, kestane arabası, turist grubu, E menüleri/denetim).
 - v190: D8 kaldırım detayı (`world3d/kaldirim3d.gd`: rögar + açık rögar/duba/ihbar, yangın musluğu, kiralık/satılık pankartı + kapı ilanı araması, değnekçi menüsü).

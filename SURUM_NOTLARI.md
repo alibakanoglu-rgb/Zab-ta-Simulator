@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v193 — 03.12.2026 (test bekliyor)
+- **Muhtarlık + mahalle dükkânları (D9).** Yarımadaya (ve eski İstanbul haritasına) 7 **muhtarlık** ve 8 yeni dükkân eklendi; mevcut "Fotokopici ve kırtasiye", "Karagümrük Terzisi" de artık girilebilir. Kapıda cepheye dik levha (MUHTARLIK lacivert, KIRTASİYE kırmızı ışıklı, ÇİLİNGİR 7/24 sarı ışıklı...).
+- **Muhtarlık içi:** yeşil çuhalı masa, mühür ve ıstampa, bekleme sandalyelerinde teyzeler, köşede çay ocağı ve aza, sağ duvarda 1978 baskı mahalle haritası, ilan panosu (kayıp kedi Pamuk, satılık kanepe, su kesintisi...). E: **ikametgâh**, **dedikodu**, **"İhbar var mı?"** → yakındaki bir sokak olayını haritana işaretler (günde bir, Vicdan +1), çay ikramı (+5 enerji).
+- **Kırtasiye-fotokopi** (öğrenci kuyruğu, ıslak imza için mavi kalem), **terzi** (dikiş makinesinde oturan usta, manken, deneme kabini; üniforma paçası kısaltılır, aynada fark görülür; düğme bedava → Vicdan +1), **kundura tamircisi** (numaralı ayakkabı rafları, demir pabuç, cila makinesi; ökçe +4 enerji, boya-cila), **çilingir** (anahtar taslağı duvarı, kopyalama makinesi, kilit vitrini, çelik kapı numunesi; kapalıyken camdaki 7/24 numarayı arayabilirsin).
+- Her dükkânda **denetim** (ruhsat, fiyat listesi, kaldırım işgali) ve sohbet; içeride türüne özel laf baloncukları.
+- **Test:** M haritasında "Muhtarlığı" adlı bir mekâna git (ör. Mollafenari, Eminönü), 09-17 arası E ile gir, masada "İhbar var mı?" → harita hedefi; Sirkeci Kundura Tamircisi, Aksaray Çilingir 7/24 (gece kapıda E).
+- **Riskler:** düşük (yeni mekân verisi + yeni tür modülü). Muhtar oturan modelin koltuğa oturuşu eczane tansiyon köşesiyle aynı düzende; Pazar/Cumartesi muhtarlık kapalı.
+- **Kapatma:** `world3d/ic_sablon/dukkan_ici3d.gd` → `ENABLED = false` (beş tür birden; kapılar eskisi gibi). Mekân kayıtları `tools/mekan_ekle.py` MUHTAR/DUKKAN listeleriyle eklendi.
+
 ## v192 — 03.12.2026 (test bekliyor)
 - **Şehir akşam yavaş yavaş yanıyor (grafik turu).** Pencere ışıkları artık saate bağlı: her hane akşam 16.50-19.10 arası kendi saatinde ışığını yakar, gece 22.00-02.10 arası kendi saatinde yatar; sabah 05.30-07.50 arası bir saatliğine **mutfak ışıkları** yanar. Gece yarısından sonra şehir belirgin şekilde kararır.
 - **Ev ev farklı ışık:** sıcak sarı ampul, beyaz LED avize, saat 19.00'dan sonra bazı evlerde **televizyonun mavi titreşimi** (sahne değiştikçe parlaklık oynar), yatmadan önce bazı evlerde yalnız loş gece lambası.

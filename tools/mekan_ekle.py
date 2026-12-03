@@ -98,6 +98,28 @@ ISHANI = [
 	("Taksim Sıraselviler İş Hanı", "Taksim", "Avukatlar, emlakçılar ve gece yarısına kadar çalışan bir terzi."),
 ]
 
+# v193 D9: muhtarlıklar + tek oda dükkânlar (world3d/ic_sablon/dukkan_ici3d.gd)
+MUHTAR = [
+	("Mollafenari Mahallesi Muhtarlığı", "Eminönü", "Mühür masada, çaydanlık ocakta; mahallenin bütün haberi buradan geçer."),
+	("Mimar Kemalettin Mahallesi Muhtarlığı", "Aksaray-Laleli", "İkametgâh almaya gelen toptancı, kalırken üç dedikodu öğrenir."),
+	("Balat Mahallesi Muhtarlığı", "Fener-Balat", "Duvarda 1970'lerden mahalle haritası; ilan panosunda kayıp kedi Pamuk."),
+	("Kumkapı Mahallesi Muhtarlığı", "Kumkapı-Yenikapı", "Muhtar balıkçıların hepsini adıyla bilir, martıları da yüzünden."),
+	("Süleymaniye Mahallesi Muhtarlığı", "Süleymaniye-Vefa", "Bozacı akşam uğrar, muhtar 'bugün kim ne dedi' defterini kapatır."),
+	("Kemankeş Mahallesi Muhtarlığı", "Karaköy-Galata", "Turistler yol sorar, muhtar haritayı açar, bir saat anlatır."),
+	("Kocamustafapaşa Mahallesi Muhtarlığı", "Samatya-Yedikule", "Emekliler sabah gazetesini burada okur; muhtar sayfaları sırayla dağıtır."),
+]
+
+DUKKAN = [
+	("Vefa Kırtasiye ve Fotokopi", "Süleymaniye-Vefa", "Fotokopi makinesi sınav haftası hiç soğumaz."),
+	("Çapa Kırtasiye", "Çapa-Şehremini", "Hastane formu, okul defteri, ıslak imza mürekkebi: hepsi aynı rafta."),
+	("Kumkapı Terzisi", "Kumkapı-Yenikapı", "Paça kısaltma yirmi dakika, 'yarın gel' iki gün."),
+	("Sirkeci Kundura Tamircisi", "Sirkeci", "Pençe, ökçe, fermuar; tezgâhta otuz yıllık demir pabuç."),
+	("Beyazıt Kundura Tamir", "Beyazıt", "Sahaf öğrencilerinin eskiyen botları burada ikinci baharını yaşar."),
+	("Aksaray Çilingir 7/24", "Aksaray-Laleli", "Kapıda kalana gece yarısı da gelir; anahtar kopyası beş dakika."),
+	("Eminönü Çilingir ve Anahtar", "Eminönü", "Duvarda bin anahtar taslağı, ustada bir tek tornavida."),
+	("Balat Çilingir", "Fener-Balat", "Eski evlerin kocaman kilitlerini bilen son usta."),
+]
+
 
 def yukle(bolge_dir):
 	vp = KOK / bolge_dir / "venues.json"
@@ -156,7 +178,7 @@ def main():
 	yp, yv, yt = yukle("data/yarimada")
 	nid = max(v["id"] for v in iv) + 1
 	ek_i = ek_y = 0
-	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI]
+	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN]
 	for ad, semt, acik, kat, onem in liste:
 		if any(v["n"] == ad for v in iv):
 			continue

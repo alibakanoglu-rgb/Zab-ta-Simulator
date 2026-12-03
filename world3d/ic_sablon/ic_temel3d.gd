@@ -24,6 +24,11 @@ const TURLER: Dictionary = {
 	"eczane": preload("res://world3d/ic_sablon/eczane_ici3d.gd"),     # v182 D4
 	"ishani": preload("res://world3d/ic_sablon/ishani_ici3d.gd"),     # v183 D-KAT (çok katlı bina)
 	"metro": preload("res://world3d/ic_sablon/metro_ici3d.gd"),       # v187 K7a (bilet holü)
+	"muhtar": preload("res://world3d/ic_sablon/dukkan_ici3d.gd"),     # v193 D9 (beş tür tek dosyada)
+	"kirtasiye": preload("res://world3d/ic_sablon/dukkan_ici3d.gd"),
+	"terzi": preload("res://world3d/ic_sablon/dukkan_ici3d.gd"),
+	"kundura": preload("res://world3d/ic_sablon/dukkan_ici3d.gd"),
+	"cilingir": preload("res://world3d/ic_sablon/dukkan_ici3d.gd"),
 }
 
 var _ic = null                               # aktif tür modülü (içerideyken)
@@ -44,7 +49,7 @@ func setup(wd) -> void:
 	var tl = d.get("turler", {})
 	if tl is Dictionary:
 		for k in (tl as Dictionary).keys():
-			if TURLER.has(String(k)):
+			if TURLER.has(String(k)) and bool((TURLER[String(k)] as Script).get_script_constant_map().get("ENABLED", true)):
 				_ic_tur[String(k)] = tl[k]
 
 
