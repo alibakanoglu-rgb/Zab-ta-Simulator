@@ -15,6 +15,8 @@ const CS = preload("res://world3d/carsi3d.gd")         # v103 çarşı tente diz
 const MO = preload("res://world3d/moda3d.gd")          # v100 Moda kafe tentesi + masalar (MO.ENABLED)
 const ET = preload("res://world3d/esnaf_tabela3d.gd")    # v53 H10c esnaf tabelaları (ET.ENABLED)
 const SW = preload("res://world3d/salinim3d.gd")         # v195 çamaşır salınımı (SW.ENABLED)
+const NRM4: Array = [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]   # buildings3d.NRM ile aynı
+const TENTE_SALINIM: bool = true                         # v218: dükkân tentesi + çarşı tekstili rüzgârda (false → durağan)
 
 const CLOTHES: Array = [Color(0.95, 0.95, 0.93), Color(0.25, 0.4, 0.75), Color(0.8, 0.2, 0.2), Color(0.95, 0.8, 0.3),
 	Color(0.9, 0.6, 0.7), Color(0.15, 0.18, 0.3), Color(0.4, 0.65, 0.4), Color(0.6, 0.6, 0.62)]
@@ -94,6 +96,27 @@ func _bez(sd: SurfaceTool, a: Vector3, b2: Vector3, c: Vector3, d: Vector3, n: V
 	sd.set_uv2(onceki)
 
 
+# v218: genel salınan dörtgen (a, b2 sabit/üst kenar ağırlığı w0; c, d alt/dış kenar ağırlığı w1). _bez ile aynı UV2 kuralı.
+func _salin(sd: SurfaceTool, a: Vector3, b2: Vector3, c: Vector3, d: Vector3, n: Vector3, col: Color, w0: float, w1: float) -> void:
+	sd.set_color(col)
+	sd.set_normal(n)
+	var onceki: Vector2 = KD.sd_uv2
+	var taban: float = onceki.x if onceki.y > 0.5 else -9999.0
+	var ust: Vector2 = Vector2(taban, -1.0 - w0)
+	var alt: Vector2 = Vector2(taban, -1.0 - w1)
+	sd.set_uv2(ust)
+	sd.add_vertex(a)
+	sd.add_vertex(b2)
+	sd.set_uv2(alt)
+	sd.add_vertex(c)
+	sd.set_uv2(ust)
+	sd.add_vertex(a)
+	sd.set_uv2(alt)
+	sd.add_vertex(c)
+	sd.add_vertex(d)
+	sd.set_uv2(onceki)
+
+
 # Bir sokak cephesi. cu0..cu1 = cumba aralığı (oraya klima konmaz), entrance = apartman girişi bu cephede.
 # dd = üst katların cepheden çıkması (eski evde 0.6 m).
 func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: float, sty: int, cu0: float, cu1: float, entrance: bool, dd: float) -> void:
@@ -150,8 +173,13 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 					ac = CS.awning_color(b)
 				var top: float = gh - 0.15
 				var low: float = gh - 0.75
-				b._q(sd, b._p(s, u0, 0.0, top), b._p(s, u0 + aw, 0.0, top), b._p(s, u0 + aw, ad, low), b._p(s, u0, ad, low), Vector3.UP, ac)
-				b._fq(sd, s, u0, u0 + aw, ad, low - 0.25, low, b._dk(ac, 0.8))
+				if SW.ENABLED and TENTE_SALINIM:
+					# v218: tentenin dış kenarı rüzgârda hafif inip kalkar, saçak bezi sallanır
+					_salin(sd, b._p(s, u0, 0.0, top), b._p(s, u0 + aw, 0.0, top), b._p(s, u0 + aw, ad, low), b._p(s, u0, ad, low), Vector3.UP, ac, 0.0, 0.25)
+					_salin(sd, b._p(s, u0, ad, low), b._p(s, u0 + aw, ad, low), b._p(s, u0 + aw, ad, low - 0.25), b._p(s, u0, ad, low - 0.25), NRM4[s], b._dk(ac, 0.8), 0.0, 0.7)
+				else:
+					b._q(sd, b._p(s, u0, 0.0, top), b._p(s, u0 + aw, 0.0, top), b._p(s, u0 + aw, ad, low), b._p(s, u0, ad, low), Vector3.UP, ac)
+					b._fq(sd, s, u0, u0 + aw, ad, low - 0.25, low, b._dk(ac, 0.8))
 				if b._carsi:
 					CS.shop_front(b, sd, s, u0, gh)
 				if b._moda and rng.randf() < 0.7:

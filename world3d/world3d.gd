@@ -177,6 +177,9 @@ func setup(m) -> void:
 	var salinim = preload("res://world3d/salinim3d.gd").new()   # v195 rüzgârda sallanan çamaşırlar (salinim3d.gd ENABLED)
 	add_child(salinim)
 	salinim.setup(self)
+	var kabartma = preload("res://world3d/kabartma3d.gd").new()   # v218 cephe kabartması: pervaz, silme, derz normalleri (kabartma3d.gd ENABLED)
+	add_child(kabartma)
+	kabartma.setup(self)
 	var move_snd = preload("res://world3d/move_sounds.gd").new()   # adım ve motor sesleri
 	add_child(move_snd)
 	move_snd.setup(self)

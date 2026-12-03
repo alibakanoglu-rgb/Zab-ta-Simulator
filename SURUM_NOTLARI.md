@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v218 — 03.12.2026 (test bekliyor)
+- **Cephe kabartması (D-GRAFİK c).** Bina cepheleri artık ışığı düz bir duvar gibi değil, kabartmalı bir yüzey gibi kırıyor: pencere pervazları kabarık silme (iç kenarı cama, dış kenarı duvara bakar; güneş yandan vurunca bir kenarı parlar, öbürü gölgede), camın girintisinin yan ve üst yüzleri, her kat arasındaki **kat silmesi** (üstü ışık, altı gölge), taş apartmanlarda pencere alınlığı ve zemin kattaki rustik taş derzleri, tuğla binalarda her tuğlanın kenarı, ahşap evlerde tahta bindirmeleri, inik **kepenklerin oluğu**.
+- Geometri eklenmedi; yalnız ışık normali eğiliyor (tek shader, ek çizim yok). 40-90 m arasında yumuşakça söner, uzakta titreşim olmaz. Düşük kalitede kapalı.
+- **Rüzgârda tente ve tekstil:** dükkân tentelerinin dış kenarı hafifçe inip kalkıyor, saçak bezi sallanıyor; çarşı dükkânlarında tente kenarından sarkan kumaşlar rüzgârda dalgalanıyor (v195 çamaşır salınımıyla aynı rüzgâr: yağmurda daha sert).
+- **Test:** sabah 08.00 ya da akşam 17.00'de (güneş alçak, yandan vururken) yarımadada bir apartman cephesine 10-20 m'den bak: pervaz ve silmelerde ışık-gölge çizgileri. Tuğla ve ahşap evlere yakından bak. Gece kepenk inik dükkânın önünde oluk çizgileri. Çarşı sokağında tentelere bak.
+- **Riskler:** orta-düşük. Çok yakından (2-3 m) pervaz kenarında ince parlak/koyu şerit "çizilmiş" gibi görünebilir; arka yüzden bakılan duvarlarda eğim ters görünebilir. Tente saçağı ile tente kenarı arasında rüzgârda 2-3 cm aralık açılabilir.
+- **Kapatma:** kabartma `world3d/kabartma3d.gd` → `ENABLED = false` (ya da `GUC` ile şiddet); tente `world3d/facade_life3d.gd` → `TENTE_SALINIM = false`; çarşı tekstili `world3d/carsi3d.gd` → `TEKSTIL_SALINIM = false`.
+
 ## v217 — 03.12.2026 (test bekliyor)
 - **Şantiye olayları (D-İNŞAAT b).** v210 şantiyeleri artık yaşıyor:
 - **Sabah yedide gürültü:** hafta içi ve Cumartesi 07.00-08.00 arası yakındaki bir şantiyede usta erkenden iskelede matkapla başlar ("VIIIZZZ!", "TAK TAK TAK!"), yan binanın ikinci kat balkonunda komşu teyze bağırır ("Saat yedi! Çocuk uyuyor!", yanına gidersen "Aa, zabıta buradaymış!"). Şantiye önünde **E**: gürültü tutanağı (Amir +1), ustayı sekize kadar çaya gönder (Vicdan +1) ya da teyzeyi dinle. Sekizde kendiliğinden biter: "Artık yasal gürültü!".

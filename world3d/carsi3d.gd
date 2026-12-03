@@ -15,6 +15,10 @@ const WARES: Array = [Color(0.9, 0.3, 0.2), Color(0.95, 0.8, 0.2), Color(0.3, 0.
 const BOX: Color = Color(0.68, 0.53, 0.34)
 const TARP: Color = Color(0.17, 0.36, 0.7)
 const SEMT = preload("res://world3d/semt3d.gd")
+const KD = preload("res://world3d/kaide3d.gd")
+const SW = preload("res://world3d/salinim3d.gd")
+const NRM4: Array = [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]
+const TEKSTIL_SALINIM: bool = true            # v218: tente kenarından sarkan tekstil rüzgârda sallanır
 
 
 static func is_carsi(city, k: int, ax: int, ay: int) -> bool:
@@ -85,5 +89,29 @@ static func shop_front(b, sd: SurfaceTool, s: int, u0: float, gh: float) -> void
 		while u3 < u0 + 2.7:
 			var tc: Color = WARES[rng.randi() % WARES.size()]
 			var hh: float = 0.5 + rng.randf() * 0.4
-			b._fq(sd, s, u3, u3 + 0.3, 1.45, gh - 0.85 - hh, gh - 0.85, tc)
+			if SW.ENABLED and TEKSTIL_SALINIM:
+				_salin(sd, b._p(s, u3, 1.45, gh - 0.85), b._p(s, u3 + 0.3, 1.45, gh - 0.85), b._p(s, u3 + 0.3, 1.45, gh - 0.85 - hh), b._p(s, u3, 1.45, gh - 0.85 - hh), NRM4[s], tc)
+			else:
+				b._fq(sd, s, u3, u3 + 0.3, 1.45, gh - 0.85 - hh, gh - 0.85, tc)
 			u3 += 0.38
+
+
+# v218: asılı tekstil (a, b2 askıda; c, d alt uç) — facade_life3d._bez ile aynı UV2 kuralı (city.gdshader salınımı)
+static func _salin(sd: SurfaceTool, a: Vector3, b2: Vector3, c: Vector3, d: Vector3, n: Vector3, col: Color) -> void:
+	sd.set_color(col)
+	sd.set_normal(n)
+	var onceki: Vector2 = KD.sd_uv2
+	var taban: float = onceki.x if onceki.y > 0.5 else -9999.0
+	var ust: Vector2 = Vector2(taban, -1.0)
+	var alt: Vector2 = Vector2(taban, -1.85)
+	sd.set_uv2(ust)
+	sd.add_vertex(a)
+	sd.add_vertex(b2)
+	sd.set_uv2(alt)
+	sd.add_vertex(c)
+	sd.set_uv2(ust)
+	sd.add_vertex(a)
+	sd.set_uv2(alt)
+	sd.add_vertex(c)
+	sd.add_vertex(d)
+	sd.set_uv2(onceki)

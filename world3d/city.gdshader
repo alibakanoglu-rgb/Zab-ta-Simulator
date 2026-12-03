@@ -15,6 +15,7 @@ uniform float arazi_on = 0.0;
 uniform vec2 arazi_boyut = vec2(1.0, 1.0);
 uniform float saat = -1.0;               // v192: 0-24 ise pencere ışıkları saate göre yanar/söner (pencere3d.gd); -1 eski sabit desen
 uniform float islak_parlak = 0.0;        // v188 D-GRAFİK(a): 1 ise ıslak zemin/birikinti/cam yansır, birikintide damla halkası (islak3d.gd)
+uniform float kabartma = 0.0;            // v218 D-GRAFİK(c): >0 ise cephe kabartması (pervaz, silme, derz, kepenk oluğu) normalle (kabartma3d.gd)
 uniform float salinim = 0.0;             // v195: >0 ise çamaşırlar rüzgârda sallanır (UV2.y < -0.5 işaretli köşeler; salinim3d.gd)
 uniform float kepenk = 0.0;              // v32: 1 ise gece dükkânların çoğu kepenk indirir (facade_life3d.gd)
 varying vec3 wpos;
@@ -155,6 +156,7 @@ void fragment() {
 	else if (kind == 5) { G = -1.0; M = 3.0; wb = vec4(0.42, 0.58, 0.4, 0.62); }
 	if (moda) { M = 3.0; wb = vec4(0.12, 0.88, 0.3, 0.76); }                       // yatay geniş pencere
 	float cell = floor(along / 6.0);
+	vec2 kb = vec2(0.0);                        // v218: kabartma eğimi (x: cephe boyunca +along, y: yukarı)
 	if (wall && wpos.y < G) {
 		// zemin kat: dükkân (vitrin + çizgili tente / kepenk) ya da konut girişi
 		float shop = fract(along / 3.0);
@@ -178,6 +180,7 @@ void fragment() {
 				bool shut = id > 0.85 || (kepenk > 0.5 && id2 > 0.3 && night > 0.3 + 0.4 * id2);
 				if (shut) {
 					c = vec3(0.45, 0.46, 0.48) * (fract(wpos.y / 0.09) < 0.25 ? 0.78 : 1.0);   // oluklu kepenk
+						kb.y = sin(wpos.y * 69.8) * 0.4;                              // v218: kepenk oluğu
 						if (worn) {
 							c = mix(vec3(0.37, 0.48, 0.35), vec3(0.47, 0.44, 0.4), step(0.58, vn(vec2(along, wpos.y) * 3.0))) * (fract(wpos.y / 0.09) < 0.25 ? 0.8 : 1.0);   // soyulmuş yeşil boya
 						}
@@ -187,6 +190,7 @@ void fragment() {
 				}
 			} else if (kind == 2 && fract(wpos.y / 0.45) < 0.08) {
 				c *= 0.82;                                                        // taş derz (rustik zemin)
+				kb.y = fract(wpos.y / 0.45) < 0.04 ? 0.45 : -0.45;              // v218: rustik taş derzi
 			}
 		} else {
 			// konut zemin katı: kapı + küçük pencereler
@@ -231,6 +235,11 @@ void fragment() {
 				if (fract(wpos.y / 0.2) < 0.12 || fract((along + off) / 0.3) < 0.07) {
 					c = mix(c, vec3(0.68, 0.66, 0.62), 0.7);
 				}
+				// v218: tuğla kenarları derze doğru eğilir (alt kenar aşağı, üst kenar yukarı bakar)
+				float fb = fract(wpos.y / 0.2);
+				float fa = fract((along + off) / 0.3);
+				kb.y = fb >= 0.12 && fb < 0.2 ? -0.35 : (fb > 0.92 ? 0.35 : 0.0);
+				kb.x = fa >= 0.07 && fa < 0.12 ? -0.3 : (fa > 0.95 ? 0.3 : 0.0);
 				if (fy < 0.08) {
 					c = vec3(0.62, 0.61, 0.58);
 				}
@@ -239,6 +248,7 @@ void fragment() {
 					c *= 0.9 + 0.14 * rnd(vec2(floor(wpos.y / 0.22), floor(along / 2.7)));   // tahta ton farkı
 					if (fract(wpos.y / 0.22) < 0.16) {
 						c *= 0.72;                                                // bindirme gölgesi
+						kb.y = -0.45;                                             // v218: tahta alt kenarı
 					}
 				} else if (rnd(vec2(cell, 9.0)) > 0.35 && fract(wpos.y / 0.22) < 0.12) {
 					c *= 0.88;                                                    // ahşap tahta kaplama
@@ -247,6 +257,7 @@ void fragment() {
 				c *= 0.93 + 0.07 * rnd(vec2(floor(along * 1.5), 1.0));          // kalkan duvarı lekeleri
 			} else if (fy < 0.05) {
 				c *= 0.82;                                                        // kat silmesi
+				kb.y = fy > 0.025 ? 0.5 : -0.5;                                   // v218: silme üstü ışık, altı gölge
 			}
 			float m = win(fx, fy, wb, 0.05);
 			if ((kind == 5 && wid < 0.86) || (kind == 3 && wid > 0.8)) {
@@ -258,6 +269,7 @@ void fragment() {
 			}
 			if (kind == 2 && m < 0.5 && fy > wb.w + 0.02 && fy < wb.w + 0.1 && fx > wb.x - 0.07 && fx < wb.y + 0.07) {
 				c = mix(c, vec3(0.95, 0.93, 0.88), 0.5);                          // pencere alınlığı
+				kb.y = fy > wb.w + 0.06 ? 0.5 : -0.4;                             // v218: alınlık çıkıntısı
 			}
 			if (worn && m < 0.5 && rnd(vec2(cell, 7.7 + fl)) > 0.5 && fy > wb.z && fy < wb.w
 					&& ((fx > wb.x - 0.13 && fx < wb.x - 0.02) || (fx > wb.y + 0.02 && fx < wb.y + 0.13))) {
@@ -283,6 +295,28 @@ void fragment() {
 						m = 1.0;                                                          // üç bölmeli beyaz doğrama
 					}
 				}
+			}
+			// v218: pervaz kabarık silme (iç yarı cama, dış yarı duvara bakar); cam girintisinin yan yüzleri ortaya bakar
+			if (m > 0.5 && m < 1.5) {
+				float dxl = wb.x - fx;
+				float dxr = fx - wb.y;
+				float dyb = wb.z - fy;
+				float dyt = fy - wb.w;
+				float e = max(max(dxl, dxr), max(dyb, dyt));
+				float sgn = e / 0.05 < 0.5 ? -0.45 : 0.45;
+				if (e == dxl) { kb = vec2(-sgn, 0.0); }
+				else if (e == dxr) { kb = vec2(sgn, 0.0); }
+				else if (e == dyb) { kb = vec2(0.0, -sgn); }
+				else { kb = vec2(0.0, sgn); }
+			} else if (m > 1.5 && m < 2.5) {
+				float exl = (fx - wb.x) * M;
+				float exr = (wb.y - fx) * M;
+				float eyb = (fy - wb.z) * F;
+				float eyt = (wb.w - fy) * F;
+				if (eyt < 0.06) { kb = vec2(0.0, -0.6); }
+				else if (exl < 0.05) { kb = vec2(0.55, 0.0); }
+				else if (exr < 0.05) { kb = vec2(-0.55, 0.0); }
+				else if (eyb < 0.04) { kb = vec2(0.0, 0.5); }
 			}
 			if (m > 0.5 && m < 1.5) {
 				c = mix(c, vec3(0.93, 0.92, 0.88), kind == 3 ? 0.2 : (worn ? 0.35 : (moda ? 0.9 : 0.65)));      // pervaz
@@ -458,6 +492,13 @@ void fragment() {
 				rough = mix(rough, 0.55, wet * 0.6);
 			}
 		}
+	}
+	// v218: kabartma — eğimi dünya ekseninde kur, görüş uzayında normale ekle (arka yüzde de doğru); 40-90 m arası söner
+	if (kabartma > 0.0 && wall && (kb.x != 0.0 || kb.y != 0.0)) {
+		float kf = kabartma * (1.0 - smoothstep(40.0, 90.0, cam_d));
+		vec3 tal = abs(wnrm.x) > 0.5 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+		vec3 egim = (tal * kb.x + vec3(0.0, kb.y, 0.0)) * kf;
+		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(egim, 0.0)).xyz);
 	}
 	ALBEDO = c;
 	ROUGHNESS = rough;
