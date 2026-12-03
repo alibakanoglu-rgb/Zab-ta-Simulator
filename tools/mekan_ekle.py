@@ -120,6 +120,21 @@ DUKKAN = [
 	("Balat Çilingir", "Fener-Balat", "Eski evlerin kocaman kilitlerini bilen son usta."),
 ]
 
+# v198 D9b: nalbur, çamaşırhane/kuru temizleme, emlakçı, döviz bürosu (world3d/ic_sablon/esnaf2_ici3d.gd)
+ESNAF2 = [
+	("Tahtakale Nalbur ve Hırdavat", "Eminönü", "Dört yüz çeşit vida, bir usta; tarif ettiğin parçayı el hareketinden bulur."),
+	("Aksaray Nalburiye", "Aksaray-Laleli", "Kapının önü kova, kürek, el arabası; zabıtanın en sık uğradığı kaldırım."),
+	("Balat Nalbur", "Fener-Balat", "Eski evlerin menteşesi, yeni evlerin silikonu; usta ikisini de sever."),
+	("Beyazıt Kuru Temizleme", "Beyazıt", "Cübbeler, takım elbiseler, bir de kebap lekeli zabıta yelekleri."),
+	("Vefa Çamaşırhane", "Süleymaniye-Vefa", "Öğrenciler dört haftalık çamaşırı tek makineye basar; tambur sabırla döner."),
+	("Kumkapı Kuru Temizleme", "Kumkapı-Yenikapı", "Balıkçı önlüğü de gelir, gelinlik de; ikisinin kokusu ayrı makinede çıkar."),
+	("Aksaray Emlak", "Aksaray-Laleli", "Vitrinde yirmi ilan, hiçbirinde fiyat yok; içeride çay hep taze."),
+	("Samatya Emlak", "Samatya-Yedikule", "Denize yakın evler; ilanlarda deniz her zaman biraz daha yakın."),
+	("Sirkeci Döviz", "Sirkeci", "Turistler kuyrukta, kur panosu kıpır kıpır; memur dört dilde \"board price\" der."),
+	("Kapalıçarşı Döviz ve Altın", "Beyazıt", "Gram altın soranların çoğu yalnız bakmaya gelmiştir."),
+	("Laleli Döviz", "Aksaray-Laleli", "Toptancıların kasası; para sayma makinesi akşama kadar susmaz."),
+]
+
 
 def yukle(bolge_dir):
 	vp = KOK / bolge_dir / "venues.json"
@@ -178,7 +193,7 @@ def main():
 	yp, yv, yt = yukle("data/yarimada")
 	nid = max(v["id"] for v in iv) + 1
 	ek_i = ek_y = 0
-	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN]
+	liste = [(a, s_, d_, "esnaf", 3) for a, s_, d_ in YENI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in OKUL] + [(a, s_, d_, "eglence", 3) for a, s_, d_ in SPOR] + [(a, s_, d_, "saglik", 3) for a, s_, d_ in ECZANE] + [(a, s_, d_, "esnaf", 2) for a, s_, d_ in ISHANI] + [(a, s_, d_, "kamu", 2) for a, s_, d_ in MUHTAR] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in DUKKAN] + [(a, s_, d_, "esnaf", 3) for a, s_, d_ in ESNAF2]
 	for ad, semt, acik, kat, onem in liste:
 		if any(v["n"] == ad for v in iv):
 			continue

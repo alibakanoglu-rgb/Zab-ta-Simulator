@@ -88,6 +88,38 @@
 			"kategori": ["esnaf"],
 			"saat": [8.0, 21.0],
 			"kapali_gun": []
+		},
+		"nalbur": {
+			"ad": "Nalbur / hırdavat (v198 D9b, world3d/ic_sablon/esnaf2_ici3d.gd)",
+			"anahtar": ["Nalbur", "Hırdavat"],
+			"haric": [],
+			"kategori": ["esnaf"],
+			"saat": [8.0, 19.0],
+			"kapali_gun": [6]
+		},
+		"camasir": {
+			"ad": "Çamaşırhane / kuru temizleme (v198 D9b)",
+			"anahtar": ["Kuru Temizleme", "Çamaşırhane"],
+			"haric": [],
+			"kategori": ["esnaf"],
+			"saat": [8.0, 21.0],
+			"kapali_gun": []
+		},
+		"emlak": {
+			"ad": "Emlakçı (v198 D9b; kapalıyken vitrindeki ilanlar okunur)",
+			"anahtar": ["Emlak"],
+			"haric": ["İş Hanı", "İş Merkezi"],
+			"kategori": ["esnaf"],
+			"saat": [9.5, 19.5],
+			"kapali_gun": [6]
+		},
+		"doviz": {
+			"ad": "Döviz bürosu (v198 D9b; canlı kur panosu)",
+			"anahtar": ["Döviz"],
+			"haric": [],
+			"kategori": ["esnaf"],
+			"saat": [9.0, 19.0],
+			"kapali_gun": [6]
 		}
 	}
 }

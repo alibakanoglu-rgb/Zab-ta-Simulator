@@ -2,6 +2,17 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v198 — 03.12.2026 (test bekliyor)
+- **Dört yeni mahalle dükkânı, içine girilebilir (D9b).** Nalbur, çamaşırhane/kuru temizleme, emlakçı ve döviz bürosu; 11 yeni mekân (hepsi yarımadada da var) + eski **Vefa Emlak** ve **Karaköy Hırdavatçısı** artık girilebiliyor.
+- **Nalbur:** tavana kadar çekmeceli vida dolabı, askıda hortum-kürek-zincir, boya kovası piramidi + renk kartelası (40 ton beyaz), tezgâhta terazi. E: vida, ampul, silikon al ya da ustaya **el hareketiyle parça tarif et** ("Dübel." — "Hayır, öbür türlüsü." — "Kelebek dübel.").
+- **Çamaşırhane:** dört makine, **tamburlar gerçekten dönüyor** (biri boş: "dinleniyor"), naylon kılıflı teslim askısı, ütü presi, bekleme bankında öğrenciler. E: üniformayı yıkat-ütület (40 dk), kebap lekesi çıkart, dönen çamaşırı izle (+2 enerji).
+- **Emlakçı:** masa + müşteri koltukları, "FİYAT SORUNUZ" ilan panosu, anahtar panosu. E: kiralık 1+1 sor, çay, ilanları oku; **kapalıyken de vitrindeki ilanlar okunur**.
+- **Döviz bürosu:** gişe camı, kırmızı sıra bandı, kapıda güvenlik, turist kuyruğu; arka duvarda **canlı kur panosu** (birkaç saniyede bir yeşil ↑ / kırmızı ↓ kıpırdar). E: kurlara bak, yüzlüğü bozdur, gram altın sor. Zabıta denetimi: panodaki kur gişedekiyle aynı mı?
+- Her dükkânın sokakta cepheye dik levhası var (döviz ve kuru temizleme gece ışıklı); her birinde zabıta denetimi (kaldırım işgali, fiyat listesi, ilanda fiyat).
+- **Test:** hafta içi 10.00-18.00 yarımadada Sirkeci Döviz, Tahtakale Nalbur ve Hırdavat, Vefa Çamaşırhane, Aksaray Emlak; akşam 21.00'de Aksaray Emlak kapısında E (vitrin ilanları).
+- **Riskler:** düşük. Yeni dosya, eski dükkânlara dokunmaz. Kur panosu yazısı uzun olursa panodan taşabilir; tambur parçaları lombozdan biraz dışarı görünebilir.
+- **Kapatma:** `world3d/ic_sablon/esnaf2_ici3d.gd` → `ENABLED = false` (dört türe girilmez, levhalar kalkar).
+
 ## v197 — 03.12.2026 (test bekliyor)
 - **Otobüs durağı camında reklam (D-REKLAM2 c).** Durakların arka ucundaki ışıklı panoda artık parodi marka afişi var: büyük renkli marka adı + iki satır slogan; gece pano ile birlikte okunur.
 - 8 afiş, durağın konumuna göre seçilir (her durak hep aynı afişi gösterir): **Turkcel** ("Her yerde çeker. (Tünelde hariç)"), **Trendoş** ("Kargo yarın kapında! Yarın da yarın."), **Doyurgan**, **Kahve Âlemi** (salep, salep, salep), **Cıvıl**, **Şehirkart**, **Martaş** ("Kaldırıma değil, parka bırak."), **Hiç Bankası** ("3 taksit, 3 dert").

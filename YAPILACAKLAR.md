@@ -28,7 +28,7 @@ _(boş)_
 **D6b. Sokak tipleri devamı (v191 sonrası):** kurye **motorla** (kaldırıma çıkan motor = zabıta olayı; scooter3d/trafik ile), bozacının gerçek sesi (sfx "boza" kaydı yok: kullanıcıdan ya da sentez), semt ağırlığı (hamal yalnız Eminönü/Mahmutpaşa/Sirkeci, rehber yalnız Sultanahmet/Galata çevresi, midyeci kıyıya yakın), çöpçünün süpürürken toz parçacığı, kapıcının apartman kapısına ekmek bırakması.
 **D7c. Kediler devamı (v196 sonrası):** (✔ v196 kayıp Pamuk + gece kavgası) kalan: kedinin konteynerden poşet çekmesi (cop_denetimi ile bağ), mama kabı boşsa oyuncu doldurabilsin (marketten mama, envanter gerekir), Pamuk bulununca kucakta taşınıp sahibine götürülmesi (şimdi anında teslim).
 **D8b. Kaldırım detayı devamı (v190 sonrası):** (✔ v195 çamaşır salınımı; aynı UV2 işaretiyle tente saçağı, bayrak, branda da sallanabilir), posta kutusu, apartman kapısının açılıp kapanması + kapıcının ekmek dağıtması (D6 kapıcı modeliyle), değnekçinin araba park ettirme animasyonu (yanına park aracı yanaşsın).
-**D9b. Mahalle dükkânları devamı (v193 sonrası):** aynı `dukkan_ici3d.gd` tabanına nalbur, çamaşırhane, emlakçı (Vefa Emlak var, girilemiyor), döviz bürosu eklenebilir (tür başına ~60 satır); muhtar modeli D5'te kasketli kendi modeline geçer; muhtarlık ilan panosundaki "kayıp kedi Pamuk" D7b arama olayına bağlanır.
+**D9c. Mahalle dükkânları devamı (v198 sonrası):** (✔ v198 nalbur, çamaşırhane, emlakçı, döviz: `esnaf2_ici3d.gd`) kalan: muhtar modeli D5'te kasketli kendi modeline geçer; döviz bürosu güvenliği D5 güvenlik modeliyle; kuyumcu (Kapalıçarşı, camekân ışıkları) aynı dosyaya eklenebilir; çamaşırhanede `uniforma_temiz` bayrağı ileride amir/itibar tepkisine bağlanabilir (terzi `uniforma_paca` gibi).
 **D10. Şehir ritmi:** saat/gün tablosu (fırın kuyruğu, okul zili, öğle arası, akşam trafiği, gece bozacı, çöp kamyonu; Pazartesi pazar, Cumartesi düğün konvoyu) — mevcut sistemlerin yoğunluk çarpanlarını tek tablodan sürer.
 **D11+.** Defterdeki diğer türler sırayla: döviz/kuyumcu, hamam, oto sanayi, halı saha, düğün salonu içi, vergi dairesi numaratörü, emlakçı, benzinlik market.
 
@@ -93,6 +93,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v198: D9b nalbur, çamaşırhane/kuru temizleme, emlakçı, döviz bürosu (`world3d/ic_sablon/esnaf2_ici3d.gd`, 11 yeni mekân `tools/mekan_ekle.py` ESNAF2; Vefa Emlak + Karaköy Hırdavatçısı girilebilir).
 - v197: D-REKLAM2 (c) durak camı reklamı (`street_furniture3d.gd` `DURAK_REKLAM`, parcels3d ads ile etiket; reklam3d Pamuk ilanı tutarlı hale getirildi).
 - v196: D7b kayıp kedi Pamuk (`world3d/pamuk3d.gd`: 3 günlük dönemde saklanma, muhtar ipucu → yaklaşık harita işareti, miyavla bulma, E teslim) + gece kedi kavgası.
 - v195: D-GRAFİK/D8b çamaşır salınımı (`world3d/salinim3d.gd` rüzgâr şiddeti + city.gdshader `salinim`; facade_life3d `_bez` UV2 işareti, kaide3d `sd_uv2` taban korunur).

@@ -29,6 +29,10 @@ const TURLER: Dictionary = {
 	"terzi": preload("res://world3d/ic_sablon/dukkan_ici3d.gd"),
 	"kundura": preload("res://world3d/ic_sablon/dukkan_ici3d.gd"),
 	"cilingir": preload("res://world3d/ic_sablon/dukkan_ici3d.gd"),
+	"nalbur": preload("res://world3d/ic_sablon/esnaf2_ici3d.gd"),      # v198 D9b (dört tür tek dosyada)
+	"camasir": preload("res://world3d/ic_sablon/esnaf2_ici3d.gd"),
+	"emlak": preload("res://world3d/ic_sablon/esnaf2_ici3d.gd"),
+	"doviz": preload("res://world3d/ic_sablon/esnaf2_ici3d.gd"),
 }
 
 var _ic = null                               # aktif tür modülü (içerideyken)
