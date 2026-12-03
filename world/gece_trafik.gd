@@ -19,7 +19,9 @@ const PROBE_PX: float = 80.0                # kavşak denetimi: yol ekseninden y
 const CROSS_PX: float = 110.0
 const STOP_PX: float = 130.0
 const GAP_S: float = 56.0                   # aynı şeritte iki park arası (px, 7 m)
-const LIT_OFF: float = 0.75                 # vehicle.gdshader: INSTANCE_CUSTOM.a 0.5-0.85 = farlar sönük
+const LIT_OFF: float = 0.75
+const RITIM_GUNDUZ: bool = true             # v219 D10b: gündüz sakin saatlerde de bir kısım araç kaldırıma park eder (sehir_ritmi3d "trafik")
+const SR3 = preload("res://world3d/sehir_ritmi3d.gd")                 # vehicle.gdshader: INSTANCE_CUSTOM.a 0.5-0.85 = farlar sönük
 
 var main
 var parked: int = 0
@@ -59,6 +61,9 @@ func _process(delta: float) -> void:
 		_n = vs.size()                              # bölge değişti: araç sözlükleri yeni, bayrak yok
 		parked = 0
 	var frac: float = park_frac(Game.hour())
+	if RITIM_GUNDUZ and SR3.ENABLED:
+		# trafik tablosu 1.0 (zirve) iken kimse park etmez; 0.6 (öğleden önce) ≈ %22, Pazar sabahı daha çok
+		frac = maxf(frac, clampf((1.0 - SR3.carpan("trafik")) * 0.55, 0.0, 0.45))
 	var me: Vector2 = main.player.position
 	var tr = main.traffic
 	var lanes: Dictionary = {}                      # yol*2+yön → Array[s] (park etmiş araçlar)

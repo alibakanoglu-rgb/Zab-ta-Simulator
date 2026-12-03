@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v219 — 03.12.2026 (test bekliyor)
+- **Şehrin nefesi: yaya ve trafik saat tablosuna bağlandı (D10b).** v200'deki şehir ritmi tablosu artık yalnız toplu taşıma içlerini değil sokağı da yönetiyor. Sokaktaki yaya sayısı saate göre değişir: sabah 07-09 işe gidiş kalabalığı, 12.00 öğle arası zirvesi, 17-19 akşam dönüşü dolu; öğleden önce biraz seyrek, gece 23'ten sonra azalır, 03-05 arası sokaklar neredeyse boş (eskiden 00-06 arası sabit %40'tı, gündüz hep aynıydı).
+- **Gündüz de park eden araçlar:** trafiğin sakin olduğu saatlerde (öğleden önce, öğleden sonra 14-15) caddedeki arabaların bir kısmı kaldırım kenarına yanaşıp park eder, zirve saatlerde (08-09, 17-19) hepsi yola çıkar; Pazar sabahı yollar boş, kenarlar dolu. Gece park düzeni eskisi gibi.
+- **Test:** saati 08.30, 11.00, 12.15, 15.00, 18.00, 23.30 ve 04.00'e alıp (uyku/bekleme ile) aynı caddede yaya ve araç sayısını karşılaştır. 11.00'de kaldırım kenarında farları sönük park araçları olmalı.
+- **Riskler:** düşük. Saat değişirken uzaktaki bazı yayalar bir anda kaybolup belirebilir (yakınındakiler de nadiren). Gündüz park eden araçlar oyuncuya 60 m'den yakında park etmez, 40 m'den yakında çıkmaz (gece kuralı).
+- **Kapatma:** yaya `world3d/world3d.gd` → `RITIM_YAYA = false`; gündüz parkı `world/gece_trafik.gd` → `RITIM_GUNDUZ = false`.
+
 ## v218 — 03.12.2026 (test bekliyor)
 - **Cephe kabartması (D-GRAFİK c).** Bina cepheleri artık ışığı düz bir duvar gibi değil, kabartmalı bir yüzey gibi kırıyor: pencere pervazları kabarık silme (iç kenarı cama, dış kenarı duvara bakar; güneş yandan vurunca bir kenarı parlar, öbürü gölgede), camın girintisinin yan ve üst yüzleri, her kat arasındaki **kat silmesi** (üstü ışık, altı gölge), taş apartmanlarda pencere alınlığı ve zemin kattaki rustik taş derzleri, tuğla binalarda her tuğlanın kenarı, ahşap evlerde tahta bindirmeleri, inik **kepenklerin oluğu**.
 - Geometri eklenmedi; yalnız ışık normali eğiliyor (tek shader, ek çizim yok). 40-90 m arasında yumuşakça söner, uzakta titreşim olmaz. Düşük kalitede kapalı.

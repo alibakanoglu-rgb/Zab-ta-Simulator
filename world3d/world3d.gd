@@ -50,6 +50,8 @@ var player_body: Node3D          # yürürken sallanan gövde (gerçek model)
 const MODEL_SCALE: float = 1.8 / 1.15
 const KHM = preload("res://world3d/kahraman_model.gd")
 var _kahraman = KHM.new()          # v159: bölüm kahramanının iskeletli modeli
+const RITIM_YAYA: bool = true        # v219 D10b: görünen yaya oranı sehir_ritmi3d "yaya" kanalından (false → eski 00-06 kuralı)
+const SR3 = preload("res://world3d/sehir_ritmi3d.gd")
 const GRAY_HAIR: bool = true          # v24: yaşlı yayalara gri saç (kapatmak: false)
 var _hero: String = ""
 var car_root: Node3D
@@ -980,6 +982,10 @@ func _update_npcs() -> void:
 	var me: Vector3 = p3(main.player.position, 0.0)
 	var hr: float = Game.hour()
 	var late: bool = hr < 6.0
+	# v219: saat tablosu (sabah işe gidiş, öğle arası, akşam dönüşü dolu; gece 03-05 neredeyse boş, hafta sonu farklı)
+	var yf: float = -1.0
+	if RITIM_YAYA and SR3.ENABLED:
+		yf = clampf(SR3.carpan("yaya", hr) * 1.05, 0.08, 1.0)
 	if yaya_model != null:
 		yaya_model.basla(get_process_delta_time())
 	for i in n:
@@ -988,7 +994,8 @@ func _update_npcs() -> void:
 		var pp: Vector2 = peds[i]["p"]
 		var w: Vector3 = p3(pp, 0.0)
 		# gece sokaklar boşalır: saat 0-6 arası yayaların çoğu evde
-		if w.distance_to(me) > CULL_M or (late and i % 5 > 1):
+		var evde: bool = (late and i % 5 > 1) if yf < 0.0 else fposmod(float(i) * 0.61803398, 1.0) > yf
+		if w.distance_to(me) > CULL_M or evde:
 			mm.set_instance_transform(slot, _hidden())
 			continue
 		var v: Vector2 = peds[i]["v"]
