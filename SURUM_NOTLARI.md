@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v250 — 03.12.2026 (test bekliyor)
+- **Hafta sonu parkta piknik (D-GRAFİK + D5b).** Cumartesi-Pazar 11.30-19.00 arası kuru havada, parkların ağaçsız iç kısımlarında en çok 4 piknik grubu: yere serilmiş renkli örtü, soğutucu çanta, termos, ekmek poşeti, ayaklı mangalda kızaran köz ve köfteler; başında közü yelpazeleyen amca, örtüde oturan teyze/genç/çocuk, ayakta çay içen biri.
+- **Köz dumanı:** mangallardan yükselen, rüzgârla sürüklenen gri duman (gece köze yakın kısmı turuncu); köz gece daha parlak.
+- **Pazar akşamı balkon mangalı:** Pazar 17.30-22.00 (Cumartesi daha seyrek) çevredeki 1-2 açık balkonda küçük mangal ve başında biri, duman cepheyi yalıyor. Yakından geçince "Çamaşırlarım!" bildirimi.
+- **E (piknikte):** "Afiyet olsun" (köfte-ekmek ikramı, Enerji +10), çimde mangal yasak uyarısı (Amir +1, Vicdan −1) ya da mangal alanını göster (Vicdan +1). **E (balkon altında):** yukarı seslen (Amir +1), alt kat komşusunu dinle, "Komşu, bir şiş de bize!" (sepetle dürüm iner, Enerji +5).
+- Mevsime göre olasılık: yaz tam, bahar/güz %70, kış %35 ("kış güneşinde termoslu piknik"). Oyun Aralık'ta başladığı için ilk haftalarda seyrek ama görünür.
+- **Test:** Cumartesi/Pazar öğleden sonra bir parka (yeşil alan) git; Pazar akşamı 18.00'den sonra apartmanlı bir sokakta yukarı bak.
+- **Riskler:** düşük. Piknik grubu park ağaçlarını city3d ile aynı formülle atlıyor ama park bankıyla üst üste binebilir; balkon mangalı balkon_hayat kişisiyle aynı balkona düşebilir.
+- **Kapatma:** `world3d/mangal3d.gd` → `ENABLED = false`.
+
 ## v249 — 03.12.2026 (test bekliyor)
 - **Kesintide trafik ışıkları söner (D-OLAY2).** Akşam elektrik gidince kesinti alanındaki kavşakların lambaları kararıyor; ışık direğinin parıltısı ve ıslak asfalttaki yansıması da gidiyor. Araçlar artık o kavşaklarda kırmızıda durmuyor; ilk yaklaştığında korna ve "kavşak karıştı" bildirimi. Sönük kavşakta kırmızıdan geçen oyuncuya ceza yok.
 - **El işaretiyle trafik yönet:** yayayken sönük kavşağın ortasına git, E → "El işaretiyle trafiği yönet". Sen orada durdukça o kavşak eski düzenine döner (araçlar sırayla durur), arada şoförlerden/balkonlardan replikler. 5 oyun dakikası dayanıp ayrılınca Amir +1, Vicdan +1.
