@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v241 — 03.12.2026 (test bekliyor)
+- **Sepetli teyze artık gerçek balkondan sarkıtıyor (D8c).** Bina cephesine sonradan eklenen "sahte" balkon yerine, sokaktaki gerçek açık balkonlardan biri seçiliyor (ikinci kattan beşinciye kadar; çamaşır ipi olmayan, altında düz kaldırım olan). Yüksek kattan inen sepet daha uzun yolculuk ediyor.
+- Uygun gerçek balkon bulunamazsa eski usul (cepheye küçük balkon ekleyip) sürüyor; oyun akışı aynı: "Cemaaal! Bir ekmek!", bakkal çırağı, E ile "Ben götürürüm".
+- **Test:** 08-12 ya da 16-19 arası balkonlu bir sokakta 2-4 dakika bekle; sepetin binanın kendi balkonundan indiğini, balkonun cepheden taşmadığını gör.
+- **Riskler:** düşük. Gerçek balkonda saksının yanında teyze iç içe görünebilir; aynı anda balkon_hayat3d'nin bir kişisi aynı balkona düşerse iki kişi yan yana durur.
+- **Kapatma:** `world3d/sepet3d.gd` → `GERCEK_BALKON = false` (eski sahte balkon), tamamı `ENABLED = false`.
+
 ## v240 — 03.12.2026 (test bekliyor)
 - **Balkonlarda insanlar (D6 balkon tipleri).** Oyuncunun çevresindeki açık balkonlarda saate göre: 09.00-12.30 **halı silkeleyen teyze** (korkuluktan sarkan desenli kilim, kısa hamlelerle silkelenir, aşağı toz bulutu süzülür), sabah/öğle/akşam **çay-sigara molasındaki amca** (korkulukta ince belli bardak, ince duman), gündüz **telefonla konuşan** komşu. Yağmurda kimse çıkmaz; Orta kalitede en çok 4, Yüksek'te 6 kişi.
 - **Halının altından geçersen** tozu yersin: "Aaa, kusura bakma yavrum!" — üniforma kirlenir (çamaşırhanede temizlenir; günde bir).

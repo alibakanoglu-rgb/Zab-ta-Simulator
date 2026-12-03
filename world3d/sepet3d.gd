@@ -14,6 +14,8 @@ const PX: float = 8.0
 const KR = preload("res://world3d/karakter3d.gd")
 const TR3 = preload("res://world3d/terrain3d.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
+const BH = preload("res://world3d/balkon_hayat3d.gd")   # v241 gerçek balkon kaydı (GERCEK_BALKON)
+const GERCEK_BALKON: bool = true                        # v241: false → eski usul (cepheye eklenen sahte balkon)
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const T_STREET: int = 1
 const T_BUILD: int = 3
@@ -78,11 +80,57 @@ func _process(delta: float) -> void:
 	_bekle = _rng.randf_range(120.0, 240.0)
 	if not _saat() or _icerde() or bool(w.main.car.driving):
 		return
-	var yer: Dictionary = _yer_bul(w.main.player.position / PX)
+	var yer: Dictionary = {}
+	if GERCEK_BALKON and BH.ENABLED:
+		yer = _yer_balkon(w.main.player.position / PX)
+	if yer.is_empty():
+		yer = _yer_bul(w.main.player.position / PX)
 	if yer.is_empty():
 		_bekle = 25.0
 		return
 	_kur(yer)
+
+
+# v241: kayıtlı gerçek açık balkonlardan (balkon_hayat3d) biri: 15-45 m, çamaşır ipi yok, döşeme 2.5-13 m, altında düz kaldırım.
+func _yer_balkon(pm: Vector2) -> Dictionary:
+	var c = w.city
+	var aday: Array = []
+	for ty in range(int(floor((pm.y - 45.0) / 6.0)), int(floor((pm.y + 45.0) / 6.0)) + 1):
+		for tx in range(int(floor((pm.x - 45.0) / 6.0)), int(floor((pm.x + 45.0) / 6.0)) + 1):
+			var k: Vector2i = Vector2i(tx, ty)
+			if not BH.BALKON.has(k):
+				continue
+			for e in (BH.BALKON[k] as Dictionary).values():
+				var a: Array = e
+				if String(a[5]) != String(Game.region) or bool(a[6]) or float(a[3]) < 1.4:
+					continue
+				if float(a[2]) < 2.5 or float(a[2]) > 13.0:
+					continue
+				var m: Vector2 = a[0]
+				var dd: float = m.distance_to(pm)
+				if dd < 15.0 or dd > 45.0:
+					continue
+				aday.append(a)
+	for _i in range(mini(12, aday.size())):
+		var a: Array = aday[_rng.randi() % aday.size()]
+		var sd: int = int(a[1])
+		var n: Vector2 = -Vector2(NB[sd])                      # yoldan binaya (kenar s dışa bakar)
+		var al: Vector2 = Vector2(absf(n.y), absf(n.x))
+		var cc: Vector2 = (a[0] as Vector2) - n * 3.0          # cephe önündeki karonun merkezi
+		var tx: int = int(floor(cc.x / 6.0))
+		var ty: int = int(floor(cc.y / 6.0))
+		var t: int = int(c.t_at(tx, ty))
+		if t != T_ROAD and t != T_STREET:
+			continue
+		var ok: bool = true
+		for kk in [-2, -1, 1, 2]:
+			if int(c.t_at(tx + int(al.x) * int(kk), ty + int(al.y) * int(kk))) != t:
+				ok = false
+				break
+		if not ok or not Game.nearest_venue(cc * PX, 6.0 * PX).is_empty():
+			continue
+		return {"c": cc, "n": n, "al": al, "by": float(a[4]) + float(a[2]) + 0.15, "gercek": true}
+	return {}
 
 
 func _yer_bul(pm: Vector2) -> Dictionary:
@@ -150,6 +198,10 @@ func _kur(yer: Dictionary) -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var bp: Vector2 = c + n * 2.55
 	var by: float = y0 + KAT_Y
+	var gercek: bool = bool(yer.get("gercek", false))
+	if gercek:
+		by = float(yer["by"])
+		bp = c + n * 2.5
 	_kutu(st, bp, al, n, 1.0, 0.45, by - 0.14, by, Color(0.78, 0.76, 0.72))
 	var dem: Color = Color(0.18, 0.18, 0.2)
 	_kutu(st, bp - n * 0.42, al, n, 1.0, 0.02, by + 0.92, by + 0.97, dem)
@@ -166,7 +218,10 @@ func _kur(yer: Dictionary) -> void:
 	mi.material_override = _mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.visibility_range_end = 120.0
-	kok.add_child(mi)
+	if not gercek:
+		kok.add_child(mi)                                    # v241: gerçek balkonda sahte balkon çizilmez
+	else:
+		mi.free()
 	# sepet + ip (ayrı düğümler, boyu kodla değişir)
 	var sepet: MeshInstance3D = MeshInstance3D.new()
 	var s2: SurfaceTool = SurfaceTool.new()
