@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v239 — 03.12.2026 (test bekliyor)
+- **Postacı artık gerçek apartman kapılarına gidiyor (D5b).** Kaldırımda yürürken önünden geçtiği her apartman girişine sapıyor, kapının önünde durup binaya dönüyor, mektubu/tebligatı bırakıyor (4,5 sn), sonra kaldırım hattına geri dönüp yoluna devam ediyor. Eskiden rastgele duvar önlerinde duruyordu; kapısız cephelerde eski davranış sürüyor.
+- Kapıda yeni sesler: "*zırrr* Postaaa!", "Dört numara! Tebligat!", "Zil çalışmıyor, kapıyı çalıyorum!", "Kapıcı efendi? Yine yok."
+- Altyapı: `apartman_kapi3d.gd`'ye bir kaldırım hattına bakan kapıları sıralı veren `kapilar_hat()` eklendi (kapıcı, kurye, kargo için de kullanılabilir).
+- **Test:** hafta içi 09.30-13.00 ya da 14.00-16.30 arası apartmanlı bir sokakta bekle; postacı çıkınca peşine takıl, mavi numaralı kapıların önünde durduğunu gör.
+- **Riskler:** düşük. Basamaklı girişte postacı basamağın birkaç cm içinde durabilir; E ile konuşurken kapıdaysa konuşma bitince kaldırıma döner.
+- **Kapatma:** postacının kapıya sapması `world3d/apartman_kapi3d.gd` `ENABLED = false` ile (liste boş döner, eski rastgele duraklar geri gelir); postacının tamamı `world3d/postaci3d.gd` `ENABLED = false`.
+
 ## v238 — 03.12.2026 (test bekliyor)
 - **Cadde ağaçları rüzgârda sallanıyor (D-ÇEŞİT + D-GRAFİK).** Çınar, ıhlamur ve akasya taçları rüzgâr yönünde hafifçe yatıp sallanıyor, yapraklar titriyor; palmiye yaprakları daha çok oynuyor. Komşu ağaçlar aynı anda sallanmaz; rüzgâr hamlelerle güçlenip diniyor, yağmurda sertleşiyor, yönü dakikalar içinde dönüyor.
 - **Mevsim:** oyun Aralık'ta başlıyor sayıldı. Aralık'ta çınarlar altın-kahve ve yarı seyrek (yer yer çıplak dallar görünür), Ocak-Şubat neredeyse çıplak, Mart körpe yeşil, yaz gür yeşil, Eylül'de sararma, Ekim-Kasım altın/turuncu. Ay içinde gün gün yumuşak geçiş. Palmiye her mevsim yeşil.

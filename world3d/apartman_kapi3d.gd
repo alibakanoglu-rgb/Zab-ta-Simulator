@@ -114,6 +114,38 @@ static func yakin_kapi(p: Vector2, r: float) -> Dictionary:
 	return sonuc
 
 
+# a→b kaldırım hattına (r m içinde) bakan kapılar, hat boyunca sıralı: [[hat üzerindeki uzaklık, kapı önü (0.6 m), dışa birim], ...]
+static func kapilar_hat(a: Vector2, b: Vector2, r: float) -> Array:
+	var out: Array = []
+	if not ENABLED:
+		return out
+	var L: float = a.distance_to(b)
+	if L < 0.5:
+		return out
+	var yon: Vector2 = (b - a) / L
+	var t0: Vector2i = Vector2i(int(floor((minf(a.x, b.x) - r) / 6.0)), int(floor((minf(a.y, b.y) - r) / 6.0)))
+	var t1: Vector2i = Vector2i(int(floor((maxf(a.x, b.x) + r) / 6.0)), int(floor((maxf(a.y, b.y) + r) / 6.0)))
+	for ty in range(t0.y, t1.y + 1):
+		for tx in range(t0.x, t1.x + 1):
+			var k: Vector2i = Vector2i(tx, ty)
+			if not KAPILAR.has(k):
+				continue
+			var e: Array = KAPILAR[k]
+			if String(e[4]) != String(Game.region):
+				continue
+			var dis: Vector2 = DIS[int(e[1])]
+			if absf(dis.dot(yon)) > 0.3:
+				continue                                   # hatta dik bakan kapı (köşe) değil
+			var on: Vector2 = (e[0] as Vector2) + dis * 0.6
+			var sa: float = (on - a).dot(yon)
+			var dik: float = absf((on - a).dot(Vector2(-yon.y, yon.x)))
+			if sa < 1.0 or sa > L - 1.0 or dik > r:
+				continue
+			out.append([sa, on, dis])
+	out.sort_custom(func(x, y) -> bool: return float(x[0]) < float(y[0]))
+	return out
+
+
 func setup(world) -> void:
 	w = world
 	if not ENABLED:

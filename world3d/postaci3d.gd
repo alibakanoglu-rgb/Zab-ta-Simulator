@@ -12,6 +12,7 @@ const ENABLED: bool = true
 const PX: float = 8.0
 const KR = preload("res://world3d/karakter3d.gd")
 const TR3 = preload("res://world3d/terrain3d.gd")
+const AK = preload("res://world3d/apartman_kapi3d.gd")   # v239 gerçek apartman kapıları (AK.ENABLED)
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const T_STREET: int = 1
 const T_BUILD: int = 3
@@ -21,6 +22,8 @@ const WALK_Y: float = 0.15
 const HIZ: float = 1.05
 const SES: Array = ["Postaaa!", "Ayşe Yılmaz? İmza lazım!", "Kargo değil abla, tebligat!", "Mehmet Bey, faturanız!",
 	"Kimse yok mu? Kâğıdı kapıya bırakıyorum!", "Üçüncü kat, zil çalışmıyor yine!"]
+const KAPI_SES: Array = ["*zırrr* Postaaa!", "Dört numara! Tebligat!", "Kapıya bırakıyorum, imzayı sonra atarsınız!",
+	"Zil çalışmıyor, kapıyı çalıyorum!", "Kapıcı efendi? Yine yok.", "Elektrik faturası, kapı aralığına!"]
 const MEKTUP: Array = ["Postacı çantasını karıştırdı: \"Var, var! Zabıta Müdürlüğü'nden size: 'Fazla mesai cetvelinizi imzalamayı unuttunuz.' Elden teslim, imza buraya.\"",
 	"\"Size? Bir dakika... Belediyeden anket: 'Zabıta hizmetlerinden memnun musunuz?' Kendinizi değerlendireceksiniz, zor iş.\"",
 	"\"Bugün yok. Ama yarın bir kargo var gibi; 'kırılacak eşya' yazıyor, içinde ne var bilmiyorum, bir şey duymadım.\"",
@@ -141,7 +144,8 @@ func _kur(hat: Dictionary) -> void:
 	mk.position = Vector3(0.24, 0.95, -0.2)
 	nd.add_child(mk)
 	_e = {"kok": nd, "d": d, "a": hat["a"], "b": hat["b"], "n": hat["n"], "s": 0.0, "hal": "yuru", "dur_t": 0.0,
-		"ses_t": _rng.randf_range(2.0, 5.0), "sonraki": _rng.randf_range(3.0, 7.0), "hat_n": 0}
+		"ses_t": _rng.randf_range(2.0, 5.0), "sonraki": _rng.randf_range(3.0, 7.0), "hat_n": 0,
+		"duraklar": AK.kapilar_hat(hat["a"], hat["b"], 2.6), "donus": Vector2.ZERO, "donus_on": false, "hedef": Vector2.ZERO, "kdis": Vector2.ZERO}
 	_yerles(hat["a"], Vector2(hat["b"]) - Vector2(hat["a"]))
 
 
@@ -178,8 +182,31 @@ func _adim(delta: float) -> void:
 		KR.poz(d, "sat" if hal == "birak" else "konus", _an, 0.9)
 		_e["dur_t"] = float(_e["dur_t"]) - delta
 		if float(_e["dur_t"]) <= 0.0:
-			_e["hal"] = "yuru"
-			_yerles(p0, Vector2(_e["b"]) - Vector2(_e["a"]))
+			if bool(_e["donus_on"]):
+				_e["hal"] = "don"                       # v239: kapıdan kaldırım hattına geri
+				_e["hedef"] = _e["donus"]
+			else:
+				_e["hal"] = "yuru"
+				_yerles(p0, Vector2(_e["b"]) - Vector2(_e["a"]))
+		return
+	if hal == "kapiya" or hal == "don":
+		KR.poz(d, "yuru", _an * 0.85, 0.9)
+		var hd: Vector2 = _e["hedef"]
+		var fk: Vector2 = hd - p0
+		var adim: float = HIZ * delta
+		if fk.length() <= adim:
+			if hal == "kapiya":
+				_e["hal"] = "birak"
+				_e["dur_t"] = 4.5
+				_yerles(hd, -Vector2(_e["kdis"]))
+				if yakin and _rng.randf() < 0.6:
+					_balon(String(KAPI_SES[_rng.randi() % KAPI_SES.size()]), kok.position + Vector3(0.0, 2.2, 0.0))
+			else:
+				_e["hal"] = "yuru"
+				_e["donus_on"] = false
+				_yerles(hd, Vector2(_e["b"]) - Vector2(_e["a"]))
+		else:
+			_yerles(p0 + fk.normalized() * adim, fk)
 		return
 	KR.poz(d, "yuru", _an * 0.85, 0.9)
 	var a: Vector2 = _e["a"]
@@ -195,7 +222,17 @@ func _adim(delta: float) -> void:
 		_e["ses_t"] = _rng.randf_range(9.0, 16.0)
 		if yakin:
 			_balon(String(SES[_rng.randi() % SES.size()]), kok.position + Vector3(0.0, 2.2, 0.0))
-	if s >= float(_e["sonraki"]) and s < L - 1.0:
+	var dur: Array = _e["duraklar"]
+	if not dur.is_empty():
+		if s >= float((dur[0] as Array)[0]):
+			var kd: Array = dur.pop_front()               # v239: gerçek apartman kapısına sap
+			_e["hal"] = "kapiya"
+			_e["hedef"] = kd[1]
+			_e["kdis"] = kd[2]
+			_e["donus"] = p
+			_e["donus_on"] = true
+			return
+	elif s >= float(_e["sonraki"]) and s < L - 1.0:
 		_e["sonraki"] = s + _rng.randf_range(5.0, 9.0)
 		_e["hal"] = "birak"
 		_e["dur_t"] = 4.0
@@ -224,6 +261,7 @@ func _adim(delta: float) -> void:
 		_e["n"] = hat["n"]
 		_e["s"] = 0.0
 		_e["sonraki"] = _rng.randf_range(3.0, 7.0)
+		_e["duraklar"] = AK.kapilar_hat(ha, hb, 2.6)
 		_yerles(ha, hb - ha)
 
 
