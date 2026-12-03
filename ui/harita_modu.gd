@@ -130,6 +130,27 @@ func _venue_under(sp: Vector2, rad: float) -> Dictionary:
 	return out
 
 
+# v185+ D4b: bugünün nöbetçi eczaneleri (gün + bölge başına önbellek). Kaynak: world3d/ic_sablon/eczane_ici3d.gd nobetci().
+const NOBET_ENABLED: bool = true
+const ECZ = preload("res://world3d/ic_sablon/eczane_ici3d.gd")
+var _nb_key: String = ""
+var _nb: Array = []
+
+
+func _nobetciler() -> Array:
+	var key: String = "%s|%d|%d" % [Game.region, Game.day, Game.venues.size()]
+	if key == _nb_key:
+		return _nb
+	_nb_key = key
+	_nb = []
+	if main == null or main.w3d == null or main.w3d.mekan == null or not main.w3d.mekan.has_method("ic_tur_of"):
+		return _nb
+	for v in Game.venues:
+		if String(main.w3d.mekan.ic_tur_of(v)) == "eczane" and ECZ.nobetci(v):
+			_nb.append(v)
+	return _nb
+
+
 func _set_wp(world: Vector2, nm: String) -> void:
 	main.phone.waypoint = world
 	main.phone.waypoint_name = nm
@@ -354,6 +375,20 @@ func _draw() -> void:
 					continue
 				draw_string_outline(font, vp2 + Vector2(8, 4), String(v["n"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.8))
 				draw_string(font, vp2 + Vector2(8, 4), String(v["n"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.92, 0.92, 0.92))
+	# v185+ D4b: bugünün nöbetçi eczaneleri (yeşil artı); mekân katmanıyla açılır
+	if bool(layers["mekan"]) and NOBET_ENABLED:
+		for nv in _nobetciler():
+			var np: Vector2 = _to_screen(_venue_map(nv))
+			if np.x < -20 or np.y < -20 or np.x > vp.x + 20 or np.y > vp.y + 20:
+				continue
+			draw_circle(np, 9.0, Color(0, 0, 0, 0.6))
+			draw_circle(np, 7.5, Color(0.12, 0.7, 0.35))
+			draw_rect(Rect2(np - Vector2(1.5, 5.0), Vector2(3.0, 10.0)), Color.WHITE)
+			draw_rect(Rect2(np - Vector2(5.0, 1.5), Vector2(10.0, 3.0)), Color.WHITE)
+			if zoom >= 2.5:
+				var nn: String = "Nöbetçi: " + String(nv["n"])
+				draw_string_outline(font, np + Vector2(11, -6), nn, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.85))
+				draw_string(font, np + Vector2(11, -6), nn, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.55, 1.0, 0.65))
 	# oyuncu yön oku
 	var pp: Vector2 = _to_screen(main.player.position / Game.WORLD_SCALE)
 	var hd: Vector2 = main.heading

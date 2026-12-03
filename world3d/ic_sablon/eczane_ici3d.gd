@@ -203,7 +203,8 @@ func _nobet_sor(t) -> void:
 	if int(v.get("id", -1)) == int(t._v.get("id", -2)):
 		Game.toast.emit("Eczacı: \"Bugün nöbetçi biziz; gece de buradayız. Kapı kapalı olur, zile basın, pencereden veririz.\"")
 		return
-	Game.toast.emit("Eczacı listeye baktı: \"Bugünün nöbetçisi en yakın %s — %d metre %s tarafta.\"" % [String(v.get("n", "")), int(float(ny["m"])), String(ny["yon"])])
+	_hedef(t, v)
+	Game.toast.emit("Eczacı listeye baktı: \"Bugünün nöbetçisi en yakın %s — %d metre %s tarafta.\" Haritana işaretledin." % [String(v.get("n", "")), int(float(ny["m"])), String(ny["yon"])])
 
 
 func _denetim(t, dk: String) -> void:
@@ -241,9 +242,18 @@ func kapali(t, v: Dictionary) -> bool:
 	var ek: String = ""
 	if not ny.is_empty():
 		var nv: Dictionary = ny["v"]
-		ek = " Camdaki listede bugünün en yakın nöbetçisi: %s (%d m %s)." % [String(nv.get("n", "")), int(float(ny["m"])), String(ny["yon"])]
+		ek = " Camdaki listede bugünün en yakın nöbetçisi: %s (%d m %s). Haritana işaretledin." % [String(nv.get("n", "")), int(float(ny["m"])), String(ny["yon"])]
+		_hedef(t, nv)
 	Game.toast.emit("%s kapalı (08.30-19.00, Pazar kapalı).%s" % [String(v.get("n", "Eczane")), ek])
 	return true
+
+
+# v185+ D4b: nöbetçi eczaneyi navigasyon hedefi yap (minimap yolu + 3D işaret; M haritasında yeşil artı).
+static func _hedef(t, v: Dictionary) -> void:
+	if t == null or t._wd == null or t._wd.main == null or t._wd.main.get("phone") == null:
+		return
+	t._wd.main.phone.waypoint = Game.venue_pos(v)
+	t._wd.main.phone.waypoint_name = "%s (nöbetçi)" % String(v.get("n", "Eczane"))
 
 
 func kapali_hud(_v: Dictionary) -> String:

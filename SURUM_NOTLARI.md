@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v186 — 03.12.2026 (test bekliyor)
+- **Nöbetçi eczaneler haritada (D4b).** M haritasında bugünün nöbetçi eczaneleri **yeşil artı** ile işaretli (her gün değişir); yakınlaşınca "Nöbetçi: ... Eczanesi" yazısı çıkar. Mekânlar katmanıyla (1) açılıp kapanır.
+- **Navigasyon:** kapalı bir eczanenin kapısında E ya da eczacıya "bugünkü nöbetçiler" sorusu → en yakın nöbetçi eczane otomatik **hedef** olur (minimapte yürüme yolu + 3D hedef işareti), "Haritana işaretledin" der.
+- **Test:** akşam 21.00'de bir eczanenin kapısında E, sonra M haritasına bak: yeşil artılar ve hedef çizgisi görünmeli; yolu izleyip nöbetçiye gir.
+- **Riskler:** çok düşük (yalnız harita çizimi ve hedef atama). Var olan hedefin üstüne yazar.
+- **Kapatma:** `ui/harita_modu.gd` → `NOBET_ENABLED = false` (işaretler); otomatik hedef için `eczane_ici3d.gd` içindeki `_hedef(...)` çağrılarını sil.
+
 ## v185 — 03.12.2026 (test bekliyor)
 - **Cadde reklam panoları (D-REKLAM b).** Geniş caddelerin kaldırım kenarında, yaklaşık her 100 m'de bir reklam panosu: çoğu insan boyu **CLP** (1,2 × 1,8 m), bazıları iki ayak üstünde dev **megalight** (3,2 × 2,4 m). İki yüzlü, arkadan ışıklı (gece parlıyor), parodi markalar (Turkcel, Trendoş, Doyurgan, Cıvıl Market...) ve sloganlar; reklamlar haftada bir değişir. Panolar yola paralel, kavşakta/köşede, sokak lambasının dibinde ve mekân kapısının önünde durmaz; çarpışmaları var.
 - **Pano denetimi:** panonun önünde E → ruhsat etiketi ve ölçü kontrolü. Çoğunun köşesinde sarı ruhsat etiketi var; yaklaşık dörtte biri ruhsatsız → tutanak + söküm süresi (Amir +1).
