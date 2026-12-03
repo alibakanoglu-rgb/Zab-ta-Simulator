@@ -137,6 +137,14 @@
 			"saat": [7.0, 15.0],
 			"kapali_gun": []
 		},
+		"benzinlik": {
+			"ad": "Benzinlik market (v227 D16; 7/24, içecek dolabı, tost, akaryakıt panosu, fiyat totemi)",
+			"anahtar": ["Benzin İstasyonu"],
+			"haric": [],
+			"kategori": ["ulasim"],
+			"saat": [0.0, 24.0],
+			"kapali_gun": []
+		},
 		"dugun": {
 			"ad": "Düğün salonu (v206 D11; halay, takı töreni, orkestra)",
 			"anahtar": ["Düğün Salonu"],

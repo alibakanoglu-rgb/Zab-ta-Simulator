@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v227 — 03.12.2026 (test bekliyor)
+- **Benzinlik market (D16).** Haritadaki üç benzin istasyonunun (Şel Sahil Yolu, Opat Tarlabaşı, BeP Kadıköy) marketine artık girilebiliyor; iki yeni istasyon eklendi: Opat (Aksaray, yarımadada da) ve Şel (Barbaros). **7/24 açık.**
+- **İçeride:** solda dört kapılı ışıklı içecek dolabı (sıra sıra renkli kutular, "SOĞUK İÇECEK"), ortada iki sıra cips-bisküvi reyonu, arkada motor yağı / antifriz rafı ve yerde cam suyu bidonları, köşede "WC — ANAHTAR KASADA" kapısı, kasada turuncu ışıklı tost makinesi, "ÇAY 7/24" semaveri, araç kokusu standı, arkada şarj kablosu panosu; sağ duvarda LED **akaryakıt fiyat panosu** (benzin / motorin / LPG, her gün biraz kıpırdar).
+- **Saate göre insanlar:** gündüz dolap önünde anne-çocuk, akşamdan sonra içeride çay içen pompacı, gece kasada taksici, gece yarısı cips seçen öğrenci.
+- **Kasada E:** "Kızgın Boğa" enerji içeceği (enerji +12; günün üçüncü kutusunda enerji yok, sadece çarpıntı), kaşarlı tost + ayran (+18), çay, **tuvalet anahtarı** (yarım metrelik tahta küreğe zincirli), zabıta **denetimi** (son kullanma tarihi geçmiş sandviç çıkarsa Amir +1), sohbet. Dolaba ve fiyat panosuna da E.
+- Sokakta kapının yanında cepheye yaslı **fiyat totemi**: üstte kırmızı ışıklı marka adı (ŞEL / OPAT / BEP), altında günün fiyatları.
+- **Test:** gece 01.00'de yarımadada Şel Benzin İstasyonu'na (Kumkapı-Yenikapı sahil yolu) git, içeri gir; kasada enerji içeceğini üç kez al. Gündüz tekrar gir (insanlar değişir).
+- **Riskler:** düşük-orta. Eski istasyonlar yol kenarında olduğundan dış totem yalnız kapının arkası bina olan yerlerde çıkar; iç mekân her durumda çalışır. İstasyon E'si artık market kapısıdır (önceden etkileşimi yoktu).
+- **Kapatma:** `world3d/ic_sablon/benzinlik_ici3d.gd` → `ENABLED = false` ya da `ic_temel3d.gd` TURLER'den `"benzinlik"` satırını sil.
+
 ## v226 — 03.12.2026 (test bekliyor)
 - **Güneş lens parlaması (D-GRAFİK h).** Güneş ekrandayken etrafında sıcak bir hale, yatay ince bir ışık çizgisi ve güneşten ekran ortasına uzanan hatta beş renkli "mercek yansıması" (halka ve diskler) belirir — GTA'daki kameraya vuran güneş hissi.
 - **Örtülme:** bina, ağaç, köprü, uzak şehir silueti ya da iç mekân duvarı güneşi kapatınca parlama söner; güneş bir kornişin arkasından çıkarken yumuşakça doğar (derinlik dokusundan okunur, fizik gerekmez).
