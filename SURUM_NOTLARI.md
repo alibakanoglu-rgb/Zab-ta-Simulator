@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v222 — 03.12.2026 (test bekliyor)
+- **Islak asfaltta ışık çizgileri (D-GRAFİK a devamı).** Yağmurlu gecelerde (ve yağmur dindikten sonra zemin kuruyana kadar) sokak lambalarının, sana doğru gelen arabaların farlarının ve önünden uzaklaşan arabaların stop lambalarının asfaltta **kameraya doğru uzanan, hafifçe dalgalanan ışık şeritleri** — GTA'nın yağmurlu gece görüntüsü.
+- Şerit ışığın yere yansıdığı noktadan başlar (yüksek lamba uzakta, alçak far yakında), ıslaklık arttıkça uzar ve parlar; kameranın dibine kadar gelmez, binaların arkasında kalanı görünmez. Araç yan döndükçe far yansıması söner, stop yansıması belirir.
+- Kuru zeminde, gündüz ve iç mekânda tamamen kapalı. Düşük kalitede yok; Orta 40, Yüksek 72 şerit (tek çizim çağrısı).
+- **Test:** gece 22.00'de yağmur yağarken (ya da yağmurdan hemen sonra) bir caddede dur; karşıdan gelen arabalara ve lamba dizisine bak, sonra arabaların arkasından bak (kırmızı şeritler). Aracı sür ve kamerayı çevir.
+- **Riskler:** düşük. Dik yokuşta şerit zemine birkaç cm gömülüp kesik görünebilir; kaldırım basamağında şerit kenarı keskin bitebilir; çok yakın lambada şerit kısa kalır.
+- **Kapatma:** `world3d/islak_yansima3d.gd` → `ENABLED = false`.
+
 ## v221 — 03.12.2026 (test bekliyor)
 - **Apartmanların üst katlarında ofisler (D-KAT2 a/b).** Mekân kaydı olmayan sıradan apartman ve taş binaların bir kısmında 1-3. katlar artık ofis: pencere üstünde ışıklı kutu tabela ("DT. ZEYNEP KAYA DİŞ KLİNİĞİ • 2. KAT", "BAŞARI ETÜT MERKEZİ • 1. KAT", "SMMM ... MALİ MÜŞAVİRLİK"). Cephede balkon/cumba varsa tabela yandaki düz duvara, yer yoksa balkon korkuluğunun önüne asılı.
 - **Cam folyosu:** ofis katının orta pencerelerinde türün renginde alt bant ve kısa yazı (LGS-YKS, İMPLANT, KASKO, VİZE, VESİKALIK, TOPTAN...).
