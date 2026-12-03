@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v248 — 03.12.2026 (test bekliyor)
+- **Cuma öğlesi cami önü (D10b haftalık ritim, nötr ortam).** Cuma 12.30-14.00 arası camilerin (Süleymaniye, Sultanahmet, Yeni Camii…) önündeki meydanda: 12.30'da gelen gruplar, vakitte sakin bir ön (yalnız satıcılar bekliyor) ve kapı önünde ayakkabı sırası, 13.35'ten sonra çıkış kalabalığı: sohbet eden, el sallayan, tokalaşan gruplar.
+- **Üç seyyar tezgâh:** "Süzme bal · köy peyniri", "Takke · tespih · misvak", "3 çift çorap 100 ₺" — katlanır masa, kavanozlar, karton tabela.
+- **E (tezgâhlarda):** göz yum (Esnaf +1; "arı bizzat kendisi getirdi"), kaldırımı açmalarını söyle (Amir +1) ya da izinsiz satış tutanağı (Amir +2, Esnaf −1, Vicdan −1). **Kalabalıkta:** ayakkabısını bulamayan amcaya yardım et (Vicdan +1), çift sıra park durumuna bak.
+- Mizah yalnız satıcılar, park ve ayakkabı karmaşası üzerine; ibadetin kendisi konu edilmiyor.
+- **Test:** Cuma günü 12.30-14.00 arası Süleymaniye ya da Sultanahmet Camii meydanına git.
+- **Riskler:** düşük-orta. Kalabalık, caminin en yakın açık (meydan/sokak) karosuna kuruluyor; bazı camilerde bu yan kapı ya da arka sokak olabilir.
+- **Kapatma:** `world3d/cuma_cikisi3d.gd` → `ENABLED = false`.
+
 ## v247 — 03.12.2026 (test bekliyor)
 - **Paramatik önünde kuyruk (D1b).** Banka kapısının yanındaki sokak ATM'sinin önünde, kaldırım boyunca dizilen kuyruk: baştaki makineye eğilmiş tuşlara basıyor, arkadakiler telefonla bekliyor. Sayı saate ve takvime göre: gece boş, gündüz 1-2 kişi, öğle arası ve Cuma akşamüstü kalabalık, ayın 1-3'ü (maaş günleri) uzun, **ayın 17'si emekli maaş günü** 4-6 teyze-amca.
 - **ATM kuyruğunda tartışma (detay defteri olayı):** bazen öndeki "bütün apartmanın faturasını" ödüyor, ikinci sıradaki bağırıyor; replikler havada yazıyor. E: araya girip sırayı düzenle (Vicdan +1) ya da ikisine de uyarı (Amir +1).
