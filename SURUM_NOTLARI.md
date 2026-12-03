@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v201 — 03.12.2026 (test bekliyor)
+- **Sokak tipleri semtine göre (D6b, çeşitlilik).** v191'in sokak insanları artık her semtte aynı karışımda çıkmıyor; bulunduğun semte göre kim çıkacağı değişiyor:
+- **Hamal** yalnız Eminönü, Sirkeci, Aksaray, Karaköy ve Kadıköy Çarşı'da (Moda'da sırtında 90 kilo koli taşıyan hamal yok artık). **Rehber + turist grubu** yalnız Sultanahmet, Galata, Eminönü, Beyazıt, İstiklal, Süleymaniye ve Balat'ta.
+- **Midyeci** kıyı semtlerinde sık (Kumkapı, Eminönü, Karaköy, Kadıköy, Beşiktaş, Taksim gecesi), iç mahallelerde nadir. **Sokak müzisyeni** İstiklal, Galata, Kadıköy, Moda'da sık; **ayakkabı boyacısı** ve **kestaneci** çarşı/meydan semtlerinde.
+- **Kapıcı** apartman semtlerinde (Cihangir, Moda, Yeldeğirmeni, Süleymaniye, Samatya), çarşıda az; **bozacı** eski mahallelerde (Süleymaniye, Balat, Samatya, Çapa, Üsküdar) sık, plaza semtlerinde nadir.
+- Antalya, Bodrum, Adana eskisi gibi (semt tablosu yalnız İstanbul + yarımada).
+- **Test:** öğleden sonra Sultanahmet'te 3-4 dakika dolaş (rehber grubu sık), sonra Moda/Cihangir'e geç (hamal ve rehber çıkmamalı, kapıcı sık). Gece 21.00'de Kumkapı (midyeci, bozacı).
+- **Riskler:** çok düşük. Semt, 500 m içindeki en yakın mekânın semtinden okunuyor; iki semt sınırında karışık çıkabilir.
+- **Kapatma:** `world3d/sokak_tipleri3d.gd` → `SEMT_AGIRLIK_ON = false` (eski düz ağırlıklar).
+
 ## v200 — 03.12.2026 (test bekliyor)
 - **Şehrin ritmi (D10).** Şehir artık saatle nefes alıyor; tek bir saat/gün tablosu (toplu taşıma, yaya, trafik, fırın) kuruldu ve anlar ona göre geliyor.
 - **Okul zili:** hafta içi 08.30, 10.10, 12.30, 13.20 ve 15.30'da 200 m içindeki okuldan elektrikli zil duyulur (uzaklaştıkça kısık). 15.30'da okul önündeysen çıkış anı: önlüklü sel, servis kornaları, simitçi.

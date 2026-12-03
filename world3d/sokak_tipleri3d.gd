@@ -36,6 +36,20 @@ const TIPLER: Array = [
 	["muzisyen", "muzisyen", 12.0, 22.0, false, 0.0, 1],
 ]
 const TURIST: Array = ["yaya_turist_1", "yaya_turist_2", "turist"]
+# v201 D6b: semt ağırlığı — tip başına semt adı parçası → çarpan ("_" = diğer semtler). Hamal yalnız ticaret/liman
+# semtlerinde, rehber yalnız turistik merkezde, midyeci kıyıda; müzisyen İstiklal/Galata/Kadıköy'de sık.
+# KAPATMA: SEMT_AGIRLIK_ON = false → eski düz ağırlıklar (her tip her semtte).
+const SEMT_AGIRLIK_ON: bool = true
+const SEMT_AGIRLIK: Dictionary = {
+	"hamal": {"Eminönü": 3.0, "Sirkeci": 2.5, "Aksaray": 2.0, "Karaköy": 1.5, "Kadıköy Çarşı": 1.0, "_": 0.0},
+	"rehber": {"Sultanahmet": 3.0, "Karaköy-Galata": 2.0, "Eminönü": 1.5, "Beyazıt": 1.5, "İstiklal": 1.5, "Süleymaniye": 1.0, "Fener-Balat": 0.8, "_": 0.0},
+	"midyeci": {"Kumkapı": 2.5, "Eminönü": 2.0, "Karaköy": 2.0, "Kadıköy": 2.0, "Beşiktaş": 2.0, "Taksim": 1.5, "İstiklal": 1.5, "Üsküdar": 1.5, "Moda": 1.5, "Samatya": 1.5, "Haliç": 1.0, "Fener-Balat": 1.0, "_": 0.25},
+	"boyaci": {"Eminönü": 2.0, "Sirkeci": 2.0, "Beyazıt": 1.5, "Karaköy": 1.5, "Taksim": 1.5, "Kadıköy Çarşı": 1.5, "Mecidiyeköy": 1.2, "_": 0.6},
+	"muzisyen": {"İstiklal": 3.0, "Karaköy-Galata": 2.5, "Kadıköy": 2.0, "Moda": 1.5, "Cihangir": 1.5, "Taksim": 1.5, "Sultanahmet": 1.0, "_": 0.4},
+	"kestaneci": {"Eminönü": 2.0, "Beyazıt": 1.5, "Taksim": 2.0, "İstiklal": 2.0, "Sirkeci": 1.5, "_": 0.8},
+	"kapici": {"Cihangir": 2.0, "Moda": 2.0, "Yeldeğirmeni": 1.5, "Süleymaniye": 1.5, "Samatya": 1.5, "Fener-Balat": 1.2, "Bahariye": 1.5, "Eminönü": 0.3, "Sirkeci": 0.3, "_": 1.0},
+	"bozaci": {"Süleymaniye": 2.0, "Fener-Balat": 2.0, "Samatya": 1.5, "Çapa": 1.5, "Edirnekapı": 1.5, "Üsküdar": 1.5, "Yeldeğirmeni": 1.5, "Zincirlikuyu": 0.3, "Mecidiyeköy": 0.4, "_": 1.0},
+}
 const BOZA_SES: Array = ["Boozaaa!", "Ekşi, tatlı bozaaa!", "Leblebisi de vaaar!"]
 const SOZ: Dictionary = {
 	"copcu": ["\"Sabah beşten beri buradayım evladım. Sokak temiz, ama yarım saat sonra yine aynı.\"",
@@ -67,6 +81,8 @@ var _t: float = 0.0
 var _bozuk: Dictionary = {}
 var _mat: StandardMaterial3D
 var _kor_mat: StandardMaterial3D
+var _semt: String = ""
+var _semt_t: float = 0.0
 
 
 func setup(world) -> void:
@@ -210,21 +226,27 @@ func _dogur(me: Vector2) -> void:
 	for k in _kisiler:
 		var_olan[String(k["tip"])] = true
 	var adaylar: Array = []
-	var top: int = 0
+	var agirlik: Array = []
+	var top: float = 0.0
+	_semt_guncelle(me)
 	for tip in TIPLER:
 		var ta: Array = tip
 		if var_olan.has(String(ta[0])) or not _saatte(ta) or _bozuk.has(String(ta[1])):
 			continue
+		var wk: float = float(ta[6]) * _semt_k(String(ta[0]))
+		if wk <= 0.0:
+			continue
 		adaylar.append(ta)
-		top += int(ta[6])
-	if adaylar.is_empty():
+		agirlik.append(wk)
+		top += wk
+	if adaylar.is_empty() or top <= 0.0:
 		return
-	var r: int = _rng.randi() % top
-	var sec: Array = adaylar[0]
-	for ta in adaylar:
-		r -= int(ta[6])
-		if r < 0:
-			sec = ta
+	var r: float = _rng.randf() * top
+	var sec: Array = adaylar[adaylar.size() - 1]
+	for i in adaylar.size():
+		r -= float(agirlik[i])
+		if r < 0.0:
+			sec = adaylar[i]
 			break
 	var yuru: bool = bool(sec[4])
 	var nk: Dictionary = _nokta_bul(me, not yuru)
@@ -237,6 +259,35 @@ func _dogur(me: Vector2) -> void:
 		"yuru": yuru, "bekle": _rng.randf_range(0.0, 3.0), "yon": nk["yon"], "ek": [], "balon": null, "grup": [], "seed": _rng.randf() * 10.0}
 	_kisiler.append(k)
 	_ekler(k)
+
+
+# v201 D6b: oyuncunun bulunduğu semt (500 m içindeki en yakın semtli mekândan; 10 s'de bir).
+func _semt_guncelle(me: Vector2) -> void:
+	_semt_t -= 2.0
+	if _semt_t > 0.0:
+		return
+	_semt_t = 10.0
+	var v: Dictionary = Game.nearest_venue(me * PX, 500.0 * PX, _semtli)
+	_semt = String(v.get("z", "")) if not v.is_empty() else ""
+
+
+func _semtli(x: Dictionary) -> bool:
+	var z: String = String(x.get("z", ""))
+	return z != "" and z != "Scooter ağı"
+
+
+func _semt_k(tip: String) -> float:
+	if not SEMT_AGIRLIK_ON or not SEMT_AGIRLIK.has(tip):
+		return 1.0
+	if Game.region != "istanbul" and Game.region != "yarimada":
+		return 1.0                                   # Antalya/Bodrum/Adana: semt tablosu yok, eski ağırlık
+	var tb: Dictionary = SEMT_AGIRLIK[tip]
+	if _semt == "":
+		return float(tb.get("_", 1.0))
+	for k in tb.keys():
+		if String(k) != "_" and _semt.contains(String(k)):
+			return float(tb[k])
+	return float(tb.get("_", 1.0))
 
 
 # Tipe özel çevre eşyası: kestane arabası, boyacı sandığı önü, müzisyen kılıfı, bozacı balonu, turist grubu.
