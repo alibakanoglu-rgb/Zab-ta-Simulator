@@ -6,7 +6,9 @@ extends Node
 #  * Mevsim: oyun ayı → takvim ayı (oyun Aralık'ta başlar: BASLANGIC_AY). Aralık geç sonbahar (altın-kahve, yarı seyrek),
 #    Ocak-Şubat çıplağa yakın (dallar görünür), Mart körpe yeşil, Nisan-Ağustos yeşil, Eylül sararma, Ekim-Kasım altın/turuncu.
 #    Ay içinde gün gün bir sonraki aya geçiş. Palmiye her mevsim yeşil.
-# KAPATMA: ENABLED = false → taçlar eski StandardMaterial ile durağan ve hep yeşil.
+#  * v242: park (city3d) ve refüj (medians3d) ağaçlarının taçları da aynı salınım + mevsimle (city.gdshader agac_* uniform'ları,
+#    köşe işareti UV2.y = -4).
+# KAPATMA: ENABLED = false → taçlar eski StandardMaterial ile durağan ve hep yeşil (park/refüj taçları işaretlenmez).
 
 const ENABLED: bool = true
 const BASLANGIC_AY: int = 12
@@ -32,6 +34,7 @@ var w = null
 var _t: float = 0.0
 var _gun: int = -1
 var _tara: float = 0.0
+var _sehir_ilk: bool = true
 
 
 # sokak_kimlik3d taç mesh'i için malzeme (kapalıysa verilen eski malzeme döner).
@@ -68,10 +71,11 @@ func _process(delta: float) -> void:
 	var s: float = 0.3 + 0.5 * hamle
 	if w.main.get("weather") != null and bool(w.main.weather.raining):
 		s += 0.4
-	_malzeme.set_shader_parameter("ruzgar", clampf(s, 0.0, 1.2))
 	var an: float = 0.7 + 0.9 * sin(_t * 0.011)
-	_malzeme.set_shader_parameter("yon", Vector2(cos(an), sin(an)))
-	if Game.day != _gun:
+	_ver("ruzgar", clampf(s, 0.0, 1.2))
+	_ver("yon", Vector2(cos(an), sin(an)))
+	if Game.day != _gun or _sehir_ilk:
+		_sehir_ilk = w.city == null or w.city.material == null
 		_gun = Game.day
 		_mevsim()
 
@@ -83,6 +87,13 @@ func _mevsim() -> void:
 	var a: Array = MEVSIM[ay]
 	var b: Array = MEVSIM[sonra]
 	var c: Color = (a[0] as Color).lerp(b[0], f)
-	_malzeme.set_shader_parameter("ton", Vector3(c.r, c.g, c.b))
-	_malzeme.set_shader_parameter("ton_k", lerpf(float(a[1]), float(b[1]), f))
-	_malzeme.set_shader_parameter("seyrek", lerpf(float(a[2]), float(b[2]), f))
+	_ver("ton", Vector3(c.r, c.g, c.b))
+	_ver("ton_k", lerpf(float(a[1]), float(b[1]), f))
+	_ver("seyrek", lerpf(float(a[2]), float(b[2]), f))
+
+
+# v242: aynı değerler şehir malzemesine de (park + refüj taçları, city.gdshader "agac_" önekli).
+func _ver(ad: String, v) -> void:
+	_malzeme.set_shader_parameter(ad, v)
+	if w.city != null and w.city.material != null:
+		w.city.material.set_shader_parameter("agac_" + ad, v)

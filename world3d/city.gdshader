@@ -18,6 +18,12 @@ uniform float islak_parlak = 0.0;        // v188 D-GRAFİK(a): 1 ise ıslak zemi
 uniform float kabartma = 0.0;            // v218 D-GRAFİK(c): >0 ise cephe kabartması (pervaz, silme, derz, kepenk oluğu) normalle (kabartma3d.gd)
 uniform float salinim = 0.0;             // v195: >0 ise çamaşırlar rüzgârda sallanır (UV2.y < -0.5 işaretli köşeler; salinim3d.gd)
 uniform float kepenk = 0.0;              // v32: 1 ise gece dükkânların çoğu kepenk indirir (facade_life3d.gd)
+uniform float agac_ruzgar = 0.0;         // v238/v242: park + refüj ağaç taçları (UV2.y < -2.5 işaretli) rüzgârda salınır (agac_ruzgar3d.gd)
+uniform vec2 agac_yon = vec2(0.8, 0.6);
+uniform vec3 agac_ton = vec3(0.4, 0.7, 0.25);
+uniform float agac_ton_k = 0.0;
+uniform float agac_seyrek = 0.0;
+varying float agac_m;
 varying vec3 wpos;
 varying vec3 wnrm;
 varying float arazi_y;
@@ -70,8 +76,17 @@ void vertex() {
 		arazi_y = tabanli ? UV2.x : textureLod(arazi_tex, wpos.xz / arazi_boyut, 0.0).r;
 		VERTEX.y += arazi_y;
 	}
+	// v242: ağaç tacı (UV2.y < -2.5): rüzgâr yönünde salınım + yaprak titremesi (agac_ruzgar.gdshader ile aynı)
+	agac_m = UV2.y < -2.5 ? 1.0 : 0.0;
+	if (agac_m > 0.5 && agac_ruzgar > 0.0) {
+		float aph = wpos.x * 0.29 + wpos.z * 0.23;
+		float asw = sin(TIME * 1.25 + aph) * 0.6 + sin(TIME * 2.7 + aph * 1.7) * 0.25;
+		vec2 ad = agac_yon * (asw * 0.11 + 0.06) * agac_ruzgar;
+		float afl = sin(TIME * 6.3 + wpos.x * 3.1 + wpos.y * 2.3 + wpos.z * 2.7) * 0.022 * (0.4 + agac_ruzgar);
+		VERTEX.xz += ad + vec2(afl, -afl * 0.7);
+	}
 	// v195: çamaşır salınımı — ağırlık = −UV2.y − 1: 0 (ipte, sabit) .. 1 (alt uç); yüzey normali yönünde dalgalanır
-	if (salinim > 0.0 && UV2.y < -0.5) {
+	if (salinim > 0.0 && UV2.y < -0.5 && UV2.y > -2.5) {
 		float sw = clamp(-UV2.y - 1.0, 0.0, 1.0);
 		float ph = TIME * (1.7 + salinim * 1.3) + wpos.x * 0.83 + wpos.z * 1.21;
 		float dalga = sin(ph) * 0.7 + sin(ph * 2.3 + 1.7) * 0.3;
@@ -499,6 +514,21 @@ void fragment() {
 		vec3 tal = abs(wnrm.x) > 0.5 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
 		vec3 egim = (tal * kb.x + vec3(0.0, kb.y, 0.0)) * kf;
 		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(egim, 0.0)).xyz);
+	}
+	// v242: ağaç tacı mevsimi (agac_ruzgar3d.gd): ton + kışın seyrelme (yaprağı dökülmüş dal)
+	if (agac_m > 0.5) {
+		float al = dot(c, vec3(0.3, 0.59, 0.11));
+		c = mix(c, agac_ton * (al * 2.4), agac_ton_k);
+		if (agac_seyrek > 0.001) {
+			float an = fract(sin(dot(floor(wpos * 2.3), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+			if (an < agac_seyrek) {
+				if (an > agac_seyrek - 0.1 && an > 0.02) {
+					c = vec3(0.21, 0.16, 0.12);
+				} else {
+					discard;
+				}
+			}
+		}
 	}
 	ALBEDO = c;
 	ROUGHNESS = rough;

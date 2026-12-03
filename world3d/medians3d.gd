@@ -11,6 +11,7 @@ extends Node3D
 # sürerken refüjden (ve üstündeki ağaç/direkten) geçemez. Trafik ve yayalar etkilenmez (zaten geçmezler / geçitten geçerler).
 # KAPATMA: ENABLED = false → refüj ve rampa yok (v35 görünümü). SOLID = false → refüj yalnız görsel (v40).
 
+const AR = preload("res://world3d/agac_ruzgar3d.gd")       # v242 refüj ağacı tacı salınımı (AR.ENABLED)
 const ENABLED: bool = true
 const SOLID: bool = true              # v41: refüj oyuncuya engel
 const PX: float = 8.0                 # 8 px = 1 m
@@ -149,6 +150,8 @@ func _cell(sts: Dictionary, p: Vector3) -> Array:
 		return sts[k]
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	if AR.ENABLED:
+		st.set_uv2(Vector2.ZERO)                     # v242: UV2 biçimi ilk köşeden önce (ağaç tacı işareti)
 	var sd: SurfaceTool = SurfaceTool.new()
 	sd.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var pair: Array = [st, sd, false]
@@ -358,8 +361,12 @@ func _tree(st: SurfaceTool, c: Vector3, f: Vector3, r: Vector3, idx: int) -> voi
 	_obox(st, c, f, r, 0.09, 0.09, y + 1.0, 3.7, Color(0.38, 0.3, 0.2), Color(0.36, 0.27, 0.18))
 	var leaf: Color = Color(0.2, 0.38, 0.15).lerp(Color(0.33, 0.46, 0.18), hv)
 	var rr: float = 1.05 + 0.25 * hv
+	if AR.ENABLED:
+		st.set_uv2(Vector2(-9999.0, -4.0))         # v242: taç rüzgârda salınır + mevsim (agac_ruzgar3d)
 	_obox(st, c, f, r, rr, rr, 3.5, 5.3 + hv * 0.6, leaf, leaf.darkened(0.12))
 	_obox(st, c + f * 0.2, f, r, rr * 0.65, rr * 0.65, 5.3 + hv * 0.6, 6.3 + hv * 0.8, leaf.lightened(0.06), leaf.darkened(0.08))
+	if AR.ENABLED:
+		st.set_uv2(Vector2.ZERO)
 
 
 # Çift kollu refüj aydınlatma direği: kollar iki yöndeki şeritlerin üstüne uzanır.

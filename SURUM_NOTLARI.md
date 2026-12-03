@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v242 — 03.12.2026 (test bekliyor)
+- **Park ve refüj ağaçları da rüzgârda, mevsimiyle (v238 devamı, tutarlılık).** v238'de yalnız cadde ağaçları sonbahara dönmüştü; parklardaki ve yol ortası refüjlerdeki ağaçlar yaz yeşili kalıyordu. Artık hepsi aynı rüzgârla sallanıyor, aynı mevsim tonunu alıyor (Aralık altın-kahve, kışın seyrek dallar).
+- Rüzgâr yönü ve hamleleri bütün şehirde ortak: bir caddeden parka baktığında ağaçlar aynı yöne yatıyor.
+- **Test:** Yenikapı/Vatan Caddesi refüjüne ve bir parka bak; taçların cadde ağaçlarıyla aynı renkte olduğunu ve sallandığını gör.
+- **Riskler:** orta. Şehir shader'ına (city.gdshader) dokunuldu; derleme hatası olursa şehir görünmez olur (kodu dikkatle kontrol ettim). Refüj ağaçları kutu biçimli olduğu için seyrekleşince "pikselli" görünebilir.
+- **Kapatma:** `world3d/agac_ruzgar3d.gd` → `ENABLED = false` (taçlar işaretlenmez, shader eklentisi devre dışı kalır).
+
 ## v241 — 03.12.2026 (test bekliyor)
 - **Sepetli teyze artık gerçek balkondan sarkıtıyor (D8c).** Bina cephesine sonradan eklenen "sahte" balkon yerine, sokaktaki gerçek açık balkonlardan biri seçiliyor (ikinci kattan beşinciye kadar; çamaşır ipi olmayan, altında düz kaldırım olan). Yüksek kattan inen sepet daha uzun yolculuk ediyor.
 - Uygun gerçek balkon bulunamazsa eski usul (cepheye küçük balkon ekleyip) sürüyor; oyun akışı aynı: "Cemaaal! Bir ekmek!", bakkal çırağı, E ile "Ben götürürüm".
