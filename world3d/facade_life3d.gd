@@ -16,6 +16,7 @@ const MO = preload("res://world3d/moda3d.gd")          # v100 Moda kafe tentesi 
 const ET = preload("res://world3d/esnaf_tabela3d.gd")    # v53 H10c esnaf tabelaları (ET.ENABLED)
 const KT = preload("res://world3d/kat_tabela3d.gd")      # v221 D-KAT2 üst kat ofis tabelaları (KT.ENABLED)
 const BR = preload("res://world3d/cephe_branda3d.gd")    # v223 D-REKLAM2(e) cepheye asılı dev branda (BR.ENABLED)
+const AK = preload("res://world3d/apartman_kapi3d.gd")      # v237 apartman kapısı kaydı (AK.ENABLED)
 const SW = preload("res://world3d/salinim3d.gd")         # v195 çamaşır salınımı (SW.ENABLED)
 const NRM4: Array = [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]   # buildings3d.NRM ile aynı
 const TENTE_SALINIM: bool = true                         # v218: dükkân tentesi + çarşı tekstili rüzgârda (false → durağan)
@@ -190,6 +191,7 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 	if entrance:
 		var eo: float = -2.6 if b._pc.hi(s) < 6.0 else 0.0          # v40: köşe dükkânı sağdaysa giriş sola kayar
 		var door: Color = Color(0.32, 0.22, 0.15) if rng.randf() < 0.5 else Color(0.55, 0.57, 0.6)
+		AK.kaydet(b, s, eo, n)                                    # v237: kapı konumu (zil, kapıcı, ekmek, kargo)
 		KD.steps(b, sd, s, eo + 3.3, eo + 4.6)                    # v60: kaide yüksekse kapı önüne basamak
 		b._fq(sd, s, eo + 3.4, eo + 4.5, 0.03, 0.0, 2.3, Color(0.85, 0.84, 0.8))
 		b._fq(sd, s, eo + 3.5, eo + 4.4, 0.05, 0.0, 2.2, door)

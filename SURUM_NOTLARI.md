@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v237 — 03.12.2026 (test bekliyor)
+- **Apartman girişleri yaşıyor (D-KAT2 c + D6b kapıcı ekmeği).** Sıradan apartman kapılarının önünde E: **rastgele bir daireye zil çal** (12 gündüz, 4 gece tepkisi: "Biz bir şey sipariş etmedik!", sorgusuz vızıldayarak açılan kapı, "Ayşe sen misin?" diyen teyze...), **kapıcının ziline bas** (Remzi Efendi'den apartman dedikodusu), **camdaki ilanı oku**.
+- Kapı camlarında apartman yönetiminin ilanları: "KAPIYI SERT KAPATMAYINIZ!!", "ASANSÖR ARIZALIDIR (3. gün)", "KAYIP KEDİ — TEKİR, ADI BOŞVER"... Her ilanın altına mahallelinin eklediği notlar okununca çıkar.
+- Sabah 06.30-10.00 kapı kollarında asılı ekmek poşetleri; 07.00-09.30 en yakın apartmanın önünde ayak dibinde ekmek dolu fileyle kapıcı.
+- Gündüz bazı kapıların önünde bırakılmış kargo kutusu (turuncu bantlı); E ile kapıcıya teslim et (günde bir, Vicdan +1).
+- Altyapı: binalar çizilirken her apartman girişinin yeri kaydediliyor (`AK.yakin_kapi()`); sonraki işlerde postacı/kurye/kapıcı gerçek kapıya yürüyebilecek.
+- **Test:** yarımadada ya da İstanbul'da bir apartman kapısının (mavi numaralı, saçaklı kapı) önünde dur, E'ye bas. Sabah 7-9 arası gezerek kapıcıyı ve ekmek poşetlerini gör.
+- **Riskler:** düşük-orta. Basamaklı (yüksek kaideli) binalarda kapı eşyası birkaç cm havada/gömük görünebilir; dükkân kapısına 4 m'den yakın girişlerde etkileşim yok.
+- **Kapatma:** `world3d/apartman_kapi3d.gd` → `ENABLED = false`.
+
 ## v236 — 03.12.2026 (test bekliyor)
 - **Ara sokaklarda da levha (D-ÇEŞİT devamı).** v232'de yalnız ana caddelerde olan mavi emaye sokak levhası artık adsız ara sokaklarda da var: "Kuyulu Sk.", "Hacı Ahmet Sk.", "Tavukhane Sk.", "Su Terazisi Sk."... 50 yöresel ad havuzundan.
 - Ad sokağın eksenine bağlı: aynı düz sokak boyunca yürüdükçe hep aynı adı okursun, köşeyi dönünce başka sokak. Tarihi semtlerde levha kahverengi.
