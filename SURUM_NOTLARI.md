@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v215 — 03.12.2026 (test bekliyor)
+- **Karakterlere ayak altı gölgesi (D-GRAFİK "kalabalıkta gölgeler").** İskeletli karakter modelleri performans için gölge düşürmediğinden yerde "yüzüyor" gibi duruyordu. Artık kameranın 45 m çevresindeki her görünür karakterin (yayalar, esnaf, sokak tipleri, işçiler, eskici, postacı, kahvehane/banka/düğün salonu içindekiler, Ahmet...) ayak altına yumuşak kenarlı koyu bir **temas gölgesi** çizilir.
+- Gündüz gölge güneşin tersine kayar; öğlen kısa ve koyu, sabah-akşam uzun ve silik. Gece ve iç mekânda ortada, yuvarlak ve yumuşak. Uzaklaştıkça sönerek kaybolur (pırpır yok).
+- Tek MultiMesh, tek çizim çağrısı (en çok 160 gölge); karakter3d.hazirla() her hazır modeli kaydeder, silinen modeller 2 sn'de bir listeden temizlenir.
+- **Test:** Eminönü'nde kalabalıkta yürü; insanların ayak altında gölge olmalı. Saat 08.00 ve 17.00'de gölgenin uzayıp yön değiştirdiğini, gece ve kahvehane içinde yuvarlak kaldığını kontrol et.
+- **Riskler:** düşük. Araç içindeki yolcuların (taksi/dolmuş içi) koltuğunda hafif koyu leke görünebilir; oturan modellerde gölge oturak hizasında kalır. Merdiven/yokuşta gölge model kökünün 3 cm üstünde düz durur (eğimde kenarı gömülebilir).
+- **Kapatma:** `world3d/ayak_golge3d.gd` → `ENABLED = false`.
+
 ## v214 — 03.12.2026 (test bekliyor)
 - **Postacı mahallede (D5c, kamu tipi).** Hafta içi 09.30-13.00 ve 14.00-16.30 arası ara ara yakındaki bir cephe boyunca kaldırımdan postacı yürür: lacivert gömlek, sarı yelek, lacivert kasket, omuz çantası, sarı ipli yaka kartı, elinde mektup destesi (parodi kurum "POSTAŞ").
 - 5-9 m'de bir durup binaya döner, kapıya mektup/tebligat bırakır; arada seslenir: "Postaaa!", "Ayşe Yılmaz? İmza lazım!", "Kargo değil abla, tebligat!", "Üçüncü kat, zil çalışmıyor yine!". Köşede yeni cepheye geçer, uzaklaşınca kaybolur.

@@ -10,6 +10,7 @@ extends RefCounted
 
 const ENABLED: bool = true
 const KLASOR: String = "res://art/models/karakterler/"
+const AG = preload("res://world3d/ayak_golge3d.gd")   # v215: temas gölgesi kaydı
 const KEMIKLER: Array = ["hips", "spine", "chest", "neck", "head", "upperarm_L", "forearm_L", "hand_L",
 	"upperarm_R", "forearm_R", "hand_R", "thigh_L", "shin_L", "foot_L", "thigh_R", "shin_R", "foot_R"]
 
@@ -88,6 +89,7 @@ static func hazirla(n: Node3D) -> Dictionary:
 	var hi: int = int(b["hips"])
 	if hi >= 0:
 		d["hips0"] = sk.get_bone_rest(hi).origin
+	AG.ekle(n)
 	return d
 
 
