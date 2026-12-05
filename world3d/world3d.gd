@@ -334,6 +334,10 @@ func setup(m) -> void:
 	add_child(santiye_olay)
 	santiye_olay.setup(self, santiye)
 	ek_etkilesim.insert(ek_etkilesim.size() - 1, santiye_olay)   # şantiyenin genel menüsünden önce sorulur
+	var cocuk_oyun = preload("res://world3d/cocuk_oyun3d.gd").new()   # v257 şantiye kumunda ve yaprak yığınında oynayan çocuklar (cocuk_oyun3d.gd ENABLED)
+	add_child(cocuk_oyun)
+	cocuk_oyun.setup(self, santiye)
+	ek_etkilesim.insert(ek_etkilesim.size() - 1, cocuk_oyun)
 	var eskici = preload("res://world3d/eskici3d.gd").new()   # v211 el arabalı eskici + balkondan seslenen teyze (eskici3d.gd ENABLED)
 	add_child(eskici)
 	eskici.setup(self)

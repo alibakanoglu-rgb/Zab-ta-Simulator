@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v257 — 06.12.2026 (test bekliyor)
+- **Şantiye kumunda oynayan çocuklar (D-İNŞAAT b).** Mesai dışında (hafta içi 18.00'den sonra, Pazar bütün gün) gün ışığında, en yakın iki şantiyeden birinin kum yığınında: dibinde oturup kumdan kale yapan çocuk (yanında sarı kova, mavi kürek, kuleli küçük kale) ve kum tepesinde kollar havada zıplayan ikincisi (kumda uyuyan kedi yoksa), her düşüşte kum tozu.
+- **Yaprak yığınına atlayan çocuk (D-ÇEŞİT, v256 devamı):** Cumartesi-Pazar 09.30-12.30 arası çöpçünün bıraktığı yaprak yığınlarından birine çocuk koşup kollar havada dalıyor; her seferinde yapraklar havalanıyor.
+- **E (kum başında):** "Burası şantiye, çıkın" (Vicdan +1), güvenlik bandı yok — müteahhide tutanak (Amir +1), kaleye kule ekle ("ZABITA KALESİ"). **E (yaprakta):** sen de atla (Enerji −2, Vicdan +1) ya da "çöpçü abi topladı, dağıtma" ricası.
+- **Test:** Pazar öğleden sonra bir şantiyenin (iskeleli bina, kaldırımda kum-tuğla) önüne git; Cumartesi sabahı ağaçlı bir caddede yaprak yığını ara.
+- **Riskler:** düşük. Kum başındaki çocuk tuğla paletine yakın oturabilir; zıplayan çocuk kum yığınının içine biraz gömülü görünebilir.
+- **Kapatma:** `world3d/cocuk_oyun3d.gd` → `ENABLED = false`.
+
 ## v256 — 06.12.2026 (test bekliyor)
 - **Çöpçü sabahları yaprak süpürüyor (D-ÇEŞİT, v246 yapraklarının devamı).** Cadde ağaçları 30 m'lik parçalara ayrıldı; her parçanın çoğu her sabah kendi saatinde (06.30-10.30 arası) süpürülüyor. Süpürülen kaldırımda yaprak neredeyse kalmıyor, öğleden sonra ağaçlar döktükçe yavaş yavaş geri geliyor (akşama yarısı kadar). Bazı ara parçalar hiç süpürülmüyor; Pazar ekip yarım.
 - Süpürme sırasında turuncu yelekli çöpçü ağaçların dibinde ileri geri yürüyerek süpürüyor, süpürgenin ucundan sarı-kahve yaprak tozu kalkıyor; kaldırım kenarında yeşil el arabası.

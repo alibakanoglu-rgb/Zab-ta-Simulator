@@ -36,6 +36,7 @@ var _root: Node3D = null
 var _anah: String = ""
 var _t: float = 0.0
 var _an: float = 0.0
+static var YIGINLAR: Array = []           # v257: kurulu yaprak yığınları [Vector2 q, y0] (cocuk_oyun3d okur)
 static var SURUM: int = 0                 # elle süpürünce artar (yaprak3d anahtarı)
 var _copcu: Dictionary = {}       # {d, n, p: Vector2, boy: Vector2, hucre: Vector2i, toz}
 
@@ -133,6 +134,7 @@ func _process(delta: float) -> void:
 
 func _temizle() -> void:
 	_copcu = {}
+	YIGINLAR = []
 	if _root != null and is_instance_valid(_root):
 		_root.queue_free()
 	_root = null
@@ -184,6 +186,7 @@ func _kur(pm: Vector2, h: float) -> void:
 		var tz: float = temiz_saat(c)
 		if tz >= 0.0 and h < 12.5:
 			_yigin(st, p + boy * 1.6 + yola * 0.55, y0, absi(c.x * 7 + c.y))
+			YIGINLAR.append([p + boy * 1.6 + yola * 0.55, y0])
 	if not sec.is_empty():
 		_copcu_kur(st, sec[0], sec[1], sec[2], sec[3])
 	var mi: MeshInstance3D = MeshInstance3D.new()
