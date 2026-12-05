@@ -9,7 +9,13 @@ extends Node3D
 #    uzatma kablosuna telefonlarını takmış 2-4 komşu. E: telefonunu şarj et / şarj sırasını düzenle (Vicdan +1) /
 #    jeneratör gürültü-egzoz uyarısı (Amir +1, Vicdan −1) / arıza hattını ara (bir kez: kesinti 10 dk kısalır).
 #  * Elektrik gelince mahalleden toplu "Oleeey!" (toast).
-# KAPATMA: ENABLED = false → kesinti hiç olmaz, kancalar her zaman false döner.
+#  * v254: akşam kesintisi olmayan günlerin ~%22'sinde GÜNDÜZ kesintisi (09.30-14.00 arası başlar, 45-120 dk; %70 planlı,
+#    SMS sabah 08.00'de). Gündüz pencere ışığı zaten yok; trafik ışıkları söner, jeneratörlü bakkal + arıza ekibi gelir,
+#    balkona fenerli komşu çıkmaz; şikâyetler buzdolabı, modem, çay ocağı, berberin makinesi üstüne.
+#    Ayrıca gece kesintisinde kesinti alanındaki dükkân tabelaları, vitrin ışığı lekeleri ve ıslak asfalttaki vitrin/neon
+#    yansıması da söner (jeneratörlü dükkân hariç; `tabela_sonuk()` kancası: night_detail3d, islak_yansima3d).
+# KAPATMA: ENABLED = false → kesinti hiç olmaz, kancalar her zaman false döner. Yalnız gündüz kesintisi: GUNDUZ = false;
+#   yalnız tabelaların sönmesi: TABELA = false.
 
 const ENABLED: bool = true
 const KR = preload("res://world3d/karakter3d.gd")
@@ -26,6 +32,24 @@ static var MERKEZ: Vector2 = Vector2.ZERO          # metre (dünya x, z)
 static var YARICAP: float = 0.0
 static var JEN: Dictionary = {}                 # v249: jeneratörlü dükkânın çerçevesi {a, f, r} (kesinti_ek3d arıza aracı)
 static var PLANLI: bool = false
+static var GUNDUZ_K: bool = false               # v254: şu anki kesinti gündüz mü (kesinti_ek3d balkon fenerlerini atlar)
+const GUNDUZ: bool = true                       # v254 gündüz kesintisi
+const GUNDUZ_P: float = 0.22
+const TABELA: bool = true                       # v254 kesintide tabela/vitrin sönmesi
+const GUNDUZ_BASLA: Array = [
+	"Elektrik gitti. Gündüz olduğu için kimse fark etmedi; ta ki berberin makinesi yarım sakalda susana kadar. Müşteri: "Abi, ben böyle mi çıkacağım?"",
+	"Pat! Bakkalın dondurma dolabının vızıltısı kesildi. Kahvehanede çaycı semaverin başında dondu: "Tüpe geçiyorum, kimse panik yapmasın!"",
+	"Elektrik kesildi. Sokaktaki bütün apartmanlardan aynı anda kombi "bip"ledi, aynı anda üç çocuk "İnternet gitti!" diye bağırdı.",
+]
+const GUNDUZ_ARA: Array = [
+	"Balkondan bir teyze: "Buzdolabını açmayın! Kimse açmasın! Dondurucudaki köfteler bayrama kadar idare edecek!"",
+	"Bir genç kapının önünde: "Online sınavım vardı! Hocaya 'elektrik gitti' desem, 'herkes böyle diyor' diyecek."",
+	"Fırıncı kapıda: "Taş fırın odunla, bizi elektrik kesmez!" Ama ekmek kesme makinesi elektrikli; ekmekler bugün bıçakla.",
+]
+const GUNDUZ_BITIS: Array = [
+	"Elektrik geldi! Yirmi buzdolabı birden homurdandı, berberin makinesi kaldığı yerden vızıldadı, müşteri derin bir nefes aldı.",
+	"Elektrik geldi. Modem ışıklarının yeşile dönmesini bütün mahalle pencereden izledi; sonra herkes aynı anda "Geldi!" diye bağırdı.",
+]
 
 const BASLA: Array = [
 	"Bir anda bütün sokak karardı. Buzdolabı motorları aynı anda sustu; ardından bütün apartmanlardan aynı soru yükseldi: \"Bizde de mi gitti?\"",
@@ -65,6 +89,7 @@ var _gun: int = -1
 var _bas_dk: int = -1                       # günün dakikası olarak başlangıç (-1 = bugün yok)
 var _sure_dk: int = 0
 var _planli: bool = false
+var _gunduz: bool = false                   # v254
 var _sms_atildi: bool = false
 var _bitis_abs: int = -1                    # Game.abs_minute() cinsinden bitiş
 var _bolge: String = ""
@@ -86,9 +111,19 @@ static func karanlik(p: Vector2) -> bool:
 	return AKTIF and p.distance_to(MERKEZ) < YARICAP
 
 
+# v254: (x, z) metre noktasındaki dükkân tabelası kesintide sönük mü (jeneratörlü dükkân yanar).
+static func tabela_sonuk(p: Vector2) -> bool:
+	if not TABELA or not AKTIF or p.distance_to(MERKEZ) >= YARICAP:
+		return false
+	if not JEN.is_empty() and p.distance_to(JEN["a"] as Vector2) < 5.0:
+		return false
+	return true
+
+
 func setup(world) -> void:
 	w = world
 	AKTIF = false
+	GUNDUZ_K = false
 	JEN = {}
 	if not ENABLED:
 		set_process(false)
@@ -114,8 +149,14 @@ func _gun_plani() -> void:
 	_ara_atildi = false
 	var r: RandomNumberGenerator = RandomNumberGenerator.new()
 	r.seed = Game.day * 7919 + 131
+	_gunduz = false
 	if r.randf() >= OLASILIK or Game.day <= 1:
 		_bas_dk = -1
+		if GUNDUZ and Game.day > 1 and r.randf() < GUNDUZ_P:
+			_gunduz = true
+			_bas_dk = 9 * 60 + 30 + r.randi() % 270
+			_sure_dk = 45 + r.randi() % 76
+			_planli = r.randf() < 0.7
 		return
 	_bas_dk = 18 * 60 + 30 + r.randi() % 240
 	_sure_dk = 35 + r.randi() % 46
@@ -146,9 +187,12 @@ func _process(delta: float) -> void:
 	var dk: int = int(Game.hour() * 60.0)
 	if _bas_dk < 0:
 		return
-	if _planli and not _sms_atildi and dk >= 600 and dk < _bas_dk:
+	if _planli and not _sms_atildi and dk >= (480 if _gunduz else 600) and dk < _bas_dk:
 		_sms_atildi = true
-		Game.toast.emit(PLANLI_SMS % [_saat_yaz(_bas_dk), _saat_yaz(_bas_dk + _sure_dk)])
+		var sms: String = PLANLI_SMS % [_saat_yaz(_bas_dk), _saat_yaz(_bas_dk + _sure_dk)]
+		if _gunduz:
+			sms = sms.replace("(Mumunuzu hazırlayın.)", "(Buzdolabınızı açmayın.)")
+		Game.toast.emit(sms)
 	if AKTIF:
 		if Game.region != _bolge or Game.abs_minute() >= _bitis_abs:
 			_bitir(Game.region == _bolge)
@@ -157,7 +201,8 @@ func _process(delta: float) -> void:
 		_shader(YARICAP)
 		if not _ara_atildi and Game.abs_minute() >= _bitis_abs - _sure_dk + 6 and not _icerde():
 			_ara_atildi = true
-			Game.toast.emit(String(ARA[_rng.randi() % ARA.size()]))
+			var ara: Array = GUNDUZ_ARA if _gunduz else ARA
+			Game.toast.emit(String(ara[_rng.randi() % ara.size()]))
 		return
 	if dk >= _bas_dk and dk < _bas_dk + _sure_dk and not _icerde() and not bool(w.main.car.driving):
 		_basla(_bas_dk + _sure_dk - dk)
@@ -180,12 +225,14 @@ func _basla(kalan_dk: int) -> void:
 	AKTIF = true
 	_bolge = String(Game.region)
 	PLANLI = _planli
+	GUNDUZ_K = _gunduz
 	_bitis_abs = Game.abs_minute() + maxi(kalan_dk, 5)
 	_shader(YARICAP)
 	if _planli:
 		Game.toast.emit("Saat tam söylendiği gibi: elektrik gitti. BOĞAZDAŞ ilk kez dakikası dakikasına uydu; mahalle buna kesintiden çok şaşırdı.")
 	else:
-		Game.toast.emit(String(BASLA[_rng.randi() % BASLA.size()]))
+		var bs: Array = GUNDUZ_BASLA if _gunduz else BASLA
+		Game.toast.emit(String(bs[_rng.randi() % bs.size()]))
 	_jenerator_kur()
 
 
@@ -201,7 +248,9 @@ func _bitir(duyur: bool) -> void:
 	_jen = Vector2(1e9, 1e9)
 	JEN = {}
 	if duyur:
-		Game.toast.emit(String(BITIS[_rng.randi() % BITIS.size()]))
+		var bt: Array = GUNDUZ_BITIS if GUNDUZ_K else BITIS
+		Game.toast.emit(String(bt[_rng.randi() % bt.size()]))
+	GUNDUZ_K = false
 
 
 # ---------- jeneratörlü bakkal ----------
@@ -339,7 +388,10 @@ func key_e() -> bool:
 		ops.append({"t": "Jeneratör gürültü/egzoz uyarısı", "cb": _gurultu})
 	if int(Game.flags.get("kesinti_ariza", -1)) != Game.day:
 		ops.append({"t": "Arıza hattını ara", "cb": _ariza})
-	w.main.menu.open("Mahallede yanan tek ışık bakkalın kapısında. Jeneratör takır takır çalışıyor; uzatma kablosunun ucundaki çoklu prizde dört telefon, başında dört komşu.", ops)
+	var bas: String = "Mahallede yanan tek ışık bakkalın kapısında. Jeneratör takır takır çalışıyor; uzatma kablosunun ucundaki çoklu prizde dört telefon, başında dört komşu."
+	if GUNDUZ_K:
+		bas = "Mahallede çalışan tek dolap bakkalın dondurma dolabı. Jeneratör takır takır; kapıdaki çoklu prizde üç telefon, bir modem ve berberden ödünç gelmiş tıraş makinesi şarjda."
+	w.main.menu.open(bas, ops)
 	return true
 
 

@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v254 — 06.12.2026 (test bekliyor)
+- **Kesintide tabelalar da söner (D-OLAY2).** Akşam elektrik gidince kesinti alanındaki dükkân tabelaları kararıyor (yazı soluk), önlerindeki vitrin ışığı lekesi kayboluyor, ıslak asfalttaki vitrin ve neon yansıması da gidiyor. Yalnız jeneratörlü bakkalın tabelası yanık kalıyor — karanlık sokakta tek ışık.
+- **Gündüz kesintisi:** akşam kesintisi olmayan günlerin ~%22'sinde gündüz (09.30-14.00 arası başlar, 45 dk - 2 saat) elektrik gidiyor; çoğu planlı, SMS sabah 08.00'de ("Buzdolabınızı açmayın."). Trafik ışıkları sönüyor (el işaretiyle yönetme çalışıyor), jeneratörlü bakkal ve BOĞAZDAŞ arıza ekibi geliyor; balkona fenerli komşu çıkmıyor.
+- Gündüze özel replikler: yarım sakalda susan berber makinesi, tüpe geçen kahvehane semaveri, online sınavı yarıda kalan genç, "Buzdolabını kimse açmasın!" teyze, elektrikli ekmek kesme makinesi çalışmayan fırın. Jeneratör menüsünde gündüz modem + tıraş makinesi şarjda.
+- **Test:** akşam kesintisinde (18.30-22.30) dükkânlı bir caddeye bak: tabelalar sönük, bakkal yanık. Gündüz kesintisi için birkaç gün 09.30-14.00 arası dışarıda kal (SMS gelirse saat yazıyor).
+- **Riskler:** düşük. Tabela karartması neon titremesinin örtüsünü kullanıyor; kesinti bitince tabela bir sonraki karede eski hâline dönüyor.
+- **Kapatma:** `world3d/elektrik_kesinti3d.gd` → `GUNDUZ = false` (gündüz kesintisi yok), `TABELA = false` (tabelalar kesintide de yanar); tümü `ENABLED = false`.
+
 ## v253 — 06.12.2026 (test bekliyor)
 - **Kendi aracının ıslak asfalttaki yansıması (D-GRAFİK a, grafik turu).** Yağmurlu/ıslak gecede zabıta kamyonetini sürerken arkadan bakan kamerada iki kırmızı stop şeridi asfaltta sana doğru uzanıyor; fren yapınca (ya da dururken) parlıyor, gaza basınca sönükleşiyor. Kamerayı öne çevirince (ya da araç sana dönünce) beyaz far şeritleri.
 - **Tepe lambası yansıması:** araç sürülürken tepedeki turuncu-mavi lamba asfaltta geniş, renk değiştirerek yanıp sönen bir şerit bırakıyor — GTA gecesi havası.

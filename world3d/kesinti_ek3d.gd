@@ -129,7 +129,8 @@ func _basla() -> void:
 	_root = Node3D.new()
 	_root.name = "KesintiEk"
 	add_child(_root)
-	_balkonlar()
+	if not EK.GUNDUZ_K:
+		_balkonlar()          # v254: gündüz kesintisinde fenerli balkon yok
 	_arac_dk = Game.abs_minute() + (0 if EK.PLANLI else 12)
 
 

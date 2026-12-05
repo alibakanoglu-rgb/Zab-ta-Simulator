@@ -268,6 +268,8 @@ func _vitrinler(cp: Vector3, lim: int, wet: float) -> void:
 		var l2: Label3D = slot[3]
 		if l2 != null and l2.visible:
 			continue
+		if EKES.tabela_sonuk(Vector2(root.position.x, root.position.z)):
+			continue                                 # v254 kesintide vitrin/neon yansıması yok
 		var d2: float = Vector2(root.position.x - cp.x, root.position.z - cp.z).length_squared()
 		if d2 < 45.0 * 45.0:
 			aday.append([d2, root.position, root.rotation.y, i])
