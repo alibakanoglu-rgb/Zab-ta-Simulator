@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v255 — 06.12.2026 (test bekliyor)
+- **Açık halı sahalar artık gerçek saha (D11+ halı saha devamı).** Haritadaki yeşil saha alanlarına (özellikle Tarihi Yarımada'da onlarcası var) beyaz çizgiler (kenar, orta çizgi, orta yuvarlak, ceza alanları, penaltı noktası), ağlı iki kale, küçük sahalarda 4,5 m yeşil tel örgü çit, büyük çim sahalarda alçak korkuluk, köşelerde projektör direkleri ve çitte saha adı ("GOLCÜ HALI SAHA — Rezervasyon: 0 555 GOL 00 00") geldi.
+- **Rezervasyon saatinde maç:** hafta içi 17.00-01.00, hafta sonu 10.00-01.00 en yakın sahada (saat başı ~%80 dolu) küçükte 5'e 5, büyükte 7'ye 7 maç: top fiziği, pas, şut, kaleciler topu takip ediyor, gol olunca golcünün başında "GOOOOL!" balonu, çitte turuncu skor tabelası. Skor her saat başı (yeni rezervasyon) sıfırlanıyor.
+- **Gece projektörleri** yanıyor; saha ışık altında, uzaktan seçiliyor.
+- **E (çitin dibinde):** maçı izle (15 dk), "Eksik var mı?" — kaleye geç (Enerji −12), gece 23.00'ten sonra gürültü şikâyeti (Amir +1, Vicdan −1; ışıklar söner, maç biter).
+- **Test:** akşam 18.00'den sonra haritada yeşil (saha) bir alana git; M haritasında yeşil dikdörtgenler. Hafta sonu öğlen de maç var.
+- **Riskler:** orta-düşük. Saha alanı düzensizse (%70'ten az dolu) çizilmiyor; bazı OSM sahaları bina/ağaçla iç içe olabilir. Çitin çarpışması yok (içinden geçilebilir). 14 oyuncu modeli + top her karede güncelleniyor (yalnız en yakın 1 saha).
+- **Kapatma:** `world3d/acik_saha3d.gd` → `ENABLED = false`.
+
 ## v254 — 06.12.2026 (test bekliyor)
 - **Kesintide tabelalar da söner (D-OLAY2).** Akşam elektrik gidince kesinti alanındaki dükkân tabelaları kararıyor (yazı soluk), önlerindeki vitrin ışığı lekesi kayboluyor, ıslak asfalttaki vitrin ve neon yansıması da gidiyor. Yalnız jeneratörlü bakkalın tabelası yanık kalıyor — karanlık sokakta tek ışık.
 - **Gündüz kesintisi:** akşam kesintisi olmayan günlerin ~%22'sinde gündüz (09.30-14.00 arası başlar, 45 dk - 2 saat) elektrik gidiyor; çoğu planlı, SMS sabah 08.00'de ("Buzdolabınızı açmayın."). Trafik ışıkları sönüyor (el işaretiyle yönetme çalışıyor), jeneratörlü bakkal ve BOĞAZDAŞ arıza ekibi geliyor; balkona fenerli komşu çıkmıyor.
