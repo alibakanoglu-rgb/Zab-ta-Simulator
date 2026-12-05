@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v251 — 06.12.2026 (test bekliyor)
+- **Piknikten geriye kalanlar (D-GRAFİK, v250 mangalının devamı).** Cumartesi ve Pazar 19.00'dan sonra, gün içinde piknik yapılan park köşelerinde: örtünün sararmış izi, mangal yerinde köz yanığı ve kül, ağzı bağlanmış poşetler, pet şişe, karton tabak, ayran kabı, çekirdek kabuğu öbeği; yazın karpuz kabuğu. Piknik yerleri mangal sistemiyle birebir aynı (öğlen piknik gördüğün yerde akşam çöpü görürsün).
+- **Taşan çöp kutusu:** her piknik alanının kenarında yeşil belediye kutusu; Pazar 15.00'ten itibaren kapağı kalkık, tepeleme dolu, dibine torbalar yığılmış.
+- **Martılar:** gün ışığında çöplerin arasında 1-3 martı gagalıyor, arada zıplıyor.
+- **Sabah çöpçüsü:** ertesi sabah (Pazar/Pazartesi) 06.50-09.50 arası her alan kendi saatinde temizleniyor; öncesindeki yarım saatte turuncu yelekli çöpçü yeşil el arabası ve dev çuvalıyla başında. Temizlenen yerde yalnız soluk çim izi kalıyor, kutu boşalıyor.
+- **E:** kendin topla (Vicdan +1, Enerji −5), Temizlik İşleri'ne bildir (Amir +1; ertesi sabah ekip yarım saat erken), çöp kutusuna bak, martılara bırak; çöpçü oradaysa bir çuval da sen tut (Vicdan +1) ya da sohbet.
+- **Test:** Cumartesi/Pazar 19.00'dan sonra ya da Pazar/Pazartesi 07.00-09.30 arası bir parka git (kışın piknik olasılığı %35, birkaç park dene).
+- **Riskler:** düşük. Çöp kutusu alanın 3,7 m yanına konuyor; park kenarında yol/kaldırıma ya da bir ağaca yakın düşebilir.
+- **Kapatma:** `world3d/piknik_cop3d.gd` → `ENABLED = false`.
+
 ## v250 — 03.12.2026 (test bekliyor)
 - **Hafta sonu parkta piknik (D-GRAFİK + D5b).** Cumartesi-Pazar 11.30-19.00 arası kuru havada, parkların ağaçsız iç kısımlarında en çok 4 piknik grubu: yere serilmiş renkli örtü, soğutucu çanta, termos, ekmek poşeti, ayaklı mangalda kızaran köz ve köfteler; başında közü yelpazeleyen amca, örtüde oturan teyze/genç/çocuk, ayakta çay içen biri.
 - **Köz dumanı:** mangallardan yükselen, rüzgârla sürüklenen gri duman (gece köze yakın kısmı turuncu); köz gece daha parlak.
