@@ -14,6 +14,7 @@ const ENABLED: bool = true
 const UCUSAN: bool = true
 const SK = preload("res://world3d/sokak_kimlik3d.gd")
 const AR = preload("res://world3d/agac_ruzgar3d.gd")
+const YS = preload("res://world3d/yaprak_supur3d.gd")   # v256 süpürülen kaldırım (YS.ENABLED)
 const PX_M: float = 8.0
 const R_YER: float = 70.0
 const YENILE_M: float = 22.0
@@ -131,7 +132,7 @@ func _process(delta: float) -> void:
 		_islak = islak
 		_yer_mat.albedo_color = Color(0.62, 0.6, 0.58) if islak else Color(1, 1, 1)
 		_yer_mat.roughness = 0.35 if islak else 0.88
-	var anahtar: String = "%d|%d|%d|%s" % [SK.AGAC_SURUM, Game.day, q, String(Game.region)]
+	var anahtar: String = "%d|%d|%d|%s|%d|%d" % [SK.AGAC_SURUM, Game.day, q, String(Game.region), int(Game.hour()) if YS.ENABLED else 0, YS.SURUM]
 	if anahtar != _anahtar or pm.distance_to(_merkez) > YENILE_M:
 		_anahtar = anahtar
 		_merkez = pm
@@ -169,7 +170,7 @@ func _yer_kur(pm: Vector2, ms: Array, q: int) -> void:
 		var boy: Vector2 = Vector2(boy3.x, boy3.z)
 		var rr: RandomNumberGenerator = RandomNumberGenerator.new()
 		rr.seed = int(p.x * 13.0) * 7919 + int(p.y * 7.0) * 31 + Game.day
-		var adet: int = int(yog * (55.0 + rr.randf() * 35.0))
+		var adet: int = int(yog * (55.0 + rr.randf() * 35.0) * YS.oran(p))   # v256 çöpçü süpürdüyse az
 		var kayma: float = ry.dot(boy) * 0.9          # rüzgâr altına doğru cadde boyunca kayma
 		for i in adet:
 			if n >= en:

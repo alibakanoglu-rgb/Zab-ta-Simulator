@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v256 — 06.12.2026 (test bekliyor)
+- **Çöpçü sabahları yaprak süpürüyor (D-ÇEŞİT, v246 yapraklarının devamı).** Cadde ağaçları 30 m'lik parçalara ayrıldı; her parçanın çoğu her sabah kendi saatinde (06.30-10.30 arası) süpürülüyor. Süpürülen kaldırımda yaprak neredeyse kalmıyor, öğleden sonra ağaçlar döktükçe yavaş yavaş geri geliyor (akşama yarısı kadar). Bazı ara parçalar hiç süpürülmüyor; Pazar ekip yarım.
+- Süpürme sırasında turuncu yelekli çöpçü ağaçların dibinde ileri geri yürüyerek süpürüyor, süpürgenin ucundan sarı-kahve yaprak tozu kalkıyor; kaldırım kenarında yeşil el arabası.
+- Süpürülen yerde kaldırım kenarında **yaprak yığını + ağzı bağlı siyah torba** öğlene kadar bekliyor (kışın yığın kahveleşmiş).
+- **E (çöpçünün yanında):** süpürgeyi al, sen süpür (o parça hemen temizlenir; Vicdan +1, Enerji −5) ya da sohbet (çınar-akasya yaprağı, yığına atlayan çocuklar...).
+- **Test:** sonbahar/kış ayında (oyun Aralık'ta başlıyor) sabah 06.30-10.30 arası ağaçlı bir caddede yürü; çöpçüyü bul, süpürdüğü yerle öteki parçayı karşılaştır.
+- **Riskler:** düşük. Yerdeki yapraklar artık saat başı yeniden kuruluyor (süpürme saat başında görünür hâle geliyor; çöpçü giderken yapraklar bir süre daha durabilir). Uçuşan yapraklar da saat başı baştan başlar.
+- **Kapatma:** `world3d/yaprak_supur3d.gd` → `ENABLED = false` (yapraklar v246'daki gibi süpürülmez).
+
 ## v255 — 06.12.2026 (test bekliyor)
 - **Açık halı sahalar artık gerçek saha (D11+ halı saha devamı).** Haritadaki yeşil saha alanlarına (özellikle Tarihi Yarımada'da onlarcası var) beyaz çizgiler (kenar, orta çizgi, orta yuvarlak, ceza alanları, penaltı noktası), ağlı iki kale, küçük sahalarda 4,5 m yeşil tel örgü çit, büyük çim sahalarda alçak korkuluk, köşelerde projektör direkleri ve çitte saha adı ("GOLCÜ HALI SAHA — Rezervasyon: 0 555 GOL 00 00") geldi.
 - **Rezervasyon saatinde maç:** hafta içi 17.00-01.00, hafta sonu 10.00-01.00 en yakın sahada (saat başı ~%80 dolu) küçükte 5'e 5, büyükte 7'ye 7 maç: top fiziği, pas, şut, kaleciler topu takip ediyor, gol olunca golcünün başında "GOOOOL!" balonu, çitte turuncu skor tabelası. Skor her saat başı (yeni rezervasyon) sıfırlanıyor.
