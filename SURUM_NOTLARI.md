@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v253 — 06.12.2026 (test bekliyor)
+- **Kendi aracının ıslak asfalttaki yansıması (D-GRAFİK a, grafik turu).** Yağmurlu/ıslak gecede zabıta kamyonetini sürerken arkadan bakan kamerada iki kırmızı stop şeridi asfaltta sana doğru uzanıyor; fren yapınca (ya da dururken) parlıyor, gaza basınca sönükleşiyor. Kamerayı öne çevirince (ya da araç sana dönünce) beyaz far şeritleri.
+- **Tepe lambası yansıması:** araç sürülürken tepedeki turuncu-mavi lamba asfaltta geniş, renk değiştirerek yanıp sönen bir şerit bırakıyor — GTA gecesi havası.
+- **Neon tabela yansıması:** dükkân vitrininin sıcak yansımasının yanına, tabelanın kendi renginde (kategori rengi: eczane yeşili, kırmızı, mavi...) dar ikinci bir şerit eklendi; ıslak caddede tabelalar renk renk yere akıyor.
+- **Test:** yağmurlu bir gece (ya da yağmur sonrası) araca bin, ışıklı dükkânların olduğu bir caddede sür; fren yap, kamerayı V ile değiştir. Grafik kalitesi Düşük'te kapalı.
+- **Riskler:** düşük. Yansıma şerit bütçesi aynı (Orta 40 / Yüksek 72); oyuncu aracı 5 şeride kadar yer aldığı için uzak sokak lambalarından biri-ikisi eksilebilir.
+- **Kapatma:** `world3d/islak_yansima3d.gd` → `OYUNCU = false` (araç), `NEON = false` (tabela rengi); tümü `ENABLED = false`.
+
 ## v252 — 06.12.2026 (test bekliyor)
 - **Çeşme başında güvercinler (D8b).** Gündüz kuru havada tarihi çeşmelerin önünde 3-6 güvercin gagalıyor, zıplıyor; biri yalağın kenarında su içiyor. Üstlerine yürüyünce kanat çırparak kaçışıp havalanıyorlar, ~40 saniye sonra geri konuyorlar.
 - **Su içen kedi:** bazı günler (çeşmeye göre ~%35) 07.00-21.00 arası sarman bir kedi yalağın kenarına çıkmış, başını eğip su içiyor; o gün güvercinler kediden uzak, çeşmenin öbür ucunda.

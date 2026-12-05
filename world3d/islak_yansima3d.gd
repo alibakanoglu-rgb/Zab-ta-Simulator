@@ -9,7 +9,10 @@ extends Node3D
 #  * Kalite: Düşük kapalı, Orta 40 şerit, Yüksek 72; 0.1 sn'de bir tazelenir. Tek MultiMesh, tek çizim çağrısı.
 #  * v229: trafik ışığı direklerinin yanan lambası (kırmızı/sarı/yeşil, ışık değişince şerit de değişir) ve yakın dükkân
 #    vitrinlerinin geniş sıcak yansıması eklendi (öncelik: araç > trafik ışığı > vitrin > sokak lambası).
-# KAPATMA: ENABLED = false. Yalnız v229 eki: ISIK = false.
+#  * v253: oyuncunun kendi aracı (zabıta kamyoneti) — arkadan bakarken stop lambaları (fren yapınca parlar), karşıdan
+#    bakarken farlar ve tepedeki turuncu-mavi döner lambanın asfaltta yanıp sönen yansıması; dükkân tabelasının kendi
+#    renginde (kategori rengi: eczane yeşil, kasap kırmızı...) dar ikinci bir şerit (neon yansıması).
+# KAPATMA: ENABLED = false. Yalnız v229 eki: ISIK = false. Yalnız v253 ekleri: OYUNCU = false, NEON = false.
 
 const ENABLED: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
@@ -30,6 +33,8 @@ const ISIK_N: Array = [0, 8, 14]
 const VITRIN_N: Array = [0, 6, 10]
 const VITRIN_R: Color = Color(1.0, 0.88, 0.7)
 const ISIK_R: Array = [Color(0.25, 1.0, 0.45), Color(1.0, 0.7, 0.12), Color(1.0, 0.12, 0.08)]
+const OYUNCU: bool = true                   # v253: oyuncu aracının far/stop/tepe lambası yansıması
+const NEON: bool = true                     # v253: tabela renginde dar yansıma şeridi
 
 var w = null
 var _mm: MultiMesh = null
@@ -39,6 +44,8 @@ var _tara: float = 0.0
 var _n: int = 0
 var _direk: Array = []                       # v229 trafik ışığı direkleri (dünya, m)
 var _direk_rev: int = -1
+var _hiz_once: float = 0.0                  # v253 fren algısı
+var _fren: float = 0.0
 
 
 func setup(wd) -> void:
@@ -110,6 +117,8 @@ func _process(delta: float) -> void:
 	_n = 0
 	var cp: Vector3 = w.cam.global_position
 	var lim: int = int(ADET[q])
+	if OYUNCU:
+		_oyuncu(cp, wet)
 	_araclar(cp, int(ARAC_N[q]), lim, wet)
 	if ISIK:
 		_isiklar(cp, mini(lim, _n + int(ISIK_N[q])), wet)
@@ -271,6 +280,15 @@ func _vitrinler(cp: Vector3, lim: int, wet: float) -> void:
 		var o: Vector3 = Vector3(sin(yaw), 0.0, cos(yaw)) * 0.4
 		var p: Vector3 = Vector3(rp.x + o.x, TR.at(rp.x, rp.z) + 1.4, rp.z + o.z)
 		_serit(cp, p, 1.4, VITRIN_R, 1.1, wet, float(int(e[3]) % 89) * 0.011)
+		if NEON and _n < lim:
+			var slot: Array = ss._slots[int(e[3])]
+			var tm: MeshInstance3D = slot[1]
+			if tm != null and tm.material_override is StandardMaterial3D:
+				var tc: Color = (tm.material_override as StandardMaterial3D).albedo_color
+				var mx: float = maxf(0.05, maxf(tc.r, maxf(tc.g, tc.b)))
+				var nc: Color = Color(tc.r / mx, tc.g / mx, tc.b / mx) * 0.85
+				var th: float = clampf(rp.y - TR.at(rp.x, rp.z), 2.0, 6.0)
+				_serit(cp, Vector3(rp.x + o.x, rp.y, rp.z + o.z), th, nc, 0.55, wet, float(int(e[3]) % 53) * 0.019 + 0.3)
 
 
 # Kameraya en yakın sokak lambaları (isik_konisi3d / atmosphere3d ile aynı kural).
@@ -312,3 +330,45 @@ func _lambalar(cp: Vector3, lim: int, wet: float) -> void:
 		var p2: Vector3 = e[1]
 		p2.y = TR.at(p2.x, p2.z) + 5.0
 		_serit(cp, p2, 5.0, LAMBA_R, 0.6, wet, float(int(e[2]) % 97) * 0.01)
+
+
+# v253: oyuncunun aracı. Kamera arkadaysa stop lambaları (fren yapınca güçlü), öndeyse farlar; tepe lambası yanıyorsa
+# (araç sürülürken turuncu-mavi yanıp söner) renginde geniş şerit.
+func _oyuncu(cp: Vector3, wet: float) -> void:
+	var cr = w.get("car_root")
+	if cr == null or w.main == null or w.main.get("car") == null:
+		return
+	var car_root: Node3D = cr
+	if not car_root.visible:
+		return
+	var surus: bool = bool(w.main.car.driving)
+	var hiz: float = absf(float(w.main.car.speed))
+	var yavas: float = (_hiz_once - hiz) / 0.1
+	_hiz_once = hiz
+	_fren = 1.0 if surus and (yavas > 25.0 or hiz < 4.0) else maxf(0.0, _fren - 0.25)
+	var xf: Transform3D = car_root.global_transform
+	if surus:
+		var ileri: Vector3 = -xf.basis.z
+		ileri.y = 0.0
+		var kam: Vector3 = cp - xf.origin
+		kam.y = 0.0
+		if ileri.length_squared() > 0.0001 and kam.length_squared() > 0.01:
+			var bak: float = ileri.normalized().dot(kam.normalized())
+			var on_k: float = smoothstep(0.1, 0.6, bak)
+			var arka_k: float = smoothstep(0.1, 0.6, -bak)
+			for sx in [-0.62, 0.62]:
+				if on_k > 0.02:
+					_serit(cp, xf * Vector3(float(sx), 0.72, -2.3), 0.72, FAR_R * on_k, 0.45, wet, 0.91 + float(sx))
+				if arka_k > 0.02:
+					_serit(cp, xf * Vector3(float(sx) * 1.1, 0.85, 2.35), 0.85, STOP_R * ((0.45 + 0.55 * _fren) * arka_k), 0.34, wet, 0.47 + float(sx))
+	var cl = w.get("car_light")
+	if cl == null:
+		return
+	var lmi: MeshInstance3D = cl
+	if not (lmi.material_override is StandardMaterial3D):
+		return
+	var lm: StandardMaterial3D = lmi.material_override
+	if lm.emission_energy_multiplier <= 0.01:
+		return
+	var lc: Color = lm.emission
+	_serit(cp, xf * Vector3(0.0, 1.84, -0.6), 1.84, Color(lc.r, lc.g, lc.b) * 0.8, 0.7, wet, 0.23)
