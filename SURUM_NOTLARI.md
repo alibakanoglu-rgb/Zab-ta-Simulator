@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v252 — 06.12.2026 (test bekliyor)
+- **Çeşme başında güvercinler (D8b).** Gündüz kuru havada tarihi çeşmelerin önünde 3-6 güvercin gagalıyor, zıplıyor; biri yalağın kenarında su içiyor. Üstlerine yürüyünce kanat çırparak kaçışıp havalanıyorlar, ~40 saniye sonra geri konuyorlar.
+- **Su içen kedi:** bazı günler (çeşmeye göre ~%35) 07.00-21.00 arası sarman bir kedi yalağın kenarına çıkmış, başını eğip su içiyor; o gün güvercinler kediden uzak, çeşmenin öbür ucunda.
+- **SUDAŞ su tankeri:** planlı su kesintisi olan semtte (çeşme kuyruğu olan gün) 11.00-17.30 arası, en yakın kesinti çeşmesinin önündeki ilk araç yoluna kaldırım tarafından beyaz-mavi "SUDAŞ İÇME SUYU" tankeri yanaşıyor: arka musluk + hortum, ikaz konisi, bidonlu 3-5 kişilik kuyruk, kabinin yanında telefonla konuşan şoför.
+- **E (tankerin arkasında):** teyzenin bidonlarını taşı (Vicdan +1, Enerji −4), şoförle konuş, "tanker yolu kapatmış" uyarısı (Amir +1, Vicdan −1).
+- **Test:** gündüz tarihi bir semtte (Sultanahmet, Süleymaniye-Vefa, Balat) mermer duvar çeşmesi bul, güvercinlerin üstüne yürü. Tanker için çeşmede "PLANLI SU KESİNTİSİ" kâğıdı olan bir gün 11.00-17.30 arası gel.
+- **Riskler:** düşük. Tanker yalnız yol karosu bulunursa ve gövdesi binaya değmiyorsa kuruluyor; trafik araçları tankerin içinden geçebilir (görünür araç değil, dekor).
+- **Kapatma:** `world3d/cesme_ek3d.gd` → `ENABLED = false`.
+
 ## v251 — 06.12.2026 (test bekliyor)
 - **Piknikten geriye kalanlar (D-GRAFİK, v250 mangalının devamı).** Cumartesi ve Pazar 19.00'dan sonra, gün içinde piknik yapılan park köşelerinde: örtünün sararmış izi, mangal yerinde köz yanığı ve kül, ağzı bağlanmış poşetler, pet şişe, karton tabak, ayran kabı, çekirdek kabuğu öbeği; yazın karpuz kabuğu. Piknik yerleri mangal sistemiyle birebir aynı (öğlen piknik gördüğün yerde akşam çöpü görürsün).
 - **Taşan çöp kutusu:** her piknik alanının kenarında yeşil belediye kutusu; Pazar 15.00'ten itibaren kapağı kalkık, tepeleme dolu, dibine torbalar yığılmış.
