@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v291 — 06.12.2026 (test bekliyor)
+- **Kesintide bütün iç mekânlar karanlık (D-OLAY2 devamı).** v290'da iş hanına gelen karanlık artık banka, okul, spor salonu, eczane, mahalle dükkânları, kuyumcu, hamam, benzinlik, oto tamirci, halı saha, internet kafe, kütüphane, düğün salonu, vergi dairesi ve POSTAŞ'ta da var.
+- Jeneratörlü yerler (banka, eczane, benzinlik, düğün salonu, kuyumcu, döviz bürosu): lambalar yarım güçte ve jeneratörün devrine göre hafif titriyor; girişte "jeneratör gürüldüyor" notu.
+- Ötekiler: tavan lambaları, ekranlar, parlayan tabelalar sönük; kapının yanında ve odanın dibinde şarjlı fener.
+- Her türe özel karanlık lafları: netkafede maçın son dakikasında kararan ekranlar, vergi dairesinde "sistem yok ama sıra numaranız geçerli", hamamda "kazan odunla", halı sahada topun kimde olduğu tartışması, okulda "tebeşir devri geri döndü".
+- Elektrik içerideyken gelirse ışıklar yanar, fenerler kalkar.
+- **Test:** akşam kesintisi olan bir mahallede (sokak lambaları sönük) bir eczaneye ve bir internet kafeye/kırtasiyeye gir, farkı karşılaştır.
+- **Riskler:** düşük; iç mekân çok karanlıksa `ic_kesinti3d.gd` içindeki fener enerjisi (1.1) artırılır.
+- **Kapatma:** `world3d/ic_sablon/ic_kesinti3d.gd` → `ENABLED = false`.
+
 ## v290 — 06.12.2026 (test bekliyor)
 - **Kesintide iş hanının içi karanlık (D-OLAY2 devamı).** Elektrik kesintisi olan mahallede bir iş hanına girince tavan lambaları sönük; lamba panelleri, asansör göstergesi, bilgisayar ekranları kararmış.
 - Holde kapıcının yanında titreşen şarjlı fener, posta kutularının üstünde tabakta mum; asansörün kapısında "ELEKTRİK YOK — ASANSÖR ÇALIŞMAZ — Yönetim" kâğıdı. Üst katlarda kapının yanında ve odanın dibinde birer şarjlı fener.

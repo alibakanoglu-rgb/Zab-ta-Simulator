@@ -17,6 +17,7 @@ extends "res://world3d/cay_bahcesi3d.gd"
 const IC_ENABLED: bool = true
 const IC_VERI: String = "res://data/ic_mekan.json"
 const TR3 = preload("res://world3d/terrain3d.gd")
+const IK = preload("res://world3d/ic_sablon/ic_kesinti3d.gd")   # v291 kesintide iç mekân karanlığı (IK.ENABLED)
 const TURLER: Dictionary = {
 	"banka": preload("res://world3d/ic_sablon/banka_ici3d.gd"),
 	"okul": preload("res://world3d/ic_sablon/okul_ici3d.gd"),         # v179 D2
@@ -46,6 +47,7 @@ const TURLER: Dictionary = {
 }
 
 var _ic = null                               # aktif tür modülü (içerideyken)
+var _ik = null                               # v291 kesinti karanlığı (ic_kesinti3d)
 var _ic_tur: Dictionary = {}                 # data/ic_mekan.json "turler"
 var _ic_cache: Dictionary = {}               # mekân id → tür ("" = bizim değil)
 var _dis_root: Node3D = null
@@ -199,11 +201,14 @@ func _kur(v: Dictionary, t: String) -> void:
 	_soz.visible = false
 	_root.add_child(_soz)
 	_ic.insanlar(self)
+	_ik = IK.new()
+	_ik.kur(self, t)
 
 
 func _bos() -> void:
 	super._bos()
 	_ic = null
+	_ik = null
 
 
 func _process(delta: float) -> void:
@@ -229,10 +234,14 @@ func _process(delta: float) -> void:
 	for e in _npc:
 		KR.poz(e["d"], String(e["kip"]), _t, float(e["sd"]))
 	_ic.adim(self, delta, lp)
+	if _ik != null:
+		_ik.adim(self, delta)
 	_laf_t -= delta
 	if _laf_t <= 0.0:
 		_laf_t = _rng.randf_range(6.0, 11.0)
 		var ll: Array = _ic.laf()
+		if _ik != null:
+			ll = _ik.laf(tip, ll)
 		var gorunen: Array = []
 		for e2 in _npc:
 			if (e2["n"] as Node3D).visible:
