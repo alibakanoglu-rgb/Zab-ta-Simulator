@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v275 — 06.12.2026 (test bekliyor)
+- **Akşam kesintisinde mum ışığında kapı önü (D-OLAY2 devamı).** Artık akşam elektrik gidince de (23.30'a kadar) esnaf tabureyi kapı önüne çekiyor: her grubun yanında meyve kasasının üstünde tabağa dikilmiş bir mum, kahvehanenin önünde pirinç gaz lambası. Alevler titreyen sıcak bir ışık saçıyor; karanlık sokakta küçük turuncu adacıklar oluşuyor.
+- Mum ışığına özel sohbetler: "Mum ışığında para iki kat görünüyor", kepengi inmeyen esnafın mum nöbeti, lokantada "fine dining", gaz lambası babadan kalma çaycı...
+- **Çaycı çırağı kapı kapı çay taşıyor (gündüz ve akşam).** Kahvenin önünde kesinti grubu varsa çırak tepsiyle aynı kaldırımdaki ya da karşıdaki esnafa çay götürüyor; bardağı bırakınca oturan esnafın elinde çay beliriyor, çırak kahveye dönüp sıradaki dükkâna gidiyor. Yakınındaysan: "Usta yolladı abi, elektrik yok ama çay var!"
+- **Test:** akşam 18.30-22.30 arası kesinti çıkana kadar bekle (ya da saati ilerlet); kesinti alanındaki kahve/bakkal önüne git, mumlara ve çırağa bak. Gündüz kesintisinde de çırak dolaşmalı.
+- **Riskler:** orta-düşük. Çırak iki grup arasında düz yürür; karşı kaldırıma geçerken yolun ortasından geçer (araç çarpışması yok, içinden geçer). Gruplar farklı sokaktaysa çırak çıkmaz.
+- **Kapatma:** `world3d/kesinti_esnaf3d.gd` → `AKSAM_ON = false` (mumlar), `DAGIT_ON = false` (çırak); hepsi `ENABLED = false`.
+
 ## v274 — 06.12.2026 (test bekliyor)
 - **Haritada ara sokak adları (D-ÇEŞİT devamı).** M ile haritayı açıp 6× ve üstüne yakınlaşınca adsız ara sokakların üstüne, sokağın yönünde, köşe levhasında yazan adın aynısı çıkıyor ("Menekşe Sk.", "Kuyulu Sk.", "Molla Şeref Sk."...). Levha, sağ alttaki HUD yazısı ve harita artık üçü aynı adı söylüyor.
 - Yazılar adlı cadde yazılarının üstüne binmiyor; aynı ad yakın aralıkta tekrar edilmiyor; sokaktan uzun gelen yazı biraz daha yakınlaşınca beliriyor.
