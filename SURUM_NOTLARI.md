@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v342 — 06.12.2026 (test bekliyor)
+- **Cuma çıkışında kalabalığın sesi (D10b kalan).** Cami önündeki kalabalığın ortasından gelen bir uğultu: anlaşılır kelimesi olmayan, üst üste konuşan bir kalabalık sesi. Yaklaştıkça artıyor, 45 m'de tamamen kayboluyor.
+- Gelişte (12.30-13.00) orta, vakit içinde (dışarıda birkaç kişi kaldığında) çok kısık, çıkışta (13.35-14.00) en yüksek.
+- Ses koddan üretildi (`tools/kalabalik_sesi.py` → `sfx/kalabalik.wav`, 4 sn kesintisiz döngü).
+- **Test:** Cuma 12.30-14.00 arası bir caminin (Süleymaniye, Yeni Cami...) önüne git; uzaklaşıp yaklaşarak sesi dinle.
+- **Riskler:** ilk açılışta Godot yeni wav'ı içe aktarır; ses ayarındaki efekt seviyesi kurulum anında uygulanır. **Kapatma:** `world3d/cuma_cikisi3d.gd` → `SES_ON = false`.
+
 ## v341 — 06.12.2026 (test bekliyor)
 - **Galata Kulesi'nde bayrak (D-GRAFİK kalan).** Kulenin seyir galerisinin güney tarafına dik bir gönder ve tepesinde büyük, rüzgârla dalgalanan Türk bayrağı eklendi; rüzgâr yönüne dönüyor (Kız Kulesi'ndeki gibi). Büyük olduğu için Eminönü'nden, Karaköy'den, Haliç'ten siluette okunuyor (400 m'ye kadar görünür).
 - **Elektrik gelince iş hanı kâğıdı kalkıyor (D-OLAY2 kalan).** Kesintide holde asansörün üstüne asılan "ELEKTRİK YOK — ASANSÖR ÇALIŞMAZ" kâğıdı, elektrik gelince sökülüyor; kapıcı Hasan Efendi bandı cebine koyuyor: "Bir dahakine lazım."

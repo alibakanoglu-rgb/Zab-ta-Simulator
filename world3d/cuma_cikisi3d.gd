@@ -26,6 +26,7 @@ const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const PX: float = 8.0
 const PARK_ON: bool = true
 const DAGIL_ON: bool = true
+const SES_ON: bool = true                      # v342 ortam uğultusu (sfx/kalabalik.wav)
 const PARK_E: bool = true
 const PARK_UYARI: Array = [
 	"İkinci sıradaki iki aracın ön camına sarı uyarı kâğıdı sıkıştırdın: \"Çift sıra park. Bir dahakine tutanak.\" Kâğıt, \"5 dk\" yazan kâğıdın yanına yerleşti; şimdi camda iki kâğıt birbiriyle tartışıyor. (Amir +1)",
@@ -242,6 +243,32 @@ func _kur(c: Array, faz: String) -> void:
 				var ap: Vector2 = sp + yan * ay
 				VM.box(st, Vector3(ap.x, y0 + 0.04, ap.y), (Vector3(yon.x, 0.0, yon.y) * 0.27 + Vector3(yan.x, 0.0, yan.y) * 0.09).abs() + Vector3(0.0, 0.07, 0.0), col)
 		_mesh(st, 40.0)
+	_ses_kur(faz)
+
+
+# ---------- v342 ortam uğultusu ----------
+# Kalabalığın ortasında döngüde kalabalık sesi (sfx/kalabalik.wav, tools/kalabalik_sesi.py): gelişte orta, vakitte (namaz
+#  sürerken dışarıda yalnız birkaç kişi) çok kısık, çıkışta yüksek. 3D ses: uzaklaştıkça söner (45 m'de biter).
+func _ses_kur(faz: String) -> void:
+	if not SES_ON or _root == null:
+		return
+	var a = load("res://sfx/kalabalik.wav")
+	if a == null or not (a is AudioStreamWAV):
+		return
+	var wav: AudioStreamWAV = a
+	wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	wav.loop_begin = 0
+	wav.loop_end = int(wav.get_length() * wav.mix_rate)
+	var pl: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
+	pl.stream = wav
+	pl.unit_size = 7.0
+	pl.max_distance = 45.0
+	pl.volume_db = float({"gelis": -8.0, "vakit": -20.0, "cikis": -2.0}.get(faz, -10.0)) + float(Sfx.fx_db)
+	pl.pitch_scale = 0.96 + 0.08 * float(Game.day % 3) * 0.5
+	var kp: Vector2 = _kalab_p if _kalab_p.x < 1e8 else _kapi
+	pl.position = Vector3(kp.x, TR3.at(kp.x, kp.y) + 1.6, kp.y)
+	pl.autoplay = true
+	_root.add_child(pl)
 
 
 # ---------- v270 çift sıra park ----------
