@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v347 — 06.12.2026 (test bekliyor)
+- **Gece çöp kamyonu gerçekten geliyor (D10b kalan).** 01.30-03.30 arası bir çöp konteynerine 70 m yakınsan gecede bir kez: kamyon sokağın bir ucundan ağır ağır yanaşıyor, turuncu tepe lambası dönüp etrafı yalıyor, konteynerin yanında duruyor.
+- İki turuncu yelekli görevli arkadan inip konteynere yürüyor; biri konteyneri kamyona itiyor, öteki poşetleri taşıyor. Hidrolik ve konteyner tangırtısı kamyonun olduğu yerden geliyor. Sonra görevliler basamağa çıkıyor, kamyon öbür uçtan çıkıp gidiyor.
+- Kamyon dururken şeridi kapatıyor, arkadaki araçlar bekliyor. O konteynerin dibinde "taşan çöp" ihlali varsa toplanıyor, o gün temiz sayılıyor.
+- **E (kamyon dururken):** görevlilere "Kolay gelsin" (Vicdan +1).
+- **Test:** Gece 01.30 civarı konteynerli bir sokakta (Tarlabaşı, Kumkapı ara sokakları) bekle (gece evde uyuyup alarmı erken kurmak yerine 01.00 civarı sokakta kalmak yeterli).
+- **Riskler:** konteyner kaldırım tarafına çok yakınsa kamyon kaldırıma biraz taşabilir; görevliler kamyon gövdesinin içinden geçebilir (çarpışma yok). **Kapatma:** `world3d/cop_kamyonu3d.gd` → `ENABLED = false`.
+
 ## v346 — 06.12.2026 (test bekliyor)
 - **Düğün konvoyu artık gerçekten geçiyor (D10b kalan).** Cumartesi-Pazar 15.00-20.00 (Cuma 18-20) bir caddenin yakınındaysan günde bir kez trafiğe 4-5 araçlık bir konvoy katılıyor: önde kaputunda çiçek aranjmanı ve kırmızı kurdeleler olan beyaz gelin arabası (arkasında "MUTLULUKLAR"), arkada dörtlüleri yanıp sönen arabalar, birinin camından bayrak sallanıyor.
 - Konvoy yavaş gidiyor, ışıkta ve kuyrukta normal araçlar gibi bekliyor; yakındayken "dıt dıt dıııt" korna dizisi ve balonlar ("Gelin geliyooor!").
