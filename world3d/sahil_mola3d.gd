@@ -13,6 +13,9 @@ extends Node3D
 # v301 kalan "tepsiyle dolaşan çaycı": en az iki bank doluyken (oyuncu yakınsa) çaycı tepsiyle bankların önünde sırayla
 #  dolaşır, her bankta durup bardak bırakır (oturanların elinde çay), boşları toplar. Yakınındayken E: bir çay al
 #  (10 ₺), sohbet. Bank menüsünden önce gelir. KAPATMA: CAYCI_ON = false.
+# v306 kalan "martının simidi elden kapması": gündüz, oyuncu yakınken ve o bankta uyarı yapılmamışsa bankın martısı
+#  günde en çok bir kez simit koparan kişinin kucağına süzülür, simidi gagalayıp denize doğru uçar; kişi şaşırır, yanındaki
+#  güler. O bankın menüsünde "Bir simit de benden" (15 ₺, Vicdan +1) seçeneği açılır. KAPATMA: KAP_ON = false.
 # KAPATMA: ENABLED = false (banklar eskisi gibi boş kalır).
 
 const ENABLED: bool = true
@@ -55,6 +58,17 @@ const CAYCI_SOHBET: Array = [
 	"Çaycı: \"Martılar beni tanır, tepsiye konmazlar. Bir kere kondu, o da Kadıköylüydü, yabancı.\"",
 ]
 const MARTI_SES: Array = ["Kiyaaa!", "Kyak kyak!", "Kiiii-yah!"]
+const KAP_ON: bool = true                   # v306 martı simidi elden kapar
+const KAP_OLASI: float = 0.45               # zamanlayıcı dolunca kapma olasılığı (yoksa yeniden kurulur)
+const KAP_FIYAT: int = 15
+const KAP_SOK: Array = ["Hooop! Simidimi aldı!", "Yaa! Elimden kaptı!", "Vay terbiyesiz! Bütün simit gitti!", "Aaa! Gözümün önünde!"]
+const KAP_GUL: Array = ["Ha ha ha! Martı senden hızlı!", "Söylemiştim, alışıyor diye!", "Al benimkinden, ağlama.", "Haktır, sen de çok atıyordun!"]
+const KAP_CEVRE: Array = ["(çevreden kahkaha)", "(biri telefonla çekti bile)", "(yandaki bankta alkış)"]
+const KAP_ISMARLA: Array = [
+	"Simitçiden sıcak bir simit aldın, banka bıraktın. Amca: \"Allah razı olsun evladım, martıdan korumayı da sen yaparsın artık.\"",
+	"\"Bir simit de benden\" dedin. Teyze gülümsedi: \"Zabıtadan simit, ben bunu da gördüm ya!\" Martı uzaktan izliyor.",
+]
+var _kapti: Dictionary = {}          # v306 "gün|anahtar" → true (o gün martı simit kaptı)
 
 var w = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -216,7 +230,7 @@ func _kur(key: String, b: Dictionary) -> void:
 	var e: Dictionary = {"key": key, "orta": b["orta"], "on": b["on"], "face": face, "yaw": yaw, "kisi": kisiler,
 		"aksam": aksam, "prop": _ikram(b["orta"], yaw, aksam), "marti": null, "m_t": 0.0, "m_hop": 0.0,
 		"at_t": _rng.randf_range(10.0, 30.0), "parca": null, "parca_t": -1.0, "ses_t": _rng.randf_range(6.0, 16.0),
-		"gidis": -1.0}
+		"gidis": -1.0, "kap": -1.0, "kap_t": _rng.randf_range(35.0, 90.0), "kap_i": -1, "kap_simit": null}
 	if not aksam:
 		e["marti"] = _marti(b["on"], yaw)
 	_ler[key] = e
@@ -234,7 +248,7 @@ func _kaldir(key: String) -> void:
 		if not _havuz.has(ad):
 			_havuz[ad] = []
 		(_havuz[ad] as Array).append(dd)
-	for nm in ["prop", "marti", "parca"]:
+	for nm in ["prop", "marti", "parca", "kap_simit"]:
 		var n = e.get(nm)
 		if n != null and is_instance_valid(n):
 			(n as Node3D).queue_free()
@@ -344,6 +358,9 @@ func _canlandir(e: Dictionary, delta: float) -> void:
 			mn.queue_free()
 			e["marti"] = null
 		return
+	if float(e["kap"]) >= 0.0:
+		_kap_adim(e, mn, delta)
+		return
 	var bas = mn.get_node_or_null("bas")
 	if bas != null:
 		(bas as Node3D).rotation.x = sin(_an * 2.3 + float(e["yaw"])) * 0.25
@@ -383,6 +400,14 @@ func _canlandir(e: Dictionary, delta: float) -> void:
 			_balon(String(MARTI_SES[_rng.randi() % MARTI_SES.size()]), mn.position + Vector3(0.0, 0.7, 0.0), Color(1, 1, 1))
 	if _atmaz.has(str(Game.day) + "|" + String(e["key"])):
 		return
+	if KAP_ON and yakin and float(e["parca_t"]) < 0.0 and float(e["m_hop"]) <= 0.0 \
+			and not _kapti.has(str(Game.day) + "|" + String(e["key"])):
+		e["kap_t"] = float(e["kap_t"]) - delta
+		if float(e["kap_t"]) <= 0.0:
+			e["kap_t"] = _rng.randf_range(40.0, 80.0)
+			if _rng.randf() < KAP_OLASI:
+				_kap_basla(e)
+				return
 	e["at_t"] = float(e["at_t"]) - delta
 	if float(e["at_t"]) <= 0.0 and float(e["parca_t"]) < 0.0:
 		e["at_t"] = _rng.randf_range(25.0, 50.0)
@@ -394,6 +419,95 @@ func _canlandir(e: Dictionary, delta: float) -> void:
 			e["parca_t"] = 0.0
 			var o2: Vector3 = e["orta"]
 			_balon(String(ATIS[_rng.randi() % ATIS.size()]), o2 + Vector3(0.0, 1.3, 0.0), Color(1.0, 0.95, 0.8))
+
+
+# ---------- v306 martı simidi elden kapar ----------
+# Simit tutan kişiyi seç; martı kucağa süzülür (0-0.9 sn), gagalar (0.9-1.3), simitle denize uçar (1.3-5.0).
+func _kap_basla(e: Dictionary) -> void:
+	var ks: Array = e["kisi"]
+	var sec: int = -1
+	for j in ks.size():
+		if String((ks[j] as Dictionary).get("el", "")) == "simit":
+			sec = j
+	if sec < 0:
+		return
+	e["kap"] = 0.0
+	e["kap_i"] = sec
+	_kapti[str(Game.day) + "|" + String(e["key"])] = true
+
+
+func _kucak(e: Dictionary) -> Vector3:
+	var ks: Array = e["kisi"]
+	var i: int = int(e["kap_i"])
+	if i < 0 or i >= ks.size():
+		return e["orta"]
+	var n: Node3D = (ks[i] as Dictionary)["n"]
+	var hp: Vector3 = (ks[i] as Dictionary)["hips0"]
+	var kalca: Vector3 = n.transform * hp
+	var face: Vector3 = e["face"]
+	return kalca + face * 0.28 + Vector3(0.0, 0.12, 0.0)
+
+
+func _kap_adim(e: Dictionary, mn: Node3D, delta: float) -> void:
+	var t0: float = float(e["kap"])
+	e["kap"] = t0 + delta
+	var t: float = float(e["kap"])
+	var on: Vector3 = e["on"]
+	var face: Vector3 = e["face"]
+	var kucak: Vector3 = _kucak(e)
+	if t < 0.9:
+		var k: float = t / 0.9
+		var pp: Vector3 = on.lerp(kucak, k)
+		pp.y += sin(k * PI) * 0.6
+		mn.position = pp
+		var bak: Vector3 = kucak - on
+		mn.rotation.y = atan2(-bak.x, -bak.z)
+		mn.rotation.z = sin(t * 30.0) * 0.25
+		return
+	if t < 1.3:
+		mn.position = kucak + Vector3(0.0, sin(t * 25.0) * 0.04, 0.0)
+		var bas = mn.get_node_or_null("bas")
+		if bas != null:
+			(bas as Node3D).rotation.x = -0.5 + sin(t * 40.0) * 0.2
+		if t0 < 0.9:
+			_kap_kaptir(e, mn)
+		return
+	# simitle denize kaçış (gövde ileri yönü −Z = suya)
+	var g: float = t - 1.3
+	mn.rotation.y = float(e["yaw"])
+	mn.rotation.z = sin(t * 18.0) * 0.3
+	mn.position = kucak + face * (g * 5.0) + Vector3(0.0, g * g * 0.9 + g * 1.4, 0.0)
+	if t0 < 2.0 and t >= 2.0:
+		var ks: Array = e["kisi"]
+		var o: int = 1 - int(e["kap_i"])
+		if o >= 0 and o < ks.size():
+			var on2: Node3D = (ks[o] as Dictionary)["n"]
+			var hp2: Vector3 = (ks[o] as Dictionary)["hips0"]
+			_balon(String(KAP_GUL[_rng.randi() % KAP_GUL.size()]), on2.transform * hp2 + Vector3(0.0, 1.0, 0.0), Color(1.0, 0.95, 0.8))
+		else:
+			_balon(String(KAP_CEVRE[_rng.randi() % KAP_CEVRE.size()]), kucak + Vector3(0.0, 1.3, 0.0), Color(0.9, 0.9, 0.9))
+	if t > 5.0:
+		mn.queue_free()
+		e["marti"] = null
+		var sm = e.get("kap_simit")
+		if sm != null and is_instance_valid(sm):
+			(sm as Node3D).queue_free()
+		e["kap_simit"] = null
+		e["kap"] = -1.0
+
+
+func _kap_kaptir(e: Dictionary, mn: Node3D) -> void:
+	var ks: Array = e["kisi"]
+	var i: int = int(e["kap_i"])
+	if i >= 0 and i < ks.size():
+		(ks[i] as Dictionary)["el"] = ""
+	var bas = mn.get_node_or_null("bas")
+	var ust: Node3D = bas if bas != null else mn
+	var sm: MeshInstance3D = _simit_halka(ust, Vector3(0.0, -0.04, -0.15), 0.07)
+	sm.rotation = Vector3(PI * 0.5, 0.0, 0.0)
+	e["kap_simit"] = sm
+	_balon(String(KAP_SOK[_rng.randi() % KAP_SOK.size()]), _kucak(e) + Vector3(0.0, 1.2, 0.0), Color(1.0, 0.85, 0.7))
+	Game.stat("marti_simit_kapti")
 
 
 func _balon(s: String, p: Vector3, c: Color) -> void:
@@ -459,6 +573,8 @@ func key_e() -> bool:
 	var ops: Array = [{"t": "\"Afiyet olsun!\" de, iki laf et", "cb": _sohbet}]
 	if e.get("marti") != null and not _atmaz.has(str(Game.day) + "|" + k):
 		ops.append({"t": "\"Martıya simit atmayın, alışıyor.\"", "cb": _marti_uyar})
+	if _kapti.has(str(Game.day) + "|" + k) and int(Game.flags.get("sahil_kap_simit", -1)) != Game.day:
+		ops.push_front({"t": "Martı simidi kaptı — \"Bir simit de benden\" (%d ₺)" % KAP_FIYAT, "cb": _kap_ismarla})
 	if int(Game.flags.get("sahil_mola_cay", -1)) != Game.day:
 		ops.append({"t": "Yanlarına otur, bir çay iç", "cb": _cay_ic})
 	ops.append({"t": "Kolay gelsin", "cb": func() -> void: pass})
@@ -486,6 +602,22 @@ func _marti_uyar() -> void:
 		var m: Node3D = e["marti"]
 		_balon("Kiyaaa! (küs)", m.position + Vector3(0.0, 0.7, 0.0), Color(1, 1, 1))
 	Game.stat("marti_uyari")
+
+
+func _kap_ismarla() -> void:
+	if int(Game.money) < KAP_FIYAT:
+		Game.toast.emit("Cebini yokladın, bozuk yok. Amca: \"Boş ver evladım, martı da bir canlı; nasibiymiş.\"")
+		return
+	Game.flags["sahil_kap_simit"] = Game.day
+	Game.apply_fx({"para": -KAP_FIYAT, "vicdan": 1})
+	Game.toast.emit(String(KAP_ISMARLA[_rng.randi() % KAP_ISMARLA.size()]))
+	var e: Dictionary = _ler.get(_aktif, {})
+	for d in e.get("kisi", []):
+		var dd: Dictionary = d
+		if String(dd.get("el", "")) == "":
+			dd["el"] = "simit"
+			break
+	Game.stat("sahil_simit_ismarla")
 
 
 func _cay_ic() -> void:

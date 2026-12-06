@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v306 — 06.12.2026 (test bekliyor)
+- **Martı simidi elden kapıyor (v298 sahil molasının devamı).** Rıhtım bankında simit koparan birinin önünde bekleyen martı artık bazen sabrını yitiriyor: kucağa süzülüyor, simidi gagalayıp kanat çırparak denize doğru kaçıyor.
+- Simidi kaptırılan şaşırıyor ("Hooop! Simidimi aldı!"), yanındaki gülüyor ("Söylemiştim, alışıyor diye!"); tek başına oturuyorsa çevreden kahkaha.
+- Her bankta günde en çok bir kez olur; o bankta "martıya simit atmayın" uyarısı yaptıysan hiç olmaz.
+- Kapma olduysa bankın menüsünde yeni seçenek: **"Bir simit de benden" (15 ₺, Vicdan +1)** — kaptırana yeni simit gelir, yine koparmaya başlar.
+- **Test:** hafta sonu sabahı (08.00-12.30) ya da hafta içi 07.00-09.30 / 16.30-19.30 arası rıhtımda dolu bir bankın yakınında (22 m içinde) birkaç dakika bekle.
+- **Riskler:** düşük; martı kucağa giderken bankın arkalığına biraz girebilir. **Kapatma:** `world3d/sahil_mola3d.gd` → `KAP_ON = false`.
+
 ## v305 — 06.12.2026 (test bekliyor)
 - **Kedi teyzesi ile mama kapları bağlandı (v302 devamı).** Saadet Hanım (sabah 07.00-09.30, akşam 17.30-19.30 kedi köşelerini dolaşan teyze) bir köşede mama döktüğünde o köşedeki boş mama kabı da doluyor; yanındaki kedi yemeye başlıyor.
 - O gün en az bir boş kabı sen doldurduysan, Saadet Hanım'ın menüsünde yeni seçenek: **"Ben de birkaç boş kabı doldurdum teyze."** Teyze sevinir, yarım paketini sana verir (çantaya +3 porsiyon mama, Vicdan +1; günde bir).
