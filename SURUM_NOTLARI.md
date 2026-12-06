@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v278 — 06.12.2026 (test bekliyor)
+- **Halı sahada top çitin dışına kaçıyor (D11+ halı saha devamı).** Kaleyi ıskalayan sert şutlar ara sıra çitin üstünden kavis çizerek dışarı uçuyor; maç duruyor, oyuncular çite dönüp bakıyor, biri "Abi topu atar mısın?!" diye sesleniyor.
+- Topun yanına gidip **E: topu geri at** (Vicdan +1; içeriden "Zabıta abi transfer!"). Atmazsan 15 saniye sonra kenardaki bir çocuk atıyor, maç kaldığı yerden devam ediyor.
+- **Maç sonu tartışması.** Rezervasyon saatinin son 6 dakikasında skor başa başsa iki oyuncu ortada burun buruna geliyor ("Faul değildi o!", "Saha saat dokuza kadar bizim!", "Rövanş! Haftaya aynı saat!"), ötekiler etraflarında halka oluyor. Yumruk yok, yalnız laf.
+- Çitin dibinde E: **araya gir** (Amir +1, Vicdan +1), **saha sahibini çağır** ("Kavganın ücreti ayrı, saatlik." Esnaf +1) ya da **karışma** (hep birlikte dönerciye giderler).
+- **Test:** hafta içi 17.00 sonrası / hafta sonu 10.00 sonrası açık halı sahanın çitinde maç izle; top dışarı düşünce yanına git, E. Saat :54'ten sonra tartışmayı bekle (her saat çıkmayabilir, ~%45).
+- **Riskler:** düşük. Top çitin ötesinde bina/duvar varsa içine düşebilir (yine E ile alınır, ya da çocuk atar).
+- **Kapatma:** `world3d/acik_saha3d.gd` → `TOP_DISARI = false`, `KAVGA = false`.
+
 ## v277 — 06.12.2026 (test bekliyor)
 - **Tekneler ve vapurlar gördüğün dalgayla sallanıyor (G-GRAFİK (g) — grafik turu).** Su yüzeyindeki uzun dalgaların aynısı artık teknelere de işliyor: dalga tepesi altından geçerken tekne yükseliyor, pruva ile kıç arasındaki farkla baş vuruyor, iki yanı arasındaki farkla yalpa yapıyor.
 - Rıhtıma yan yana bağlı tekneler eskiden hep birlikte aynı ritimde sallanırdı; şimdi dalga geçtikçe sırayla kalkıp iniyorlar.

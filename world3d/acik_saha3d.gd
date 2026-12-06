@@ -8,9 +8,27 @@ extends Node3D
 #    gol olunca golcünün başında balon, skor saat başı (yeni rezervasyon) sıfırlanır. Gece projektör ışığı (OmniLight).
 #  * E (çitin dibinde): maçı izle (15 dk), "eksik var mı?" kaleye geç (Enerji −12), gece 23.00'ten sonra gürültü
 #    şikâyeti (Amir +1, Vicdan −1; ışıklar söner, maç biter).
-# KAPATMA: ENABLED = false.
+# v278 kalanlar: (1) TOP_DISARI: kaleyi ıskalayan sert şut ara sıra çitin üstünden dışarı uçar; maç durur, oyuncular
+#  çite döner, biri "Abi topu atar mısın?" diye seslenir. Topun yanına gidip E: geri at (Vicdan +1, alkış); atmazsan
+#  15 sn sonra kenardaki bir çocuk atar. (2) KAVGA: rezervasyonun son 6 dakikasında, skor başa baş ise maç sonu
+#  tartışması: iki oyuncu ortada karşı karşıya ("Faul değildi o!", "Saha saat dokuza kadar bizim!"), diğerleri halka
+#  olur. E: araya gir (Amir +1, Vicdan +1) / saha sahibini çağır / bırak kendi aralarında çözsünler. Yumruk yok, yalnız laf.
+# KAPATMA: ENABLED = false. Yalnız dışarı kaçan top: TOP_DISARI = false; yalnız maç sonu tartışması: KAVGA = false.
 
 const ENABLED: bool = true
+const TOP_DISARI: bool = true
+const TOP_P: float = 0.18
+const KAVGA: bool = true
+const KAVGA_P: float = 0.45
+const KAVGA_SOZ: Array = ["\"Faul değildi o!\"", "\"Ayağıma bastın abi!\"", "\"Saha saat dokuza kadar bizim!\"", "\"Parayı kim topluyor?\"",
+	"\"Gol değildi, direkti o!\"", "\"Sen kaleye geçmedin bir kere!\"", "\"Tamam abi uzatma!\"", "\"Rövanş! Haftaya aynı saat!\""]
+const KAVGA_AYIR: String = "Araya girdin: \"Beyler, maç bitti, kimse kimseye kızmıyor. El sıkışın.\" Önce isteksiz bir el sıkışma, sonra biri \"Haftaya rövanş\" dedi, öteki \"Saha parasını bu sefer sen topluyorsun\" dedi. Barış sağlandı, kasa belirsiz. (Amir +1, Vicdan +1)"
+const KAVGA_SAHIP: String = "Saha sahibini çağırdın. Adam elinde çay bardağıyla geldi: \"Gençler, bir sonraki takım kapıda bekliyor. Kavganın ücreti ayrı, saatlik.\" Herkes güldü, çantalar toplandı. (Esnaf +1)"
+const KAVGA_BIRAK: String = "Karışmadın. Beş dakika \"o faul değildi\" tartışması, iki dakika tekrar izleme isteği (telefon kaydı yok), bir dakika sessizlik. Sonra hep birlikte dönerciye gittiler. Halı saha diplomasisi."
+const TOP_GERI: Array = [
+	"Topu yerden alıp çitin üstünden geri vurdun. Fazla sert oldu; top sahanın öbür ucundaki kaleye kadar gitti. İçeriden alkış: \"Zabıta abi transfer!\" (Vicdan +1)",
+	"Topu elle attın, tam ortaya düştü. Biri bağırdı: \"Abi eksiğimiz var, gel!\" Görevdesin, el salladın. (Vicdan +1)",
+]
 const PX: float = 8.0
 const PITCH_T: int = 12
 const R_TARA: int = 18
@@ -55,6 +73,9 @@ var _balon: Label3D = null
 var _balon_t: float = 0.0
 var _isik: OmniLight3D = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _disari: Dictionary = {}                # v278 {t, a, b, yer, bekle, geri, soz}
+var _kavga: Dictionary = {}                 # v278 {a, b, m, t, i}
+var _kavga_saat: int = -1
 
 
 func setup(wd) -> void:
@@ -115,7 +136,12 @@ func _process(delta: float) -> void:
 		return
 	_an += delta
 	if not _mac.is_empty() and _root != null and _root.visible:
-		_mac_adim(delta)
+		if not _kavga.is_empty():
+			_kavga_adim(delta)
+		elif not _disari.is_empty():
+			_disari_adim(delta)
+		else:
+			_mac_adim(delta)
 	if _balon != null and is_instance_valid(_balon):
 		_balon_t -= delta
 		_balon.visible = _balon_t > 0.0
@@ -132,6 +158,10 @@ func _process(delta: float) -> void:
 	if anah != _anah:
 		_anah = anah
 		_kur(pm)
+	if KAVGA and not _mac.is_empty() and _kavga.is_empty() and _kavga_saat != int(h) and fmod(h, 1.0) >= 0.9:
+		_kavga_saat = int(h)
+		if absi(int(_skor[0]) - int(_skor[1])) <= 1 and _rng.randf() < KAVGA_P:
+			_kavga_basla()
 	var nk: float = _gece()
 	var yanik: bool = nk > 0.25 and not _mac.is_empty()
 	_lamba_mat.emission_energy_multiplier = 3.0 * nk if yanik else 0.0
@@ -144,6 +174,8 @@ func _temizle() -> void:
 	_sahalar.clear()
 	_mac = {}
 	_oyuncu.clear()
+	_disari = {}
+	_kavga = {}
 	_top = null
 	_tabela = null
 	_balon = null
@@ -501,6 +533,14 @@ func _mac_adim(delta: float) -> void:
 			_top_p = Vector2.ZERO
 			_top_v = Vector2.ZERO
 			_vurus_bekle = 1.8
+		elif TOP_DISARI and _top_v.length() > 9.0 and _rng.randf() < TOP_P:
+			# v278 sert şut çitin üstünden dışarı
+			var dis: Vector2 = s["dis"]
+			var sx: float = clampf(_top_p.x + _top_v.x * 0.15, -hw + 0.5, hw - 0.5)
+			_disari = {"t": 0.0, "a": Vector2(_top_p.x, zc), "b": Vector2(sx, signf(zc) * (dis.x * 0.5 + 2.6)),
+				"yer": false, "bekle": 0.0, "geri": false, "soz": false}
+			_top_v = Vector2.ZERO
+			return
 		else:
 			_top_p.y = zc + (0.15 if zc < 0.0 else -0.15)
 			_top_v.y = -_top_v.y * 0.6
@@ -579,6 +619,193 @@ func _vur(od: Dictionary, hl: float, kale_y: float) -> void:
 	_vurus_bekle = 0.35
 
 
+# ---------- v278 dışarı kaçan top ----------
+func _top_dunya() -> Vector3:
+	if _top == null or not is_instance_valid(_top):
+		return Vector3(1e9, 0.0, 1e9)
+	return _top.position
+
+
+func _oyuncular_dur(bak_yerel: Vector2) -> void:
+	var s: Dictionary = _mac
+	var al: Vector2 = s["al"]
+	var aw: Vector2 = s["aw"]
+	for o in _oyuncu:
+		var od: Dictionary = o
+		var n: Node3D = od["n"]
+		if not is_instance_valid(n):
+			continue
+		od["kip"] = "dur"
+		var bak: Vector2 = bak_yerel - Vector2(od["p"])
+		var wb: Vector2 = al * bak.y + aw * bak.x
+		if wb.length_squared() > 0.0001:
+			n.rotation.y = lerp_angle(n.rotation.y, atan2(-wb.x, -wb.y), 0.1)
+		KR.poz(od["d"], "dur", _an, float(od["sd"]))
+
+
+func _disari_adim(delta: float) -> void:
+	if _top == null or not is_instance_valid(_top):
+		_disari = {}
+		return
+	var s: Dictionary = _mac
+	var d: Dictionary = _disari
+	var a: Vector2 = d["a"]
+	var b: Vector2 = d["b"]
+	if bool(d["geri"]):
+		a = d["b"]
+		b = Vector2(Vector2(d["b"]).x * 0.5, 0.0)
+	if not bool(d["yer"]):
+		var t: float = minf(1.0, float(d["t"]) + delta / (1.3 if not bool(d["geri"]) else 1.5))
+		d["t"] = t
+		var lp: Vector2 = a.lerp(b, t)
+		var wp: Vector2 = _dunya(s, lp)
+		_top.position = Vector3(wp.x, TR3.at(wp.x, wp.y) + 0.12 + 5.5 * 4.0 * t * (1.0 - t), wp.y)
+		_top.rotate_x(delta * 9.0)
+		if t >= 1.0:
+			if bool(d["geri"]):
+				_top_p = b
+				_top_v = Vector2(_rng.randf_range(-1.5, 1.5), _rng.randf_range(-1.5, 1.5))
+				_vurus_bekle = 1.0
+				_disari = {}
+				return
+			d["yer"] = true
+	else:
+		d["bekle"] = float(d["bekle"]) + delta
+		if not bool(d["soz"]) and float(d["bekle"]) > 0.8 and _balon != null:
+			d["soz"] = true
+			var yak: Dictionary = {}
+			var en: float = 1e9
+			for o in _oyuncu:
+				var od: Dictionary = o
+				var dd: float = Vector2(od["p"]).distance_to(a)
+				if dd < en:
+					en = dd
+					yak = od
+			if not yak.is_empty():
+				var bp: Vector2 = _dunya(s, yak["p"])
+				_balon.text = "\"Abi topu atar mısın?!\""
+				_balon.position = Vector3(bp.x, float(s["y"]) + 2.4, bp.y)
+				_balon_t = 4.0
+		if float(d["bekle"]) > 15.0:
+			_top_geri(false)
+	_oyuncular_dur(b if not bool(d["geri"]) else Vector2.ZERO)
+
+
+func _top_geri(oyuncu: bool) -> void:
+	if _disari.is_empty() or bool(_disari["geri"]):
+		return
+	_disari["geri"] = true
+	_disari["yer"] = false
+	_disari["t"] = 0.0
+	if oyuncu:
+		Game.advance_minutes(1)
+		Game.apply_fx({"vicdan": 1})
+		Game.toast.emit(String(TOP_GERI[_rng.randi() % TOP_GERI.size()]))
+	elif _balon != null and not _mac.is_empty():
+		var bp: Vector2 = _dunya(_mac, _disari["b"])
+		_balon.text = "\"Tamam, çocuk attı!\""
+		_balon.position = Vector3(bp.x, float(_mac["y"]) + 1.8, bp.y)
+		_balon_t = 2.5
+
+
+func _top_yakin() -> bool:
+	if _disari.is_empty() or not bool(_disari["yer"]) or bool(_disari["geri"]) or w.main.car.driving or _icerde():
+		return false
+	var tp: Vector3 = _top_dunya()
+	var pm: Vector2 = w.main.player.position / PX
+	return Vector2(tp.x, tp.z).distance_to(pm) < 3.0
+
+
+# ---------- v278 maç sonu tartışması ----------
+func _kavga_basla() -> void:
+	var ta: Array = [[], []]
+	for o in _oyuncu:
+		var od: Dictionary = o
+		if not bool(od["kaleci"]):
+			(ta[int(od["tak"])] as Array).append(od)
+	if (ta[0] as Array).is_empty() or (ta[1] as Array).is_empty():
+		return
+	var a: Dictionary = (ta[0] as Array)[_rng.randi() % (ta[0] as Array).size()]
+	var b: Dictionary = (ta[1] as Array)[_rng.randi() % (ta[1] as Array).size()]
+	var W: float = float(_mac["W"])
+	var L: float = float(_mac["L"])
+	var m: Vector2 = Vector2(_rng.randf_range(-W * 0.2, W * 0.2), _rng.randf_range(-L * 0.12, L * 0.12))
+	_kavga = {"a": a, "b": b, "m": m, "t": 0.0, "i": 0}
+	_top_v = Vector2.ZERO
+	_disari = {}
+
+
+func _kavga_adim(delta: float) -> void:
+	var s: Dictionary = _mac
+	var k: Dictionary = _kavga
+	var m: Vector2 = k["m"]
+	var al: Vector2 = s["al"]
+	var aw: Vector2 = s["aw"]
+	k["t"] = float(k["t"]) + delta
+	var halka: int = 0
+	for o in _oyuncu:
+		var od: Dictionary = o
+		var n: Node3D = od["n"]
+		var p: Vector2 = od["p"]
+		var hedef: Vector2 = p
+		var kip: String = "dur"
+		var bak: Vector2 = m - p
+		if is_same(od, k["a"]):
+			hedef = m + Vector2(-0.45, 0.0)
+			kip = "konus"
+			bak = Vector2(1.0, 0.0)
+		elif is_same(od, k["b"]):
+			hedef = m + Vector2(0.45, 0.0)
+			kip = "konus"
+			bak = Vector2(-1.0, 0.0)
+		elif not bool(od["kaleci"]):
+			var ac: float = float(halka) / 6.0 * TAU + 0.4
+			hedef = m + Vector2(cos(ac), sin(ac)) * (2.1 + 0.35 * float(halka % 2))
+			halka += 1
+		var dv: Vector2 = hedef - p
+		if dv.length() > 0.25:
+			p += dv.normalized() * minf(2.6 * delta, dv.length())
+			kip = "kos" if dv.length() > 3.0 else "yuru"
+			bak = dv
+		od["p"] = p
+		od["kip"] = kip
+		if is_instance_valid(n):
+			var wp: Vector2 = _dunya(s, p)
+			n.position = Vector3(wp.x, TR3.at(wp.x, wp.y), wp.y)
+			var wb: Vector2 = al * bak.y + aw * bak.x
+			if wb.length_squared() > 0.0001:
+				n.rotation.y = lerp_angle(n.rotation.y, atan2(-wb.x, -wb.y), clampf(delta * 8.0, 0.0, 1.0))
+			KR.poz(od["d"], kip, _an, float(od["sd"]))
+	# sırayla laf atışması (balon iki tartışan arasında gidip gelir)
+	if float(k["t"]) > 2.0 and _balon != null and _balon_t <= 0.0:
+		var i: int = int(k["i"])
+		k["i"] = i + 1
+		var kim: Dictionary = k["a"] if i % 2 == 0 else k["b"]
+		var bp: Vector2 = _dunya(s, kim["p"])
+		_balon.text = String(KAVGA_SOZ[(i * 3 + int(_skor[0])) % KAVGA_SOZ.size()])
+		_balon.position = Vector3(bp.x, float(s["y"]) + 2.3, bp.y)
+		_balon_t = 2.4
+
+
+func _kavga_bitir(k: String) -> void:
+	_kavga = {}
+	match k:
+		"ayir":
+			Game.advance_minutes(4)
+			Game.apply_fx({"amir": 1, "vicdan": 1})
+			Game.toast.emit(KAVGA_AYIR)
+		"sahip":
+			Game.advance_minutes(3)
+			Game.apply_fx({"esnaf": 1})
+			Game.toast.emit(KAVGA_SAHIP)
+		_:
+			Game.advance_minutes(8)
+			Game.toast.emit(KAVGA_BIRAK)
+	if _balon != null:
+		_balon.text = "\"Tamam, el sıkışalım.\""
+		_balon_t = 2.5
+
+
 # ---------- etkileşim ----------
 func _yakin() -> Dictionary:
 	if not ENABLED or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
@@ -597,18 +824,31 @@ func _yakin() -> Dictionary:
 
 
 func hud_prompt() -> Dictionary:
+	if _top_yakin():
+		return {"prompt": "Top çitin dışına kaçtı", "prompt_sub": "E: topu geri at", "prompt_key": "E"}
 	var s: Dictionary = _yakin()
 	if s.is_empty():
 		return {}
+	if not _kavga.is_empty() and String(s["id"]) == String(_mac.get("id", "")):
+		return {"prompt": "Maç sonu tartışması", "prompt_sub": "E: araya gir · saha sahibi · bırak", "prompt_key": "E"}
 	if is_same(s, _mac) or (not _mac.is_empty() and String(s["id"]) == String(_mac["id"])):
 		return {"prompt": "%s — maç var (%d-%d)" % [String(s["ad"]), int(_skor[0]), int(_skor[1])], "prompt_sub": "E: izle · eksik var mı? · gürültü", "prompt_key": "E"}
 	return {}
 
 
 func key_e() -> bool:
+	if _top_yakin():
+		_top_geri(true)
+		return true
 	var s: Dictionary = _yakin()
 	if s.is_empty() or _mac.is_empty() or String(s["id"]) != String(_mac["id"]):
 		return false
+	if not _kavga.is_empty():
+		w.main.menu.open("Maç bitmek üzere, skor %d-%d. Ortada iki oyuncu burun buruna; ötekiler halka olmuş, kimi ayırmaya, kimi dinlemeye geliyor. Konu: son pozisyon." % [int(_skor[0]), int(_skor[1])],
+			[{"t": "Araya gir, ayır", "cb": func() -> void: _kavga_bitir("ayir")},
+			{"t": "Saha sahibini çağır", "cb": func() -> void: _kavga_bitir("sahip")},
+			{"t": "Karışma, kendi aralarında çözsünler", "cb": func() -> void: _kavga_bitir("birak")}])
+		return true
 	var id: String = String(s["id"])
 	var ops: Array = [{"t": "Maçı izle (15 dk)", "cb": _izle}]
 	if int(Game.flags.get("saha_kale_" + id, -1)) != Game.day:
