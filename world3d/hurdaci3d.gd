@@ -18,6 +18,7 @@ extends Node3D
 #    (Amir +1, Cengiz koşar). Oyuncu uzaklaşırsa (≥150 m) ya da iç mekâna girerse sahne hemen kapanır.
 # v358: Cengiz yolda yürürken (balkon yolun karşısındaysa) bulunduğu noktada araçlar durur (vehicles ek_engel
 #    "hurdaci_cengiz"); kaldırıma çıkınca ya da sahne bitince engel kalkar. KAPATMA: YAYA_ENGEL = false.
+# v361: seslenen teyzenin balkonu balkon_hayat3d'de rezerve edilir (aynı balkonda iki kişi olmaz; BH.REZERVE_ON).
 # KAPATMA: ENABLED = false (hepsi) · SESLEN_ON = false (yalnız balkondan seslenme).
 
 const ENABLED: bool = true
@@ -291,7 +292,7 @@ func _seslen_dene(pp: Vector2) -> void:
 	if _rng.randf() > 0.6 or (w.mekan != null and bool(w.mekan.inside)):
 		return
 	var pm: Vector2 = pp / PX
-	var b: Dictionary = BH.yakin_balkon(pm, 16.0)
+	var b: Dictionary = BH.yakin_balkon(pm, 16.0, "hurdaci")     # v361: dolu balkonu atla
 	if b.is_empty() or bool(b.get("ipli", false)):
 		return
 	var c: Vector2 = b["p"]
@@ -306,6 +307,7 @@ func _seslen_dene(pp: Vector2) -> void:
 	(teyze["n"] as Node3D).transform = Transform3D(Basis(Vector3.UP, atan2(-di.x, -di.y)), Vector3(tp.x, yb, tp.y))
 	_sahne = {"t": 0.0, "faz": "durdur", "c": c, "di": di, "y": yb, "alt": c + di * 1.9, "teyze": teyze, "cengiz": {},
 		"yuk": null, "esya": _rng.randi() % ESYA.size(), "pi": 0, "pt": 0.0, "hiz": 1.0, "aracilik": false}
+	BH.rezerve(c, yb, "hurdaci")                  # v361: balkon hayatı buraya ikinci kişi koymasın
 	_v["kerb"] = true
 	_v["hold"] = 9999.0
 	if w.main.get("bubbles") != null:
@@ -459,6 +461,7 @@ func _yaya_engel(px: Array) -> void:
 
 func _sahne_bitir() -> void:
 	_yaya_engel([])
+	BH.birak("hurdaci")
 	if _sahne.is_empty():
 		return
 	for a in ["teyze", "cengiz"]:

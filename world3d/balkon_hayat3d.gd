@@ -14,7 +14,10 @@ extends Node3D
 #    hafta sonu balkon kahvaltısı (Cmt-Paz 08.30-11.30, iki kişi masada; E: afiyet olsun → sepetle simit inebilir),
 #    üst-alt kat balkon kavgası (17-20.30, üst üste iki balkonda iki komşu, kafalarının üstünde bağırılan replik;
 #    E: arabulucu ol / gürültü tutanağı / dinle).
-# KAPATMA: ENABLED = false → kayıt tutulmaz, balkonlar boş. Yalnız v244 tipleri: EK_TIPLER = false.
+# v361 (D6b/D8c kalan): balkon rezervasyonu (REZERVE_ON). Sepetli teyze (sepet3d) ve hurdacıya seslenen teyze
+#  (hurdaci3d) bir balkona çıkınca orayı `BH.rezerve()` ile tutar; balkon hayatı o balkona ikinci kişi koymaz, onlar da
+#  balkon hayatının dolu tuttuğu balkonu seçmez (`BH.dolu()`). Böylece iki kişi aynı balkonda iç içe durmaz.
+# KAPATMA: ENABLED = false → kayıt tutulmaz, balkonlar boş. Yalnız v244 tipleri: EK_TIPLER = false. Yalnız v361: REZERVE_ON = false.
 
 const ENABLED: bool = true
 const EK_TIPLER: bool = true                 # v244 cam silen / hafta sonu kahvaltı / üst-alt kat kavgası
@@ -39,6 +42,8 @@ const KILIM: Array = [[Color(0.62, 0.12, 0.12), Color(0.12, 0.2, 0.45), Color(0.
 	[Color(0.2, 0.35, 0.55), Color(0.85, 0.75, 0.5), Color(0.55, 0.15, 0.2)],
 	[Color(0.45, 0.25, 0.15), Color(0.85, 0.55, 0.2), Color(0.25, 0.3, 0.2)]]
 
+const REZERVE_ON: bool = true                # v361 balkon paylaşımı önleme
+static var REZERVE: Dictionary = {}          # v361 anahtar ("x,z,y" yarım metre) → sahip ("bh" / "sepet" / "hurdaci")
 static var BALKON: Dictionary = {}           # Vector2i karo → {Vector2i(s, y*10): [merkez Vector2, s, yb, genişlik, taban, bölge, ipli]}
 
 const HALI_UYAR: Array = [
@@ -117,8 +122,31 @@ static func kaydet(b, s: int, u0: float, u1: float, yb: float, ipli: bool) -> vo
 	(BALKON[tk] as Dictionary)[Vector2i(s, int(round(yb * 10.0)))] = [Vector2(p.x, p.z), s, yb, u1 - u0, float(b._kb), String(Game.region), ipli]
 
 
+# v361: balkon rezervasyonu. y = döşeme dünya yüksekliği (taban + yb + 0.15; yakin_balkon "y" ile aynı).
+static func anahtar(p: Vector2, y: float) -> String:
+	return "%d,%d,%d" % [int(round(p.x * 2.0)), int(round(p.y * 2.0)), int(round(y * 2.0))]
+
+
+static func rezerve(p: Vector2, y: float, sahip: String) -> void:
+	if REZERVE_ON:
+		REZERVE[anahtar(p, y)] = sahip
+
+
+static func birak(sahip: String) -> void:
+	for k in REZERVE.keys():
+		if String(REZERVE[k]) == sahip:
+			REZERVE.erase(k)
+
+
+static func dolu(p: Vector2, y: float, sahip: String) -> bool:
+	if not REZERVE_ON:
+		return false
+	var k: String = anahtar(p, y)
+	return REZERVE.has(k) and String(REZERVE[k]) != sahip
+
+
 # En yakın kayıtlı balkon (yatay uzaklık). Dönüş: {"p": merkez, "dis", "y": döşeme dünya y, "gen", "ipli"} ya da {}.
-static func yakin_balkon(p: Vector2, r: float) -> Dictionary:
+static func yakin_balkon(p: Vector2, r: float, sahip: String = "") -> Dictionary:
 	if not ENABLED:
 		return {}
 	var en: float = r
@@ -133,6 +161,8 @@ static func yakin_balkon(p: Vector2, r: float) -> Dictionary:
 				if String(a[5]) != String(Game.region):
 					continue
 				var d: float = (a[0] as Vector2).distance_to(p)
+				if sahip != "" and dolu(a[0], float(a[4]) + float(a[2]) + 0.15, sahip):
+					continue                                 # v361: başkası çıkmış
 				if d < en:
 					en = d
 					sonuc = {"p": a[0], "dis": DIS[int(a[1])], "y": float(a[4]) + float(a[2]) + 0.15, "gen": float(a[3]), "ipli": bool(a[6])}
@@ -253,6 +283,7 @@ func _kur(pm: Vector2) -> void:
 	_root.name = "BalkonHayat"
 	add_child(_root)
 	_kisiler.clear()
+	birak("bh")
 	if _yagmur() or _kalite() == 0:
 		return
 	var aday: Array = []
@@ -270,6 +301,8 @@ func _kur(pm: Vector2) -> void:
 				var dd: float = c.distance_to(pm)
 				if dd > R_KUR:
 					continue
+				if dolu(c, float(a[4]) + float(a[2]) + 0.15, "bh"):
+					continue                                 # v361: sepetli teyze / hurdacı teyzesi orada
 				var ski: Vector2i = sk
 				var hs: float = float(w.city._hash(tx * 31 + ski.x * 7 + Game.day * 13, ty * 17 + ski.y * 3 + Game.day))
 				var tur: String = _tur_sec(hs)
@@ -285,7 +318,7 @@ func _kur(pm: Vector2) -> void:
 	var en_cok: int = EN_COK if _kalite() == 1 else EN_COK + 2
 	var hali_n: int = 0
 	var ek_n: Dictionary = {}
-	var dolu: Dictionary = {}                    # kavga eşinin balkonu başka kişiye verilmesin
+	var dolu_k: Dictionary = {}                  # kavga eşinin balkonu başka kişiye verilmesin
 	for e in aday:
 		if _kisiler.size() >= en_cok:
 			break
@@ -300,15 +333,19 @@ func _kur(pm: Vector2) -> void:
 			ek_n[tur] = int(ek_n.get(tur, 0)) + 1
 		var ab: Array = e[1]
 		var anah: String = "%d,%d,%d" % [int((ab[0] as Vector2).x * 4.0), int((ab[0] as Vector2).y * 4.0), int(float(ab[2]) * 10.0)]
-		if dolu.has(anah):
+		if dolu_k.has(anah):
 			continue
-		dolu[anah] = true
+		dolu_k[anah] = true
 		var es: Array = e[4]
 		if not es.is_empty():
 			var anah2: String = "%d,%d,%d" % [int((es[0] as Vector2).x * 4.0), int((es[0] as Vector2).y * 4.0), int(float(es[2]) * 10.0)]
-			if dolu.has(anah2):
+			if dolu_k.has(anah2):
 				continue
-			dolu[anah2] = true
+			dolu_k[anah2] = true
+			if dolu(es[0], float(es[4]) + float(es[2]) + 0.15, "bh"):
+				continue
+			rezerve(es[0], float(es[4]) + float(es[2]) + 0.15, "bh")
+		rezerve(ab[0], float(ab[4]) + float(ab[2]) + 0.15, "bh")
 		_kisi_kur(e[1], tur, String(e[3]), es)
 
 

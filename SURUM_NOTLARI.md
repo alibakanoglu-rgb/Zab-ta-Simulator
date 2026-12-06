@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v361 — 06.12.2026 (test bekliyor)
+- **Her sepetli teyzenin artık kendi veresiye sayfası var (D8c kalan).** Bakkal defteri balkon balkon tutuluyor: "Nermin Tz. (3. kat, sepetli)", "Hayriye Tz. (5. kat)"... Bir teyzenin borcunu kapatınca yalnız onun sayfası kapanıyor, "Borcumu kim kapattı?!" diye de yalnız o teyze sesleniyor.
+- Teyzenin adı ve katı balkonuna göre sabit; çırak "Deftere yazdım Nermin teyze!" diye bağırıyor, "Ben götürürüm" metinleri de o adı kullanıyor.
+- Defterde iki ya da daha çok borçlu sayfa varsa Cemal mahallenin toplamını da söylüyor ("Bu sokakta 3 sepet var abi, toplam 240 lira...").
+- **Aynı balkonda iki kişi iç içe durmuyor (D6b/D8c kalan).** Sepet indiren teyze ya da hurdacıya seslenen teyze bir balkona çıkınca balkon hayatı (halı silkeleyen, çaycı amca...) oraya ikinci kişi koymuyor; tersine de onlar dolu balkonu seçmiyor.
+- **Test:** 08.00-12.00 / 16.00-19.00 apartmanlı bir sokakta iki farklı sepetin inmesini bekle; çırak geldikten sonra E → "veresiye defterini sor": sayfa adları ve katlar farklı olmalı. Eski kayıtta tek sayfalık borç varsa ilk gördüğün teyzeye devredilir.
+- **Riskler:** teyze adı balkon konumundan geldiği için harita değişirse ad da değişebilir. **Kapatma:** teyze başına defter `world3d/sepet3d.gd` → `TEYZE_BASI = false`; balkon paylaşımı önleme `world3d/balkon_hayat3d.gd` → `REZERVE_ON = false`.
+
 ## v360 — 06.12.2026 (ACİL düzeltme, test bekliyor)
 - **Oyun açılırken "Function step() not found" hatasıyla duruyordu (ofis_isik3d.gd:120) — düzeltildi.** Dershanenin bozuk floresanının çıtırtısında shader dilindeki `step()` fonksiyonu GDScript içinde kullanılmıştı; GDScript'te böyle bir fonksiyon yok. Aynı işi yapan `(0.65 if ... >= 0.5 else 0.0)` yazıldı, görünüm aynı.
 - `tools/gdlint.py` artık GDScript içinde shader'a özgü fonksiyon çağrısını (step, mix, fract, vec3, dot, length...) da yakalıyor. Tüm projede başka örnek çıkmadı.

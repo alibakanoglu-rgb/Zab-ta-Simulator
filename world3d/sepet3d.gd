@@ -15,7 +15,12 @@ extends Node3D
 #  azalır). Çırak dönerken "Deftere yazdım teyze!" balonu. Sepet yerdeyken E: "Veresiye defterini sor" (defterdeki sayfa,
 #  üstü çizilmiş ödeme tarihleri) ve paran yetiyorsa "Teyzenin veresiyesini kapat" (para gider, Vicdan +2). Kapattıysan
 #  bir sonraki sepette teyze "Cemaal! Borcumu kim kapattı?!" diye seslenir.
+# v361 D8c kalan (TEYZE_BASI): borç her teyzenin kendi sayfasında (balkon konumuyla anahtarlı; Game.flags.sepet_veresiye_k),
+#  her balkonun teyzesinin bir adı ve katı var ("Nermin Tz. (3. kat, sepetli)"). Defterde başka sayfaların sayısı ve
+#  mahallenin toplam veresiyesi de görünür. Eski tek sayfalık borç ilk karşılaşılan teyzeye devredilir. Sepetin indiği
+#  gerçek balkon balkon_hayat3d'de rezerve edilir (aynı balkona ikinci kişi çıkmaz).
 # KAPATMA: ENABLED = false. Yalnız v263 eki: GERCEK_BAKKAL = false. Yalnız veresiye: VERESIYE_ON = false.
+#  Yalnız v361 teyze başına defter: TEYZE_BASI = false (eski tek sayfa).
 
 const ENABLED: bool = true
 const PX: float = 8.0
@@ -42,9 +47,14 @@ const TEYZE_SOZ: Array = ["\"Zabıta oğlum sen misin? Merdiven çıkmak zor yav
 	"\"Bir keresinde sepete kedi girdi, yukarı kadar çektim. Şimdi bizim kedi oldu, adı Sepet.\""]
 const GERCEK_BAKKAL: bool = true
 const VERESIYE_ON: bool = true                          # v357
-const DEFTER: Array = ["Cemal tezgâhın altından yağlı kapaklı bir defter çıkardı: \"Ayşe Tz. (2. kat, sepetli)\" sayfası. Altında %d lira. \"Bayramda\" yazıp çizmiş, \"Emekli ikramiyesinde\" yazıp çizmiş, en altta kurşun kalemle \"Torun gelince\".",
-	"Defterde teyzenin sayfası kediyle başlıyor: köşeye biri bir kedi çizmiş. Toplam %d lira. Cemal: \"Babam bu defteri otuz yıl tuttu, bir kere bile silgi kullanmadı. Ödeyen ödüyor, ödemeyene de ekmek veriyoruz.\"",
-	"Sayfada üç ayrı el yazısı var: babası, Cemal, bir de çırak. Hepsi aynı teyzeye yazmış. Güncel toplam: %d lira. Cemal: \"Kart çekelim dedim, 'kartı bana sepetle mi göndereceksin' dedi.\""]
+const DEFTER: Array = ["Cemal tezgâhın altından yağlı kapaklı bir defter çıkardı: \"{ad} Tz. ({kat}. kat, sepetli)\" sayfası. Altında {borc} lira. \"Bayramda\" yazıp çizmiş, \"Emekli ikramiyesinde\" yazıp çizmiş, en altta kurşun kalemle \"Torun gelince\".",
+	"Defterde {ad} teyzenin sayfası kediyle başlıyor: köşeye biri bir kedi çizmiş. Toplam {borc} lira. Cemal: \"Babam bu defteri otuz yıl tuttu, bir kere bile silgi kullanmadı. Ödeyen ödüyor, ödemeyene de ekmek veriyoruz.\"",
+	"\"{ad} Tz. — {kat}. kat\" sayfasında üç ayrı el yazısı var: babası, Cemal, bir de çırak. Hepsi aynı teyzeye yazmış. Güncel toplam: {borc} lira. Cemal: \"Kart çekelim dedim, 'kartı bana sepetle mi göndereceksin' dedi.\""]
+const TEYZE_BASI: bool = true                           # v361
+const ISIM: Array = ["Ayşe", "Fatma", "Nermin", "Hayriye", "Müzeyyen", "Gülsüm", "Naciye", "Sabiha", "Nadide", "Şükran"]
+const DEFTER_EK: Array = ["Cemal sayfaları çevirdi: \"Bu sokakta {n} sepet var abi, hepsinin sayfası ayrı. Toplam {top} lira. Babam 'veresiye defteri mahallenin nüfus kâğıdıdır' derdi.\"",
+	"Defterin arkasında bir liste: {n} teyze, toplam {top} lira. Bir sayfanın kenarına kırmızı kalemle \"zabıta abi ödedi\" notu düşülmüş, sonra biri yanına kalp çizmiş.",
+	"\"Mahallenin toplamı {top} lira, {n} sayfa\" dedi Cemal. \"Ramazanda biri gelir, hepsini kapatır, adını söylemez. Her yıl başka sayfadan başlar.\""]
 const SIMIT_SESLEN: Array = ["Simitçiii! Üç simit, bir de poğaça!", "Simitçi! Susamlı olsun, iki tane!", "Simitçi abiii! Sepete bak!"]
 const CIRAK_GEL: float = 25.0                # sepet indikten sonra çırağın yola çıkma süresi (sn)
 
@@ -124,6 +134,8 @@ func _yer_balkon(pm: Vector2) -> Dictionary:
 				var dd: float = m.distance_to(pm)
 				if dd < 15.0 or dd > 45.0:
 					continue
+				if BH.dolu(m, float(a[4]) + float(a[2]) + 0.15, "sepet"):
+					continue                                 # v361: balkonda başka biri var
 				aday.append(a)
 	for _i in range(mini(12, aday.size())):
 		var a: Array = aday[_rng.randi() % aday.size()]
@@ -143,7 +155,7 @@ func _yer_balkon(pm: Vector2) -> Dictionary:
 				break
 		if not ok or not Game.nearest_venue(cc * PX, 6.0 * PX).is_empty():
 			continue
-		return {"c": cc, "n": n, "al": al, "by": float(a[4]) + float(a[2]) + 0.15, "gercek": true}
+		return {"c": cc, "n": n, "al": al, "by": float(a[4]) + float(a[2]) + 0.15, "gercek": true, "bk": a[0]}
 	return {}
 
 
@@ -281,6 +293,18 @@ func _kur(yer: Dictionary) -> void:
 		"alt_y": TR3.at(ust.x, ust.z) + WALK_Y,
 		"hal": "seslen", "t": 3.0, "y": ust.y - 0.6, "c": c, "n": n, "al": al, "cikis": cikis,
 		"liste": _rng.randi() % LISTE.size(), "ben": false, "cp": Vector2.ZERO, "cyon": 1.0}
+	# v361: teyzenin kimliği (defter sayfası) ve balkon rezervasyonu
+	if gercek:
+		var bk: Vector2 = yer["bk"]
+		BH.rezerve(bk, by, "sepet")
+		_e["vkey"] = BH.anahtar(bk, by)
+	else:
+		_e["vkey"] = "%d,%d" % [int(round(c.x)), int(round(c.y))]
+	_e["kat"] = maxi(1, int(round((by - y0) / 3.2)))
+	_e["ad"] = String(ISIM[absi(hash(String(_e["vkey"]))) % ISIM.size()])
+	if VERESIYE_ON and TEYZE_BASI and int(Game.flags.get("sepet_veresiye", 0)) > 0:
+		_borc_yaz(_borc() + int(Game.flags.get("sepet_veresiye", 0)))   # eski tek sayfa bu teyzeye devredilir
+		Game.flags.erase("sepet_veresiye")
 	_sepet_ciz()
 	var ses: String = String(SESLEN[_rng.randi() % SESLEN.size()])
 	if GERCEK_BAKKAL:
@@ -292,8 +316,7 @@ func _kur(yer: Dictionary) -> void:
 			smt.visible = false
 			sepet.add_child(smt)
 			_e["dolu"] = smt                                  # dolu yerine simitler görünür
-	if VERESIYE_ON and Game.flags.has("sepet_veresiye_kapandi") and not bool(_e.get("simit", false)):
-		Game.flags.erase("sepet_veresiye_kapandi")
+	if VERESIYE_ON and _kapandi_al() and not bool(_e.get("simit", false)):
 		ses = "Cemaaal! Borcumu kim kapattı?! Söyle, bir tabak dolma göndereceğim!"
 	_balon(ses, Vector3(ust.x, ust.y + 1.3, ust.z))
 
@@ -342,6 +365,7 @@ func _sepet_ciz() -> void:
 
 
 func _kaldir() -> void:
+	BH.birak("sepet")
 	if not _e.is_empty():
 		var kok: Node3D = _e["kok"]
 		if is_instance_valid(kok):
@@ -532,7 +556,7 @@ func key_e() -> bool:
 		{"t": "Listeyi oku", "cb": _liste},
 		{"t": "Teyzeye seslen", "cb": _seslen},
 		{"t": "\"Teyze, ben götürürüm!\" (bakkala sen git)", "cb": _gotur}]
-	var borc: int = int(Game.flags.get("sepet_veresiye", 0))
+	var borc: int = _borc()
 	if VERESIYE_ON and borc > 0 and not bool(_e.get("simit", false)):
 		ops.append({"t": "Bakkala veresiye defterini sor", "cb": _defter})
 		if Game.money >= borc:
@@ -544,7 +568,7 @@ func key_e() -> bool:
 # v357: çırak sepete malı koyunca borç deftere (listede para varsa peşin; "dünkü borcu da al" günü borç azalır).
 func _veresiye_yaz() -> void:
 	var li: int = int(_e.get("liste", 0)) % LISTE.size()
-	var borc: int = int(Game.flags.get("sepet_veresiye", 0))
+	var borc: int = _borc()
 	if li == 0:
 		_e["ver_soz"] = "Para üstünü saydım teyze, tamam!"
 		return
@@ -553,27 +577,38 @@ func _veresiye_yaz() -> void:
 		_e["ver_soz"] = "Dünkünü düştüm teyze, kalanı deftere!"
 	else:
 		borc += _rng.randi_range(45, 95)
-		_e["ver_soz"] = "Deftere yazdım teyze! Hayırlı olsun!"
-	Game.flags["sepet_veresiye"] = borc
+		_e["ver_soz"] = "Deftere yazdım %s teyze! Hayırlı olsun!" % String(_e.get("ad", ""))
+	_borc_yaz(borc)
 
 
 func _defter() -> void:
 	Game.advance_minutes(4)
-	var borc: int = int(Game.flags.get("sepet_veresiye", 0))
-	Game.toast.emit(String(DEFTER[_rng.randi() % DEFTER.size()]) % borc)
+	var borc: int = _borc()
+	var t: String = String(DEFTER[_rng.randi() % DEFTER.size()]).format({"ad": String(_e.get("ad", "Ayşe")), "kat": int(_e.get("kat", 2)), "borc": borc})
+	if TEYZE_BASI:
+		var d: Dictionary = Game.flags.get("sepet_veresiye_k", {})
+		var n: int = 0
+		var top: int = 0
+		for k in d.keys():
+			if int(d[k]) > 0:
+				n += 1
+				top += int(d[k])
+		if n >= 2:
+			t += " " + String(DEFTER_EK[_rng.randi() % DEFTER_EK.size()]).format({"n": n, "top": top})
+	Game.toast.emit(t)
 
 
 func _veresiye_kapat() -> void:
-	var borc: int = int(Game.flags.get("sepet_veresiye", 0))
+	var borc: int = _borc()
 	if borc <= 0 or Game.money < borc:
 		return
 	Game.money -= borc
 	Game.vicdan += 2
-	Game.flags["sepet_veresiye"] = 0
-	Game.flags["sepet_veresiye_kapandi"] = true
+	_borc_yaz(0)
+	_kapandi_yaz()
 	Game.advance_minutes(6)
 	Game.stats_changed.emit()
-	Game.toast.emit("Bakkala gidip teyzenin sayfasını kapattın (%d TL). Cemal defterin sayfasına kocaman \"ÖDENDİ\" yazdı, altına da \"zabıta abi\". \"Teyzeye söylemeyeyim mi?\" dedi; sen omuz silktin. (Vicdan +2)" % borc)
+	Game.toast.emit("Bakkala gidip " + String(_e.get("ad", "")) + " teyzenin sayfasını kapattın (%d TL). Cemal defterin sayfasına kocaman \"ÖDENDİ\" yazdı, altına da \"zabıta abi\". \"Teyzeye söylemeyeyim mi?\" dedi; sen omuz silktin. (Vicdan +2)" % borc)
 
 
 func _liste() -> void:
@@ -596,9 +631,55 @@ func _gotur() -> void:
 	(_e["dolu"] as Node3D).visible = true
 	_e["t"] = 0.5
 	if bool(_e.get("simit", false)):
-		Game.toast.emit("Köşedeki simitçiye koştun, üç susamlı simitle bir poğaça aldın. Simitçi \"Üçüncü kat Ayşe teyze mi? O hep kenarı yanık sever\" dedi, en yanığını seçti. Sepete koydun. (Vicdan +2)")
+		Game.toast.emit("Köşedeki simitçiye koştun, üç susamlı simitle bir poğaça aldın. Simitçi \"" + String(_e.get("ad", "Ayşe")) + " teyze mi? O hep kenarı yanık sever\" dedi, en yanığını seçti. Sepete koydun. (Vicdan +2)")
 		return
 	if _e.has("bakkal"):
-		Game.toast.emit("Listeyi alıp \"%s\" dükkânına gittin. Kasadaki çırak \"Ayşe teyzenin sepeti mi? Peyniri Ezine olacak\" deyip paketledi, para üstünü saydı. Sepete koydun; teyze yukarıdan \"Zabıta da olsa iyi çocuk\" dedi. (Vicdan +2)" % String(_e["bakkal"]))
+		Game.toast.emit(("Listeyi alıp \"%s\" dükkânına gittin. " % String(_e["bakkal"])) + "Kasadaki çırak \"" + String(_e.get("ad", "Ayşe")) + " teyzenin sepeti mi? Peyniri Ezine olacak\" deyip paketledi, para üstünü saydı. Sepete koydun; teyze yukarıdan \"Zabıta da olsa iyi çocuk\" dedi. (Vicdan +2)")
 		return
-	Game.toast.emit("Listeyi alıp köşedeki bakkala gittin. Cemal \"Ayşe teyzenin sepeti mi? Peyniri Ezine olacak\" deyip paketledi, para üstünü saydı. Sepete koydun; teyze yukarıdan \"Zabıta da olsa iyi çocuk\" dedi. (Vicdan +2)")
+	Game.toast.emit("Listeyi alıp köşedeki bakkala gittin. Cemal \"" + String(_e.get("ad", "Ayşe")) + " teyzenin sepeti mi? Peyniri Ezine olacak\" deyip paketledi, para üstünü saydı. Sepete koydun; teyze yukarıdan \"Zabıta da olsa iyi çocuk\" dedi. (Vicdan +2)")
+
+
+# ---------- v361: teyze başına veresiye sayfası ----------
+func _borc() -> int:
+	if not TEYZE_BASI:
+		return int(Game.flags.get("sepet_veresiye", 0))
+	var d: Dictionary = Game.flags.get("sepet_veresiye_k", {})
+	return int(d.get(String(_e.get("vkey", "")), 0))
+
+
+func _borc_yaz(b: int) -> void:
+	if not TEYZE_BASI:
+		Game.flags["sepet_veresiye"] = b
+		return
+	var d: Dictionary = Game.flags.get("sepet_veresiye_k", {})
+	var k: String = String(_e.get("vkey", ""))
+	if b <= 0:
+		d.erase(k)
+	else:
+		d[k] = b
+	Game.flags["sepet_veresiye_k"] = d
+
+
+func _kapandi_yaz() -> void:
+	if not TEYZE_BASI:
+		Game.flags["sepet_veresiye_kapandi"] = true
+		return
+	var d: Dictionary = Game.flags.get("sepet_veresiye_kap", {})
+	d[String(_e.get("vkey", ""))] = true
+	Game.flags["sepet_veresiye_kap"] = d
+
+
+# Bu teyzenin borcu kapatıldıysa bir kere true döner (bayrak silinir).
+func _kapandi_al() -> bool:
+	if not TEYZE_BASI:
+		if Game.flags.has("sepet_veresiye_kapandi"):
+			Game.flags.erase("sepet_veresiye_kapandi")
+			return true
+		return false
+	var d: Dictionary = Game.flags.get("sepet_veresiye_kap", {})
+	var k: String = String(_e.get("vkey", ""))
+	if d.has(k):
+		d.erase(k)
+		Game.flags["sepet_veresiye_kap"] = d
+		return true
+	return false
