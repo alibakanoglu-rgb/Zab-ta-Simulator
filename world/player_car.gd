@@ -17,6 +17,9 @@ var tex: Texture2D = preload("res://art/zabita_arac.png")
 var speed := 0.0
 var driving := false
 var _crash_cd := 0.0
+var verim: float = 1.0          # v364 arac_yipranma3d: hızlanma çarpanı (bakımlı 1.05, yorgun 0.75)
+var hiz_k: float = 1.0          # v364: azami hız çarpanı
+var fren_k: float = 1.0         # v364: fren çarpanı
 
 
 func _ready() -> void:
@@ -58,15 +61,15 @@ func drive(delta: float) -> void:
 	var rev = float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))
 	var steer = float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
 	if gas > 0.0:
-		speed += ACCEL * delta
+		speed += ACCEL * verim * delta
 	elif rev > 0.0:
-		speed -= (BRAKE if speed > 0.0 else ACCEL * 0.6) * delta
+		speed -= (BRAKE * fren_k if speed > 0.0 else ACCEL * 0.6) * delta
 	else:
 		speed = move_toward(speed, 0.0, FRICTION * delta)
 	# v59: yokuşta yerçekimi bileşeni (9.81 m/s² x eğim; 8 px = 1 m). Dururken sürtünme tutar, araç kaymaz.
 	if absf(speed) > 1.0 or gas > 0.0 or rev > 0.0:
 		speed -= preload("res://world3d/terrain3d.gd").grade_px(position, Vector2.UP.rotated(rotation)) * 78.5 * delta
-	speed = clampf(speed, REVERSE_MAX, MAX_SPEED)
+	speed = clampf(speed, REVERSE_MAX, MAX_SPEED * hiz_k)
 	# hız arttıkça direksiyon etkisi artar, durağanken dönmez
 	var turn_k = clampf(absf(speed) / 60.0, 0.0, 1.0) * signf(speed)
 	var new_rot = rotation + steer * TURN * turn_k * delta

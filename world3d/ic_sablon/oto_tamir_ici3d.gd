@@ -147,7 +147,7 @@ func key_e(t, lp: Vector2) -> bool:
 		var ops: Array = []
 		var bk: String = "oto_bakim_%d" % Game.day
 		if not Game.flags.has(bk):
-			ops.append({"t": "Zabıta aracına baktır (yağ, silecek, fren) — %d ₺" % BAKIM, "cb": _bakim.bind(t, bk)})
+			ops.append({"t": "Zabıta aracına baktır (yağ, silecek, fren) — %d ₺  [araç: %d/100]" % [BAKIM, int(float(Game.flags.get("arac_durum", 72.0)))], "cb": _bakim.bind(t, bk)})
 		ops.append({"t": "Çaya otur (ikram)", "cb": _cay})
 		var dk: String = "oto_den_%d_%d" % [int(t._v.get("id", 0)), Game.day]
 		if not Game.flags.has(dk):

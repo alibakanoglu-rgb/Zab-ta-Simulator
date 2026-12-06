@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v364 — 06.12.2026 (test bekliyor)
+- **Zabıta aracı artık yıpranıyor, sanayi bakımı işe yarıyor (D11+ kalan).** Aracın 0-100 arası bir durumu var (ilk oyunda 72): sürdükçe (km başına 1,5) ve çarptıkça (−3, sert çarpışmada −8) düşüyor.
+- **50'nin altında** araç ağırlaşıyor (hızlanma ve azami hız biraz düşük), egzozdan ince gri duman çıkıyor. **30'un altında** fren de zayıflıyor, gaza basarken arada bir motor "öksürüyor" (hız bir anlığına düşer, "Pöh-pöh!" balonu), duman koyulaşıyor; 15'in altında kapkara.
+- Oto tamircide "aracına baktır" (300 ₺) durumu 100'e çıkarıyor; bakımlı araç bir tık daha çevik ("motor kedi gibi mırlıyor"). Ustanın seçeneğinde aracın güncel durumu yazıyor.
+- Araca binince durum kötüyse günde bir uyarı; 30'un altındaysa sabah Amir Rıza telsizden "sanayiye götür" diyor.
+- **Test:** bir süre sürüp birkaç kez duvara çarp; oto tamircide ustaya E → durum yazısına bak. Durumu hızlı düşürmek için sert çarpışmalar yeterli. Bakımdan sonra araca bin.
+- **Kapatma:** `world3d/arac_yipranma3d.gd` → `ENABLED = false` (araç eski performansa döner, duman yok).
+
 ## v363 — 06.12.2026 (test bekliyor)
 - **Üniformanın hâli artık esnafı ve amiri etkiliyor (D8b/D9c/D11+ kalan).** Denetim, uyarı, ceza ya da tutanak yaptığında muhatabın üstüne başına bakıyor:
 - **Lekeliysen** (güvercin pisliği / halı tozu): "Önce omzunu sil abi, sonra bana ceza yaz!" → Esnaf −1. Lekeyle ikinci bir iş yaparsan fotoğrafın mahalle grubuna düşüyor, Amir Rıza telsizden söyleniyor → Amir −1.
