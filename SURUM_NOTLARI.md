@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v299 — 06.12.2026 (test bekliyor)
+- **Meydanlarda güvercin sürüsü (D8b).** Yeni Cami önü, Beyazıt, Sultanahmet, Kadıköy (Boğa ve rıhtım), Taksim ve Üsküdar iskelesi meydanlarında gündüz 28-42 güvercinlik sürü: gagalıyor, sekerek yer değiştiriyor.
+- İçlerinden yürüyünce ürkenler zincirleme havalanıyor, meydanın üstünde 4-6 m'de tur atıp başka bir yere konuyor. Ortadan geçersen bütün sürü kalkıyor.
+- Meydanın kenarında **yemci teyze** (08.00-18.00): katlanır masa, tepside kâğıt bardak yemler, "YEM 20 ₺" tabelası, "Yem var yem!" diye sesleniyor.
+- Teyzenin yanında **E**: yem al (20 ₺; 25 saniye boyunca sürü ayağının dibine üşüşür), sohbet, "izinsiz satış" uyarısı (Amir +1, Vicdan −1; teyze o gün tezgâhı toplar, güvercinler kalır).
+- **Test:** gündüz Eminönü Yeni Cami önüne ya da Beyazıt Meydanı'na git, sürünün içinden koş; teyzeden yem al.
+- **Riskler:** meydan ortası venue noktasına en yakın PLAZA karosundan bulunuyor; bazı meydanlarda sürü kenara kayabilir. Güvercinler yerden 3 cm (meydan) / 15 cm (kaldırım) yüksekte; kaldırım kenarında gömülme/havada durma olabilir.
+- **Kapatma:** `world3d/meydan_guvercin3d.gd` → `ENABLED = false`.
+
 ## v298 — 06.12.2026 (test bekliyor)
 - **Rıhtım bankında simit-çay molası (D10b şehir ritmi).** Kıyıdaki boş banklara artık insanlar oturuyor: biri ince belli bardaktan çay yudumluyor, öbürü simit koparıyor; bankın ortasında kâğıt üstünde simitler ve iki çay bardağı.
 - Saatler: hafta sonu 08.00-12.30 bankların çoğu dolu, hafta içi sabah ve iş çıkışı daha seyrek; her akşam 20.00-22.30 çekirdek-çay molası. Yağmurda kimse oturmuyor.
