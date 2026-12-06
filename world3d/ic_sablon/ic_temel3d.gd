@@ -354,6 +354,11 @@ func _menu() -> void:
 
 func _laf_at() -> void:
 	if _ic == null:
+		if _ik != null and _ik.aktif() and IK.ESKI_LAF and IK.ESKI.has(tip) and not _npc.is_empty():
+			var ll: Array = _ik.laf(tip, [])          # v323 kesintide eski mekânlarda karanlık lafları
+			if not ll.is_empty():
+				_balon(_npc[_rng.randi() % _npc.size()], String(ll[_rng.randi() % ll.size()]))
+				return
 		super._laf_at()
 
 

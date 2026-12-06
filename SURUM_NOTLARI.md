@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v323 — 06.12.2026 (test bekliyor)
+- **Kesintide eski mekânların müşterileri de karanlığı konuşuyor (D-OLAY2 kalan).** Elektrik kesintisi sürerken kahvehane, lokanta, ocakbaşı ve börekçide müşterilerin konuşma balonları artık karanlığa dair: okeyci taşları "ezberden" dizip yanlış taş atıyor, köşedeki amca pilli radyo çıkarıp maçı açıyor, lokantada hesap deftere yazılıyor, ocakbaşı ustası kebabın piştiğini "sesinden" anlıyor, börekçide "son tepsi" kuyruğu iki katına çıkıyor.
+- Genel karanlık lafları ("telefonun fenerini aç, ayağıma bastın!") da karışıyor; elektrik gelince mekânın kendi lafları geri dönüyor.
+- **Test:** akşam elektrik kesintisi olan semtte bir kahvehaneye/lokantaya gir, birkaç balon bekle.
+- **Riskler:** çok düşük (yalnız laf havuzu). **Kapatma:** `world3d/ic_sablon/ic_kesinti3d.gd` → `ESKI_LAF = false`.
+
 ## v322 — 06.12.2026 (test bekliyor)
 - **Elektrik kesintisinde çay bahçesinde mum ışığı (D-OLAY2 kalan).** Çay bahçesi kesinti alanındaysa ampul zincirleri, fenerler ve kapı lambaları sönüyor; her masada cam kavanozun içinde bir mum yanıyor, ışığı titreşiyor. Semaver tüpte fokurdamaya devam ediyor.
 - İçerideyken kesinti başlarsa bahçede bir "Ooo!" yükseliyor, çaycı mumları masalara dağıtıyor; elektrik gelince ampuller pırpır edip yanıyor, bahçe alkışlıyor, mumlar "yakıştı" diye bırakılıyor.

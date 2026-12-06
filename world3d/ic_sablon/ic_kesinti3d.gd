@@ -13,6 +13,9 @@ extends RefCounted
 # v293: eski zincir mekânlar (kahvehane, lokanta, ocakbaşı, börekçi) de karanlık + fener; ocakbaşı közle, kahvehane tüple
 #  idare eder (girişte türe özel not). Açık hava çay bahçesi hariç. KAPATMA: ESKI_ON = false.
 const ESKI_ON: bool = true
+# v323 D-OLAY2 kalan "karanlıkta türe özel laflar eski mekânların laf havuzuna": kahvehane/lokanta/ocakbaşı/börekçide
+#  kesinti sürerken müşteri balonları genel karanlık + türe özel laflardan gelir (ic_temel3d._laf_at). KAPATMA: ESKI_LAF = false.
+const ESKI_LAF: bool = true
 const ESKI: Array = ["kahvehane", "lokanta", "ocakbasi", "borekci"]
 const ESKI_GIRIS: Dictionary = {
 	"kahvehane": "Kahvehane mum ışığında. Semaver tüpe bağlanmış, çay kesintisiz; okey taşları el yordamıyla dizildi. Biri: \"Karanlıkta taş çalan olursa Allah'a havale!\"",
@@ -50,6 +53,19 @@ const TUR_LAF: Dictionary = {
 	"halisaha": ["Projektörler sönünce iki takım da topun kimde olduğunu tartıştı. Kimse bilmiyor.", "Saha sahibi: \"Saat işlemez, ücret işler arkadaşlar.\""],
 	"dugun": ["Jeneratör orkestraya yetiyor ama ışıklara yetmiyor; halay karanlıkta da devam.", "Gelin fenerle aydınlatılırken fotoğrafçı: \"Bu ışık çok doğal, aslında güzel!\""],
 	"kuyumcu": ["Kuyumcu: \"Alarm aküde, kasa kilitli, gönlünüz rahat olsun.\"", "Vitrin ışıkları jeneratörle yanıyor; altınlar yine parlıyor, sadece biraz daha sarı."],
+	"kahvehane": ["Okeyci: \"Karanlıkta taşları ezberden diziyorum; kırk yıllık el, göz lazım değil.\" Sonra yanlış taşı attı.",
+		"\"Televizyon gitti, maç gitti! Radyosu olan var mı?\" Köşedeki amca cebinden pilli radyo çıkardı; kahvehane alkışladı.",
+		"Çaycı: \"Ocak tüplü, çay kesilmez! Elektrik kesilir, çay kesilmez.\"",
+		"Tavlacı: \"Zar kaç geldi?\" — \"Göremiyorum.\" — \"O zaman düşeş say.\""],
+	"lokanta": ["Usta: \"Kasa sustu, defteri çıkarın! Bugün hesap kâğıtta.\"",
+		"Garson tabağı mum ışığında getirdi: \"Romantik menü abi, fiyat aynı.\"",
+		"\"Buzdolabı kapalı kalsın, kimse açmasın! Tatlı sona kalırsa erir.\""],
+	"ocakbasi": ["Usta közü yelledi: \"Bizim ışık hep buydu zaten; elektrik misafir.\"",
+		"Müşteri: \"Kebabın pişip pişmediğini nasıl anlıyorsun?\" Usta: \"Sesinden.\"",
+		"Davlumbaz sustu, duman tavanda dolaşıyor. Herkes biraz tütsülendi; kebap daha da güzel koktu."],
+	"borekci": ["\"Fırın soğuyor, son tepsi bu!\" Kuyruk bir anda iki katına çıktı.",
+		"Börekçi: \"Su böreği dolapta durur, kol böreği beklemez. Kol böreği alın.\"",
+		"Çırak telefon feneriyle tezgâhı aydınlatıyor; ustanın bıçağı gene de milimetrik."],
 	"benzinlik": ["Pompacı: \"Pompalar jeneratörde abi, kasa da. Kahve makinesi yok ama.\"", "Kasiyer: \"Kart geçmiyor, nakit var mı?\" Herkes cüzdanını karıştırdı."],
 }
 
