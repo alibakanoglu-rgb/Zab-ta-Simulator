@@ -22,6 +22,7 @@ const KR = preload("res://world3d/karakter3d.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const TR3 = preload("res://world3d/terrain3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+const BHZ = preload("res://world3d/balkon_hafiza3d.gd")   # v318 kavgada seçtiğin yolu komşular hatırlar
 const PX: float = 8.0
 const R_KUR: float = 45.0
 const YENILE_M: float = 22.0
@@ -680,8 +681,11 @@ func key_e() -> bool:
 		"kavga":
 			bas = "Üst ve alt kat balkonlarından iki komşu birbirine bağırıyor. Karşı apartmanlardan perdeler aralanmış."
 			if int(Game.flags.get("balkon_kavga", -1)) != Game.day:
-				ops.append({"t": "Arabulucu ol (10 dk)", "cb": _kavga_ara})
-				ops.append({"t": "Gürültü tutanağı tut", "cb": _kavga_tutanak})
+				ops.append({"t": "Arabulucu ol (10 dk)", "cb": _kavga_ara.bind(k)})
+				if BHZ.ENABLED:
+					ops.append({"t": "Alt katın tarafını tut", "cb": _kavga_taraf.bind(k, "alt")})
+					ops.append({"t": "Üst katın tarafını tut", "cb": _kavga_taraf.bind(k, "ust")})
+				ops.append({"t": "Gürültü tutanağı tut", "cb": _kavga_tutanak.bind(k)})
 			ops.append({"t": "Dinle (1 dk)", "cb": _kavga_dinle})
 		_:
 			bas = "Yukarıdan, bütün sokağın duyacağı sesle bir telefon konuşması geliyor."
@@ -752,7 +756,12 @@ func _kahvalti() -> void:
 	Game.toast.emit(tx)
 
 
-func _kavga_ara() -> void:
+func _kavga_konu(k: Dictionary) -> int:
+	return maxi(0, KAVGA.find(k.get("satir", [])))
+
+
+func _kavga_ara(k: Dictionary) -> void:
+	BHZ.kaydet(k["alt"], "ara", _kavga_konu(k))
 	Game.flags["balkon_kavga"] = Game.day
 	Game.advance_minutes(10)
 	Game.vicdan += 1
@@ -760,7 +769,19 @@ func _kavga_ara() -> void:
 	Game.toast.emit(String(KAVGA_ARA[_rng.randi() % KAVGA_ARA.size()]))
 
 
-func _kavga_tutanak() -> void:
+# v318: taraf tut — kazanan kat sevinir, öbürü küser; sonraki günlerde balkon_hafiza3d hatırlatır.
+func _kavga_taraf(k: Dictionary, taraf: String) -> void:
+	BHZ.kaydet(k["alt"], taraf, _kavga_konu(k))
+	Game.flags["balkon_kavga"] = Game.day
+	Game.advance_minutes(3)
+	Game.stat("balkon_taraf")
+	var kaz: String = "Alt kat" if taraf == "alt" else "Üst kat"
+	var kay: String = "Üst kat" if taraf == "alt" else "Alt kat"
+	Game.toast.emit("\"%s haklı!\" dedin, kaldırımdan. %s zafer edasıyla kollarını kavuşturdu; %s \"Sen kimin zabıtasısın?\" diye bağırıp kapıyı çarptı. Karşı apartmanda biri not aldı. Mahalle bunu unutmaz." % [kaz, kaz, kay])
+
+
+func _kavga_tutanak(k: Dictionary) -> void:
+	BHZ.kaydet(k["alt"], "tutanak", _kavga_konu(k))
 	Game.flags["balkon_kavga"] = Game.day
 	Game.advance_minutes(6)
 	Game.stat("denetim")

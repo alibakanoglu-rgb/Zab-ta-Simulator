@@ -11,6 +11,7 @@ extends RefCounted
 
 const ENABLED: bool = true
 const EKES = preload("res://world3d/elektrik_kesinti3d.gd")
+const ECZ = preload("res://world3d/ic_sablon/eczane_ici3d.gd")
 const SABAH: float = 7.0
 # kategori → [en erken kapanış saati, kayma aralığı (saat)]; 24'ten büyük = gece yarısından sonra
 const KAPANIS: Dictionary = {"kamu": [18.5, 1.0], "esnaf": [21.0, 1.0], "saglik": [21.0, 1.0], "avm": [22.0, 0.5],
@@ -22,7 +23,7 @@ static func _h(s: String) -> float:
 
 
 # Bu tabela şu an zaman saatiyle kapalı mı (kesinti hariç).
-static func saat_sonuk(c: String, ad: String) -> bool:
+static func saat_sonuk(c: String, ad: String, vid: int = -1) -> bool:
 	if not ENABLED or ad == "":
 		return false
 	var k: Array = KAPANIS.get(c, [23.0, 1.0])
@@ -31,8 +32,8 @@ static func saat_sonuk(c: String, ad: String) -> bool:
 		return false                                 # unutulmuş tabela
 	if c == "market" and _h(ad + "|24") < 0.25:
 		return false                                 # 24 saat açık market
-	if c == "saglik" and ad.to_lower().contains("eczane") and _h("%s|%d" % [ad, Game.day]) < 0.3:
-		return false                                 # nöbetçi eczane
+	if c == "saglik" and vid >= 0 and ad.to_lower().contains("eczane") and ECZ.nobetci({"id": vid}):
+		return false                                 # nöbetçi eczane (eczane_ici3d ile aynı liste)
 	var kap: float = float(k[0]) + float(k[1]) * _h(ad + "|k")
 	var h: float = Game.hour()
 	var t: float = h if h >= 12.0 else h + 24.0      # öğleden sonra 12 → 36 (ertesi 12.00)
@@ -46,4 +47,4 @@ static func sonuk(root: Node3D) -> bool:
 		return true
 	if not ENABLED or not root.has_meta("vn"):
 		return false
-	return saat_sonuk(String(root.get_meta("vc", "")), String(root.get_meta("vn", "")))
+	return saat_sonuk(String(root.get_meta("vc", "")), String(root.get_meta("vn", "")), int(root.get_meta("vid", -1)))

@@ -218,6 +218,7 @@ func _process(delta: float) -> void:
 		root.visible = true
 		root.set_meta("vc", String(v2.get("c", "")))     # v317 tabela_saat3d: kategoriye göre gece kapanışı
 		root.set_meta("vn", String(v2.get("n", "")))
+		root.set_meta("vid", int(v2.get("id", 0)))
 	for j in range(k, _slots.size()):
 		var r: Node3D = _slots[j][0]
 		r.visible = false

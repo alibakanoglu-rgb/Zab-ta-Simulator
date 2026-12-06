@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v318 — 06.12.2026 (test bekliyor)
+- **Balkon kavgasında taraf tutabilirsin, mahalle unutmaz (D5b kalan).** Üst-alt kat balkon kavgasında (17.00-20.30) artık iki yeni seçenek var: **"Alt katın tarafını tut"** ve **"Üst katın tarafını tut"**. Kazanan kollarını kavuşturur, öbürü "Sen kimin zabıtasısın?" diye kapıyı çarpar.
+- Sonraki günlerde (09.00-21.30) o balkonun altından geçince komşular hatırlıyor: tarafını tuttuğun komşu sepetle **börek ya da çay** indiriyor (enerji +6), öbürü perdeyi sertçe kapatıyor, saksıyı önüne sulamaya başlıyor ya da yüksek sesle "belediyeye şikâyet" telefonu açıyor.
+- Arabulucu olduysan iki komşu birlikte el sallıyor ("Sayende barıştık!"); tutanak tuttuysan ikisi de seni görünce içeri giriyor — ilk kez bir konuda anlaşmışlar: sen.
+- Her kavga en çok iki farklı günde, bir hafta boyunca hatırlanıyor.
+- **Düzeltme (v317):** gece yanık kalan nöbetçi eczane tabelası artık eczane içindeki nöbet listesiyle aynı (kapıdaki "en yakın nöbetçi" bilgisiyle çelişmez).
+- **Test:** akşam 17-20.30 arası apartmanlı sokaklarda üst üste iki balkonda bağıran komşuları bul, taraf tut; ertesi gün aynı yerden geç.
+- **Riskler:** düşük; yalnız toast + enerji. **Kapatma:** `world3d/balkon_hafiza3d.gd` → `ENABLED = false` (taraf seçenekleri de kalkar).
+
 ## v317 — 06.12.2026 (test bekliyor)
 - **Dükkân tabelaları kapanış saatinde sönüyor (D-OLAY2 kalan).** Gece sokaklar artık hep aynı parlaklıkta değil: her dükkânın tabelası türüne göre kendi saatinde sönüyor — kamu binaları 18.30-19.30, esnaf ve sağlık 21.00-22.00, AVM 22.00-22.30, market 23.00-00.00, kafeler 23.00-00.30, lokantalar 23.30-01.00, eğlence yerleri 02.00-03.00.
 - Sönen tabelanın kutusu kararıyor, yazısı soluyor; önündeki vitrin ışığı ve yağmurda ıslak asfalttaki yansıması da kalkıyor.
