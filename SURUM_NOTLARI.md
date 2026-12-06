@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v267 — 06.12.2026 (test bekliyor)
+- **Gündüz kesintisinde esnaf kapı önüne çıkıyor (D-OLAY2 devamı).** Gündüz elektrik gidince (v254) kesinti alanındaki en yakın üç dükkânın önüne tabureler çıkıyor: dükkân sahibi oturup sokağı seyrediyor, komşu esnaf ayakta el kol hareketiyle anlatıyor, biri telefonundan "elektrik ne zaman gelir" diye bakıyor.
+- **Kahvede tüpte çay:** kahvehanenin önünde çaycı mavi tüpe bağlı üç ayaklı ocakta ikili çaydanlıkla çay demliyor (buhar tütüyor, tepside ince belli bardaklar), taburedeki müşteriler çay yudumluyor.
+- Market ve esnafın camında elle yazılmış karton: "POS YOK / NAKİT".
+- **E (grubun yanında):** sohbet (dükkâna göre: veresiye defterinin geri dönüşü, açılmayan elektrikli kasa, eriyen dondurma dolabı, "Planlı olan sadece SMS"), kahvede 5 ₺'ye çay (Enerji +8), kaldırımda açık alev uyarısı (Amir +1, Esnaf −1; çaycı ocağı kapı eşiğine çeker).
+- Elektrik gelince tabureler toplanır, herkes içeri girer.
+- **Test:** gündüz kesintisi rastgele (akşam kesintisi olmayan günlerin ~%22'si, 09.30-14.00 arası başlar; sabah 08.00'de BOĞAZDAŞ SMS'i gelirse o gün planlıdır). Kesinti başlayınca jeneratörlü bakkalın çevresindeki dükkân önlerine, özellikle kahvehaneye bak.
+- **Riskler:** düşük. Dükkân kapısının yönü mekân noktasından tahmin ediliyor (iç mekân kapısıyla aynı yöntem); köşe dükkânda tabureler yan sokağa dönük çıkabilir.
+- **Kapatma:** `world3d/kesinti_esnaf3d.gd` → `ENABLED = false`.
+
 ## v266 — 06.12.2026 (test bekliyor)
 - **Kedinin gece dağıttığı çöp sabaha kalıyor (D7c devamı).** Gece kedinin konteynerden çekip yırttığı poşetin dağınığı (v260) artık 08.00'de sihirle kaybolmuyor: sabah 10.00'a kadar kaldırımda duruyor.
 - **Şafakta martılar:** 06.00'dan itibaren kedi çekiliyor, dağınığa 2-4 martı iniyor; gagalıyor, birbirini kovalıyor. 4 m'ye yaklaşınca çığlık atıp havalanıyorlar, yarım dakika sonra geri iniyorlar.
