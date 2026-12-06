@@ -160,6 +160,9 @@ func gir(v: Dictionary) -> bool:
 func _kur(v: Dictionary, t: String) -> void:
 	if not _bizim(t):
 		super._kur(v, t)
+		_ik = IK.new()                       # v293 eski zincir mekânlar da kesintide karanlık (IK.ESKI_ON)
+		if _root != null:
+			_ik.kur(self, t)
 		return
 	_bos()
 	floor_y = DERIN
@@ -218,6 +221,8 @@ func _process(delta: float) -> void:
 		_dis_guncelle()
 	if not inside or _ic == null or _wd == null or _wd.main == null:
 		super._process(delta)
+		if inside and _ic == null and _ik != null and _root != null:
+			_ik.adim(self, delta)
 		return
 	var m = _wd.main
 	_t += delta

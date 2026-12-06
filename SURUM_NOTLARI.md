@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v293 — 06.12.2026 (test bekliyor)
+- **Kesintide kahvehane, lokanta, ocakbaşı ve börekçi de karanlık (D-OLAY2 devamı).** Eski iç mekânlarda da lambalar sönük, kapı yanında ve dipte şarjlı fener yanıyor.
+- Girişte türe özel not: kahvehanede semaver tüpe bağlı ve okey el yordamıyla; lokantada "ocak tüplü, kasa elektrikli"; börekçide fırın sustu, son ılık tepsiler.
+- Ocakbaşında mangal közü parlamaya devam ediyor: içerinin tek ışığı köz.
+- Çay bahçesi (açık hava) etkilenmiyor.
+- **Test:** akşam kesintisi olan mahallede bir kahvehaneye ve bir kebapçıya gir.
+- **Riskler:** düşük.
+- **Kapatma:** `world3d/ic_sablon/ic_kesinti3d.gd` → `ESKI_ON = false` (tüm kesinti karanlığı: `ENABLED = false`).
+
 ## v292 — 06.12.2026 (test bekliyor)
 - **Üst kat ofis tabelaları artık gerçekten ışıklı kutu (D-OLAY2/D-KAT2 devamı).** Apartmanların 1-3. katlarındaki "DT. ... DİŞ KLİNİĞİ • 2. KAT" gibi kutu tabelalar hava kararınca arkadan aydınlanıyor; kenarlara doğru hafif ışık düşüşü var.
 - Ofis kapansa da tabela yanmaya devam ediyor; her tabela 22.45 ile 00.00 arasında kendi zaman saatiyle sönüyor. Bazılarının saati bozuk: sabaha dek yanıyor.

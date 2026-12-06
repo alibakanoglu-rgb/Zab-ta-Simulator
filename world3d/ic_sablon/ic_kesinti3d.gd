@@ -10,6 +10,16 @@ extends RefCounted
 #  * Elektrik içerideyken gelirse lambalar yanar, fenerler kalkar, türün kendi lafı geri döner.
 #  İş hanı (ishani) kendi düzenini v290'da kurduğu için atlanır; metro ayrı şebekede olduğu için etkilenmez.
 # Bağlantı: ic_temel3d._kur (kur), _process (adim, laf), _bos (sıfırla). KAPATMA: ENABLED = false.
+# v293: eski zincir mekânlar (kahvehane, lokanta, ocakbaşı, börekçi) de karanlık + fener; ocakbaşı közle, kahvehane tüple
+#  idare eder (girişte türe özel not). Açık hava çay bahçesi hariç. KAPATMA: ESKI_ON = false.
+const ESKI_ON: bool = true
+const ESKI: Array = ["kahvehane", "lokanta", "ocakbasi", "borekci"]
+const ESKI_GIRIS: Dictionary = {
+	"kahvehane": "Kahvehane mum ışığında. Semaver tüpe bağlanmış, çay kesintisiz; okey taşları el yordamıyla dizildi. Biri: \"Karanlıkta taş çalan olursa Allah'a havale!\"",
+	"lokanta": "Lokantada ışık yok ama tencereler hâlâ sıcak. Usta: \"Ocak tüplü, yemek var; kasa elektrikli, hesap yok — şaka şaka, nakit alırız.\"",
+	"ocakbasi": "Ocakbaşında tek ışık mangaldaki köz. Usta keyifli: \"Elektrik bizi ilgilendirmez abi, biz ateş devrindeyiz.\"",
+	"borekci": "Börekçide fırın sustu; tezgâhta sabahtan kalan son tepsiler. \"Sıcak yok abi, ılık var — o da bitmek üzere.\"",
+}
 
 const ENABLED: bool = true
 const EKES = preload("res://world3d/elektrik_kesinti3d.gd")
@@ -44,6 +54,7 @@ const TUR_LAF: Dictionary = {
 }
 
 var _aktif: bool = false
+var _tur: String = ""
 var _jen: bool = false
 var _kon_t: float = 3.0
 var _fener: Array = []          # [OmniLight3D, taban enerji]
@@ -54,7 +65,13 @@ var _koyu_cevrildi: bool = false
 
 func kur(t, tur: String) -> void:
 	_aktif = false
+	_tur = tur
 	if not ENABLED or HARIC.has(tur):
+		return
+	if bool(t.get("acik_hava")):
+		return
+	var eski: bool = ESKI.has(tur)
+	if eski and not ESKI_ON:
 		return
 	if not EKES.ENABLED or not EKES.karanlik(Game.venue_pos(t._v) / 8.0):
 		return
@@ -68,7 +85,10 @@ func kur(t, tur: String) -> void:
 	var d: float = float(t._d)
 	_fener_koy(t, Vector3(clampf(1.2, x0 + 0.4, x1 - 0.4), 0.0, 0.9))
 	_fener_koy(t, Vector3(clampf(x0 + 1.0, x0 + 0.4, x1 - 0.4), 0.0, clampf(d * 0.75, 1.5, d - 0.5)))
-	Game.toast.emit("İçerisi karanlık — elektrik yok. Kapının yanında bir şarjlı fener yanıyor.")
+	if eski:
+		Game.toast.emit(String(ESKI_GIRIS.get(tur, "İçerisi karanlık — elektrik yok.")))
+	else:
+		Game.toast.emit("İçerisi karanlık — elektrik yok. Kapının yanında bir şarjlı fener yanıyor.")
 
 
 func aktif() -> bool:
@@ -90,7 +110,7 @@ func adim(t, delta: float) -> void:
 		for l in t._lights:
 			(l as OmniLight3D).light_energy *= k
 		return
-	if not _koyu_cevrildi:
+	if not _koyu_cevrildi and _tur != "ocakbasi":       # ocakbaşında köz parlamaya devam eder
 		_glow_cevir(t, true)
 	for l in t._lights:
 		(l as OmniLight3D).light_energy = 0.04
@@ -160,7 +180,7 @@ func _glow_cevir(t, koyu: bool) -> void:
 
 
 func _bitir(t) -> void:
-	if not _jen:
+	if _koyu_cevrildi:
 		_glow_cevir(t, false)
 	_aktif = false
 	for n in _dugum:
