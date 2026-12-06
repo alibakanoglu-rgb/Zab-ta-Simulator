@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v282 — 06.12.2026 (test bekliyor)
+- **Hafta sonu sabahı kaldırıma taşan kahvaltı (D10b haftalık ritim).** Pazar 09.00-12.30 (Cumartesi 09.30-11.30, daha sakin) kafe, kahvaltıcı, börekçi, pastane, lokanta önlerinde kaldırıma 2-4 masa taşıyor: örtülü plastik masalar, renkli sandalyeler, masada serpme kahvaltı tabakları, sucuklu yumurta sahanı, çaydanlık ve ince belli bardaklar.
+- Masalarda oturan aileler yiyip sohbet ediyor; tepsili garson kapıyla masalar arasında dolaşıyor. Pazar 09.30-12.00 kapının yanında sıra bekleyenler var, tepelerinde sıra replikleri ("Rezervasyon yaptırmıştık..."). Kapıda "SERPME KAHVALTI" ayaklı kara tahta.
+- **E (masaların yanında):** göz yum (Esnaf +1), masaları duvara çektir (Amir +1, Vicdan +1; masalar duvar dibine iner), tutanak: kaldırım işgali (Amir +2, Esnaf −1, Vicdan −1; iki masa içeri alınır, sıra uzar), sıraya kulak ver, sen de otur (450 ₺, enerji +35, 40 dk; günde bir).
+- Yağmurda masalar içeride; dışarıda yalnız şemsiyeli sıra.
+- **Test:** Pazar sabahı 10.00 civarı adında "Kafe", "Kahvaltı", "Börek", "Lokanta" ya da "Pastane" geçen bir mekâna git (ör. Karaköy Börekçisi, Galata Çatı Kafe).
+- **Riskler:** orta-düşük. Masalar dar sokakta yola taşabilir ya da cepheye fazla yaklaşabilir (yalnız yürünebilir karoya konuyor); oturan modellerin kalçası sandalyeye tam oturmayabilir.
+- **Kapatma:** `world3d/pazar_kahvalti3d.gd` → `ENABLED = false`.
+
 ## v281 — 06.12.2026 (test bekliyor)
 - **Yağmurda şemsiyeli veliler ve cemaat (D2c devamı).** Yağmur yağarken okul önündeki veliler (çıkışta bekleyenler ve sabah çocuğunu kapıya getirenler) ile Cuma cami önü kalabalığının çoğu artık açık şemsiye taşıyor; yaklaşık her on kişiden yedisi, kalanı kapüşonuna güveniyor.
 - Şemsiyeler sokaktaki yayaların şemsiyeleriyle aynı biçimde; renkler kişiye göre (siyah, lacivert, bordo, yeşil, hardal, mor, gri, krem, petrol). Gölge düşürüyorlar.
