@@ -9,6 +9,7 @@ extends Node3D
 const ENABLED: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
 const MS = preload("res://world3d/metro_sacak3d.gd")   # v194 K7a2: referans görsele göre cam saçaklı giriş
+const YM = preload("res://world3d/yuruyen_merdiven3d.gd")   # v286
 const UG: Array = ["Metro", "M2", "F1", "Füniküler", "Tünel", "Marmaray", "Antray", "metro"]
 const TILE_PX: float = 48.0
 const ANONS: Array = [
@@ -62,6 +63,7 @@ func _process(_d: float) -> void:
 		var kap: bool = MS.ENABLED and MS.KEPENK_ON and MS.kapali_saat()     # v202 K7a3: gece kepengi
 		if kap != _kp_son:
 			_kp_son = kap
+			YM.calis(not kap)                                           # v286 gece yürüyen merdiven durur
 			for n in get_tree().get_nodes_in_group(MS.KEPENK_GRUP):
 				(n as Node3D).visible = kap
 	var lines: Array = w.main.transit.get("lines", [])

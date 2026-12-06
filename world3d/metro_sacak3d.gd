@@ -18,6 +18,7 @@ const CAM: Color = Color(0.5, 0.66, 0.72)
 const LACI: Color = Color(0.08, 0.14, 0.38)
 const KEPENK_ON: bool = true                  # v202 K7a3: gece 00.30-06.00 önde inik metal kepenk (false: hep açık görünür)
 const KEPENK_GRUP: String = "metro_kepenk"
+const YM = preload("res://world3d/yuruyen_merdiven3d.gd")   # v286
 
 
 # v202: metro gece kapalı mı (00.30-06.00). ic_mekan.json "metro" saati de [6, 24.5].
@@ -65,6 +66,7 @@ static func kur(owner, st: SurfaceTool, c: Vector3, bas: Basis, nm: String) -> v
 				var hh: float = maxf(0.08, 0.95 - float(j) * 0.17)
 				owner._box(st, bas, c, Vector3(xp, hp + hh * 0.5, z3), Vector3(0.07, hh, 0.74), CELIK)
 				owner._box(st, bas, c, Vector3(xp, hp + hh + 0.03, z3), Vector3(0.1, 0.06, 0.74), Color(0.08, 0.08, 0.09))
+	YM.ekle(owner, c, bas, hp)                            # v286 kayan basamaklar (yuruyen_merdiven3d.gd ENABLED)
 	# yan granit duvarlar + arka duvar (~1 m)
 	for sx2 in [-1.0, 1.0]:
 		owner._box(st, bas, c, Vector3(2.0 * float(sx2), hp + 0.5, -0.4), Vector3(0.22, 1.0, 5.1), GRANIT)

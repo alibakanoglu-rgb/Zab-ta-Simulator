@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v286 — 06.12.2026 (test bekliyor)
+- **Metro girişinde yürüyen merdivenler gerçekten akıyor (K7a3 metro girişi ince ayar — grafik turu).** Cam saçaklı "M" girişlerindeki iki yürüyen merdivenin oluklu çelik basamakları artık kayıyor: girişe bakarken sağdaki aşağı iniyor, soldaki yukarı çıkıyor (sağdan gidilir).
+- Basamakların arasında koyu boşluk, her basamağın ön kenarında ve iki yanda sarı güvenlik şeridi var; içeri doğru eskisi gibi kararıyor, metalik parlıyor.
+- Gece metro kapalıyken (00.30-06.00, kepenk inik) merdivenler duruyor.
+- **Test:** gündüz bir metro girişine (kırmızı "M" totemli cam saçak) yaklaş, merdiven ağzına bak.
+- **Riskler:** düşük. Basamak düzlemi statik basamakların 3 mm üstünde; desenin yönü ters çıkarsa (içerisi aydınlık, ağız karanlık görünürse) shader'da `UV.y` yerine `1.0 - UV.y` yazılır.
+- **Kapatma:** `world3d/yuruyen_merdiven3d.gd` → `ENABLED = false`.
+
 ## v285 — 06.12.2026 (test bekliyor)
 - **Kütüphanede Cumartesi masal saati (D11+ kütüphane devamı).** Cumartesi 10.30-12.00 kütüphanenin ön sol köşesindeki renkli minderlerde beş çocuk oturuyor, alçak sandalyede kitabıyla masalcı abla okuyor; kapıda telefonla konuşan bir anne bekliyor. Sol duvarda her gün "MASAL SAATİ · CUMARTESİ 11.00" yazısı.
 - **E (minderin önünde):** arkada dur, dinle (10 dk, günde bir Vicdan +1; Keloğlan'ın düğünü Gül Düğün Salonu'nda) · kurt sahnesinde sesi sen yap (Vicdan +1, okuma masalarından toplu "şşşt").
