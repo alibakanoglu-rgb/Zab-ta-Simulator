@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v324 — 06.12.2026 (test bekliyor)
+- **ATM önüne dörtlü yakıp park eden araç (D1b kalan).** Bazı bankaların Paramatik'inin tam önüne, yolun kaldırım şeridine bir araç çekilmiş oluyor: dörtlüleri yanıp sönüyor, ön camda "1 dk" kâğıdı. Arkadan gelen trafik şeridi zorla geçiyor, yavaşlıyor.
+- **E (aracın yanında):** sahibine seslen (kuyruktan biri kartını kapıp koşar, "bir dakikalığına abi!"), sarı uyarı kâğıdı bırak (Amir +1) ya da park cezası tutanağı (Amir +1, Esnaf −1; sahibi cezayı ödemek için ATM'ye geri döner). Sonra araç gider; o banka önüne o gün bir daha park edilmez.
+- Olay 08.00-22.00 arası, her bankada iki saatlik dilimlerde ~%30 olasılıkla.
+- **Test:** gündüz birkaç banka şubesinin (Eminönü, Kadıköy çarşı) önünden geç; ATM'nin önünde dörtlüsü yanan araç ara.
+- **Riskler:** aracın yeri ATM'nin önünden yola doğru ilk yol karosuna göre; dar sokakta yolun ortasına yakın düşebilir. Trafik engeli kuyruğa sebep olabilir. **Kapatma:** `world3d/atm_park3d.gd` → `ENABLED = false`.
+
 ## v323 — 06.12.2026 (test bekliyor)
 - **Kesintide eski mekânların müşterileri de karanlığı konuşuyor (D-OLAY2 kalan).** Elektrik kesintisi sürerken kahvehane, lokanta, ocakbaşı ve börekçide müşterilerin konuşma balonları artık karanlığa dair: okeyci taşları "ezberden" dizip yanlış taş atıyor, köşedeki amca pilli radyo çıkarıp maçı açıyor, lokantada hesap deftere yazılıyor, ocakbaşı ustası kebabın piştiğini "sesinden" anlıyor, börekçide "son tepsi" kuyruğu iki katına çıkıyor.
 - Genel karanlık lafları ("telefonun fenerini aç, ayağıma bastın!") da karışıyor; elektrik gelince mekânın kendi lafları geri dönüyor.
