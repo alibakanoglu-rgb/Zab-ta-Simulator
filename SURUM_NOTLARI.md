@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v333 — 06.12.2026 (test bekliyor)
+- **Yeni grafik ayarı: ölçekleme ve kenar yumuşatma (G-GRAFİK d).** Esc → ayarlar ekranında **O** tuşu sırayla değiştirir:
+  - **kapalı** (eskisi gibi), **TAA** (doğal çözünürlük + zamansal kenar yumuşatma: korkuluk, tel, ağaç dalı titremesi azalır),
+  - **FSR 1 (%77)** (3D sahne daha düşük çözünürlükte çizilip keskinleştirilerek büyütülür; FPS artar),
+  - **FSR 2 (%67)** (en çok FPS kazancı, kendi zamansal yumuşatmasıyla; hızlı dönüşlerde hafif iz olabilir).
+- HUD ve menüler her kipte keskin kalır; ayar kaydedilir, oyun açılınca hatırlanır.
+- **Test:** Esc → O'ya bas, F3 FPS sayacıyla karşılaştır; Eminönü'nde ağaçlı caddede kenar titremesine bak.
+- **Riskler:** eski ekran kartlarında FSR 2 desteklenmeyebilir (Godot otomatik düşer). TAA'da hareketli nesnelerde hafif bulanıklık normaldir. **Kapatma:** `world3d/olcekleme3d.gd` → `ENABLED = false` (ayar hiçbir şey değiştirmez).
+
 ## v332 — 06.12.2026 (test bekliyor)
 - **Hamamda rehberli turist grubu (D11+ kalan).** Hafta içi 10.00-14.30 arası bazen sıcaklığın girişinde bir rehber ve 4-6 turist: kubbeyi, göbek taşını, pirinç tasları fotoğraflıyorlar. Konuşma balonlarına tur lafları karışıyor ("Fil gözü — elephant eye. No, no elephant.").
 - **Perşembe gelin hamamı:** Perşembe kadınlar saatinde (15.00-22.00) kapıya gelince "Bugün gelin hamamı (darbuka sesi)" yazıyor; E ile kapıya bakınca içeriden darbuka ve zılgıt, kına tepsili teyzeden uğur lokumu.

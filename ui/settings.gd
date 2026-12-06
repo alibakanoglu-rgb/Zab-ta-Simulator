@@ -16,6 +16,8 @@ var fog: bool = true
 var view: int = 5                 # city3d parça yarıçapı 3-6
 var quality: int = 1              # v39 grafik kalitesi: 0 Düşük, 1 Orta, 2 Yüksek (atmosphere3d.gd)
 const KHM = preload("res://world3d/kahraman_model.gd")
+const OL = preload("res://world3d/olcekleme3d.gd")   # v333 TAA/FSR ölçekleme (O tuşu)
+var olcek: int = 0                # v333: 0 kapalı, 1 TAA, 2 FSR 1, 3 FSR 2
 var ahmet_yeni: bool = KHM.AHMET_VARSAYILAN   # v163: Ahmet'in modeli — true iskeletli (kahraman_ahmet), false eski Hunyuan zabita.glb
 
 
@@ -33,6 +35,7 @@ func setup(m) -> void:
 		view = clampi(int(cf.get_value(SECTION, "gorus", view)), 3, 6)
 		quality = clampi(int(cf.get_value(SECTION, "grafik", quality)), 0, 2)
 		ahmet_yeni = bool(cf.get_value(SECTION, "ahmet_model", KHM.AHMET_VARSAYILAN))
+		olcek = clampi(int(cf.get_value(SECTION, "olcek", olcek)), 0, 3)
 	else:
 		master_db = AudioServer.get_bus_volume_db(0)
 	apply()
@@ -58,6 +61,7 @@ func apply() -> void:
 			w.city.view = view
 		if w.atmo != null:
 			w.atmo.set_quality(quality)
+	OL.uygula(main.get_viewport(), olcek, quality)   # v333: atmo'nun kenar yumuşatma ayarından sonra
 
 
 func save() -> void:
@@ -70,6 +74,7 @@ func save() -> void:
 	cf.set_value(SECTION, "gorus", view)
 	cf.set_value(SECTION, "grafik", quality)
 	cf.set_value(SECTION, "ahmet_model", ahmet_yeni)
+	cf.set_value(SECTION, "olcek", olcek)
 	cf.save(PATH)
 
 
@@ -79,7 +84,8 @@ func text() -> String:
 		return ""
 	return ("AYARLAR\n1/2: fare hassasiyeti  %.1fx\n3/4: ana ses  %d dB      5/6: efekt sesi  %d dB\n" % [mouse, int(master_db), int(fx_db)]) + \
 		("7: gölge  %s      8: sis  %s      9/0: görüş mesafesi  %d (%d m)\n" % ["açık" if shadows else "kapalı", "açık" if fog else "kapalı", view, view * 96]) + \
-		("G: grafik kalitesi  %s      M: Ahmet'in modeli  %s\n" % [["Düşük", "Orta", "Yüksek"][quality], "yeni (iskeletli)" if ahmet_yeni else "eski"])
+		("G: grafik kalitesi  %s      M: Ahmet'in modeli  %s\n" % [["Düşük", "Orta", "Yüksek"][quality], "yeni (iskeletli)" if ahmet_yeni else "eski"]) + \
+		("O: ölçekleme / kenar yumuşatma  %s\n" % OL.ad(olcek))
 
 
 # Tuşu işlediyse true döner (title_screen yeniden çizer).
@@ -111,6 +117,8 @@ func key(k: int) -> bool:
 			quality = (quality + 1) % 3
 		KEY_M:
 			ahmet_yeni = not ahmet_yeni
+		KEY_O:
+			olcek = (olcek + 1) % 4
 		_:
 			return false
 	apply()
