@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v276 — 06.12.2026 (test bekliyor)
+- **Cuma çift sıra parkına müdahale (D10b devamı).** Cami önündeki ikinci sıra araçların yanına gidince artık E ile seçenek çıkıyor:
+  - **Ön cama uyarı kâğıdı:** iki aracın camında "5 dk" kâğıdının yanında sarı uyarı kâğıdı beliriyor (Amir +1).
+  - **Tutanak:** sahipleri koşarak çıkıyor, araçlar çekiliyor, şerit açılıyor; arkadaki minibüs selektör yapıyor (Amir +2, Vicdan −1).
+  - **Kalabalığa seslen** (yalnız çıkışta, 13.58 sonrası): "Gri sedanla beyaz sedan kimin?" — biri anahtarını arar, öteki ayakkabısını yarım giymiş koşar; araçlar tutanaksız çekilir (Amir +1, Vicdan +1).
+- Cami başına günde bir kez; sonra "Park durumuna bak" yeni duruma göre konuşuyor. Uyarıdan sonra tutanak/seslenme hâlâ seçilebiliyor.
+- **Test:** Cuma 12.30-14.00 arası adında "Cami" geçen bir caminin önüne git, ikinci sıradaki dörtlülü araçların yanında E'ye bas; üç seçeneği ayrı Cumalarda dene, trafiğin akışına bak.
+- **Riskler:** düşük. İşlemden sonra sahne bir an yeniden kurulur (kalabalık yerinde yeniden belirir).
+- **Kapatma:** `world3d/cuma_cikisi3d.gd` → `PARK_E = false`.
+
 ## v275 — 06.12.2026 (test bekliyor)
 - **Akşam kesintisinde mum ışığında kapı önü (D-OLAY2 devamı).** Artık akşam elektrik gidince de (23.30'a kadar) esnaf tabureyi kapı önüne çekiyor: her grubun yanında meyve kasasının üstünde tabağa dikilmiş bir mum, kahvehanenin önünde pirinç gaz lambası. Alevler titreyen sıcak bir ışık saçıyor; karanlık sokakta küçük turuncu adacıklar oluşuyor.
 - Mum ışığına özel sohbetler: "Mum ışığında para iki kat görünüyor", kepengi inmeyen esnafın mum nöbeti, lokantada "fine dining", gaz lambası babadan kalma çaycı...

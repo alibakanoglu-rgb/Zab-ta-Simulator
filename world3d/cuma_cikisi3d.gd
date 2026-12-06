@@ -11,7 +11,11 @@ extends Node3D
 #  4 araç, onların yanında ikinci sırada 2 araç (dörtlüleri yanıp söner, ön camda "5 dk" kâğıdı); ikinci sıra şeridi
 #  kapatır, trafik arkada birikir (v265 ek_engel). 12.30-14.00 arası durur. (2) Çıkışta kalabalık kapıdan gerçekten çıkıyor:
 #  13.35'ten itibaren birer ikişer kapıdan çıkan cemaat ayakkabısını giyip kaldırım boyunca iki yana dağılıyor.
-# KAPATMA: ENABLED = false → Cuma cami önü eskisi gibi. Yalnız park: PARK_ON = false; yalnız dağılma: DAGIL_ON = false.
+# v276 D10b devamı (PARK_E): ikinci sıradaki araçların yanında E: ön cama uyarı kâğıdı (sarı kâğıt görünür, Amir +1),
+#  tutanak (Amir +2, Vicdan −1; sahipler koşup araçları çeker, şerit açılır), çıkışta kalabalığa seslen ("Gri sedan
+#  kimin?" → sahipler gelir, şerit açılır, Amir +1, Vicdan +1). Cami başına günde bir; sonra "park durumuna bak".
+# KAPATMA: ENABLED = false → Cuma cami önü eskisi gibi. Yalnız park: PARK_ON = false; yalnız dağılma: DAGIL_ON = false;
+#  yalnız park etkileşimi: PARK_E = false.
 
 const ENABLED: bool = true
 const KR = preload("res://world3d/karakter3d.gd")
@@ -21,6 +25,14 @@ const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const PX: float = 8.0
 const PARK_ON: bool = true
 const DAGIL_ON: bool = true
+const PARK_E: bool = true
+const PARK_UYARI: Array = [
+	"İkinci sıradaki iki aracın ön camına sarı uyarı kâğıdı sıkıştırdın: \"Çift sıra park. Bir dahakine tutanak.\" Kâğıt, \"5 dk\" yazan kâğıdın yanına yerleşti; şimdi camda iki kâğıt birbiriyle tartışıyor. (Amir +1)",
+	"Uyarı kâğıdını sileceğin altına koydun. Kaldırımdaki bir amca onayladı: \"Doğru yaptın evladım. Benimki değil ama doğru yaptın.\" (Amir +1)",
+]
+const PARK_TUTANAK: String = "Plakaları yazdın, tutanak tuttun: çift sıra park, şerit işgali. Kalabalıktan iki kişi koşarak çıktı: \"Beş dakikalığına bırakmıştık!\" Beş dakika kırk dakika olmuş. Araçlar çekildi, şerit açıldı; arkadaki minibüs sana selektör yaptı. (Amir +2, Vicdan −1)"
+const PARK_ANONS: String = "Kalabalığa seslendin: \"Gri sedanla beyaz sedan kimin? Şerit kapalı!\" Önce kimse duymadı; sonra biri \"Hah, bizimki!\" deyip anahtarı cebinde aradı, öteki ayakkabısını yarım giymiş koştu. Araçlar çekildi, trafik aktı. Tutanaksız, gürültüsüz. (Amir +1, Vicdan +1)"
+const PARK_BAK: String = "İkinci sıra bugün halledildi. Kaldırım kenarındaki araçlar duruyor, ama en azından şerit açık; minibüs şoförü geçerken sana selam verdi."
 const RENKLER: Array = [Color(0.92, 0.92, 0.9), Color(0.08, 0.08, 0.09), Color(0.55, 0.56, 0.58), Color(0.15, 0.22, 0.4),
 	Color(0.5, 0.1, 0.1), Color(0.75, 0.72, 0.65), Color(0.2, 0.3, 0.25)]
 const YAKIN_M: float = 110.0
@@ -63,6 +75,8 @@ var _dagil_t: float = 0.0
 var _kapi: Vector2 = Vector2.ZERO
 var _yon: Vector2 = Vector2.ZERO
 var _sedan: ArrayMesh = null
+var _park_yer: Array = []                    # v276 ikinci sıra araç noktaları (m)
+var _faz_k: String = ""
 
 
 func setup(world) -> void:
@@ -169,6 +183,7 @@ func _temizle() -> void:
 	_kisiler.clear()
 	_dortlu.clear()
 	_dagilan.clear()
+	_park_yer.clear()
 	_engel("cuma_park", [])
 	_aktif = ""
 	_tezgah_p = Vector2(1e9, 1e9)
@@ -187,6 +202,7 @@ func _kur(c: Array, faz: String) -> void:
 	rr.seed = int(_cami.get("id", 0)) * 911 + Game.day
 	_kapi = kapi
 	_yon = yon
+	_faz_k = faz
 	_dagil_t = 0.0
 	if PARK_ON:
 		_park_kur(kapi)
@@ -266,13 +282,18 @@ func _park_kur(kapi: Vector2) -> void:
 	mm.mesh = _sedan
 	var yer: Array = []
 	var engel: Array = []
+	var pk: String = _park_k()                   # v276 bugün yapılan park işlemi ("", "uyari", "tutanak", "anons")
+	var cekildi: bool = pk == "tutanak" or pk == "anons"
 	for k in 4:
 		var p1: Vector2 = c0 + perp * side * 2.0 + along * (float(k) * 5.0 - 7.5)
 		if _karo(Vector2i(int(floor(p1.x / 6.0)), int(floor(p1.y / 6.0)))) == 5:
 			yer.append([p1, false])
 	for k in 2:
 		var p2: Vector2 = c0 + perp * side * 0.05 + along * (float(k) * 5.2 - 2.6)
+		if cekildi:
+			break                                 # v276 sahipleri araçları çekti
 		if _karo(Vector2i(int(floor(p2.x / 6.0)), int(floor(p2.y / 6.0)))) == 5:
+			_park_yer.append(p2)
 			yer.append([p2, true])
 			engel.append(p2)
 	if yer.is_empty():
@@ -298,6 +319,8 @@ func _park_kur(kapi: Vector2) -> void:
 				VM.box(dsurf, o + b * (q as Vector3), Vector3(0.16, 0.1, 0.16), Color(1.0, 0.55, 0.05))
 		# ön camda "5 dk" kâğıdı (beyaz küçük dikdörtgen)
 		VM.box(kagit, o + b * Vector3(0.35, 1.2, -1.02), Vector3(0.22, 0.12, 0.02), Color(0.97, 0.97, 0.95))
+		if bool(e[1]) and pk == "uyari":
+			VM.box(kagit, o + b * Vector3(-0.3, 1.18, -1.03), Vector3(0.24, 0.15, 0.02), Color(1.0, 0.85, 0.1))   # v276 sarı uyarı
 	var mmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
 	mmi.multimesh = mm
 	if w.get("veh_mat") != null and w.veh_mat != null:
@@ -455,6 +478,10 @@ func _yakin() -> String:
 	if not ENABLED or _aktif == "" or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
 		return ""
 	var pm: Vector2 = w.main.player.position / PX
+	if PARK_E:
+		for pp in _park_yer:
+			if pm.distance_to(pp) < 4.0:
+				return "park"
 	if pm.distance_to(_tezgah_p) < 4.5:
 		return "tezgah"
 	if pm.distance_to(_kalab_p) < 5.0:
@@ -468,6 +495,8 @@ func hud_prompt() -> Dictionary:
 			return {"prompt": "Cami önünde seyyar tezgâhlar", "prompt_sub": "E: göz yum · kaldırımı aç · tutanak", "prompt_key": "E"}
 		"kalabalik":
 			return {"prompt": "Cuma çıkışı kalabalığı", "prompt_sub": "E: yardım et · park durumuna bak", "prompt_key": "E"}
+		"park":
+			return {"prompt": "Cami önünde ikinci sıra park, dörtlüler yanıyor", "prompt_sub": "E: uyarı kâğıdı · tutanak · sahibini çağır", "prompt_key": "E"}
 	return {}
 
 
@@ -478,6 +507,18 @@ func key_e() -> bool:
 	var anah: String = "cuma_%d" % int(_cami.get("id", 0))
 	var bugun: bool = int(Game.flags.get(anah, -1)) == Game.day
 	var ops: Array = []
+	if y == "park":
+		var pk: String = _park_k()
+		if pk == "":
+			ops.append({"t": "Ön cama uyarı kâğıdı bırak", "cb": _park_islem.bind("uyari")})
+		if pk == "" or pk == "uyari":
+			ops.append({"t": "Tutanak: çift sıra park", "cb": _park_islem.bind("tutanak")})
+			if _faz_k == "cikis":
+				ops.append({"t": "Kalabalığa seslen: \"Bu araçlar kimin?\"", "cb": _park_islem.bind("anons")})
+		if ops.is_empty():
+			ops.append({"t": "Park durumuna bak", "cb": _park})
+		w.main.menu.open("İkinci sırada iki araç: dörtlüler yanıp sönüyor, ön camda \"5 dk\" kâğıdı. Sokağın ortasında tek şerit kalmış, arkada kuyruk uzuyor.", ops)
+		return true
 	if y == "tezgah":
 		if not bugun:
 			ops.append({"t": "Göz yum (Cuma)", "cb": _goz_yum.bind(anah)})
@@ -537,4 +578,41 @@ func _ayakkabi(anah: String) -> void:
 
 func _park() -> void:
 	Game.advance_minutes(1)
+	if _park_k() == "tutanak" or _park_k() == "anons":
+		Game.toast.emit(PARK_BAK)
+		return
 	Game.toast.emit(PARK)
+
+
+# ---------- v276 park etkileşimi ----------
+func _park_k() -> String:
+	var ak: String = "cuma_park_%d" % int(_cami.get("id", 0))
+	if int(Game.flags.get(ak, -1)) != Game.day:
+		return ""
+	return String(Game.flags.get(ak + "_k", ""))
+
+
+func _park_islem(k: String) -> void:
+	var ak: String = "cuma_park_%d" % int(_cami.get("id", 0))
+	Game.flags[ak] = Game.day
+	Game.flags[ak + "_k"] = k
+	match k:
+		"uyari":
+			Game.advance_minutes(2)
+			Game.amir += 1
+			Game.toast.emit(String(PARK_UYARI[_rng.randi() % PARK_UYARI.size()]))
+		"tutanak":
+			Game.advance_minutes(6)
+			Game.stat("denetim")
+			Game.stat("ceza")
+			Game.amir += 2
+			Game.vicdan -= 1
+			Game.toast.emit(PARK_TUTANAK)
+		"anons":
+			Game.advance_minutes(4)
+			Game.amir += 1
+			Game.vicdan += 1
+			Game.toast.emit(PARK_ANONS)
+	Game.stats_changed.emit()
+	_aktif = ""                                  # sahne yeniden kurulur (sarı kâğıt / çekilen araçlar)
+	_t = 0.0
