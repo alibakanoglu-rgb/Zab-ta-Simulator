@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v346 — 06.12.2026 (test bekliyor)
+- **Düğün konvoyu artık gerçekten geçiyor (D10b kalan).** Cumartesi-Pazar 15.00-20.00 (Cuma 18-20) bir caddenin yakınındaysan günde bir kez trafiğe 4-5 araçlık bir konvoy katılıyor: önde kaputunda çiçek aranjmanı ve kırmızı kurdeleler olan beyaz gelin arabası (arkasında "MUTLULUKLAR"), arkada dörtlüleri yanıp sönen arabalar, birinin camından bayrak sallanıyor.
+- Konvoy yavaş gidiyor, ışıkta ve kuyrukta normal araçlar gibi bekliyor; yakındayken "dıt dıt dıııt" korna dizisi ve balonlar ("Gelin geliyooor!").
+- **Gelin arabasının yanında E:** el salla, tebrik et (lokum ikramı, Vicdan +1) ya da "Kornayı kısın, mahallede hasta var" uyarısı (kornalar seyrekleşir, Amir +1).
+- Konvoy yanından geçip uzaklaşınca trafikten çıkıyor. Eski "sadece korna sesi" bildirimi aynı gün tekrar çalmıyor.
+- **Test:** Cumartesi 15.00 sonrası bir cadde kenarında (Vatan Cad., Ordu Cad., Kennedy...) birkaç dakika bekle.
+- **Riskler:** konvoy araçları trafiğe eklenip çıkarılıyor (araç sayısı değişince 3D araç listesi yeniden kuruluyor); kurdele/çiçek yüksekliği araç modeline göre biraz havada ya da gömük durabilir. **Kapatma:** `world3d/dugun_konvoy3d.gd` → `ENABLED = false`.
+
 ## v345 — 06.12.2026 (test bekliyor)
 - **Kesme taş binalar (D-GRAFİK kalan "kesme taş blok derzi").** Taş binaların yaklaşık yarısının cephesi artık kesme taş: 42 cm'lik sıralar, her sırada farklı boyda şaşırtmalı bloklar, blok blok hafif ton farkı ve ince koyu derzler. Renkleri bal-kum taş tonuna kaydı; Beyoğlu, Galata, Karaköy'deki taş apartmanlar aynı kalıptan çıkmış gibi durmuyor.
 - Kabartma açıkken (Orta/Yüksek kalite) blok kenarları derze doğru eğiliyor: alçak güneşte ve sokak lambası altında her taşın kenarı ayrı ışık alıyor.

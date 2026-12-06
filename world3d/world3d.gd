@@ -297,6 +297,10 @@ func setup(m) -> void:
 	add_child(acik_saha)
 	acik_saha.setup(self)
 	ek_etkilesim.append(acik_saha)
+	var dugun_konvoy = preload("res://world3d/dugun_konvoy3d.gd").new()   # v346 hafta sonu görünür düğün konvoyu trafikte (dugun_konvoy3d.gd ENABLED)
+	add_child(dugun_konvoy)
+	dugun_konvoy.setup(self)
+	ek_etkilesim.append(dugun_konvoy)
 	var kalabalik_ses = preload("res://world3d/kalabalik_ses3d.gd").new()   # v343 pazar yeri uğultusu + halı saha maç sesi ve gol tezahüratı (kalabalik_ses3d.gd ENABLED)
 	add_child(kalabalik_ses)
 	kalabalik_ses.setup(self, acik_saha)
@@ -1191,6 +1195,8 @@ func _vehicle_kind(v: Dictionary, i: int) -> Array:
 		return ["metrobus", Color.WHITE]          # v80 U4b
 	if src == Veh.DOLMUS_SRC:
 		return ["dolmus", Color.WHITE]
+	if v.has("renk3d"):
+		return ["car", v["renk3d"]]               # v346 düğün konvoyu (dugun_konvoy3d.gd) kendi rengiyle binek araç
 	var h: int = absi(hash(i * 31 + 7))
 	if h % 4 == 0:
 		return ["taxi", Color(0.98, 0.78, 0.1)]       # İstanbul trafiğinde her dört araçtan biri taksi
