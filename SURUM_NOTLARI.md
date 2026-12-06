@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v337 — 06.12.2026 (test bekliyor)
+- **Asansörün artık sesi var (D-KAT2 d kalan).** Kapılar kapanınca kabinin motor uğultusu ve rayda iki tık; kata gelince kapılar açılırken iki tonlu "ding". Merdivende ses yok. Sesler koddan üretildi (`tools/asansor_sesi.py` → `sfx/asansor_ding.wav`, `sfx/asansor_ugultu.wav`).
+- **Kapı açılınca bekleyen biri.** İş hanında asansörle üst kata çıktığında (mesai saatinde ya da konut katında) çoğu zaman kapının önünde asansör bekleyen biri duruyor; kat türüne göre lafı var: diş kliniğinde yanağı şiş amca, dershanede düğmeye beş kez basan öğrenciler, mali müşavirde beyanname telaşı, konut katında poşetli teyze.
+- Aynı kattan yine asansörle inersen bekleyen seninle biniyor ("ikiniz de kat göstergesine bakıyorsunuz").
+- **Test:** Sirkeci/Kadıköy'de bir iş hanına gir, asansörle 2-3. kata çık; sesi ve kapı önünü kontrol et.
+- **Riskler:** ilk açılışta Godot yeni wav'ları içe aktarır. Bekleyen kişi kapı önünde durur, çarpışması yok (içinden geçilebilir). **Kapatma:** `world3d/asansor_gecis.gd` → `SES_ON = false`; `world3d/ic_sablon/ishani_ici3d.gd` → `BEKLEYEN_ON = false`.
+
 ## v336 — 06.12.2026 (test bekliyor)
 - **PS maçında rövanş (D17 kalan).** Penaltı serisi bitince **R** tuşu: "Rövanş iste". Ücret (80 ₺) yeniden kasaya gider, aynı rakiple yeni seri başlar. En çok iki rövanş; seni yenen rakip havaya girer, kalecisi daha dikkatli oynar.
 - **Cuma ve Cumartesi akşamı PS turnuvası.** 19.00-23.30 arası internet kafenin kasasında yeni satır: "PS TURNUVASI — katılım 150 ₺". Çeyrek final, yarı final, final: her turda rakip kaleci köşeleri daha iyi okuyor, rakip atıcı huyunu daha az belli ediyor.

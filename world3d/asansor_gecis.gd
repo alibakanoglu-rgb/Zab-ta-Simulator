@@ -5,8 +5,11 @@ extends CanvasLayer
 #  * Merdiven: kısa karartma (0.25 sn kapan, aç); karartmanın ortasında "3. kat" yazısı.
 #  * Kullanım: AG.oynat(t, eski_kat, yeni_kat, merdiven, Callable(t, "ic_kat_degis").bind(k)).
 # KAPATMA: ENABLED = false → kat anında değişir (v242'deki gibi).
+# v337: gerçek ses: kabin hareket ederken motor uğultusu (sfx/asansor_ugultu.wav), kapılar açılırken iki tonlu "ding"
+#  (sfx/asansor_ding.wav; tools/asansor_sesi.py üretir). Merdivende ses yok. KAPATMA: SES_ON = false.
 
 const ENABLED: bool = true
+const SES_ON: bool = true
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const KAPAN: float = 0.4
 const SAY: float = 0.22                     # kat başına gösterge süresi (en çok 1.6 sn)
@@ -24,6 +27,21 @@ var _cb: Callable
 var _t: float = 0.0
 var _faz: int = 0                           # 0 kapanıyor, 1 sayıyor, 2 açılıyor
 var _say_sure: float = 0.0
+var _ses: AudioStreamPlayer = null
+
+
+func _cal(ad: String, db: float) -> void:
+	if not SES_ON or _merdiven:
+		return
+	var a = load("res://sfx/%s.wav" % ad)
+	if a == null:
+		return
+	if _ses == null:
+		_ses = AudioStreamPlayer.new()
+		add_child(_ses)
+	_ses.stream = a
+	_ses.volume_db = db + float(Sfx.fx_db)
+	_ses.play()
 
 
 static func oynat(parent: Node, eski: int, yeni: int, merdiven: bool, cb: Callable) -> void:
@@ -105,6 +123,7 @@ func _process(delta: float) -> void:
 			if f >= 1.0:
 				_faz = 1
 				_t = 0.0
+				_cal("asansor_ugultu", -10.0)
 				if _cb.is_valid():
 					_cb.call()                        # kapılar kapalıyken kat kurulur
 		1:
@@ -119,12 +138,16 @@ func _process(delta: float) -> void:
 				_yazi(_yeni)
 				_faz = 2
 				_t = 0.0
+				_cal("asansor_ding", -6.0)
 		2:
 			var f2: float = clampf(_t / kap, 0.0, 1.0)
 			var e2: float = 1.0 - f2 * f2 * (3.0 - 2.0 * f2)
 			_ayarla(e2, boy)
 			_led.modulate.a = e2
 			if f2 >= 1.0:
+				if _ses != null and _ses.playing:
+					_ses.reparent(get_tree().root)          # ding yarıda kesilmesin
+					_ses.finished.connect(_ses.queue_free)
 				queue_free()
 
 

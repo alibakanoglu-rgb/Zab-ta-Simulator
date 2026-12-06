@@ -139,6 +139,22 @@ var _kon_t: float = 3.0
 var _mum: Array = []                     # [OmniLight3D, taban enerji]
 var _mum_dugum: Array = []               # mum/fener ağları (elektrik gelince silinir)
 var _glow_koyu: StandardMaterial3D = null
+# v337 D-KAT2 (d) kalan: asansörle üst kata gelince kapının önünde asansör bekleyen biri. KAPATMA: BEKLEYEN_ON = false.
+const BEKLEYEN_ON: bool = true
+const BEKLEYEN_TIP: Array = ["yaya_teyze_1", "yaya_esnaf_1", "yaya_genc_2", "yaya_amca_1", "yaya_asosyal_1"]
+const BEKLEYEN_LAF: Dictionary = {
+	"dis": ["Kapının önünde yanağı şiş bir amca bekliyor: \"İniyor mu? Uyuşukluk geçmeden eve varayım.\"",
+		"Asansörün önünde bir anne, elinde balonla çocuk: \"Diş perisi gelecek mi anne?\" \"Önce asansör gelsin.\""],
+	"avukat": ["Kapıda takım elbiseli biri dosyalarını göğsüne bastırmış bekliyor: \"Duruşmaya yetişmem lazım, siz binmeyin isterseniz.\""],
+	"dershane": ["Asansörün önü öğrenci dolu; biri düğmeye beş kez bastı. \"Hoca merdivenden insin dedi ama...\""],
+	"muhasebe": ["Elinde bir koli fatura, kolunda bir koli daha: \"Beyanname son gün abi, asansör de bugün mü yavaşladı?\""],
+	"atolye": ["Kapıda kucağında top top kumaş taşıyan bir çırak: \"Abi tutar mısın kapıyı, kumaş kayıyor!\""],
+	"konut": ["Kapının önünde market poşetleriyle bir teyze: \"Oh, geldi! Bu asansör bazen beni unutuyor evladım.\"",
+		"Kapının önünde köpeğini kucaklamış bir genç: \"Merdivenden inmiyor, asansörü seviyor. Prens.\""]}
+const GENEL_LAF: Array = ["Kapının önünde biri bekliyor; sen çıkarken hızla bindi ve \"kapat\" düğmesine bastı. Kapı yine de 8 saniye bekledi.",
+	"Kapının önünde iki kişi bekliyor: biri yukarı, biri aşağı düğmesine basmış. Asansör kararsız."]
+static var _asansorle: bool = false
+var _bekleyen: String = ""
 
 
 func _n(p: Vector2, r: float, ad: String, alt: String, id: String) -> void:
@@ -575,6 +591,12 @@ func _konut(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 
 # ---------- insanlar (hol) ----------
 func insanlar(t) -> void:
+	_bekleyen = ""
+	if BEKLEYEN_ON and _asansorle and _k > 0 and not _karanlik and t._rng.randf() < 0.6 and (_tur == "konut" or _mesai()):
+		var l: Array = BEKLEYEN_LAF.get(_tur, GENEL_LAF)
+		_bekleyen = String(l[t._rng.randi() % l.size()])
+		t._isci(String(BEKLEYEN_TIP[t._rng.randi() % BEKLEYEN_TIP.size()]), 1.2, 0.85, 0.0, "dur")
+	_asansorle = false
 	if _tur != "hol":
 		return
 	t._isci("yaya_amca_2", 3.4, 7.6, 0.0, "dur")                              # kapıcı Hasan Efendi
@@ -778,10 +800,20 @@ func _git(t, k: int, merdiven: bool) -> void:
 		Game.advance_minutes(1)
 		if t._rng.randf() < 0.45:
 			Game.toast.emit(String(ASANSOR_LAF[t._rng.randi() % ASANSOR_LAF.size()]))
+	if _bekleyen != "" and not merdiven:
+		Game.toast.emit("Kapıda bekleyen de seninle bindi. Kabin sessiz; ikiniz de kat göstergesine bakıyorsunuz.")
+	_asansorle = not merdiven
 	AG.oynat(t, _k, k, merdiven, Callable(t, "ic_kat_degis").bind(k))   # v243: asansör kapısı / merdiven karartması
 
 
-func kat_giris(_t) -> String:
+func kat_giris(t) -> String:
+	var s: String = _kat_giris_ana(t)
+	if _bekleyen != "":
+		s += "\n" + _bekleyen
+	return s
+
+
+func _kat_giris_ana(_t) -> String:
 	var ad: String = String((_plan[_k] as Dictionary)["ad"])
 	if _k == 0:
 		return "Zemin kat. Kapıcı Hasan Efendi başını kaldırdı: \"İşin bitti mi zabıta bey?\""
