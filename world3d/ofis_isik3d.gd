@@ -128,7 +128,7 @@ func _process(delta: float) -> void:
 	var icerde: bool = w.mekan != null and bool(w.mekan.inside)
 	var liste: Array = []
 	var tliste: Array = []
-	if gece > 0.35 and h >= 15.0 and not icerde:
+	if gece > 0.35 and (h >= 15.0 or (TABELA_ON and h < 7.0)) and not icerde:
 		var pm: Vector2 = w.main.player.position / PX
 		for k in OFIS:
 			var e: Dictionary = OFIS[k]
@@ -142,9 +142,9 @@ func _process(delta: float) -> void:
 				continue
 			if TABELA_ON and not (e.get("t", []) as Array).is_empty():
 				var t_kap: float = 22.75 + 1.25 * fposmod(hh * 3.7, 1.0)
-				if hh > 0.9 or h < t_kap:
+				if hh > 0.9 or (h >= 15.0 and h < t_kap):
 					tliste.append(k)                # hh > 0.9: zaman saati bozuk, sabaha dek yanar
-			if (e["q"] as Array).is_empty():
+			if (e["q"] as Array).is_empty() or h < 15.0:
 				continue
 			var kap: float = float(KAPANIS.get(String(e["ad"]), 19.5))
 			kap += (hh - 0.5) * 1.0
