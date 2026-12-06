@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v351 — 06.12.2026 (test bekliyor)
+- **Megafonlu hurdacı kamyoneti trafikte (D6b kalan "eskicinin oğlunun hurdacı kamyoneti").** Pazar hariç 10.00-18.00 arası bir caddenin yakınındaysan günde en çok iki kez paslı mavi bir panel kamyonet ağır ağır geçiyor: tavanında bağlı eski buzdolabı, çamaşır makinesi, soba boruları, kalorifer peteği ve ters çevrilmiş sandalye; kabin üstünde gri megafon, yanlarında elle boyanmış "HURDACI — ESKİ EŞYA ALINIR".
+- Çok yavaş gidiyor, arkasında trafik birikiyor; arada arkadaki sürücü korna çalıp laf atıyor ("Abi buzdolabı düşecek, bağla şunu!").
+- Yakındayken megafon anonsu balonları: "Hurdacııı! Eski buzdolabı, çamaşır makinesi, kombi alıyoruuuz!"
+- **Kamyonetin yanında E:** sürücü Cengiz'le (eskici Hüsnü Amca'nın oğlu) sohbet, "Megafonu kıs" (anons seyrekleşir, Amir +1), belge ve tavandaki yükün bağını denetle (gevşekse birlikte bağlarsınız, Vicdan +1).
+- **Test:** Hafta içi öğlen bir caddenin kenarında (Vatan, Ordu, Halaskârgazi) birkaç dakika bekle; çıkmazsa saati ileri al.
+- **Riskler:** kamyonet trafik sistemine eklenip çıkarılıyor (araç listesi yeniden kuruluyor, düğün konvoyuyla aynı yöntem); yan yazı ve tavan yükü dik yokuşta gövdeden hafif ayrık görünebilir. Gerçek megafon sesi yok (ses kaydı gerekir). **Kapatma:** `world3d/hurdaci3d.gd` → `ENABLED = false`.
+
 ## v350 — 06.12.2026 (test bekliyor)
 - **Çatı gönderleri ve kule bayrakları (D-GRAFİK kalan "saat kuleleri ve kamu binası çatı gönderleri").** Belediye, hastane, karakol ve vergi dairesi binalarının çatısında, cephe tarafında 4,5 m'lik gönder ve 1,2 m'lik dalgalanan bayrak var; uzaktan şehir siluetinde kamu binaları seçiliyor.
 - Saat kulelerinin üst terasının köşesinde gönder + bayrak; vapur iskelesi binalarının saat kulesinin sivri çatısında da bayrak. Hepsi rüzgârın estiği yöne açılıyor (öbür bayraklarla aynı rüzgâr).

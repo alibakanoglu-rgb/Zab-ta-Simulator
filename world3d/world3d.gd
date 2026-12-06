@@ -301,6 +301,10 @@ func setup(m) -> void:
 	add_child(dugun_konvoy)
 	dugun_konvoy.setup(self)
 	ek_etkilesim.append(dugun_konvoy)
+	var hurdaci = preload("res://world3d/hurdaci3d.gd").new()   # v351 megafonlu hurdacı kamyoneti trafikte (hurdaci3d.gd ENABLED)
+	add_child(hurdaci)
+	hurdaci.setup(self)
+	ek_etkilesim.append(hurdaci)
 	var cop_kamyonu = preload("res://world3d/cop_kamyonu3d.gd").new()   # v347 gece görünür çöp kamyonu + görevliler (cop_kamyonu3d.gd ENABLED)
 	add_child(cop_kamyonu)
 	cop_kamyonu.setup(self)
@@ -1203,6 +1207,8 @@ func _vehicle_kind(v: Dictionary, i: int) -> Array:
 		return ["metrobus", Color.WHITE]          # v80 U4b
 	if src == Veh.DOLMUS_SRC:
 		return ["dolmus", Color.WHITE]
+	if v.has("tur3d") and VEH_KINDS.has(String(v["tur3d"])):
+		return [String(v["tur3d"]), v.get("renk3d", Color.WHITE)]   # v351 hurdacı kamyoneti (hurdaci3d.gd)
 	if v.has("renk3d"):
 		return ["car", v["renk3d"]]               # v346 düğün konvoyu (dugun_konvoy3d.gd) kendi rengiyle binek araç
 	var h: int = absi(hash(i * 31 + 7))
