@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v326 — 06.12.2026 (test bekliyor)
+- **Rüzgârda dalgalanan Türk bayrakları (D-GRAFİK kalan).** Okul, lise, karakol, belediye, vergi dairesi, muhtarlık, POSTAŞ ve hastanelerin kapısının yanında 7 m'lik gri gönder ve altın topun altında bayrak. Bayrak ağaçlarla aynı rüzgârla dalgalanıyor: estiği yöne açılıyor, rüzgâr düşünce ucu sarkıyor, yağmurda sertleşiyor. Hilal ve yıldız kanundaki oranlarla shader'da çiziliyor (doku dosyası yok).
+- **Balkon bayrakları:** bazı balkonların korkuluk köşesinde çapraz kısa gönderde küçük bayrak. Milli bayramlarda (23 Nisan, 19 Mayıs, 30 Ağustos, 29 Ekim; iki gün önce-bir gün sonra) balkonların ~%40'ında, diğer günler ~%5'inde. Rüzgâr duvara doğru esse de bayrak duvarın içine girmiyor.
+- **Okul bayrak töreni:** Pazartesi 08.20-08.40 okul gönderinde bayrak yavaşça yükseliyor, Cuma 15.20-15.40 iniyor; hafta sonu gönder boş. Tören sırasında okulun yakınındaysan kapının üstünde "İSTİKLAL MARŞI" yazısı ve küçük bir not.
+- **Test:** herhangi bir okul/karakol/muhtarlık önüne git (ör. Süleymaniye İlkokulu, Sultanahmet Karakolu); Pazartesi 08.15'te okulun önünde bekle.
+- **Riskler:** gönder kapıdan 3,2 m yana ve cepheye 1,4 m yakına konuyor; dar sokakta duvara gömülebilir ya da kaldırımın ortasında kalabilir (çarpışması yok). Shader yeni: Godot'ta açılışta hata verirse bayraklar pembe görünür. **Kapatma:** `world3d/bayrak3d.gd` → `ENABLED = false` (yalnız balkonlar `BALKON_ON`, yalnız tören `TOREN_ON`).
+
 ## v325 — 06.12.2026 (test bekliyor)
 - **Postacı posta kutusunu boşaltıyor (v315 devamı).** Hafta içi 16.30-17.00 arası yakınındaki sarı POSTAŞ kutusunun önünde lacivert gömlekli postacı duruyor: kutunun kapağı yana açık, yerde lacivert posta çuvalı, eğilip zarfları boşaltıyor. Balonunda "Toplama!", "Biri yine çekirdek atmış!", "Pul yok bunda, pul!".
 - **E (postacının yanında):** annene kartpostalı elden ver ya da sohbet et (kutudan çıkan takma diş, kabuğunda adresi yazılı kaplumbağa...).
