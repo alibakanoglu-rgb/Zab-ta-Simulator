@@ -18,7 +18,10 @@ extends Node3D
 #  ek_engel). E: tutanak (Amir +1; veli şikâyetini dinlediysen Vicdan +1, veliler alkışlar) ya da korna çalıp sahibini çağır;
 #  iki yolda da cip gider, o okulun önüne o gün bir daha gelmez. (2) Sabah girişte ilk/ortaokulda 4-7 veli çocuğunu
 #  elinden tutup kaldırım boyunca kapıya getirir; çocuk kapıdan girer, veli el sallayıp geri döner.
-# KAPATMA: ENABLED = false. Yalnız veliler: VELI_ON = false. Yalnız cip: CIP_ON = false. Yalnız sabah velileri: GIRIS_VELI = false.
+# v287 D2c devamı (CIP_KOS): tutanak ya da kornadan sonra cip anında kaybolmuyor: takım elbiseli baba okul kapısından
+#  koşarak (elinde beslenme çantası) cipe gelir, biner; dörtlüler söner, cip yavaşça kalkıp yol boyunca uzaklaşır
+#  (~10 s). Bu sırada şerit kapalı kalır, sonra açılır.
+# KAPATMA: ENABLED = false. Yalnız veliler: VELI_ON = false. Yalnız cip: CIP_ON = false. Yalnız koşan sahip: CIP_KOS = false. Yalnız sabah velileri: GIRIS_VELI = false.
 
 const ENABLED: bool = true
 const PX: float = 8.0
@@ -32,6 +35,7 @@ const YAKIN_M: float = 90.0
 const ZIL: float = 15.5
 const COCUK_EN_COK: int = 7
 const VELI_ON: bool = true
+const CIP_KOS: bool = true                    # v287
 const CIP_ON: bool = true
 const GIRIS_VELI: bool = true
 const CIP_GIDER: Dictionary = {"giris": 8.33, "cikis": 15.92}
@@ -86,6 +90,7 @@ var _dortlu: MeshInstance3D = null
 var _cip_p: Vector2 = Vector2.ZERO
 var _cip_yer: Vector2 = Vector2(-1.0, 0.0)       # x < 0: bu sahnede cip yeri yok
 var _giris_plan: Array = []                       # {t, yan, uz, m, cm, sd}
+var _cip_cik: Dictionary = {}                     # v287 {d, n, p, hedef, asama: "kos"|"bin"|"git", t, yol}
 
 
 func setup(wd) -> void:
@@ -166,6 +171,8 @@ func _process(delta: float) -> void:
 	if w == null or w.main == null or Game.paused:
 		return
 	_an += delta
+	if not _cip_cik.is_empty():
+		_cip_cik_adim(delta)
 	for e in _kisiler:
 		KR.poz(e["d"], String(e["kip"]), _an, float(e["sd"]))
 		if e.has("v"):
@@ -429,6 +436,8 @@ func _giris_teslim(e: Dictionary) -> void:
 
 # ---------- v269 siyah cip ----------
 func _cip_tik(h: float) -> void:
+	if not _cip_cik.is_empty():
+		return                                    # v287 sahibi geliyor / cip gidiyor
 	var bayrak: String = "okul_cip_%d_%d" % [int(_okul.get("id", 0)), Game.day]
 	var olmali: bool = _cip_yer.x >= 0.0 and not Game.flags.has(bayrak) and h >= float(CIP_GELIR.get(_faz, 99.0)) \
 		and h < float(CIP_GIDER.get(_faz, 0.0))
@@ -497,6 +506,11 @@ func _cip_kur() -> void:
 
 
 func _cip_kaldir() -> void:
+	if not _cip_cik.is_empty():
+		var sn: Node3D = _cip_cik.get("n")
+		if sn != null and is_instance_valid(sn):
+			sn.queue_free()
+		_cip_cik = {}
 	if _cip != null and is_instance_valid(_cip):
 		_cip.queue_free()
 	_cip = null
@@ -518,7 +532,7 @@ func _engel(k: String, noktalar: Array) -> void:
 
 
 func _cip_yakin() -> bool:
-	if _cip == null or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
+	if _cip == null or not _cip_cik.is_empty() or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
 		return false
 	return _cip_p.distance_to(w.main.player.position / PX) < 3.6
 
@@ -532,7 +546,7 @@ func _cip_tutanak() -> void:
 	if veli_dedi:
 		Game.vicdan += 1
 	Game.stats_changed.emit()
-	_cip_kaldir()
+	_cip_git()
 	var t: String = "Sileceğe tutanağı sıkıştırdığın an sahibi koşarak geldi: "Ben veliyim! İki dakika dedim!" Saat yirmi dakikayı gösteriyordu. Cip homurdanarak çekildi, servisler nefes aldı, arkadaki kuyruk çözüldü. (Amir +1)"
 	if veli_dedi:
 		t += " Kapıdaki veliler alkışladı; volkan maketçisi anne başparmağını kaldırdı. (Vicdan +1)"
@@ -543,8 +557,74 @@ func _cip_korna() -> void:
 	Game.advance_minutes(2)
 	Game.flags["okul_cip_%d_%d" % [int(_okul.get("id", 0)), Game.day]] = true
 	Sfx.play("korna", -4.0, 0.85)
-	_cip_kaldir()
+	_cip_git()
 	Game.toast.emit("Kamyonetin kornasına uzun uzun bastın. Okulun kapısından takım elbiseli bir baba fırladı, elinde çocuğunun beslenme çantası: "Tamam tamam, gidiyorum!" Cip gitti; tutanak yok, ders verildi.")
+
+
+# v287: sahibi okul kapısından koşarak gelir, biner, cip kalkar. CIP_KOS kapalıysa ya da model yoksa eskisi gibi kaybolur.
+func _cip_git() -> void:
+	if not CIP_KOS or _cip == null or not is_instance_valid(_cip):
+		_cip_kaldir()
+		return
+	var d: Dictionary = _model("beyaz_yaka")
+	if d.is_empty():
+		_cip_kaldir()
+		return
+	var n: Node3D = d["n"]
+	var p0: Vector2 = _a + _f * 0.3
+	var hedef: Vector2 = _cip_p + _f * 1.35
+	n.position = Vector3(p0.x, TR.at(p0.x, p0.y), p0.y)
+	_cip_cik = {"d": d, "n": n, "p": p0, "hedef": hedef, "asama": "kos", "t": 0.0, "yol": 0.0}
+
+
+func _cip_cik_adim(delta: float) -> void:
+	if _cip == null or not is_instance_valid(_cip):
+		_cip_kaldir()
+		return
+	var asama: String = String(_cip_cik["asama"])
+	_cip_cik["t"] = float(_cip_cik["t"]) + delta
+	var n: Node3D = _cip_cik["n"]
+	var d: Dictionary = _cip_cik["d"]
+	match asama:
+		"kos":
+			var p: Vector2 = _cip_cik["p"]
+			var hedef: Vector2 = _cip_cik["hedef"]
+			var fark: Vector2 = hedef - p
+			var adim: float = 3.4 * delta
+			if fark.length() <= adim or float(_cip_cik["t"]) > 12.0:
+				p = hedef
+				_cip_cik["asama"] = "bin"
+				_cip_cik["t"] = 0.0
+			else:
+				p += fark.normalized() * adim
+				_yon(n, fark)
+			_cip_cik["p"] = p
+			if is_instance_valid(n):
+				n.position = Vector3(p.x, TR.at(p.x, p.y), p.y)
+				KR.poz(d, "kos", _an, 0.4)
+		"bin":
+			if is_instance_valid(n):
+				_yon(n, -_f)
+				KR.poz(d, "dur", _an, 0.4)
+			if float(_cip_cik["t"]) > 0.9:
+				if is_instance_valid(n):
+					n.queue_free()
+				if _dortlu != null and is_instance_valid(_dortlu):
+					_dortlu.queue_free()
+				_dortlu = null
+				_cip_cik["asama"] = "git"
+				_cip_cik["t"] = 0.0
+		"git":
+			var t: float = float(_cip_cik["t"])
+			if t < 1.2:
+				return                            # motor çalışıyor
+			var tt: float = t - 1.2
+			var yol: float = 0.9 * tt * tt        # yavaş kalkış, hızlanma
+			_cip_cik["yol"] = yol
+			var cp: Vector2 = _cip_p + _r * yol
+			_cip.position = Vector3(cp.x, TR.at(cp.x, cp.y), cp.y)
+			if yol > 45.0 or tt > 9.0:
+				_cip_kaldir()
 
 
 func _servis_koy(mp: Vector2, j: int, rr: RandomNumberGenerator) -> void:

@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v287 — 06.12.2026 (test bekliyor)
+- **Siyah cipin sahibi koşarak geliyor (D2c okul önü devamı).** Okul kapısına çift sıra yanaşan siyah cipe tutanak yazınca ya da kornaya basınca cip artık bir anda kaybolmuyor: takım elbiseli baba okul kapısından koşarak çıkıyor, cipin yanına gelip biniyor.
+- Dörtlüler sönüyor, motor bir saniye çalışıyor, cip yavaşça kalkıp hızlanarak yol boyunca uzaklaşıyor (~10 saniye). Bu sırada arkadaki şerit kapalı kalıyor, cip gidince açılıyor.
+- **Test:** hafta içi 07.50-08.20 ya da 15.25-15.55 arası bir okulun önünde siyah cipin yanında E → tutanak ya da korna; kapıya bak.
+- **Riskler:** düşük. Koşan baba yol üzerindeki servis minibüslerinin içinden geçebilir (çarpışma yok); cip giderken önündeki araçların içinden geçebilir.
+- **Kapatma:** `world3d/okul_cikisi3d.gd` → `CIP_KOS = false` (eski anında kaybolma).
+
 ## v286 — 06.12.2026 (test bekliyor)
 - **Metro girişinde yürüyen merdivenler gerçekten akıyor (K7a3 metro girişi ince ayar — grafik turu).** Cam saçaklı "M" girişlerindeki iki yürüyen merdivenin oluklu çelik basamakları artık kayıyor: girişe bakarken sağdaki aşağı iniyor, soldaki yukarı çıkıyor (sağdan gidilir).
 - Basamakların arasında koyu boşluk, her basamağın ön kenarında ve iki yanda sarı güvenlik şeridi var; içeri doğru eskisi gibi kararıyor, metalik parlıyor.
