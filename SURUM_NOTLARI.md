@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v263 — 06.12.2026 (test bekliyor)
+- **Sepet gerçek bakkala iniyor (D8c devamı).** Balkondan sepet sarkıtan teyzenin çırağı artık rastgele yönden değil, 70 m içindeki en yakın gerçek bakkal/marketin (haritadaki market mekânları: Hamdi Bakkal, Vefa Manavı, BAM Beyazıt...) tarafından geliyor ve o tarafa dönüyor; dükkân yakınsa kısa, uzaksa uzun yürüyor. Teyze bazen dükkânın adıyla sesleniyor: "Hamdi Bakkal! Sepet iniyor, ekmek!"
+- **Sabah simitçisi:** 11.00'e kadar sepetlerin üçte biri simitçiye iniyor: "Simitçiii! Üç simit, bir de poğaça!" — tablalı simitçi geliyor, sepete susamlı simitleri koyuyor; teyze "Simitçi, yarın da gel!" diye sepeti çekiyor.
+- "Ben götürürüm" seçeneğinin metni de gidilen dükkânın adını ya da simitçiyi anlatıyor.
+- **Test:** sabah 08.00-11.00 ve öğleden sonra 16.00-19.00 arası, market mekânı olan bir sokakta (ör. Vefa, Beyazıt) birkaç dakika dolaş; sepet inince çırağın hangi yönden geldiğine bak.
+- **Riskler:** düşük. Dükkân binanın arkasındaki sokaktaysa çırak yine aynı cephe boyunca o yönden gelir (kestirme yürüme yok).
+- **Kapatma:** yalnız bu ek: `world3d/sepet3d.gd` → `GERCEK_BAKKAL = false`; tüm sepet: `ENABLED = false`.
+
 ## v262 — 06.12.2026 (test bekliyor)
 - **Okul çıkışında veli kalabalığı (D2c).** İlkokul ve ortaokul çıkışında 15.20'den zile kadar kapının iki yanında 6-10 veli bekliyor: bebek arabalı anne-baba, iş çıkışı beyaz yakalı, teyzeler, amcalar; kimi sohbet ediyor, kimi kapıya bakıyor. Lisede veli yok.
 - **Zilden sonra** (15.30) her veli kendi saatinde çocuğunu yanına alıp kaldırım boyunca yürüyerek uzaklaşıyor; 15.45 civarında kapı önü boşalıyor.

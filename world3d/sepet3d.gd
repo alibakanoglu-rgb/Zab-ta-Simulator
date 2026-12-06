@@ -7,7 +7,10 @@ extends Node3D
 #    teyze sepeti çeker, "Allah razı olsun!" der, içeri girer. Balkon kalır, teyze ve sepet kaybolur.
 #  * Sepet yerdeyken E: listeyi oku, teyzeye seslen, "Ben götürürüm" (bakkala sen gidersin: 10 dk, Vicdan +2, çırak gelmez,
 #    sepet dolu çıkar).
-# KAPATMA: ENABLED = false.
+# v263 D8c devamı (GERCEK_BAKKAL): çırak en yakın gerçek bakkal/market mekânının (Game.venues c=market, 70 m) yönünden
+#  gelir ve o yöne döner; teyze dükkânın adıyla seslenir. Sabah 11.00'e kadar sepetlerin bir kısmı simitçiye iner:
+#  "Simitçiii! Üç simit!" — tablalı simitçi gelir, sepete simit koyar. Ben götürürüm metni de dükkân adını kullanır.
+# KAPATMA: ENABLED = false. Yalnız v263 eki: GERCEK_BAKKAL = false.
 
 const ENABLED: bool = true
 const PX: float = 8.0
@@ -32,6 +35,8 @@ const LISTE: Array = ["Sepetteki kâğıtta, el yazısıyla: \"1 ekmek (kepekli 
 const TEYZE_SOZ: Array = ["\"Zabıta oğlum sen misin? Merdiven çıkmak zor yavrum, dizlerim. Sepet olmasa aç kalırdım.\"",
 	"\"Kırk yıldır bu sepetle alışveriş yaparım. İnternetten mi? İnternet bana ekmek getirmez, Cemal getirir.\"",
 	"\"Bir keresinde sepete kedi girdi, yukarı kadar çektim. Şimdi bizim kedi oldu, adı Sepet.\""]
+const GERCEK_BAKKAL: bool = true
+const SIMIT_SESLEN: Array = ["Simitçiii! Üç simit, bir de poğaça!", "Simitçi! Susamlı olsun, iki tane!", "Simitçi abiii! Sepete bak!"]
 const CIRAK_GEL: float = 25.0                # sepet indikten sonra çırağın yola çıkma süresi (sn)
 
 var w = null
@@ -268,7 +273,49 @@ func _kur(yer: Dictionary) -> void:
 		"hal": "seslen", "t": 3.0, "y": ust.y - 0.6, "c": c, "n": n, "al": al, "cikis": cikis,
 		"liste": _rng.randi() % LISTE.size(), "ben": false, "cp": Vector2.ZERO, "cyon": 1.0}
 	_sepet_ciz()
-	_balon(String(SESLEN[_rng.randi() % SESLEN.size()]), Vector3(ust.x, ust.y + 1.3, ust.z))
+	var ses: String = String(SESLEN[_rng.randi() % SESLEN.size()])
+	if GERCEK_BAKKAL:
+		ses = _bakkal_ayarla(c, cikis, al, ses)
+		if bool(_e.get("simit", false)):
+			var smt: MeshInstance3D = MeshInstance3D.new()
+			smt.mesh = _simit_mesh()
+			smt.material_override = _mat
+			smt.visible = false
+			sepet.add_child(smt)
+			_e["dolu"] = smt                                  # dolu yerine simitler görünür
+	_balon(ses, Vector3(ust.x, ust.y + 1.3, ust.z))
+
+
+# v263: en yakın gerçek bakkal yönü ve uzaklığı; sabahları simitçi. Dönüş: teyzenin seslenişi.
+func _bakkal_ayarla(c: Vector2, cikis: Vector2, al: Vector2, ses: String) -> String:
+	if Game.hour() < 11.0 and _rng.randf() < 0.35:
+		_e["simit"] = true
+		return String(SIMIT_SESLEN[_rng.randi() % SIMIT_SESLEN.size()])
+	var mk: Dictionary = Game.nearest_venue(c * PX, 70.0 * PX, func(x: Dictionary) -> bool: return String(x.get("c", "")) == "market")
+	if mk.is_empty():
+		return ses
+	var vp: Vector2 = Game.venue_pos(mk) / PX
+	var izd: float = (vp - cikis).dot(al)
+	_e["byon"] = 1.0 if izd >= 0.0 else -1.0
+	_e["bmes"] = clampf(absf(izd), 6.0, 28.0)
+	_e["bakkal"] = String(mk.get("n", ""))
+	if _rng.randf() < 0.5:
+		return "%s! Sepet iniyor, ekmek!" % String(mk.get("n", "Bakkal"))
+	return ses
+
+
+func _simit_mesh() -> ArrayMesh:
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var kab: Color = Color(0.62, 0.36, 0.16)
+	for k in 3:
+		var cx: float = -0.1 + 0.1 * float(k)
+		var cy: float = 0.31 + 0.03 * float(k)
+		for i in 8:
+			var a: float = float(i) / 8.0 * TAU
+			VM.box(st, Vector3(cx + cos(a) * 0.065, cy, sin(a) * 0.065), Vector3(0.035, 0.03, 0.035), kab)
+	st.generate_normals()
+	return st.commit()
 
 
 func _sepet_ciz() -> void:
@@ -357,7 +404,7 @@ func _adim(delta: float) -> void:
 
 func _cirak_kur() -> void:
 	var kok: Node3D = _e["kok"]
-	var d: Dictionary = _model("bakkal", kok)
+	var d: Dictionary = _model("simitci" if bool(_e.get("simit", false)) else "bakkal", kok)
 	_e["hal"] = "cirak"
 	if d.is_empty():
 		(_e["dolu"] as Node3D).visible = true
@@ -367,9 +414,14 @@ func _cirak_kur() -> void:
 	var al: Vector2 = _e["al"]
 	var cikis: Vector2 = _e["cikis"]
 	var yon: float = 1.0 if _rng.randf() < 0.5 else -1.0
+	var mes: float = 11.0
+	if _e.has("byon"):
+		yon = float(_e["byon"])                          # v263: gerçek bakkalın tarafından gelir
+		mes = float(_e["bmes"])
 	_e["cirak"] = d
 	_e["cyon"] = yon
-	_e["cp"] = cikis + al * yon * 11.0
+	_e["cmes"] = mes
+	_e["cp"] = cikis + al * yon * mes
 	_e["chal"] = "gel"
 	_e["t"] = 0.0
 
@@ -385,7 +437,7 @@ func _cirak_adim(delta: float) -> void:
 	var ch: String = String(_e["chal"])
 	var hedef: Vector2 = cikis - al * float(_e["cyon"]) * 0.6
 	if ch == "don":
-		hedef = cikis + al * float(_e["cyon"]) * 12.0
+		hedef = cikis + al * float(_e["cyon"]) * (float(_e.get("cmes", 11.0)) + 1.0)
 	if ch == "koy":
 		KR.poz(d, "sat", _an, 1.1)
 		var u3: Vector3 = _e["ust"]
@@ -419,7 +471,7 @@ func _cirak_adim(delta: float) -> void:
 		_e["cek_bas"] = false
 		var ust: Vector3 = _e["ust"]
 		if (w.main.player.position / PX).distance_to(Vector2(_e["c"])) < 45.0:
-			_balon("Cemal'e selam söyle!", Vector3(ust.x, ust.y + 1.3, ust.z))
+			_balon("Simitçi, yarın da gel!" if bool(_e.get("simit", false)) else "Cemal'e selam söyle!", Vector3(ust.x, ust.y + 1.3, ust.z))
 
 
 func _balon(s: String, p: Vector3) -> void:
@@ -485,4 +537,10 @@ func _gotur() -> void:
 	Game.stats_changed.emit()
 	(_e["dolu"] as Node3D).visible = true
 	_e["t"] = 0.5
+	if bool(_e.get("simit", false)):
+		Game.toast.emit("Köşedeki simitçiye koştun, üç susamlı simitle bir poğaça aldın. Simitçi \"Üçüncü kat Ayşe teyze mi? O hep kenarı yanık sever\" dedi, en yanığını seçti. Sepete koydun. (Vicdan +2)")
+		return
+	if _e.has("bakkal"):
+		Game.toast.emit("Listeyi alıp \"%s\" dükkânına gittin. Kasadaki çırak \"Ayşe teyzenin sepeti mi? Peyniri Ezine olacak\" deyip paketledi, para üstünü saydı. Sepete koydun; teyze yukarıdan \"Zabıta da olsa iyi çocuk\" dedi. (Vicdan +2)" % String(_e["bakkal"]))
+		return
 	Game.toast.emit("Listeyi alıp köşedeki bakkala gittin. Cemal \"Ayşe teyzenin sepeti mi? Peyniri Ezine olacak\" deyip paketledi, para üstünü saydı. Sepete koydun; teyze yukarıdan \"Zabıta da olsa iyi çocuk\" dedi. (Vicdan +2)")
