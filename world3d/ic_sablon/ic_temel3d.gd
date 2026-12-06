@@ -44,6 +44,7 @@ const TURLER: Dictionary = {
 	"dugun": preload("res://world3d/ic_sablon/dugun_ici3d.gd"),     # v206 D11 düğün salonu
 	"vergi": preload("res://world3d/ic_sablon/kamu_ici3d.gd"),     # v220 D13 gişe salonu (iki tür tek dosyada)
 	"ptt": preload("res://world3d/ic_sablon/kamu_ici3d.gd"),
+	"kapalicarsi": preload("res://world3d/ic_sablon/kapalicarsi_ici3d.gd"),   # v344 D11+ Kapalıçarşı Kuyumcular Caddesi
 }
 
 var _ic = null                               # aktif tür modülü (içerideyken)

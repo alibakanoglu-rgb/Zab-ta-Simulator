@@ -200,6 +200,14 @@
 			"kategori": ["kamu"],
 			"saat": [8.5, 17.5],
 			"kapali_gun": [6]
+		},
+		"kapalicarsi": {
+			"ad": "Kapalıçarşı içi (v344 D11+; Kuyumcular Caddesi, halıcılar, çaycı, hamal, rehberli tur)",
+			"anahtar": ["Kapalıçarşı"],
+			"haric": ["denetimi", "Döviz"],
+			"kategori": ["landmark"],
+			"saat": [8.5, 19.0],
+			"kapali_gun": [6]
 		}
 	}
 }

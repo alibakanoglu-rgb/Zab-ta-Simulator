@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v344 — 06.12.2026 (test bekliyor)
+- **Kapalıçarşı'nın içine girilebiliyor (D11+ kalan "kuyumcular sokağı").** Beyazıt'taki Kapalıçarşı kapısında E → 46 m uzunluğunda, tonozlu bir çarşı sokağı: kırmızı-krem taşlı kemerler, tepe pencerelerinden gün ışığı, koridorun ortasından sarkan renkli mozaik lambalar.
+- İlk sokak **Kuyumcular Caddesi**: iki yanda 12 kuyumcu (kadife tezgâhta sıra sıra altın, arka duvarda bilezik panosu, beyaz ışık), kapıda "Buyrun abla, bakmak bedava!" diyen çığırtkanlar. Sonra **Halıcılar Sokağı**: halıcı, ışıl ışıl mozaik lambacı, çinici, çantacı, peştemalci, antikacı; en sonda çarşı çeşmesi.
+- Koridorda gezen kalabalık vitrinlerin önünde duruyor; tepsiyle dükkân dükkân çay dağıtan **çaycı** (E: çay iste), arada yüküyle "Destuuur!" diye geçen **hamal**, hafta içi 10-16 arası İngilizce anlatan **rehber + turist grubu**.
+- **Kuyumcuda pazarlık:** gümüş yüzüğe teklif ver → usta karşı teklif yapar → "Vazgeç ve yürü" dersen bazen arkandan "Gel gel, siftah!" diye seslenir. Ayar damgası + etiket denetimi (etiketsiz bilezik → uyarı, 22 ayar diye 14 ayar → tutanak).
+- Halıcıda çay ve 14 halılık gösteri (25 dakika gider), çantacıda "bir harfi eksik logolu" taklit çanta denetimi (tutanak ya da uyarı), lamba/peştemal/çini kâse alışverişi, çeşmeden su.
+- **Test:** Hafta içi 10.00-16.00 Beyazıt'ta Kapalıçarşı'nın kapısına git (M haritasında "Kapalıçarşı"), E ile gir; koridorda yürü, dükkân önlerinde E'ye bas. Pazar kapalı.
+- **Riskler:** büyük bir iç mekân (çok kutu + 7 ışık); dükkânların içine girilmiyor (tezgâh önünden etkileşim); kamera tavanı alçak tutuldu, yüksek açıda tonozun içine sürtebilir. **Kapatma:** `world3d/ic_sablon/kapalicarsi_ici3d.gd` → `ENABLED = false`.
+
 ## v343 — 06.12.2026 (test bekliyor)
 - **Pazar yerinin sesi (D10b kalan).** Hafta sonu kurulan pazarın tezgâh sıralarının ortasından artık pazar uğultusu geliyor: kalabalık mırıltısı, arada uzun uzun bağıran pazarcılar (kelimesiz, "Domateees!" havası) ve poşet hışırtısı. 70 m'de tamamen kayboluyor.
 - Saate göre değişiyor: sabah erken seyrek, 10-14 arası kalabalık, **17.00-18.30 "son saat"** en gürültülü (pazarcı malı bitirmek istiyor), 19.00'a doğru sönüyor.
