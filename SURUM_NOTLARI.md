@@ -2,12 +2,21 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v363 — 06.12.2026 (test bekliyor)
+- **Üniformanın hâli artık esnafı ve amiri etkiliyor (D8b/D9c/D11+ kalan).** Denetim, uyarı, ceza ya da tutanak yaptığında muhatabın üstüne başına bakıyor:
+- **Lekeliysen** (güvercin pisliği / halı tozu): "Önce omzunu sil abi, sonra bana ceza yaz!" → Esnaf −1. Lekeyle ikinci bir iş yaparsan fotoğrafın mahalle grubuna düşüyor, Amir Rıza telsizden söyleniyor → Amir −1.
+- **Temizsen** (çamaşırhanede ütületmiş, terzide paça yaptırmış ya da hamamdan çıkmış): esnaf saygıyla geri çekiliyor → Esnaf +1. Üçü birden ise "takım elbise gibi" övgüsü telsizden → Amir +1.
+- **Kınalı elle** ceza yazarsan esnaf gülüp düğünü soruyor (ölçü değişmez).
+- **Gün sonu 17.00:** hâlâ lekeliysen Amir "akşam toplantısına o omuzla gelme" (Amir −1); üçü birden temizse "yarın başkan yardımcısıyla fotoğrafta seni öne koyuyorum" (Amir +1). Her tepki günde bir kez.
+- **Test:** meydanda güvercin sürüsünün içinden geçip omzuna leke al, sonra bir tezgâhı denetle/uyar; 2-3 sn sonra lafı gör. Ertesi gün çamaşırhane + terzi + hamam yapıp bir denetim yap.
+- **Kapatma:** `world3d/uniforma_tepki3d.gd` → `ENABLED = false`; yalnız 17.00 telsizi `GUN_SONU = false`.
+
 ## v362 — 06.12.2026 (test bekliyor)
 - **Esc ayarlarında ayrı "gölge kalitesi" satırı (G-GRAFİK f kalan).** Esc → **Y** tuşu: Otomatik (grafik kalitesiyle aynı) → Düşük → Orta → Yüksek → Ultra. Artık grafiği Orta'da tutup yalnız gölgeleri Yüksek'e alabilir ya da zayıf makinede tersini yapabilirsin.
 - **Yeni Ultra gölge:** 8192'lik gölge haritası, en yumuşak filtre, güneşin yarı gölgesi daha belirgin (bank, direk, ağaç gölgesi uca doğru yumuşar), gölge 1,35 kat daha uzağa çiziliyor, en yakın kademe ~8 m (karakter gölgeleri çok keskin).
 - Seçim kaydedilir (`user://ayarlar.cfg`, "golge_k"). "7" ile gölgeyi tamamen kapatma eskisi gibi çalışıyor.
 - **Test:** Esc → Y'ye birkaç kez bas, satırdaki yazıyı izle; öğlen bir ağacın/direğin gölgesine Düşük ve Ultra'da bak. Ultra'da FPS'i F3 ile kontrol et.
-- **Riskler:** Ultra eski ekran kartlarında FPS düşürebilir (8192 atlas ≈ 256 MB değil, 64 MB derinlik dokusu). **Kapatma:** `world3d/golge_kalite3d.gd` → `SECIM_ON = false` (hep grafik kalitesine göre, v338 davranışı).
+- **Riskler:** Ultra eski ekran kartlarında FPS düşürebilir (8192 atlas, 16 bit ≈ 128 MB ekran kartı belleği). **Kapatma:** `world3d/golge_kalite3d.gd` → `SECIM_ON = false` (hep grafik kalitesine göre, v338 davranışı).
 
 ## v361 — 06.12.2026 (test bekliyor)
 - **Her sepetli teyzenin artık kendi veresiye sayfası var (D8c kalan).** Bakkal defteri balkon balkon tutuluyor: "Nermin Tz. (3. kat, sepetli)", "Hayriye Tz. (5. kat)"... Bir teyzenin borcunu kapatınca yalnız onun sayfası kapanıyor, "Borcumu kim kapattı?!" diye de yalnız o teyze sesleniyor.

@@ -443,6 +443,9 @@ func setup(m) -> void:
 	add_child(leke)
 	leke.setup(self)
 	uniforma_leke = leke
+	var uni_tepki = preload("res://world3d/uniforma_tepki3d.gd").new()   # v363 üniforma hâlinin amir/esnaf tepkisi (uniforma_tepki3d.gd ENABLED)
+	add_child(uni_tepki)
+	uni_tepki.setup(self)
 	var guv = preload("res://world3d/meydan_guvercin3d.gd").new()   # v299 meydanlarda güvercin sürüsü + yemci teyze (meydan_guvercin3d.gd ENABLED)
 	add_child(guv)
 	guv.setup(self)
