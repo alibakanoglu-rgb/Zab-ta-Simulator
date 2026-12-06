@@ -9,7 +9,10 @@ extends Node3D
 #  * E (1,6 m): ilanı sök (günde bir, Amir +1), ağzını temizle (günde bir, Vicdan +1), kartpostal at (pul 15 TL,
 #    iki gün sonra annenden telefon gelir), toplama saatine bak.
 #  * Yalnız oyuncunun 110 m çevresi kurulur; 60 m yürüyünce, gün ya da 17.00 eşiği değişince yeniden.
-# Bağlar: world3d.setup → ek_etkilesim. KAPATMA: ENABLED = false.
+#  * v325 (TOPLAMA_ON): hafta içi 16.30-17.00 arası oyuncunun 45 m çevresindeki en yakın kutunun önünde POSTAŞ postacısı
+#    kutuyu boşaltır: kapağı açık, yerde lacivert posta çuvalı, balonda "Toplama!" ve kutunun hâline göre laf.
+#    Yanında E: mektubunu elden ver / sohbet.
+# Bağlar: world3d.setup → ek_etkilesim. KAPATMA: ENABLED = false. Yalnız toplama: TOPLAMA_ON = false.
 
 const ENABLED: bool = true
 const VM = preload("res://world3d/vehicle_mesh.gd")
@@ -28,6 +31,15 @@ const WALK_Y: float = 0.15
 const U0: float = 1.0
 const U1: float = 1.55
 const PUL: int = 15
+const TOPLAMA_ON: bool = true
+const KR = preload("res://world3d/karakter3d.gd")
+const TOP_R: float = 45.0
+const TOP_SES: Array = ["Toplama!", "Bugün üç mektup, bir fatura itirazı...", "Biri yine çekirdek atmış!", "Pul yok bunda, pul!", "Hadi bakalım, son toplama!"]
+const TOP_SOHBET: Array = [
+	"Postacı çuvalı bağlarken: \"Eskiden bu kutu günde iki kez dolardı. Şimdi bayramdan bayrama. Bir de seçim zamanı, broşür atıyorlar.\"",
+	"Postacı: \"İçinden neler çıkıyor bilsen: anahtar, takma diş, bir keresinde canlı kaplumbağa. Sahibine teslim ettik, adresi kabuğunda yazıyordu.\"",
+	"Postacı kutunun kapağını kapatırken: \"Zabıta bey, şu ilan yapıştıranlara bir şey deyin. Kutuyu her gün kazıyorum, boyası kalmadı.\"",
+]
 const SIK: Dictionary = {"Eminönü": 0.6, "Sirkeci": 0.6, "Beyazıt": 0.5, "Karaköy-Galata": 0.5, "Aksaray-Laleli": 0.5, "Kadıköy Çarşı": 0.55,
 	"Beşiktaş": 0.5, "Üsküdar": 0.45, "Taksim": 0.5, "İstiklal-Tünel": 0.55, "Mecidiyeköy": 0.45, "Sultanahmet": 0.35, "Kumkapı-Yenikapı": 0.35}
 const DIGER_P: float = 0.25
@@ -63,6 +75,8 @@ var _hucre: Dictionary = {}
 var _kutular: Array = []                     # {"on": Vector2 m, "id": int, "durum": int}
 var _son_durum: String = ""
 var _aktif: Dictionary = {}
+var _top: Dictionary = {}                    # v325 toplayan postacı {"id", "kok", "d", "lbl", "p"}
+var _an: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -89,6 +103,12 @@ func _toplandi() -> bool:
 func _process(delta: float) -> void:
 	if w == null or w.main == null or w.city == null:
 		return
+	_an += delta
+	if not _top.is_empty():
+		KR.poz(_top["d"], "it" if fmod(_an, 6.0) < 3.5 else "dur", _an, 1.3)
+		var lb = _top.get("lbl")
+		if lb != null and is_instance_valid(lb):
+			(lb as Label3D).text = String(TOP_SES[int(_an / 4.0) % TOP_SES.size()])
 	_t -= delta
 	if _t > 0.0:
 		return
@@ -105,6 +125,90 @@ func _process(delta: float) -> void:
 	if pm.distance_to(_merkez) > YENILE_M or durum != _son_durum:
 		_son_durum = durum
 		_kur(pm)
+	_toplama(pm)
+
+
+func _toplama_saati() -> bool:
+	var h: float = Game.hour()
+	return TOPLAMA_ON and Game.weekday() < 5 and h >= 16.5 and h < 17.0
+
+
+func _top_kaldir() -> void:
+	if not _top.is_empty():
+		var k = _top.get("kok")
+		if k != null and is_instance_valid(k):
+			(k as Node3D).queue_free()
+	_top = {}
+
+
+# v325: toplama saatinde en yakın kutunun önüne postacı.
+func _toplama(pm: Vector2) -> void:
+	if not _toplama_saati():
+		_top_kaldir()
+		return
+	var en: float = TOP_R
+	var sec: Dictionary = {}
+	for e in _kutular:
+		var ed: Dictionary = e
+		var dd: float = (ed["on"] as Vector2).distance_to(pm)
+		if dd < en:
+			en = dd
+			sec = ed
+	if sec.is_empty():
+		return                                       # uzaklaşınca bırak; postacı işini bitirsin
+	if not _top.is_empty() and int(_top["id"]) == int(sec["id"]):
+		return
+	_top_kaldir()
+	var nd: Node3D = KR.yukle("postaci")
+	if nd == null:
+		return
+	var kok: Node3D = Node3D.new()                   # dünya çerçevesinde kap: postacı + çuval + kapak + balon
+	kok.name = "PostaToplama"
+	add_child(kok)
+	kok.add_child(nd)
+	var d: Dictionary = KR.hazirla(nd)
+	if d.get("sk") == null:
+		kok.queue_free()
+		return
+	var out: Vector2 = sec["out"]
+	var p: Vector2 = Vector2(sec["duvar"]) + out * 0.62
+	nd.position = Vector3(p.x, TR3.at(p.x, p.y) + WALK_Y, p.y)
+	nd.rotation.y = atan2(out.x, out.y)              # yüzü duvara (kutuya)
+	var yan: Vector2 = Vector2(-out.y, out.x)
+	var cuval: MeshInstance3D = MeshInstance3D.new()
+	var bm: BoxMesh = BoxMesh.new()
+	bm.size = Vector3(0.42, 0.55, 0.32)
+	cuval.mesh = bm
+	var cm: StandardMaterial3D = StandardMaterial3D.new()
+	cm.albedo_color = Color(0.14, 0.2, 0.42)
+	cm.roughness = 0.9
+	cuval.material_override = cm
+	var cp: Vector2 = p + yan * 0.55
+	cuval.position = Vector3(cp.x, TR3.at(cp.x, cp.y) + WALK_Y + 0.27, cp.y)
+	cuval.rotation.y = nd.rotation.y + 0.3
+	kok.add_child(cuval)
+	var kap: MeshInstance3D = MeshInstance3D.new()       # açık kapak: kutunun önünde yana açılmış sarı levha
+	var km: BoxMesh = BoxMesh.new()
+	km.size = Vector3(0.02, 0.4, 0.3)
+	kap.mesh = km
+	var kmm: StandardMaterial3D = StandardMaterial3D.new()
+	kmm.albedo_color = Color(0.96, 0.78, 0.12)
+	kap.material_override = kmm
+	var kp: Vector2 = Vector2(sec["duvar"]) + out * 0.45 + yan * 0.28
+	kap.position = Vector3(kp.x, float(sec["tb"]) + 1.2, kp.y)
+	kap.rotation.y = nd.rotation.y
+	kok.add_child(kap)
+	var lb: Label3D = Label3D.new()
+	lb.font = FONT
+	lb.font_size = 40
+	lb.pixel_size = 0.0045
+	lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	lb.outline_size = 10
+	lb.modulate = Color(1.0, 0.95, 0.6)
+	lb.position = nd.position + Vector3(0.0, 2.15, 0.0)
+	lb.visibility_range_end = 30.0
+	kok.add_child(lb)
+	_top = {"id": int(sec["id"]), "kok": kok, "d": d, "lbl": lb, "p": p}
 
 
 # Kartpostal atıldıktan iki gün sonra annen arar (gün değişiminde, içerideyken de olur).
@@ -279,7 +383,7 @@ func _kutu(st: SurfaceTool, r: Dictionary) -> Dictionary:
 	elif durum == 2:
 		_k(st, f, U0 + 0.15, U0 + 0.27, 0.3, 0.34, 1.36, 1.44, Color(0.92, 0.9, 0.86))    # sarkan poşet
 		_k(st, f, U0 + 0.3, U1 - 0.15, 0.3, 0.33, 1.38, 1.42, Color(0.35, 0.3, 0.25))      # çekirdek kabuğu
-	return {"on": _yer(tx, ty, s, (U0 + U1) * 0.5, 0.8), "id": id, "durum": durum}
+	return {"on": _yer(tx, ty, s, (U0 + U1) * 0.5, 0.8), "id": id, "durum": durum, "out": out, "duvar": _yer(tx, ty, s, (U0 + U1) * 0.5, 0.0), "tb": tb}
 
 
 # ---------- etkileşim ----------
@@ -294,7 +398,15 @@ func _yakin() -> Dictionary:
 	return {}
 
 
+func _postaci_yakin() -> bool:
+	if _top.is_empty() or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
+		return false
+	return (_top["p"] as Vector2).distance_to(w.main.player.position / PX) < 1.4
+
+
 func hud_prompt() -> Dictionary:
+	if _postaci_yakin():
+		return {"prompt": "POSTAŞ postacısı kutuyu boşaltıyor", "prompt_sub": "E: mektubunu elden ver · sohbet", "prompt_key": "E"}
 	var e: Dictionary = _yakin()
 	if e.is_empty():
 		return {}
@@ -308,6 +420,14 @@ func hud_prompt() -> Dictionary:
 
 
 func key_e() -> bool:
+	if _postaci_yakin():
+		var pops: Array = []
+		if int(Game.flags.get("kartpostal_gun", -1)) < 0:
+			pops.append({"t": "Annene kartpostalı elden ver (pul %d TL)" % PUL, "cb": _kart})
+		pops.append({"t": "Sohbet et", "cb": _top_sohbet})
+		pops.append({"t": "Geç", "cb": func() -> void: pass})
+		w.main.menu.open("Postacı kutunun kapağını açmış, zarfları çuvala boşaltıyor. Arada bir çekirdek kabuğu silkeliyor.", pops)
+		return true
 	var e: Dictionary = _yakin()
 	if e.is_empty():
 		return false
@@ -377,6 +497,11 @@ func _kart() -> void:
 	Game.stats_changed.emit()
 	Game.stat("kartpostal")
 	Game.toast.emit(String(KART_LAF[_rng.randi() % KART_LAF.size()]) % PUL)
+
+
+func _top_sohbet() -> void:
+	Game.advance_minutes(2)
+	Game.toast.emit(String(TOP_SOHBET[_rng.randi() % TOP_SOHBET.size()]))
 
 
 func _bak() -> void:

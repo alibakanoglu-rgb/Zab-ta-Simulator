@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v325 — 06.12.2026 (test bekliyor)
+- **Postacı posta kutusunu boşaltıyor (v315 devamı).** Hafta içi 16.30-17.00 arası yakınındaki sarı POSTAŞ kutusunun önünde lacivert gömlekli postacı duruyor: kutunun kapağı yana açık, yerde lacivert posta çuvalı, eğilip zarfları boşaltıyor. Balonunda "Toplama!", "Biri yine çekirdek atmış!", "Pul yok bunda, pul!".
+- **E (postacının yanında):** annene kartpostalı elden ver ya da sohbet et (kutudan çıkan takma diş, kabuğunda adresi yazılı kaplumbağa...).
+- 17.00'den sonra kutuların levhası "BUGÜN TOPLANDI" diyor (v315).
+- **Test:** hafta içi 16.30'da Eminönü/Sirkeci ara sokaklarında sarı kutuların yanına git.
+- **Riskler:** düşük; postacı kutunun 60 cm önünde sabit durur, yayalar içinden geçebilir. **Kapatma:** `world3d/posta_kutusu3d.gd` → `TOPLAMA_ON = false`.
+
 ## v324 — 06.12.2026 (test bekliyor)
 - **ATM önüne dörtlü yakıp park eden araç (D1b kalan).** Bazı bankaların Paramatik'inin tam önüne, yolun kaldırım şeridine bir araç çekilmiş oluyor: dörtlüleri yanıp sönüyor, ön camda "1 dk" kâğıdı. Arkadan gelen trafik şeridi zorla geçiyor, yavaşlıyor.
 - **E (aracın yanında):** sahibine seslen (kuyruktan biri kartını kapıp koşar, "bir dakikalığına abi!"), sarı uyarı kâğıdı bırak (Amir +1) ya da park cezası tutanağı (Amir +1, Esnaf −1; sahibi cezayı ödemek için ATM'ye geri döner). Sonra araç gider; o banka önüne o gün bir daha park edilmez.
