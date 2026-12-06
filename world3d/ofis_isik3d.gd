@@ -9,6 +9,12 @@ extends Node3D
 #    kaçar). Elektrik kesintisi alanında yanmaz.
 #  * Yalnız oyuncunun 110 m çevresi; değişince tek mesh yeniden kurulur (2 sn'de bir denetim).
 # KAPATMA: ENABLED = false → kayıt tutulmaz, ofis pencereleri apartman pencereleri gibi (city.gdshader) yanar.
+# v292 D-OLAY2 kalan "kat_tabela ofis kutularının gece sönmesi": ofis katının ışıklı kutu tabelası artık gerçekten ışıklı.
+#  Hava kararınca yanar (ofis kapansa da), gece yarısına doğru zaman saatiyle söner (her tabela 22.45-00.00 arası kendi
+#  saatinde; bazıları "unutulmuş", sabaha dek yanar), kesinti alanında hiç yanmaz. Kutunun yüzüne arkadan aydınlanan
+#  zemin rengi + kenarlarda hafif koyu ışık düşüşü; bazı eski kutularda floresanın biri yanmaz (üst yarısı koyu).
+#  KAPATMA: TABELA_ON = false.
+const TABELA_ON: bool = true
 
 const ENABLED: bool = true
 const PX: float = 8.0
@@ -30,8 +36,8 @@ var _mi_tit: MeshInstance3D = null
 var _mat_tit: StandardMaterial3D = null
 
 
-static func kaydet(b, s: int, fl: int, ad: String, renk: Color, pencereler: Array) -> void:
-	if not ENABLED or pencereler.is_empty():
+static func kaydet(b, s: int, fl: int, ad: String, renk: Color, pencereler: Array, tabela: Array = []) -> void:
+	if not ENABLED or (pencereler.is_empty() and (tabela.is_empty() or not TABELA_ON)):
 		return
 	var tx: int = int(floor(b._x0 / 6.0))
 	var ty: int = int(floor(b._z0 / 6.0))
@@ -50,9 +56,23 @@ static func kaydet(b, s: int, fl: int, ad: String, renk: Color, pencereler: Arra
 			b._p(s, u1, 0.032, float(pa[3]) - 0.05) + up, b._p(s, u0, 0.032, float(pa[3]) - 0.05) + up])
 		mx += (q[q.size() - 1][0] as Vector3)
 	var dis: Vector3 = (b._p(s, 0.0, 1.0, 0.0) - b._p(s, 0.0, 0.0, 0.0)).normalized()
-	mx /= float(pencereler.size())
+	var tq: Array = []
+	if TABELA_ON and tabela.size() == 5:
+		var up2: Vector3 = Vector3(0.0, kb, 0.0)
+		var tu0: float = float(tabela[0])
+		var tu1: float = float(tabela[1])
+		var td: float = float(tabela[2])
+		var ty0: float = float(tabela[3])
+		var ty1: float = float(tabela[4])
+		tq = [b._p(s, tu0, td, ty0) + up2, b._p(s, tu1, td, ty0) + up2, b._p(s, tu1, td, ty1) + up2, b._p(s, tu0, td, ty1) + up2]
+	if pencereler.is_empty():
+		if tq.is_empty():
+			return
+		mx = ((tq[0] as Vector3) + (tq[2] as Vector3)) * 0.5
+	else:
+		mx /= float(pencereler.size())
 	OFIS[Vector3i(tx, ty, s * 8 + fl)] = {"r": String(Game.region), "ad": ad, "c": renk, "m": Vector2(mx.x, mx.z), "q": q, "f": f, "n": dis,
-		"h": float(hash(Vector3i(tx, ty, s * 8 + fl)) % 1000) / 1000.0}
+		"h": float(hash(Vector3i(tx, ty, s * 8 + fl)) % 1000) / 1000.0, "t": tq}
 
 
 func setup(world) -> void:
@@ -107,6 +127,7 @@ func _process(delta: float) -> void:
 	var gece: float = clampf(float(w.night_k), 0.0, 1.0)
 	var icerde: bool = w.mekan != null and bool(w.mekan.inside)
 	var liste: Array = []
+	var tliste: Array = []
 	if gece > 0.35 and h >= 15.0 and not icerde:
 		var pm: Vector2 = w.main.player.position / PX
 		for k in OFIS:
@@ -116,22 +137,29 @@ func _process(delta: float) -> void:
 			var m: Vector2 = e["m"]
 			if absf(m.x - pm.x) > R_M or absf(m.y - pm.y) > R_M:
 				continue
-			var kap: float = float(KAPANIS.get(String(e["ad"]), 19.5))
 			var hh: float = float(e["h"])
+			if EK.karanlik(m):
+				continue
+			if TABELA_ON and not (e.get("t", []) as Array).is_empty():
+				var t_kap: float = 22.75 + 1.25 * fposmod(hh * 3.7, 1.0)
+				if hh > 0.9 or h < t_kap:
+					tliste.append(k)                # hh > 0.9: zaman saati bozuk, sabaha dek yanar
+			if (e["q"] as Array).is_empty():
+				continue
+			var kap: float = float(KAPANIS.get(String(e["ad"]), 19.5))
 			kap += (hh - 0.5) * 1.0
 			if hh < 0.2:
 				kap -= 1.5                     # bu ofis erken kaçar
 			if h >= kap:
 				continue
-			if EK.karanlik(m):
-				continue
 			liste.append(k)
 	liste.sort()
-	var imza: String = str(liste)
+	tliste.sort()
+	var imza: String = str(liste) + "|" + str(tliste)
 	if imza == _imza:
 		return
 	_imza = imza
-	_kur(liste)
+	_kur(liste, tliste)
 
 
 func _dortgen(st: SurfaceTool, q: Array, alt: Color, ust: Color) -> void:
@@ -162,8 +190,8 @@ func _ic(q: Array, nd: Vector3, u0: float, u1: float, v0: float, v1: float) -> A
 	return [a + ux * u0 + vy * v0 + n, a + ux * u1 + vy * v0 + n, a + ux * u1 + vy * v1 + n, a + ux * u0 + vy * v1 + n]
 
 
-func _kur(liste: Array) -> void:
-	if liste.is_empty():
+func _kur(liste: Array, tliste: Array = []) -> void:
+	if liste.is_empty() and tliste.is_empty():
 		_mi.mesh = null
 		_mi_tit.mesh = null
 		_mi_tit.visible = false
@@ -204,6 +232,17 @@ func _kur(liste: Array) -> void:
 		var fl: Color = tc.lerp(ik, 0.35)
 		for fq in e["f"]:
 			_dortgen(st, fq, fl * 0.75, fl * 0.9)
+	# v292 ışıklı kutu tabelalar: zemin rengi arkadan aydınlanmış, kenarlara doğru hafif düşüş
+	for k2 in tliste:
+		var e2: Dictionary = OFIS[k2]
+		var tq: Array = e2["t"]
+		var nd2: Vector3 = e2["n"]
+		var bg: Color = e2["c"]
+		var ac: Color = bg.lerp(Color(1.0, 0.98, 0.92), 0.25) * 1.35
+		var kenar: Color = ac * 0.82
+		var yarim: bool = fposmod(float(e2["h"]) * 11.3, 1.0) < 0.15     # floresanın biri yanmıyor
+		_dortgen(st, _ic(tq, nd2, 0.0, 1.0, 0.0, 0.5), kenar, ac)
+		_dortgen(st, _ic(tq, nd2, 0.0, 1.0, 0.5, 1.0), (bg * 0.55) if yarim else ac, (bg * 0.45) if yarim else kenar)
 	_mi.mesh = st.commit()
 	if tit_var:
 		_mi_tit.mesh = st2.commit()

@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v292 — 06.12.2026 (test bekliyor)
+- **Üst kat ofis tabelaları artık gerçekten ışıklı kutu (D-OLAY2/D-KAT2 devamı).** Apartmanların 1-3. katlarındaki "DT. ... DİŞ KLİNİĞİ • 2. KAT" gibi kutu tabelalar hava kararınca arkadan aydınlanıyor; kenarlara doğru hafif ışık düşüşü var.
+- Ofis kapansa da tabela yanmaya devam ediyor; her tabela 22.45 ile 00.00 arasında kendi zaman saatiyle sönüyor. Bazılarının saati bozuk: sabaha dek yanıyor.
+- Bazı eski kutularda floresanlardan biri yanmıyor: tabelanın üst yarısı karanlık.
+- Elektrik kesintisi alanında tabelalar hiç yanmıyor (pencereler gibi).
+- **Test:** akşam 20.00 sonrası Beyazıt/Çapa gibi ofisli bir caddede yukarı bak; 23.30 civarı tabelaların tek tek söndüğünü gör.
+- **Riskler:** düşük (ofis ışığı mesh'ine birkaç dörtgen).
+- **Kapatma:** `world3d/ofis_isik3d.gd` → `TABELA_ON = false`.
+
 ## v291 — 06.12.2026 (test bekliyor)
 - **Kesintide bütün iç mekânlar karanlık (D-OLAY2 devamı).** v290'da iş hanına gelen karanlık artık banka, okul, spor salonu, eczane, mahalle dükkânları, kuyumcu, hamam, benzinlik, oto tamirci, halı saha, internet kafe, kütüphane, düğün salonu, vergi dairesi ve POSTAŞ'ta da var.
 - Jeneratörlü yerler (banka, eczane, benzinlik, düğün salonu, kuyumcu, döviz bürosu): lambalar yarım güçte ve jeneratörün devrine göre hafif titriyor; girişte "jeneratör gürüldüyor" notu.

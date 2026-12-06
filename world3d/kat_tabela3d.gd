@@ -148,8 +148,10 @@ static func _kat(b, sd: SurfaceTool, s: int, k: int, gh: float, fh: float, fl: i
 	var txt: String = "%s  •  %d. KAT" % [ad.to_upper(), fl + 1]
 	b._pc.ads.append([b._p(s, (u0 + u1) * 0.5, d0 + 0.14, (y0 + y1) * 0.5 + 0.03), NRM[s], txt,
 		ET._txt_px(txt, u1 - u0 - 0.3, 0.0034), fg, LABEL_M, false])
+	var tabela_q: Array = [u0 + 0.01, u1 - 0.01, d0 + 0.128, y0 + 0.11, y1 - 0.01]   # v292 ışıklı kutu yüzü (ofis_isik3d)
 	# cam folyosu: orta pencereler (kenar pencerelerde KİRALIK levhası olabilir)
 	if d0 > 0.0:
+		OI.kaydet(b, s, fl, String(e[6]), bg, [], tabela_q)
 		return true
 	var m: float = 1.5 if k == 0 else 2.0
 	var yar: float = (0.3 if k == 0 else 0.2) * m
@@ -172,7 +174,7 @@ static func _kat(b, sd: SurfaceTool, s: int, k: int, gh: float, fh: float, fl: i
 			var ft: String = String(e[3])
 			b._pc.ads.append([b._p(s, uc, 0.035, (fy0 + fy1) * 0.5 - 0.02), NRM[s], ft,
 				ET._txt_px(ft, yar * 2.0 - 0.1, 0.0022), fg, LABEL_M - 10.0, false])
-	OI.kaydet(b, s, fl, String(e[6]), bg, pencereler)
+	OI.kaydet(b, s, fl, String(e[6]), bg, pencereler, tabela_q)
 	return true
 
 
