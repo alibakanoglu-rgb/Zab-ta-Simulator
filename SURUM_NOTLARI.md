@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v273 — 06.12.2026 (test bekliyor)
+- **Araçlar artık asfalta basıyor (D-GRAFİK — grafik turu).** Trafikteki ve park etmiş her aracın altına yumuşak kenarlı koyu bir temas gölgesi geldi: tekerlek hizasında en koyu, gövde dışına doğru soluyor. Gece, yağmurda ve bulutlu havada araçlar eskisi gibi "yüzmüyor".
+- Leke her aracın kendi ölçüsünde: otobüs/metrobüs uzun, dolmuş orta, kurye motoru ince. Yokuşta araç yatıksa leke de yere yatıyor.
+- Gündüz açık havada hafif (güneş gölgesi zaten düşüyor), gece ve ıslak havada daha belirgin. Senin zabıta aracının altında da var.
+- Vapurlarda ve T1 tramvayında yok; iç mekândayken çizilmez. 85 m'ye kadar, uzaklaştıkça siliniyor; tek çizim çağrısı, FPS'e etkisi çok az.
+- **Test:** gece bir caddede dur, geçen araçların ve kaldırım kenarında park edenlerin altına bak; sonra gündüz yokuşta (Süleymaniye, Cihangir) park etmiş araçlara bak.
+- **Riskler:** düşük. Bir araç türünün modeli ters eksenliyse leke yan dönük görünebilir (söylersen tür bazında düzeltilir).
+- **Kapatma:** `world3d/arac_golge3d.gd` → `ENABLED = false` (yalnız oyuncu aracı: `OYUNCU = false`).
+
 ## v272 — 06.12.2026 (test bekliyor)
 - **Ara sokakların adı da ekranda (D-ÇEŞİT devamı).** Adı olan caddelerde sağ altta beliren cadde adı artık adsız ara sokaklarda da çıkıyor: sokağa girince köşedeki mavi levhada yazan adın aynısı ("Menekşe Sk.", "Ayva Sk."...) birkaç saniye görünüp sönüyor.
 - Altında küçük bir ara sokak notu: "ara sokak · çamaşır ipi sokak üstünden", "ara sokak · kediler yerli", "ara sokak · araç girmez (girer)"...
