@@ -19,6 +19,19 @@ const KESINTI_LAF: Array = [
 	"Asansör kapısında el yazısıyla kâğıt: \"ELEKTRİK YOK. İÇERİDE KİMSE KALMADI, KONTROL ETTİK.\" Altına başka bir kalemle: \"Ben kaldım, 2. kat arası — şaka şaka.\"",
 	"Asansör sessiz. Merdiven boşluğundan telefon fenerleri iniyor; üçüncü kattaki diş kliniğinin hastası ağzı uyuşuk, \"Daha dolgu yapılmadı\" diye mırıldanıyor.",
 ]
+# v290 D-OLAY2 kalan "kesintide iş hanı içinin karanlık/fenerli görünmesi": kesinti alanındaki iş hanında tavan lambaları
+#  neredeyse söner, parlayan her şey (lamba paneli, asansör göstergesi, ekranlar) kararır; holde kapıcının mumu + şarjlı fener,
+#  katlarda kapı yanında ve odanın dibinde şarjlı fener titreyerek yanar. Elektrik gelince her şey kendiliğinden geri döner.
+#  KAPATMA: KESINTI_KARANLIK = false.
+const KESINTI_KARANLIK: bool = true
+const KARANLIK_LAF: Array = [
+	"Karanlıkta biri: \"Telefonun feneri açık mı? Yüzüme tutma kardeşim!\"",
+	"\"Bilgisayar kapandı, kaydetmemiştim...\" Derin bir iç çekiş.",
+	"\"BOĞAZDAŞ'ı aradım, 'ekiplerimiz çalışıyor' dediler. Hangi ekip, nerede çalışıyor?\"",
+	"Şarjlı fenerin pili azaldı; ışık biraz daha sarardı. Herkes ona baktı.",
+	"\"Modem gitti, internet gitti, ben de gidiyorum.\" — \"Mesai bitmedi!\"",
+	"Mum ışığında biri çay demledi; kokusu bütün kata yayıldı.",
+]
 const KAT_H: float = 3.2
 const EN_COK: int = 22
 const SOYAD: Array = ["Yılmaz", "Kaya", "Demir", "Şahin", "Çelik", "Yıldız", "Aydın", "Öztürk", "Arslan", "Doğan", "Kılıç", "Korkmaz", "Erdem", "Koç", "Tekin", "Ünal"]
@@ -121,6 +134,11 @@ var _k: int = 0
 var _tur: String = "hol"
 var _nok: Array = []                     # {"p": Vector2, "r": float, "ad", "alt", "id"}
 var _koli: bool = false
+var _karanlik: bool = false              # v290 kesinti: bu kat karanlık
+var _kon_t: float = 3.0
+var _mum: Array = []                     # [OmniLight3D, taban enerji]
+var _mum_dugum: Array = []               # mum/fener ağları (elektrik gelince silinir)
+var _glow_koyu: StandardMaterial3D = null
 
 
 func _n(p: Vector2, r: float, ad: String, alt: String, id: String) -> void:
@@ -142,6 +160,12 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 			_ofis(t, st, gl, wn)
 	if _k > 0:
 		_asansor_kapi(t, st, gl)
+	_mum.clear()
+	_mum_dugum.clear()
+	_glow_koyu = null
+	_karanlik = KESINTI_KARANLIK and kesintide(t._v)
+	if _karanlik:
+		_karanlik_kur(t)
 
 
 func _asansor_kapi(t, st: SurfaceTool, gl: SurfaceTool) -> void:
@@ -560,8 +584,104 @@ func insanlar(t) -> void:
 		t._isci(String(hav[t._rng.randi() % hav.size()]), -0.6 + float(i) * 0.8, 7.0, PI, "dur")
 
 
-func adim(_t, _delta: float, _lp: Vector2) -> void:
-	pass
+func adim(t, delta: float, _lp: Vector2) -> void:
+	if not _karanlik:
+		return
+	_kon_t -= delta
+	if _kon_t <= 0.0:
+		_kon_t = 3.0
+		if not kesintide(t._v):
+			_karanlik_bitir(t)
+			return
+	if _glow_koyu == null:
+		_glow_cevir(t, true)
+	for l in t._lights:
+		(l as OmniLight3D).light_energy = 0.04
+	var tt: float = float(t._t)
+	for i in _mum.size():
+		var e: Array = _mum[i]
+		var ol: OmniLight3D = e[0]
+		if is_instance_valid(ol):
+			ol.light_energy = float(e[1]) * (1.0 + 0.12 * sin(tt * 13.0 + float(i) * 2.1) + 0.07 * sin(tt * 7.3 + float(i)))
+
+
+# ---------- v290 kesinti karanlığı ----------
+func _karanlik_kur(t) -> void:
+	if _tur == "hol":
+		_mum_koy(t, Vector3(2.7, 0.0, 7.95), false)        # kapıcının yanında şarjlı fener
+		_mum_koy(t, Vector3(-4.92, 1.87, 2.0), true)       # posta kutularının üstünde mum
+		t._yazi("ELEKTRİK YOK\nASANSÖR ÇALIŞMAZ\n— Yönetim", Vector3(0.0, 1.62, 8.77), PI, 16, Color(0.15, 0.15, 0.2))
+	else:
+		_mum_koy(t, Vector3(1.3, 0.0, 0.9), false)         # kapı yanında şarjlı fener
+		_mum_koy(t, Vector3(-3.6, 0.0, 6.2), false)        # odanın dibinde ikinci fener
+
+
+func _mum_koy(t, p: Vector3, mum: bool) -> void:
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var ates: SurfaceTool = SurfaceTool.new()
+	ates.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var renk: Color = Color(1.0, 0.72, 0.4)
+	var y_isik: float = p.y + 0.35
+	if mum:
+		t._b(st, p.x - 0.07, p.y, p.z - 0.07, p.x + 0.07, p.y + 0.015, p.z + 0.07, Color(0.85, 0.83, 0.78))     # tabak
+		t._b(st, p.x - 0.022, p.y + 0.015, p.z - 0.022, p.x + 0.022, p.y + 0.13, p.z + 0.022, Color(0.96, 0.94, 0.88))
+		t._b(ates, p.x - 0.012, p.y + 0.13, p.z - 0.012, p.x + 0.012, p.y + 0.17, p.z + 0.012, Color(1.0, 0.8, 0.35))
+		y_isik = p.y + 0.25
+	else:
+		renk = Color(1.0, 0.9, 0.72)
+		t._b(st, p.x - 0.09, p.y, p.z - 0.09, p.x + 0.09, p.y + 0.05, p.z + 0.09, Color(0.2, 0.2, 0.22))
+		t._b(ates, p.x - 0.07, p.y + 0.05, p.z - 0.07, p.x + 0.07, p.y + 0.24, p.z + 0.07, Color(1.0, 0.93, 0.78))
+		t._b(st, p.x - 0.09, p.y + 0.24, p.z - 0.09, p.x + 0.09, p.y + 0.28, p.z + 0.09, Color(0.2, 0.2, 0.22))
+		t._b(st, p.x - 0.06, p.y + 0.28, p.z - 0.01, p.x + 0.06, p.y + 0.34, p.z + 0.01, Color(0.15, 0.15, 0.16))   # sap
+	var m1: MeshInstance3D = MeshInstance3D.new()
+	m1.mesh = st.commit()
+	m1.material_override = t._mat
+	t._root.add_child(m1)
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var m2: MeshInstance3D = MeshInstance3D.new()
+	m2.mesh = ates.commit()
+	m2.material_override = mat
+	m2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	t._root.add_child(m2)
+	var ol: OmniLight3D = OmniLight3D.new()
+	ol.position = Vector3(p.x, y_isik, p.z)
+	ol.omni_range = 4.5 if mum else 6.0
+	ol.light_color = renk
+	ol.light_energy = 0.8 if mum else 1.1
+	ol.shadow_enabled = false
+	t._root.add_child(ol)
+	_mum.append([ol, ol.light_energy])
+	_mum_dugum.append_array([m1, m2, ol])
+
+
+# Parlayan yüzeyler (lamba paneli, gösterge, ekran) bu katın ağında koyu kopya malzemeye geçer; ortak _glow'a dokunulmaz.
+func _glow_cevir(t, koyu: bool) -> void:
+	if t._root == null or not is_instance_valid(t._root):
+		return
+	if koyu and _glow_koyu == null:
+		_glow_koyu = (t._glow as StandardMaterial3D).duplicate() as StandardMaterial3D
+		_glow_koyu.albedo_color = Color(0.14, 0.13, 0.13)
+	for c in t._root.get_children():
+		if c is MeshInstance3D:
+			var mi: MeshInstance3D = c
+			if koyu and mi.material_override == t._glow:
+				mi.material_override = _glow_koyu
+			elif not koyu and _glow_koyu != null and mi.material_override == _glow_koyu:
+				mi.material_override = t._glow
+
+
+func _karanlik_bitir(t) -> void:
+	_glow_cevir(t, false)
+	_karanlik = false
+	for n in _mum_dugum:
+		if is_instance_valid(n):
+			(n as Node).queue_free()
+	_mum.clear()
+	_mum_dugum.clear()
+	Game.toast.emit("Işıklar geldi! Koridordan bir alkış sesi; birisi \"Kaydetmemiştim!\" diye bağırdı.")
 
 
 # ---------- etkileşim ----------
@@ -878,6 +998,8 @@ func _ofis_denetim(t, dk: String) -> void:
 
 
 func laf() -> Array:
+	if _karanlik:
+		return KARANLIK_LAF
 	match _tur:
 		"hol":
 			return ["Hasan Efendi, 4'teki doktor bey geldi mi? — Geldi, çıktı, yine geldi.", "Asansör yine 5'te kalmış, kim tutuyor bunu!",

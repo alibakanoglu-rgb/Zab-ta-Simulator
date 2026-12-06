@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v290 — 06.12.2026 (test bekliyor)
+- **Kesintide iş hanının içi karanlık (D-OLAY2 devamı).** Elektrik kesintisi olan mahallede bir iş hanına girince tavan lambaları sönük; lamba panelleri, asansör göstergesi, bilgisayar ekranları kararmış.
+- Holde kapıcının yanında titreşen şarjlı fener, posta kutularının üstünde tabakta mum; asansörün kapısında "ELEKTRİK YOK — ASANSÖR ÇALIŞMAZ — Yönetim" kâğıdı. Üst katlarda kapının yanında ve odanın dibinde birer şarjlı fener.
+- Karanlıkta ofislerde yeni laflar: kaydedilmemiş dosya, BOĞAZDAŞ'ın "ekiplerimiz çalışıyor"u, pili azalan fener, mum ışığında demlenen çay.
+- Elektrik gelince lambalar kendiliğinden yanar, fenerler kaybolur: "Işıklar geldi! Koridordan bir alkış sesi."
+- **Test:** akşam kesintisi olan mahallede iş hanına gir; merdivenle bir kat çık (asansör zaten çalışmıyor, v288).
+- **Riskler:** düşük. İç mekân çok karanlık görünürse fener enerjisini (`_mum_koy` içinde 1.1) artır.
+- **Kapatma:** `world3d/ic_sablon/ishani_ici3d.gd` → `KESINTI_KARANLIK = false`.
+
 ## v289 — 06.12.2026 (test bekliyor)
 - **Cumba ve çıkma altında yumuşak gölge (D-GRAFİK).** Balat/Fatih'in eski evlerinde üst katların sokağa taşan çıkmasının altında zemin kat cephesi artık hafifçe kararıyor; çıkması olmayan evlerde ahşap cumbanın hemen altında da aynı gölge var. Kapı söveleri, pencereler, kepenk gölgenin önünde kalıyor.
 - Beyoğlu'nun taş apartmanlarında birinci kattan başlayan cumbanın altında, zemin katın pencere üstleri de gölgede (v284 balkon gölgesiyle aynı yöntem: duvar rengi → koyu geçiş, iki yanda yumuşak sönüm).
