@@ -601,7 +601,7 @@ func _cip_tutanak() -> void:
 		Game.vicdan += 1
 	Game.stats_changed.emit()
 	_cip_git()
-	var t: String = "Sileceğe tutanağı sıkıştırdığın an sahibi koşarak geldi: "Ben veliyim! İki dakika dedim!" Saat yirmi dakikayı gösteriyordu. Cip homurdanarak çekildi, servisler nefes aldı, arkadaki kuyruk çözüldü. (Amir +1)"
+	var t: String = "Sileceğe tutanağı sıkıştırdığın an sahibi koşarak geldi: \"Ben veliyim! İki dakika dedim!\" Saat yirmi dakikayı gösteriyordu. Cip homurdanarak çekildi, servisler nefes aldı, arkadaki kuyruk çözüldü. (Amir +1)"
 	if veli_dedi:
 		t += " Kapıdaki veliler alkışladı; volkan maketçisi anne başparmağını kaldırdı. (Vicdan +1)"
 	Game.toast.emit(t)
@@ -612,7 +612,7 @@ func _cip_korna() -> void:
 	Game.flags["okul_cip_%d_%d" % [int(_okul.get("id", 0)), Game.day]] = true
 	Sfx.play("korna", -4.0, 0.85)
 	_cip_git()
-	Game.toast.emit("Kamyonetin kornasına uzun uzun bastın. Okulun kapısından takım elbiseli bir baba fırladı, elinde çocuğunun beslenme çantası: "Tamam tamam, gidiyorum!" Cip gitti; tutanak yok, ders verildi.")
+	Game.toast.emit("Kamyonetin kornasına uzun uzun bastın. Okulun kapısından takım elbiseli bir baba fırladı, elinde çocuğunun beslenme çantası: \"Tamam tamam, gidiyorum!\" Cip gitti; tutanak yok, ders verildi.")
 
 
 # v287: sahibi okul kapısından koşarak gelir, biner, cip kalkar. CIP_KOS kapalıysa ya da model yoksa eskisi gibi kaybolur.

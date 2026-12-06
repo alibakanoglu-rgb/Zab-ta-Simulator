@@ -401,14 +401,14 @@ func _siraya_gir(q: Dictionary) -> void:
 			if on.distance_to(pm) < 5.0:
 				w.main.player.position = on * PX
 		_t = 0.0
-	var not_: String = "Kuyruğun sonuna geçtin. %d dakika sonra sıra sana geldi; öndeki "Kolay gelsin" deyip makineyi sana bıraktı." % dk
+	var not_: String = "Kuyruğun sonuna geçtin. %d dakika sonra sıra sana geldi; öndeki \"Kolay gelsin\" deyip makineyi sana bıraktı." % dk
 	match String(q["olay"]):
 		"tartisma":
-			not_ = "Sıraya girdin. Öndeki faturaların sonuncusunu öderken arkadaki "Bir de doğalgazı mı ödeyeceksin?" diye bağırdı; ödedi. %d dakika sonra makine senin." % dk
+			not_ = "Sıraya girdin. Öndeki faturaların sonuncusunu öderken arkadaki \"Bir de doğalgazı mı ödeyeceksin?\" diye bağırdı; ödedi. %d dakika sonra makine senin." % dk
 		"yuttu":
-			not_ = "Sıraya girdin. Kartı yutulan amca makineye son bir kez vurup çekildi: "Sen dene, belki seni sever." %d dakika sonra sıra sende." % dk
+			not_ = "Sıraya girdin. Kartı yutulan amca makineye son bir kez vurup çekildi: \"Sen dene, belki seni sever.\" %d dakika sonra sıra sende." % dk
 	if bool(q.get("maas", false)):
-		not_ += " Emekli günü: önündeki teyze bakiyeyi üç kez sorguladı, "belki değişmiştir" diye."
+		not_ += " Emekli günü: önündeki teyze bakiyeyi üç kez sorguladı, \"belki değişmiştir\" diye."
 	_atm_ac(q["v"], not_)
 
 

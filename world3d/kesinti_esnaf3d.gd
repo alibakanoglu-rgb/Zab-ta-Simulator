@@ -386,7 +386,7 @@ func _cirak_adim(delta: float) -> void:
 				if not sd.is_empty():
 					sd["el"] = "cay"                 # esnafın elinde artık çay var
 				if w.main.player.position.distance_to(Vector2(p.x, p.y) * PX) < 64.0 and not _icerde():
-					Game.toast.emit("Kahvenin çırağı tepsiyle %s önüne geldi: "Usta yolladı abi, elektrik yok ama çay var!" Bardağı tabureye bıraktı, boşları topladı." % String(o["v"]))
+					Game.toast.emit("Kahvenin çırağı tepsiyle %s önüne geldi: \"Usta yolladı abi, elektrik yok ama çay var!\" Bardağı tabureye bıraktı, boşları topladı." % String(o["v"]))
 		else:
 			var st: float = minf(dv.length(), CIRAK_HIZ * delta)
 			p += dv.normalized() * st

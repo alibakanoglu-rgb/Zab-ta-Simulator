@@ -27,16 +27,16 @@ const MASAL_C: Vector2 = Vector2(-3.3, 2.2)   # masalcının sandalyesi
 const MASAL_P: Vector2 = Vector2(-3.0, 0.9)   # E noktası (çocukların önü, kapı tarafı)
 const PRIZ_P: Vector2 = Vector2(4.6, 6.8)
 const MASAL: Array = [
-	"Masalcı abla sesini kalınlaştırdı: "Kim yedi benim yulaf lapamı?" Ön sıradaki çocuk: "Ben yemedim!" Kimse sormamıştı.",
-	""...ve tilki kargaya dedi ki, ne güzel sesin var!" Arkadan bir çocuk: "Karganın sesi güzel değil ki!" Masal beş dakika bu konuda tartışıldı.",
-	"Masalın ortasında bir çocuk elini kaldırdı: "Kurt neden konuşabiliyor?" Masalcı: "Çünkü masal." Çocuk tatmin olmadı ama el indi.",
-	"Keloğlan padişahın kızıyla evlenirken bir çocuk sordu: "Düğün salonu neresi?" Masalcı: "Gül Düğün Salonu." Herkes tanıdı."]
-const KURT: String = ""Kurt nasıl uluyor, bilen var mı?" dendi; elini kaldırmadan sen uludun. Kütüphanede bir saniye sessizlik oldu, sonra çocuklar kahkahayla yerlerinden fırladı. Okuma masalarından on kişi aynı anda "şşşt!" dedi; masalcı abla gözünü kırptı. (Vicdan +1)"
-const PRIZ_SIRA: String = ""Arkadaşlar, yarımşar saat, sırayla." İkisi de saatine baktı; biri "benim yüzde iki", öteki "benim yüzde üç" dedi. Yüzde ikiye öncelik verildi. Yüzde üç kitabına döndü, şarjını değil sınavını düşünerek. (Vicdan +1)"
-const PRIZ_UZATMA: String = "Kütüphaneciye fısıldadın; çekmeceden tozlu bir çoklu priz çıktı: "1998'den beri burada, kimse sormadı." Altı prizlik uzatma takıldı; salonda sessiz bir bayram havası. (Amir +1)"
-const PRIZ_SEN: String = "Telefonunu da prize takmak istedin; on bir kablonun arasında boş yer yoktu. Biri kendi kablosunu çekip sana yer açtı: "Abi zabıtaya yer var." Telefon yüzde dört şarj oldu, sen beş dakika mahcup oldun."
+	"Masalcı abla sesini kalınlaştırdı: \"Kim yedi benim yulaf lapamı?\" Ön sıradaki çocuk: \"Ben yemedim!\" Kimse sormamıştı.",
+	"\"...ve tilki kargaya dedi ki, ne güzel sesin var!\" Arkadan bir çocuk: \"Karganın sesi güzel değil ki!\" Masal beş dakika bu konuda tartışıldı.",
+	"Masalın ortasında bir çocuk elini kaldırdı: \"Kurt neden konuşabiliyor?\" Masalcı: \"Çünkü masal.\" Çocuk tatmin olmadı ama el indi.",
+	"Keloğlan padişahın kızıyla evlenirken bir çocuk sordu: \"Düğün salonu neresi?\" Masalcı: \"Gül Düğün Salonu.\" Herkes tanıdı."]
+const KURT: String = "\"Kurt nasıl uluyor, bilen var mı?\" dendi; elini kaldırmadan sen uludun. Kütüphanede bir saniye sessizlik oldu, sonra çocuklar kahkahayla yerlerinden fırladı. Okuma masalarından on kişi aynı anda \"şşşt!\" dedi; masalcı abla gözünü kırptı. (Vicdan +1)"
+const PRIZ_SIRA: String = "\"Arkadaşlar, yarımşar saat, sırayla.\" İkisi de saatine baktı; biri \"benim yüzde iki\", öteki \"benim yüzde üç\" dedi. Yüzde ikiye öncelik verildi. Yüzde üç kitabına döndü, şarjını değil sınavını düşünerek. (Vicdan +1)"
+const PRIZ_UZATMA: String = "Kütüphaneciye fısıldadın; çekmeceden tozlu bir çoklu priz çıktı: \"1998'den beri burada, kimse sormadı.\" Altı prizlik uzatma takıldı; salonda sessiz bir bayram havası. (Amir +1)"
+const PRIZ_SEN: String = "Telefonunu da prize takmak istedin; on bir kablonun arasında boş yer yoktu. Biri kendi kablosunu çekip sana yer açtı: \"Abi zabıtaya yer var.\" Telefon yüzde dört şarj oldu, sen beş dakika mahcup oldun."
 const LAF_SINAV: Array = ["Sınav haftası: masalarda boş sandalye yok, boş priz hiç yok. Bir öğrenci elinde powerbank'le bekliyor; powerbank de şarjda.",
-	"Arka masada biri fısıltıyla formül ezberliyor: "Sinüs kare artı kosinüs kare..." Yanındaki uykusunda tamamlıyor: "...bir.""]
+	"Arka masada biri fısıltıyla formül ezberliyor: \"Sinüs kare artı kosinüs kare...\" Yanındaki uykusunda tamamlıyor: \"...bir.\""]
 const KASA_P: Vector2 = Vector2(3.0, 1.2)
 const PS_P: Vector2 = Vector2(2.6, 5.2)
 const ODUNC_P: Vector2 = Vector2(3.4, 1.4)

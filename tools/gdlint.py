@@ -21,5 +21,38 @@ for f in glob.glob('**/*.gd',recursive=True):
         for g in re.findall(r'\bGame\.(\w+)',code):
             if g not in gmembers: problems.append((f,i,'Game.'+g+' tanımlı değil'))
     if depth!=0: problems.append((f,0,'parantez dengesi bozuk: %d'%depth))
+# Kaçışsız iç tırnak denetimi: "... "alıntı" ..." gibi satırlar Godot'ta parse hatası verir, main.gd hiç açılmaz.
+KW={"if","else","in","and","or","not","as","is"}
+def tirnak(f):
+    s=open(f,encoding='utf-8').read(); n=len(s); i=0; line=1; out=[]
+    while i<n:
+        c=s[i]
+        if c=="\n": line+=1; i+=1; continue
+        if c=="#":
+            while i<n and s[i]!="\n": i+=1
+            continue
+        if c in "\"'":
+            q=c; start=line
+            if s[i:i+3]==q*3:
+                j=s.find(q*3,i+3)
+                if j<0: out.append((f,start,'kapanmayan üçlü tırnak')); break
+                line+=s[i:j].count("\n"); i=j+3
+            else:
+                i+=1
+                while i<n and s[i]!=q:
+                    if s[i]=="\\": i+=1
+                    elif s[i]=="\n": out.append((f,start,'string satır sonunda kapanmıyor')); break
+                    i+=1
+                i+=1
+            k=i
+            while k<n and s[k] in " \t": k+=1
+            m=re.match(r"[^\W\d]\w*",s[k:]) if k<n else None
+            if m and m.group(0) not in KW: out.append((f,line,'kaçışsız iç tırnak? string sonrası "%s" (\\" kullan)'%m.group(0)))
+            elif k<n and s[k] in "\"'": out.append((f,line,'bitişik string (kaçışsız iç tırnak?)'))
+            continue
+        i+=1
+    return out
+for f in glob.glob('**/*.gd',recursive=True):
+    problems+=tirnak(f)
 for p in problems: print(*p)
 print('toplam',len(problems))

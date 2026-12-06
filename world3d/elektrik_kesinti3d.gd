@@ -37,18 +37,18 @@ const GUNDUZ: bool = true                       # v254 gündüz kesintisi
 const GUNDUZ_P: float = 0.22
 const TABELA: bool = true                       # v254 kesintide tabela/vitrin sönmesi
 const GUNDUZ_BASLA: Array = [
-	"Elektrik gitti. Gündüz olduğu için kimse fark etmedi; ta ki berberin makinesi yarım sakalda susana kadar. Müşteri: "Abi, ben böyle mi çıkacağım?"",
-	"Pat! Bakkalın dondurma dolabının vızıltısı kesildi. Kahvehanede çaycı semaverin başında dondu: "Tüpe geçiyorum, kimse panik yapmasın!"",
-	"Elektrik kesildi. Sokaktaki bütün apartmanlardan aynı anda kombi "bip"ledi, aynı anda üç çocuk "İnternet gitti!" diye bağırdı.",
+	"Elektrik gitti. Gündüz olduğu için kimse fark etmedi; ta ki berberin makinesi yarım sakalda susana kadar. Müşteri: \"Abi, ben böyle mi çıkacağım?\"",
+	"Pat! Bakkalın dondurma dolabının vızıltısı kesildi. Kahvehanede çaycı semaverin başında dondu: \"Tüpe geçiyorum, kimse panik yapmasın!\"",
+	"Elektrik kesildi. Sokaktaki bütün apartmanlardan aynı anda kombi \"bip\"ledi, aynı anda üç çocuk \"İnternet gitti!\" diye bağırdı.",
 ]
 const GUNDUZ_ARA: Array = [
-	"Balkondan bir teyze: "Buzdolabını açmayın! Kimse açmasın! Dondurucudaki köfteler bayrama kadar idare edecek!"",
-	"Bir genç kapının önünde: "Online sınavım vardı! Hocaya 'elektrik gitti' desem, 'herkes böyle diyor' diyecek."",
-	"Fırıncı kapıda: "Taş fırın odunla, bizi elektrik kesmez!" Ama ekmek kesme makinesi elektrikli; ekmekler bugün bıçakla.",
+	"Balkondan bir teyze: \"Buzdolabını açmayın! Kimse açmasın! Dondurucudaki köfteler bayrama kadar idare edecek!\"",
+	"Bir genç kapının önünde: \"Online sınavım vardı! Hocaya 'elektrik gitti' desem, 'herkes böyle diyor' diyecek.\"",
+	"Fırıncı kapıda: \"Taş fırın odunla, bizi elektrik kesmez!\" Ama ekmek kesme makinesi elektrikli; ekmekler bugün bıçakla.",
 ]
 const GUNDUZ_BITIS: Array = [
 	"Elektrik geldi! Yirmi buzdolabı birden homurdandı, berberin makinesi kaldığı yerden vızıldadı, müşteri derin bir nefes aldı.",
-	"Elektrik geldi. Modem ışıklarının yeşile dönmesini bütün mahalle pencereden izledi; sonra herkes aynı anda "Geldi!" diye bağırdı.",
+	"Elektrik geldi. Modem ışıklarının yeşile dönmesini bütün mahalle pencereden izledi; sonra herkes aynı anda \"Geldi!\" diye bağırdı.",
 ]
 
 const BASLA: Array = [

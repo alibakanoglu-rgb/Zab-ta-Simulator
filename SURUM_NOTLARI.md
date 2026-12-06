@@ -2,6 +2,11 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v359 — 06.12.2026 (ACİL düzeltme, test bekliyor)
+- **Oyun açılmıyordu ("Failed to load script main.gd", "Could not resolve script elektrik_kesinti3d.gd" vb.) — düzeltildi.** Beş dosyada (elektrik kesintisi, kesintide esnaf, ATM kuyruğu, okul cipi, kütüphane/netkafe masalcısı) replik içindeki alıntı tırnakları kaçışsız yazılmıştı (`"... "Geldi!" ..."`), GDScript bunu metnin sonu sanıp parse hatası veriyordu; bu dosyaları yükleyen `world3d.gd` ve dolayısıyla `main.gd` hiç açılmıyordu. 33 satırda iç tırnaklar `\"` yapıldı, metinler aynı.
+- `tools/gdlint.py` artık bu hatayı yakalıyor ("kaçışsız iç tırnak?"); sonraki sürümler bu yüzden açılmama riskiyle çıkmayacak.
+- **Test:** Pull → Godot'ta F5; oyun açılmalı. Hata listesi hâlâ dolu görünürse Godot'u kapatıp yeniden aç (eski önbellek).
+
 ## v358 — 06.12.2026 (test bekliyor)
 - **Hurdacı Cengiz yolu karşıya geçerken araçlar duruyor (v353 kalanı).** Balkon yolun karşısındaysa Cengiz kamyonetten inip yürürken bulunduğu noktada gelen araçlar ondan önce duruyor; artık arabalar onun içinden geçmiyor.
 - Sırtında eşyayla dönerken de aynı: kaldırıma çıkınca ya da sahne bitince yol açılıyor.
