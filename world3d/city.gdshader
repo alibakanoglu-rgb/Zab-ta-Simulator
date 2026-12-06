@@ -130,6 +130,9 @@ void fragment() {
 	else if (a < 0.95) { kind = 8; }
 	else if (a < 0.975) { kind = 10; }
 	else if (a < 0.985) { kind = 11; }
+	else if (a < 0.989) { kind = 12; }     // v296 kaldırım: beton karo (kaldirim_zemin3d.gd)
+	else if (a < 0.992) { kind = 13; }     // v296 kilit parke
+	else if (a < 0.995) { kind = 14; }     // v296 büyük taş plaka
 	bool wall = kind <= 5 && vert;
 	bool worn = wall && ((kind == 2 && a < 0.235) || (kind == 0 && a < 0.47));   // v99 yıpranmış cephe
 	bool wood = wall && kind == 1 && a < 0.135;                                       // v102 Üsküdar ahşap kaplama (ahsap_ev3d.gd)
@@ -384,6 +387,34 @@ void fragment() {
 			c *= 0.55;
 		} else {
 			c *= 1.0 - 0.25 * smoothstep(0.2, 0.47, length(cf));
+		}
+	}
+	// v296 D-ÇEŞİT kaldırım döşemesi: yalnız üst yüz; yan yüz düz kalır
+	if (kind >= 12 && kind <= 14 && !vert && near_detail) {
+		if (kind == 12) {
+			vec2 q = wpos.xz / 0.4;
+			vec2 cf = fract(q);
+			c *= 0.93 + 0.11 * rnd(floor(q));
+			if (min(cf.x, cf.y) < 0.035) {
+				c *= 0.72;
+			}
+		} else if (kind == 13) {
+			vec2 q = wpos.xz / vec2(0.2, 0.1);
+			q.x += mod(floor(q.y), 2.0) * 0.5;
+			vec2 cf = fract(q);
+			float r = rnd(floor(q));
+			c *= r < 0.16 ? 0.74 : (0.9 + 0.16 * r);           // arada koyu taşlar (iki tonlu parke)
+			if (cf.x < 0.06 || cf.y < 0.1) {
+				c *= 0.68;
+			}
+		} else {
+			vec2 q = wpos.xz / vec2(0.9, 0.6);
+			q.x += mod(floor(q.y), 2.0) * 0.33;
+			vec2 cf = fract(q);
+			c *= 0.88 + 0.17 * rnd(floor(q));
+			if (cf.x < 0.016 || cf.y < 0.024) {
+				c *= 0.74;
+			}
 		}
 	}
 	// v60 H6c istinat kaidesi: sıraları kayan düzensiz kesme taş, koyu derz, dipte nem lekesi

@@ -64,6 +64,7 @@ var _sf = null
 const MD = preload("res://world3d/medians3d.gd")       # v36 refüj + kaldırım rampaları (MD.ENABLED)
 const RY = preload("res://world3d/ray3d.gd")              # v107 ACİL: raylar hat eğrisinde (RY.ENABLED)
 const SG = preload("res://world3d/street_ground3d.gd")    # v34 sokak zemini (SG.ENABLED ile kapanır)
+const KZ = preload("res://world3d/kaldirim_zemin3d.gd")   # v296 semt başına kaldırım döşemesi (KZ.ENABLED)
 var _sg = null
 const BR = preload("res://world3d/bridge_life3d.gd")      # v52 köprü hayatı: iki katlı Galata, oltacılar (BR.ENABLED)
 var _br = null
@@ -434,7 +435,7 @@ func _build_chunk(k: Vector2i) -> void:
 								sz1 = z0 + 1.4
 							3:
 								sz0 = z1 - 1.4
-						_box(sd, sx0, sz0, sx1, sz1, 0.0, 0.15, Color(0.66, 0.64, 0.60), Color(0.5, 0.5, 0.5))
+						_box(sd, sx0, sz0, sx1, sz1, 0.0, 0.15, KZ.renk(tx, ty), Color(0.5, 0.5, 0.5))
 						if SG.ENABLED:
 							_sg.curb(sd, sx0, sz0, sx1, sz1, s)
 						if MD.ENABLED:

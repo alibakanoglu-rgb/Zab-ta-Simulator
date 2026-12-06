@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v296 — 06.12.2026 (test bekliyor)
+- **Kaldırımlar semte göre farklı döşeli (D-ÇEŞİT).** Bina önündeki kaldırım artık her yerde aynı düz gri değil: üç desen ve semt başına renk.
+- **Beton karo** (40×40 cm, ince derz): Çapa, Balat, Süleymaniye, Cihangir, Tarlabaşı, Yeldeğirmeni gibi eski mahalleler. **Kilit parke** (küçük taşlar, arada koyu olanlar): Eminönü, Kumkapı, Samatya, Üsküdar, Beşiktaş, Kadıköy — kırmızımsı ya da gri. **Büyük taş plaka**: İstiklal ve Moda'da açık renk, Karaköy'de koyu bazalt, Sultanahmet'te andezit.
+- Desen dünya konumundan çizildiği için karo sınırlarında kesilmiyor; uzakta (280 m+) düz renge döner.
+- Tanımsız semtlerde (Antalya, Bodrum, Adana) gri beton karo.
+- **Test:** İstiklal'den Tarlabaşı'na, Eminönü'nden Süleymaniye'ye yürü; kaldırım değişimini gör.
+- **Riskler:** düşük; shader'a yeni üç yüzey türü (köşe alfası 0.985-0.995). Kaldırım tuhaf görünürse kapat.
+- **Kapatma:** `world3d/kaldirim_zemin3d.gd` → `ENABLED = false` (eski düz gri).
+
 ## v295 — 06.12.2026 (test bekliyor)
 - **Martı kemiği kapıp çatıya kaçıyor (D7c kedi/çöp devamı).** Sabah kedinin dağıttığı çöpün başında toplanan martılardan biri her 20-35 saniyede bir tavuk kemiğini gagasına alıp konteynerin arkasındaki binanın saçağına uçuyor.
 - Saçakta sokağa dönük oturup kemiği gagalıyor; aşağıdaki martılar bağırmaya devam ediyor. Yakındaysan kısa bir not ve martı sesi.
