@@ -8,6 +8,7 @@ extends Node3D
 #     biri hemen kaba, 4'ü çantada — Game.flags.mama_porsiyon),
 #   - "sonra bakarım".
 #  Dolunca kap dolu çizilir, kedi başını eğip yer; günün ilk doldurması Vicdan +1. Doldurulan kap o yarım gün dolu kalır.
+# v305: kedi teyzesi Saadet Hanım (kedi_hayat3d) bir köşede mama döktüğünde o köşenin kabı da dolar (teyze_doldur).
 # Bağlar: street_furniture3d._cats → furniture_life.add_bowl; world3d.setup → ek_etkilesim. KAPATMA: ENABLED = false.
 
 const ENABLED: bool = true
@@ -327,3 +328,27 @@ func _doldur(satin: bool) -> void:
 		Game.toast.emit(String(DOLDUR[_rng.randi() % DOLDUR.size()]))
 	Sfx.play("miyav", -5.0, 1.1)
 	Game.stat("mama_doldur")
+
+
+# v305: kedi_hayat3d teyzesi bir kedi köşesine varınca çağırır (p: metre). 2,5 m içindeki kaplar o yarım gün dolu.
+func teyze_doldur(p: Vector2) -> void:
+	if not ENABLED:
+		return
+	var y: String = _yarim()
+	for b in FLIFE.bowls:
+		var mm: Vector2 = (b as Array)[0]
+		if mm.distance_to(p) < 2.5:
+			_dolu[y + "|" + _anahtar(mm)] = true
+	for e in _kaplar:
+		var ed: Dictionary = e
+		if bool(ed["dolu"]) or Vector2(ed["mama"]).distance_to(p) >= 2.5:
+			continue
+		ed["dolu"] = true
+		var ort = ed.get("ort")
+		if ort != null and is_instance_valid(ort):
+			(ort as Node3D).queue_free()
+		ed["ort"] = null
+		_kedi_mesh(ed)
+		var kn = ed.get("kedi")
+		if kn != null and is_instance_valid(kn):
+			(kn as Node3D).rotation.z = 0.0

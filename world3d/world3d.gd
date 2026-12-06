@@ -80,6 +80,7 @@ var shop_signs = null              # shop_signs3d.gd
 var pazar3d = null                 # pazar3d.gd
 var pazar_esnaf = null             # v126 pazar_esnaf3d.gd
 var reklam = null                  # v185 D-REKLAM pano + kaçak afiş (reklam3d.gd ENABLED)
+var mama_kabi = null               # v305 mama_kabi3d (kedi teyzesi kabı doldurunca haber verir)
 var kedi_hayat = null              # v189 D7 gezen kediler + kedi teyzesi (kedi_hayat3d.gd ENABLED)
 var pamuk = null                   # v196 D7b kayıp kedi Pamuk + gece kedi kavgası (pamuk3d.gd ENABLED)
 var kaldirim = null                # v190 D8 rögar, yangın musluğu, kiralık ilanı, değnekçi (kaldirim3d.gd ENABLED)
@@ -396,6 +397,7 @@ func setup(m) -> void:
 	var mama = preload("res://world3d/mama_kabi3d.gd").new()   # v302 boş kedi mama kabını doldurma (mama_kabi3d.gd ENABLED)
 	add_child(mama)
 	mama.setup(self)
+	mama_kabi = mama
 	ek_etkilesim.append(mama)
 	var led = preload("res://world3d/led_ekran3d.gd").new()   # v209 kavşaklarda kayan yazılı belediye LED ekranı (led_ekran3d.gd ENABLED)
 	add_child(led)

@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v305 — 06.12.2026 (test bekliyor)
+- **Kedi teyzesi ile mama kapları bağlandı (v302 devamı).** Saadet Hanım (sabah 07.00-09.30, akşam 17.30-19.30 kedi köşelerini dolaşan teyze) bir köşede mama döktüğünde o köşedeki boş mama kabı da doluyor; yanındaki kedi yemeye başlıyor.
+- O gün en az bir boş kabı sen doldurduysan, Saadet Hanım'ın menüsünde yeni seçenek: **"Ben de birkaç boş kabı doldurdum teyze."** Teyze sevinir, yarım paketini sana verir (çantaya +3 porsiyon mama, Vicdan +1; günde bir).
+- **Test:** sabah bir kedi köşesinde boş kabı doldur, sonra Saadet Hanım'ı bul ve konuş; ya da teyzenin uğradığı köşedeki boş kabın dolmasını izle.
+- **Riskler:** çok düşük; teyze köşeye 0,7 m yaklaşınca 2,5 m içindeki kaplar dolar.
+- **Kapatma:** `world3d/mama_kabi3d.gd` → `ENABLED = false` (teyze bağlantısı da susar).
+
 ## v304 — 06.12.2026 (test bekliyor)
 - **Meydanda yem alan turist (v299 güvercinlerin devamı).** Yemci teyze tezgâhdayken 40-80 saniyede bir bir turist geliyor, teyzeden yem alıyor ("One please! Bir!"), meydanın ortasına yürüyüp avucunu açıyor.
 - Sürü turistin ayağının dibine üşüşüyor; üç güvercin sırayla omzuna ve kollarına konup kanat çırpıyor. Turist "Oh my god!", "Kafama kondu!", "Take a photo, quick!" diye bağırıp gülüyor.

@@ -300,6 +300,14 @@ func hud_prompt() -> Dictionary:
 	return {}
 
 
+# v305: oyuncu bugün boş bir mama kabı doldurduysa (mama_kabi3d) teyze sevinir, yarım paketini verir (+3 porsiyon).
+func _mama_paylas() -> void:
+	Game.flags["kedi_teyze_mama"] = Game.day
+	Game.flags["mama_porsiyon"] = int(Game.flags.get("mama_porsiyon", 0)) + 3
+	Game.apply_fx({"vicdan": 1})
+	Game.toast.emit("Saadet Hanım'ın gözleri parladı: \"Sen miydin o? Ben de 'bu kabı kim doldurmuş' diyordum! Al evladım, şu yarım paket de sende dursun; benim dizler eskisi gibi değil.\" (Çantaya +3 porsiyon mama, Vicdan +1)")
+
+
 func key_e() -> bool:
 	if not ENABLED or w == null or w.main == null or _icerde():
 		return false
@@ -308,6 +316,8 @@ func key_e() -> bool:
 		var secenek: Array = [{"t": "Sohbet et", "cb": _sohbet}]
 		if int(Game.flags.get("kedi_teyze_yardim", -1)) != Game.day:
 			secenek.push_front({"t": "Mama poşetini taşı, yardım et", "cb": _yardim})
+		if int(Game.flags.get("mama_vicdan_gun", -1)) == Game.day and int(Game.flags.get("kedi_teyze_mama", -1)) != Game.day:
+			secenek.push_front({"t": "\"Ben de birkaç boş kabı doldurdum teyze.\"", "cb": _mama_paylas})   # v305 mama_kabi3d
 		secenek.append({"t": "\"Kaldırıma mama dökmek yönetmeliğe aykırı teyzeciğim...\"", "cb": _yonetmelik})
 		w.main.menu.open("Saadet Hanım (mahallenin kedi teyzesi) mama poşetiyle duruyor; peşinde kediler.", secenek)
 		return true
@@ -461,6 +471,8 @@ func _teyze_adim(delta: float, me: Vector2) -> void:
 		if dv.length() < 0.7:
 			_teyze["i"] = i + 1
 			_teyze["bekle"] = 9.0
+			if w.get("mama_kabi") != null:
+				w.mama_kabi.teyze_doldur(hd)          # v305 bu köşenin mama kabı da doldu (mama_kabi3d.gd)
 			if i + 1 >= rota.size():
 				_teyze["bitti"] = true
 		else:
