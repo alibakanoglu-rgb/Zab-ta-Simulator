@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v332 — 06.12.2026 (test bekliyor)
+- **Hamamda rehberli turist grubu (D11+ kalan).** Hafta içi 10.00-14.30 arası bazen sıcaklığın girişinde bir rehber ve 4-6 turist: kubbeyi, göbek taşını, pirinç tasları fotoğraflıyorlar. Konuşma balonlarına tur lafları karışıyor ("Fil gözü — elephant eye. No, no elephant.").
+- **Perşembe gelin hamamı:** Perşembe kadınlar saatinde (15.00-22.00) kapıya gelince "Bugün gelin hamamı (darbuka sesi)" yazıyor; E ile kapıya bakınca içeriden darbuka ve zılgıt, kına tepsili teyzeden uğur lokumu.
+- **Test:** hafta içi 11.00 civarı bir hamama gir (Çemberlitaş/Cağaloğlu civarı); Perşembe 16.00'da hamam kapısına git.
+- **Riskler:** çok düşük. **Kapatma:** `world3d/ic_sablon/hamam_ici3d.gd` → `REHBER_ON = false` / `GELIN_ON = false`.
+
 ## v331 — 06.12.2026 (test bekliyor)
 - **Okul servisleri sırayla kalkıp gidiyor (D2c kalan).** Çıkışta 16.30'da servis minibüsleri artık bir anda yok olmuyor: şoför ve hostes biniyor, servisler birer buçuk saniye arayla motor çalıştırıp yol boyunca yavaşça hızlanarak uzaklaşıyor.
 - Sabah da aynısı: 08.24'te, çocuklar indikten sonra servisler sırayla kalkıyor (eskiden 08.35'te hepsi birden kayboluyordu).

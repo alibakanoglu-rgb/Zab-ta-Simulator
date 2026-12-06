@@ -13,6 +13,19 @@ extends RefCounted
 
 const ENABLED: bool = true
 const EN_COK: int = 9
+# v332 D11+ hamam kalanları: REHBER_ON → hafta içi 10.00-14.30 bazen rehberli turist grubu soğuklukta (rehber anlatır,
+#  turistler kubbeyi/göbek taşını fotoğraflar; laf havuzuna tur lafları). GELIN_ON → Perşembe kadınlar saatinde kapıda
+#  gelin hamamı: içeriden darbuka + zılgıt, kapı önünde kına tepsili teyze, saat tabelasında "Bugün gelin hamamı" notu.
+const REHBER_ON: bool = true
+const GELIN_ON: bool = true
+const TUR_LAF: Array = ["Rehber: \"And this is the göbek taşı, the belly stone. You lie here, you sweat, you become... how to say... new.\" Turistler göbek taşına aynı anda yattı.",
+	"Rehber kubbeyi gösterdi: \"Fil gözü — elephant eye. No, no elephant.\" Bir turist yine de tavanda fil aradı.",
+	"Turist pirinç tası havaya kaldırıp fotoğrafını çekti; hamamcı uzaktan: \"O satılık değil abla, tas o tas!\"",
+	"Rehber, kese ücretini anlatırken turistlerden biri \"Is it... with soap?\" diye sordu. Tellak köpük torbasını şişirip cevap verdi.",
+	"Turist grubu peştemalleri tunik gibi giydi; hamamcı düzeltmedi: \"Turist bu, ne giyse yakışır.\""]
+const GELIN_KAPI: Array = ["Perşembe, kadınlar saati: içeriden darbuka, zılgıt ve \"Yüksek yüksek tepelere\" yükseliyor. Kapıdaki teyze kına tepsisini kucaklamış: \"Gelin hamamı oğlum, erkek giremez. Ama lokum al, uğurdur.\" Bir lokum aldın.",
+	"Kapının önünde ayakkabılar dizi dizi; içeriden kahkaha, zılgıt, bir de \"Gelinin kesesi kimde?!\" Natır abla başını uzattı: \"Bugün gelin hamamı, yarın sabah gel zabıta bey.\""]
+
 const KASA_P: Vector2 = Vector2(3.6, 1.15)
 const GOBEK_P: Vector2 = Vector2(0.0, 10.2)
 const KURNA: Array = [Vector2(-3.4, 12.5), Vector2(3.4, 12.5), Vector2(-5.2, 8.6), Vector2(-5.2, 11.2), Vector2(5.2, 8.6), Vector2(5.2, 11.2)]
@@ -219,6 +232,16 @@ func insanlar(t) -> void:
 		t._isci("yaya_genc_2", -1.0, 1.9, PI, "konus")                                      # hafta sonu kapıda sıra
 	if rng.randf() < 0.4:
 		t._isci("yaya_turist_1", 2.0, 1.0, -PI * 0.4, "tel")                                   # fiyat panosunu çeken turist
+	_tur = false
+	var h: float = Game.hour()
+	if REHBER_ON and Game.weekday() < 5 and h >= 10.0 and h < 14.5 and rng.randf() < 0.45:
+		_tur = true
+		t._isci("yaya_genc_1", -1.3, 7.7, PI * 0.5, "konus")                                  # rehber (sıcaklık girişinin solu)
+		var tp: Array = [Vector2(-2.4, 7.8), Vector2(-3.2, 8.5), Vector2(-2.5, 9.3), Vector2(-3.6, 9.6), Vector2(-1.9, 8.7), Vector2(-3.9, 7.7)]
+		var tm: Array = ["yaya_turist_1", "yaya_turist_2", "yaya_turist_1", "yaya_turist_2", "yaya_turist_2", "yaya_turist_1"]
+		for i in range(4 + rng.randi() % 3):
+			var q: Vector2 = tp[i]
+			t._isci(String(tm[i]), q.x, q.y, 0.0, "tel" if i % 2 == 0 else "dur")
 
 
 func adim(_t, _delta: float, _lp: Vector2) -> void:
@@ -330,7 +353,12 @@ func _denetim(t, dk: String) -> void:
 	Game.toast.emit("İki fiyat listesi var: Türkçesi %d ₺, İngilizcesi €40. Hamamcı: \"O avro değil beyim, 'e' harfi... eski usul.\" Tek liste, iki dilde, aynı fiyat yazıldı. Sözlü uyarı. (Amir +1)" % FIY_HAMAM)
 
 
+var _tur: bool = false
+
+
 func laf() -> Array:
+	if _tur:
+		return LAF + TUR_LAF + TUR_LAF
 	return LAF
 
 
@@ -350,6 +378,9 @@ func kapali(t, v: Dictionary) -> bool:
 	Game.advance_minutes(1)
 	var h: float = Game.hour()
 	if h >= 15.0 and h < 22.0:
+		if GELIN_ON and Game.weekday() == 3:
+			Game.toast.emit(String(GELIN_KAPI[t._rng.randi() % GELIN_KAPI.size()]))
+			return true
 		Game.toast.emit(String(KADIN[t._rng.randi() % KADIN.size()]))
 		return true
 	Game.toast.emit("%s kapalı. Kapıdaki tabela: \"ERKEKLER 07.00-15.00 · KADINLAR 15.00-22.00\". Altına tebeşirle: \"Kazan arızalıysa Cuma sabahı gelmeyin, hamamcı camide.\"" % String(v.get("n", "Hamam")))
@@ -359,6 +390,8 @@ func kapali(t, v: Dictionary) -> bool:
 func kapali_hud(_v: Dictionary) -> String:
 	var h: float = Game.hour()
 	if h >= 15.0 and h < 22.0:
+		if GELIN_ON and Game.weekday() == 3:
+			return " · Bugün gelin hamamı (darbuka sesi) · E: kapıya bak"
 		return " · Kadınlar saati · E: kapıya bak"
 	return " · E: saat tabelasını oku"
 
