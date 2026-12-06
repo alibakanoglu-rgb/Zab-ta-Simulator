@@ -529,6 +529,8 @@ func _uniforma() -> void:
 	Game.stat("harcama", 70)
 	Game.advance_minutes(40)
 	Game.flags["uniforma_temiz"] = Game.day
+	Game.flags.erase("uniforma_leke")       # v307 güvercin/toz lekesi de gider (uniforma_leke3d)
+	Game.flags.erase("uniforma_leke_tur")
 	Game.energy = mini(100, Game.energy + 3)
 	Game.stats_changed.emit()
 	Game.toast.emit("Kırk dakika bankta eşofmanla oturdun, makine 2'yi izledin. Yelek ütülü, paçada keskin çizgi; cepten iki ceza makbuzu, bir simit kâğıdı çıktı, katlanıp poşete kondu. (−70 ₺, +3 enerji)")

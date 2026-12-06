@@ -14,6 +14,8 @@ extends Node3D
 #  konar, turist çığlık atıp güler ("Oh my god!"), sonra kaçar gibi uzaklaşır. Oyuncu o an yem veriyorsa sürü
 #  oyuncuyu seçer. KAPATMA: TURIST_ON = false.
 # Bağlar: world3d.setup → ek_etkilesim (hud_prompt / key_e). Meydan yerleri Game.venues (ad listesi MEYDAN).
+# v307 sürünün ortasından geçip 8+ kuşu birden kaldırınca (%30, günde bir) omza pislik → world3d.uniforma_leke
+#  (üniforma lekeli; çeşmede/çamaşırhanede temizlenir). KAPATMA: PISLIK_ON = false.
 # KAPATMA: ENABLED = false.
 
 const ENABLED: bool = true
@@ -45,6 +47,12 @@ const YEM_AL: Array = [
 	"Avucunu açtın, en cesuru bileğine kondu. Teyze uzaktan seslendi: \"Bak, Şahin seni sevdi!\"",
 ]
 const TURIST_ON: bool = true                # v304
+const PISLIK_ON: bool = true                # v307 kalkışta omuza pislik → uniforma_leke3d
+const PISLIK_OLASI: float = 0.3
+const PISLIK_MSG: Array = [
+	"Sürü tependen havalandı... ve omzuna sıcak bir \"hediye\" bıraktı. Yemci teyze uzaktan: \"Uğurdur evladım, uğur!\" (Üniforma lekelendi)",
+	"Kanat sesleri, toz, tüy... bir de sağ omzunda beyaz bir leke. Bugün kimse seni ciddiye almayacak. (Üniforma lekelendi — çeşmede ya da çamaşırhanede temizlenir)",
+]
 const TURIST_AD: Array = ["turist", "yaya_turist_1", "yaya_turist_2"]
 const TURIST_SES: Array = ["Oh my god! Oh my god!", "Aaa, kafama kondu!", "Take a photo, quick!", "Ahaha, it tickles!",
 	"Bu kadar çok olacağını söylemediniz!"]
@@ -437,6 +445,7 @@ func _kus_adim(delta: float, pm: Vector2) -> void:
 	for k0 in kalkan:
 		_kaldir(k0, 0.0)
 	var dalga: Array = kalkan.duplicate()
+	var toplam: int = kalkan.size()
 	var tur: int = 0
 	while not dalga.is_empty() and tur < 4:
 		tur += 1
@@ -451,6 +460,14 @@ func _kus_adim(delta: float, pm: Vector2) -> void:
 					_kaldir(k2, 0.12 * float(tur) + _rng.randf() * 0.15)
 					yeni.append(k2)
 		dalga = yeni
+		toplam += yeni.size()
+	# v307 sürünün ortasından geçince büyük kalkış → omuza "hediye" (günde en çok bir kez)
+	if PISLIK_ON and toplam >= 8 and not surucu and int(Game.flags.get("guvercin_pislik", -1)) != Game.day \
+			and _rng.randf() < PISLIK_OLASI:
+		var ul = w.get("uniforma_leke")
+		if ul != null and not bool(ul.lekeli()):
+			Game.flags["guvercin_pislik"] = Game.day
+			ul.lekele("guvercin", String(PISLIK_MSG[_rng.randi() % PISLIK_MSG.size()]))
 
 
 # ---------- yemci ----------

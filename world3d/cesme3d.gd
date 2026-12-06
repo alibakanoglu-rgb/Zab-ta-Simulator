@@ -386,6 +386,9 @@ func key_e() -> bool:
 	if e.is_empty():
 		return false
 	var ops: Array = [{"t": "Su iç (avuçla)", "cb": _su_ic}, {"t": "Kitabeyi oku", "cb": _kitabe}]
+	var ul = w.get("uniforma_leke")
+	if ul != null and bool(ul.lekeli()):
+		ops.insert(0, {"t": "Omzundaki lekeyi yıka", "cb": _leke_yika})     # v307 uniforma_leke3d
 	if bool(e["kesinti"]) and int(Game.flags.get("cesme_kuyruk", -1)) != Game.day:
 		ops.insert(0, {"t": "Kuyruğu düzenle (bidonlar sıraya)", "cb": _duzenle})
 	ops.append({"t": "Sohbet et", "cb": _sohbet})
@@ -394,6 +397,18 @@ func key_e() -> bool:
 		bas = "Mahallede su yok, çeşmede var: bidonlar, tencereler, bir de çiçek sulama kabı sırada."
 	w.main.menu.open(bas, ops)
 	return true
+
+
+func _leke_yika() -> void:
+	var ul = w.get("uniforma_leke")
+	if ul == null:
+		return
+	var toz: bool = String(ul.tur()) == "toz"
+	ul.temizle()
+	Game.advance_minutes(3)
+	Game.stat("cesme_leke_yika")
+	Game.toast.emit("Avucuna su alıp omzunu ovaladın; " + ("toz çamura döndü, sonra gitti." if toz else "beyaz leke gitti, yerinde ıslak bir harita kaldı.")
+		+ " Yalaktaki güvercin seni suçlu gibi izledi. (Leke gitti; üniforma yine de çamaşırhane ister)")
 
 
 func _su_ic() -> void:

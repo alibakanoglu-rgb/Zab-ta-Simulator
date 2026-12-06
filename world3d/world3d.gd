@@ -80,6 +80,7 @@ var shop_signs = null              # shop_signs3d.gd
 var pazar3d = null                 # pazar3d.gd
 var pazar_esnaf = null             # v126 pazar_esnaf3d.gd
 var reklam = null                  # v185 D-REKLAM pano + kaçak afiş (reklam3d.gd ENABLED)
+var uniforma_leke = null           # v307 uniforma_leke3d (güvercin pisliği / halı tozu lekesi)
 var mama_kabi = null               # v305 mama_kabi3d (kedi teyzesi kabı doldurunca haber verir)
 var kedi_hayat = null              # v189 D7 gezen kediler + kedi teyzesi (kedi_hayat3d.gd ENABLED)
 var pamuk = null                   # v196 D7b kayıp kedi Pamuk + gece kedi kavgası (pamuk3d.gd ENABLED)
@@ -390,6 +391,10 @@ func setup(m) -> void:
 	add_child(mola)
 	mola.setup(self)
 	ek_etkilesim.append(mola)
+	var leke = preload("res://world3d/uniforma_leke3d.gd").new()   # v307 üniforma lekesi: güvercin pisliği / halı tozu, çeşme + çamaşırhane (uniforma_leke3d.gd ENABLED)
+	add_child(leke)
+	leke.setup(self)
+	uniforma_leke = leke
 	var guv = preload("res://world3d/meydan_guvercin3d.gd").new()   # v299 meydanlarda güvercin sürüsü + yemci teyze (meydan_guvercin3d.gd ENABLED)
 	add_child(guv)
 	guv.setup(self)

@@ -619,6 +619,9 @@ func _hali_adim(k: Dictionary, pm: Vector2) -> void:
 	if hamle and pm.distance_to(Vector2(k["alt"])) < 1.6 and int(Game.flags.get("balkon_toz", -1)) != Game.day:
 		Game.flags["balkon_toz"] = Game.day
 		Game.flags.erase("uniforma_temiz")
+		var ul = w.get("uniforma_leke")      # v307 omuzlarda görünür gri toz
+		if ul != null:
+			ul.lekele("toz")
 		Game.toast.emit("Tepene halı tozu yağdı! Üniformanın omuzları gri; yukarıdan \"Aaa, kusura bakma yavrum!\" sesi. Teyze haklı olarak kusura bakılmasını istemiyor. (Üniforma kirlendi)")
 
 

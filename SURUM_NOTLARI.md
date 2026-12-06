@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v307 — 06.12.2026 (test bekliyor)
+- **Güvercin "hediyesi" (D8b kalan).** Meydanda güvercin sürüsünün ortasından geçip bir anda 8+ kuşu havalandırırsan, bazen (günde en çok bir kez) omzuna sıcak bir hediye düşüyor: sağ omzunda beyaz leke ve önden inen damla görünür. Yemci teyze: "Uğurdur evladım, uğur!"
+- **Balkon halı tozu da artık görünür:** tepene toz yağınca iki omzun gri tozla kaplanıyor.
+- Lekeli gezerken yoldan geçenler laf atıyor (günde en çok 3): "Kısmet açılır, hemen piyango al!", "Good luck!", "Kepekli şampuan reklamı gibi olmuşsun."
+- **Temizlik:** tarihi çeşmede yeni seçenek **"Omzundaki lekeyi yıka"** (leke gider ama üniforma "temiz" sayılmaz); çamaşırhanede yıkat-ütület → leke de gider, üniforma tertemiz. Leke gün dönünce kendiliğinden kalkar.
+- **Test:** gündüz Yeni Cami önü / Beyazıt'ta sürünün tam ortasından birkaç kez koş (her büyük kalkışta %30). Sonra bir çeşmeye git, E.
+- **Riskler:** leke modelin omzuna sabit konumla oturuyor; bazı kahraman modellerinde omzun biraz üstünde/içinde kalabilir (`uniforma_leke3d.gd` `OMUZ`). **Kapatma:** `world3d/uniforma_leke3d.gd` → `ENABLED = false` (yalnız güvercin tetiği: `meydan_guvercin3d.gd` → `PISLIK_ON = false`).
+
 ## v306 — 06.12.2026 (test bekliyor)
 - **Martı simidi elden kapıyor (v298 sahil molasının devamı).** Rıhtım bankında simit koparan birinin önünde bekleyen martı artık bazen sabrını yitiriyor: kucağa süzülüyor, simidi gagalayıp kanat çırparak denize doğru kaçıyor.
 - Simidi kaptırılan şaşırıyor ("Hooop! Simidimi aldı!"), yanındaki gülüyor ("Söylemiştim, alışıyor diye!"); tek başına oturuyorsa çevreden kahkaha.
