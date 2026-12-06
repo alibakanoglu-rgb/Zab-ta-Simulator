@@ -13,11 +13,18 @@ extends Node3D
 #    150 m'den sonra görünmez. Oyuncunun 120 m çevresi kurulur; 50 m yürüyünce yeniden.
 #  * v330: aynı bayrak vapurların kıç direğinde (vapur3d, direkle sallanır) ve Kız Kulesi'nin direğinde
 #    (landmark_detail3d, rüzgâr yönüne döner: SABIT kaydı). Ortak malzeme/mesh: ortak_mat(), bayrak_dugum().
+#  * v350: belediye, hastane, karakol, vergi dairesi ve valilik binalarının çatısında da 4,5 m gönder + 1,2 m bayrak
+#    (cephe tarafında, uzaktan siluette okunur; CATI_ON). Saat kuleleri ve iskele kulelerinde de bayrak (landmark_detail3d
+#    KULE_BAYRAK). 10 Kasım'da kamu gönderlerindeki bayraklar gün boyu yarıya iner; 09.05'ten sonra yakındaysan not (YARIYA_ON).
 # Bağlar: world3d.setup. KAPATMA: ENABLED = false. Yalnız balkonlar: BALKON_ON = false. Yalnız tören: TOREN_ON = false.
 
 const ENABLED: bool = true
 const BALKON_ON: bool = true
 const TOREN_ON: bool = true
+const CATI_ON: bool = true                    # v350 kamu binası çatı gönderi
+const YARIYA_ON: bool = true                  # v350 10 Kasım yarıya indirilmiş bayrak
+const CATI_KAMU: Array = ["Belediyesi", "Hastanesi", "Karakolu", "Vergi Dairesi", "Valiliği"]
+const CATI_H: float = 4.5
 const BH = preload("res://world3d/balkon_hayat3d.gd")
 const AR = preload("res://world3d/agac_ruzgar3d.gd")
 const TR3 = preload("res://world3d/terrain3d.gd")
@@ -86,6 +93,7 @@ var _bayraklar: Array = []          # {"n": Node3D (bayrak), "dis": Vector2 (duv
 var _ruz_yon: Vector2 = Vector2(1, 0)
 var _ruz: float = 0.6
 var _toren_not: int = -1
+var _yas_not: int = -1
 
 
 func setup(world) -> void:
@@ -295,7 +303,59 @@ func _kamu_kur(pm: Vector2) -> void:
 			lb.visible = false
 			_root.add_child(lb)
 			e["lbl"] = lb
+		e["gonder"] = true
 		_bayraklar.append(e)
+		if CATI_ON:
+			_cati_kur(ad, a, f)
+
+
+# v350: kamu binasının çatısında, cepheden 2,2 m içeride gönder + bayrak. Bina yüksekliği city3d.height_at'ten.
+func _cati_kur(ad: String, a: Vector2, f: Vector2) -> void:
+	var uy: bool = false
+	for k in CATI_KAMU:
+		if ad.contains(String(k)):
+			uy = true
+			break
+	if not uy or not w.city.has_method("height_at"):
+		return
+	var rp: Vector2 = a - f * 2.2
+	var bh: float = float(w.city.height_at(int(floor(rp.x / 6.0)), int(floor(rp.y / 6.0))))
+	if bh < 5.0:
+		return
+	var y0: float = TR3.at(rp.x, rp.y) + bh
+	var boru: MeshInstance3D = MeshInstance3D.new()
+	var bm: CylinderMesh = CylinderMesh.new()
+	bm.top_radius = 0.035
+	bm.bottom_radius = 0.06
+	bm.height = CATI_H
+	bm.radial_segments = 6
+	bm.rings = 1
+	boru.mesh = bm
+	boru.material_override = _gmat
+	boru.position = Vector3(rp.x, y0 + CATI_H * 0.5, rp.y)
+	boru.visibility_range_end = 400.0
+	boru.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_root.add_child(boru)
+	var top: MeshInstance3D = MeshInstance3D.new()
+	var sm: SphereMesh = SphereMesh.new()
+	sm.radius = 0.09
+	sm.height = 0.18
+	sm.radial_segments = 8
+	sm.rings = 4
+	top.mesh = sm
+	top.material_override = _altin
+	top.position = Vector3(rp.x, y0 + CATI_H + 0.07, rp.y)
+	top.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	top.visibility_range_end = 250.0
+	_root.add_child(top)
+	var tepe: float = y0 + CATI_H - 0.7
+	var bn: Node3D = _bayrak(Vector3(rp.x, tepe, rp.y), 1.2)
+	_bayraklar.append({"n": bn, "dis": Vector2.ZERO, "okul": false, "taban": y0 + 1.0, "tepe": tepe, "x": rp.x, "z": rp.y, "lbl": null, "gonder": true})
+
+
+# v350: 10 Kasım — kamu gönderlerinde bayrak yarıda.
+func _yas_gunu() -> bool:
+	return YARIYA_ON and AR.takvim_ayi() == 11 and Game.day_of_month() == 10
 
 
 func _balkon_kur(pm: Vector2) -> void:
@@ -386,8 +446,19 @@ func _yonelt() -> void:
 func _okul_guncelle(pm: Vector2) -> void:
 	var oran: float = _okul_oran()
 	var toren: bool = TOREN_ON and _toren_mi()
+	var yas: bool = _yas_gunu()
+	if yas:
+		oran = minf(oran, 0.55)
 	for e in _bayraklar:
 		if not bool(e["okul"]):
+			if bool(e.get("gonder", false)):
+				var ny: Node3D = e["n"]
+				if is_instance_valid(ny):
+					var hy: float = lerpf(float(e["taban"]), float(e["tepe"]), 0.55) if yas else float(e["tepe"])
+					ny.position = Vector3(float(e["x"]), hy, float(e["z"]))
+					if yas and _yas_not != Game.day and not _icerde() and Game.hour() >= 9.08 and Game.hour() < 9.4 and pm.distance_to(Vector2(float(e["x"]), float(e["z"]))) < 60.0:
+						_yas_not = Game.day
+						Game.toast.emit("10 Kasım, saat 09.05'i geçiyor. Kamu binasının gönderinde bayrak yarıda; az önce şehirde sirenler çaldı, kaldırımdaki herkes bir dakika durdu. Sonra simitçi yine seslendi.")
 			continue
 		var n: Node3D = e["n"]
 		if not is_instance_valid(n):

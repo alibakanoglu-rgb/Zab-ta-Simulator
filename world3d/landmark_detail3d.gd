@@ -17,6 +17,7 @@ const MARBLE: Color = Color(0.9, 0.89, 0.86)
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const BY = preload("res://world3d/bayrak3d.gd")   # v330 Kız Kulesi bayrağı
 const GALATA_BAYRAK: bool = true                   # v341 Galata Kulesi galerisinde gönder + dalgalanan bayrak
+const KULE_BAYRAK: bool = true                     # v350 saat kulesi terası köşesinde + iskele saat kulesi tepesinde gönder ve bayrak
 
 
 static func _alem(L, top: Vector3, s: float) -> void:
@@ -318,6 +319,16 @@ static func clock_tower(L, p: Vector3, h: float) -> void:
 	L._add(L._cyl(1.3, 1.5, 2.6, 8), p + Vector3(0, y3 + 1.75, 0), Color(0.9, 0.86, 0.78))
 	L._add(L._dome(1.6), p + Vector3(0, y3 + 3.05, 0), LEAD)
 	_alem(L, p + Vector3(0, y3 + 4.65, 0), 0.8)
+	if KULE_BAYRAK and BY.ENABLED:
+		# v350: üst terasın köşesinde 4 m gönder; bayrak kubbenin omzundan yukarıda (rüzgâr içeri esse de kubbeye girmez)
+		var kp: Vector3 = p + Vector3(1.95, y3 + 0.45, 1.95)
+		L._add(L._cyl(0.04, 0.06, 4.0, 6), kp + Vector3(0, 2.0, 0), DARK)
+		L._add(L._cyl(0.09, 0.09, 0.14, 8), kp + Vector3(0, 4.05, 0), GOLD)
+		var by: Node3D = BY.bayrak_dugum(0.8)
+		by.set_meta("keep", true)
+		by.position = kp + Vector3(0, 3.55, 0)
+		L.add_child(by)
+		BY.sabit_kaydet(by)
 
 
 # Vapur iskelesi binası: suya en yakın yön bulunur; bina karadan suya uzanır, iskele suya çıkar.
@@ -363,6 +374,14 @@ static func ferry_pier(L, p: Vector3, n: String) -> void:
 	var cf: MeshInstance3D = _lb(L, root, Vector3(0, 10.8, -1.62), Vector3(1.6, 1.6, 0.06), Color(0.97, 0.96, 0.9))
 	cf.rotation.z = PI / 4.0
 	_pyramid(L, root, Vector3(0, 14.2, -0.6), Vector3(3.6, 2.4, 3.0), roof)
+	if KULE_BAYRAK and BY.ENABLED:
+		# v350: iskele saat kulesinin sivri çatısında gönder + bayrak (vapurdan ve sahilden siluette okunur)
+		_lb(L, root, Vector3(0, 16.6, -0.6), Vector3(0.08, 3.4, 0.08), DARK)
+		var by2: Node3D = BY.bayrak_dugum(1.0)
+		by2.set_meta("keep", true)
+		by2.position = Vector3(0, 17.7, -0.6)
+		root.add_child(by2)
+		BY.sabit_kaydet(by2)
 	# ad tabelası (kara tarafı)
 	var ad: String = n.split(" ")[0].replace("i", "İ").to_upper()
 	var lab: Label3D = Label3D.new()

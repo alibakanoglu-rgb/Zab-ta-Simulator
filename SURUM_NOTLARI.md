@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v350 — 06.12.2026 (test bekliyor)
+- **Çatı gönderleri ve kule bayrakları (D-GRAFİK kalan "saat kuleleri ve kamu binası çatı gönderleri").** Belediye, hastane, karakol ve vergi dairesi binalarının çatısında, cephe tarafında 4,5 m'lik gönder ve 1,2 m'lik dalgalanan bayrak var; uzaktan şehir siluetinde kamu binaları seçiliyor.
+- Saat kulelerinin üst terasının köşesinde gönder + bayrak; vapur iskelesi binalarının saat kulesinin sivri çatısında da bayrak. Hepsi rüzgârın estiği yöne açılıyor (öbür bayraklarla aynı rüzgâr).
+- **10 Kasım:** kamu binalarının (yerdeki ve çatıdaki) gönderlerinde bayraklar gün boyu yarıda; okul bayrağı da yarıdan yukarı çıkmıyor. 09.05'ten sonra bir kamu binasının yakınındaysan kısa bir not düşüyor.
+- **Test:** Fatih/Beyoğlu belediye binası, bir karakol ya da hastane çevresinde yukarı bak; Sirkeci/Kadıköy iskelesine ve bir saat kulesine (Dolmabahçe, Tophane) bak. 10 Kasım'ı görmek için takvimi 10 Kasım'a getir.
+- **Riskler:** bina yüksekliği haritadaki karodan okunuyor; bazı kamu binalarında gönder çatı korkuluğunun biraz üstünde ya da çatı içinde başlayabilir; çok geniş binalarda gönder çatı ortasına değil cepheye yakın durur. **Kapatma:** çatı gönderi `world3d/bayrak3d.gd` → `CATI_ON = false`, yarıya inme `YARIYA_ON = false`; kule bayrakları `world3d/landmark_detail3d.gd` → `KULE_BAYRAK = false`.
+
 ## v349 — 06.12.2026 (test bekliyor)
 - **Okul servisleri artık gelip yanaşıyor (D2c kalan "servislerin geliş hâlâ statik").** Okul kapısının yakınındaysan servis minibüsleri birden belirmiyor: sabah 07.42'den, öğleden sonra 15.22'den itibaren birer birer, yol boyunca yavaşlayarak gelip kapının önüne yanaşıyor.
 - Şoför ve hostes abla servis durunca kapının yanında beliriyor; o servis yanaşmadan ona çocuk koşmuyor, sabah da ondan çocuk inmiyor.
