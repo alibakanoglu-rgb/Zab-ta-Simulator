@@ -407,6 +407,10 @@ func setup(m) -> void:
 	mama.setup(self)
 	mama_kabi = mama
 	ek_etkilesim.append(mama)
+	var otomat = preload("res://world3d/mama_otomati3d.gd").new()   # v313 park kenarında belediye mama otomatı: şişe at, mama çıksın (mama_otomati3d.gd ENABLED)
+	add_child(otomat)
+	otomat.setup(self)
+	ek_etkilesim.append(otomat)
 	var led = preload("res://world3d/led_ekran3d.gd").new()   # v209 kavşaklarda kayan yazılı belediye LED ekranı (led_ekran3d.gd ENABLED)
 	add_child(led)
 	led.setup(self)

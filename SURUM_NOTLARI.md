@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v313 — 06.12.2026 (test bekliyor)
+- **Belediye mama otomatı (D7c kalan).** Parkların sokağa bakan kenarında yeşil-beyaz bir mama otomatı: "MAMA OTOMATI" başlığı, pati izi, yeşil yazılı ekran ("ŞİŞE AT — MAMA ÇIKSIN"), pet şişe ağzı, altta mama oluğu ve tepsi.
+- **E:** "Etraftan pet şişe topla, at" (3 dk) → makine tepsiye mama döker, avuçlayıp çantana koyarsın: **+2 porsiyon mama** (mahalledeki boş kedi/köpek kaplarını doldurmak için; v302 çantasıyla ortak). Günde bir kez.
+- Bazı günler otomat **arızalı** (ekran kırmızı, "ARIZALI — Alo 153"): kapağın yanına vur (bazen çalışır, "Teknoloji de Türk usulü tamir olur") ya da telsizden arızayı bildir (Amir +1).
+- **Test:** bir parkın (ör. Gülhane, Yıldız, Maçka) sokak kenarına git; otomat parkın girişine yakın kenarda.
+- **Riskler:** yer seçimi karo düzeyinde (parkın sokağa komşu karosu, kenardan 0,8 m içeride); park bankı ya da sokak eşyasıyla çakışabilir. **Kapatma:** `world3d/mama_otomati3d.gd` → `ENABLED = false`.
+
 ## v312 — 06.12.2026 (test bekliyor)
 - **Köpek mama kabı (D7c kalan).** Kaldırımda uyuyan, kulağı sarı küpeli sokak köpeklerinin metal mama kabı da artık bazen boş: kabın yalanmış dibi görünüyor, yaklaşınca köpek "Hav?" diyor, kuyruğu yere vuruyor.
 - Boş kabın yanında **E**: kedi kaplarıyla aynı menü — çantadaki mamadan doldur ya da yakındaki bakkaldan paket al. Dolunca "Hav! Hav!" ve sevimli bir not ("Köpeğe kedi maması verdin. Burun kıvırmadı: sokakta seçici olan yaşamaz.").
