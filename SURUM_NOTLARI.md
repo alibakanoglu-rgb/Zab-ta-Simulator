@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v260 — 06.12.2026 (test bekliyor)
+- **Kedi çöp poşetini çekip dağıtıyor (D7c, kediler devamı).** Akşam 19.00'dan sabah 08.00'e kadar çevrendeki çöp konteynerlerinin bazılarında kapağın üstünde bir kedi oturuyor. Yaklaşınca (26 m) sahne oynuyor: kedi poşete eğiliyor, "miyav" diye yere atlıyor, siyah poşeti dişleriyle geri geri kaldırıma sürüklüyor, poşet yırtılıyor; portakal kabuğu, köfte kâğıdı, yoğurt kabı etrafa saçılıyor, kedi oturup ziyafete başlıyor.
+- **E (dağılmış çöpün yanında):** topla ve konteynere at (3 dk, Vicdan +1 — kedi kapağa çıkıp sana sırtını dönüyor), poşete bak: saatsiz çöpün sahibi kargo etiketinden/faturadan çıkıyor (günde bir, Amir +1), kediyi sev.
+- Taşma yığını (çöp denetimi) olan konteynerde sahne çıkmıyor; aynı gece geri döndüğünde sahne baştan oynamıyor, dağılmış hâli duruyor.
+- **Test:** akşam 20.00'den sonra yarımadada konteynerli bir sokakta yürü (konteynerlerin ~%35'inde kedi var), kapağın üstündeki kediye yaklaş.
+- **Riskler:** düşük. Yokuşlu sokakta poşet/kedi zemine biraz gömük ya da havada görünebilir; kedinin atladığı yer bir direğe/araca denk gelebilir.
+- **Kapatma:** `world3d/kedi_cop3d.gd` → `ENABLED = false`.
+
 ## v259 — 06.12.2026 (test bekliyor)
 - **Işığı sönük kavşakta trafik karmaşası (D-OLAY2, elektrik kesintisi devamı).** Kesinti alanındaki kavşaklarda araçlar artık durmadan geçmiyor: her sürücü durma çizgisinde 1-3 saniye durup bakınıyor, sonra geçiyor. Arkada kuyruk birikiyor, kimin önce geçeceği belli değil; yakındaysan kornalar ve balonlar: "Işık yok diye yol senin mi oldu!", "Sağdan gelen önce! Hangi sağ?", "Bir zabıta yok mu şurada!"
 - **El işaretiyle yönetmenin farkı:** oyuncu kavşağı düdükle yönetirken (v249) o kavşakta bakınma ve korna biter, araçlar senin döngüne uyar.

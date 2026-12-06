@@ -273,6 +273,10 @@ func setup(m) -> void:
 	add_child(asansor_mahsur)
 	asansor_mahsur.setup(self)
 	ek_etkilesim.insert(ek_etkilesim.find(apt_kapi), asansor_mahsur)   # apartman kapısının E'sinden önce sorulur
+	var kedi_cop = preload("res://world3d/kedi_cop3d.gd").new()   # v260 kedi konteynerden poşet çekip dağıtır (kedi_cop3d.gd ENABLED)
+	add_child(kedi_cop)
+	kedi_cop.setup(self)
+	ek_etkilesim.append(kedi_cop)
 	sokak_tipleri = preload("res://world3d/sokak_tipleri3d.gd").new()
 	add_child(sokak_tipleri)
 	sokak_tipleri.setup(self)
