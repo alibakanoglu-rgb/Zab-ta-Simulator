@@ -16,6 +16,10 @@ extends Node3D
 # v306 kalan "martının simidi elden kapması": gündüz, oyuncu yakınken ve o bankta uyarı yapılmamışsa bankın martısı
 #  günde en çok bir kez simit koparan kişinin kucağına süzülür, simidi gagalayıp denize doğru uçar; kişi şaşırır, yanındaki
 #  güler. O bankın menüsünde "Bir simit de benden" (15 ₺, Vicdan +1) seçeneği açılır. KAPATMA: KAP_ON = false.
+# v310 kalan "çaycının semaverli tezgâhı": çaycı ilk banka yanında katlanır masa + semaver (buharlı) + tüp + bardaklar +
+#  tabure + "ÇAY 10 ₺" kartonu kurar; her tur bitince tezgâha dönüp demliği tazeler (6-8 sn), sonra yeni tura çıkar.
+#  Çaycı turdayken tezgâhın yanında E: "semaverden kendin doldur, parayı tabağa bırak" (10 ₺) ya da bırakmadan iç
+#  (Vicdan −1, ara ara biri görür). KAPATMA: TEZGAH_ON = false.
 # KAPATMA: ENABLED = false (banklar eskisi gibi boş kalır).
 
 const ENABLED: bool = true
@@ -58,6 +62,9 @@ const CAYCI_SOHBET: Array = [
 	"Çaycı: \"Martılar beni tanır, tepsiye konmazlar. Bir kere kondu, o da Kadıköylüydü, yabancı.\"",
 ]
 const MARTI_SES: Array = ["Kiyaaa!", "Kyak kyak!", "Kiiii-yah!"]
+const TEZGAH_ON: bool = true                # v310 çaycının semaverli tezgâhı
+const TZ: String = "#tezgah"
+const TEZGAH_SES: Array = ["Demlik tazeleniyor, iki dakika!", "Su kaynadı, çay geliyor!", "Semaver bugün nazlı..."]
 const KAP_ON: bool = true                   # v306 martı simidi elden kapar
 const KAP_OLASI: float = 0.45               # zamanlayıcı dolunca kapma olasılığı (yoksa yeniden kurulur)
 const KAP_FIYAT: int = 15
@@ -545,6 +552,8 @@ func _yakindaki() -> String:
 func hud_prompt() -> Dictionary:
 	if _cayci_yakin():
 		return {"prompt": "Sahil çaycısı", "prompt_sub": "E: bir çay al (%d ₺) · sohbet" % CAY_FIYAT, "prompt_key": "E"}
+	if _tezgah_yakin() and int(Game.flags.get("sahil_tezgah", -1)) != Game.day:
+		return {"prompt": "Çaycının tezgâhı (çaycı turda)", "prompt_sub": "E: semaverden kendin doldur", "prompt_key": "E"}
 	var k: String = _yakindaki()
 	if k == "":
 		return {}
@@ -560,6 +569,13 @@ func key_e() -> bool:
 			{"t": "Bir çay al (%d ₺)" % CAY_FIYAT, "cb": _cay_al},
 			{"t": "Sohbet et", "cb": func() -> void: Game.toast.emit(String(CAYCI_SOHBET[_rng.randi() % CAYCI_SOHBET.size()]))},
 			{"t": "Kolay gelsin", "cb": func() -> void: pass},
+		])
+		return true
+	if _tezgah_yakin() and int(Game.flags.get("sahil_tezgah", -1)) != Game.day:
+		w.main.menu.open("Semaver fokurduyor, bardaklar sıralı, tabakta birkaç bozuk para. Çaycı ileride bankların önünde.", [
+			{"t": "Kendin doldur, parayı tabağa bırak (%d ₺)" % CAY_FIYAT, "cb": _kendin_doldur.bind(true)},
+			{"t": "Doldur, iç... parayı sonra (Vicdan −1)", "cb": _kendin_doldur.bind(false)},
+			{"t": "Dokunma, çaycıyı bekle", "cb": func() -> void: pass},
 		])
 		return true
 	var k: String = _yakindaki()
@@ -665,10 +681,18 @@ func _cayci_denetle(pm: Vector2) -> void:
 	for k2 in 4:
 		_kutu(tr, Vector3(0.04, 0.075, 0.04), Vector3(-0.1 + float(k2 % 2) * 0.2, 0.045, -0.08 + floor(float(k2) / 2.0) * 0.16), Color(0.62, 0.16, 0.06))
 	_cayci = {"d": d, "n": nd, "tepsi": tr, "p": bas, "hedef": en_k, "bekle": 1.0, "ses_t": _rng.randf_range(4.0, 10.0), "gecti": [en_k]}
+	if TEZGAH_ON:
+		var eb: Dictionary = _ler[en_k]
+		var fc: Vector3 = eb["face"]
+		var yan: Vector3 = Vector3(fc.z, 0.0, -fc.x).normalized()
+		var tp: Vector3 = Vector3(eb["on"]) + yan * 2.4 - fc * 0.35
+		_cayci["tezgah"] = _tezgah_kur(tp, float(eb["yaw"]))
+		_cayci["tz_p"] = tp
+		_cayci["tz_on"] = tp + fc * 0.75
 
 
 func _cayci_kaldir() -> void:
-	for nm in ["n", "tepsi"]:
+	for nm in ["n", "tepsi", "tezgah"]:
 		var n = _cayci.get(nm)
 		if n != null and is_instance_valid(n):
 			(n as Node3D).queue_free()
@@ -710,6 +734,27 @@ func _cayci_adim(delta: float) -> void:
 			c["hedef"] = _cayci_sonraki()
 			if String(c["hedef"]) == "":
 				c["bekle"] = 4.0
+				if c.has("tz_on") and hk != TZ:
+					c["hedef"] = TZ
+					c["bekle"] = 0.0
+	elif hk == TZ:
+		var th: Vector3 = c["tz_on"]
+		var tv: Vector3 = th - p
+		tv.y = 0.0
+		if tv.length() < 0.15:
+			c["bekle"] = _rng.randf_range(6.0, 8.0)
+			var tzp: Vector3 = c["tz_p"]
+			var bk: Vector3 = tzp - p
+			nd.rotation.y = atan2(-bk.x, -bk.z)
+			if w.main.player.position.distance_to(Vector2(p.x, p.z) * PX) < 16.0 * PX:
+				_balon(String(TEZGAH_SES[_rng.randi() % TEZGAH_SES.size()]), p + Vector3(0.0, 2.0, 0.0), Color(1.0, 0.95, 0.8))
+		else:
+			var st2: float = minf(tv.length(), CAYCI_HIZ * delta)
+			p += tv.normalized() * st2
+			p.y = lerpf(p.y, th.y, clampf(delta * 3.0, 0.0, 1.0))
+			c["p"] = p
+			d["yuru"] = true
+			nd.rotation.y = lerp_angle(nd.rotation.y, atan2(-tv.x, -tv.z), clampf(delta * 8.0, 0.0, 1.0))
 	elif not _ler.has(hk):
 		c["hedef"] = _cayci_sonraki()
 		if String(c["hedef"]) == "":
@@ -746,6 +791,113 @@ func _cayci_adim(delta: float) -> void:
 		c["ses_t"] = _rng.randf_range(14.0, 26.0)
 		if w.main.player.position.distance_to(Vector2(p.x, p.z) * PX) < 20.0 * PX:
 			_balon(String(CAYCI_SES[_rng.randi() % CAYCI_SES.size()]), p + Vector3(0.0, 2.0, 0.0), Color(1.0, 0.95, 0.8))
+
+
+# v310 katlanır masa + semaver + tüp + bardaklar + tabure + karton. Yerel −Z = suya (bank yönü).
+func _tezgah_kur(p: Vector3, yaw: float) -> Node3D:
+	var r: Node3D = Node3D.new()
+	add_child(r)
+	r.position = p
+	r.rotation.y = yaw
+	var ahsap: Color = Color(0.55, 0.38, 0.22)
+	var krom: Color = Color(0.8, 0.8, 0.82)
+	_kutu(r, Vector3(0.8, 0.035, 0.5), Vector3(0.0, 0.72, 0.0), ahsap)
+	for sx in [-0.36, 0.36]:
+		for sz in [-0.2, 0.2]:
+			_kutu(r, Vector3(0.03, 0.7, 0.03), Vector3(sx, 0.35, sz), Color(0.3, 0.3, 0.32))
+	# semaver: gövde + bel + baca + üstte demlik
+	var gov: MeshInstance3D = MeshInstance3D.new()
+	var cm: CylinderMesh = CylinderMesh.new()
+	cm.top_radius = 0.11
+	cm.bottom_radius = 0.13
+	cm.height = 0.34
+	cm.radial_segments = 12
+	gov.mesh = cm
+	var km: StandardMaterial3D = _mat(krom)
+	km.metallic = 0.7
+	gov.material_override = km
+	gov.position = Vector3(-0.18, 0.92, 0.0)
+	gov.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	gov.visibility_range_end = 55.0
+	r.add_child(gov)
+	_kutu(r, Vector3(0.2, 0.05, 0.2), Vector3(-0.18, 0.765, 0.0), krom)
+	_kutu(r, Vector3(0.12, 0.06, 0.12), Vector3(-0.18, 1.12, 0.0), krom)
+	_kutu(r, Vector3(0.13, 0.11, 0.13), Vector3(-0.18, 1.2, 0.0), Color(0.86, 0.86, 0.9))
+	_kutu(r, Vector3(0.05, 0.03, 0.03), Vector3(-0.18, 0.86, -0.13), Color(0.75, 0.6, 0.25))   # musluk
+	# buhar
+	var bh: CPUParticles3D = CPUParticles3D.new()
+	bh.amount = 10
+	bh.lifetime = 1.6
+	bh.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	bh.emission_sphere_radius = 0.03
+	bh.direction = Vector3.UP
+	bh.spread = 12.0
+	bh.gravity = Vector3(0.0, 0.25, 0.0)
+	bh.initial_velocity_min = 0.15
+	bh.initial_velocity_max = 0.3
+	bh.scale_amount_min = 0.5
+	bh.scale_amount_max = 1.2
+	var qm: QuadMesh = QuadMesh.new()
+	qm.size = Vector2(0.08, 0.08)
+	var bm: StandardMaterial3D = StandardMaterial3D.new()
+	bm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	bm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	bm.albedo_color = Color(1.0, 1.0, 1.0, 0.35)
+	qm.material = bm
+	bh.mesh = qm
+	bh.position = Vector3(-0.18, 1.28, 0.0)
+	bh.visibility_range_end = 35.0
+	r.add_child(bh)
+	# bardak sırası + şeker kutusu + bozuk para tabağı
+	for i in 5:
+		_kutu(r, Vector3(0.04, 0.07, 0.04), Vector3(0.05 + float(i % 3) * 0.07, 0.775, -0.08 + floor(float(i) / 3.0) * 0.09), Color(0.85, 0.88, 0.9, 1.0))
+	_kutu(r, Vector3(0.1, 0.06, 0.07), Vector3(0.28, 0.77, 0.1), Color(0.9, 0.85, 0.3))
+	_kutu(r, Vector3(0.12, 0.012, 0.12), Vector3(0.28, 0.745, -0.12), Color(0.92, 0.92, 0.95))
+	# tüp (masanın altında) + tabure + karton
+	var tup: MeshInstance3D = _kutu(r, Vector3(0.2, 0.42, 0.2), Vector3(-0.15, 0.21, 0.05), Color(0.75, 0.15, 0.12))
+	tup.name = "tup"
+	_kutu(r, Vector3(0.3, 0.03, 0.3), Vector3(0.0, 0.42, 0.6), Color(0.2, 0.35, 0.6))
+	for sx in [-0.12, 0.12]:
+		_kutu(r, Vector3(0.025, 0.42, 0.025), Vector3(sx, 0.21, 0.6), Color(0.2, 0.35, 0.6))
+	_kutu(r, Vector3(0.34, 0.22, 0.01), Vector3(0.18, 0.6, -0.26), Color(0.72, 0.58, 0.4), Vector3(0.12, 0.0, 0.0))
+	var lb: Label3D = Label3D.new()
+	lb.text = "ÇAY %d ₺" % CAY_FIYAT
+	lb.font = FONT
+	lb.font_size = 32
+	lb.pixel_size = 0.0035
+	lb.outline_size = 0
+	lb.modulate = Color(0.12, 0.1, 0.1)
+	lb.position = Vector3(0.18, 0.6, -0.27)
+	lb.rotation = Vector3(-0.12, PI, 0.0)
+	lb.visibility_range_end = 25.0
+	r.add_child(lb)
+	return r
+
+
+func _tezgah_yakin() -> bool:
+	if _cayci.is_empty() or not _cayci.has("tz_p") or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
+		return false
+	var p: Vector3 = _cayci["tz_p"]
+	return Vector2(p.x, p.z).distance_to(w.main.player.position / PX) < 1.9
+
+
+func _kendin_doldur(oder: bool) -> void:
+	Game.flags["sahil_tezgah"] = Game.day
+	if oder:
+		if int(Game.money) < CAY_FIYAT:
+			Game.toast.emit("Bardağı doldurdun, cebine uzandın: bozuk yok. Bardağı geri koydun; semaver sana kırgın kırgın fokurdadı.")
+			return
+		Game.apply_fx({"para": -CAY_FIYAT})
+		Game.toast.emit("Semaverin musluğunu açtın, bardağı doldurdun, on lirayı tabağa bıraktın. Uzaktan çaycı el salladı: \"Helal olsun amirim, kimse bırakmaz!\"")
+		Game.stat("sahil_tezgah_durust")
+	else:
+		Game.apply_fx({"vicdan": -1})
+		if _rng.randf() < 0.5:
+			Game.toast.emit("Çayı doldurup içtin, para bırakmadın. Banktaki teyze gözlüğünün üstünden baktı: \"Zabıta da olsa çayın parası verilir evladım.\" (Vicdan −1)")
+		else:
+			Game.toast.emit("Çay sıcaktı, tabak boş kaldı. Kimse görmedi... ama martı gördü. (Vicdan −1)")
+		Game.stat("sahil_tezgah_bedava")
 
 
 func _cayci_yakin() -> bool:

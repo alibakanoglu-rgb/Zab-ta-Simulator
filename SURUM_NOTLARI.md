@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v310 — 06.12.2026 (test bekliyor)
+- **Sahil çaycısının semaverli tezgâhı (v301 devamı).** Çaycı artık rıhtımda bir bankın yanına tezgâh kuruyor: katlanır masa, buharı tüten krom semaver, üstünde demlik, sıra sıra ince belli bardaklar, şeker kutusu, bozuk para tabağı, masanın altında tüp, yanında tabure ve "ÇAY 10 ₺" kartonu.
+- Her tur bitince çaycı tezgâha dönüp demliği tazeliyor ("Demlik tazeleniyor, iki dakika!"), sonra yeniden bankların önünde dolaşıyor.
+- Çaycı turdayken tezgâhın yanında **E**: semaverden kendin doldur, **parayı tabağa bırak** (10 ₺; çaycı uzaktan "Helal olsun amirim!") ya da **bırakmadan iç** (Vicdan −1; banktaki teyze ya da martı görür). Günde bir kez.
+- **Test:** sahil molası saatlerinde (hafta sonu 08.00-12.30; hafta içi 07.00-09.30 / 16.30-19.30) en az iki bankın dolu olduğu rıhtıma git.
+- **Riskler:** tezgâh ilk bankın 2,4 m yanına kuruluyor; çok sık bank dizilen yerde komşu bankın ucuna değebilir. **Kapatma:** `world3d/sahil_mola3d.gd` → `TEZGAH_ON = false`.
+
 ## v309 — 06.12.2026 (test bekliyor)
 - **Bankalara kepenk (D1b kalan).** Banka şubelerinin kapısında artık metal kepenk kutusu ve yan raylar var; şube kapalıyken (hafta sonu, 09.00 öncesi, 17.00 sonrası) oluklu kepenk inik duruyor, altta asma kilitler.
 - Kepengin üstünde bantlı bir kâğıt: "Mesai saatlerimiz — Hafta içi 09.00-17.00 — Paramatik 7/24 →". Yanındaki ATM açık kalıyor.
