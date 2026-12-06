@@ -8,6 +8,8 @@ extends CanvasLayer
 #  * Klavye 1-4 / E (Esc: kolu bırak = hükmen mağlup); seçenek satırları fareyle de tıklanır. Açıkken oyun duraklar (Game.paused).
 # Bağlar: world3d/ic_sablon/netkafe_ici3d.gd (_ps, PS_MINI_ON) bu düğümü main'e ekler ve bitince sonucu alır.
 # KAPATMA: netkafe_ici3d.gd → PS_MINI_ON = false (eski rastgele sonuç).
+# v336: rövanş (R tuşu, seri bitince; ücreti netkafe öder, en çok 2) + zorluk (turnuva turları) + başlık.
+#  ac(rakip, cb, {"zor": 0..1, "baslik": String, "rovans": Callable() -> bool}). Eski çağrı biçimi aynen çalışır.
 
 const S = preload("res://ui/style.gd")
 const SOL: int = 0
@@ -40,6 +42,14 @@ var _top_x: float = 0.5
 var _top_y: float = 1.0               # 1 penaltı noktası, 0 kale çizgisi
 var _top_gol: bool = false
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _zor: float = 0.0                 # 0 mahalle genci .. 1 turnuva finalisti
+var _baslik: String = "PS PENALTI"
+var _rovans: Callable = Callable()
+var _rovans_n: int = 0
+const ROVANS_MAX: int = 2
+const ROVANS_LAF: Array = ["%s kolu geri aldı: \"Rövanş mı? Gel bakalım. Bu sefer kaleye ben geçiyorum, kanepe şahit.\"",
+	"%s: \"İkinci maç ciddi abi, ısındık artık.\" Kanepeden biri çekirdek dağıtmaya başladı.",
+	"Kasadaki abi saate baktı ama ses etmedi. %s: \"Son maç, sonra eve. Annem aradı.\""]
 
 
 func _ready() -> void:
@@ -69,9 +79,20 @@ func _ready() -> void:
 
 
 # cb(sonuc: int): 1 kazandın, 0 berabere (elektrik gitti), -1 kaybettin.
-func ac(rakip: String, cb: Callable) -> void:
+func ac(rakip: String, cb: Callable, sec: Dictionary = {}) -> void:
 	_rakip = rakip
 	_cb = cb
+	_zor = clampf(float(sec.get("zor", 0.0)), 0.0, 1.0)
+	_baslik = String(sec.get("baslik", "PS PENALTI"))
+	_rovans = sec.get("rovans", Callable())
+	_rovans_n = 0
+	_basla()
+	if sec.has("giris"):
+		_yorum = String(sec["giris"])
+	_render()
+
+
+func _basla() -> void:
 	_biz.clear()
 	_onlar.clear()
 	_son.clear()
@@ -81,7 +102,6 @@ func ac(rakip: String, cb: Callable) -> void:
 	active = true
 	_panel.visible = true
 	Game.paused = true
-	_render()
 
 
 func _sifirla_cizim() -> void:
@@ -103,6 +123,8 @@ func _tus(k: int) -> void:
 	if _sira == "bitti":
 		if k == KEY_E or k == KEY_ENTER or k == KEY_SPACE or k == KEY_ESCAPE:
 			_kapat()
+		elif k == KEY_R and _rovans_var():
+			_rovans_yap()
 		return
 	if k == KEY_ESCAPE:
 		_yorum = "Kolu bıraktın. %s: \"Hükmen mağlup abi, kusura bakma.\"" % _rakip
@@ -140,8 +162,13 @@ func _at(yon: int) -> void:
 		elif tekrar == SAG:
 			p_sol = 0.25
 			p_sag = 0.7
+	# zorluk: kaleci yerinde kalmayı ve doğru köşeyi daha sık bilir
+	p_sol -= 0.06 * _zor
+	p_sag -= 0.06 * _zor
 	var z: float = _rng.randf()
 	var kaleci: int = SOL if z < p_sol else (SAG if z < p_sol + p_sag else ORTA)
+	if yon != PANENKA and yon != ORTA and _rng.randf() < 0.22 * _zor:
+		kaleci = yon
 	_son.append(ORTA if yon == PANENKA else yon)
 	var gol: bool = false
 	var aut: bool = false
@@ -171,8 +198,9 @@ func _at(yon: int) -> void:
 func _tut(yon: int) -> void:
 	# rakip huyu: sağı sever, bazen direk
 	var z: float = _rng.randf()
-	var atis: int = SAG if z < 0.45 else (SOL if z < 0.8 else ORTA)
-	var direk: bool = _rng.randf() < 0.1
+	var p_sag: float = 0.45 - 0.1 * _zor          # usta rakip huyunu daha az belli eder
+	var atis: int = SAG if z < p_sag else (SOL if z < p_sag + 0.35 + 0.05 * _zor else ORTA)
+	var direk: bool = _rng.randf() < 0.1 * (1.0 - 0.6 * _zor)
 	var gol: bool = not direk and yon != atis
 	if direk:
 		_yorum = DIREK
@@ -230,11 +258,41 @@ func _kontrol() -> void:
 	_panel.set_meta("sonuc", sonuc)
 
 
+func _rovans_var() -> bool:
+	return _rovans.is_valid() and _rovans_n < ROVANS_MAX
+
+
+# Önceki sonucu işler (cb), ücreti netkafe'ye ödetir; ödenirse aynı rakiple yeni seri başlar.
+func _rovans_yap() -> void:
+	var sonuc: int = int(_panel.get_meta("sonuc", 0))
+	if _cb.is_valid():
+		_cb.call(sonuc)
+	if not bool(_rovans.call()):
+		_rovans = Callable()
+		_yorum += "\n\nRövanşa para yetmedi. %s: \"Tamam abi, maaş gününe kalsın.\"" % _rakip
+		_panel.set_meta("sonuc", 9)    # 9: sonuç zaten işlendi, kapanışta tekrar işleme
+		_render()
+		return
+	_rovans_n += 1
+	var onceki: int = sonuc
+	_basla()
+	_yorum = String(ROVANS_LAF[(_rovans_n - 1) % ROVANS_LAF.size()]) % _rakip
+	if onceki < 0:
+		_zor = minf(1.0, _zor + 0.1)   # kazanan rakip havaya girer, daha dikkatli oynar
+		_yorum += " (Rakip kazanmanın havasında; kaleci daha dikkatli.)"
+	elif onceki > 0:
+		_yorum += " (Rakip hırslı: \"Bu sefer yok!\")"
+	_render()
+
+
 func _kapat() -> void:
 	active = false
 	_panel.visible = false
 	Game.paused = false
 	var sonuc: int = int(_panel.get_meta("sonuc", 0))
+	_panel.set_meta("sonuc", 0)
+	if sonuc == 9:
+		return
 	if _cb.is_valid():
 		_cb.call(sonuc)
 
@@ -250,7 +308,7 @@ func _isaret(a: Array, n: int) -> String:
 
 
 func _render() -> void:
-	var t: String = "PS PENALTI — Sen vs %s\n" % _rakip
+	var t: String = "%s — Sen vs %s\n" % [_baslik, _rakip]
 	var n: int = maxi(5, maxi(_biz.size(), _onlar.size()))
 	t += "Sen:   %s   (%d)\nRakip: %s   (%d)\n\n" % [_isaret(_biz, n), _say(_biz), _isaret(_onlar, n), _say(_onlar)]
 	t += _yorum
@@ -259,6 +317,8 @@ func _render() -> void:
 	var o: Array = []
 	if _sira == "bitti":
 		o.append([KEY_E, "Kolu bırak"])
+		if _rovans_var():
+			o.append([KEY_R, "Rövanş iste (bir maç daha, ücret kasaya)"])
 	elif _sira == "at":
 		o.append([KEY_1, "Sol köşeye vur"])
 		o.append([KEY_2, "Ortaya sert"])
@@ -272,7 +332,7 @@ func _render() -> void:
 		var a: Array = it
 		var k: int = int(a[0])
 		var row: HBoxContainer = S.hbox(10)
-		row.add_child(S.keycap("E" if k == KEY_E else str(k - KEY_0)))
+		row.add_child(S.keycap("E" if k == KEY_E else ("R" if k == KEY_R else str(k - KEY_0))))
 		row.add_child(S.wrap(S.label(String(a[1]), 18, S.TEXT, "SemiBold"), 600))
 		_opts.add_child(row)
 		S.clickable(row, _tus.bind(k))

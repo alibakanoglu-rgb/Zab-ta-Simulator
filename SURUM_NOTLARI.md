@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v336 — 06.12.2026 (test bekliyor)
+- **PS maçında rövanş (D17 kalan).** Penaltı serisi bitince **R** tuşu: "Rövanş iste". Ücret (80 ₺) yeniden kasaya gider, aynı rakiple yeni seri başlar. En çok iki rövanş; seni yenen rakip havaya girer, kalecisi daha dikkatli oynar.
+- **Cuma ve Cumartesi akşamı PS turnuvası.** 19.00-23.30 arası internet kafenin kasasında yeni satır: "PS TURNUVASI — katılım 150 ₺". Çeyrek final, yarı final, final: her turda rakip kaleci köşeleri daha iyi okuyor, rakip atıcı huyunu daha az belli ediyor.
+- Elektrik giderse (ani ölümde eşitlik) kura atılıyor. Elenince teselli lafları; şampiyon olursan 600 ₺ ödül, enerji +15 ve plastik kupa (`ps_kupa`). Turnuva günde bir kez.
+- PS köşesinde E: turnuva akşamı kalabalığı ve kasa camındaki tablo lafı.
+- **Test:** Cuma ya da Cumartesi akşamı bir internet kafeye gir (Beyazıt/Kadıköy), kasada E → PS TURNUVASI. Normal maçta seri bitince R.
+- **Riskler:** turlar arka arkaya açılır (pencere kapanıp hemen yenisi gelir). **Kapatma:** `world3d/ic_sablon/netkafe_ici3d.gd` → `ROVANS_ON = false` / `TURNUVA_ON = false`.
+
 ## v335 — 06.12.2026 (test bekliyor)
 - **Gişe salonunda insanlar artık yürüyor (D13 kalan).** Vergi dairesi ve POSTAŞ şubesinde ekranda numara ilerleyince bekleme koltuklarından biri kalkıyor, koltuk sıralarının arasındaki koridordan yürüyüp çağrılan gişeye gidiyor.
 - O gişede işini bitiren vatandaş da sağ koridordan kapıya yürüyüp çıkıyor; salon zamanla seyreliyor.

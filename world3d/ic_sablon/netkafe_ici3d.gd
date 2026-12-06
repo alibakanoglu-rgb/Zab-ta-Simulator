@@ -337,6 +337,8 @@ func key_e(t, lp: Vector2) -> bool:
 			{"t": "Bilgisayar, 1 saat — %d ₺" % FIY_PC, "cb": _pc.bind(t)},
 			{"t": "PS maçı (rakip mahalleli genç) — %d ₺" % FIY_PS, "cb": _ps.bind(t)},
 			{"t": "Tost + kola — %d ₺" % FIY_TOST, "cb": _tost}]
+		if turnuva_vakti() and not Game.flags.has(_turnuva_bayrak()):
+			ops2.insert(2, {"t": "PS TURNUVASI (8 kişi, 3 tur, ödül %d ₺) — katılım %d ₺" % [TURNUVA_ODUL, FIY_TURNUVA], "cb": _turnuva.bind(t)})
 		var dk: String = "netkafe_den_%d_%d" % [int(t._v.get("id", 0)), Game.day]
 		if not Game.flags.has(dk):
 			ops2.append({"t": "Denetim: yaş sınırı + çalışma ruhsatı (zabıta)", "cb": _denetim.bind(t, dk)})
@@ -345,6 +347,9 @@ func key_e(t, lp: Vector2) -> bool:
 		return true
 	if lp.distance_to(PS_P) < 1.2:
 		Game.advance_minutes(3)
+		if turnuva_vakti():
+			Game.toast.emit("Turnuva akşamı: kanepede sekiz kişi, ayakta beş kişi daha. Kasanın camında el yazısı tablo, %s. Kupa tost makinesinin üstünde parlıyor." % ("adının yanında bir yıldız var" if Game.flags.has("ps_kupa") else "yazılmak için kasaya git"))
+			return true
 		Game.toast.emit(String(LAF_N[t._rng.randi() % 2]))
 		return true
 	return false
@@ -390,6 +395,84 @@ func _ps_sonuc(sonuc: int) -> void:
 	Game.stats_changed.emit()
 
 
+# ---------- v336 rövanş + Cuma/Cumartesi akşamı PS turnuvası ----------
+# KAPATMA: ROVANS_ON = false (rövanş seçeneği çıkmaz), TURNUVA_ON = false (kasada turnuva satırı çıkmaz).
+const ROVANS_ON: bool = true
+const TURNUVA_ON: bool = true
+const FIY_TURNUVA: int = 150
+const TURNUVA_ODUL: int = 600
+const TUR_AD: Array = ["Çeyrek final", "Yarı final", "FİNAL"]
+const TUR_ZOR: Array = [0.25, 0.55, 0.9]
+const TUR_RAKIP: Array = [["Okuldan kaçmayan Mert", "Kanepe kralı Furkan", "Annesi arayan Yiğit"],
+	["Kolu kendi getiren Barış", "Kulaklıklı Arda", "Lakabı 'Hoca' olan Sinan"],
+	["Üç dönemdir şampiyon Kasım Abi", "Kafenin efsanesi 'Kol' Cemil"]]
+const TUR_GIRIS: Array = ["Turnuva tablosu kasanın camına bantlanmış. Çeyrek final, maç 0-0 bitti; penaltılar. Kanepe tıklım tıklım.",
+	"Yarı final! Kasadaki abi müziği kıstı, tost makinesini kapattı. Rakibin kolu kendi getirmiş, ısıtıyor.",
+	"FİNAL. Kapının önüne bile insan birikti; biri telefonla canlı yayın açtı. Rakip üç dönemdir kupayı kimseye vermiyor."]
+static var _tur: int = 0
+
+
+static func turnuva_vakti() -> bool:
+	var h: float = Game.hour()
+	var g: int = Game.weekday()
+	return TURNUVA_ON and PS_MINI_ON and (g == 4 or g == 5) and h >= 19.0 and h < 23.5
+
+
+func _turnuva_bayrak() -> String:
+	return "ps_turnuva_%d" % Game.day
+
+
+func _ps_rovans() -> bool:
+	return _ode(FIY_PS)
+
+
+func _turnuva(t) -> void:
+	if _penalti != null and is_instance_valid(_penalti) and bool(_penalti.active):
+		return
+	if not _ode(FIY_TURNUVA):
+		return
+	Game.flags[_turnuva_bayrak()] = true
+	Game.stats_changed.emit()
+	if _penalti == null or not is_instance_valid(_penalti):
+		_penalti = preload("res://ui/ps_penalti.gd").new()
+		t._wd.main.add_child(_penalti)
+	_tur = 0
+	_tur_ac(t._rng)
+
+
+func _tur_ac(rng: RandomNumberGenerator) -> void:
+	var adlar: Array = TUR_RAKIP[_tur]
+	_penalti.ac(String(adlar[rng.randi() % adlar.size()]), _tur_sonuc.bind(rng),
+		{"zor": float(TUR_ZOR[_tur]), "baslik": "TURNUVA %s" % String(TUR_AD[_tur]).to_upper(), "giris": String(TUR_GIRIS[_tur])})
+
+
+func _tur_sonuc(sonuc: int, rng: RandomNumberGenerator) -> void:
+	Game.advance_minutes(30)
+	if sonuc == 0:
+		# elektrik gitti: kura atılır
+		sonuc = 1 if rng.randf() < 0.5 else -1
+		Game.toast.emit("Elektrik gitti, maç kurayla bitti: kasadaki abi bozuk parayı havaya attı. %s" % ("Yazı geldi, turdasın!" if sonuc > 0 else "Tura geldi, elendin."))
+	if sonuc < 0:
+		var l: Array = ["%s turunda elendin. Kanepeden teselli: \"Abi kol sağa çekiyordu, herkes biliyor.\"",
+			"%s turunda elendin. Rakip seninle selfie istedi: \"Zabıtayı yendim\" diye paylaşacakmış.",
+			"%s turunda elendin. Kasadaki abi bedava bir çay koydu; turnuva çayı diye bir şey varmış."]
+		Game.energy = maxi(0, Game.energy - 3)
+		Game.toast.emit(String(l[rng.randi() % l.size()]) % TUR_AD[_tur])
+		Game.stats_changed.emit()
+		return
+	if _tur < TUR_AD.size() - 1:
+		_tur += 1
+		Game.toast.emit("%s geçildi! Kanepe tezahürat yapıyor: \"ZA-BI-TA! ZA-BI-TA!\" Sıradaki: %s." % [TUR_AD[_tur - 1], TUR_AD[_tur]])
+		_tur_ac(rng)
+		return
+	Game.money += TURNUVA_ODUL
+	Game.energy = mini(100, Game.energy + 15)
+	Game.flags["ps_kupa"] = int(Game.flags.get("ps_kupa", 0)) + 1
+	Game.stat("ps_kupa")
+	Game.stats_changed.emit()
+	Game.toast.emit("ŞAMPİYONSUN! Kupa (plastik, sapı bantlı) senin; kasadan %d ₺ ödül. Adın kasanın camındaki tabloya keçeli kalemle yazıldı. Kasım Abi: \"Gelecek hafta rövanş, kaçma.\" (enerji +15)" % TURNUVA_ODUL)
+
+
 func _ps(t) -> void:
 	if not _ode(FIY_PS):
 		return
@@ -398,7 +481,10 @@ func _ps(t) -> void:
 			_penalti = preload("res://ui/ps_penalti.gd").new()
 			t._wd.main.add_child(_penalti)
 		if not bool(_penalti.active):
-			_penalti.ac(String(RAKIPLER[t._rng.randi() % RAKIPLER.size()]), _ps_sonuc)
+			if ROVANS_ON:
+				_penalti.ac(String(RAKIPLER[t._rng.randi() % RAKIPLER.size()]), _ps_sonuc, {"rovans": _ps_rovans})
+			else:
+				_penalti.ac(String(RAKIPLER[t._rng.randi() % RAKIPLER.size()]), _ps_sonuc)
 			return
 	Game.advance_minutes(25)
 	var g: int = t._rng.randi() % 3
