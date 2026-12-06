@@ -3,7 +3,9 @@
 Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alır. Sırayı değiştirmek ya da iş eklemek için bu dosyayı düzenle.
 
 ## ACİL (kullanıcının bildirdiği hatalar — önce bunlar)
-_(boş)_
+> **YENİ SÜRÜM DURDURULDU (kullanıcı, 06.12 akşam): "Sorunlar çözülmeden yeni sürüme geçme."** Kullanıcı oyunun Godot'ta hatasız açılıp oynandığını onaylayana kadar SIRADAKİ listesinden **hiçbir yeni özellik yapılmaz, sürüm numarası artırılmaz.** Oturumlar yalnızca: (1) aşağıdaki açık hataları düzeltir, (2) `python3 tools/gdlint.py` (v359'dan beri kaçışsız iç tırnak ve shader fonksiyonu da denetliyor) ile statik denetim yapar ve bulduğunu düzeltir. Düzeltilecek bir şey yoksa **hiçbir şey commit etmeden** durur ve kullanıcıya "Test sonucunu bekliyorum; yeni özellik eklemedim" yazar. Bu not yalnız kullanıcı kaldırınca silinir.
+- **Açık:** v359'da `ofis_isik3d.gd:120` "Function step() not found" (✔ v360'ta düzeltildi; kullanıcının ekranı hâlâ v359'u gösteriyor → Pull sonrası doğrulama bekleniyor). Debugger'da "Errors (42)" sekmesi var: içeriği kullanıcıdan bekleniyor.
+- ✔ v359: 5 dosyada kaçışsız iç tırnak (main.gd açılmıyordu).
 
 ## SIRADAKİ
 
