@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v356 — 06.12.2026 (test bekliyor)
+- **10 Kasım 09.05'te şehir bir dakika duruyor (D-GRAFİK kalan).** Saat 09.05 olunca her yandan sabit tonlu sirenler yükseliyor (yeni sentez ses, uzak ve yankılı koro), uzaktan iki kez vapur düdüğü.
+- Çevrendeki arabalar, tramvay ve metrobüs olduğu yerde duruyor; kaldırımdaki yayalar yürümeyi bırakıyor. Ambulans/itfaiye geçmeye devam ediyor.
+- Bu bir dakika gerçekten bir dakika sürüyor: oyun saati 09.05'te bekliyor (normalde 1 sn = 1 oyun dakikası).
+- Sirenler susunca kıpırdamadan durduysan Vicdan +1 ve yanındaki birinden "Ruhu şad olsun." balonu; sonra trafik ve yayalar kaldığı yerden devam ediyor. İçerideysen sirenler kısık duyuluyor.
+- **Test:** 10 Kasım'a gelen bir günde (oyun takvimi) 09.00 civarı sokakta bekle; ya da kaydı o güne getir. Siren sesi: `sfx/saygi_siren.wav`.
+- **Riskler:** saat durduğu için o dakikada başka zamanlı olaylar (otobüs saati, sipariş süresi) 60 sn ertelenir. **Kapatma:** `world3d/saygi_durusu3d.gd` → `ENABLED = false`; saati durdurmadan: `SAAT_DUR = false`.
+
 ## v355 — 06.12.2026 (test bekliyor)
 - **Kesme taş binaların zemin katı artık rustik bosajlı (D-GRAFİK c kalan).** Üst katları kesme taş olan (Beyoğlu/Galata/Karaköy ağırlıklı) binaların dükkân katında vitrinlerin arası ~1 m'lik taş ayaklara dönüştü.
 - Bu ayaklar ve 50 cm'lik kaide, 45 cm sıralı, şaşırtmalı iri taş bloklarla örülü: derin koyu derz, pahlı kenarlar (güneş açısıyla ışık-gölge), blok blok ton farkı, dipte daha koyu kaide.
