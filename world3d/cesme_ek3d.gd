@@ -174,6 +174,7 @@ func _temizle() -> void:
 	_kediler.clear()
 	_kisiler.clear()
 	_tanker = {}
+	_engel("cesme_tanker", [])
 	if _root != null and is_instance_valid(_root):
 		_root.queue_free()
 	_root = null
@@ -342,6 +343,8 @@ func _tanker_kur(st: SurfaceTool, e: Dictionary) -> void:
 	var sp: Vector2 = m2 + al2 * 2.6 - yola * 1.55
 	_kisi(SOFOR_AD, Vector3(sp.x, TR3.at(sp.x, sp.y) + (0.0 if _tip_m(sp) == T_ROAD else WALK_Y), sp.y), yola, "tel", 0.7)
 	_tanker = {"p": Vector2(mus.x, mus.z), "id": "%d_%d" % [int(on.x), int(on.y)]}
+	if int(Game.flags.get("tanker_%s_uyari" % String(_tanker["id"]), -1)) != Game.day:
+		_engel("cesme_tanker", [m2 - al2 * 3.4, m2, m2 + al2 * 3.4])   # v265: şeridi kapatır (uyarınca kenara yanaşır)
 
 
 func _kisi(ad: String, p: Vector3, bak: Vector2, kip: String, sd: float) -> void:
@@ -405,4 +408,18 @@ func _uyari(bayrak: String) -> void:
 	Game.flags[bayrak + "_uyari"] = Game.day
 	Game.advance_minutes(3)
 	Game.apply_fx({"amir": 1, "vicdan": -1})
+	_engel("cesme_tanker", [])                     # v265: kaldırıma yanaştı, şerit açıldı
 	Game.toast.emit(UYARI)
+
+
+# v265: trafik engeli (world/vehicles.gd ek_engel); noktalar metre, boş liste kaldırır.
+func _engel(k: String, noktalar: Array) -> void:
+	if w == null or w.main == null or w.main.get("traffic") == null or not ("ek_engel" in w.main.traffic):
+		return
+	if noktalar.is_empty():
+		w.main.traffic.ek_engel.erase(k)
+		return
+	var px: Array = []
+	for n in noktalar:
+		px.append((n as Vector2) * PX)
+	w.main.traffic.ek_engel[k] = px

@@ -386,6 +386,8 @@ func _mikser_kur(s: Dictionary) -> void:
 	kok.add_child(yz2)
 	var capsul: Array = [[(q - al * 3.4) * PX, (q + al * 3.4) * PX, 1.3 * PX]]
 	Game.set_solids("santiye_mikser", capsul)
+	if tt == T_ROAD:
+		_engel("santiye_mikser", [q - al * 3.4, q, q + al * 3.4])    # v265: şeridi kapatır, trafik arkada bekler
 	_mikser = {"k": String(s["k"]), "kok": kok, "tambur": tam, "kalan": 180.0, "ses_t": 2.0, "p": q, "cozuldu": false}
 
 
@@ -394,6 +396,20 @@ func _mikser_kaldir() -> void:
 		_sil(_mikser["kok"])
 	_mikser = {}
 	Game.set_solids("santiye_mikser", [])
+	_engel("santiye_mikser", [])
+
+
+# v265: trafik engeli (world/vehicles.gd ek_engel); noktalar metre, boş liste kaldırır.
+func _engel(k: String, noktalar: Array) -> void:
+	if w == null or w.main == null or w.main.get("traffic") == null or not ("ek_engel" in w.main.traffic):
+		return
+	if noktalar.is_empty():
+		w.main.traffic.ek_engel.erase(k)
+		return
+	var px: Array = []
+	for n in noktalar:
+		px.append((n as Vector2) * PX)
+	w.main.traffic.ek_engel[k] = px
 
 
 func _mikser_adim(delta: float, ic: bool) -> void:

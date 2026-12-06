@@ -14,6 +14,7 @@ var crossings              # world/crosswalks.gd (yaya geçidi)
 const PULL_PX: float = 12.0   # sirende sağa çekilme (≈1.5 m)
 var siren                  # world/siren.gd: açıkken öndeki araçlar sağa çekilip durur
 var ignore_focus: bool = false   # v65: oyuncu dolmuştayken araçlar onun için durmaz (world/dolmus.gd yazar)
+var ek_engel: Dictionary = {}   # v265: anahtar → [px noktaları]; yolu kapatan mikser/tanker gibi duran araçlar (şerit konumuna göre)
 var obstacles: Array = []   # v44: duran otobüs gibi geçici engeller (px noktaları); öndeki araç durur (world/durak_otobusu.gd yazar)
 var paths: Array = []      # {pts: PackedVector2Array, cum: PackedFloat32Array, len, kind}
 var vehicles: Array = []   # {path, s, dir, speed, src: Rect2, lane, wait, honk_cd}
@@ -30,6 +31,8 @@ const ARABA_VAPUR_SRC := Rect2(124, 48, 57, 150)   # v68: araba vapuru (2D'de va
 const METROBUS_SRC := Rect2(28, 48, 29, 98)         # v80 U4b: körüklü metrobüs (2D'de otobüs gibi, 3D'de VM.metrobus)
 const KERB_PULL: float = 1.7                       # v82: kaldırıma yanaşma (PULL_PX katı, ≈2.5 m)
 const MB_CAR_LANES: Array = [75.0, 103.0]           # v80: D-100 koridorunda bariyer dışındaki iki araç şeridi (px, eksenden)
+const EK_ENGEL_ON: bool = true   # v265: mikser/tanker şeridi kapatır, arkada kuyruk (false → içinden geçilir)
+const ENGEL_KORNA := ["Çek şu kamyonu!", "Yol senin babanın mı!", "Beş dakika dedin, yarım saat oldu!", "DIIIIT!", "Ver şu betonu da gidelim!"]
 const SK = preload("res://world/sonuk_kavsak.gd")      # v259 sönük kavşakta bekleme (ENABLED)
 const AA = preload("res://world/acil_arac.gd")      # v85 U6b ambulans/itfaiyeye yol verme (ENABLED)
 var kilit = preload("res://world/kavsak_kilit.gd").new()   # v115 Ö4d kavşak kilidi (kavsak_kilit.gd ENABLED)
@@ -163,6 +166,22 @@ func _process(delta: float) -> void:
 				if oah > 0.0 and oah < 56.0 and absf(orel.dot(Vector2(-dir.y, dir.x))) < 18.0:
 					blocked = true
 					break
+		if not blocked and EK_ENGEL_ON and not ek_engel.is_empty() and not mbk and not is_acil and (String(p["kind"]) == "yol" or String(p["kind"]) == "kopru"):
+			var yan_v: Vector2 = Vector2(-dir.y, dir.x)
+			var sp: Vector2 = pos + yan_v * -(float(v["lane"]) + float(v.get("pull", 0.0)) * PULL_PX)   # aracın şerit konumu
+			for ka in ek_engel:
+				for ob2 in ek_engel[ka]:
+					var r2: Vector2 = Vector2(ob2) - sp
+					var ah: float = r2.dot(dir)
+					if ah > 0.0 and ah < 60.0 and absf(r2.dot(yan_v)) < 15.0:
+						blocked = true
+						break
+				if blocked:
+					break
+			if blocked and float(v["honk_cd"]) <= 0.0 and focus != null and pos.distance_to(fp) < 360.0:
+				v["honk_cd"] = 6.0 + _rng.randf() * 4.0
+				if _rng.randf() < 0.5:
+					honk.emit(pos, String(ENGEL_KORNA[_rng.randi() % ENGEL_KORNA.size()]))
 		var hold: float = float(v.get("hold", 0.0))
 		if hold > 0.0:
 			v["hold"] = hold - delta           # v55: T1 durakta bekleme (world/tramvay.gd)

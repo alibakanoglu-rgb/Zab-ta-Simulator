@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v265 — 06.12.2026 (test bekliyor)
+- **Yolu kapatan mikser ve tanker artık trafiği gerçekten durduruyor (D-İNŞAAT b + D8b).** Şantiye önüne yanaşan beton mikseri (10.00-15.00) ve su kesintisinde çeşme önüne gelen SUDAŞ tankeri durdukları şeridi kapatıyor: o şeritteki arabalar arkalarında durup kuyruk oluyor (öteki şerit akmaya devam ediyor), araçların içinden geçme bitti.
+- Kuyruktakiler yakındaysan korna çalıp söyleniyor: "Çek şu kamyonu!", "Beş dakika dedin, yarım saat oldu!", "Ver şu betonu da gidelim!"
+- **Senin müdahalen yolu açıyor:** tankerde "tanker yolu kapatmış" uyarısı (v252) şoförü kaldırıma yanaştırır, şerit o an açılır; mikserde tutanak (v217) mikserin erken gitmesini sağlar, gidince kuyruk çözülür.
+- **Test:** hafta içi 10.00-15.00 bir şantiyenin önünde mikseri bekle (günde bir kez gelir) ya da su kesintisi olan bir çeşmenin önündeki caddede tankerin arkasına bak.
+- **Riskler:** orta-düşük. Engel aracın şerit konumuna göre denetleniyor; çok dar sokakta iki yön de durabilir (sokak zaten tek şerit). Mikser kaldırımdaysa (yol karosu değilse) engel konmaz.
+- **Kapatma:** `world/vehicles.gd` → `EK_ENGEL_ON = false` (araçlar eskisi gibi içinden geçer).
+
 ## v264 — 06.12.2026 (test bekliyor)
 - **Islak asfaltta LED ekran ve reklam panosu yansıması (D-GRAFİK a — grafik turu).** Yağmurlu gecede kavşaklardaki belediye LED ekranlarının kehribar ışığı ve cadde kenarındaki ışıklı reklam panolarının (CLP / megalight) kendi fon renginde (mavi, kırmızı, yeşil...) geniş, dalgalı yansıması asfaltta kameraya doğru uzanıyor — GTA gecelerindeki renkli ışık çizgileri artık sokak lambası ve arabalarla sınırlı değil.
 - Yansıma yalnız ekran/pano yanıyorken: elektrik kesintisi alanında söner.
