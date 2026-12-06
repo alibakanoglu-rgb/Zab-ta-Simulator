@@ -18,6 +18,8 @@ var quality: int = 1              # v39 grafik kalitesi: 0 Düşük, 1 Orta, 2 Y
 const KHM = preload("res://world3d/kahraman_model.gd")
 const OL = preload("res://world3d/olcekleme3d.gd")   # v333 TAA/FSR ölçekleme (O tuşu)
 var olcek: int = 0                # v333: 0 kapalı, 1 TAA, 2 FSR 1, 3 FSR 2
+const GK = preload("res://world3d/golge_kalite3d.gd")   # v362 ayrı gölge kalitesi (Y tuşu)
+var golge_k: int = -1             # v362: -1 otomatik (grafikle aynı), 0 Düşük, 1 Orta, 2 Yüksek, 3 Ultra
 var ahmet_yeni: bool = KHM.AHMET_VARSAYILAN   # v163: Ahmet'in modeli — true iskeletli (kahraman_ahmet), false eski Hunyuan zabita.glb
 
 
@@ -36,6 +38,7 @@ func setup(m) -> void:
 		quality = clampi(int(cf.get_value(SECTION, "grafik", quality)), 0, 2)
 		ahmet_yeni = bool(cf.get_value(SECTION, "ahmet_model", KHM.AHMET_VARSAYILAN))
 		olcek = clampi(int(cf.get_value(SECTION, "olcek", olcek)), 0, 3)
+		golge_k = clampi(int(cf.get_value(SECTION, "golge_k", golge_k)), -1, 3)
 	else:
 		master_db = AudioServer.get_bus_volume_db(0)
 	apply()
@@ -62,6 +65,7 @@ func apply() -> void:
 		if w.atmo != null:
 			w.atmo.set_quality(quality)
 	OL.uygula(main.get_viewport(), olcek, quality)   # v333: atmo'nun kenar yumuşatma ayarından sonra
+	GK.SECIM = golge_k                                 # v362: golge_kalite3d bir sonraki adımında (0,25 sn) uygular
 
 
 func save() -> void:
@@ -75,6 +79,7 @@ func save() -> void:
 	cf.set_value(SECTION, "grafik", quality)
 	cf.set_value(SECTION, "ahmet_model", ahmet_yeni)
 	cf.set_value(SECTION, "olcek", olcek)
+	cf.set_value(SECTION, "golge_k", golge_k)
 	cf.save(PATH)
 
 
@@ -85,7 +90,7 @@ func text() -> String:
 	return ("AYARLAR\n1/2: fare hassasiyeti  %.1fx\n3/4: ana ses  %d dB      5/6: efekt sesi  %d dB\n" % [mouse, int(master_db), int(fx_db)]) + \
 		("7: gölge  %s      8: sis  %s      9/0: görüş mesafesi  %d (%d m)\n" % ["açık" if shadows else "kapalı", "açık" if fog else "kapalı", view, view * 96]) + \
 		("G: grafik kalitesi  %s      M: Ahmet'in modeli  %s\n" % [["Düşük", "Orta", "Yüksek"][quality], "yeni (iskeletli)" if ahmet_yeni else "eski"]) + \
-		("O: ölçekleme / kenar yumuşatma  %s\n" % OL.ad(olcek))
+		("O: ölçekleme / kenar yumuşatma  %s      Y: gölge kalitesi  %s\n" % [OL.ad(olcek), GK.ad(golge_k)])
 
 
 # Tuşu işlediyse true döner (title_screen yeniden çizer).
@@ -119,6 +124,8 @@ func key(k: int) -> bool:
 			ahmet_yeni = not ahmet_yeni
 		KEY_O:
 			olcek = (olcek + 1) % 4
+		KEY_Y:
+			golge_k = golge_k + 1 if golge_k < 3 else -1     # v362: Otomatik → Düşük → Orta → Yüksek → Ultra
 		_:
 			return false
 	apply()

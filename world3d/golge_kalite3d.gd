@@ -10,11 +10,19 @@ extends Node
 #  * Mesafe her kare değil, hedef %12'den fazla değişince atlanır (kademe sınırları sürekli kayıp titremesin).
 # Bağlar: world3d.gd (_ready'de kurulur), atmosphere3d.gd (quality, SHADOW_M). KAPATMA: ENABLED = false → v337 gölgesi
 #  (atmosphere3d'nin sabit mesafesi, Godot varsayılan kademeleri).
+# v362 G-GRAFİK (f) kalan "Esc ayarlarında ayrı gölge satırı" (SECIM_ON): Esc → Y tuşu gölge kalitesini grafik
+#  kalitesinden bağımsız seçer: Otomatik (grafikle aynı) / Düşük / Orta / Yüksek / Ultra. Ultra: 8192 atlas, yumuşak
+#  filtre "yüksek", güneş açısı 0,5° (daha belirgin yarı gölge), mesafe ×1,35, yakın kademe ~0-8 m. Seçim
+#  user://ayarlar.cfg "golge_k" (ui/settings.gd). KAPATMA: SECIM_ON = false → hep grafik kalitesi (v338 davranışı).
 
 const ENABLED: bool = true
 const ATM = preload("res://world3d/atmosphere3d.gd")
-const ATLAS: Array = [2048, 4096, 4096]
-const BOLME: Array = [[0.15, 0.3, 0.6], [0.07, 0.2, 0.5], [0.05, 0.16, 0.42]]
+const ATLAS: Array = [2048, 4096, 4096, 8192]
+const BOLME: Array = [[0.15, 0.3, 0.6], [0.07, 0.2, 0.5], [0.05, 0.16, 0.42], [0.035, 0.12, 0.36]]
+const SECIM_ON: bool = true                  # v362
+const ULTRA_M: float = 1.35                  # v362 Ultra'da mesafe çarpanı (Yüksek'in mesafesi üstüne)
+const ADLAR: Array = ["Düşük", "Orta", "Yüksek", "Ultra"]
+static var SECIM: int = -1                   # v362: -1 otomatik (grafik kalitesi), 0-3 elle (ui/settings.gd yazar)
 const IC_MESAFE: float = 40.0
 
 var w = null
@@ -29,9 +37,20 @@ func setup(w3d) -> void:
 
 
 func _kalite() -> int:
+	if SECIM_ON and SECIM >= 0:
+		return clampi(SECIM, 0, 3)
 	if w == null or w.atmo == null:
 		return 1
 	return clampi(int(w.atmo.quality), 0, 2)
+
+
+# v362: ayar ekranındaki yazı
+static func ad(s: int) -> String:
+	if not SECIM_ON:
+		return "grafikle aynı"
+	if s < 0:
+		return "Otomatik (grafikle aynı)"
+	return String(ADLAR[clampi(s, 0, 3)])
 
 
 func _uygula_kalite(q: int) -> void:
@@ -45,13 +64,15 @@ func _uygula_kalite(q: int) -> void:
 	sun.directional_shadow_blend_splits = q >= 2
 	sun.directional_shadow_fade_start = 0.85
 	sun.shadow_bias = 0.03
-	sun.light_angular_distance = 0.35 if q >= 2 else 0.0
+	sun.light_angular_distance = (0.5 if q >= 3 else 0.35) if q >= 2 else 0.0
 	RenderingServer.directional_shadow_atlas_set_size(int(ATLAS[q]), true)
 	var f: int = RenderingServer.SHADOW_QUALITY_HARD
 	if q == 1:
 		f = RenderingServer.SHADOW_QUALITY_SOFT_LOW
-	elif q >= 2:
+	elif q == 2:
 		f = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	elif q >= 3:
+		f = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
 	RenderingServer.directional_soft_shadow_filter_set_quality(f)
 	_hedef = 0.0
 
@@ -67,7 +88,9 @@ func _process(delta: float) -> void:
 	if q != _q:
 		_uygula_kalite(q)
 	var sun: DirectionalLight3D = w.sun
-	var m: float = float(ATM.SHADOW_M[q])
+	var m: float = float(ATM.SHADOW_M[mini(q, 2)])
+	if q >= 3:
+		m *= ULTRA_M
 	var ic: bool = (w.mekan != null and bool(w.mekan.inside)) or (w.carsi != null and bool(w.carsi.inside))
 	var h: float = Game.hour()
 	var elev: float = sin((h - 6.0) / 12.0 * PI)
