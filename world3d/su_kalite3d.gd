@@ -12,6 +12,10 @@ const ENABLED: bool = true
 var w = null                                 # world3d.gd
 var _mat: ShaderMaterial = null
 var _t: float = 0.0
+const IZ_ON: bool = true                     # v311 vapur arkasında köpük izi + Kelvin dalga kolları (su2.gdshader iz[])
+const IZ_MAX: int = 8
+const IZ_R: float = 320.0
+var _iz_onceki: Dictionary = {}              # araç dizini → [konum (m), hız (0..1)]
 
 
 func setup(world) -> void:
@@ -51,3 +55,51 @@ func _process(delta: float) -> void:
 	if st != null and st.get("quality") != null:
 		q = clampi(int(st.get("quality")), 0, 2)
 	_mat.set_shader_parameter("kalite", float(q))
+	if IZ_ON:
+		_iz_guncelle(delta + 0.1)
+
+
+# v311: yakındaki vapurların konumu, yönü ve hızı (konum farkından) shader'a.
+func _iz_guncelle(dt: float) -> void:
+	var ivs: PackedVector4Array = PackedVector4Array()
+	var ihz: PackedFloat32Array = PackedFloat32Array()
+	var iboy: PackedFloat32Array = PackedFloat32Array()
+	ivs.resize(IZ_MAX)
+	ihz.resize(IZ_MAX)
+	iboy.resize(IZ_MAX)
+	var n: int = 0
+	var sl = w.get("_veh_slots")
+	if w.main != null and w.main.get("traffic") != null and sl != null and w.cam != null:
+		var vs: Array = w.main.traffic.vehicles
+		var cam: Vector3 = w.cam.global_position
+		var yeni: Dictionary = {}
+		for k in ["vapur", "araba_vapur", "halic_vapur"]:
+			var liste: Array = (sl as Dictionary).get(k, [])
+			for i in liste:
+				if n >= IZ_MAX:
+					break
+				var ii: int = int(i)
+				if ii < 0 or ii >= vs.size():
+					continue
+				var pose: Array = w.main.traffic.pose_of(vs[ii])
+				var pm: Vector2 = Vector2(pose[0]) / 8.0
+				if Vector2(cam.x, cam.z).distance_to(pm) > IZ_R:
+					continue
+				var dir: Vector2 = Vector2(pose[1])
+				if dir.length() < 0.001:
+					continue
+				var hz: float = 0.0
+				if _iz_onceki.has(ii):
+					var on: Array = _iz_onceki[ii]
+					var ms: float = pm.distance_to(Vector2(on[0])) / maxf(dt, 0.05)
+					hz = lerpf(float(on[1]), clampf(ms / 7.0, 0.0, 1.0), 0.35)
+				yeni[ii] = [pm, hz]
+				ivs[n] = Vector4(pm.x, pm.y, dir.x, dir.y)
+				ihz[n] = hz
+				iboy[n] = 32.0 if k != "halic_vapur" else 22.0
+				n += 1
+		_iz_onceki = yeni
+	_mat.set_shader_parameter("iz", ivs)
+	_mat.set_shader_parameter("iz_hiz", ihz)
+	_mat.set_shader_parameter("iz_boy", iboy)
+	_mat.set_shader_parameter("iz_n", n)

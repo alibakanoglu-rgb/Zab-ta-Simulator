@@ -23,6 +23,11 @@ uniform vec3 gunes_renk = vec3(1.0, 0.92, 0.82);
 uniform vec3 ay_yon = vec3(0.0, 0.5, 0.8);
 uniform float gun = 1.0;
 uniform float kalite = 1.0;
+// v311 vapur izi: x, z (m), ileri yön; iz_hiz 0..1 (iskelede 0), iz_boy gövde boyu (m)
+uniform vec4 iz[8];
+uniform float iz_hiz[8];
+uniform float iz_boy[8];
+uniform int iz_n = 0;
 const float TILE = 6.0;
 
 varying vec3 wpos;
@@ -84,6 +89,46 @@ void fragment() {
 			halka_parlak += max(dalga, 0.0) * (1.0 - f) * 0.5;
 		}
 	}
+	// v311 vapur izi: kıçtan arkaya pervane köpüğü + baştan açılan Kelvin kolları (~19,5°)
+	float iz_kopuk = 0.0;
+	float iz_acik = 0.0;
+	for (int i = 0; i < 8; i++) {
+		if (i >= iz_n) {
+			break;
+		}
+		float hz = iz_hiz[i];
+		if (hz < 0.02) {
+			continue;
+		}
+		vec2 fw = normalize(iz[i].zw);
+		vec2 d = p - iz[i].xy;
+		float geri = -dot(d, fw);
+		float yan = dot(d, vec2(-fw.y, fw.x));
+		float yarim = iz_boy[i] * 0.5;
+		if (geri < -yarim - 4.0 || geri > 160.0 || abs(yan) > 70.0) {
+			continue;
+		}
+		float kic = geri - yarim + 2.0;
+		float uzun = 70.0 * hz + 8.0;
+		float gen = 1.6 + max(kic, 0.0) * 0.07;
+		float serit_k = exp(-(yan * yan) / (gen * gen)) * smoothstep(-2.0, 1.5, kic) * (1.0 - smoothstep(uzun * 0.3, uzun, kic));
+		float kaynar = 0.55 + 0.45 * rnd(floor(p * 1.7 + vec2(TIME * 0.9, TIME * 0.6)));
+		iz_kopuk = max(iz_kopuk, serit_k * kaynar * hz * 1.2);
+		iz_acik = max(iz_acik, serit_k * hz);
+		// Kelvin kolları: baştan geriye açılan iki ince sırt
+		float bas = geri + yarim;
+		if (bas > 0.0) {
+			float kol = abs(abs(yan) - 0.354 * bas);
+			float sirt = smoothstep(1.4, 0.0, kol) * (1.0 - smoothstep(15.0, 110.0 * hz + 15.0, bas)) * hz;
+			float dalgacik = 0.5 + 0.5 * sin(bas * 1.3 - TIME * 3.2);
+			iz_kopuk = max(iz_kopuk, sirt * dalgacik * 0.55);
+			g += vec2(-fw.y, fw.x) * sign(yan) * sirt * dalgacik * 0.12;
+			// baş dalgası: pruvanın iki yanında kabaran beyaz
+			if (bas < 7.0) {
+				iz_kopuk = max(iz_kopuk, smoothstep(5.0, 3.2, abs(yan)) * smoothstep(7.0, 0.0, bas) * hz * 0.8);
+			}
+		}
+	}
 	float ch = 1.0 + wet * 0.8;                     // yağmurda daha dalgalı
 	vec3 n = normalize(vec3(-g.x * ch, 1.0, -g.y * ch));
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
@@ -124,6 +169,8 @@ void fragment() {
 		float sirt = smoothstep(0.12, 0.2, h) * step(0.6, rnd(floor(p * 0.9 + vec2(TIME * 0.3, 0.0))));
 		foam = max(foam, sirt * (wet - 0.4) * 1.2);
 	}
+	col += vec3(0.04, 0.11, 0.1) * iz_acik * gun;                 // v311 köpüklü suyun turkuaz açılması
+	foam = max(foam, iz_kopuk);
 	col = mix(col, vec3(0.84, 0.88, 0.88), clamp(foam, 0.0, 1.0) * 0.6);
 	// gökyüzü yansıması (yansıyan bakış yönüne göre ufuk..tepe), Schlick fresnel
 	vec3 vd = normalize(wpos - CAMERA_POSITION_WORLD);

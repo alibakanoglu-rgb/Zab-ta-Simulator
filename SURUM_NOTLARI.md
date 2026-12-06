@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v311 — 06.12.2026 (test bekliyor)
+- **Vapurların arkasında köpük izi (G-GRAFİK g kalan).** Seyirdeki vapurun kıçından arkaya, giderek genişleyip sönen kaynar beyaz bir pervane köpüğü uzanıyor; köpüklü su turkuaza açılıyor.
+- Pruvadan iki yana açılan **V biçimli dalga kolları** (Kelvin izi, ~19,5°): üzerinde kıpır kıpır beyaz sırtlar, dalga yüzeyi de kırılıyor (ışık yansıması değişir). Pruvanın iki yanında baş dalgası kabarıyor.
+- İz vapurun hızına göre: iskelede duran vapurda yok, kalkarken yavaş yavaş uzuyor. Haliç vapurunun izi daha kısa gövdeye göre.
+- **Test:** Eminönü/Karaköy rıhtımında ya da bir vapurla seyir halindeyken arkaya bak (gündüz daha belirgin).
+- **Riskler:** düşük; kamera 320 m içindeki en çok 8 vapur hesaplanır. Su shader'ına piksel başına küçük bir döngü eklendi (Düşük kalitede de çalışır).
+- **Kapatma:** `world3d/su_kalite3d.gd` → `IZ_ON = false`.
+
 ## v310 — 06.12.2026 (test bekliyor)
 - **Sahil çaycısının semaverli tezgâhı (v301 devamı).** Çaycı artık rıhtımda bir bankın yanına tezgâh kuruyor: katlanır masa, buharı tüten krom semaver, üstünde demlik, sıra sıra ince belli bardaklar, şeker kutusu, bozuk para tabağı, masanın altında tüp, yanında tabure ve "ÇAY 10 ₺" kartonu.
 - Her tur bitince çaycı tezgâha dönüp demliği tazeliyor ("Demlik tazeleniyor, iki dakika!"), sonra yeniden bankların önünde dolaşıyor.
