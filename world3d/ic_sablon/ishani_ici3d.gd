@@ -156,6 +156,14 @@ const GENEL_LAF: Array = ["Kapının önünde biri bekliyor; sen çıkarken hız
 	"Kapının önünde iki kişi bekliyor: biri yukarı, biri aşağı düğmesine basmış. Asansör kararsız."]
 static var _asansorle: bool = false
 var _bekleyen: String = ""
+# v366 D-KAT2 (d) kalan: bekleyen biri 7-12 sn sonra asansörü çağırır: "ding", kapı kanatları açılır, kabine yürür,
+#  kapılar kapanır ve gider (kapı göstergesi bir kat aşağı/yukarı sayar). KAPATMA: BINIS_ON = false (kapılar sabit,
+#  bekleyen hep orada durur).
+const BINIS_ON: bool = true
+const KANAT_SURE: float = 0.7
+var _kanat: Array = []                   # [sol MeshInstance3D, sağ MeshInstance3D]
+var _bin: Dictionary = {}                # {"e": npc sözlüğü, "faz", "t", "ac": 0..1}
+var _ding: AudioStreamPlayer3D = null
 
 
 func _n(p: Vector2, r: float, ad: String, alt: String, id: String) -> void:
@@ -168,6 +176,8 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 	_k = clampi(int(t.ic_kat), 0, _plan.size() - 1)
 	_tur = String((_plan[_k] as Dictionary)["tur"])
 	_nok.clear()
+	_kanat = []                                  # v366: eski katın kanatları (root ile birlikte silindi)
+	_ding = null
 	match _tur:
 		"hol":
 			_hol(t, st, gl, wn)
@@ -188,8 +198,13 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 func _asansor_kapi(t, st: SurfaceTool, gl: SurfaceTool) -> void:
 	# üst katta kapı boşluğu = asansör + merdiven sahanlığı
 	t._b(st, -0.95, 0.0, 0.0, 0.95, 2.55, 0.08, Color(0.55, 0.56, 0.58))
-	t._b(st, -0.8, 0.0, 0.08, -0.02, 2.2, 0.11, Color(0.78, 0.8, 0.83))
-	t._b(st, 0.02, 0.0, 0.08, 0.8, 2.2, 0.11, Color(0.78, 0.8, 0.83))
+	if BINIS_ON and t._root != null:
+		t._b(st, -0.8, 0.0, 0.08, 0.8, 2.2, 0.085, Color(0.42, 0.38, 0.33))          # v366 kabin içi (kapı açılınca görünür)
+		t._b(gl, -0.6, 2.12, 0.086, 0.6, 2.16, 0.088, Color(1.0, 0.92, 0.75))         # kabin tavan ışığı
+		_kanat_kur(t)
+	else:
+		t._b(st, -0.8, 0.0, 0.08, -0.02, 2.2, 0.11, Color(0.78, 0.8, 0.83))
+		t._b(st, 0.02, 0.0, 0.08, 0.8, 2.2, 0.11, Color(0.78, 0.8, 0.83))
 	t._b(gl, -0.2, 2.3, 0.09, 0.2, 2.48, 0.12, Color(0.95, 0.3, 0.15))
 	t._yazi("%d" % _k, Vector3(0.0, 2.39, 0.13), 0.0, 26, Color(1.0, 0.95, 0.85))
 	t._b(gl, 1.05, 1.1, 0.02, 1.15, 1.3, 0.06, Color(0.9, 0.9, 0.95))
@@ -593,10 +608,14 @@ func _konut(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 # ---------- insanlar (hol) ----------
 func insanlar(t) -> void:
 	_bekleyen = ""
+	_bin = {}
 	if BEKLEYEN_ON and _asansorle and _k > 0 and not _karanlik and t._rng.randf() < 0.6 and (_tur == "konut" or _mesai()):
 		var l: Array = BEKLEYEN_LAF.get(_tur, GENEL_LAF)
 		_bekleyen = String(l[t._rng.randi() % l.size()])
+		var n0: int = t._npc.size()
 		t._isci(String(BEKLEYEN_TIP[t._rng.randi() % BEKLEYEN_TIP.size()]), 1.2, 0.85, 0.0, "dur")
+		if BINIS_ON and t._npc.size() > n0 and not _kanat.is_empty():
+			_bin = {"e": t._npc[t._npc.size() - 1], "faz": "bekle", "t": t._rng.randf_range(7.0, 12.0), "ac": 0.0}
 	_asansorle = false
 	if _tur != "hol":
 		return
@@ -608,6 +627,8 @@ func insanlar(t) -> void:
 
 
 func adim(t, delta: float, _lp: Vector2) -> void:
+	if not _bin.is_empty():
+		_binis_adim(t, delta)
 	if not _karanlik:
 		return
 	_kon_t -= delta
@@ -1160,3 +1181,100 @@ func _etiket3(t, s: String, p: Vector2, y: float, yaw: float, fs: int, col: Colo
 	lb.double_sided = false
 	lb.visibility_range_end = 90.0
 	t._dis_root.add_child(lb)
+
+
+# ---------- v366: bekleyenin asansöre binişi ----------
+func _kanat_kur(t) -> void:
+	_kanat = []
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.albedo_color = Color(0.78, 0.8, 0.83)
+	m.metallic = 0.55
+	m.roughness = 0.35
+	for sg in [-1.0, 1.0]:
+		var mi: MeshInstance3D = MeshInstance3D.new()
+		var bm: BoxMesh = BoxMesh.new()
+		bm.size = Vector3(0.78, 2.2, 0.03)
+		mi.mesh = bm
+		mi.material_override = m
+		mi.position = Vector3(0.41 * float(sg), 1.1, 0.095)
+		t._root.add_child(mi)
+		_kanat.append(mi)
+	_kanat_ac(0.0)
+
+
+# ac: 0 kapalı, 1 açık. Kanatlar duvara doğru kayıp daralır (teleskopik görünüm).
+func _kanat_ac(ac: float) -> void:
+	for i in _kanat.size():
+		var mi: MeshInstance3D = _kanat[i]
+		if not is_instance_valid(mi):
+			continue
+		var sg: float = -1.0 if i == 0 else 1.0
+		var gen: float = maxf(0.04, 1.0 - ac)
+		mi.scale = Vector3(gen, 1.0, 1.0)
+		mi.position.x = sg * (0.8 - 0.39 * gen)
+
+
+func _ding_cal(t) -> void:
+	if not AG.SES_ON or t._root == null:
+		return
+	var a = load("res://sfx/asansor_ding.wav")
+	if a == null:
+		return
+	if _ding == null or not is_instance_valid(_ding):
+		_ding = AudioStreamPlayer3D.new()
+		_ding.position = Vector3(0.0, 2.2, 0.3)
+		_ding.unit_size = 4.0
+		t._root.add_child(_ding)
+	_ding.stream = a
+	_ding.volume_db = -4.0 + float(Sfx.fx_db)
+	_ding.play()
+
+
+func _binis_adim(t, delta: float) -> void:
+	var e: Dictionary = _bin["e"]
+	var nv = e.get("n")
+	if nv == null or not is_instance_valid(nv) or _kanat.is_empty():
+		_bin = {}
+		return
+	var n: Node3D = nv
+	var faz: String = String(_bin["faz"])
+	if faz == "bekle":
+		_bin["t"] = float(_bin["t"]) - delta
+		if float(_bin["t"]) <= 0.0:
+			_bin["faz"] = "ac"
+			_ding_cal(t)
+		return
+	if faz == "ac" or faz == "kapa":
+		var yon: float = 1.0 if faz == "ac" else -1.0
+		var ac: float = clampf(float(_bin["ac"]) + yon * delta / KANAT_SURE, 0.0, 1.0)
+		_bin["ac"] = ac
+		_kanat_ac(ac)
+		if faz == "ac" and ac >= 1.0:
+			_bin["faz"] = "yuru"
+			_bin["i"] = 0
+		elif faz == "kapa" and ac <= 0.0:
+			t._npc.erase(e)
+			n.queue_free()
+			_bekleyen = ""
+			_bin = {}
+		return
+	if faz == "yuru":
+		var yol: Array = [Vector2(0.0, 0.75), Vector2(0.0, 0.12)]
+		var i: int = int(_bin["i"])
+		var p: Vector2 = e["p"]
+		var h: Vector2 = yol[i]
+		var d: Vector2 = h - p
+		e["kip"] = "yuru"
+		if d.length() < 0.06:
+			if i + 1 < yol.size():
+				_bin["i"] = i + 1
+				return
+			n.visible = false                                  # kabine girdi
+			e["kip"] = "dur"
+			_bin["faz"] = "kapa"
+			return
+		var adm: Vector2 = d.normalized() * minf(d.length(), 1.0 * delta)
+		p += adm
+		e["p"] = p
+		n.position = Vector3(p.x, 0.0, p.y)
+		n.rotation.y = atan2(-d.x, -d.y)

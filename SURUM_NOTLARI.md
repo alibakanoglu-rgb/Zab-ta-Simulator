@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v366 — 06.12.2026 (test bekliyor)
+- **İş hanında asansör bekleyen kişi artık gerçekten binip gidiyor (D-KAT2 d kalan).** Asansörle üst kata çıkınca kapının önünde biri bekliyorsa, 7-12 sn sonra asansör geliyor: "ding" sesi (kapıdan gelen 3D ses), metal kapı kanatları iki yana kayarak açılıyor, içeride sıcak ışıklı kabin görünüyor.
+- Bekleyen kişi yürüyerek kabine giriyor, kapılar kapanıyor ve gidiyor; kat girişindeki "bekleyen" lafı da onunla birlikte düşüyor.
+- Asansör kapıları artık ayrı parça (metalik), kabin içi ve tavan ışığı eklendi; bekleyen yokken kapılar kapalı durur, görünüm eskisi gibi.
+- **Test:** bir iş hanına girip asansörle 2.-3. kata çık (mesai saatinde ya da konut katında); kapının yanında biri varsa birkaç saniye bekle.
+- **Riskler:** kabin içi düz renk (derinlik yok); kişi kabine girerken oyuncu kapının tam önündeyse içinden geçer. **Kapatma:** `world3d/ic_sablon/ishani_ici3d.gd` → `BINIS_ON = false`.
+
 ## v365 — 06.12.2026 (test bekliyor)
 - **Elektrik kesintisinde LED ekranlar artık tamamen kararıyor (D-OLAY2 kalan).** Önceden yalnız kayan yazı kayboluyordu, panel kehribar renkte parlamaya devam ediyordu; şimdi kesinti bölgesindeki ekranın camı koyulaşıyor, parıltısı sönüyor.
 - Elektrik geri gelince ekran ~1 saniye titreyip (yanıp sönerek) yeniden yanıyor, yazı ondan sonra kaymaya başlıyor. Kesinti dışındaki ekranlar etkilenmiyor (her panel ayrı).
