@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v258 — 06.12.2026 (test bekliyor)
+- **Deniz baştan güzelleşti (G-GRAFİK g — grafik turu).** Boğaz ve Haliç artık gökyüzünü gerçekten yansıtıyor: öğlen mavi, altın saatte turuncu-pembe, yağmurda gri. Yansıma bakış açısına göre güçleniyor (alçaktan bakınca su ayna gibi, tepeden bakınca koyu ve derin).
+- **Güneş yolu:** güneşe doğru bakınca dalgaların üstünde pırıl pırıl kıvılcımlar ve parlak bir yol; gece ay doğunca suda **ayın gümüş yolu** (yağmurda kaybolur).
+- **Kıyıda dalga:** rıhtıma ve sahile doğru yürüyen ince köpük şeritleri (dalga gelip çekiliyor), kıyı çizgisi artık karo karo kırık değil, dalgalı. Yakında rüzgâr kırışıkları (uzakta titreme yapmasın diye sönüyor).
+- **Haliç ve dar koylar** açık denizden farklı: yeşilimsi, bulanık su rengi. Dalga sırtlarında güneş altında hafif turkuaz ışık geçişi.
+- **Yağmurda** suya düşen damla halkaları ve açıkta beyaz köpüklü dalga sırtları.
+- **Test:** Eminönü/Karaköy rıhtımında gün batımı (17.00-18.00) güneşe dön; gece 22.00 sonrası Boğaz'a bak (ay); yağmurlu günde rıhtıma yaklaş; Haliç ile Boğaz'ı karşılaştır. Esc → G ile Düşük kalitede kırışık/halka kapanır.
+- **Riskler:** orta-düşük. Yeni shader Godot'ta ilk kez derleniyor; hata olursa deniz pembe/görünmez olur → kapat ve bildir. Güneş pırıltısı fazla parlak gelirse `su2.gdshader` içinde `piril * ... 6.0` değerini düşür.
+- **Kapatma:** `world3d/su_kalite3d.gd` → `ENABLED = false` (v38 suyu aynen döner).
+
 ## v257 — 06.12.2026 (test bekliyor)
 - **Şantiye kumunda oynayan çocuklar (D-İNŞAAT b).** Mesai dışında (hafta içi 18.00'den sonra, Pazar bütün gün) gün ışığında, en yakın iki şantiyeden birinin kum yığınında: dibinde oturup kumdan kale yapan çocuk (yanında sarı kova, mavi kürek, kuleli küçük kale) ve kum tepesinde kollar havada zıplayan ikincisi (kumda uyuyan kedi yoksa), her düşüşte kum tozu.
 - **Yaprak yığınına atlayan çocuk (D-ÇEŞİT, v256 devamı):** Cumartesi-Pazar 09.30-12.30 arası çöpçünün bıraktığı yaprak yığınlarından birine çocuk koşup kollar havada dalıyor; her seferinde yapraklar havalanıyor.
