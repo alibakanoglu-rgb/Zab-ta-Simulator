@@ -12,6 +12,9 @@ extends Node3D
 #  * v316 (D1b kalan): oyuncu da sıraya girer: kuyruğun yanında E → "Sıraya gir" (kişi başı ~2 dk, tartışma/kart yutma
 #    süreyi uzatır, olaya göre laf), sıra gelince Paramatik menüsü (banka_ici3d._atm_menu: bakiye, para çek, asgari
 #    ödeme). Kuyruk yoksa ATM'nin önünde doğrudan E: Paramatik. Kapatma: SIRA_ON = false.
+#  * v327 (D1b kalan, KISALMA_ON): sıra sana gelince kuyruk görsel olarak da kısalır: önündekiler işini bitirip gitmiş olur,
+#    sen makinenin önüne geçersin (kuyruk başı yeri), o yarım saatlik dilimde arkanda yalnız sonradan gelen 0-1 kişi
+#    bekler; tartışma/kart yutma olayı bitmiştir. Bu sırada E: doğrudan Paramatik ("sıra sende", arkadakinin sabırsız lafıyla).
 # KAPATMA: ENABLED = false → ATM önleri boş.
 
 const ENABLED: bool = true
@@ -21,6 +24,9 @@ const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const PX: float = 8.0
 const R_KUR: float = 70.0
 const SIRA_ON: bool = true
+const KISALMA_ON: bool = true                # v327
+const ARKA_LAF: Array = ["Arkandaki teyze omzunun üstünden ekrana bakıyor: \"Bakiyeye bakacaksan çabuk bak oğlum, ben emekli maaşı çekeceğim.\"",
+	"Arkandaki genç telefonundan başını kaldırıp iç geçirdi. Ekrandaki \"İşleminiz yapılıyor\" yazısı ona söylenmiş gibi."]
 const BK = preload("res://world3d/ic_sablon/banka_ici3d.gd")
 const YENILE_M: float = 20.0
 const GENEL: Array = ["yaya_genc_1", "beyaz_yaka_kadin", "yaya_amca_2", "yaya_teyze_1", "yaya_asosyal_1", "yaya_esnaf_1", "yaya_amca_1", "yaya_teyze_3"]
@@ -68,6 +74,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _atmler: Array = []                      # v316 {"c": ATM merkezi, "f", "v", "q": kuyruk (boş olabilir)}
 var _bk = null                               # banka_ici3d örneği (yalnız _atm_menu için)
 var _ad = null
+var _sira_bitti: Dictionary = {}             # v327 banka id → "gün|yarım saat dilimi" (o dilimde kuyruk başı oyuncu)
 
 
 # banka_ici3d._atm_menu "t" olarak mekân örneği bekler; yalnız _wd ve _rng alanlarını kullanır.
@@ -200,6 +207,9 @@ func _kuyruk_kur(b: Array) -> Dictionary:
 	var rr: RandomNumberGenerator = RandomNumberGenerator.new()
 	rr.seed = int(v.get("id", 0)) * 4447 + Game.day * 97 + int(Game.hour() * 2.0)
 	var n: int = _adet(rr)
+	var sende: bool = KISALMA_ON and SIRA_ON and String(_sira_bitti.get(int(v.get("id", 0)), "")) == "%d|%d" % [Game.day, int(Game.hour() * 2.0)]
+	if sende:
+		n = rr.randi() % 2                       # sıra beklerken arkana gelenler (önündekiler gitti)
 	if _kalite() == 0:
 		n = mini(n, 3)
 	if n <= 0:
@@ -208,6 +218,8 @@ func _kuyruk_kur(b: Array) -> Dictionary:
 	var havuz: Array = YASLI if maas else GENEL
 	var olay: String = ""
 	var oz: float = rr.randf()
+	if sende:
+		oz = 0.5
 	if n >= 3 and oz < 0.28:
 		olay = "tartisma"
 	elif n >= 2 and oz > 0.9:
@@ -215,7 +227,8 @@ func _kuyruk_kur(b: Array) -> Dictionary:
 	var h: float = Game.hour()
 	var acik: bool = Game.weekday() < 5 and h >= 9.0 and h < 17.0
 	var bas_p: Vector2 = Vector2.ZERO
-	for i in n:
+	for i0 in n:
+		var i: int = i0 + (1 if sende else 0)
 		var p: Vector2
 		var bak: Vector2
 		var kip: String = "dur"
@@ -235,7 +248,8 @@ func _kuyruk_kur(b: Array) -> Dictionary:
 		if olay == "yuttu" and i == 0:
 			kip = "it"
 		_kisi(String(havuz[(i + int(v.get("id", 0)) + Game.day) % havuz.size()]), p, bak, kip, float(i) * 1.1 + rr.randf())
-	var q: Dictionary = {"p": c - f * 1.0 + r * (0.36 * float(n)), "olay": olay, "v": v, "ac": acik, "maas": maas, "n": n}
+	var q: Dictionary = {"p": c - f * 1.0 + r * (0.36 * float(n)), "olay": olay, "v": v, "ac": acik, "maas": maas, "n": n,
+		"c": c, "f": f, "sende": sende}
 	if olay != "":
 		var lb: Label3D = Label3D.new()
 		lb.font = FONT
@@ -305,6 +319,8 @@ func hud_prompt() -> Dictionary:
 		if not _yakin_atm().is_empty():
 			return {"prompt": "Paramatik (7/24)", "prompt_sub": "E: bakiye · para çek · asgari ödeme", "prompt_key": "E"}
 		return {}
+	if bool(q.get("sende", false)):
+		return {"prompt": "Paramatik — sıra sende", "prompt_sub": "E: bakiye · para çek · asgari ödeme (arkanda %d kişi)" % int(q.get("n", 1)), "prompt_key": "E"}
 	match String(q["olay"]):
 		"tartisma":
 			return {"prompt": "ATM kuyruğunda tartışma", "prompt_sub": "E: araya gir · uyar · dinle", "prompt_key": "E"}
@@ -320,6 +336,9 @@ func key_e() -> bool:
 		if a.is_empty():
 			return false
 		_atm_ac(a["v"], "")
+		return true
+	if bool(q.get("sende", false)):
+		_atm_ac(q["v"], String(ARKA_LAF[_rng.randi() % ARKA_LAF.size()]))
 		return true
 	var ops: Array = []
 	if SIRA_ON:
@@ -372,6 +391,16 @@ func _siraya_gir(q: Dictionary) -> void:
 	var dk: int = _bekleme(q)
 	Game.advance_minutes(dk)
 	Game.stat("atm_sira")
+	if KISALMA_ON:
+		var vid: int = int((q["v"] as Dictionary).get("id", 0))
+		_sira_bitti[vid] = "%d|%d" % [Game.day, int(Game.hour() * 2.0)]
+		_durum = ""                                  # sonraki tikte kuyruk yeniden kurulur (önündekiler gitmiş)
+		if q.has("c") and w != null and w.main != null and w.main.player != null:
+			var on: Vector2 = Vector2(q["c"]) - Vector2(q["f"]) * 0.75
+			var pm: Vector2 = w.main.player.position / PX
+			if on.distance_to(pm) < 5.0:
+				w.main.player.position = on * PX
+		_t = 0.0
 	var not_: String = "Kuyruğun sonuna geçtin. %d dakika sonra sıra sana geldi; öndeki "Kolay gelsin" deyip makineyi sana bıraktı." % dk
 	match String(q["olay"]):
 		"tartisma":

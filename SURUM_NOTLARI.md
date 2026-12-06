@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v327 — 06.12.2026 (test bekliyor)
+- **ATM kuyruğunda sıra sana gelince kuyruk gerçekten kısalıyor (D1b kalan).** "Sıraya gir" dedikten sonra bekleme bitince önündekiler işini bitirip gitmiş oluyor: sen Paramatik'in önüne (kuyruk başının yerine) geçiyorsun, arkanda yalnız sen beklerken gelen 0-1 kişi duruyor. Tartışma ya da kart yutma olayı da o arada bitmiş oluyor.
+- Paramatik menüsünü kapatıp tekrar E'ye basarsan "Paramatik — sıra sende" çıkıyor; arkandaki teyze omzunun üstünden ekrana bakıyor.
+- Yarım saatlik dilim değişince kuyruk her zamanki gibi yeniden oluşuyor.
+- **Test:** gündüz bir bankanın dışındaki Paramatik kuyruğuna git (ayın 1-3'ü ya da 17'si kalabalık), E → "Sıraya gir"; menüyü kapatınca kuyruğa bak.
+- **Riskler:** düşük; oyuncu ATM'nin 75 cm önüne ışınlanır (yalnız 5 m içindeyse). **Kapatma:** `world3d/atm_kuyruk3d.gd` → `KISALMA_ON = false`.
+
 ## v326 — 06.12.2026 (test bekliyor)
 - **Rüzgârda dalgalanan Türk bayrakları (D-GRAFİK kalan).** Okul, lise, karakol, belediye, vergi dairesi, muhtarlık, POSTAŞ ve hastanelerin kapısının yanında 7 m'lik gri gönder ve altın topun altında bayrak. Bayrak ağaçlarla aynı rüzgârla dalgalanıyor: estiği yöne açılıyor, rüzgâr düşünce ucu sarkıyor, yağmurda sertleşiyor. Hilal ve yıldız kanundaki oranlarla shader'da çiziliyor (doku dosyası yok).
 - **Balkon bayrakları:** bazı balkonların korkuluk köşesinde çapraz kısa gönderde küçük bayrak. Milli bayramlarda (23 Nisan, 19 Mayıs, 30 Ağustos, 29 Ekim; iki gün önce-bir gün sonra) balkonların ~%40'ında, diğer günler ~%5'inde. Rüzgâr duvara doğru esse de bayrak duvarın içine girmiyor.
