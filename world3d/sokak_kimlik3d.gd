@@ -36,6 +36,9 @@ const WALK_Y: float = 0.15
 const HUD_SURE: float = 3.8
 # v236: adsız ara sokaklara da levha (sokak hattı boyunca aynı ad: sütun/satır karması). KAPATMA: ARA_LEVHA = false.
 const ARA_LEVHA: bool = true
+const ARA_HUD: bool = true                  # v272: adsız ara sokağa girince HUD'da levhadaki adı (aynı karma) gösterilir
+const ARA_NOT: Array = ["ara sokak · çıkmaz olabilir", "ara sokak · kapı önünde saksılar", "ara sokak · araç girmez (girer)",
+	"ara sokak · çocuklar top oynuyor", "ara sokak · kediler yerli", "ara sokak · çamaşır ipi sokak üstünden"]
 const ARA_R: float = 90.0
 const ARA_HUCRE: int = 7
 const ARA_P: float = 0.5
@@ -643,7 +646,7 @@ func _hud_adim(delta: float) -> void:
 	if _hud_t > 0.0:
 		return
 	_hud_t = 0.5
-	if Game.paused or _seg.is_empty():
+	if Game.paused or (_seg.is_empty() and not (ARA_LEVHA and ARA_HUD)):
 		return
 	if w.mekan != null and bool(w.mekan.inside):
 		return
@@ -661,7 +664,10 @@ func _hud_adim(delta: float) -> void:
 			en = dd
 			bul = int(sgm[2])
 	if bul < 0:
-		_cur = ""
+		if ARA_LEVHA and ARA_HUD:
+			_ara_hud(pm)
+		else:
+			_cur = ""
 		return
 	var ad: String = String((_yol[bul] as Dictionary)["ad"])
 	if ad == _cur:
@@ -672,4 +678,41 @@ func _hud_adim(delta: float) -> void:
 	_seen[ad] = _saat
 	_lbl.text = String((_yol[bul] as Dictionary)["kisa"])
 	_alt.text = String(_kart(ad, pm).get("not", ""))
+	_hud_goster = HUD_SURE
+
+
+# v272: oyuncu adsız bir ara sokaktaysa (sokak karosu, en az 3 karo süren hat) levhadaki adı HUD'da göster.
+# Ad, _ara_levhalar ile aynı karmadan çıkar: sokak z boyunca uzanıyorsa sütun (tx), x boyunca uzanıyorsa satır (ty).
+func _ara_hud(pm: Vector2) -> void:
+	var city = w.city
+	if city == null:
+		_cur = ""
+		return
+	var tx: int = int(floor(pm.x / 6.0))
+	var ty: int = int(floor(pm.y / 6.0))
+	if int(city.t_at(tx, ty)) != T_STREET:
+		_cur = ""
+		return
+	var zb: int = 0
+	var xb: int = 0
+	for k in [-2, -1, 1, 2]:
+		var kk: int = k
+		if int(city.t_at(tx, ty + kk)) == T_STREET:
+			zb += 1
+		if int(city.t_at(tx + kk, ty)) == T_STREET:
+			xb += 1
+	if maxi(zb, xb) < 2 or zb == xb:
+		return                                     # kavşak ya da kısa parça: önceki adı koru
+	var eksen: int = tx * 2 if zb > xb else ty * 2 + 1
+	var ai: int = int(float(city._hash(eksen * 7 + 3, eksen * 13 + 101)) * 9973.0) % ARA_AD.size()
+	var kisa: String = "%s Sk." % String(ARA_AD[ai])
+	var ad: String = "ara:" + kisa
+	if ad == _cur:
+		return
+	_cur = ad
+	if _seen.has(ad) and _saat - float(_seen[ad]) < 25.0:
+		return
+	_seen[ad] = _saat
+	_lbl.text = kisa
+	_alt.text = String(ARA_NOT[absi(eksen) % ARA_NOT.size()])
 	_hud_goster = HUD_SURE

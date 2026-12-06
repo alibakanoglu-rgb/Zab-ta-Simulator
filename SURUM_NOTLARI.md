@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v272 — 06.12.2026 (test bekliyor)
+- **Ara sokakların adı da ekranda (D-ÇEŞİT devamı).** Adı olan caddelerde sağ altta beliren cadde adı artık adsız ara sokaklarda da çıkıyor: sokağa girince köşedeki mavi levhada yazan adın aynısı ("Menekşe Sk.", "Ayva Sk."...) birkaç saniye görünüp sönüyor.
+- Altında küçük bir ara sokak notu: "ara sokak · çamaşır ipi sokak üstünden", "ara sokak · kediler yerli", "ara sokak · araç girmez (girer)"...
+- Ad, sokak hattı boyunca aynı (levhalarla aynı kural): bir sokağı baştan sona yürürken ad değişmez, kavşakta ya da kısa parçada önceki ad korunur. Aynı sokağa 25 sn içinde dönersen tekrar gösterilmez.
+- **Test:** yarımadada ana caddeden bir ara sokağa sap (Süleymaniye, Zeyrek, Balat arkaları); köşedeki levhaya ve sağ alttaki yazıya bak, ikisi aynı olmalı.
+- **Riskler:** düşük. Çok kısa, eğri sokaklarda ad çıkmayabilir; iki ara sokağın kesiştiği yerde ad yön değişince değişir.
+- **Kapatma:** `world3d/sokak_kimlik3d.gd` → `ARA_HUD = false`.
+
 ## v271 — 06.12.2026 (test bekliyor)
 - **Uzaktaki kalabalık da yere basıyor (D-GRAFİK — grafik turu).** 30 m ötesinde basit gövdeyle çizilen yayaların ayağına da yumuşak temas gölgesi geldi (70 m'ye kadar, uzaklaştıkça siliniyor). İstiklal, Eminönü, pazar gibi kalabalık yerlerde uzaktaki insanlar artık asfaltın üstünde "yüzmüyor".
 - Gölgeler yakın karakterlerdeki gibi güneşin tersine kayıyor, sabah-akşam uzuyor, gece silikleşiyor.
