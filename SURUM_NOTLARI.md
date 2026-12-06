@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v295 — 06.12.2026 (test bekliyor)
+- **Martı kemiği kapıp çatıya kaçıyor (D7c kedi/çöp devamı).** Sabah kedinin dağıttığı çöpün başında toplanan martılardan biri her 20-35 saniyede bir tavuk kemiğini gagasına alıp konteynerin arkasındaki binanın saçağına uçuyor.
+- Saçakta sokağa dönük oturup kemiği gagalıyor; aşağıdaki martılar bağırmaya devam ediyor. Yakındaysan kısa bir not ve martı sesi.
+- Çatı kenarı binanın gerçek yüksekliğinden bulunuyor (yokuşta da doğru); arkada bina yoksa bu olay o konteynerde olmuyor.
+- Çöpçü süpürünce ya da sahne bitince martı ve kemik kaybolur.
+- **Test:** sabah 06.00-07.00 arası kedinin dağıttığı bir konteynerin yanında yarım dakika bekle.
+- **Riskler:** düşük; martı çatının içine gömülü görünürse (`_cati_kenari` 0.2 m içeri) değeri azalt.
+- **Kapatma:** `world3d/kedi_cop3d.gd` → `KEMIK_ON = false`.
+
 ## v294 — 06.12.2026 (test bekliyor)
 - **Kavisli köşe balkonlarının altında yumuşak gölge (D-GRAFİK).** Moda, Nişantaşı tarzı yuvarlak köşeli apartmanlarda her balkon döşemesinin altında, pahlı köşe duvarında koyu → duvar rengi geçişli temas gölgesi var. En üstteki örtü döşemesinin altında da.
 - Cephe balkonlarıyla (v284) aynı yöntem; köşe artık "yapıştırılmış" gibi değil, kat kat derinlikli görünüyor.

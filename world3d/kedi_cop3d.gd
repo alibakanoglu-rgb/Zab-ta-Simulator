@@ -29,6 +29,11 @@ const KR = preload("res://world3d/karakter3d.gd")
 const SABAH_SON: float = 10.0
 const SUPUR_SURE: float = 0.2                   # oyun saati (12 dk ≈ 12 gerçek sn)
 const MARTI_BAS: float = 6.0
+# v295 D7c kalan "martının kemiği çatıya taşıması": dağınık başındaki martılardan biri her 20-35 sn'de bir tavuk kemiği kapıp
+#  arkadaki binanın saçağına uçar (çatı kenarı city.top_at_px ile bulunur), orada kemiği gagalar; aşağıdakiler bağırır.
+#  Yakındaysan kısa not. Bina bulunamazsa olmaz. KAPATMA: KEMIK_ON = false.
+const KEMIK_ON: bool = true
+const KEMIK_UCUS: float = 3.2
 const COPCU_SOHBET: Array = [
 	"Çöpçü abi süpürgeyi yasladı: \"Bu kedi her gece aynı konteyner. Ben ona Necati diyorum. Necati'nin ziyafeti, benim mesaim.\"",
 	"\"Martı mı kedi mi diye sorarsan, martı. Kedi en azından poşeti bir yere toplar. Martı havadan dağıtıyor abi, havadan!\"",
@@ -318,9 +323,12 @@ func _sabah(e: Dictionary, delta: float) -> void:
 			e["urk"] = 0.0
 			Sfx.play("marti", -6.0, randf_range(0.9, 1.15))
 		var an: float = Time.get_ticks_msec() / 1000.0
+		var km: Dictionary = _kemik_adim(e, var_m, delta, me3)
 		for m in e["martilar"]:
 			var ma: Array = m
 			var mi: MeshInstance3D = ma[0]
+			if not km.is_empty() and m == (e["martilar"] as Array)[0]:
+				continue                              # v295 kemikli martı kendi yolunda
 			var lp: Vector2 = ma[1]
 			var sd: float = float(ma[2])
 			var u: float = float(e["urk"])
@@ -399,6 +407,94 @@ func _sabah(e: Dictionary, delta: float) -> void:
 	for c in n.get_children():
 		if c is CPUParticles3D:
 			(c as CPUParticles3D).emitting = toz_on
+
+
+# v295: kemik kapan martı. e["kemik"] = {"u": uçuş süresi (≥ KEMIK_UCUS → çatıda), "bas": Vector3, "hedef": Vector3, "yaw"}.
+#  Döndürür: etkin durum (boşsa martı 0 sürüyle davranır).
+func _kemik_adim(e: Dictionary, var_m: bool, delta: float, me: Vector2) -> Dictionary:
+	if not KEMIK_ON or not var_m or (e["martilar"] as Array).is_empty():
+		if e.has("kemik"):
+			e.erase("kemik")
+			_kemik_gizle(e)
+		return {}
+	var ma: Array = (e["martilar"] as Array)[0]
+	var mi: MeshInstance3D = ma[0]
+	if not e.has("kemik"):
+		if float(e["urk"]) >= 0.0:
+			return {}
+		e["kemik_t"] = float(e.get("kemik_t", 20.0 + _hs(int(e["k"].x), int(e["k"].y), 41) * 15.0)) - delta
+		if float(e["kemik_t"]) > 0.0:
+			return {}
+		e["kemik_t"] = 20.0 + randf() * 15.0
+		var hd: Vector3 = _cati_kenari(e)
+		if hd == Vector3.INF:
+			e["kemik_t"] = 9999.0                    # arkada bina yok: bu konteynerde olmaz
+			return {}
+		var lp: Vector2 = ma[1]
+		e["kemik"] = {"u": 0.0, "bas": _lw(e, lp.x, 0.0, lp.y), "hedef": hd}
+		if not e.has("kemik_n"):
+			var st: SurfaceTool = SurfaceTool.new()
+			st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			VM.box(st, Vector3(0.0, 0.25, -0.32), Vector3(0.025, 0.025, 0.14), Color(0.93, 0.88, 0.78))
+			VM.box(st, Vector3(0.0, 0.25, -0.39), Vector3(0.045, 0.04, 0.035), Color(0.93, 0.88, 0.78))
+			var kn: MeshInstance3D = MeshInstance3D.new()
+			kn.mesh = st.commit()
+			kn.material_override = _mat
+			kn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.add_child(kn)
+			e["kemik_n"] = kn
+		(e["kemik_n"] as MeshInstance3D).visible = true
+		if Vector2(mi.global_position.x, mi.global_position.z).distance_to(me) < 18.0:
+			Sfx.play("marti", -4.0, randf_range(0.85, 1.0))
+			Game.toast.emit("Martılardan biri koca bir tavuk kemiğini kapıp karşı binanın saçağına uçtu. Aşağıdakiler arkasından bağırıyor; kimse ona yetişemiyor.")
+	var k: Dictionary = e["kemik"]
+	var u: float = float(k["u"]) + delta
+	k["u"] = u
+	var b0: Vector3 = k["bas"]
+	var h1: Vector3 = k["hedef"]
+	mi.visible = true
+	var an: float = Time.get_ticks_msec() / 1000.0
+	if u < KEMIK_UCUS:
+		var f: float = u / KEMIK_UCUS
+		var ez: float = f * f * (3.0 - 2.0 * f)
+		var p: Vector3 = b0.lerp(h1, ez)
+		p.y = lerpf(b0.y, h1.y, sqrt(f)) + sin(f * PI) * 1.5
+		mi.position = p
+		var yon: Vector3 = h1 - b0
+		mi.rotation = Vector3(-0.25, atan2(-yon.x, -yon.z), sin(u * 16.0) * 0.3)
+	else:
+		# çatıda: sokağa dönük, kemiği gagalayıp başını kaldırır
+		var gag: float = pow(maxf(0.0, sin(an * 2.4 + 1.3)), 5.0)
+		mi.position = h1
+		var bak: Vector3 = b0 - h1
+		mi.rotation = Vector3(-0.5 * gag, atan2(-bak.x, -bak.z), 0.0)
+	return k
+
+
+func _kemik_gizle(e: Dictionary) -> void:
+	if e.has("kemik_n") and is_instance_valid(e["kemik_n"]):
+		(e["kemik_n"] as MeshInstance3D).visible = false
+
+
+# Konteynerin arkasındaki (-az) ya da yanındaki ilk binanın sokağa bakan saçak noktası (dünya m); yoksa Vector3.INF.
+func _cati_kenari(e: Dictionary) -> Vector3:
+	var o: Vector3 = e["o"]
+	var az: Vector3 = e["az"]
+	var ax: Vector3 = e["ax"]
+	for yon in [-az, az, ax, -ax]:
+		var dy: Vector3 = yon
+		var onceki: float = 0.0
+		var adim: float = 0.5
+		var d: float = 1.0
+		while d <= 14.0:
+			var p: Vector3 = o + dy * d
+			var top: float = float(w.city.top_at_px(Vector2(p.x, p.z) * PX)) - o.y    # mutlak → konteyner tabanına göre
+			if top > 4.0 and onceki <= 4.0:
+				var kenar: Vector3 = o + dy * (d + 0.2)
+				return Vector3(kenar.x, o.y + top + 0.06, kenar.z)
+			onceki = top
+			d += adim
+	return Vector3.INF
 
 
 func _toz() -> CPUParticles3D:
