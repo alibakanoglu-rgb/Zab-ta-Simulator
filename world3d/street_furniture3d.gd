@@ -436,6 +436,8 @@ func _cats(sd: SurfaceTool, u0: float, n: int) -> void:
 			_b(sd, c, c + 0.2, u, u + 0.42, y, y + 0.14, col, col.darkened(0.1))
 			_b(sd, c + 0.02, c + 0.18, u + 0.42, u + 0.56, y, y + 0.16, col.lightened(0.05), col)
 			_b(sd, c + 0.15, c + 0.42, u + 0.02, u + 0.06, y, y + 0.04, col.darkened(0.15), col.darkened(0.15))
+	if _reg:
+		FLIFE.add_bowl(_w(0.21, u0 + 1.89), _w(0.21, u0 + 2.14))   # v302 mama_kabi3d: boş kabı doldur
 	_b(sd, 0.12, 0.3, u0 + 1.8, u0 + 1.98, WALK_Y, WALK_Y + 0.06, Color(0.2, 0.4, 0.85), Color(0.18, 0.36, 0.78))
 	_b(sd, 0.14, 0.28, u0 + 1.82, u0 + 1.96, WALK_Y + 0.06, WALK_Y + 0.065, Color(0.4, 0.26, 0.14), Color(0.4, 0.26, 0.14))
 	_b(sd, 0.12, 0.3, u0 + 2.05, u0 + 2.23, WALK_Y, WALK_Y + 0.06, Color(0.85, 0.25, 0.2), Color(0.78, 0.22, 0.18))

@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v302 — 06.12.2026 (test bekliyor)
+- **Boş mama kabını doldur (D7c kediler).** Sokak kedisi köşelerindeki mavi mama kaplarının bir kısmı artık boş: kabın dibi görünüyor, yanında bir kedi oturmuş kaba bakıyor, yaklaşınca "Miyav?" diyor.
+- Boş kabın yanında **E**: çantanda mama varsa doldur; yoksa 150 m içinde market/bakkal varsa "koşup bir paket al" (60 ₺, 6 dakika; paket 5 porsiyon, 4'ü çantada kalır, sonraki kaplara yeter).
+- Dolunca kedi başını kaba gömüp yemeye başlıyor; günün ilk doldurması Vicdan +1. Doldurduğun kap o sabah/akşam boyunca dolu kalır.
+- Hangi kapların boş olduğu sabah ve akşam (14.00'te) değişiyor; yaklaşık üçte biri.
+- **Test:** mahalle aralarında kedi köşelerine (mama + su kabı) yaklaş; boş olana E.
+- **Riskler:** kabın dibini gösteren ince levha, bazı eğimli sokaklarda kabın içinde biraz yüksek/alçak kalabilir. Sabit (eski) kedilerin yanına ek bir kedi gelir.
+- **Kapatma:** `world3d/mama_kabi3d.gd` → `ENABLED = false`.
+
 ## v301 — 06.12.2026 (test bekliyor)
 - **Sahil çaycısı (v298 simit-çay molasının devamı).** Rıhtımda en az iki bank doluyken tepsili bir çaycı bankların önünde sırayla dolaşıyor: her bankta durup bankta oturanlara döner, bardak bırakır (eli boş olan artık çay yudumluyor), sonra sıradaki banka geçiyor.
 - Ara ara "Çaylar taze, çaylar!", "Tavşan kanı!" diye sesleniyor.

@@ -30,6 +30,7 @@ const DOG_LINES: Array = [
 
 static var pending: Array = []              # Game'e henüz yazılmamış kapsüller [a, b, r]
 static var animals: Array = []              # [p: Vector2, kopek: bool]
+static var bowls: Array = []                # v302: kedi mama kabı [mama: Vector2 (m), su: Vector2 (m)] (world3d/mama_kabi3d.gd okur)
 static var stops: Array = []                # [p: Vector2, out: Vector2 (yola doğru birim), along: Vector2]
 static var containers: Array = []           # v44 H5c: [p: Vector2 (merkez), out: Vector2, along: Vector2] (world/cop_denetimi.gd okur)
 static var seen: Dictionary = {}            # Vector3i(tx, ty, s) → true (parça yeniden kurulunca çift kayıt olmasın)
@@ -48,6 +49,7 @@ var hold: Dictionary = {}                   # v44: durak indeksi → saniye (oto
 static func reset() -> void:
 	pending = []
 	animals = []
+	bowls = []
 	stops = []
 	v67_of = {}
 	gen += 1
@@ -86,6 +88,10 @@ static func add_rect(x0: float, z0: float, x1: float, z1: float) -> void:
 
 static func add_animal(x: float, z: float, kopek: bool) -> void:
 	animals.append([Vector2(x, z) * PX, kopek])
+
+
+static func add_bowl(mama: Vector2, su: Vector2) -> void:
+	bowls.append([mama, su])
 
 
 static func add_container(x: float, z: float, ox: float, oz: float, ux: float, uz: float) -> void:
