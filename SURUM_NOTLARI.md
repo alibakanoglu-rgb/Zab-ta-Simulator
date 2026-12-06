@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v320 — 06.12.2026 (test bekliyor)
+- **Sonbaharda yaprak hışırtısı (D-ÇEŞİT kalan).** Ağaçlı caddelerde yerdeki yaprakların üstünde yürürken adımların çıtır çıtır hışırdıyor. Ses yerdeki yaprak miktarına bağlı: Kasım'da her adımda gür, Eylül'de arada bir; çöpçünün sabah süpürdüğü kaldırımda neredeyse sessiz, akşama doğru yapraklar birikince geri geliyor.
+- **Yaprak yığınına basınca** büyük bir hışırtı + savrulma sesi; günün ilk dalışında küçük bir laf (çöpçü "Yarım saattir topluyorum onu!" diye bağırıyor ya da balkondan çocuk ihbar ediyor).
+- Yağmurda yapraklar ıslak: ses yok. Araçta, scooterda ve içeride çalmaz.
+- Sesler koddan sentez (`tools/yaprak_sesi.py` → `sfx/yaprak.wav`, `sfx/yaprak_yigin.wav`).
+- **Test:** Ekim-Mart arası (HUD'daki takvim ayı) ağaçlı bir caddede kaldırımda yürü; sabah 07-10 arası çöpçünün bıraktığı yığına bas.
+- **Riskler:** düşük; tek AudioStreamPlayer, adım başına bir ağaç taraması. **Kapatma:** `world3d/yaprak_ses3d.gd` → `ENABLED = false`.
+
 ## v319 — 06.12.2026 (test bekliyor)
 - **Perşembe akşamı kına gecesi (D11+ kalan).** Düğün salonları artık Perşembe 19.00-00.30 arası da açık: salon kına gecesine dönüyor. Pistin ortasında altın direkli kırmızı tül çadır, altında sandalyede **kırmızı duvaklı gelin**, yanında mumlu kına tepsisi sehpası; sahnenin üstünde "Kına Gecesi" yazıyor.
 - 20.00'den sonra gelinin çevresinde **elleri mum tepsili kadınlar** ağır ağır dönüyor (her tepside üç yanan mum); masalar kadın ağırlıklı. Damat 22.00'de kına yakmaya geliyor.
