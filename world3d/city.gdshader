@@ -15,6 +15,7 @@ uniform float arazi_on = 0.0;
 uniform vec2 arazi_boyut = vec2(1.0, 1.0);
 uniform float saat = -1.0;               // v192: 0-24 ise pencere ışıkları saate göre yanar/söner (pencere3d.gd); -1 eski sabit desen
 uniform float islak_parlak = 0.0;        // v188 D-GRAFİK(a): 1 ise ıslak zemin/birikinti/cam yansır, birikintide damla halkası (islak3d.gd)
+uniform float rustik = 1.0;              // v355: kesme taş zemin katı rustik bosaj (kesme_tas3d.gd RUSTIK)
 uniform float kesme_tas = 0.0;           // v345 D-GRAFİK(c): >0 ise kesme taş binalarda (köşe alfası 0.265-0.30) blok + derz (kesme_tas3d.gd)
 uniform float kabartma = 0.0;            // v218 D-GRAFİK(c): >0 ise cephe kabartması (pervaz, silme, derz, kepenk oluğu) normalle (kabartma3d.gd)
 uniform float salinim = 0.0;             // v195: >0 ise çamaşırlar rüzgârda sallanır (UV2.y < -0.5 işaretli köşeler; salinim3d.gd)
@@ -196,7 +197,7 @@ void fragment() {
 			if (wpos.y > G - 0.7) {
 				vec3 awn = id > 0.66 ? vec3(0.75, 0.18, 0.15) : (id > 0.33 ? vec3(0.15, 0.42, 0.28) : vec3(0.85, 0.62, 0.15));
 				c = mix(awn, awn * 0.75, step(0.5, fract(along / 0.8)));          // çizgili tente
-			} else if (wpos.y > 0.5 && shop > 0.08 && shop < 0.92) {
+			} else if (wpos.y > 0.5 && shop > (kesme ? 0.17 : 0.08) && shop < (kesme ? 0.83 : 0.92)) {   // v355: kesme taşta vitrin arası ayak geniş
 				// gece: bakkal/büfe/lokanta açık kalır, diğerleri sırayla kepenk indirir
 				float id2 = rnd(vec2(floor(along / 3.0), 8.3));
 				bool shut = id > 0.85 || (kepenk > 0.5 && id2 > 0.3 && night > 0.3 + 0.4 * id2);
@@ -209,6 +210,24 @@ void fragment() {
 				} else {
 					c = vec3(0.16, 0.21, 0.25);                                   // vitrin camı
 					em = night * 0.8 + 0.08;
+				}
+			} else if (kesme && rustik * kesme_tas * (1.0 - smoothstep(60.0, 140.0, cam_d)) > 0.01) {
+				// v355: kesme taş binanın zemin katı rustik bosajlı: 45 cm sıra, 1.1 m şaşırtmalı iri blok, derin V derz,
+				// blok kenarları pahlı (kabartma), blok tonu oynar; 50 cm'lik kaide daha koyu (kesme_tas3d.gd RUSTIK)
+				float kf3 = kesme_tas * rustik * (1.0 - smoothstep(60.0, 140.0, cam_d));
+				float rh2 = 0.45;
+				float rrow = floor(wpos.y / rh2);
+				float fby2 = fract(wpos.y / rh2);
+				float bu2 = (along + mod(rrow, 2.0) * 0.55) / 1.1;
+				float fbx2 = fract(bu2);
+				float bid2 = rnd(vec2(floor(bu2), rrow + 0.71));
+				c *= mix(1.0, (0.84 + 0.16 * bid2) * (wpos.y < 0.5 ? 0.82 : 0.95), kf3);
+				if (fby2 < 0.1 || fbx2 < 0.045) {
+					c = mix(c, c * 0.58, kf3);                                    // derin derz
+				}
+				if (kf3 > 0.01) {
+					kb.y = fby2 < 0.1 ? 0.0 : (fby2 < 0.2 ? -0.55 : (fby2 > 0.88 ? 0.55 : 0.0));
+					kb.x = fbx2 < 0.045 ? 0.0 : (fbx2 < 0.1 ? -0.5 : (fbx2 > 0.95 ? 0.5 : 0.0));
 				}
 			} else if (kind == 2 && fract(wpos.y / 0.45) < 0.08) {
 				c *= 0.82;                                                        // taş derz (rustik zemin)

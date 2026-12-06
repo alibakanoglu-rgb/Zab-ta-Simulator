@@ -6,11 +6,16 @@ extends Node
 #    blok başına ton farkı, koyu ince derz, kabartma açıkken blok kenarları derze doğru eğilir (ışık gerçekten kırılır).
 #    60-140 m arasında söner (uzakta pırpır yok). Pencere/silme/alınlık deseni üstüne çizilir.
 #  * Bu düğüm yalnız shader katsayısını açar (Düşük kalitede de açık; maliyeti birkaç ALU).
+# v355 kalan "zemin katta rustik bloklarla birleşmesi": kesme taş binaların zemin katında vitrin araları genişler
+#  (~1 m taş ayak) ve ayaklar + kaide 45 cm sıralı, 1.1 m şaşırtmalı iri bosaj blokla örülür (derin V derz, pahlı kenar,
+#  koyu 50 cm kaide). Üst kattaki ince kesme taşla aynı renk ailesinde; mesafe sönümü aynı (60-140 m).
+# KAPATMA (yalnız rustik zemin): RUSTIK = false (vitrinler eski genişliğine dönmez; yalnız bosaj söner).
 # KAPATMA: ENABLED = false → hiçbir bina kesme taş seçilmez, katsayı 0 (cephe eskisi gibi).
 
 const ENABLED: bool = true
 const A_KESME: float = 0.27
 const RENK: Color = Color(0.84, 0.76, 0.6)
+const RUSTIK: bool = true                # v355
 const ORAN: float = 0.45                 # semt bilgisi yoksa taş binaların bu kadarı kesme taş
 
 var w = null
@@ -48,3 +53,4 @@ func _process(delta: float) -> void:
 		return
 	_mat_son = w.city.material
 	w.city.material.set_shader_parameter("kesme_tas", 1.0)
+	w.city.material.set_shader_parameter("rustik", 1.0 if RUSTIK else 0.0)

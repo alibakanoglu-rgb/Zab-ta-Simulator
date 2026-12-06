@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v355 — 06.12.2026 (test bekliyor)
+- **Kesme taş binaların zemin katı artık rustik bosajlı (D-GRAFİK c kalan).** Üst katları kesme taş olan (Beyoğlu/Galata/Karaköy ağırlıklı) binaların dükkân katında vitrinlerin arası ~1 m'lik taş ayaklara dönüştü.
+- Bu ayaklar ve 50 cm'lik kaide, 45 cm sıralı, şaşırtmalı iri taş bloklarla örülü: derin koyu derz, pahlı kenarlar (güneş açısıyla ışık-gölge), blok blok ton farkı, dipte daha koyu kaide.
+- Uzaktan (60-140 m) desen yumuşakça söner; diğer taş binalar eskisi gibi.
+- **Test:** Galata/Karaköy'de taş bir apartmanın dükkân katına yaklaş; vitrin araları ve kaideye öğlen ve akşamüstü bak.
+- **Riskler:** vitrinler biraz daraldı (kesme taş binalarda); vitrin tabelası/kepenk modelleri bunu bilmiyor, kenarda 20-30 cm taşma görünebilir. **Kapatma:** `world3d/kesme_tas3d.gd` → `RUSTIK = false` (yalnız bosaj), `ENABLED = false` (tüm kesme taş).
+
 ## v354 — 06.12.2026 (test bekliyor)
 - **Okul servisleri artık şeridi gerçekten kapatıyor (D2c kalan).** Kapıda bekleyen, yol boyunca yanaşan ve kalkan servis minibüslerinin bulunduğu şeritte arkadan gelen araçlar duruyor, servisin arkasında kuyruk oluşuyor, sabırsızlar korna çalıyor.
 - Karşı şerit akmaya devam ediyor; servisler gidince (sabah 08.24, akşam 16.30) ya da sen okuldan uzaklaşınca yol açılıyor.
