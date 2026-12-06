@@ -10,6 +10,10 @@ extends Node3D
 #   * beyaz_yaka  hafta içi 07.30-09.45 / 12.00-13.30 / 17.30-19.45: laptop çantası + "Kahve Âlemi" bardağı, telefonla toplantı.
 #   * fotografci  09.30-18.00: durup sehpa kurar, sokağı çeker; önüne girersen "Abi kadrajdasın!"; gece flaş patlar.
 #  Her birinin yanında E: tipe göre 2-3 seçenek (sev, sohbet, fotoğraf çektir, kaldırımı açtır...).
+# v297 D10b kalan "Pazar sabahı sahil yürüyüşü": hafta sonu 08.00-12.30 (Pazar en yoğun) oyuncu rıhtımın 45 m yakınındaysa
+#  mahalle tipleri rıhtımda, suya 2 m mesafede kıyı boyunca yürür: koşucular, köpekliler, kol kola yaşlı çiftler, bebek
+#  arabalılar, fotoğrafçılar. Aynı anda 5'e kadar (aynı tipten 2), 10-22 sn'de bir yenisi; saat dışı tipler de (bebek
+#  arabası sabah 8'de) sahilde çıkar. Sahile ilk gelişte kısa not. KAPATMA: SAHIL_ON = false.
 # KAPATMA: ENABLED = false.
 
 const ENABLED: bool = true
@@ -23,6 +27,15 @@ const T_ROAD: int = 5
 const NB: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
 const WALK_Y: float = 0.15
 const EN_COK: int = 2
+const SAHIL_ON: bool = true                 # v297
+const T_WATER: int = 0
+const T_QUAY: int = 8
+const EN_COK_SAHIL: int = 5
+const SAHIL_TIP: Array = ["kosucu", "kosucu", "kopek", "kopek", "cift", "bebek", "fotografci"]
+const SAHIL_NOT: Array = [
+	"Hafta sonu sabahı sahil: koşucular, köpekler, simit-çay elinde yürüyenler. Herkes \"bu hafta spora başlıyorum\"un ilk günündeymiş gibi.",
+	"Sahilde Pazar kalabalığı: bir yanda koşu saatini kontrol eden, öbür yanda çekirdek çitleyen. İkisi de aynı bankta mola veriyor.",
+]
 
 const TIP: Dictionary = {
 	"kosucu": {"ad": "Koşucu", "hiz": 2.9, "kip": "kos", "model": ["kosucu", "kosucu_kadin"], "renk": Color(0.7, 1.0, 0.75),
@@ -52,6 +65,8 @@ var _soz: Label3D = null
 var _soz_t: float = 0.0
 var _mat_cache: Dictionary = {}
 var _aktif: Dictionary = {}          # E ile konuşulan varlık
+var _sahil_yakin: bool = false        # v297 son denetimde rıhtım yakın mıydı
+var _sahil_not_gun: int = -1
 
 
 func setup(wd) -> void:
@@ -66,9 +81,20 @@ func _icerde() -> bool:
 	return w.mekan != null and bool(w.mekan.get("inside"))
 
 
+func _sahil_saat() -> bool:
+	var h: float = Game.hour()
+	return SAHIL_ON and Game.weekday() >= 5 and h >= 8.0 and h < 12.5 and not _yagmur()
+
+
+func _yagmur() -> bool:
+	return w.main.get("weather") != null and bool(w.main.weather.raining)
+
+
 func _saat_uygun(tip: String) -> bool:
 	var h: float = Game.hour()
 	var hs: bool = Game.weekday() >= 5
+	if _sahil_saat() and SAHIL_TIP.has(tip) and _sahil_yakin:
+		return true
 	match tip:
 		"kosucu":
 			return (h >= 6.5 and h < 9.5) or (h >= 18.0 and h < 21.5) or (hs and h >= 8.0 and h < 11.0)
@@ -104,7 +130,38 @@ func _process(delta: float) -> void:
 	if _bekle > 0.0:
 		return
 	_bekle = _rng.randf_range(35.0, 75.0)
-	if _ler.size() >= EN_COK or _icerde() or bool(w.main.car.driving):
+	if _icerde() or bool(w.main.car.driving):
+		return
+	# v297 hafta sonu sabahı sahil
+	var sahil_hat: Dictionary = {}
+	_sahil_yakin = false
+	if _sahil_saat():
+		sahil_hat = _hat_bul_sahil(w.main.player.position / PX, 12.0, 45.0)
+		_sahil_yakin = not sahil_hat.is_empty()
+	if _sahil_yakin:
+		_bekle = _rng.randf_range(10.0, 22.0)
+		if _sahil_not_gun != Game.day:
+			_sahil_not_gun = Game.day
+			Game.toast.emit(String(SAHIL_NOT[_rng.randi() % SAHIL_NOT.size()]))
+		var sahildeki: int = 0
+		var say: Dictionary = {}
+		for e3 in _ler:
+			if bool((e3 as Dictionary).get("sahil", false)):
+				sahildeki += 1
+			var t3: String = String((e3 as Dictionary)["tip"])
+			say[t3] = int(say.get(t3, 0)) + 1
+		if sahildeki < EN_COK_SAHIL:
+			var ad2: Array = []
+			for t4 in SAHIL_TIP:
+				if int(say.get(String(t4), 0)) < 2:
+					ad2.append(String(t4))
+			if not ad2.is_empty():
+				var once: int = _ler.size()
+				_kur(String(ad2[_rng.randi() % ad2.size()]), sahil_hat)
+				if _ler.size() > once:
+					(_ler[_ler.size() - 1] as Dictionary)["sahil"] = true
+			return
+	if _ler.size() >= EN_COK:
 		return
 	var adaylar: Array = []
 	for tip in TIP.keys():
@@ -155,6 +212,43 @@ func _hat_bul(pm: Vector2, r0: float, r1: float) -> Dictionary:
 			var n: Vector2 = Vector2(nv)
 			var al: Vector2 = Vector2(yan)
 			var c0: Vector2 = Vector2(float(tx) * 6.0 + 3.0, float(ty) * 6.0 + 3.0) + n * 1.95
+			var a: Vector2 = c0 + al * (float(lo) * 6.0 - 2.0)
+			var b: Vector2 = c0 + al * (float(hi) * 6.0 + 2.0)
+			if _rng.randf() < 0.5:
+				var tmp: Vector2 = a
+				a = b
+				b = tmp
+			return {"a": a, "b": b, "n": n}
+	return {}
+
+
+# v297 rıhtım hattı: suya bakan rıhtım karoları boyunca, su kenarından 2 m içeride (n = suya doğru).
+func _hat_bul_sahil(pm: Vector2, r0: float, r1: float) -> Dictionary:
+	var c = w.city
+	for _i in range(36):
+		var aci: float = _rng.randf() * TAU
+		var r: float = _rng.randf_range(r0, r1)
+		var q: Vector2 = pm + Vector2(cos(aci), sin(aci)) * r
+		var tx: int = int(floor(q.x / 6.0))
+		var ty: int = int(floor(q.y / 6.0))
+		if int(c.t_at(tx, ty)) != T_QUAY:
+			continue
+		for s in range(4):
+			var nv: Vector2i = NB[s]
+			if int(c.t_at(tx + nv.x, ty + nv.y)) != T_WATER:
+				continue
+			var yan: Vector2i = Vector2i(-nv.y, nv.x)
+			var lo: int = 0
+			var hi: int = 0
+			while lo > -12 and int(c.t_at(tx + yan.x * (lo - 1), ty + yan.y * (lo - 1))) == T_QUAY and int(c.t_at(tx + yan.x * (lo - 1) + nv.x, ty + yan.y * (lo - 1) + nv.y)) == T_WATER:
+				lo -= 1
+			while hi < 12 and int(c.t_at(tx + yan.x * (hi + 1), ty + yan.y * (hi + 1))) == T_QUAY and int(c.t_at(tx + yan.x * (hi + 1) + nv.x, ty + yan.y * (hi + 1) + nv.y)) == T_WATER:
+				hi += 1
+			if hi - lo < 3:
+				continue
+			var n: Vector2 = Vector2(nv)
+			var al: Vector2 = Vector2(yan)
+			var c0: Vector2 = Vector2(float(tx) * 6.0 + 3.0, float(ty) * 6.0 + 3.0) + n * (1.0 - 0.6 * _rng.randf())
 			var a: Vector2 = c0 + al * (float(lo) * 6.0 - 2.0)
 			var b: Vector2 = c0 + al * (float(hi) * 6.0 + 2.0)
 			if _rng.randf() < 0.5:
@@ -460,7 +554,7 @@ func _adim(e: Dictionary, delta: float) -> bool:
 		e["hat_n"] = int(e["hat_n"]) + 1
 		if int(e["hat_n"]) >= 3:
 			return false
-		var hat: Dictionary = _hat_bul(p, 4.0, 14.0)
+		var hat: Dictionary = _hat_bul_sahil(p, 4.0, 14.0) if bool(e.get("sahil", false)) else _hat_bul(p, 4.0, 14.0)
 		if hat.is_empty():
 			return false
 		var ha: Vector2 = hat["a"]

@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v297 — 06.12.2026 (test bekliyor)
+- **Hafta sonu sabahı sahil kalabalığı (D10b şehir ritmi).** Cumartesi ve Pazar 08.00-12.30 arası rıhtıma yakınsan koşucular, köpek gezdirenler, kol kola yaşlı çiftler, bebek arabalılar ve fotoğrafçılar su kenarından 2 m içeride kıyı boyunca yürüyor.
+- Aynı anda 5 kişiye kadar, 10-22 saniyede bir yenisi geliyor; hat bitince kıyı boyunca bir sonraki rıhtım parçasına geçiyorlar.
+- Hepsiyle her zamanki gibi E ile etkileşim var (köpeği sev, koşucuya selam, bebek arabasına yol aç...).
+- Sahile o gün ilk gelişinde kısa bir not. Yağmurda olmaz.
+- **Test:** hafta sonu sabahı Eminönü/Karaköy/Kadıköy rıhtımında bir iki dakika dolaş.
+- **Riskler:** düşük; rıhtım hattı bulunamazsa sistem eskisi gibi mahallede çalışır.
+- **Kapatma:** `world3d/mahalle_tipleri3d.gd` → `SAHIL_ON = false`.
+
 ## v296 — 06.12.2026 (test bekliyor)
 - **Kaldırımlar semte göre farklı döşeli (D-ÇEŞİT).** Bina önündeki kaldırım artık her yerde aynı düz gri değil: üç desen ve semt başına renk.
 - **Beton karo** (40×40 cm, ince derz): Çapa, Balat, Süleymaniye, Cihangir, Tarlabaşı, Yeldeğirmeni gibi eski mahalleler. **Kilit parke** (küçük taşlar, arada koyu olanlar): Eminönü, Kumkapı, Samatya, Üsküdar, Beşiktaş, Kadıköy — kırmızımsı ya da gri. **Büyük taş plaka**: İstiklal ve Moda'da açık renk, Karaköy'de koyu bazalt, Sultanahmet'te andezit.
