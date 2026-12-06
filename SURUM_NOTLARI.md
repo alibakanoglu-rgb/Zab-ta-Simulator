@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v309 — 06.12.2026 (test bekliyor)
+- **Bankalara kepenk (D1b kalan).** Banka şubelerinin kapısında artık metal kepenk kutusu ve yan raylar var; şube kapalıyken (hafta sonu, 09.00 öncesi, 17.00 sonrası) oluklu kepenk inik duruyor, altta asma kilitler.
+- Kepengin üstünde bantlı bir kâğıt: "Mesai saatlerimiz — Hafta içi 09.00-17.00 — Paramatik 7/24 →". Yanındaki ATM açık kalıyor.
+- Saat 17.00 ve 09.00'da kepenk 3,5 saniyede iniyor/kalkıyor; yakındaysan güvenliğin lafı: "Yarın dokuzda abi! Paramatik yanda."
+- **Test:** bir bankanın önünde 16.55 civarı bekle ya da hafta sonu bankaya git.
+- **Riskler:** kepenk cephe çizgisini kapı önü noktasından 2,86 m sayarak buluyor (ATM ile aynı hesap); bazı binalarda duvarın birkaç santim önünde/içinde kalabilir. Tentenin altına denk gelirse kutu tenteyle kesişebilir.
+- **Kapatma:** `world3d/banka_kepenk3d.gd` → `ENABLED = false`.
+
 ## v308 — 06.12.2026 (test bekliyor)
 - **Tentelerin kaldırıma gölgesi (D-GRAFİK c, v303 devamı).** Dükkân tentelerinin altındaki kaldırım artık hafifçe kararıyor: duvar dibinden tentenin ucuna kadar yumuşak bir gölge, iki yanı ve dış kenarı sönerek bitiyor. Tenteli dükkân sıraları "yere oturmuş" görünüyor.
 - Gölge gündüz belirgin, akşam-gece yarı yarıya zayıflıyor (lamba ışığında sert gölge olmaz).
