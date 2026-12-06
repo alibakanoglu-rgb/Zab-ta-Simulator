@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v315 — 06.12.2026 (test bekliyor)
+- **Sarı POSTAŞ posta kutuları (D8b kalan).** Bina duvarlarına vidalı sarı posta kutuları: mavi şerit, eğimli yağmurluk, mektup ağzı, "POSTAŞ / MEKTUP" yazısı, altında "TOPLAMA 10.00 - 17.00" levhası (17.00'den sonra "BUGÜN TOPLANDI"). Eminönü, Sirkeci, İstiklal, Kadıköy çarşı gibi merkezlerde sık, mahallelerde seyrek.
+- Her gün kutuların bir kısmının üstüne **kaçak ilan** yapışıyor ("ÖZEL DERS MATEMATİK", "TESİSATÇI 7/24"...) ya da **ağzı simit poşeti/çekirdek kabuğuyla tıkanıyor**.
+- **E:** ilanı sök (günün ilki Amir +1, kâğıt gerçekten kalkar), ağzını temizle (günün ilki Vicdan +1), kutuyu incele, **annene kartpostal at** (pul 15 TL) → iki gün sonra annen arıyor (Vicdan +1).
+- **Test:** Eminönü/Sirkeci ara sokaklarında bina duvarlarında göğüs hizasında sarı kutuya yaklaş.
+- **Riskler:** kutu duvar yüzüne 30 cm çıkıntılı; bina kapısı ya da kat tabelasıyla üst üste gelebilir (dükkân kapısından 4 m uzak tutuluyor, çeşmenin dibine konmuyor). **Kapatma:** `world3d/posta_kutusu3d.gd` → `ENABLED = false`.
+
 ## v314 — 06.12.2026 (test bekliyor)
 - **Vinil afişler rüzgârda dalgalanıyor (D-GRAFİK kalan).** Sade cephelere asılı sarı/beyaz vinil afişler ("KAPANIYORUZ! (2009'DAN BERİ)", "HER ŞEY 49 TL", "DÜKKÂN DEVREN SATILIK"...) artık kumaş gibi: üst kenar sabit, ortası rüzgârla kabarıp iniyor, alt kenarı hafif dalgalanıyor; üstteki kırmızı şerit de birlikte hareket ediyor.
 - Salınım rüzgâr hamlesine bağlı (çamaşır ve tentelerle aynı): sakin anda neredeyse durgun, yağmurda daha hareketli.
