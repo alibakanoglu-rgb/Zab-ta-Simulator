@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v352 — 06.12.2026 (test bekliyor)
+- **Sokak satıcıları şehrin saatine uyuyor (D10b kalan "sokak satıcıları sayısının tabloya bağlanması").** Mendilci, çiçekçi, su satan çocuk ve dilenciler artık hep aynı yerde aynı kalabalıkta değil: sabah erken ve öğleden sonra durgun saatlerde bir kısmı yok, öğle ve akşam iş çıkışında hepsi sokakta. Pazar sabahı da daha az.
+- **Yağmurda** çiçekçilerin ve su satan çocukların çoğu, mendilcilerin bir kısmı ortadan kalkıyor (saçak altına, eve); dilenci amca/teyzelerin bir kısmı da.
+- Kim olduğu kişi başına sabit: aynı satıcı gün içinde bir görünüp bir kaybolmuyor; bir kere yerine geçince akşama kadar orada.
+- Etkileşimler (konuşma, koruma, tutanak) yalnız sokakta görünenlerle; kaybolan satıcıya uzaktan seslenilmiyor.
+- **Test:** 09.00 ile 12.30'da aynı caddede (İstiklal, Eminönü) satıcı sayısını karşılaştır; yağmurlu bir günde aynı yere bak.
+- **Riskler:** saat değişirken (ör. 12.00'ye girerken) uzaktaki bir satıcı birden belirebilir. **Kapatma:** `world/street_life.gd` → `RITIM_ON = false`.
+
 ## v351 — 06.12.2026 (test bekliyor)
 - **Megafonlu hurdacı kamyoneti trafikte (D6b kalan "eskicinin oğlunun hurdacı kamyoneti").** Pazar hariç 10.00-18.00 arası bir caddenin yakınındaysan günde en çok iki kez paslı mavi bir panel kamyonet ağır ağır geçiyor: tavanında bağlı eski buzdolabı, çamaşır makinesi, soba boruları, kalorifer peteği ve ters çevrilmiş sandalye; kabin üstünde gri megafon, yanlarında elle boyanmış "HURDACI — ESKİ EŞYA ALINIR".
 - Çok yavaş gidiyor, arkasında trafik birikiyor; arada arkadaki sürücü korna çalıp laf atıyor ("Abi buzdolabı düşecek, bağla şunu!").

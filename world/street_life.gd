@@ -6,6 +6,9 @@ extends Node2D
 # Sorun çıkarsa: ENABLED = false → kimse doğmaz, etkileşim ve çizim kapanır.
 
 const ENABLED: bool = true
+const RITIM_ON: bool = true           # v352 D10b: görünen sokak satıcısı sayısı saat tablosuna (sehir_ritmi3d "yaya") ve yağmura bağlı
+const SR3 = preload("res://world3d/sehir_ritmi3d.gd")
+const YAGMURDA_KACAN: Dictionary = {"cicek_kadin": 0.7, "cocuk_su": 0.75, "cocuk_mendil": 0.5, "dilenci": 0.35, "dilenci_teyze": 0.45, "mendil_kadin": 0.3}
 const TILE: float = 48.0
 const ROAD: int = 5
 const MAX_PEOPLE: int = 28
@@ -175,7 +178,19 @@ func is_active(i: int) -> bool:
 		return false
 	var hr: Array = kind_of(i).get("saat", [8.0, 20.0])
 	var h: float = Game.hour()
-	return h >= float(hr[0]) and h < float(hr[1])
+	if not (h >= float(hr[0]) and h < float(hr[1])):
+		return false
+	if RITIM_ON:
+		# v352: kişi başına sabit karma; tablo düşükken (sabah erken, öğleden sonra arası, Pazar sabahı) bir kısmı yok,
+		# yağmurda türüne göre bir kısmı saçak altına/eve gitmiş. Karma sabit olduğu için aynı kişi gün içinde yanıp sönmez.
+		var e: float = float(absi(hash(i * 7919 + 13)) % 1000) / 1000.0
+		if e > 0.3 + 0.75 * SR3.carpan("yaya", h):
+			return false
+		if main != null and main.get("weather") != null and bool(main.weather.raining):
+			var e2: float = float(absi(hash(i * 104729 + Game.day)) % 1000) / 1000.0
+			if e2 < float(YAGMURDA_KACAN.get(String(s["kind"]), 0.4)):
+				return false
+	return true
 
 
 func _pick(arr: Array) -> String:
