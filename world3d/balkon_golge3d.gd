@@ -5,6 +5,9 @@ extends RefCounted
 #  rengi → köşe rengi geçişi gölgeyi yumuşatır. İki yanda 0,35 m'lik yatay sönümleme. Döşemenin üstünde de 0,3 m'lik ince
 #  bir köşe gölgesi (döşeme-duvar birleşimi). Balkonun hemen altındaki pencere de hafif kararır (gerçekte de öyle).
 # Bağlantı: buildings3d.gd açık balkon dalı → BG.ciz(self, st, s, u0, u1, yb, wall). KAPATMA: ENABLED = false.
+# v289 D-GRAFİK (c) kalan "cumba altı": BG.alt(...) yalnız alt şeridi çizer (üstü cumba gövdesi kapatıyor). Bağlantılar:
+#  _stone (Beyoğlu taş apartman cumbası, birinci kat penceresinin üstü), _old (Balat/Fatih ahşap ev: üst katların 0,6 m
+#  çıkmasının ve ahşap cumbanın altında zemin kat cephesi). Gölge boyu çıkma derinliğiyle orantılı. KAPATMA: CUMBA_ON = false.
 
 const ENABLED: bool = true
 const ALT_H: float = 0.95            # döşemenin altındaki gölge yüksekliği (m)
@@ -21,11 +24,11 @@ static func _k(c: Color, k: float) -> Color:
 
 
 # Dört köşeye ayrı renk: a(u0,y0) b(u1,y0) c(u1,y1) d(u0,y1).
-static func _q4(b, st: SurfaceTool, s: int, u0: float, u1: float, y0: float, y1: float, ca: Color, cb: Color, cc: Color, cd: Color) -> void:
-	var pa: Vector3 = b._p(s, u0, D, y0)
-	var pb: Vector3 = b._p(s, u1, D, y0)
-	var pc: Vector3 = b._p(s, u1, D, y1)
-	var pd: Vector3 = b._p(s, u0, D, y1)
+static func _q4(b, st: SurfaceTool, s: int, u0: float, u1: float, y0: float, y1: float, ca: Color, cb: Color, cc: Color, cd: Color, d: float = D) -> void:
+	var pa: Vector3 = b._p(s, u0, d, y0)
+	var pb: Vector3 = b._p(s, u1, d, y0)
+	var pc: Vector3 = b._p(s, u1, d, y1)
+	var pd: Vector3 = b._p(s, u0, d, y1)
 	var n: Vector3 = NRM[s]
 	for e in [[pa, ca], [pb, cb], [pc, cc], [pa, ca], [pc, cc], [pd, cd]]:
 		st.set_color(e[1])
@@ -54,3 +57,28 @@ static func ciz(b, st: SurfaceTool, s: int, u0: float, u1: float, yb: float, wal
 	var ya: float = yb + 0.15
 	var du: Color = _k(wall, UST_K)
 	_q4(b, st, s, u0, u1, ya, ya + UST_H, du, du, wall, wall)
+
+
+const CUMBA_ON: bool = true          # v289
+
+
+# Yalnız alt şerit (+ yan sönümler): çıkma derinliği dd (m) gölge boyunu, k karanlığı belirler. d: duvar yüzeyinin
+#  derinliği + 1,2 cm (Balat zemin katı d=0'da, üst kat od'da); üst üste iki şerit çakışmasın diye çağıran farklı d verir.
+static func alt(b, st: SurfaceTool, s: int, u0: float, u1: float, yb: float, wall: Color, dd: float, k: float, d: float = D, yan: bool = true) -> void:
+	if not ENABLED or not CUMBA_ON:
+		return
+	var hh: float = clampf(ALT_H * dd / 1.05, 0.35, 1.3)
+	var y0: float = yb - hh
+	var dk: Color = _k(wall, k)
+	_q4(b, st, s, u0, u1, y0, yb, wall, wall, dk, dk, d)
+	if not yan:
+		return
+	var lo: float = 0.0
+	var hi: float = 6.0
+	if b.get("_pc") != null and b._pc != null and b._pc.has_method("lo"):
+		lo = float(b._pc.lo(s))
+		hi = float(b._pc.hi(s))
+	if u0 - YAN >= lo - 0.001:
+		_q4(b, st, s, u0 - YAN, u0, y0, yb, wall, wall, dk, wall, d)
+	if u1 + YAN <= hi + 0.001:
+		_q4(b, st, s, u1, u1 + YAN, y0, yb, wall, wall, wall, dk, d)

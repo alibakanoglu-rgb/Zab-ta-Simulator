@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v289 — 06.12.2026 (test bekliyor)
+- **Cumba ve çıkma altında yumuşak gölge (D-GRAFİK).** Balat/Fatih'in eski evlerinde üst katların sokağa taşan çıkmasının altında zemin kat cephesi artık hafifçe kararıyor; çıkması olmayan evlerde ahşap cumbanın hemen altında da aynı gölge var. Kapı söveleri, pencereler, kepenk gölgenin önünde kalıyor.
+- Beyoğlu'nun taş apartmanlarında birinci kattan başlayan cumbanın altında, zemin katın pencere üstleri de gölgede (v284 balkon gölgesiyle aynı yöntem: duvar rengi → koyu geçiş, iki yanda yumuşak sönüm).
+- Binalar daha "oturmuş", tepeden düz ışıklı plastik görünümü azalıyor; özellikle öğle saatinde fark edilir.
+- **Test:** Balat/Fenerhane sokaklarında renkli ahşap evlerin önünde dur, çıkmanın altına bak; Beyoğlu'nda cumbalı taş apartmanı bul.
+- **Riskler:** düşük (yalnız mesh'e birkaç dörtgen). Zemin katta z-çakışması (titreşen şerit) görürsen kapat.
+- **Kapatma:** `world3d/balkon_golge3d.gd` → `CUMBA_ON = false` (tüm gölgeler: `ENABLED = false`).
+
 ## v288 — 06.12.2026 (test bekliyor)
 - **Elektrik kesintisinde iş hanının asansörü çalışmıyor (D-OLAY2 kesinti devamı).** Kesinti alanındaki çok katlı bir binada (iş hanı / ofisli apartman) asansöre E dediğinde düğme yanmıyor; menü "Elektrik kesik, asansör çalışmıyor — merdivenle hangi kat?" diye açılıyor ve kat değişimi merdivenden (zaman + yukarı çıkarken enerji) oluyor.
 - Asansörün önünde kesintiye özel laflar: mum ışığında kapıcı Hasan Efendi ("Jeneratör yalnız benim çaydanlığa yetiyor"), kapıdaki el yazısı kâğıt, ağzı uyuşuk inen diş hastası.

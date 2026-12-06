@@ -655,6 +655,14 @@ func _old(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			CB.bands(self, sd, s, gh, fh, n, od)
 			if ck > 0:
 				CB.cumba(self, st, sd, s, gh, fh, n, h, od, ck, wall)
+			if BG.CUMBA_ON and (cikma or ck > 0):
+				# v289 çıkma/cumba altı temas gölgesi zemin kat cephesinde (balkon_golge3d.gd CUMBA_ON)
+				var gb: Color = AE.ground_color(city, _wood_ax, _wood_ay) if _wood else wall
+				var gp: Color = _wa(Color(gb.r, gb.g, gb.b) * 0.97, 1.0)
+				if cikma:
+					BG.alt(self, st, s, 0.0, TILE, gh, gp, od, 0.7, 0.012, false)
+				else:
+					BG.alt(self, st, s, CB.U0, CB.U1, gh, gp, CB.DEPTH, 0.6, 0.012, true)
 		if not cikma:
 			if CB.ENABLED:
 				_fq(st, s, 0.0, TILE, 0.0, gh, h, wall)
@@ -713,6 +721,7 @@ func _stone(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 		var sc1: float = _pc.ub(s, 5.0)
 		if cumba:
 			_fb(st, s, sc0, sc1, 0.0, 0.7, gh + fh, gh + float(n) * fh, light, wall, true)
+			BG.alt(self, st, s, sc0, sc1, gh + fh, wall, 0.7, 0.62)   # v289 cumba altı temas gölgesi
 		if FL.ENABLED:
 			var nz: Vector2 = _pc.no_zone(s, sc0 if cumba else 9.0, sc1 if cumba else -9.0)
 			_fl.side(sd, s, STONE, gh, fh, n, h - 1.0, 1, nz.x, nz.y, s == _first(street) and not _part, 0.0)
