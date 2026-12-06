@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v354 — 06.12.2026 (test bekliyor)
+- **Okul servisleri artık şeridi gerçekten kapatıyor (D2c kalan).** Kapıda bekleyen, yol boyunca yanaşan ve kalkan servis minibüslerinin bulunduğu şeritte arkadan gelen araçlar duruyor, servisin arkasında kuyruk oluşuyor, sabırsızlar korna çalıyor.
+- Karşı şerit akmaya devam ediyor; servisler gidince (sabah 08.24, akşam 16.30) ya da sen okuldan uzaklaşınca yol açılıyor.
+- **Test:** hafta içi 07.40-08.30 ya da 15.20-16.35 arası bir okulun önünde bekle; servislerin arkasına takılan araçları ve kornayı izle.
+- **Riskler:** dar sokakta servis yolun ortasına yakın durursa iki yön birden tıkanabilir; servis 16.30'da gidince kuyruk birden çözülür. **Kapatma:** `world3d/okul_cikisi3d.gd` → `SERVIS_ENGEL = false`.
+
 ## v353 — 06.12.2026 (test bekliyor)
 - **Balkondan "Hurdacııı!" diye seslenilince kamyonet duruyor (D6b kalan).** Cengiz'in hurdacı kamyoneti geçerken yakındaki bir balkona teyze çıkıp el sallıyor; kamyonet kaldırıma yanaşıp duruyor, arkasında kuyruk ve korna.
 - Cengiz iniyor, balkonun altına yürüyor, yukarı-aşağı pazarlık balonları ("Yüz elli mi? Ben onu yirmi yıl önce maaşımla aldım!"), apartmana girip sırtında eski çamaşır makinesi / tüplü TV / soba ile çıkıyor; eşya tavandaki yığına ekleniyor ve kamyonet yoluna devam ediyor.

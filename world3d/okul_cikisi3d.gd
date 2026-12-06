@@ -27,7 +27,10 @@ extends Node3D
 # v349 D2c kalan (SERVIS_GEL): servisler de birden belirmiyor: girişte 07.42'den, çıkışta 15.22'den itibaren
 #  ~2 dk arayla yol boyunca yavaşlayarak gelip kapının önüne yanaşır; şoför ve hostes servis durunca görünür,
 #  çocuk akışı yalnız yanaşmış servislerin kapısına gider. Sahne bu saatlerden sonra kurulursa servisler zaten yerinde.
-# KAPATMA: ENABLED = false. Yalnız servis gelişi: SERVIS_GEL = false. Yalnız servis kalkışı: SERVIS_GIT = false. Yalnız veliler: VELI_ON = false. Yalnız cip: CIP_ON = false. Yalnız koşan sahip: CIP_KOS = false. Yalnız sabah velileri: GIRIS_VELI = false.
+# v354 D2c kalan (SERVIS_ENGEL): kapıda bekleyen, yanaşan ve kalkan servisler bulundukları şeridi gerçekten kapatır
+#   (world/vehicles.gd ek_engel): arkadan gelen araçlar servisin arkasında birikir, yer yer korna çalar; servisler
+#   gidince ya da oyuncu okuldan uzaklaşınca şerit açılır. Engel noktası servisin önü/ortası/arkası (aracın uzun ekseni _r).
+# KAPATMA: ENABLED = false. Yalnız servis şerit kapatması: SERVIS_ENGEL = false. Yalnız servis gelişi: SERVIS_GEL = false. Yalnız servis kalkışı: SERVIS_GIT = false. Yalnız veliler: VELI_ON = false. Yalnız cip: CIP_ON = false. Yalnız koşan sahip: CIP_KOS = false. Yalnız sabah velileri: GIRIS_VELI = false.
 
 const ENABLED: bool = true
 const PX: float = 8.0
@@ -44,6 +47,7 @@ const VELI_ON: bool = true
 const CIP_KOS: bool = true                    # v287
 const SERVIS_GIT: bool = true                  # v331
 const SERVIS_GEL: bool = true                  # v349
+const SERVIS_ENGEL: bool = true                # v354
 const GELIS_SN: float = 5.0                    # v349 yanaşma süresi (gerçek saniye)
 const CIP_ON: bool = true
 const GIRIS_VELI: bool = true
@@ -237,6 +241,8 @@ func _process(delta: float) -> void:
 	if SERVIS_GIT and faz == "giris" and h >= 8.4 and _sabah_kalkti != _aktif:
 		_sabah_kalkti = _aktif
 		_servis_gonder()
+	if SERVIS_ENGEL:
+		_servis_engel_tik()
 
 
 func _temizle() -> void:
@@ -262,6 +268,7 @@ func _temizle() -> void:
 	_giden.clear()
 	_gelen.clear()
 	_cip_kaldir()
+	_engel("okul_servis", [])
 	_cip_yer = Vector2(-1.0, 0.0)
 	_giris_plan.clear()
 
@@ -544,6 +551,25 @@ func _cip_kaldir() -> void:
 	_cip = null
 	_dortlu = null
 	_engel("okul_cip", [])
+
+
+# v354: görünür servislerin (bekleyen, yanaşan, kalkan) şeridi kapatması. Saniyede bir yenilenir.
+func _servis_engel_tik() -> void:
+	var pts: Array = []
+	var ekle: Callable = func(n) -> void:
+		if n == null or not is_instance_valid(n) or not (n is Node3D) or not (n as Node3D).visible:
+			return
+		var p3: Vector3 = (n as Node3D).position
+		var c: Vector2 = Vector2(p3.x, p3.z)
+		pts.append(c - _r * 2.2)
+		pts.append(c)
+		pts.append(c + _r * 2.2)
+	for n in _parca:
+		if is_instance_valid(n) and bool((n as Node).get_meta("servis", false)):
+			ekle.call(n)
+	for g in _giden:
+		ekle.call(g["n"])
+	_engel("okul_servis", pts)
 
 
 # v265 trafik engeli (world/vehicles.gd ek_engel); noktalar metre, boş liste kaldırır.
