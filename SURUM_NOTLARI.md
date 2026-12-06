@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v343 — 06.12.2026 (test bekliyor)
+- **Pazar yerinin sesi (D10b kalan).** Hafta sonu kurulan pazarın tezgâh sıralarının ortasından artık pazar uğultusu geliyor: kalabalık mırıltısı, arada uzun uzun bağıran pazarcılar (kelimesiz, "Domateees!" havası) ve poşet hışırtısı. 70 m'de tamamen kayboluyor.
+- Saate göre değişiyor: sabah erken seyrek, 10-14 arası kalabalık, **17.00-18.30 "son saat"** en gürültülü (pazarcı malı bitirmek istiyor), 19.00'a doğru sönüyor.
+- **Halı sahada maç sesi.** Açık sahada maç sürerken kenardan hafif bir uğultu, her golde kısa bir "oooo!" tezahüratı + el çırpma. Gece 23.30'dan sonraki maçlarda tezahürat kısık (apartmanlar uyuyor).
+- İçeri (dükkân, mekân) girince sesler susuyor. Sesler koddan üretildi (`tools/kalabalik_sesi2.py` → `sfx/pazar.wav`, `sfx/tezahurat.wav`).
+- **Test:** Cumartesi/Pazar 10.00 ve 17.30 civarı bir pazara (adı "...Pazarı" olan) git, yaklaşıp uzaklaş. Akşam bir açık halı sahanın yanında gol bekle.
+- **Riskler:** ilk açılışta Godot iki yeni wav'ı içe aktarır. **Kapatma:** `world3d/kalabalik_ses3d.gd` → `ENABLED = false` (ya da `PAZAR_ON` / `SAHA_ON` / `GOL_ON`).
+
 ## v342 — 06.12.2026 (test bekliyor)
 - **Cuma çıkışında kalabalığın sesi (D10b kalan).** Cami önündeki kalabalığın ortasından gelen bir uğultu: anlaşılır kelimesi olmayan, üst üste konuşan bir kalabalık sesi. Yaklaştıkça artıyor, 45 m'de tamamen kayboluyor.
 - Gelişte (12.30-13.00) orta, vakit içinde (dışarıda birkaç kişi kaldığında) çok kısık, çıkışta (13.35-14.00) en yüksek.
