@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v274 — 06.12.2026 (test bekliyor)
+- **Haritada ara sokak adları (D-ÇEŞİT devamı).** M ile haritayı açıp 6× ve üstüne yakınlaşınca adsız ara sokakların üstüne, sokağın yönünde, köşe levhasında yazan adın aynısı çıkıyor ("Menekşe Sk.", "Kuyulu Sk.", "Molla Şeref Sk."...). Levha, sağ alttaki HUD yazısı ve harita artık üçü aynı adı söylüyor.
+- Yazılar adlı cadde yazılarının üstüne binmiyor; aynı ad yakın aralıkta tekrar edilmiyor; sokaktan uzun gelen yazı biraz daha yakınlaşınca beliriyor.
+- "3 Caddeler" katmanı kapatılınca ara sokak adları da gizleniyor.
+- **Test:** yarımadada M → fare tekerleğiyle Süleymaniye/Zeyrek/Balat arkalarına iyice yakınlaş; sonra o sokağa gidip köşe levhasına bak, ad aynı olmalı.
+- **Riskler:** düşük. Haritayı ilk kez çok yakın açarken bir anlık takılma olabilir (sokak taraması; sonra önbellekten gelir). Eğri sokaklarda ad, sokağın en düz parçasına yazılır.
+- **Kapatma:** `ui/harita_ara_sokak.gd` → `ENABLED = false`.
+
 ## v273 — 06.12.2026 (test bekliyor)
 - **Araçlar artık asfalta basıyor (D-GRAFİK — grafik turu).** Trafikteki ve park etmiş her aracın altına yumuşak kenarlı koyu bir temas gölgesi geldi: tekerlek hizasında en koyu, gövde dışına doğru soluyor. Gece, yağmurda ve bulutlu havada araçlar eskisi gibi "yüzmüyor".
 - Leke her aracın kendi ölçüsünde: otobüs/metrobüs uzun, dolmuş orta, kurye motoru ince. Yokuşta araç yatıksa leke de yere yatıyor.

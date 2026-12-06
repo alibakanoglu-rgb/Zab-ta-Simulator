@@ -15,6 +15,7 @@ extends Control
 const ENABLED: bool = true
 const Cats = preload("res://cats.gd")
 const SEMT = preload("res://world3d/semt3d.gd")
+const HAS = preload("res://ui/harita_ara_sokak.gd")   # v274
 const Z_MIN: float = 1.0
 const Z_MAX: float = 12.0
 const LAYERS: Array = [["mekan", "Mekânlar"], ["toplu", "Toplu taşıma"], ["cadde", "Caddeler"], ["scooter", "Scooter"],
@@ -337,6 +338,7 @@ func _draw() -> void:
 			draw_string(font, c - Vector2(tw / 2.0, 0), nm.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.97, 0.88, al))
 	# yakınlaşınca: cadde adları ve 2.-3. kademe mekân adları
 	if zoom >= 3.0:
+		var dolu: Array = []                    # v274: yazı kutuları (ara sokak adı çakışmasın)
 		for r2 in Game.routes:
 			var k2: String = String(r2["k"])
 			if (k2 == "yol" or k2 == "kopru") and not bool(layers["cadde"]):
@@ -365,6 +367,11 @@ func _draw() -> void:
 			draw_string_outline(font, Vector2(-tw2 / 2.0, -6), nm2, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0, 0, 0, 0.85))
 			draw_string(font, Vector2(-tw2 / 2.0, -6), nm2, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(String(r2["c"])).lightened(0.3))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			var hx: float = tw2 / 2.0 * absf(cos(ang)) + 12.0 * absf(sin(ang))
+			var hy: float = tw2 / 2.0 * absf(sin(ang)) + 12.0 * absf(cos(ang))
+			dolu.append(Rect2(b - Vector2(hx, hy), Vector2(hx, hy) * 2.0))
+		if bool(layers["cadde"]):
+			HAS.ciz(self, main, zoom, _s, _rect, vp, dolu)   # v274 ara sokak adları (ui/harita_ara_sokak.gd ENABLED)
 		if bool(layers["mekan"]) and zoom >= 4.5:
 			for v in Game.venues:
 				var t: int = int(v["t"])
