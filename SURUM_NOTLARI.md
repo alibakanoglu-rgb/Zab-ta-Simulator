@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v284 — 06.12.2026 (test bekliyor)
+- **Balkonların altında yumuşak temas gölgesi (D-GRAFİK (c) — grafik turu).** Açık balkon döşemelerinin hemen altındaki cephe duvarı artık hafifçe kararıyor ve bu karanlık aşağı doğru yaklaşık bir metrede duvar rengine eriyor; iki yanda da yumuşak sönüyor. Balkonlar duvara "yapıştırılmış" gibi değil, gerçekten çıkma gibi görünüyor.
+- Balkon döşemesinin üstünde, duvarla birleştiği yerde de ince bir köşe gölgesi var.
+- Gölge duvarla aynı yüzey türünü kullanıyor: sıva/taş dokusu, pencere ızgarası ve gece ışıkları bozulmuyor; balkonun hemen altındaki pencere de doğal olarak biraz daha koyu.
+- **Test:** gündüz ve akşam apartmanlı bir caddede balkonlara yakından ve uzaktan bak; özellikle güneşin vurduğu cephelerde balkon altlarına.
+- **Riskler:** düşük. Çok uzaktan bakınca duvarın 1 cm önündeki şerit titreşebilir (z-fighting); olursa `D` değeri büyütülür. Kapalı (camekânlı) balkonlarda ve köşe balkonlarında yok.
+- **Kapatma:** `world3d/balkon_golge3d.gd` → `ENABLED = false`.
+
 ## v283 — 06.12.2026 (test bekliyor)
 - **Balkondan düşen çamaşır (detay defteri §3 sokak olayı).** Gündüz 09.00-18.00, yağmursuz günlerde, çevrendeki çamaşır ipli balkonlardan birinden ara sıra (günde en çok 3) bir çamaşır savrularak, dönerek kaldırıma süzülüyor: çiçekli nevresim, amcanın atleti, tek çorap, okul gömleği, bebek tulumu, eşofman altı.
 - Balkona teyze çıkıp el sallıyor, tepesinde sesleniyor ("Çorabın teki! Hep teki gidiyor zaten!").

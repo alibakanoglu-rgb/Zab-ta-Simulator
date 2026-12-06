@@ -57,6 +57,7 @@ var _w: int = 0
 var _h: int = 0
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 const FL = preload("res://world3d/facade_life3d.gd")   # v32 cephe hayatı (FL.ENABLED ile kapanır)
+const BG = preload("res://world3d/balkon_golge3d.gd")   # v284
 var _fl = null
 const SEMT = preload("res://world3d/semt3d.gd")      # v48 H10 semt kimlikleri (SEMT.ENABLED)
 const PC = preload("res://world3d/parcels3d.gd")      # v35 H1b parseller, köşe pahı, duvar reklamı (PC.ENABLED)
@@ -577,6 +578,7 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 						_fb(st, s, u0, u1, 0.0, 1.0, yb, yb + fh - 0.05, slab, wall, true)
 				else:
 					_fb(st, s, u0, u1, 0.0, 1.05, yb, yb + 0.15, slab, _dk(slab, 0.9), true)
+					BG.ciz(self, st, s, u0, u1, yb, wall)   # v284 balkon altı/üstü temas gölgesi (balkon_golge3d.gd ENABLED)
 					_rail(sd, s, u0 + 0.05, u1 - 0.05, 1.0, yb + 0.15, yb + 1.1)
 					if FL.ENABLED:
 						_fl.balcony(sd, s, u0, u1, yb)

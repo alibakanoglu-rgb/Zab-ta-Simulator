@@ -1,0 +1,56 @@
+extends RefCounted
+# v284 D-GRAFİK (c) kalan "balkon altı temas gölgesi": açık balkon döşemesinin altında ve üstünde cephe duvarına
+#  yumuşak karartma (sahte ortam örtmesi). Duvarın 1,2 cm önüne, duvarla AYNI köşe rengi ve alfasıyla (city.gdshader yüzey
+#  türü bozulmasın, pencere ızgarası aynı dünya konumundan çizilsin) bir şerit konur; üst kenar karanlık, alt kenar duvar
+#  rengi → köşe rengi geçişi gölgeyi yumuşatır. İki yanda 0,35 m'lik yatay sönümleme. Döşemenin üstünde de 0,3 m'lik ince
+#  bir köşe gölgesi (döşeme-duvar birleşimi). Balkonun hemen altındaki pencere de hafif kararır (gerçekte de öyle).
+# Bağlantı: buildings3d.gd açık balkon dalı → BG.ciz(self, st, s, u0, u1, yb, wall). KAPATMA: ENABLED = false.
+
+const ENABLED: bool = true
+const ALT_H: float = 0.95            # döşemenin altındaki gölge yüksekliği (m)
+const ALT_K: float = 0.58            # döşemenin hemen altındaki parlaklık çarpanı
+const UST_H: float = 0.3
+const UST_K: float = 0.78
+const YAN: float = 0.35
+const D: float = 0.012
+const NRM: Array = [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]
+
+
+static func _k(c: Color, k: float) -> Color:
+	return Color(c.r * k, c.g * k, c.b * k, c.a)
+
+
+# Dört köşeye ayrı renk: a(u0,y0) b(u1,y0) c(u1,y1) d(u0,y1).
+static func _q4(b, st: SurfaceTool, s: int, u0: float, u1: float, y0: float, y1: float, ca: Color, cb: Color, cc: Color, cd: Color) -> void:
+	var pa: Vector3 = b._p(s, u0, D, y0)
+	var pb: Vector3 = b._p(s, u1, D, y0)
+	var pc: Vector3 = b._p(s, u1, D, y1)
+	var pd: Vector3 = b._p(s, u0, D, y1)
+	var n: Vector3 = NRM[s]
+	for e in [[pa, ca], [pb, cb], [pc, cc], [pa, ca], [pc, cc], [pd, cd]]:
+		st.set_color(e[1])
+		st.set_normal(n)
+		st.add_vertex(e[0])
+
+
+static func ciz(b, st: SurfaceTool, s: int, u0: float, u1: float, yb: float, wall: Color) -> void:
+	if not ENABLED:
+		return
+	# döşemenin altı: y0 = yb − ALT_H (duvar rengi) → y1 = yb (karanlık)
+	var y0: float = yb - ALT_H
+	var dk: Color = _k(wall, ALT_K)
+	_q4(b, st, s, u0, u1, y0, yb, wall, wall, dk, dk)
+	# yan sönümler duvarın köşe pahını (parcels3d lo/hi) aşmasın; aşacaksa çizilmez
+	var lo: float = 0.0
+	var hi: float = 6.0
+	if b.get("_pc") != null and b._pc != null and b._pc.has_method("lo"):
+		lo = float(b._pc.lo(s))
+		hi = float(b._pc.hi(s))
+	if u0 - YAN >= lo - 0.001:
+		_q4(b, st, s, u0 - YAN, u0, y0, yb, wall, wall, dk, wall)      # sol sönüm: yalnız (u0, yb) köşesi karanlık
+	if u1 + YAN <= hi + 0.001:
+		_q4(b, st, s, u1, u1 + YAN, y0, yb, wall, wall, wall, dk)      # sağ sönüm: yalnız (u1, yb) köşesi karanlık
+	# döşemenin üstü: yb+0.15 (karanlık) → +UST_H (duvar rengi)
+	var ya: float = yb + 0.15
+	var du: Color = _k(wall, UST_K)
+	_q4(b, st, s, u0, u1, ya, ya + UST_H, du, du, wall, wall)
