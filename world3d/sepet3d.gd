@@ -10,7 +10,12 @@ extends Node3D
 # v263 D8c devamı (GERCEK_BAKKAL): çırak en yakın gerçek bakkal/market mekânının (Game.venues c=market, 70 m) yönünden
 #  gelir ve o yöne döner; teyze dükkânın adıyla seslenir. Sabah 11.00'e kadar sepetlerin bir kısmı simitçiye iner:
 #  "Simitçiii! Üç simit!" — tablalı simitçi gelir, sepete simit koyar. Ben götürürüm metni de dükkân adını kullanır.
-# KAPATMA: ENABLED = false. Yalnız v263 eki: GERCEK_BAKKAL = false.
+# v357 D8c kalan "veresiye defteri esprisi" (VERESIYE_ON): çırak sepete bakkal malı koyunca teyzenin borcu Cemal'in
+#  veresiye defterine yazılır (Game.flags.sepet_veresiye; listede para olan gün peşin, "dünkü borcu da al" günü borç
+#  azalır). Çırak dönerken "Deftere yazdım teyze!" balonu. Sepet yerdeyken E: "Veresiye defterini sor" (defterdeki sayfa,
+#  üstü çizilmiş ödeme tarihleri) ve paran yetiyorsa "Teyzenin veresiyesini kapat" (para gider, Vicdan +2). Kapattıysan
+#  bir sonraki sepette teyze "Cemaal! Borcumu kim kapattı?!" diye seslenir.
+# KAPATMA: ENABLED = false. Yalnız v263 eki: GERCEK_BAKKAL = false. Yalnız veresiye: VERESIYE_ON = false.
 
 const ENABLED: bool = true
 const PX: float = 8.0
@@ -36,6 +41,10 @@ const TEYZE_SOZ: Array = ["\"Zabıta oğlum sen misin? Merdiven çıkmak zor yav
 	"\"Kırk yıldır bu sepetle alışveriş yaparım. İnternetten mi? İnternet bana ekmek getirmez, Cemal getirir.\"",
 	"\"Bir keresinde sepete kedi girdi, yukarı kadar çektim. Şimdi bizim kedi oldu, adı Sepet.\""]
 const GERCEK_BAKKAL: bool = true
+const VERESIYE_ON: bool = true                          # v357
+const DEFTER: Array = ["Cemal tezgâhın altından yağlı kapaklı bir defter çıkardı: \"Ayşe Tz. (2. kat, sepetli)\" sayfası. Altında %d lira. \"Bayramda\" yazıp çizmiş, \"Emekli ikramiyesinde\" yazıp çizmiş, en altta kurşun kalemle \"Torun gelince\".",
+	"Defterde teyzenin sayfası kediyle başlıyor: köşeye biri bir kedi çizmiş. Toplam %d lira. Cemal: \"Babam bu defteri otuz yıl tuttu, bir kere bile silgi kullanmadı. Ödeyen ödüyor, ödemeyene de ekmek veriyoruz.\"",
+	"Sayfada üç ayrı el yazısı var: babası, Cemal, bir de çırak. Hepsi aynı teyzeye yazmış. Güncel toplam: %d lira. Cemal: \"Kart çekelim dedim, 'kartı bana sepetle mi göndereceksin' dedi.\""]
 const SIMIT_SESLEN: Array = ["Simitçiii! Üç simit, bir de poğaça!", "Simitçi! Susamlı olsun, iki tane!", "Simitçi abiii! Sepete bak!"]
 const CIRAK_GEL: float = 25.0                # sepet indikten sonra çırağın yola çıkma süresi (sn)
 
@@ -283,6 +292,9 @@ func _kur(yer: Dictionary) -> void:
 			smt.visible = false
 			sepet.add_child(smt)
 			_e["dolu"] = smt                                  # dolu yerine simitler görünür
+	if VERESIYE_ON and Game.flags.has("sepet_veresiye_kapandi") and not bool(_e.get("simit", false)):
+		Game.flags.erase("sepet_veresiye_kapandi")
+		ses = "Cemaaal! Borcumu kim kapattı?! Söyle, bir tabak dolma göndereceğim!"
 	_balon(ses, Vector3(ust.x, ust.y + 1.3, ust.z))
 
 
@@ -449,6 +461,8 @@ func _cirak_adim(delta: float) -> void:
 			_e["chal"] = "don"
 			_e["hal"] = "cirak"
 			_e["cek_bas"] = true
+			if VERESIYE_ON and not bool(_e.get("simit", false)) and not bool(_e["ben"]):
+				_veresiye_yaz()
 		nd.position = Vector3(p.x, TR3.at(p.x, p.y) + WALK_Y, p.y)
 		return
 	var dv: Vector2 = hedef - p
@@ -471,7 +485,10 @@ func _cirak_adim(delta: float) -> void:
 		_e["cek_bas"] = false
 		var ust: Vector3 = _e["ust"]
 		if (w.main.player.position / PX).distance_to(Vector2(_e["c"])) < 45.0:
-			_balon("Simitçi, yarın da gel!" if bool(_e.get("simit", false)) else "Cemal'e selam söyle!", Vector3(ust.x, ust.y + 1.3, ust.z))
+			var veda: String = "Simitçi, yarın da gel!" if bool(_e.get("simit", false)) else "Cemal'e selam söyle!"
+			if String(_e.get("ver_soz", "")) != "":
+				veda = String(_e["ver_soz"])
+			_balon(veda, Vector3(ust.x, ust.y + 1.3, ust.z))
 
 
 func _balon(s: String, p: Vector3) -> void:
@@ -511,11 +528,52 @@ func key_e() -> bool:
 	if not _yakin():
 		return false
 	_e["t"] = maxf(float(_e["t"]), 12.0)                   # oyuncu ilgilenirken çırak gelmesin
-	w.main.menu.open("İpe bağlı hasır sepet kaldırımda bekliyor. Yukarıdan teyze bakıyor.", [
+	var ops: Array = [
 		{"t": "Listeyi oku", "cb": _liste},
 		{"t": "Teyzeye seslen", "cb": _seslen},
-		{"t": "\"Teyze, ben götürürüm!\" (bakkala sen git)", "cb": _gotur}])
+		{"t": "\"Teyze, ben götürürüm!\" (bakkala sen git)", "cb": _gotur}]
+	var borc: int = int(Game.flags.get("sepet_veresiye", 0))
+	if VERESIYE_ON and borc > 0 and not bool(_e.get("simit", false)):
+		ops.append({"t": "Bakkala veresiye defterini sor", "cb": _defter})
+		if Game.money >= borc:
+			ops.append({"t": "Teyzenin veresiyesini kapat (%d TL)" % borc, "cb": _veresiye_kapat})
+	w.main.menu.open("İpe bağlı hasır sepet kaldırımda bekliyor. Yukarıdan teyze bakıyor.", ops)
 	return true
+
+
+# v357: çırak sepete malı koyunca borç deftere (listede para varsa peşin; "dünkü borcu da al" günü borç azalır).
+func _veresiye_yaz() -> void:
+	var li: int = int(_e.get("liste", 0)) % LISTE.size()
+	var borc: int = int(Game.flags.get("sepet_veresiye", 0))
+	if li == 0:
+		_e["ver_soz"] = "Para üstünü saydım teyze, tamam!"
+		return
+	if li == 2 and borc > 0:
+		borc = maxi(0, borc - 100)
+		_e["ver_soz"] = "Dünkünü düştüm teyze, kalanı deftere!"
+	else:
+		borc += _rng.randi_range(45, 95)
+		_e["ver_soz"] = "Deftere yazdım teyze! Hayırlı olsun!"
+	Game.flags["sepet_veresiye"] = borc
+
+
+func _defter() -> void:
+	Game.advance_minutes(4)
+	var borc: int = int(Game.flags.get("sepet_veresiye", 0))
+	Game.toast.emit(String(DEFTER[_rng.randi() % DEFTER.size()]) % borc)
+
+
+func _veresiye_kapat() -> void:
+	var borc: int = int(Game.flags.get("sepet_veresiye", 0))
+	if borc <= 0 or Game.money < borc:
+		return
+	Game.money -= borc
+	Game.vicdan += 2
+	Game.flags["sepet_veresiye"] = 0
+	Game.flags["sepet_veresiye_kapandi"] = true
+	Game.advance_minutes(6)
+	Game.stats_changed.emit()
+	Game.toast.emit("Bakkala gidip teyzenin sayfasını kapattın (%d TL). Cemal defterin sayfasına kocaman \"ÖDENDİ\" yazdı, altına da \"zabıta abi\". \"Teyzeye söylemeyeyim mi?\" dedi; sen omuz silktin. (Vicdan +2)" % borc)
 
 
 func _liste() -> void:

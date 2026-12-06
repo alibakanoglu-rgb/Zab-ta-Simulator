@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v357 — 06.12.2026 (test bekliyor)
+- **Sepetli teyzenin veresiye defteri (D8c kalan).** Bakkal çırağı sepete ekmeği/peyniri koyunca teyzenin borcu bakkalın veresiye defterine yazılıyor; çırak dönerken "Deftere yazdım teyze!" diye bağırıyor. Listede para olan gün peşin ödeniyor, "dünkü borcu da al" yazan gün borç düşüyor.
+- Sepet yerdeyken **E**: "Bakkala veresiye defterini sor" — yağlı kapaklı defterde teyzenin sayfası, üstü çizilmiş ödeme tarihleri ("Bayramda", "Emekli ikramiyesinde", "Torun gelince").
+- Paran yetiyorsa "Teyzenin veresiyesini kapat": para gider, Vicdan +2; bir sonraki sepette teyze balkondan "Cemaaal! Borcumu kim kapattı?!" diye sesleniyor.
+- **Test:** 08.00-12.00 ya da 16.00-19.00 arası apartmanlı bir sokakta sepetin inmesini bekle; çırak birkaç kez gelip gittikten sonra sepetin yanında E'ye bas.
+- **Riskler:** borç tek bir teyze gibi tutuluyor (tüm sepetli teyzeler aynı sayfayı paylaşıyor). **Kapatma:** `world3d/sepet3d.gd` → `VERESIYE_ON = false`.
+
 ## v356 — 06.12.2026 (test bekliyor)
 - **10 Kasım 09.05'te şehir bir dakika duruyor (D-GRAFİK kalan).** Saat 09.05 olunca her yandan sabit tonlu sirenler yükseliyor (yeni sentez ses, uzak ve yankılı koro), uzaktan iki kez vapur düdüğü.
 - Çevrendeki arabalar, tramvay ve metrobüs olduğu yerde duruyor; kaldırımdaki yayalar yürümeyi bırakıyor. Ambulans/itfaiye geçmeye devam ediyor.
