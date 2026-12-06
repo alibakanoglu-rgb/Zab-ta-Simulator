@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v321 — 06.12.2026 (test bekliyor)
+- **Kınalı el lafı (v319 devamı).** Kına gecesinde avucuna kına yaktırdıysan o gece ve ertesi gün sokakta laf yiyorsun: simitçi "Ne zaman evlendin?" diye soruyor, bakkal kınanın kimin elinden çıktığını tahmin ediyor, bir çocuk "Zabıta amca gelin mi olacak?" diye fısıldıyor, esnaf "kınalı elle ceza yazılmaz" diye uyduruyor; telsizden amir bile kameradan görmüş.
+- Lafların sıklığı üniforma lekesiyle aynı (70-130 sn'de bir, günde en çok 3); üniforma lekeliyse önce leke lafı gelir.
+- **Test:** Perşembe kına gecesinde kına tepsisinden "avucuna kına yaktır", sonra dışarıda 07.00-22.00 arası dolaş.
+- **Riskler:** çok düşük (yalnız toast). **Kapatma:** `world3d/uniforma_leke3d.gd` → `KINA_LAF = false`.
+
 ## v320 — 06.12.2026 (test bekliyor)
 - **Sonbaharda yaprak hışırtısı (D-ÇEŞİT kalan).** Ağaçlı caddelerde yerdeki yaprakların üstünde yürürken adımların çıtır çıtır hışırdıyor. Ses yerdeki yaprak miktarına bağlı: Kasım'da her adımda gür, Eylül'de arada bir; çöpçünün sabah süpürdüğü kaldırımda neredeyse sessiz, akşama doğru yapraklar birikince geri geliyor.
 - **Yaprak yığınına basınca** büyük bir hışırtı + savrulma sesi; günün ilk dalışında küçük bir laf (çöpçü "Yarım saattir topluyorum onu!" diye bağırıyor ya da balkondan çocuk ihbar ediyor).

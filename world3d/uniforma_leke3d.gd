@@ -10,11 +10,15 @@ extends Node3D
 #  * Temizlik: çeşmede (cesme3d) "omzundaki lekeyi yıka" → leke gider ama üniforma "temiz" sayılmaz;
 #    çamaşırhanede (esnaf2_ici3d) yıkat-ütület → leke gider, üniforma temiz.
 # Bağlar: world3d.uniforma_leke (setup'ta kurulur); meydan_guvercin3d, balkon_hayat3d, cesme3d, esnaf2_ici3d çağırır.
+# v321 D11+ kalan "kınalı elin ertesi gün lafı": kına gecesinde (dugun_ici3d) avucuna kına yaktırdıysan o gün ve
+#  ertesi gün yoldan geçenler, esnaf ve amir turuncu avucuna laf eder (aynı laf zamanlayıcısı, günde en çok 3; leke
+#  varsa önce leke lafı). KAPATMA: KINA_LAF = false.
 # KAPATMA: ENABLED = false (leke bayrağı hiç konmaz, görünmez, laf yok; eski davranış).
 
 const ENABLED: bool = true
 const PX: float = 8.0
 const LAF_EN_COK: int = 3
+const KINA_LAF: bool = true
 const OMUZ: Vector3 = Vector3(0.17, 1.47, 0.02)     # player_root yerel (ayak tabanı, ileri −Z, sağ +X)
 const LAF_GUVERCIN: Array = [
 	"Yoldan geçen teyze: \"Evladım, omzuna kuş pislemiş. Kısmet açılır, hemen piyango al!\"",
@@ -27,6 +31,13 @@ const LAF_TOZ: Array = [
 	"Bakkal kapıdan seslendi: \"Amirim, omuzlar bembeyaz; inşaattan mı geliyorsun?\"",
 	"Bir teyze omzuna vurup tozunu aldı: \"Halı tozu bu, tanırım. Üçüncü kat Nermin'dir kesin.\"",
 	"Yoldan geçen genç: \"Abi kepekli şampuan reklamı gibi olmuşsun.\" Kaçtı.",
+]
+const LAF_KINA: Array = [
+	"Simitçi para üstünü verirken avucuna baktı: \"Abi hayırlı olsun, ne zaman evlendin?\" \"Kına gecesine gittim.\" \"Hı hı.\"",
+	"Telsizden amir: \"Ahmet, kameradan gördüm, elin turuncu. Görevde kına mı yaktırdın?\" Bir sessizlik. \"...Nazar değmesin diye mi? Tamam, tamam.\"",
+	"Bakkal tezgâhın üstünden avucuna baktı: \"Kına iyi tutmuş, Halime ablanın kınası mı? Onunki bir hafta çıkmaz.\"",
+	"Bir çocuk eline bakıp annesine fısıldadı: \"Anne, zabıta amca gelin mi olacak?\" Annesi güldü, sen el salladın; turuncu el salladın.",
+	"Esnaftan biri: \"Zabıta bey, kınalı elle ceza yazılmaz, uğursuzluk getirir.\" Uydurduğu belli; yine de bir an düşündün.",
 ]
 
 var w = null
@@ -79,7 +90,8 @@ func _process(delta: float) -> void:
 	if _tara <= 0.0:
 		_tara = 0.5
 		_leke_guncelle(var_mi)
-	if not var_mi:
+	var kinali: bool = KINA_LAF and int(Game.flags.get("kina_el", -99)) >= int(Game.day) - 1
+	if not var_mi and not kinali:
 		return
 	if _laf_gun != int(Game.day):
 		_laf_gun = int(Game.day)
@@ -97,6 +109,8 @@ func _process(delta: float) -> void:
 		return
 	_laf_n += 1
 	var l: Array = LAF_TOZ if tur() == "toz" else LAF_GUVERCIN
+	if not var_mi:
+		l = LAF_KINA
 	Game.toast.emit(String(l[_rng.randi() % l.size()]))
 
 
