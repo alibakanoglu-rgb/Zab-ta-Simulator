@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v334 — 06.12.2026 (test bekliyor)
+- **PS maçı artık oynanıyor: penaltı atışları mini oyunu (D17 kalan).** İnternet kafede kasadan "PS maçı" deyince maç 1-1 bitmiş sayılıyor ve penaltılara gidiliyor: ekranda kale, kaleci ve top çizimi.
+- **Atarken:** 1 sol köşe · 2 ortaya sert · 3 sağ köşe · 4 Panenka (kaleci yana atlarsa gol, yerinde kalırsa kanepe yerlere yatar). Aynı köşeye üst üste atarsan rakip kaleci okuyup o tarafa atlıyor; arada bir top auta gidiyor.
+- **Kaleciyken:** 1 sola · 2 ortada kal · 3 sağa atla. Rakip gencin huyu var: sağ köşeyi seviyor, bazen direğe çarptırıyor.
+- Beşer atış, eşitlikte üç ani ölüm; o da eşitse "elektrik gitti, beraberlik say". Kazanınca enerji +5, kaybedince −3. Esc: kolu bırak (hükmen mağlup).
+- **Test:** bir internet kafeye gir (Beyazıt/Kadıköy civarı), kasada E → PS maçı.
+- **Riskler:** yeni arayüz; açıkken oyun duraklar, yalnız klavye (1-4, E, Esc). **Kapatma:** `world3d/ic_sablon/netkafe_ici3d.gd` → `PS_MINI_ON = false` (eski rastgele sonuç).
+
 ## v333 — 06.12.2026 (test bekliyor)
 - **Yeni grafik ayarı: ölçekleme ve kenar yumuşatma (G-GRAFİK d).** Esc → ayarlar ekranında **O** tuşu sırayla değiştirir:
   - **kapalı** (eskisi gibi), **TAA** (doğal çözünürlük + zamansal kenar yumuşatma: korkuluk, tel, ağaç dalı titremesi azalır),

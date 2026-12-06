@@ -370,9 +370,36 @@ func _pc(t) -> void:
 	Game.toast.emit(String(l[t._rng.randi() % l.size()]) % FIY_PC)
 
 
+# v334: PS maçı penaltı mini oyununa döner (ui/ps_penalti.gd). KAPATMA: PS_MINI_ON = false (eski rastgele sonuç).
+const PS_MINI_ON: bool = true
+const RAKIPLER: Array = ["Kasımpaşalı Emre", "Tarlabaşılı Berk", "Mahallenin Kerem'i", "Kolu bırakmayan Onur"]
+static var _penalti = null
+
+
+func _ps_sonuc(sonuc: int) -> void:
+	Game.advance_minutes(25)
+	if sonuc > 0:
+		Game.energy = mini(100, Game.energy + 5)
+		Game.stat("ps_galibiyet")
+		Game.toast.emit("PS maçını penaltılarla kazandın. Kanepedekiler \"Zabıta abi rövanş!\" diye bağırıyor. (−%d ₺, enerji +5)" % FIY_PS)
+	elif sonuc < 0:
+		Game.energy = maxi(0, Game.energy - 3)
+		Game.toast.emit("PS maçını penaltılarda kaybettin. Kolu bir sonraki gence uzattın; kol hâlâ sıcak. (−%d ₺, enerji −3)" % FIY_PS)
+	else:
+		Game.toast.emit("PS maçı elektrikle bitti: beraberlik. (−%d ₺)" % FIY_PS)
+	Game.stats_changed.emit()
+
+
 func _ps(t) -> void:
 	if not _ode(FIY_PS):
 		return
+	if PS_MINI_ON and t._wd != null and t._wd.main != null:
+		if _penalti == null or not is_instance_valid(_penalti):
+			_penalti = preload("res://ui/ps_penalti.gd").new()
+			t._wd.main.add_child(_penalti)
+		if not bool(_penalti.active):
+			_penalti.ac(String(RAKIPLER[t._rng.randi() % RAKIPLER.size()]), _ps_sonuc)
+			return
 	Game.advance_minutes(25)
 	var g: int = t._rng.randi() % 3
 	if g == 0:
