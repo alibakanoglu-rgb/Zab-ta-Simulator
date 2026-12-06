@@ -15,6 +15,7 @@ const ENABLED: bool = true
 const SEMT = preload("res://world3d/semt3d.gd")
 const ET = preload("res://world3d/esnaf_tabela3d.gd")
 const ISH = preload("res://world3d/ic_sablon/ishani_ici3d.gd")
+const OI = preload("res://world3d/ofis_isik3d.gd")          # v261 ofis katı akşam ışığı (OI.ENABLED)
 const BASE_P: float = 0.2                    # çarpan 1.0 iken bir sokak cephesinin ofisli olma olasılığı
 const LABEL_M: float = 50.0
 const NRM: Array = [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]
@@ -156,6 +157,7 @@ static func _kat(b, sd: SurfaceTool, s: int, k: int, gh: float, fh: float, fl: i
 	var fy0: float = yb + w_lo * fh + 0.03
 	var fy1: float = fy0 + (w_hi - w_lo) * fh * 0.36
 	var yazildi: bool = false
+	var pencereler: Array = []                  # v261: akşam ışığı için (ofis_isik3d)
 	for j in range(1, cols - 1):
 		var uc: float = (float(j) + 0.5) * m
 		if not plain and uc + yar > cu0 and uc - yar < cu1:
@@ -164,11 +166,13 @@ static func _kat(b, sd: SurfaceTool, s: int, k: int, gh: float, fh: float, fl: i
 			continue
 		b._fq(sd, s, uc - yar, uc + yar, 0.025, fy0, fy1, bg.lightened(0.1))
 		b._fq(sd, s, uc - yar, uc + yar, 0.028, fy1 - 0.05, fy1, fg)
+		pencereler.append([uc - yar, uc + yar, fy0, fy1, yb + w_hi * fh - 0.02])
 		if not yazildi:
 			yazildi = true
 			var ft: String = String(e[3])
 			b._pc.ads.append([b._p(s, uc, 0.035, (fy0 + fy1) * 0.5 - 0.02), NRM[s], ft,
 				ET._txt_px(ft, yar * 2.0 - 0.1, 0.0022), fg, LABEL_M - 10.0, false])
+	OI.kaydet(b, s, fl, String(e[6]), bg, pencereler)
 	return true
 
 

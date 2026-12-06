@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v261 — 06.12.2026 (test bekliyor)
+- **Ofis katları akşam türüne göre yanıyor (D-KAT2 b).** Apartmanların üst katlarındaki diş kliniği, etüt merkezi, avukat bürosu, kuaför... (v221 tabelalı katlar) hava kararınca mesai bitene kadar kendi ışığıyla yanıyor: etüt merkezi, diş kliniği, dil okulu, fizik tedavi **soğuk beyaz floresan** (tavanda armatür çizgisi), avukat, mali müşavir, tercüme bürosu, yayınevi, mimar **sıcak sarı masa lambası**, kuaför pembemsi sıcak.
+- Pencerelerin bir kısmında masa başında oturan kişi silueti; camdaki folyo ("LGS-YKS", "İMPLANT") arkadan aydınlanıyor. Etüt merkezinin bir floresanı bozuk: ara ara çıtırdayıp sönüyor.
+- **Kapanış saatleri:** etüt 22.00, dil okulu 21.30, kuaför 21.00, diş 20.30, fizik tedavi 20.00, öteki ofisler 19.30 civarı (her ofis biraz farklı, bazıları erkenden kaçıyor). Kapanınca pencere sıradan apartman penceresine döner. Elektrik kesintisinde yanmazlar.
+- **Test:** akşam 18.00-21.00 arası Beyazıt/Aksaray/Çapa civarında tabelalı ofis katı olan apartmanlara bak; 22.00'de yalnız etüt merkezleri yanık kalmalı.
+- **Riskler:** düşük-orta. Işık dörtgeni pencere oyuğuyla tam örtüşmeyebilir (pencere ızgarası shader'da, dörtgen tabela hesabından) — kayma görürsen bildir. Yokuşlu sokakta bina tabanı farkı doğru eklendi ama denenmedi.
+- **Kapatma:** `world3d/ofis_isik3d.gd` → `ENABLED = false`.
+
 ## v260 — 06.12.2026 (test bekliyor)
 - **Kedi çöp poşetini çekip dağıtıyor (D7c, kediler devamı).** Akşam 19.00'dan sabah 08.00'e kadar çevrendeki çöp konteynerlerinin bazılarında kapağın üstünde bir kedi oturuyor. Yaklaşınca (26 m) sahne oynuyor: kedi poşete eğiliyor, "miyav" diye yere atlıyor, siyah poşeti dişleriyle geri geri kaldırıma sürüklüyor, poşet yırtılıyor; portakal kabuğu, köfte kâğıdı, yoğurt kabı etrafa saçılıyor, kedi oturup ziyafete başlıyor.
 - **E (dağılmış çöpün yanında):** topla ve konteynere at (3 dk, Vicdan +1 — kedi kapağa çıkıp sana sırtını dönüyor), poşete bak: saatsiz çöpün sahibi kargo etiketinden/faturadan çıkıyor (günde bir, Amir +1), kediyi sev.
