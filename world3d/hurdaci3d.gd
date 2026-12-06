@@ -10,10 +10,19 @@ extends Node3D
 #    "Megafonu kıs" (öğle 13-14 ya da okul/hastane yakını şikâyeti: anons seyrekleşir, Amir +1), belge denetimi
 #    (atık toplama izin belgesi + tavandaki yükün bağı: bağ gevşekse uyar, Vicdan +1).
 #  * Oyuncudan ~90 m uzaklaşınca ya da 5 dk sonra trafikten çıkar. world3d._vehicle_kind "tur3d" anahtarını okur.
-# KAPATMA: ENABLED = false.
+# v353 D6b kalan: balkondan seslenilince kamyonet sağa çekip durur (SESLEN_ON). Yolculuğun ~20. sn'sinden sonra yolun
+#    yakınında (≤16 m) gerçek bir balkon varsa (balkon_hayat3d kaydı) bir teyze balkona çıkıp el sallar: "Hurdacııı, dur!"
+#    Kamyonet kaldırıma yanaşır (vehicles kerb + hold; arkasında kuyruk, korna), Cengiz inip binanın önüne yürür, balkonla
+#    yukarı-aşağı pazarlık eder, apartmana girer, sırtında eski eşyayla (çamaşır makinesi/tüplü TV/soba) döner; eşya tavana
+#    eklenir, kamyonet yoluna devam eder. Bu sırada E: "Pazarlığa aracı ol" (Vicdan +1) ya da "Şeridi kapattın, çabuk ol"
+#    (Amir +1, Cengiz koşar). Oyuncu uzaklaşırsa (≥150 m) ya da iç mekâna girerse sahne hemen kapanır.
+# KAPATMA: ENABLED = false (hepsi) · SESLEN_ON = false (yalnız balkondan seslenme).
 
 const ENABLED: bool = true
+const SESLEN_ON: bool = true
 const VEH = preload("res://world/vehicles.gd")
+const BH = preload("res://world3d/balkon_hayat3d.gd")
+const KR = preload("res://world3d/karakter3d.gd")
 const TR3 = preload("res://world3d/terrain3d.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
@@ -30,8 +39,22 @@ const SOHBET: Array = ["Cengiz camdan kolunu sarkıttı: \"Babam Hüsnü Amca'y�
 	"\"Bu megafonun kaydı on iki yıllık. Sesi değişti, ben değiştim, cümle aynı. Bir ara yeniden okutacaktım, babam 'bozma, mahalle bu sese alışık' dedi.\"",
 	"\"Hurdanın da borsası var memur bey. Bakır çıkınca herkes kablo arar, demir düşünce kimse kapıdan bakmaz. Ben her gün geçerim, borsa ne derse desin.\""]
 
+const PAZARLIK: Array = [
+	["Abla ne var elinde?", "Eski çamaşır makinesi! Sıkmıyor ama yıkıyor!"],
+	["Kaçıncı kat?", "Dördüncü! Asansör yok, kusura bakma!"],
+	["Yüz elli veririm abla.", "Yüz elli mi? Ben onu yirmi yıl önce maaşımla aldım!"],
+	["İki yüz, son!", "İki yüz elli, dua da ederim!"],
+	["Tamam, iki yüz yirmi, çay da içerim.", "Çay demlendi zaten, gel hadi!"]]
+const ESYA: Array = [["çamaşır makinesi", Color(0.93, 0.93, 0.92), Vector3(0.6, 0.62, 0.6)],
+	["tüplü televizyon", Color(0.2, 0.2, 0.22), Vector3(0.62, 0.5, 0.5)],
+	["eski soba", Color(0.25, 0.22, 0.2), Vector3(0.45, 0.6, 0.45)],
+	["ütü masası ile mikser kutusu", Color(0.75, 0.6, 0.4), Vector3(0.55, 0.4, 0.4)]]
+
 var w = null
 var _v: Dictionary = {}
+var _seslendi: bool = false                 # bu yolculukta seslenme denendi mi
+var _sahne: Dictionary = {}                 # {"t", "faz", "c": balkon m, "di", "y", "alt": kaldırım m, "teyze": {d,n}, "cengiz": {d,n}, "yuk": Node3D, "esya": int, "pi", "hiz"}
+var _an: float = 0.0
 var _sus: Node3D = null
 var _bitis_s: float = 0.0
 var _sure: float = 0.0
@@ -131,6 +154,8 @@ func _baslat(me: Vector2) -> bool:
 		_korna_t = _rng.randf_range(10.0, 16.0)
 		_kisik = false
 		_denetlendi = false
+		_seslendi = false
+		_sahne = {}
 		Game.toast.emit("Caddenin başından cızırtılı bir megafon: \"Hurdacııı!\" Tavanı buzdolabıyla dolu bir kamyonet ağır ağır geliyor, arkasında kuyruk.")
 		return true
 	return false
@@ -211,8 +236,14 @@ func _adim(delta: float) -> void:
 		_sus.transform = Transform3D(Basis(Vector3.UP, atan2(-dr.x, -dr.y)), Vector3(x, TR3.at(x, z), z))
 		_sus.visible = not (w.mekan != null and bool(w.mekan.inside))
 	var dl: float = pp.distance_to(me)
+	_an += delta
+	if SESLEN_ON:
+		if not _sahne.is_empty():
+			_sahne_adim(delta, pp, dr, dl)
+		elif not _seslendi and _sure > 20.0 and dl < 480.0:
+			_seslen_dene(pp)
 	_anons_t -= delta
-	if _anons_t <= 0.0:
+	if _anons_t <= 0.0 and _sahne.is_empty():
 		_anons_t = _rng.randf_range(6.0, 10.0) * (2.5 if _kisik else 1.0)
 		if dl < (240.0 if _kisik else 420.0) and w.main.get("bubbles") != null:
 			w.main.bubbles.say(pp, ("(kısık) " if _kisik else "") + String(ANONS[_rng.randi() % ANONS.size()]))
@@ -227,6 +258,8 @@ func _adim(delta: float) -> void:
 	var ls: float = float(_v["s"])
 	var dir: float = float(_v["dir"])
 	var gecti: bool = (ls - _bitis_s) * dir > 0.0
+	if not _sahne.is_empty() and _sure < 470.0:
+		return
 	if (gecti and dl > 720.0) or (_sure > 300.0 and dl > 400.0) or _sure > 480.0:
 		_bitir()
 
@@ -239,6 +272,7 @@ func _icinde(tr) -> bool:
 
 
 func _bitir() -> void:
+	_sahne_bitir()
 	var tr = _tr()
 	if tr != null and not _v.is_empty():
 		tr.vehicles.erase(_v)
@@ -248,23 +282,210 @@ func _bitir() -> void:
 	_sus = null
 
 
+# ---------- v353: balkondan seslenme ----------
+func _seslen_dene(pp: Vector2) -> void:
+	_seslendi = true
+	if _rng.randf() > 0.6 or (w.mekan != null and bool(w.mekan.inside)):
+		return
+	var pm: Vector2 = pp / PX
+	var b: Dictionary = BH.yakin_balkon(pm, 16.0)
+	if b.is_empty() or bool(b.get("ipli", false)):
+		return
+	var c: Vector2 = b["p"]
+	var di: Vector2 = b["dis"]
+	var yb: float = float(b["y"])
+	if yb - TR3.at(c.x, c.y) > 22.0:
+		return                                    # çok yüksek kat: aşağıdan duyulmaz
+	var teyze: Dictionary = _kisi_yukle(String(["teyze", "yaya_teyze_1", "yaya_teyze_3"][_rng.randi() % 3]), "yaya_teyze_2")
+	if teyze.is_empty():
+		return
+	var tp: Vector2 = c + di * 0.5
+	(teyze["n"] as Node3D).transform = Transform3D(Basis(Vector3.UP, atan2(-di.x, -di.y)), Vector3(tp.x, yb, tp.y))
+	_sahne = {"t": 0.0, "faz": "durdur", "c": c, "di": di, "y": yb, "alt": c + di * 1.9, "teyze": teyze, "cengiz": {},
+		"yuk": null, "esya": _rng.randi() % ESYA.size(), "pi": 0, "pt": 0.0, "hiz": 1.0, "aracilik": false}
+	_v["kerb"] = true
+	_v["hold"] = 9999.0
+	if w.main.get("bubbles") != null:
+		w.main.bubbles.say(tp * PX, "Hurdacııı! Dur oğlum dur! Bizde eski %s var!" % String(ESYA[int(_sahne["esya"])][0]))
+	Game.toast.emit("Bir balkondan teyze el sallıyor: \"Hurdacııı!\" Kamyonet dörtlüleri yakmadan kaldırıma yanaştı, arkasındaki araçlar sıkıştı.")
+
+
+func _kisi_yukle(ad: String, yedek: String) -> Dictionary:
+	var n: Node3D = KR.yukle(ad)
+	if n == null:
+		n = KR.yukle(yedek)
+	if n == null:
+		return {}
+	add_child(n)
+	var d: Dictionary = KR.hazirla(n)
+	if d.get("sk") == null:
+		n.queue_free()
+		return {}
+	return {"d": d, "n": n}
+
+
+func _yuru(k: Dictionary, hedef: Vector2, hiz: float, delta: float) -> bool:
+	var n: Node3D = k["n"]
+	var p: Vector2 = Vector2(n.position.x, n.position.z)
+	var f: Vector2 = hedef - p
+	var adim: float = hiz * delta
+	if f.length() <= adim:
+		n.position = Vector3(hedef.x, TR3.at(hedef.x, hedef.y), hedef.y)
+		return true
+	p += f.normalized() * adim
+	n.transform = Transform3D(Basis(Vector3.UP, atan2(-f.x, -f.y)), Vector3(p.x, TR3.at(p.x, p.y), p.y))
+	return false
+
+
+func _sahne_adim(delta: float, pp: Vector2, dr: Vector2, dl: float) -> void:
+	if dl > 1200.0 or (w.mekan != null and bool(w.mekan.inside)):
+		_sahne_bitir()
+		return
+	var hz: float = float(_sahne["hiz"])
+	_sahne["t"] = float(_sahne["t"]) + delta * hz
+	var t: float = float(_sahne["t"])
+	var faz: String = String(_sahne["faz"])
+	var ty: Dictionary = _sahne["teyze"]
+	var cz: Dictionary = _sahne["cengiz"]
+	var alt: Vector2 = _sahne["alt"]
+	var di: Vector2 = _sahne["di"]
+	var tp: Vector2 = (_sahne["c"] as Vector2) + di * 0.5
+	var bub = w.main.get("bubbles")
+	var vm: Vector2 = pp / PX
+	var yan: Vector2 = Vector2(-dr.y, dr.x).normalized()   # şerit kaydırmasıyla aynı taraf: kaldırım tarafı = -yan
+	var kapi: Vector2 = vm - yan * 1.3 + dr.normalized() * -0.4
+	if not ty.is_empty() and is_instance_valid(ty["n"]):
+		KR.poz(ty["d"], "selam" if faz == "durdur" or faz == "pazarlik" else "dur", _an, 0.7)
+	match faz:
+		"durdur":
+			if t > 3.0:
+				cz = _kisi_yukle("hamal", "yaya_esnaf_1")
+				if cz.is_empty():
+					_sahne_bitir()
+					return
+				_sahne["cengiz"] = cz
+				(cz["n"] as Node3D).position = Vector3(kapi.x, TR3.at(kapi.x, kapi.y), kapi.y)
+				_sahne["faz"] = "git"
+		"git":
+			if _yuru(cz, alt, 1.4 * hz, delta):
+				(cz["n"] as Node3D).rotation.y = atan2(di.x, di.y)          # balkona (binaya) bakar
+				KR.poz(cz["d"], "konus", _an, 1.3)
+				_sahne["faz"] = "pazarlik"
+				_sahne["pt"] = 0.0
+			else:
+				KR.poz(cz["d"], "yuru", _an * hz, 1.3)
+		"pazarlik":
+			KR.poz(cz["d"], "konus", _an, 1.3)
+			_sahne["pt"] = float(_sahne["pt"]) - delta * hz
+			if float(_sahne["pt"]) <= 0.0:
+				var i: int = int(_sahne["pi"])
+				if i >= PAZARLIK.size():
+					_sahne["faz"] = "icerde"
+					_sahne["t"] = 0.0
+					(cz["n"] as Node3D).visible = false          # apartmana girdi
+					return
+				var satir: Array = PAZARLIK[i]
+				if bub != null:
+					bub.say(alt * PX, String(satir[0]))
+					bub.say(tp * PX + Vector2(0, -24), String(satir[1]))
+				_sahne["pi"] = i + 1
+				_sahne["pt"] = 4.0
+		"icerde":
+			if t > 9.0:
+				(cz["n"] as Node3D).visible = true
+				var e: Array = ESYA[int(_sahne["esya"])]
+				var yuk: MeshInstance3D = MeshInstance3D.new()
+				var bm: BoxMesh = BoxMesh.new()
+				bm.size = e[2]
+				yuk.mesh = bm
+				var m: StandardMaterial3D = StandardMaterial3D.new()
+				m.albedo_color = e[1]
+				m.roughness = 0.7
+				yuk.material_override = m
+				yuk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				(cz["n"] as Node3D).add_child(yuk)
+				yuk.position = Vector3(0.0, 1.25, 0.25)          # sırtında
+				_sahne["yuk"] = yuk
+				_sahne["yuk_y"] = (e[2] as Vector3).y
+				_sahne["faz"] = "don"
+				if bub != null:
+					bub.say(tp * PX + Vector2(0, -24), "Güle güle kullan oğlum! Kapıyı çekmeyi unutma!")
+		"don":
+			KR.poz(cz["d"], "tasi", _an * hz, 1.3)
+			if _yuru(cz, kapi, 1.1 * hz, delta):
+				_yuk_tavana()
+				_sahne["faz"] = "bin"
+				_sahne["t"] = 0.0
+				(cz["n"] as Node3D).visible = false
+		"bin":
+			if t > 2.0:
+				var esya: String = String(ESYA[int(_sahne["esya"])][0])
+				if bub != null:
+					bub.say(pp, "Hurdacııı! %s da aldık, yer daha var!" % esya.capitalize())
+				_sahne_bitir()
+				_anons_t = 5.0
+
+
+# Taşınan eşya tavandaki yığına eklenir (o yolculuk boyunca görünür).
+func _yuk_tavana() -> void:
+	var yuk = _sahne.get("yuk")
+	if yuk == null or not is_instance_valid(yuk) or _sus == null or not is_instance_valid(_sus):
+		return
+	(yuk as Node3D).get_parent().remove_child(yuk)
+	_sus.add_child(yuk)
+	(yuk as Node3D).position = Vector3(0.05, 3.3 + float(_sahne.get("yuk_y", 0.5)) * 0.5, 1.85)
+	(yuk as Node3D).rotation = Vector3(0.0, 0.3, 0.12)
+	_sahne["yuk"] = null
+
+
+func _sahne_bitir() -> void:
+	if _sahne.is_empty():
+		return
+	for a in ["teyze", "cengiz"]:
+		var k: Dictionary = _sahne[a]
+		if not k.is_empty() and is_instance_valid(k["n"]):
+			(k["n"] as Node).queue_free()
+	_sahne = {}
+	if not _v.is_empty():
+		_v["kerb"] = false
+		_v["hold"] = 0.0
+
+
 # ---------- etkileşim ----------
 func _yakin() -> bool:
 	var tr = _tr()
 	if _v.is_empty() or tr == null or bool(w.main.car.driving):
 		return false
-	return tr.position_of(_v).distance_to(w.main.player.position) < 7.0 * PX
+	var me: Vector2 = w.main.player.position
+	if not _sahne.is_empty():
+		var cz: Dictionary = _sahne["cengiz"]
+		if not cz.is_empty() and is_instance_valid(cz["n"]) and (cz["n"] as Node3D).visible:
+			var cp: Vector3 = (cz["n"] as Node3D).position
+			if Vector2(cp.x, cp.z).distance_to(me / PX) < 5.0:
+				return true
+	return tr.position_of(_v).distance_to(me) < 7.0 * PX
 
 
 func hud_prompt() -> Dictionary:
 	if not _yakin():
 		return {}
+	if not _sahne.is_empty():
+		return {"prompt": "Hurdacı balkonla pazarlıkta", "prompt_sub": "E: aracı ol · acele ettir · sohbet", "prompt_key": "E"}
 	return {"prompt": "Hurdacı kamyoneti (Cengiz)", "prompt_sub": "E: sohbet · megafonu kıs · belge ve yük denetimi", "prompt_key": "E"}
 
 
 func key_e() -> bool:
 	if not _yakin():
 		return false
+	if not _sahne.is_empty():
+		var ops2: Array = []
+		if String(_sahne["faz"]) == "pazarlik" and not bool(_sahne["aracilik"]):
+			ops2.append({"t": "Pazarlığa aracı ol (\"İkiniz de haklısınız, iki yüz yirmi beş\")", "cb": _aracilik})
+		if float(_sahne["hiz"]) < 1.5:
+			ops2.append({"t": "\"Şeridi kapattın, çabuk ol!\"", "cb": _acele})
+		ops2.append({"t": "Sohbet et", "cb": _sohbet})
+		w.main.menu.open("Kamyonet kaldırıma yanaşmış, arkada korna konseri. Cengiz bir balkona bir sana bakıyor.", ops2)
+		return true
 	var ops: Array = [{"t": "Sohbet et", "cb": _sohbet}]
 	if not _kisik:
 		ops.append({"t": "\"Megafonu kıs, ilerde okul/hastane var\"", "cb": _kis})
@@ -272,6 +493,27 @@ func key_e() -> bool:
 		ops.append({"t": "Belge ve tavandaki yükü denetle", "cb": _denetle})
 	w.main.menu.open("Kamyonet yavaşladı, camdan bir kol sarktı: \"Buyur amirim, bir şey mi satacaksın?\"", ops)
 	return true
+
+
+func _aracilik() -> void:
+	if _sahne.is_empty():
+		return
+	_sahne["aracilik"] = true
+	_sahne["pi"] = PAZARLIK.size() - 1
+	_sahne["pt"] = 0.0
+	Game.vicdan += 1
+	Game.stats_changed.emit()
+	Game.toast.emit("Aşağıdan Cengiz'e, yukarıdan teyzeye baktın: \"İki yüz yirmi beş, kimse küsmesin.\" Teyze: \"Zabıta bey de dedi, tamam!\" Cengiz: \"Zabıtayla pazarlık mı olur, tamam.\" (Vicdan +1)")
+
+
+func _acele() -> void:
+	if _sahne.is_empty():
+		return
+	_sahne["hiz"] = 2.0
+	Game.amir += 1
+	Game.stat("uyari")
+	Game.stats_changed.emit()
+	Game.toast.emit("\"Arkada on araba bekliyor Cengiz, koş!\" Cengiz koşar adım apartmana daldı. Teyze balkondan: \"Merdivende koşma, düşersin!\" (Amir +1)")
 
 
 func _sohbet() -> void:

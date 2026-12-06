@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v353 — 06.12.2026 (test bekliyor)
+- **Balkondan "Hurdacııı!" diye seslenilince kamyonet duruyor (D6b kalan).** Cengiz'in hurdacı kamyoneti geçerken yakındaki bir balkona teyze çıkıp el sallıyor; kamyonet kaldırıma yanaşıp duruyor, arkasında kuyruk ve korna.
+- Cengiz iniyor, balkonun altına yürüyor, yukarı-aşağı pazarlık balonları ("Yüz elli mi? Ben onu yirmi yıl önce maaşımla aldım!"), apartmana girip sırtında eski çamaşır makinesi / tüplü TV / soba ile çıkıyor; eşya tavandaki yığına ekleniyor ve kamyonet yoluna devam ediyor.
+- Bu sırada Cengiz'in ya da kamyonetin yanında **E**: "Pazarlığa aracı ol" (pazarlık hemen biter, Vicdan +1) ya da "Şeridi kapattın, çabuk ol!" (Cengiz koşar, Amir +1).
+- **Test:** hafta içi 10.00-18.00 arası apartmanlı bir caddede bekle (hurdacı 3-6 dk'da bir gelebilir, günde en çok 2); seslenme yolculuk başına %60 şansla ve yakında gerçek bir balkon varsa olur.
+- **Riskler:** balkon yolun karşı tarafındaysa Cengiz yolu yürüyerek karşıya geçer (araçlar ona çarpmaz, içinden geçebilir); eşya kutusu tavandaki yığınla biraz iç içe görünebilir. **Kapatma:** `world3d/hurdaci3d.gd` → `SESLEN_ON = false` (tüm hurdacı: `ENABLED = false`).
+
 ## v352 — 06.12.2026 (test bekliyor)
 - **Sokak satıcıları şehrin saatine uyuyor (D10b kalan "sokak satıcıları sayısının tabloya bağlanması").** Mendilci, çiçekçi, su satan çocuk ve dilenciler artık hep aynı yerde aynı kalabalıkta değil: sabah erken ve öğleden sonra durgun saatlerde bir kısmı yok, öğle ve akşam iş çıkışında hepsi sokakta. Pazar sabahı da daha az.
 - **Yağmurda** çiçekçilerin ve su satan çocukların çoğu, mendilcilerin bir kısmı ortadan kalkıyor (saçak altına, eve); dilenci amca/teyzelerin bir kısmı da.
