@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v279 — 06.12.2026 (test bekliyor)
+- **Pamuk'u kucağında sahibine götürüyorsun (D7c devamı).** Kayıp beyaz kedi Pamuk'u bulunca E artık onu kucağına alıyor; anında teslim yok. Gülten Hanım telefonda adres veriyor, apartmanı (60-170 m ötede bir dükkânın yanı) haritanda hedef olarak işaretleniyor.
+- Yürürken Pamuk göğüs hizasında kucağında: hafifçe kıpırdıyor, ara ara mırlıyor; yoldan geçenler laf atıyor ("Aaa, zabıtanın kedisi mi var?"). Araca binersen ön koltuğa geçiyor (görünmüyor).
+- Eve 40 m kala Gülten Hanım terlikle kapının önüne çıkıp seni bekliyor; yanında E → teslim (Vicdan +2, +5 enerji, bir kutu lokum).
+- 2 oyun saatinden uzun oyalanırsan Pamuk kollarından süzülüp eski köşesine dönüyor; yeniden bulunabilir.
+- **Test:** muhtara "Pamuk'u gören oldu mu?" diye sor, işaretli yere git, Pamuk'u bul, E; hedefe yürü, Gülten Hanım'ın yanında E.
+- **Riskler:** düşük. Kedinin kucaktaki duruşu oyuncu modelinin kol pozuyla birebir oturmayabilir (göğsün önünde süzülüyor gibi görünebilir).
+- **Kapatma:** `world3d/pamuk3d.gd` → `KUCAK = false` (eski anında teslim).
+
 ## v278 — 06.12.2026 (test bekliyor)
 - **Halı sahada top çitin dışına kaçıyor (D11+ halı saha devamı).** Kaleyi ıskalayan sert şutlar ara sıra çitin üstünden kavis çizerek dışarı uçuyor; maç duruyor, oyuncular çite dönüp bakıyor, biri "Abi topu atar mısın?!" diye sesleniyor.
 - Topun yanına gidip **E: topu geri at** (Vicdan +1; içeriden "Zabıta abi transfer!"). Atmazsan 15 saniye sonra kenardaki bir çocuk atıyor, maç kaldığı yerden devam ediyor.
