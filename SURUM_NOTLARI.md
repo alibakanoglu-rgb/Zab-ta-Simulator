@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v262 — 06.12.2026 (test bekliyor)
+- **Okul çıkışında veli kalabalığı (D2c).** İlkokul ve ortaokul çıkışında 15.20'den zile kadar kapının iki yanında 6-10 veli bekliyor: bebek arabalı anne-baba, iş çıkışı beyaz yakalı, teyzeler, amcalar; kimi sohbet ediyor, kimi kapıya bakıyor. Lisede veli yok.
+- **Zilden sonra** (15.30) her veli kendi saatinde çocuğunu yanına alıp kaldırım boyunca yürüyerek uzaklaşıyor; 15.45 civarında kapı önü boşalıyor.
+- **E (veli):** sohbet ("Sınıfın WhatsApp grubunda 214 okunmamış mesaj var...", "Dün gece üç saat volkan maketi yaptım; benim volkan ikinci oldu") ve kapı önüne çift sıra park eden siyah cip şikâyeti (günde bir, Vicdan +1).
+- **Test:** hafta içi 15.20-15.45 arası bir ilkokul/ortaokulun (harita M, "İlkokulu"/"Ortaokulu") kapısına git; zili bekle, velilerin çocuklarla dağılmasına bak.
+- **Riskler:** düşük. Yürüyen veli bir direğin/ağacın içinden geçebilir (çarpışma yok); çocuk modeli velinin yanında değil biraz önünde görünebilir.
+- **Kapatma:** `world3d/okul_cikisi3d.gd` → `VELI_ON = false` (yalnız veliler); tüm okul önü: `ENABLED = false`.
+
 ## v261 — 06.12.2026 (test bekliyor)
 - **Ofis katları akşam türüne göre yanıyor (D-KAT2 b).** Apartmanların üst katlarındaki diş kliniği, etüt merkezi, avukat bürosu, kuaför... (v221 tabelalı katlar) hava kararınca mesai bitene kadar kendi ışığıyla yanıyor: etüt merkezi, diş kliniği, dil okulu, fizik tedavi **soğuk beyaz floresan** (tavanda armatür çizgisi), avukat, mali müşavir, tercüme bürosu, yayınevi, mimar **sıcak sarı masa lambası**, kuaför pembemsi sıcak.
 - Pencerelerin bir kısmında masa başında oturan kişi silueti; camdaki folyo ("LGS-YKS", "İMPLANT") arkadan aydınlanıyor. Etüt merkezinin bir floresanı bozuk: ara ara çıtırdayıp sönüyor.

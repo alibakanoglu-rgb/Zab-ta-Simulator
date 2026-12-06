@@ -10,7 +10,10 @@ extends Node3D
 #    çiğköfteci (dürüm al / ruhsat), pamuk şekerci (pamuk şeker al / ruhsat).
 #  * Yer seçimi: mekân noktası cephenin ~3 m önünde (mekan_ici3d._cerceve, f binaya doğru); okuldan sokağa doğru ilk cadde karosu (yoksa sokak karosunun ortası);
 #    bina/su karosuna araç konmaz. Satıcılar yalnız yürünebilir karoda.
-# KAPATMA: ENABLED = false.
+# v262 D2c: veli kalabalığı (ilkokul/ortaokul çıkışı): 15.20'den zile kadar kapının iki yanında 6-10 veli bekler (kimi bebek
+#  arabalı, kimi iş çıkışı), zilden sonra her veli kendi saatinde çocuğunu yanına alıp kaldırım boyunca yürüyerek uzaklaşır.
+#  Lisede veli yok. E (veli): sohbet (WhatsApp grubu, nöbetçi veli, servis ücreti) ve kapı önüne çift sıra park şikâyeti.
+# KAPATMA: ENABLED = false. Yalnız veliler: VELI_ON = false.
 
 const ENABLED: bool = true
 const PX: float = 8.0
@@ -22,9 +25,12 @@ const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const YAKIN_M: float = 90.0
 const ZIL: float = 15.5
 const COCUK_EN_COK: int = 7
+const VELI_ON: bool = true
+const VELI_MODEL: Array = ["bebek_anne", "teyze", "yaya_teyze_1", "yaya_teyze_3", "yaya_amca_2", "beyaz_yaka_kadin", "bebek_baba", "yaya_genc_2"]
+const VELI_COCUK: Array = ["yaya_afacan_1", "yaya_afacan_2", "yaya_afacan_3"]
 
 const AD: Dictionary = {"sofor": "Servis şoförü", "hostes": "Hostes abla", "cigkofte": "Çiğköfteci", "pamuk": "Pamuk şekerci",
-	"nobetci": "Nöbetçi öğretmen"}
+	"nobetci": "Nöbetçi öğretmen", "veli": "Veli"}
 const SOZ: Dictionary = {
 	"sofor": ["\"Kırk dakikadır bekliyorum zabıta bey, zil çalınca ilk çıkan hep benim servisin çocuğu değil.\"",
 		"\"Sabah altıda yola çıktım; Ataşehir, Ümraniye, sonra buraya. Akşam aynı yol ters. Navigasyon beni tanıyor artık.\"",
@@ -36,6 +42,11 @@ const SOZ: Dictionary = {
 		"\"Okul çıkışı benim mesaim. Bir saatte sabahki simitçinin bütün gününü yaparım.\""],
 	"pamuk": ["\"Pembe mi beyaz mı? Beyaz şeker ama pembe daha çok satar. Çocuk gözüyle yer.\"",
 		"\"Makineyi babamdan aldım; o da kırk yıl bu okulun önündeydi. Şimdiki müdür ondan almış.\""],
+	"veli": ["\"Sınıfın WhatsApp grubunda 214 okunmamış mesaj var. 200'ü 'teşekkürler hocam', 14'ü 'yarın beden var mı'.\"",
+		"\"Bugün nöbetçi veli benim; kapıda yelek giyip çocukları sayıyorum. Kendiminkini iki kere saydım, yine de emin değilim.\"",
+		"\"Servis ayda dört bin lira olmuş. Ben de yürüyerek alıyorum; hem spor oluyor hem çocukla konuşuyoruz. Konuşmuyor ama olsun.\"",
+		"\"Öğretmen 'ödevleri veliler yapmasın' dedi. Dün gece üç saat volkan maketi yaptım; benim volkan sınıfta ikinci oldu.\"",
+		"\"Kantin tost fiyatını artırmış, çocuklar cepte simit taşıyor. Ekonomi ilkokulda başlıyor.\""],
 	"nobetci": ["\"Koşma! ...Koşmuyorum diyor, hızlı yürüyormuş. Peki.\"",
 		"\"Nöbet günüm Çarşamba, ama Karaca hocanın yerine Perşembe de ben. Düdük benden ayrılmıyor.\""],
 }
@@ -142,6 +153,8 @@ func _process(delta: float) -> void:
 	_an += delta
 	for e in _kisiler:
 		KR.poz(e["d"], String(e["kip"]), _an, float(e["sd"]))
+		if e.has("v"):
+			_veli_adim(e, delta)
 	_cocuk_adim(delta)
 	_t -= delta
 	if _t > 0.0:
@@ -168,6 +181,8 @@ func _process(delta: float) -> void:
 		_temizle()
 		_aktif = anahtar
 		_kur(en, faz)
+	if VELI_ON and faz == "cikis":
+		_veli_tik(h)
 	# satıcılar 16.45'te toplanır, servisler 16.30'da kalkar
 	if faz == "cikis" and h >= 16.5 and not _kapilar.is_empty():
 		_servisler_kalkti()
@@ -181,6 +196,8 @@ func _temizle() -> void:
 	for e in _kisiler:
 		if is_instance_valid(e["n"]):
 			(e["n"] as Node).queue_free()
+		if e.has("c") and is_instance_valid(e["c"]["n"]):
+			(e["c"]["n"] as Node).queue_free()
 	_kisiler.clear()
 	for c in _cocuklar:
 		if is_instance_valid(c["n"]):
@@ -251,6 +268,73 @@ func _kur(v: Dictionary, faz: String) -> void:
 	if faz == "cikis":
 		_satici("cigkofte", _a + _f * 0.9 + _r * 7.0, rr)
 		_satici("pamuk", _a + _f * 0.9 - _r * 6.5, rr)
+	if VELI_ON and faz == "cikis" and not _lise and h < ZIL + 0.3:
+		_veliler(rr)
+
+
+# v262 D2c: kapının iki yanında bekleyen veliler; her biri zilden sonra kendi saatinde çocuğuyla yürüyüp gider.
+func _veliler(rr: RandomNumberGenerator) -> void:
+	var adet: int = 6 + rr.randi() % 5
+	for i in adet:
+		var yan: float = -1.0 if i % 2 == 0 else 1.0
+		var p: Vector2 = _a + _f * rr.randf_range(1.9, 3.4) + _r * yan * rr.randf_range(2.2, 5.8)
+		if not _yurunur(p):
+			continue
+		var once: int = _kisiler.size()
+		_kisi(String(VELI_MODEL[rr.randi() % VELI_MODEL.size()]), "veli", p, (_a - p).normalized(), "konus" if rr.randf() < 0.5 else "dur", 5.0 + float(i) * 0.7)
+		if _kisiler.size() > once:
+			var e: Dictionary = _kisiler[_kisiler.size() - 1]
+			e["git"] = ZIL + rr.randf_range(0.02, 0.28)
+			e["yan"] = yan
+
+
+# Zil çaldıysa sırası gelen veli çocuğuyla kaldırım boyunca uzaklaşır (saniyede bir); 28 m sonra silinir.
+func _veli_tik(h: float) -> void:
+	var kalan: Array = []
+	for e in _kisiler:
+		if String(e["tip"]) != "veli":
+			kalan.append(e)
+			continue
+		if not e.has("v") and h >= float(e.get("git", 99.0)):
+			var yon: Vector2 = _r * float(e.get("yan", 1.0))
+			e["v"] = yon
+			e["kip"] = "yuru"
+			e["yol"] = 0.0
+			_yon(e["n"], yon)
+			var dc: Dictionary = _model(String(VELI_COCUK[_rng.randi() % VELI_COCUK.size()]))
+			if not dc.is_empty():
+				var cn: Node3D = dc["n"]
+				var cp: Vector2 = (e["p"] as Vector2) + _f * 0.55
+				cn.position = Vector3(cp.x, _zemin(cp), cp.y)
+				cn.scale = Vector3(0.78, 0.78, 0.78)
+				_yon(cn, yon)
+				e["c"] = dc
+		if e.has("v") and float(e.get("yol", 0.0)) > 28.0:
+			if is_instance_valid(e["n"]):
+				(e["n"] as Node).queue_free()
+			if e.has("c") and is_instance_valid(e["c"]["n"]):
+				(e["c"]["n"] as Node).queue_free()
+			continue
+		kalan.append(e)
+	_kisiler = kalan
+
+
+func _veli_adim(e: Dictionary, delta: float) -> void:
+	var v: Vector2 = e["v"]
+	var adim: float = 1.15 * delta
+	e["yol"] = float(e["yol"]) + adim
+	var p: Vector2 = (e["p"] as Vector2) + v * adim
+	e["p"] = p
+	var n: Node3D = e["n"]
+	if is_instance_valid(n):
+		n.position = Vector3(p.x, _zemin(p), p.y)
+	if e.has("c"):
+		var c: Dictionary = e["c"]
+		KR.poz(c, "yuru", _an * 1.3, float(e["sd"]) + 0.5)
+		var cn: Node3D = c["n"]
+		if is_instance_valid(cn):
+			var cp: Vector2 = p + _f * 0.55
+			cn.position = Vector3(cp.x, _zemin(cp), cp.y)
 
 
 func _servis_koy(mp: Vector2, j: int, rr: RandomNumberGenerator) -> void:
@@ -468,6 +552,8 @@ func key_e() -> bool:
 		"cigkofte":
 			ops.push_front({"t": "Bir dürüm al (70 TL, +6 enerji)", "cb": _al.bind(70, 6, "Acılı dürüm, yanında nar ekşisi. Okul çıkışı kalabalığında ayakta yedin; tam istediğin gibi.")})
 			ops.append({"t": "Denetim: seyyar satıcı ruhsatı", "cb": _denetim.bind(tip)})
+		"veli":
+			ops.append({"t": "\"Kapının önüne çift sıra park var\" şikâyetini dinle", "cb": _veli_sikayet})
 		"pamuk":
 			ops.push_front({"t": "Pamuk şeker al (30 TL, +2 enerji)", "cb": _al.bind(30, 2, "Pembe bir bulut aldın. Üniformayla pamuk şeker yemek itibarı sarsar mı? Çocuklar el salladı, sarsmadı.")})
 			ops.append({"t": "Denetim: seyyar satıcı ruhsatı", "cb": _denetim.bind(tip)})
@@ -515,3 +601,15 @@ func _denetim(tip: String) -> void:
 		"cigkofte": "Ruhsat yok, tezgâh okul kapısına üç metre. Tutanak tuttun; çocuklar seni yuhaladı. Zabıtalık zor zanaat. (Amir +1)",
 		"pamuk": "Ruhsat yok, makinenin kablosu okulun bahçe prizinden geliyor. Tutanak tuttun. Müdür yardımcısı pencereden alkışladı. (Amir +1)"}
 	Game.toast.emit(String(kot.get(tip, "Tutanak tuttun. (Amir +1)")))
+
+
+func _veli_sikayet() -> void:
+	Game.advance_minutes(4)
+	var k: String = "okul_veli_%d_%d" % [int(_okul.get("id", 0)), Game.day]
+	if Game.flags.has(k):
+		Game.toast.emit("Veli: \"Söyledim ya, siz de not aldınız. Bir daha anlatayım mı? Anlatayım.\" Aynı hikâye, daha uzun.")
+		return
+	Game.flags[k] = true
+	Game.vicdan += 1
+	Game.stats_changed.emit()
+	Game.toast.emit("\"Her gün aynı siyah cip okul kapısına yanaşıyor, dörtlüleri yakıyor, 'iki dakika' diyor, yirmi dakika. Plakası şu...\" Not aldın; veliler arkandan 'nihayet' diye fısıldadı. Yarın kapıya bir bakarsın. (Vicdan +1)")
