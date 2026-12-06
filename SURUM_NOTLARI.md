@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v319 — 06.12.2026 (test bekliyor)
+- **Perşembe akşamı kına gecesi (D11+ kalan).** Düğün salonları artık Perşembe 19.00-00.30 arası da açık: salon kına gecesine dönüyor. Pistin ortasında altın direkli kırmızı tül çadır, altında sandalyede **kırmızı duvaklı gelin**, yanında mumlu kına tepsisi sehpası; sahnenin üstünde "Kına Gecesi" yazıyor.
+- 20.00'den sonra gelinin çevresinde **elleri mum tepsili kadınlar** ağır ağır dönüyor (her tepside üç yanan mum); masalar kadın ağırlıklı. Damat 22.00'de kına yakmaya geliyor.
+- **E (kına tepsisi):** avucuna kına yaktır (kırmızı eldiven, "nazar değmez"), gelinin avucuna 200 ₺ ya da cebindeki çeyreği koy, ya da "Allah mesut etsin" de. Orkestradan **kına havası** iste: gelenek yerine gelir, gelin ağlar, teyzeler mendil dağıtır.
+- Perşembe 19.00'dan önce kapıda "bu akşam kına gecesi var" notu; Cuma-Pazar düğünler aynen sürüyor.
+- **Test:** Perşembe akşamı 19.00 sonrası bir "Düğün Salonu" mekânına gir (saat ilerletmek için bekle).
+- **Riskler:** gelin modeli oturma pozunda; duvak yarı saydam kırmızı bir kutu (başı tam örtmeyebilir). **Kapatma:** `world3d/ic_sablon/dugun_ici3d.gd` → `KINA_ON = false`.
+
 ## v318 — 06.12.2026 (test bekliyor)
 - **Balkon kavgasında taraf tutabilirsin, mahalle unutmaz (D5b kalan).** Üst-alt kat balkon kavgasında (17.00-20.30) artık iki yeni seçenek var: **"Alt katın tarafını tut"** ve **"Üst katın tarafını tut"**. Kazanan kollarını kavuşturur, öbürü "Sen kimin zabıtasısın?" diye kapıyı çarpar.
 - Sonraki günlerde (09.00-21.30) o balkonun altından geçince komşular hatırlıyor: tarafını tuttuğun komşu sepetle **börek ya da çay** indiriyor (enerji +6), öbürü perdeyi sertçe kapatıyor, saksıyı önüne sulamaya başlıyor ya da yüksek sesle "belediyeye şikâyet" telefonu açıyor.

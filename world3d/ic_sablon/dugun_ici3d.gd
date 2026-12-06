@@ -9,10 +9,20 @@ extends RefCounted
 #    23.30 sonrası dağılma. Hafta içi kapıda "Bu akşam düğün yok — rezervasyon" afişi.
 #  * E: takı masası (çeyrek altın / banknot iğneyle / tebrik), orkestra (istek parça, 23.00 sonrası ses denetimi),
 #    misafir masası (düğün yemeği: et-pilav, günde bir), pist (halaya katıl).
-# KAPATMA: ic_temel3d.gd TURLER'den "dugun" satırını sil (ya da IC_ENABLED = false).
+# v319 D11+ kalan "kına gecesi (Perşembe)": Perşembe 19.00-00.30 salon kına gecesine döner (KINA_ON).
+#  * Gelin pistin ortasında sandalyede, başında kırmızı duvak (tül örtü), yanında mumlu kına tepsisi sehpası;
+#    çevresinde elleri mum tepsili kadınlar ağır ağır döner (her birinin önünde yanan mumlar), masalar kadın ağırlıklı.
+#  * Damat 22.00'ye kadar yok; 22.00'de "kına yakma" için gelir, gelinin yanında durur. Duvar yazısı "Kına Gecesi".
+#  * E: kına tepsisi (avucuna kına yaktır → Game.flags.kina_el; gelinin avucuna çeyrek/banknot),
+#    orkestra (kına havası iste: gelin ağlar — gelenek), masalar ve pist her zamanki gibi; 23.00 sonrası ses denetimi.
+# KAPATMA: ic_temel3d.gd TURLER'den "dugun" satırını sil (ya da IC_ENABLED = false). Yalnız kına: KINA_ON = false.
 
 const PS = preload("res://world3d/ic_sablon/personel3d.gd")
 const ENABLED: bool = true
+const KINA_ON: bool = true
+const GELIN_K: Vector2 = Vector2(0.0, 7.0)          # kına: gelinin sandalyesi (pist ortası)
+const TEPSI_K: Vector2 = Vector2(1.2, 7.4)          # kına tepsisi sehpası
+const KADIN: Array = ["yaya_teyze_1", "yaya_teyze_2", "yaya_teyze_3", "teyze", "beyaz_yaka_kadin", "yaya_teyze_1", "yaya_teyze_2"]
 const EN_COK: int = 22
 const MERKEZ: Vector2 = Vector2(0.0, 7.0)
 const YARICAP: float = 2.5
@@ -39,10 +49,20 @@ var _isim: String = ""
 var _halay: Array = []                         # {e, a (açı)}
 var _aci0: float = 0.0
 var _siz_halayda: bool = false
+var _kina_mod: bool = false
+var _mum_mat: StandardMaterial3D = null
+
+
+# Perşembe akşamı kına gecesi (Cuma 00.00-01.00 dahil).
+static func kina() -> bool:
+	if not KINA_ON:
+		return false
+	var h: float = Game.hour()
+	return (Game.weekday() == 3 and h >= 19.0) or (Game.weekday() == 4 and h < 1.0)
 
 
 static func acik_ozel(_v: Dictionary) -> bool:
-	return false
+	return kina()
 
 
 static func _faz() -> int:
@@ -96,7 +116,10 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 		var ax: float = -cos(a) * 1.9
 		var ay: float = 0.3 + sin(a) * 2.6
 		t._b(st, ax - 0.13, ay - 0.13, 11.95, ax + 0.13, ay + 0.13, 12.15, [Color(0.98, 0.98, 0.98), Color(0.95, 0.5, 0.65)][k3 % 2])
-	t._yazi("%s\nHoş geldiniz" % _isim, Vector3(0.0, 2.55, 11.92), PI, 30, Color(0.55, 0.1, 0.2))
+	_kina_mod = kina()
+	t._yazi(("%s\nKına Gecesi" if _kina_mod else "%s\nHoş geldiniz") % _isim, Vector3(0.0, 2.55, 11.92), PI, 30, Color(0.55, 0.1, 0.2))
+	if _kina_mod:
+		_kina_kur(t, st, gl)
 	# takı masası (kırmızı kurdele, üstünde kadife pano)
 	t._b(st, 2.4, 0.0, 10.2, 3.4, 0.78, 10.8, Color(0.75, 0.08, 0.12))
 	t._b(st, 2.5, 0.78, 10.55, 3.3, 1.35, 10.62, Color(0.4, 0.05, 0.1))
@@ -125,6 +148,93 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 	for lx in [-5.5, 5.5]:
 		for lz2 in [4.5, 9.5]:
 			t._lamba(st, gl, float(lx), float(lz2), false, Color(1.0, 0.75, 0.85))
+
+
+# v319 kına dekoru: pist ortasında gelin sandalyesi + üstünde kırmızı tül çadır, tepsi sehpası, mor-kırmızı fener ışığı.
+func _kina_kur(t, st: SurfaceTool, gl: SurfaceTool) -> void:
+	var kirmizi: Color = Color(0.72, 0.06, 0.1)
+	t._sandalye(st, GELIN_K.x, GELIN_K.y, 0.0, false, Color(0.85, 0.72, 0.3))
+	# tül: dört ince direk + üstte kırmızı örtü
+	for o in [Vector2(-0.8, -0.8), Vector2(0.8, -0.8), Vector2(-0.8, 0.8), Vector2(0.8, 0.8)]:
+		var q: Vector2 = GELIN_K + o
+		t._b(st, q.x - 0.025, 0.0, q.y - 0.025, q.x + 0.025, 2.3, q.y + 0.025, Color(0.85, 0.7, 0.3))
+	t._b(st, GELIN_K.x - 0.85, 2.3, GELIN_K.y - 0.85, GELIN_K.x + 0.85, 2.34, GELIN_K.y + 0.85, kirmizi)
+	for k in range(9):
+		var u: float = -0.8 + float(k) * 0.2
+		t._b(st, GELIN_K.x + u - 0.03, 1.95, GELIN_K.y - 0.86, GELIN_K.x + u + 0.03, 2.3, GELIN_K.y - 0.84, kirmizi.lightened(0.15 * float(k % 2)))
+	# tepsi sehpası: kırmızı kadife, üstünde kına kâsesi ve mumlar
+	t._b(st, TEPSI_K.x - 0.35, 0.0, TEPSI_K.y - 0.35, TEPSI_K.x + 0.35, 0.6, TEPSI_K.y + 0.35, Color(0.45, 0.05, 0.1))
+	t._b(st, TEPSI_K.x - 0.32, 0.6, TEPSI_K.y - 0.32, TEPSI_K.x + 0.32, 0.63, TEPSI_K.y + 0.32, Color(0.85, 0.7, 0.3))
+	t._b(st, TEPSI_K.x - 0.1, 0.63, TEPSI_K.y - 0.1, TEPSI_K.x + 0.1, 0.72, TEPSI_K.y + 0.1, Color(0.55, 0.25, 0.08))
+	for m in range(8):
+		var a: float = TAU * float(m) / 8.0
+		var mp: Vector2 = TEPSI_K + Vector2(cos(a), sin(a)) * 0.24
+		t._b(st, mp.x - 0.02, 0.63, mp.y - 0.02, mp.x + 0.02, 0.73, mp.y + 0.02, Color(0.97, 0.95, 0.88))
+		t._b(gl, mp.x - 0.012, 0.73, mp.y - 0.012, mp.x + 0.012, 0.77, mp.y + 0.012, Color(1.0, 0.7, 0.25))
+	t._blk(TEPSI_K.x - 0.35, TEPSI_K.y - 0.35, TEPSI_K.x + 0.35, TEPSI_K.y + 0.35)
+	var ol: OmniLight3D = OmniLight3D.new()
+	ol.position = Vector3(GELIN_K.x, 1.4, GELIN_K.y)
+	ol.omni_range = 4.5
+	ol.light_color = Color(1.0, 0.55, 0.35)
+	ol.light_energy = 0.9
+	ol.shadow_enabled = false
+	t._root.add_child(ol)
+	t._lights.append(ol)
+
+
+# Kına halkasındaki kadının elindeki mum tepsisi (ışıklı küçük kutular; _halay_yerlestir taşır).
+func _mum_tepsi(t) -> Node3D:
+	if _mum_mat == null:
+		_mum_mat = StandardMaterial3D.new()
+		_mum_mat.albedo_color = Color(1.0, 0.75, 0.3)
+		_mum_mat.emission_enabled = true
+		_mum_mat.emission = Color(1.0, 0.65, 0.25)
+		_mum_mat.emission_energy_multiplier = 2.0
+	var n: Node3D = Node3D.new()
+	var tb: MeshInstance3D = MeshInstance3D.new()
+	var bm: BoxMesh = BoxMesh.new()
+	bm.size = Vector3(0.36, 0.02, 0.26)
+	tb.mesh = bm
+	var tm: StandardMaterial3D = StandardMaterial3D.new()
+	tm.albedo_color = Color(0.85, 0.7, 0.3)
+	tm.metallic = 0.6
+	tb.material_override = tm
+	n.add_child(tb)
+	for i in range(3):
+		var mi: MeshInstance3D = MeshInstance3D.new()
+		var cm: BoxMesh = BoxMesh.new()
+		cm.size = Vector3(0.035, 0.09, 0.035)
+		mi.mesh = cm
+		mi.material_override = _mum_mat
+		mi.position = Vector3(-0.11 + 0.11 * float(i), 0.055, 0.0)
+		n.add_child(mi)
+	t._root.add_child(n)
+	return n
+
+
+func _otur_yer(t, ad: String, p: Vector2, yaw: float, sd: float) -> void:
+	if t._npc.size() >= EN_COK:
+		return
+	var d: Dictionary = t._model(ad)
+	if d.is_empty():
+		return
+	var hp: Vector3 = Vector3(p.x, 0.47, p.y)
+	var b: Basis = Basis(Vector3.UP, yaw)
+	var n: Node3D = d["n"]
+	n.transform = Transform3D(b, hp - b * Vector3(d["hips0"]))
+	t._npc.append({"d": d, "kip": "koltuk", "sd": sd, "n": n, "p": p})
+	# kırmızı duvak: başın üstünden omuzlara inen tül
+	var dv: MeshInstance3D = MeshInstance3D.new()
+	var dm: BoxMesh = BoxMesh.new()
+	dm.size = Vector3(0.42, 0.55, 0.42)
+	dv.mesh = dm
+	var mt: StandardMaterial3D = StandardMaterial3D.new()
+	mt.albedo_color = Color(0.8, 0.05, 0.1, 0.82)
+	mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mt.roughness = 0.4
+	dv.material_override = mt
+	dv.position = Vector3(p.x, 1.2, p.y)
+	t._root.add_child(dv)
 
 
 func _koy(t, ad: String, p: Vector2, y: float, yaw: float, kip: String, sd: float) -> Dictionary:
@@ -164,6 +274,8 @@ func insanlar(t) -> void:
 	# sahne
 	_koy(t, "yaya_esnaf_3", Vector2(-2.3, 13.15), 0.45, 0.0, "kasa", 1.0)                    # orgcu
 	_koy(t, PS.ad("kemanci", "muzisyen"), Vector2(1.6, 13.0), 0.45, 0.0, "sat", 2.0)            # sazcı
+	if _kina_mod and _kina_insanlar(t, faz):
+		return
 	# gelin + damat (dağılmada kapıda uğurlar)
 	if faz < 2:
 		_koy(t, PS.ad("gelin", "yaya_teyze_1"), Vector2(-0.45, 11.6), 0.0, 0.0, "dur" if faz == 0 else "selam", 3.0)
@@ -192,17 +304,49 @@ func insanlar(t) -> void:
 				_otur(t, String(MISAFIR[rng.randi() % MISAFIR.size()]), MASALAR[mi], k)
 
 
+# v319 kına: gelin ortada oturur, çevresinde mum tepsili kadınlar döner; damat 22.00'den sonra yanında.
+# Döner: true → düğün insanları kurulmaz (yalnız masalar burada da doldurulur).
+func _kina_insanlar(t, faz: int) -> bool:
+	var rng: RandomNumberGenerator = t._rng
+	if faz < 2:
+		_otur_yer(t, PS.ad("gelin", "yaya_teyze_1"), GELIN_K, 0.0, 3.0)
+		if Game.hour() >= 22.0 or Game.hour() < 1.0:
+			_koy(t, PS.ad("damat", "yaya_esnaf_1"), GELIN_K + Vector2(-0.9, 0.3), 0.0, 0.0, "dur", 4.0)
+	if faz == 1:
+		var adet: int = 6 + rng.randi() % 3
+		for i in range(adet):
+			var a: float = TAU * float(i) / float(adet)
+			var e: Dictionary = _koy(t, String(KADIN[(i + rng.randi()) % KADIN.size()]), MERKEZ, 0.0, 0.0, "tepsi", float(i) * 0.7)
+			if e.is_empty():
+				break
+			_halay.append({"e": e, "a": a, "mum": _mum_tepsi(t)})
+		_halay_yerlestir()
+	var doluluk: float = [0.45, 0.3, 0.2][faz]
+	for mi in range(MASALAR.size()):
+		for k in range(6):
+			if rng.randf() < doluluk:
+				var ad: String = String(KADIN[rng.randi() % KADIN.size()]) if rng.randf() < 0.8 else String(MISAFIR[rng.randi() % MISAFIR.size()])
+				_otur(t, ad, MASALAR[mi], k)
+	return true
+
+
 func _halay_yerlestir() -> void:
+	var r: float = 1.7 if _kina_mod else YARICAP
 	for h in _halay:
 		var e: Dictionary = h["e"]
 		var a: float = float(h["a"]) + _aci0
-		var p: Vector2 = MERKEZ + Vector2(cos(a), sin(a)) * YARICAP
+		var p: Vector2 = MERKEZ + Vector2(cos(a), sin(a)) * r
 		var ic: Vector2 = MERKEZ - p
-		var yaw: float = atan2(-ic.x, -ic.y) + 0.35                    # merkeze dönük, hafif hareket yönüne
+		var yaw: float = atan2(-ic.x, -ic.y) + (0.0 if _kina_mod else 0.35)   # merkeze dönük, hafif hareket yönüne
 		var n: Node3D = e["n"]
 		if is_instance_valid(n):
 			n.transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(p.x, 0.015, p.y))
 		e["p"] = p
+		var mum = h.get("mum")
+		if mum != null and is_instance_valid(mum):
+			var ileri: Vector2 = ic.normalized() * 0.38
+			(mum as Node3D).position = Vector3(p.x + ileri.x, 1.08, p.y + ileri.y)
+			(mum as Node3D).rotation.y = yaw
 
 
 func adim(_t, delta: float, _lp: Vector2) -> void:
@@ -221,6 +365,8 @@ func _yakin_masa(lp: Vector2) -> int:
 
 
 func hud(_t, lp: Vector2) -> Dictionary:
+	if _kina_mod and lp.distance_to(TEPSI_K) < 1.2:
+		return {"prompt": "Kına tepsisi", "prompt_sub": "E: avucuna kına yaktır · gelinin avucuna takı", "prompt_key": "E"}
 	if lp.distance_to(TAKI_P) < 1.1:
 		return {"prompt": "Takı masası", "prompt_sub": "E: takı tak · tebrik et", "prompt_key": "E"}
 	if lp.distance_to(ORK_P) < 1.4:
@@ -234,6 +380,16 @@ func hud(_t, lp: Vector2) -> Dictionary:
 
 func key_e(t, lp: Vector2) -> bool:
 	var m = t._wd.main
+	if _kina_mod and lp.distance_to(TEPSI_K) < 1.2:
+		var kops: Array = []
+		if int(Game.flags.get("kina_el", -99)) != Game.day:
+			kops.append({"t": "Avucuna kına yaktır", "cb": _kina_yak.bind(t)})
+		kops.append({"t": "Gelinin avucuna banknot koy — 200 ₺", "cb": _taki.bind(t, 200)})
+		if int(Game.flags.get("cep_ceyrek", 0)) > 0:
+			kops.append({"t": "Gelinin avucuna cebindeki çeyreği koy", "cb": _cep_taki.bind(t)})
+		kops.append({"t": "Sadece \"Allah mesut etsin\" de", "cb": _taki.bind(t, 0)})
+		m.menu.open("Kına tepsisi — %s" % _isim, kops)
+		return true
 	if lp.distance_to(TAKI_P) < 1.1:
 		var tops: Array = [
 			{"t": "Çeyrek altın tak — 2.400 ₺", "cb": _taki.bind(t, 2400)},
@@ -245,7 +401,7 @@ func key_e(t, lp: Vector2) -> bool:
 		m.menu.open("Takı töreni — %s · Cüzdan: %s ₺" % [_isim, Game.fmt(Game.money)], tops)
 		return true
 	if lp.distance_to(ORK_P) < 1.4:
-		var ops: Array = [{"t": "İstek parça: halay havası", "cb": _istek.bind(t)}]
+		var ops: Array = [{"t": "İstek parça: kına havası" if _kina_mod else "İstek parça: halay havası", "cb": _istek.bind(t)}]
 		var dk: String = "dugun_ses_%d_%d" % [int(t._v.get("id", 0)), Game.day]
 		if Game.hour() >= 23.0 or Game.hour() < 6.0:
 			if not Game.flags.has(dk):
@@ -312,6 +468,13 @@ func _taki(t, tutar: int) -> void:
 
 func _istek(t) -> void:
 	Game.advance_minutes(5)
+	if _kina_mod:
+		var kl: Array = ["Sazcı kına havasına girdi; ilk notada gelinin annesi ağlamaya başladı, ikincide gelin. Gelenek yerine geldi; teyzeler mendil dağıttı.",
+			"\"Zabıta abimizin isteği: kına havası!\" Tepsili kadınlar halkayı daralttı, gelin duvağın altından burnunu çekti. Teyze: \"Ağladı, oh, hayırlı olsun.\"",
+			"Kına havası çalınca damadın kız kardeşi bile ağladı; sonra hep birlikte güldüler. Kına gecesi böyle bir şey."]
+		Game.toast.emit(String(kl[t._rng.randi() % kl.size()]))
+		_aci0 += 0.4
+		return
 	var l: Array = ["Orgcu başını salladı: \"Abi bu akşam dördüncü kez çalıyoruz ama senin için beşinci.\" Halay hızlandı.",
 		"İsteğini kâğıda yazıp verdin. Sazcı kâğıda bakmadan çalmaya başladı; zaten o parçaydı.",
 		"\"Zabıta abimizin isteği geliyor!\" Halaybaşı mendili sana doğru salladı. Kaçış yok."]
@@ -352,6 +515,17 @@ func _halaya(t) -> void:
 	_aci0 += 0.9
 
 
+# v319: avuca kına; ertesi gün (ve o gece) eller turuncu — Game.flags.kina_el = gün.
+func _kina_yak(t) -> void:
+	Game.flags["kina_el"] = Game.day
+	Game.advance_minutes(10)
+	Game.stat("kina_yak")
+	var l: Array = ["Teyzelerden biri avucuna bir kaşık kına koydu, üstüne bir altın para bastırdı (sonra geri aldı), eline kırmızı bir eldiven geçirdi: \"Sabaha kadar çıkarma.\" Telsizi diğer elinle tutacaksın.",
+		"Avucuna kına yaktılar. Gelinin teyzesi: \"Zabıtanın eli de kınalı olsun, nazar değmez.\" Eldivenli elinle selam verdin; herkes alkışladı.",
+		"Kına soğuk ve ıslak; eldiven pembe. Yan masadaki çocuk: \"Abi zabıtalar da gelin mi oluyor?\" Teyze: \"Sus, bereket getirir.\""]
+	Game.toast.emit(String(l[t._rng.randi() % l.size()]))
+
+
 func laf() -> Array:
 	return LAF
 
@@ -361,6 +535,13 @@ func sohbet() -> Array:
 
 
 func giris(ad: String) -> String:
+	if kina():
+		match _faz():
+			0:
+				return "%s: kına gecesi! Kapıda gelinin annesi herkese lokum dağıtıyor; salon kırmızı-mor, pistin ortasında tül çadır kurulmuş." % ad
+			1:
+				return "%s: kına gecesi. Gelin pistin ortasında kırmızı duvağın altında oturuyor; çevresinde elleri mum tepsili kadınlar ağır ağır dönüyor." % ad
+		return "%s: kına gecesi dağılıyor. Teyzeler kına kâselerini topluyor, herkesin eli kırmızı eldivenli." % ad
 	match _faz():
 		0:
 			return "%s: misafirler geliyor. Kapıda gelinin dayısı herkesin elini sıkıyor, senin de. \"Hoş geldin evladım, kimin tarafındansın?\"" % ad
@@ -375,7 +556,9 @@ func cikis() -> String:
 
 func kapali(_t, v: Dictionary) -> bool:
 	var gun: int = Game.weekday()
-	if gun < 4:
+	if gun == 3 and KINA_ON:
+		Game.toast.emit("%s: bu akşam 19.00'da kına gecesi var. Kapıda kırmızı tül, içeride biri mumları tepsilere diziyor; \"Kınacılar\" yazan bir koli kapıda bekliyor." % String(v.get("n", "Düğün salonu")))
+	elif gun < 4:
 		Game.toast.emit("%s: bu akşam düğün yok. Camda \"Kına · Nişan · Düğün — Hafta sonu rezervasyon için arayınız\" afişi; içeride biri sandalyelere kılıf geçiriyor." % String(v.get("n", "Düğün salonu")))
 	else:
 		Game.toast.emit("%s: düğün akşam 18.00'de başlıyor. Kapıda çiçekçi kamyoneti, içeriden ses provası: \"Bir, iki... bir, iki...\"" % String(v.get("n", "Düğün salonu")))
