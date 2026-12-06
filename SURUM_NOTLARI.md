@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v314 — 06.12.2026 (test bekliyor)
+- **Vinil afişler rüzgârda dalgalanıyor (D-GRAFİK kalan).** Sade cephelere asılı sarı/beyaz vinil afişler ("KAPANIYORUZ! (2009'DAN BERİ)", "HER ŞEY 49 TL", "DÜKKÂN DEVREN SATILIK"...) artık kumaş gibi: üst kenar sabit, ortası rüzgârla kabarıp iniyor, alt kenarı hafif dalgalanıyor; üstteki kırmızı şerit de birlikte hareket ediyor.
+- Salınım rüzgâr hamlesine bağlı (çamaşır ve tentelerle aynı): sakin anda neredeyse durgun, yağmurda daha hareketli.
+- Yazı kumaşın önünde kalıyor, içine gömülmüyor.
+- **Test:** Eminönü, Aksaray, Kadıköy çarşı gibi tabela yoğun semtlerde birinci kat hizasında sarı/beyaz afişlere yakından bak.
+- **Riskler:** çok düşük; afiş en çok ~1,5 cm oynar. **Kapatma:** `world3d/esnaf_tabela3d.gd` → `AFIS_SALINIM = false`.
+
 ## v313 — 06.12.2026 (test bekliyor)
 - **Belediye mama otomatı (D7c kalan).** Parkların sokağa bakan kenarında yeşil-beyaz bir mama otomatı: "MAMA OTOMATI" başlığı, pati izi, yeşil yazılı ekran ("ŞİŞE AT — MAMA ÇIKSIN"), pet şişe ağzı, altta mama oluğu ve tepsi.
 - **E:** "Etraftan pet şişe topla, at" (3 dk) → makine tepsiye mama döker, avuçlayıp çantana koyarsın: **+2 porsiyon mama** (mahalledeki boş kedi/köpek kaplarını doldurmak için; v302 çantasıyla ortak). Günde bir kez.

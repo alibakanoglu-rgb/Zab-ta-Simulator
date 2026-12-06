@@ -6,6 +6,9 @@ extends RefCounted
 #  - Zemin kat dükkânının üstünde kutu tabela (zemin rengi + alt şerit + dükkân adı); balkon/cumba önündeyse önüne alınır.
 #  - Cephe sadeyse (balkon/cumba yok) bazen yana çıkan bayrak tabela (iki yüzlü kısa yazı) ya da vinil afiş.
 #  - Apartman pencerelerinde "KİRALIK" / "SATILIK" levhaları.
+# v314 D-GRAFİK kalan "vinil afiş yazısıyla birlikte rüzgârda": vinil afiş iki yatay şeritle salınım işaretli çizilir
+#  (city.gdshader salinim, UV2: facade_life._salin); üst kenar sabit, orta kabarır, alt kenar hafif dalgalanır. Yazı
+#  (Label3D) afişin 2 cm önünde durur, salınım 1,5 cm'yi aşmaz → yazı kumaşa gömülmez. KAPATMA: AFIS_SALINIM = false.
 # KAPATMA: ENABLED = false → v52 cepheleri (yalnız tente).
 
 const ENABLED: bool = true
@@ -15,6 +18,9 @@ const BLADE_P: float = 0.16
 const BANNER_P: float = 0.07
 const PLATE_P: float = 0.1
 const LABEL_M: float = 55.0
+const SW = preload("res://world3d/salinim3d.gd")
+const AFIS_SALINIM: bool = true             # v314
+const AFIS_W: Array = [0.07, 0.11, 0.0]      # alt, orta, üst kenar salınım ağırlığı
 const NRM: Array = [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]
 # [zemin, yazı]
 const BG: Array = [
@@ -104,8 +110,20 @@ static func side(b, sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: in
 			var yellow: bool = h5 < BANNER_P * mul * 0.5
 			var vb: Color = Color(0.97, 0.85, 0.15) if yellow else Color(0.96, 0.96, 0.94)
 			var vf: Color = Color(0.75, 0.05, 0.05)
-			b._fq(sd, s, u0b, u1b, 0.04, yl, yh, vb)
-			b._fq(sd, s, u0b, u1b, 0.045, yh - 0.12, yh - 0.05, vf)
+			if AFIS_SALINIM and SW.ENABLED and b.get("_fl") != null and b._fl != null and b._fl.has_method("_salin"):
+				var ym: float = (yl + yh) * 0.5
+				var ys: Array = [yl, ym, yh]
+				for r in 2:
+					var ya2: float = float(ys[r])
+					var yb3: float = float(ys[r + 1])
+					b._fl._salin(sd, b._p(s, u0b, 0.04, ya2), b._p(s, u1b, 0.04, ya2), b._p(s, u1b, 0.04, yb3), b._p(s, u0b, 0.04, yb3),
+						NRM[s], vb, float(AFIS_W[r]), float(AFIS_W[r + 1]))
+				var k0: float = float(AFIS_W[1]) * 0.12 / maxf(yh - ym, 0.1)
+				b._fl._salin(sd, b._p(s, u0b, 0.045, yh - 0.12), b._p(s, u1b, 0.045, yh - 0.12), b._p(s, u1b, 0.045, yh - 0.05),
+					b._p(s, u0b, 0.045, yh - 0.05), NRM[s], vf, k0, k0 * 0.4)
+			else:
+				b._fq(sd, s, u0b, u1b, 0.04, yl, yh, vb)
+				b._fq(sd, s, u0b, u1b, 0.045, yh - 0.12, yh - 0.05, vf)
 			var bn: String = BANNERS[int(h5 * 4111.0) % BANNERS.size()]
 			b._pc.ads.append([b._p(s, (u0b + u1b) * 0.5, 0.06, (yl + yh) * 0.5), NRM[s], bn,
 				_txt_px(bn, u1b - u0b - 0.4, 0.006), vf, LABEL_M + 25.0, true])
