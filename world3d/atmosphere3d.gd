@@ -154,6 +154,8 @@ func _update_lamps() -> void:
 		for mp in preload("res://world3d/medians3d.gd").lamps:
 			var mv: Vector3 = mp
 			mv.y += TR.at(mv.x, mv.z)
+			if EKES.karanlik(Vector2(mv.x, mv.z)):     # v268 kesintide refüj direği de söner
+				continue
 			var md: float = cp.distance_squared_to(mv)
 			if md < 3600.0:
 				found.append([md, mv])          # v46 H8b: refüj direkleri de ışık havuzu verir (60 m içi)

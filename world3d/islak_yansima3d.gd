@@ -36,6 +36,8 @@ const VITRIN_N: Array = [0, 6, 10]
 const VITRIN_R: Color = Color(1.0, 0.88, 0.7)
 const ISIK_R: Array = [Color(0.25, 1.0, 0.45), Color(1.0, 0.7, 0.12), Color(1.0, 0.12, 0.08)]
 const OYUNCU: bool = true                   # v253: oyuncu aracının far/stop/tepe lambası yansıması
+const REFUJ: bool = true                    # v268: refüjdeki çift kollu direklerin lamba başları da asfaltta yansır
+const MED = preload("res://world3d/medians3d.gd")
 const NEON: bool = true                     # v253: tabela renginde dar yansıma şeridi
 const REKLAM: bool = true                   # v264: LED ekran + reklam panosu yansıması
 const REKLAM_N: Array = [0, 4, 7]
@@ -357,14 +359,23 @@ func _lambalar(cp: Vector3, lim: int, wet: float) -> void:
 						p.z = float(ty) * 6.0 + 1.9
 					3:
 						p.z = float(ty) * 6.0 + 4.1
-				bulunan.append([cp.distance_squared_to(Vector3(p.x, cp.y, p.z)), p, tx * 31 + ty * 17 + s])
+				bulunan.append([cp.distance_squared_to(Vector3(p.x, cp.y, p.z)), p, tx * 31 + ty * 17 + s, 5.0])
+	if REFUJ:
+		var i: int = 0
+		for hd in MED.lamp_heads:
+			i += 1
+			var hp: Vector3 = hd
+			var d3: float = cp.distance_squared_to(Vector3(hp.x, cp.y, hp.z))
+			if d3 < UZAK * UZAK and not EKES.karanlik(Vector2(hp.x, hp.z)):
+				bulunan.append([d3, Vector3(hp.x, 0.0, hp.z), i * 13, hp.y])
 	bulunan.sort_custom(func(a, b) -> bool: return float(a[0]) < float(b[0]))
 	for e in bulunan:
 		if _n >= lim:
 			return
 		var p2: Vector3 = e[1]
-		p2.y = TR.at(p2.x, p2.z) + 5.0
-		_serit(cp, p2, 5.0, LAMBA_R, 0.6, wet, float(int(e[2]) % 97) * 0.01)
+		var h: float = float(e[3])
+		p2.y = TR.at(p2.x, p2.z) + h
+		_serit(cp, p2, h, LAMBA_R, 0.6 if h < 6.0 else 0.85, wet, float(int(e[2]) % 97) * 0.01)
 
 
 # v253: oyuncunun aracı. Kamera arkadaysa stop lambaları (fren yapınca güçlü), öndeyse farlar; tepe lambası yanıyorsa

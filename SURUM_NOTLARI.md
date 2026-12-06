@@ -2,6 +2,16 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v268 — 06.12.2026 (test bekliyor)
+- **Refüj direklerinin ışığı gece gerçekten görünüyor (D-GRAFİK h — grafik turu).** Geniş caddelerin ortasındaki çift kollu aydınlatma direklerinin iki lamba başından da şeritlere inen uzun, geniş, yumuşak ışık konisi (7,5 m; sokak lambası konisinden daha beyaz, LED armatür tonu). Yağmurda ve sisli gecede belirginleşiyor.
+- Aynı lamba başları merceğe düşen küçük yıldız parıltısı veriyor (v231 sokak lambalarındaki gibi).
+- **Islak asfaltta:** yağmurlu gecede refüj lambalarının yansıması da asfaltta kameraya doğru uzanıyor; yüksekte oldukları için şerit sokak lambasınınkinden daha geniş ve uzun.
+- **Tutarlılık:** elektrik kesintisinde kesinti alanındaki refüj direkleri de artık sönüyor (önceden ışık havuzu yanmaya devam ediyordu).
+- Kalite: Düşük kapalı; Orta 8, Yüksek 14 refüj lamba başı konisi.
+- **Test:** gece (yağmurluysa daha iyi) refüjlü geniş bir caddede (ör. Vatan Bulvarı, Millet Caddesi gibi orta refüjlü yollar) yürü ya da araç kullan; direklerin altına ve asfalta bak.
+- **Riskler:** düşük. Refüjü olmayan bölgelerde hiçbir şey değişmez. Çok uzun refüjde 14 koni üst üste görünebilir (toplamalı, parlaklık hafif).
+- **Kapatma:** koni: `world3d/isik_konisi3d.gd` → `REFUJ = false`; parıltı: `world3d/lamba_parilti3d.gd` → `REFUJ = false`; yansıma: `world3d/islak_yansima3d.gd` → `REFUJ = false`.
+
 ## v267 — 06.12.2026 (test bekliyor)
 - **Gündüz kesintisinde esnaf kapı önüne çıkıyor (D-OLAY2 devamı).** Gündüz elektrik gidince (v254) kesinti alanındaki en yakın üç dükkânın önüne tabureler çıkıyor: dükkân sahibi oturup sokağı seyrediyor, komşu esnaf ayakta el kol hareketiyle anlatıyor, biri telefonundan "elektrik ne zaman gelir" diye bakıyor.
 - **Kahvede tüpte çay:** kahvehanenin önünde çaycı mavi tüpe bağlı üç ayaklı ocakta ikili çaydanlıkla çay demliyor (buhar tütüyor, tepside ince belli bardaklar), taburedeki müşteriler çay yudumluyor.

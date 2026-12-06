@@ -51,6 +51,7 @@ var _ca: Vector2 = Vector2.ZERO
 var _cb: Vector2 = Vector2.ZERO
 var _has: bool = false
 static var lamps: Array = []          # v46 H8b: refüj direği tepe noktaları (Vector3, metre) → atmosphere3d ışık havuzu
+static var lamp_heads: Array = []     # v268: çift kollu direğin iki lamba başı (Vector3, metre, y arazisiz) → ışık konisi + parıltı
 
 
 func setup(w) -> void:
@@ -172,6 +173,7 @@ func _rebuild() -> void:
 	_caps = []
 	_has = false
 	lamps = []
+	lamp_heads = []
 	Game.set_solids("refuj", [])
 	var mat = w3d.city.material
 	if mat == null:
@@ -379,6 +381,7 @@ func _lamp(st: SurfaceTool, c: Vector3, f: Vector3, r: Vector3) -> void:
 	for sgn in [-1.0, 1.0]:
 		var sv: float = sgn
 		var hc: Vector3 = c + r * (2.15 * sv)
+		lamp_heads.append(Vector3(hc.x, 7.55, hc.z))
 		_obox(st, hc, r, f, 0.32, 0.16, 7.62, 7.8, POLE.darkened(0.1), POLE.darkened(0.1))
 		_q(st, hc + (-r * 0.28 - f * 0.12) + Vector3(0, 7.6, 0), hc + (r * 0.28 - f * 0.12) + Vector3(0, 7.6, 0),
 			hc + (r * 0.28 + f * 0.12) + Vector3(0, 7.6, 0), hc + (-r * 0.28 + f * 0.12) + Vector3(0, 7.6, 0), Vector3.DOWN, LAMP)

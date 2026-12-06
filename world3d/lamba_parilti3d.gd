@@ -8,7 +8,8 @@ extends Node3D
 #  * Kalite: Düşük kapalı, Orta 24, Yüksek 40 kart; 0.15 sn'de bir tazelenir.
 #  * v234: trafik araçlarının farları da parıldar: kameraya bakan ön farlar sıcak beyaz (karşıdan gelen araç), uzaklaşan
 #    aracın stopları küçük kırmızı yıldız. Park etmiş araçlar sönük. Orta +8, Yüksek +14 kart.
-# KAPATMA: ENABLED = false (yalnız farlar: FAR_ON = false).
+#  * v268: cadde refüjündeki çift kollu direklerin iki lamba başı da (7,5 m) parıldar; kesinti alanında söner.
+# KAPATMA: ENABLED = false (yalnız farlar: FAR_ON = false; yalnız refüj direkleri: REFUJ = false).
 
 const ENABLED: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
@@ -23,6 +24,8 @@ const LAMBA_R: Color = Color(1.0, 0.8, 0.55)
 const ISIK_R: Array = [Color(0.3, 1.0, 0.5), Color(1.0, 0.72, 0.15), Color(1.0, 0.18, 0.1)]
 # v234: trafik araçlarının farları (kameraya bakan ön far: beyaz-sarı, arkası dönük: küçük kırmızı stop). KAPATMA: FAR_ON = false.
 const FAR_ON: bool = true
+const REFUJ: bool = true
+const MED = preload("res://world3d/medians3d.gd")
 const FAR_ADET: Array = [0, 8, 14]
 const FAR_UZAK: float = 55.0
 const FAR_TUR: Array = ["car", "classic", "taxi", "dolmus", "bus", "metrobus", "kurye", "kamyonet", "servis", "cop", "ambulans", "itfaiye"]
@@ -254,11 +257,20 @@ func _lambalar(cp: Vector3, lim: int) -> void:
 						p.z = float(ty) * 6.0 + 4.1
 				var d2: float = cp.distance_squared_to(Vector3(p.x, cp.y, p.z))
 				if d2 < UZAK * UZAK:
+					p.y = 4.95
 					bulunan.append([d2, p, tx * 31 + ty * 17 + s])
+	if REFUJ:
+		var i: int = 0
+		for h in MED.lamp_heads:
+			i += 1
+			var hp: Vector3 = h
+			var d3: float = cp.distance_squared_to(Vector3(hp.x, cp.y, hp.z))
+			if d3 < UZAK * UZAK and d3 > 9.0 and not EKES.karanlik(Vector2(hp.x, hp.z)):
+				bulunan.append([d3, Vector3(hp.x, hp.y - 0.1, hp.z), i * 13])
 	bulunan.sort_custom(func(a, b) -> bool: return float(a[0]) < float(b[0]))
 	for e in bulunan:
 		if _n >= lim:
 			return
 		var p2: Vector3 = e[1]
-		p2.y = TR.at(p2.x, p2.z) + 4.95
+		p2.y += TR.at(p2.x, p2.z)
 		_koy(p2, LAMBA_R, float(int(e[2]) % 97) * 0.01)

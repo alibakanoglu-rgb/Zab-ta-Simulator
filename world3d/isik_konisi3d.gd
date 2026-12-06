@@ -6,7 +6,10 @@ extends Node3D
 #  - Yağmurda/sisli havada koniler belirginleşir (havada su zerreciği); gün batımında yavaş yavaş belirir.
 #  - Oyuncu aracı: gece iki far hüzmesi (aracın önünde yola doğru uzanan ince koni); yağmurda daha belirgin.
 #  - Kalite: Düşük'te kapalı, Orta 20, Yüksek 36 koni. Yüksek'te hacimsel sis zaten ışığı biraz gösterdiği için koni %30 hafif.
+#  - v268: cadde refüjündeki çift kollu aydınlatma direklerinin iki başından da şeritlere inen uzun, geniş koni (7,5 m);
+#    kesinti alanında söner. Orta 8, Yüksek 14 baş.
 # KAPATMA: ENABLED = false → koni yok (lambalar eskisi gibi yalnız ışık havuzu verir). Yalnız farlar: FAR = false.
+#   Yalnız refüj direkleri: REFUJ = false.
 
 const ENABLED: bool = true
 const FAR: bool = true
@@ -19,6 +22,11 @@ const ADET: Array = [0, 20, 36]
 const BOY: float = 4.9                       # lamba başı (5.0 m) → kaldırım
 const FAR_BOY: float = 11.0
 const FAR_ACI: float = PI * 0.5 - 0.07       # x ekseni dönüşü: koni ileri ve hafif aşağı
+const REFUJ: bool = true
+const MED = preload("res://world3d/medians3d.gd")
+const R_ADET: Array = [0, 8, 14]
+const R_BOY: float = 7.4                     # refüj lamba başı (7,55 m) → asfalt
+const R_UZAK: float = 55.0
 
 var w = null
 var _mm: MultiMesh = null
@@ -26,6 +34,8 @@ var _mat: ShaderMaterial = null
 var _far_mat: ShaderMaterial = null
 var _far: Array = []
 var _tara: float = 0.0
+var _mm_r: MultiMesh = null
+var _r_mat: ShaderMaterial = null
 
 
 func setup(wd) -> void:
@@ -77,6 +87,31 @@ void fragment() {
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mmi.custom_aabb = AABB(Vector3(-100000.0, -1000.0, -100000.0), Vector3(200000.0, 2000.0, 200000.0))
 	add_child(mmi)
+	if REFUJ:
+		_r_mat = _mat.duplicate() as ShaderMaterial
+		_r_mat.set_shader_parameter("boy", R_BOY)
+		_r_mat.set_shader_parameter("uzak", 75.0)
+		_r_mat.set_shader_parameter("renk", Color(1.0, 0.86, 0.62))      # sodyum yerine biraz daha beyaz LED armatür
+		var rm: CylinderMesh = CylinderMesh.new()
+		rm.top_radius = 0.28
+		rm.bottom_radius = 3.1
+		rm.height = R_BOY
+		rm.radial_segments = 18
+		rm.rings = 1
+		rm.cap_top = false
+		rm.cap_bottom = false
+		_mm_r = MultiMesh.new()
+		_mm_r.transform_format = MultiMesh.TRANSFORM_3D
+		_mm_r.use_colors = true
+		_mm_r.mesh = rm
+		_mm_r.instance_count = R_ADET[2]
+		_mm_r.visible_instance_count = 0
+		var rmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
+		rmi.multimesh = _mm_r
+		rmi.material_override = _r_mat
+		rmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		rmi.custom_aabb = AABB(Vector3(-100000.0, -1000.0, -100000.0), Vector3(200000.0, 2000.0, 200000.0))
+		add_child(rmi)
 	if FAR and w.get("car_root") != null:
 		_far_mat = _mat.duplicate() as ShaderMaterial
 		_far_mat.set_shader_parameter("boy", FAR_BOY)
@@ -119,6 +154,8 @@ func _process(delta: float) -> void:
 	var hava: float = 1.7 if yagmur else 1.0
 	var hafif: float = 0.7 if q >= 2 else 1.0
 	_mat.set_shader_parameter("k", on * 0.16 * hava * hafif)
+	if _r_mat != null:
+		_r_mat.set_shader_parameter("k", on * 0.12 * hava * hafif)
 	# farlar: oyuncu araç kullanırken ve gece
 	var surus: bool = w.main != null and w.main.get("car") != null and bool(w.main.car.driving)
 	var far_on: bool = surus and on > 0.05 and q > 0
@@ -128,12 +165,41 @@ func _process(delta: float) -> void:
 		_far_mat.set_shader_parameter("k", on * 0.11 * hava * hafif)
 	if on <= 0.01 or q == 0:
 		_mm.visible_instance_count = 0
+		if _mm_r != null:
+			_mm_r.visible_instance_count = 0
 		return
 	_tara -= delta
 	if _tara > 0.0:
 		return
 	_tara = 0.45
 	_yerlestir(ADET[q])
+	if _mm_r != null:
+		_refuj(int(R_ADET[q]))
+
+
+# v268: kameraya en yakın refüj lamba başları (medians3d.lamp_heads), kesinti alanı hariç.
+func _refuj(n: int) -> void:
+	if w.cam == null:
+		_mm_r.visible_instance_count = 0
+		return
+	var cp: Vector3 = w.cam.global_position
+	var aday: Array = []
+	for h in MED.lamp_heads:
+		var hp: Vector3 = h
+		var d2: float = Vector2(hp.x - cp.x, hp.z - cp.z).length_squared()
+		if d2 > R_UZAK * R_UZAK:
+			continue
+		if EKES.karanlik(Vector2(hp.x, hp.z)):
+			continue
+		aday.append([d2, hp])
+	aday.sort_custom(func(a, b) -> bool: return float(a[0]) < float(b[0]))
+	var say: int = mini(n, aday.size())
+	for i in say:
+		var hp2: Vector3 = aday[i][1]
+		var y0: float = TR.at(hp2.x, hp2.z)
+		_mm_r.set_instance_transform(i, Transform3D(Basis(Vector3.UP, float(i) * 0.7), Vector3(hp2.x, y0 + hp2.y - R_BOY * 0.5, hp2.z)))
+		_mm_r.set_instance_color(i, Color(1, 1, 1, 0.8 + 0.2 * float((i * 37) % 10) / 10.0))
+	_mm_r.visible_instance_count = say
 
 
 # Kameraya en yakın sokak lambaları (atmosphere3d ile aynı kural: (tx*7 + ty*3) % 4 == 0, yanında bina olan kaldırım).
