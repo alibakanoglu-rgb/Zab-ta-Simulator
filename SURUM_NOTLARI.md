@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v329 — 06.12.2026 (test bekliyor)
+- **Kuyumcuda bozdurma ve tartı (D11+ kalan).** Cebinde kutulu çeyrek varsa ustaya "Cebindeki çeyreği bozdur" diyebiliyorsun: panodaki alış fiyatından nakit ("kutusu bizden olsun").
+- **Teyzenin bilezik bozdurmasına şahit ol** (dükkân başına günde bir): çoğu zaman tartı dürüst; bazen terazinin darası kaymış → sıfırlatırsın, teyze tam parasını alır (Vicdan +1, Esnaf −1); bazen usta "eskime payı" diye fazla kesinti düşer → panodaki fiyatı gösterip uyarırsın (Amir +1).
+- **Düğün sezonu kuyruğu:** takvimde Mayıs-Eylül, Cuma-Cumartesi-Pazar günleri kapıdan tezgâha 3-5 kişilik kuyruk; çeyrek deste sayan damat babası, "daha ağır görünsün" diyen kayınvalide. Sezonda çeyrekte %2 "sezon farkı".
+- **Test:** herhangi bir kuyumcuya gir, tezgâhta E. Bozdurma için önce çeyrek al. Kuyruk için oyunda Mayıs'tan sonraki bir hafta sonu (oyun Aralık'ta başlar).
+- **Riskler:** düşük. **Kapatma:** `world3d/ic_sablon/kuyumcu_ici3d.gd` → `BOZDUR_ON = false` / `SEZON_ON = false`.
+
 ## v328 — 06.12.2026 (test bekliyor)
 - **Postacı kutuya yürüyerek geliyor, yürüyerek gidiyor (v325 devamı).** 16.30'da postacı artık kutunun önünde birden belirmiyor: kaldırım boyunca ~9 m öteden yürüyüp geliyor, sonra kapağı açıp çuvalı yere koyuyor ve boşaltıyor.
 - 17.00'de kapağı kapatıp çuvalı alıyor, öbür yöne yürüyerek uzaklaşıyor.

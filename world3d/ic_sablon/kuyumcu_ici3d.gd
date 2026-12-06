@@ -7,9 +7,28 @@ extends RefCounted
 #  * E: çeyrek altın al (cebe girer; düğün salonunda "cebindeki çeyreği tak" seçeneği çıkar), gümüş yüzük, bileziklere bak,
 #    ayar damgası + fiyat etiketi denetimi (zabıta, günde bir), sohbet. Panoda E: fiyatlara bak.
 #  * Sokakta kapının yanında siyah zemin altın harfli ışıklı dikey "KUYUMCU" levhası.
-# KAPATMA: ENABLED = false (ya da ic_temel3d.gd TURLER'den "kuyumcu" satırını sil).
+#  * v329 (BOZDUR_ON): cebindeki kutulu çeyreği bozdurabilirsin (alış fiyatından, "kutusu bizden" pazarlığıyla); teyzenin
+#    bileziğini tarttırmasına zabıta gözüyle şahit olursun (günde bir, dükkân başına): çoğunlukla dürüst tartı, bazen
+#    terazinin darası kaymış → sıfırlatırsın (Vicdan +1, Esnaf −1) ya da usta işçilik kesintisini abartır → uyarı (Amir +1).
+#  * v329 (SEZON_ON): düğün sezonu (takvimde Mayıs-Eylül) Cuma-Cumartesi-Pazar: kapıdan tezgâha 3-5 kişilik kuyruk
+#    (çeyrek desteleyen damat babası, kayınvalide), sezon lafları, çeyrekte %2 "sezon farkı".
+# KAPATMA: ENABLED = false (ya da ic_temel3d.gd TURLER'den "kuyumcu" satırını sil). Yalnız v329: BOZDUR_ON / SEZON_ON = false.
 
 const PS = preload("res://world3d/ic_sablon/personel3d.gd")
+const AR = preload("res://world3d/agac_ruzgar3d.gd")
+const BOZDUR_ON: bool = true
+const SEZON_ON: bool = true
+const SEZON_LAF: Array = ["Kuyruktaki damat babası çeyrekleri deste deste sayıyor: \"Yirmi, yirmi bir... dur, baştan.\"",
+	"Kayınvalide camekâna eğildi: \"Bize takılan setin aynısı olsun, ama daha ağır görünsün.\"",
+	"Usta kuyruğa seslendi: \"Çeyrek isteyen sağa, bilezik isteyen sola, fikrini değiştiren dışarı!\"",
+	"Kapıdan biri: \"Kırk çeyrek var mı?\" Usta: \"Var. Kasada sabır da var, onu da alın.\"",
+	"Genç çift alyans deniyor; kızın annesi kuyruktan yorum yapıyor: \"Çok ince, kaybolur o.\""]
+const BOZ_LAF: Array = ["Kutulu çeyreği tezgâha koydun. Usta kutuyu açmadan teraziye koydu, sonra kutudan çıkardı, tekrar tarttı: \"Kutusu bizden olsun.\" Alış fiyatından saydı. (+%s ₺)",
+	"Usta çeyreği ışığa tuttu, ayar damgasına baktı: \"Düğüne gitmedin demek. Olsun, altın küsmez.\" Alış fiyatından nakit verdi. (+%s ₺)"]
+const TARTI_DURUST: Array = ["Teyzenin bileziği teraziye kondu: ekranda 22,40 gr. Usta hesap makinesini teyzeye çevirdi: \"Gram şu, ayar bu, işçilik düşülmez, bozdurma.\" Teyze sana döndü: \"Zabıta da gördü, değil mi?\" Gördün. Her şey dürüst.",
+	"Terazi sıfırda, damga yerinde, hesap açık. Teyze parayı iki kez saydı, bir kez de sana saydırdı. \"Rahmetli bunu nişanda takmıştı\" dedi, sesi titredi; usta çay söyledi."]
+const TARTI_DARA: String = "Bilezik teraziye konmadan ekranda 0,30 gr yazıyordu: dara kaymış. Ustaya gösterdin; kızardı, \"Sabah sildim, toz olmuş\" deyip sıfırladı. Bilezik 0,30 gr \"hafifledi\", teyze o kadar az para alacaktı; şimdi tam aldı. Teyze sana bir naneli şeker verdi. (Vicdan +1, Esnaf −1)"
+const TARTI_KESINTI: String = "Tartı doğru ama usta hesapta \"eskime payı\" diye gramın %8'ini düşüyor. 22 ayar bilezikte bozdurma kesintisi bu kadar olmaz, panoda yazan alış fiyatını gösterdin. Usta: \"Peki, %3 diyelim.\" Fiyat panoya uygun hesaplandı; sözlü uyarı. (Amir +1)"
 const ENABLED: bool = true
 const EN_COK: int = 10
 const TEZ_P: Vector2 = Vector2(0.0, 2.75)
@@ -157,9 +176,23 @@ func _satis(i: int) -> int:
 	return int(round(float((_fiyat[i] as Array)[2]) * 1.012 / 10.0)) * 10
 
 
+# v329: düğün sezonu (takvim Mayıs-Eylül, Cuma-Pazar).
+static func sezon() -> bool:
+	if not SEZON_ON:
+		return false
+	var ay: int = AR.takvim_ayi()
+	return ay >= 5 and ay <= 9 and Game.weekday() >= 4
+
+
 func insanlar(t) -> void:
 	var rng: RandomNumberGenerator = t._rng
 	var h: float = Game.hour()
+	if sezon():
+		var kuyruk: Array = [Vector2(-1.3, 2.0), Vector2(-1.85, 1.55), Vector2(-2.4, 1.1), Vector2(-1.2, 1.1), Vector2(-1.8, 0.6)]
+		var mod: Array = ["yaya_amca_2", "yaya_teyze_1", "yaya_genc_3", "yaya_teyze_3", "yaya_amca_1"]
+		for i in range(3 + rng.randi() % 3):
+			var kp: Vector2 = kuyruk[i]
+			t._isci(String(mod[i]), kp.x, kp.y, PI + 0.35, "tel" if i == 2 else ("konus" if i == 1 else "dur"))
 	t._isci(PS.ad("kuyumcu", "yaya_esnaf_2"), 0.0, 4.4, 0.0, "kasa")                     # usta
 	t._isci("yaya_genc_2", 1.9, 5.3, PI * 0.5, "dur")                                    # çırak (parlatma)
 	if h >= 13.0 and rng.randf() < 0.6:
@@ -199,10 +232,19 @@ func key_e(t, lp: Vector2) -> bool:
 		return true
 	if lp.distance_to(TEZ_P) < 1.3:
 		var ceyrek: int = _satis(1)
+		if sezon():
+			ceyrek = int(round(float(ceyrek) * 1.02 / 10.0)) * 10
 		var ops: Array = [
 			{"t": "Çeyrek altın al (kutulu, düğün için) — %s ₺" % Game.fmt(ceyrek), "cb": _ceyrek.bind(ceyrek)},
 			{"t": "Gümüş yüzük — 450 ₺", "cb": _al.bind(450, String(GUMUS[t._rng.randi() % GUMUS.size()]))},
 			{"t": "Bileziklere bak (sadece bakmak)", "cb": _bak.bind(t)}]
+		if BOZDUR_ON:
+			if int(Game.flags.get("cep_ceyrek", 0)) > 0:
+				var alis: int = int(round(float((_fiyat[1] as Array)[2]) / 10.0)) * 10 if _fiyat.size() > 1 else 6000
+				ops.append({"t": "Cebindeki çeyreği bozdur — %s ₺" % Game.fmt(alis), "cb": _bozdur.bind(t, alis)})
+			var tk: String = "kuyumcu_tarti_%d_%d" % [int(t._v.get("id", 0)), Game.day]
+			if not Game.flags.has(tk):
+				ops.append({"t": "Teyzenin bilezik bozdurmasına şahit ol (terazi)", "cb": _tarti.bind(t, tk)})
 		var dk: String = "kuyumcu_den_%d_%d" % [int(t._v.get("id", 0)), Game.day]
 		if not Game.flags.has(dk):
 			ops.append({"t": "Denetim: ayar damgası + fiyat etiketi (zabıta)", "cb": _denetim.bind(t, dk)})
@@ -210,6 +252,37 @@ func key_e(t, lp: Vector2) -> bool:
 		t._wd.main.menu.open("%s — Cüzdan: %s ₺" % [String(t._v.get("n", "Kuyumcu")), Game.fmt(Game.money)], ops)
 		return true
 	return false
+
+
+func _bozdur(t, alis: int) -> void:
+	var cep: int = int(Game.flags.get("cep_ceyrek", 0))
+	if cep <= 0:
+		return
+	Game.flags["cep_ceyrek"] = cep - 1
+	Game.money += alis
+	Game.advance_minutes(4)
+	Game.stats_changed.emit()
+	Game.toast.emit(String(BOZ_LAF[t._rng.randi() % BOZ_LAF.size()]) % Game.fmt(alis))
+
+
+func _tarti(t, tk: String) -> void:
+	Game.flags[tk] = true
+	Game.advance_minutes(8)
+	var z: float = t._rng.randf()
+	if z < 0.6:
+		Game.toast.emit(String(TARTI_DURUST[t._rng.randi() % TARTI_DURUST.size()]))
+		return
+	Game.stat("denetim")
+	if z < 0.8:
+		Game.vicdan += 1
+		Game.esnaf -= 1
+		Game.stats_changed.emit()
+		Game.toast.emit(TARTI_DARA)
+		return
+	Game.stat("uyari")
+	Game.amir += 1
+	Game.stats_changed.emit()
+	Game.toast.emit(TARTI_KESINTI)
 
 
 func _ceyrek(fiyat: int) -> void:
@@ -259,6 +332,8 @@ func _denetim(t, dk: String) -> void:
 
 
 func laf() -> Array:
+	if sezon():
+		return LAF + SEZON_LAF
 	return LAF
 
 
