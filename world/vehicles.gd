@@ -30,6 +30,7 @@ const ARABA_VAPUR_SRC := Rect2(124, 48, 57, 150)   # v68: araba vapuru (2D'de va
 const METROBUS_SRC := Rect2(28, 48, 29, 98)         # v80 U4b: körüklü metrobüs (2D'de otobüs gibi, 3D'de VM.metrobus)
 const KERB_PULL: float = 1.7                       # v82: kaldırıma yanaşma (PULL_PX katı, ≈2.5 m)
 const MB_CAR_LANES: Array = [75.0, 103.0]           # v80: D-100 koridorunda bariyer dışındaki iki araç şeridi (px, eksenden)
+const SK = preload("res://world/sonuk_kavsak.gd")      # v259 sönük kavşakta bekleme (ENABLED)
 const AA = preload("res://world/acil_arac.gd")      # v85 U6b ambulans/itfaiyeye yol verme (ENABLED)
 var kilit = preload("res://world/kavsak_kilit.gd").new()   # v115 Ö4d kavşak kilidi (kavsak_kilit.gd ENABLED)
 const KORNA := ["DIIIT!", "Çeksene abi!", "Yol ver kardeşim!", "Zabıta bile olsan çekil!", "BİİİP!"]
@@ -187,6 +188,8 @@ func _process(delta: float) -> void:
 		v["pull"] = move_toward(float(v.get("pull", 0.0)), pull_to, delta * 1.2)
 		if not blocked and lights != null and String(p["kind"]) != "vapur" and not mbk and not is_acil and lights.must_stop(pos, dir):
 			blocked = true                     # kırmızı/sarı ışık
+		if not blocked and SK.ENABLED and not is_acil and (String(p["kind"]) == "yol" or String(p["kind"]) == "kopru") and SK.bekle(self, v, pos, dir, delta):
+			blocked = true                     # v259: ışığı sönük kavşakta bakınıp bekler (world/sonuk_kavsak.gd)
 		if not blocked and crossings != null and String(p["kind"]) != "vapur" and not mbk and crossings.must_yield(pos, dir):
 			blocked = true                     # geçitte yaya var
 		if not mbk and not parked and (String(p["kind"]) == "yol" or String(p["kind"]) == "kopru"):

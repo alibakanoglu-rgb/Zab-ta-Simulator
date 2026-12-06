@@ -269,6 +269,10 @@ func setup(m) -> void:
 	add_child(apt_kapi)
 	apt_kapi.setup(self)
 	ek_etkilesim.append(apt_kapi)
+	var asansor_mahsur = preload("res://world3d/asansor_mahsur3d.gd").new()   # v259 kesintide asansörde mahsur kalanlar (asansor_mahsur3d.gd ENABLED)
+	add_child(asansor_mahsur)
+	asansor_mahsur.setup(self)
+	ek_etkilesim.insert(ek_etkilesim.find(apt_kapi), asansor_mahsur)   # apartman kapısının E'sinden önce sorulur
 	sokak_tipleri = preload("res://world3d/sokak_tipleri3d.gd").new()
 	add_child(sokak_tipleri)
 	sokak_tipleri.setup(self)

@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v259 — 06.12.2026 (test bekliyor)
+- **Işığı sönük kavşakta trafik karmaşası (D-OLAY2, elektrik kesintisi devamı).** Kesinti alanındaki kavşaklarda araçlar artık durmadan geçmiyor: her sürücü durma çizgisinde 1-3 saniye durup bakınıyor, sonra geçiyor. Arkada kuyruk birikiyor, kimin önce geçeceği belli değil; yakındaysan kornalar ve balonlar: "Işık yok diye yol senin mi oldu!", "Sağdan gelen önce! Hangi sağ?", "Bir zabıta yok mu şurada!"
+- **El işaretiyle yönetmenin farkı:** oyuncu kavşağı düdükle yönetirken (v249) o kavşakta bakınma ve korna biter, araçlar senin döngüne uyar.
+- **Asansörde mahsur kalanlar:** kesinti alanında 4+ katlı bir apartmanda asansör katlar arasında kalıyor: kapının üstünde titreyen "İMDAAAT! ASANSÖRDE KALDIK!" bağırışı, kapının önünde telaşlı kapıcı Remzi Efendi.
+- **E (o apartmanın kapısında):** acil anahtarıyla asansörü aç (8 dk, Vicdan +2, Amir +1 — içeriden önce bir file portakal, sonra teyze, sonra yönetici çıkıyor), içeridekilere moral ver (yedi yıllık komşular asansörde tanışıyor), Remzi Efendi'ye sor. Kurtarmazsan elektrik gelince asansör kendiliğinden iner.
+- **Test:** akşam elektrik kesintisi başlayınca (v245; kesinti alanı haritada/HUD'da duyurulur) bir kavşağa git, araçların durup kalkmasına bak; sonra çevredeki apartman girişlerinde bağırışı ara.
+- **Riskler:** düşük-orta. Sönük kavşakta kuyruk uzarsa (çok araçlı caddede) trafik kesinti boyunca yavaş akar — bilerek. Kapıcı kapı önündeki başka eşyayla (kargo kutusu) iç içe görünebilir.
+- **Kapatma:** kavşak: `world/sonuk_kavsak.gd` → `ENABLED = false`; asansör: `world3d/asansor_mahsur3d.gd` → `ENABLED = false`.
+
 ## v258 — 06.12.2026 (test bekliyor)
 - **Deniz baştan güzelleşti (G-GRAFİK g — grafik turu).** Boğaz ve Haliç artık gökyüzünü gerçekten yansıtıyor: öğlen mavi, altın saatte turuncu-pembe, yağmurda gri. Yansıma bakış açısına göre güçleniyor (alçaktan bakınca su ayna gibi, tepeden bakınca koyu ve derin).
 - **Güneş yolu:** güneşe doğru bakınca dalgaların üstünde pırıl pırıl kıvılcımlar ve parlak bir yol; gece ay doğunca suda **ayın gümüş yolu** (yağmurda kaybolur).
