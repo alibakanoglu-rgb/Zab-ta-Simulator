@@ -19,6 +19,7 @@ const KR = preload("res://world3d/karakter3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const PX: float = 8.0
 const R_KUR: float = 55.0
+const EKMEK_BAS: float = 7.0                  # v348: kapı kolundaki ekmek bu saatten itibaren; 06.00-07.00 arası kapici_tur3d asar (eskisi 6.5)
 const YENILE_M: float = 25.0
 const DIS: Array = [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1)]    # kenar s → dışa doğru (x, z)
 const BOY: Array = [Vector2(0, 1), Vector2(0, 1), Vector2(1, 0), Vector2(1, 0)]      # kenar s → cephe boyunca
@@ -185,7 +186,7 @@ func _process(delta: float) -> void:
 	var pm: Vector2 = w.main.player.position / PX
 	var h: float = Game.hour()
 	var dilim: int = 0
-	if h >= 6.5 and h < 10.0:
+	if h >= EKMEK_BAS and h < 10.0:
 		dilim = 1
 	elif h >= 10.0 and h < 19.0:
 		dilim = 2

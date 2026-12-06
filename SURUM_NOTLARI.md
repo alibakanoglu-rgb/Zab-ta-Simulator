@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v348 — 06.12.2026 (test bekliyor)
+- **Kapıcının sabah ekmek turu artık görünüyor (D6b kalan "kapıcının apartman kapısına ekmek bırakması").** Her sabah 06.00-07.00 arası dışarıdaysan yakındaki bir kaldırımda kapıcı Remzi Efendi elinde ekmek dolu fileyle kapı kapı dolaşıyor.
+- Yalnız o sabah ekmek isteyen apartmanlara sapıyor, kapı koluna 1-3 poşet asıyor; file asıldıkça hafifliyor. Astığı poşetler orada kalıyor; 07.00'den sonra gördüğün kapı kolundaki ekmekler tam o poşetler.
+- Arada balkondan komşu sesleniyor ("Remzi Efendiii! Bugün bir tane fazla, misafir var!"), Remzi Efendi dönüp cevap veriyor; yürürken de laf atıyor ("Altı numara yine unuttu.").
+- **Yanında E:** günaydın/sohbet, "Bu sıradakileri ben asayım" (günde bir; hattaki kalan kapılara poşetler hemen asılıyor, Vicdan +1), "Bana da bir ekmek kaldı mı?" (12 TL, Enerji +6; file boşsa yok).
+- Kapı kolundaki ekmek poşetleri artık 06.30 yerine 07.00'de beliriyor (tur bitmeden kapıda ekmek olmasın diye).
+- **Test:** Sabah 06.00-07.00 arası apartmanlı bir sokakta (Cihangir, Kurtuluş, Fatih ara sokakları) dışarıda bekle, 1 dakika içinde 15-40 m ötede kapıcı belirir.
+- **Riskler:** kapıcı kaldırımda kapı önüne dönerken araçların arasından geçebilir (çarpışma yok); kapı kayıtlı değilse (dükkân kapısı) sapmaz. **Kapatma:** `world3d/kapici_tur3d.gd` → `ENABLED = false` (istenirse `apartman_kapi3d.gd` `EKMEK_BAS` tekrar 6.5).
+
 ## v347 — 06.12.2026 (test bekliyor)
 - **Gece çöp kamyonu gerçekten geliyor (D10b kalan).** 01.30-03.30 arası bir çöp konteynerine 70 m yakınsan gecede bir kez: kamyon sokağın bir ucundan ağır ağır yanaşıyor, turuncu tepe lambası dönüp etrafı yalıyor, konteynerin yanında duruyor.
 - İki turuncu yelekli görevli arkadan inip konteynere yürüyor; biri konteyneri kamyona itiyor, öteki poşetleri taşıyor. Hidrolik ve konteyner tangırtısı kamyonun olduğu yerden geliyor. Sonra görevliler basamağa çıkıyor, kamyon öbür uçtan çıkıp gidiyor.
