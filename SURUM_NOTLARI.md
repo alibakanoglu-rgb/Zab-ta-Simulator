@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v285 — 06.12.2026 (test bekliyor)
+- **Kütüphanede Cumartesi masal saati (D11+ kütüphane devamı).** Cumartesi 10.30-12.00 kütüphanenin ön sol köşesindeki renkli minderlerde beş çocuk oturuyor, alçak sandalyede kitabıyla masalcı abla okuyor; kapıda telefonla konuşan bir anne bekliyor. Sol duvarda her gün "MASAL SAATİ · CUMARTESİ 11.00" yazısı.
+- **E (minderin önünde):** arkada dur, dinle (10 dk, günde bir Vicdan +1; Keloğlan'ın düğünü Gül Düğün Salonu'nda) · kurt sahnesinde sesi sen yap (Vicdan +1, okuma masalarından toplu "şşşt").
+- **Sınav haftası priz kavgası.** Takvimde Ocak ve Haziran'ın ilk 15 günü kütüphanenin bütün okuma masaları dolu; sağ duvardaki tek prizin önünde çoklu priz, masalara uzanan kablolar ve sırası için fısıltıyla tartışan iki öğrenci. E: sıraya koy (Vicdan +1) · kütüphaneciden 1998'den kalma çoklu priz iste (Amir +1) · sen de telefonunu tak. Sınav haftası lafları da ekli.
+- **Test:** Cumartesi 11.00'de bir kütüphaneye gir (ör. adında "Kütüphane" geçen kamu mekânı). Sınav haftası için oyun takviminde Ocak ya da Haziran başına gelmek gerekir (HUD'daki ay).
+- **Riskler:** düşük. Yerde oturan çocukların kolu öne uzanık (dilenci "otur" pozu; burada el kaldırma gibi duruyor).
+- **Kapatma:** `world3d/ic_sablon/netkafe_ici3d.gd` → `MASAL_ON = false` / `SINAV_ON = false` (hepsi: `ENABLED = false`).
+
 ## v284 — 06.12.2026 (test bekliyor)
 - **Balkonların altında yumuşak temas gölgesi (D-GRAFİK (c) — grafik turu).** Açık balkon döşemelerinin hemen altındaki cephe duvarı artık hafifçe kararıyor ve bu karanlık aşağı doğru yaklaşık bir metrede duvar rengine eriyor; iki yanda da yumuşak sönüyor. Balkonlar duvara "yapıştırılmış" gibi değil, gerçekten çıkma gibi görünüyor.
 - Balkon döşemesinin üstünde, duvarla birleştiği yerde de ince bir köşe gölgesi var.

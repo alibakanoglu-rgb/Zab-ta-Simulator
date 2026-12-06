@@ -9,10 +9,34 @@ extends RefCounted
 #    masaları (ders çalışan öğrenciler, gazete okuyan amca, uyuklayan biri), gazete standı, ödünç masası, "SESSİZ" levhası.
 #    E: kütüphaneciyle kitap ödünç al / üye ol, masada otur oku (dinlenme), yüksek sesle sohbet = "şşşt".
 #  * Sokakta: internet kafede kapı üstünde mor neon "NET · PS", kütüphanede taş renkli levha.
-# KAPATMA: ENABLED = false (ya da ic_temel3d.gd TURLER'den "netkafe" / "kutuphane" satırlarını sil).
+# v285 D11+ kütüphane devamı: (MASAL_ON) Cumartesi 10.30-12.00 masal saati — ön sol köşede renkli minder, alçak
+#  sandalyede kitap okuyan masalcı, yerde oturup el kaldıran çocuklar, kapıda bekleyen veli; E: dinle (Vicdan +1, günde
+#  bir) / kurdun sesini sen yap. Sol duvarda her zaman "MASAL SAATİ · CUMARTESİ 11.00" yazısı. (SINAV_ON) Sınav
+#  haftaları (takvim Ocak ve Haziran'ın ilk 15 günü): masalar tamamen dolu, sağ duvardaki tek prizin önünde çoklu
+#  priz + kablo yumağı ve sırası için tartışan iki öğrenci; E: sıraya koy (Vicdan +1) / kütüphaneciden uzatma iste
+#  (Amir +1) / sen de telefonunu tak. Günde bir.
+# KAPATMA: ENABLED = false (ya da ic_temel3d.gd TURLER'den "netkafe" / "kutuphane" satırlarını sil). Yalnız ekler:
+#  MASAL_ON = false, SINAV_ON = false.
 
 const ENABLED: bool = true
 const EN_COK: int = 11
+const MASAL_ON: bool = true                 # v285
+const SINAV_ON: bool = true                 # v285
+const AR = preload("res://world3d/agac_ruzgar3d.gd")   # v285 takvim ayı
+const MASAL_C: Vector2 = Vector2(-3.3, 2.2)   # masalcının sandalyesi
+const MASAL_P: Vector2 = Vector2(-3.0, 0.9)   # E noktası (çocukların önü, kapı tarafı)
+const PRIZ_P: Vector2 = Vector2(4.6, 6.8)
+const MASAL: Array = [
+	"Masalcı abla sesini kalınlaştırdı: "Kim yedi benim yulaf lapamı?" Ön sıradaki çocuk: "Ben yemedim!" Kimse sormamıştı.",
+	""...ve tilki kargaya dedi ki, ne güzel sesin var!" Arkadan bir çocuk: "Karganın sesi güzel değil ki!" Masal beş dakika bu konuda tartışıldı.",
+	"Masalın ortasında bir çocuk elini kaldırdı: "Kurt neden konuşabiliyor?" Masalcı: "Çünkü masal." Çocuk tatmin olmadı ama el indi.",
+	"Keloğlan padişahın kızıyla evlenirken bir çocuk sordu: "Düğün salonu neresi?" Masalcı: "Gül Düğün Salonu." Herkes tanıdı."]
+const KURT: String = ""Kurt nasıl uluyor, bilen var mı?" dendi; elini kaldırmadan sen uludun. Kütüphanede bir saniye sessizlik oldu, sonra çocuklar kahkahayla yerlerinden fırladı. Okuma masalarından on kişi aynı anda "şşşt!" dedi; masalcı abla gözünü kırptı. (Vicdan +1)"
+const PRIZ_SIRA: String = ""Arkadaşlar, yarımşar saat, sırayla." İkisi de saatine baktı; biri "benim yüzde iki", öteki "benim yüzde üç" dedi. Yüzde ikiye öncelik verildi. Yüzde üç kitabına döndü, şarjını değil sınavını düşünerek. (Vicdan +1)"
+const PRIZ_UZATMA: String = "Kütüphaneciye fısıldadın; çekmeceden tozlu bir çoklu priz çıktı: "1998'den beri burada, kimse sormadı." Altı prizlik uzatma takıldı; salonda sessiz bir bayram havası. (Amir +1)"
+const PRIZ_SEN: String = "Telefonunu da prize takmak istedin; on bir kablonun arasında boş yer yoktu. Biri kendi kablosunu çekip sana yer açtı: "Abi zabıtaya yer var." Telefon yüzde dört şarj oldu, sen beş dakika mahcup oldun."
+const LAF_SINAV: Array = ["Sınav haftası: masalarda boş sandalye yok, boş priz hiç yok. Bir öğrenci elinde powerbank'le bekliyor; powerbank de şarjda.",
+	"Arka masada biri fısıltıyla formül ezberliyor: "Sinüs kare artı kosinüs kare..." Yanındaki uykusunda tamamlıyor: "...bir.""]
 const KASA_P: Vector2 = Vector2(3.0, 1.2)
 const PS_P: Vector2 = Vector2(2.6, 5.2)
 const ODUNC_P: Vector2 = Vector2(3.4, 1.4)
@@ -155,6 +179,46 @@ func _kur_kutup(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 	t._lamba(st, gl, -1.0, 3.6, true, Color(1.0, 0.95, 0.85))
 	t._lamba(st, gl, -1.0, 6.0, true, Color(1.0, 0.95, 0.85))
 	t._lamba(st, gl, 3.5, 2.0, false, Color(1.0, 0.92, 0.8))
+	if MASAL_ON:
+		_masal_kose(t, st)
+	if SINAV_ON and sinav_haftasi():
+		_priz_kose(t, st)
+
+
+# ---------- v285 masal saati + sınav haftası ----------
+static func masal_vakti() -> bool:
+	var h: float = Game.hour()
+	return MASAL_ON and Game.weekday() == 5 and h >= 10.5 and h < 12.0
+
+
+static func sinav_haftasi() -> bool:
+	var ay: int = AR.takvim_ayi()
+	return SINAV_ON and (ay == 1 or ay == 6) and Game.day_of_month() <= 15
+
+
+func _masal_kose(t, st: SurfaceTool) -> void:
+	# renkli minder (her zaman), masal saatinde masalcının alçak sandalyesi
+	var renk: Array = [Color(0.85, 0.3, 0.25), Color(0.95, 0.75, 0.2), Color(0.3, 0.6, 0.85), Color(0.4, 0.7, 0.35)]
+	for i in range(4):
+		var x0: float = -4.8 + float(i) * 0.75
+		t._b(st, x0, 0.0, 0.7, x0 + 0.75, 0.03, 1.9, renk[i])
+	t._yazi("MASAL SAATİ\nCUMARTESİ 11.00", Vector3(-5.5, 2.95, 1.8), PI * 0.5, 22, Color(0.85, 0.3, 0.25))
+	if masal_vakti():
+		t._sandalye(st, MASAL_C.x, MASAL_C.y, PI, false, Color(0.85, 0.3, 0.25))
+
+
+func _priz_kose(t, st: SurfaceTool) -> void:
+	t._b(st, 5.96, 0.32, 6.7, 6.0, 0.46, 6.9, Color(0.92, 0.92, 0.9))              # duvar prizi
+	t._b(st, 5.3, 0.0, 6.5, 5.9, 0.06, 6.62, Color(0.95, 0.95, 0.93))             # yerde çoklu priz
+	var kablo: Color = Color(0.1, 0.1, 0.11)
+	t._b(st, 5.88, 0.02, 6.55, 5.98, 0.36, 6.58, kablo)                          # duvara çıkan kablo
+	for i in range(6):
+		var x1: float = 2.4 - float(i) * 0.9                                     # masalara uzanan kablolar
+		var z1: float = 3.6 if i % 2 == 0 else 6.0
+		var zk: float = lerpf(6.55, z1 + 0.5, 0.5)
+		t._b(st, x1, 0.0, zk - 0.01, 5.3, 0.012, zk + 0.01, kablo if i % 3 != 1 else Color(0.92, 0.92, 0.9))
+		t._b(st, x1 - 0.01, 0.0, minf(zk, z1 + 0.45), x1 + 0.01, 0.012, maxf(zk, z1 + 0.45), kablo if i % 3 != 1 else Color(0.92, 0.92, 0.9))
+		t._b(st, 5.29, 0.0, minf(zk, 6.5), 5.31, 0.012, maxf(zk, 6.5), kablo)      # çoklu prizden yana
 
 
 func _oturt(t, ad: String, x: float, z: float, yaw: float, el: String) -> void:
@@ -179,6 +243,22 @@ func insanlar(t) -> void:
 		var adlar: Array = ["yaya_genc_1", "yaya_genc_3", "yaya_asosyal_1", "yaya_amca_2", "yaya_genc_2", "yaya_asosyal_2", "yaya_amca_1"]
 		var eller: Array = ["gazete", "telefon", "gazete", "gazete", "uyu", "gazete", "uyu"]
 		var oran: float = 0.75 if (h >= 13.0 and h < 20.0) else 0.45
+		var sinav: bool = sinav_haftasi()
+		if sinav:
+			oran = 1.0
+			eller = ["telefon", "gazete", "telefon", "gazete", "uyu", "telefon", "gazete"]
+			adlar = ["yaya_genc_1", "yaya_genc_3", "ogrenci", "yaya_genc_2", "yaya_asosyal_1", "yaya_asosyal_2", "ogrenci"]
+			t._isci("yaya_genc_2", 5.25, 6.35, -PI * 0.5 - 0.5, "konus")             # priz kavgası (birbirine dönük)
+			t._isci("yaya_asosyal_3", 5.25, 7.25, -PI * 0.5 + 0.5, "konus")
+		if masal_vakti():
+			_oturt(t, "ogretmen_kadin", MASAL_C.x, MASAL_C.y, 0.0, "gazete")         # masalcı, kitapla
+			var cocuk: Array = ["yaya_afacan_1", "yaya_afacan_2", "yaya_afacan_3", "ogrenci", "yaya_afacan_2"]
+			for i in range(5):
+				var a: float = -0.9 + float(i) * 0.45
+				var cp: Vector2 = MASAL_C + Vector2(sin(a), -cos(a)) * 1.15
+				var yon: Vector2 = MASAL_C - cp
+				t._isci(String(cocuk[i]), cp.x, cp.y, atan2(-yon.x, -yon.y), "otur")
+			t._isci("bebek_anne", -1.4, 0.8, PI + 0.6, "tel")                      # kapıda bekleyen veli
 		for i in range(yerler.size()):
 			if rng.randf() < oran:
 				var y: Array = yerler[i]
@@ -206,6 +286,10 @@ func adim(_t, _delta: float, _lp: Vector2) -> void:
 # ---------- etkileşim ----------
 func hud(_t, lp: Vector2) -> Dictionary:
 	if _k:
+		if masal_vakti() and lp.distance_to(MASAL_P) < 1.4:
+			return {"prompt": "Masal saati", "prompt_sub": "E: dinle · kurdun sesini sen yap", "prompt_key": "E"}
+		if sinav_haftasi() and lp.distance_to(PRIZ_P) < 1.4:
+			return {"prompt": "Sınav haftası: tek priz, on bir şarj kablosu", "prompt_sub": "E: sıraya koy · uzatma iste · telefonunu tak", "prompt_key": "E"}
 		if lp.distance_to(ODUNC_P) < 1.2:
 			return {"prompt": "Ödünç masası", "prompt_sub": "E: kitap ödünç al · üye ol · sohbet", "prompt_key": "E"}
 		if lp.distance_to(MASA_P) < 1.6:
@@ -220,6 +304,20 @@ func hud(_t, lp: Vector2) -> Dictionary:
 
 func key_e(t, lp: Vector2) -> bool:
 	if _k:
+		if masal_vakti() and lp.distance_to(MASAL_P) < 1.4:
+			var mo: Array = [{"t": "Arkada dur, dinle (10 dk)", "cb": _masal_dinle.bind(t)}]
+			if not Game.flags.has("masal_kurt_%d" % Game.day):
+				mo.append({"t": "Kurt sahnesinde sesi sen yap", "cb": _masal_kurt})
+			t._wd.main.menu.open("Masal saati: minderde beş çocuk, alçak sandalyede kitabı açık bir masalcı. Kapıda bir anne telefonla \"geliyorum\" diyor.", mo)
+			return true
+		if sinav_haftasi() and lp.distance_to(PRIZ_P) < 1.4:
+			var po: Array = []
+			if not Game.flags.has("kutup_priz_%d" % Game.day):
+				po.append({"t": "Araya gir: yarımşar saat, sırayla", "cb": _priz.bind("sira")})
+				po.append({"t": "Kütüphaneciden çoklu priz iste", "cb": _priz.bind("uzatma")})
+			po.append({"t": "Sen de telefonunu tak", "cb": _priz.bind("sen")})
+			t._wd.main.menu.open("Sağ duvarda tek priz; önünde çoklu priz, çoklu prizde on bir kablo. İki öğrenci fısıltıyla kavga ediyor: \"Ben önce geldim!\" — \"Sen dün de önce geldin!\"", po)
+			return true
 		if lp.distance_to(ODUNC_P) < 1.2:
 			var ops: Array = []
 			if Game.flags.has("kutuphane_uye"):
@@ -350,7 +448,44 @@ func _oku(t) -> void:
 
 
 func laf() -> Array:
+	if _k and sinav_haftasi():
+		return LAF_K + LAF_SINAV
 	return LAF_K if _k else LAF_N
+
+
+func _masal_dinle(t) -> void:
+	Game.advance_minutes(10)
+	var mk: String = "masal_dinle_%d" % Game.day
+	var ek: String = ""
+	if not Game.flags.has(mk):
+		Game.flags[mk] = true
+		Game.vicdan += 1
+		Game.stats_changed.emit()
+		ek = " (Vicdan +1)"
+	Game.toast.emit(String(MASAL[t._rng.randi() % MASAL.size()]) + ek)
+
+
+func _masal_kurt() -> void:
+	Game.flags["masal_kurt_%d" % Game.day] = true
+	Game.advance_minutes(5)
+	Game.vicdan += 1
+	Game.stats_changed.emit()
+	Game.toast.emit(KURT)
+
+
+func _priz(k: String) -> void:
+	Game.advance_minutes(3)
+	if k == "sen":
+		Game.toast.emit(PRIZ_SEN)
+		return
+	Game.flags["kutup_priz_%d" % Game.day] = true
+	if k == "sira":
+		Game.vicdan += 1
+		Game.toast.emit(PRIZ_SIRA)
+	else:
+		Game.amir += 1
+		Game.toast.emit(PRIZ_UZATMA)
+	Game.stats_changed.emit()
 
 
 func sohbet() -> Array:
