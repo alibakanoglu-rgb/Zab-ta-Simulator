@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v303 — 06.12.2026 (test bekliyor)
+- **Dükkân tentelerinin altına duvar gölgesi (D-GRAFİK c).** Apartman ve taş binaların zemin kat tentelerinin duvara bağlandığı çizginin altında artık yumuşak bir karartma var; tente duvardan "kopuk" durmuyor, vitrinin üst bandı hafif gölgede kalıyor.
+- **Apartman cumbasının altı da gölgeli:** iki pencereli apartman cumbalarının (birinci kattan yukarı çıkma) altında, dükkân bandının üstünde temas gölgesi (taş apartman cumbasında v289'dan beri vardı).
+- İkisi aynı yerde çakışırsa tente gölgesi önde çizilir, titreme olmaz.
+- **Test:** gündüz bir ana caddede (Beyoğlu, Şişli, Kadıköy) tenteli dükkân sırasına ve cumbalı apartmanlara yakından bak.
+- **Riskler:** düşük; yalnız duvarın 1-2 cm önüne ince şerit ekleniyor. Bazı tentelerde tabela ile tente arasındaki duvar biraz daha koyu görünebilir.
+- **Kapatma:** `world3d/balkon_golge3d.gd` → `TENTE_ON = false` / `APT_CUMBA_ON = false`.
+
 ## v302 — 06.12.2026 (test bekliyor)
 - **Boş mama kabını doldur (D7c kediler).** Sokak kedisi köşelerindeki mavi mama kaplarının bir kısmı artık boş: kabın dibi görünüyor, yanında bir kedi oturmuş kaba bakıyor, yaklaşınca "Miyav?" diyor.
 - Boş kabın yanında **E**: çantanda mama varsa doldur; yoksa 150 m içinde market/bakkal varsa "koşup bir paket al" (60 ₺, 6 dakika; paket 5 porsiyon, 4'ü çantada kalır, sonraki kaplara yeter).

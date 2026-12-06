@@ -549,6 +549,7 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			if FL.ENABLED:
 				var nz0: Vector2 = _pc.no_zone(s, cu0, cu1)
 				_fl.side(sd, s, APT, gh, fh, n, wt, sty, nz0.x, nz0.y, entrance, 0.0)
+				BG.tente(self, st, s, _fl.tente, wall)   # v303 tente altı duvar gölgesi
 				entrance = false
 			continue
 		var r: float = rng.randf()
@@ -562,6 +563,8 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			_fb(st, s, cu0, cu1, 0.0, 0.9, gh, ctop, _wa(roof, 1.0), wall, true)
 			_fb(sd, s, cu0 - 0.15, cu1 + 0.15, 0.0, 1.05, ctop, ctop + 0.12, trim, _dk(trim, 0.85), true)
 			CB.apt_brackets(self, sd, s, cu0, cu1, 0.9, gh)
+			if BG.APT_CUMBA_ON:
+				BG.alt(self, st, s, cu0, cu1, gh, wall, 0.9, BG.ALT_K)   # v303 apartman cumbası altı temas gölgesi
 		elif r < 0.88:
 			var full: bool = rng.randf() < (0.0 if _moda else 0.45)
 			var u0: float = _pc.ua(s, 0.3 if full else 1.5)
@@ -585,6 +588,7 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 		if FL.ENABLED:
 			var nz: Vector2 = _pc.no_zone(s, cu0, cu1)
 			_fl.side(sd, s, APT, gh, fh, n, wt, sty, nz.x, nz.y, entrance, 0.0)
+			BG.tente(self, st, s, _fl.tente, wall)   # v303
 			entrance = false
 	if _round and _pc.on:
 		KO.round_balconies(self, sd, gh, fh, n, slab, _moda)
@@ -728,6 +732,7 @@ func _stone(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 		if FL.ENABLED:
 			var nz: Vector2 = _pc.no_zone(s, sc0 if cumba else 9.0, sc1 if cumba else -9.0)
 			_fl.side(sd, s, STONE, gh, fh, n, h - 1.0, 1, nz.x, nz.y, s == _first(street) and not _part, 0.0)
+			BG.tente(self, st, s, _fl.tente, wall)   # v303
 		if TA.ENABLED:
 			TA.floors(self, sd, s, gh, fh, n, ul, uh, cumba, not _part, slab)
 			TA.lightwells(self, sd, s, ul, uh, s == _first(street) and not _part)

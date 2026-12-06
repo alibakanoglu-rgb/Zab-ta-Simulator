@@ -123,3 +123,24 @@ static func pah(b, st: SurfaceTool, gh: float, fh: float, n: int, wall: Color) -
 			st.set_color(e2[1])
 			st.set_normal(dn)
 			st.add_vertex(e2[0])
+
+
+const TENTE_ON: bool = true          # v303 dükkân tentesinin bağlandığı duvarda temas gölgesi
+const APT_CUMBA_ON: bool = true      # v303 apartman cumbasının altı (zemin kat dükkân bandının üstü)
+const TENTE_H: float = 0.6
+const TENTE_K: float = 0.6
+
+
+# v303 D-GRAFİK (c) kalan "dükkân tentesi altı": tentenin duvara bağlandığı çizginin altında, duvarda yumuşak karartma
+#  (üst kenar koyu, alt kenar duvar rengi). Kaldırıma gölge değil (yarı saydam malzeme gerekir); vitrin camı aynı yüzey
+#  türüyle çizildiği için örtülmez, yalnız üst bandı hafif kararır. liste: facade_life3d.tente ([u0, u1, üst y]).
+static func tente(b, st: SurfaceTool, s: int, liste: Array, wall: Color) -> void:
+	if not ENABLED or not TENTE_ON:
+		return
+	var dk: Color = _k(wall, TENTE_K)
+	for e in liste:
+		var ea: Array = e
+		var u0: float = float(ea[0])
+		var u1: float = float(ea[1])
+		var yt: float = float(ea[2])
+		_q4(b, st, s, u0 + 0.02, u1 - 0.02, yt - TENTE_H, yt, wall, wall, dk, dk, D * 1.8)   # cumba altı şeridiyle çakışmasın (önde)

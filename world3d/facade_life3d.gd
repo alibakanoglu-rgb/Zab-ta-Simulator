@@ -28,6 +28,7 @@ const AWNING: Array = [Color(0.75, 0.18, 0.15), Color(0.15, 0.42, 0.28), Color(0
 const CABLE: Color = Color(0.07, 0.07, 0.08)
 
 var b                       # buildings3d.gd
+var tente: Array = []       # v303: son side() çağrısının tenteleri [u0, u1, üst y] (buildings3d → BG.tente duvar gölgesi)
 
 
 func _init(bld) -> void:
@@ -126,6 +127,7 @@ func _salin(sd: SurfaceTool, a: Vector3, b2: Vector3, c: Vector3, d: Vector3, n:
 func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: float, sty: int, cu0: float, cu1: float, entrance: bool, dd: float) -> void:
 	var rng: RandomNumberGenerator = b.rng
 	var grey: Color = Color(0.6, 0.6, 0.6)
+	tente.clear()
 	if k == 4:
 		return                                          # plaza cephesi temiz kalır
 	# yağmur borusu ve cephe boyunca telefon kablosu
@@ -177,6 +179,7 @@ func side(sd: SurfaceTool, s: int, k: int, gh: float, fh: float, n: int, h: floa
 					ac = CS.awning_color(b)
 				var top: float = gh - 0.15
 				var low: float = gh - 0.75
+				tente.append([u0, u0 + aw, top])
 				if SW.ENABLED and TENTE_SALINIM:
 					# v218: tentenin dış kenarı rüzgârda hafif inip kalkar, saçak bezi sallanır
 					_salin(sd, b._p(s, u0, 0.0, top), b._p(s, u0 + aw, 0.0, top), b._p(s, u0 + aw, ad, low), b._p(s, u0, ad, low), Vector3.UP, ac, 0.0, 0.25)
