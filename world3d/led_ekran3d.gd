@@ -5,6 +5,9 @@ extends Node3D
 #    ("Çöplerinizi 19.00-23.00 arası çıkarınız", "Kaldırım yayanındır", "Zabıta Alo 153"...). Gece ekran parlar.
 #  * 48 m'lik hücre başına en fazla bir ekran, hücrelerin ~%40'ında; en fazla 5 ekran. Yazı yalnız 70 m içindekilerde akar.
 #  * Çarpışma: Game "led_ekran" (direk). 50 m yürüyünce yeniden kurulur.
+# v365 D-OLAY2 kalan "LED ekran panelinin kendi parlaklığı": her ekran paneli kendi ağı + kendi malzemesiyle çizilir;
+#  elektrik kesintisinde yalnız yazı değil panelin kehribar parıltısı da söner (koyu cam), elektrik gelince 1,2 sn'lik
+#  titreşimle yeniden yanar. KAPATMA (yalnız bu): PANEL_SONER = false (eski paylaşılan malzeme).
 # KAPATMA: ENABLED = false.
 
 const ENABLED: bool = true
@@ -20,6 +23,7 @@ const T_ROAD: int = 5
 const R_KUR: float = 120.0
 const YENILE_M: float = 50.0
 const EN_COK: int = 5
+const PANEL_SONER: bool = true             # v365
 const PENCERE: int = 24
 const DUYURU: Array = ["ÇÖPLERİNİZİ 19.00-23.00 ARASI ÇIKARINIZ", "KALDIRIM YAYANINDIR, ARACINIZI KALDIRIMA PARK ETMEYİNİZ",
 	"ZABITA ALO 153", "HAFTA SONU SEMT PAZARI KURULACAKTIR", "SALI 10.00-16.00 PLANLI SU KESİNTİSİ",
@@ -76,6 +80,8 @@ func _process(delta: float) -> void:
 	_ofs += 1
 	var nk: float = float(w.night_k) if w.get("night_k") != null else 0.0
 	_ekran_mat.emission_energy_multiplier = 0.5 + 1.2 * nk
+	if PANEL_SONER:
+		_panel_isik(0.5 + 1.2 * nk)
 	var L: int = _metin.length()
 	if L == 0:
 		return
@@ -83,7 +89,7 @@ func _process(delta: float) -> void:
 		var p: Vector2 = e["p"]
 		if p.distance_to(me) > 70.0:
 			continue
-		if EKES.karanlik(p):                    # v249 elektrik kesintisinde ekran söner
+		if EKES.karanlik(p) or float(e.get("yan", 0.0)) > 0.0:                    # v249 elektrik kesintisinde ekran söner
 			if String((e["lb"][0] as Label3D).text) != "":
 				for lb in e["lb"]:
 					(lb as Label3D).text = ""
@@ -158,12 +164,29 @@ func _kur(me: Vector2) -> void:
 	for i in range(mini(EN_COK, aday.size())):
 		var p2: Vector2 = aday[i][1]
 		var n: Vector2 = aday[i][2]
-		_ekran(st, es, p2, n, i)
+		if PANEL_SONER:
+			var es1: SurfaceTool = SurfaceTool.new()               # v365: panel başına ayrı ağ + malzeme
+			es1.begin(Mesh.PRIMITIVE_TRIANGLES)
+			_ekran(st, es1, p2, n, i)
+			var pm: StandardMaterial3D = _ekran_mat.duplicate() as StandardMaterial3D
+			var pmi: MeshInstance3D = MeshInstance3D.new()
+			pmi.mesh = es1.commit()
+			pmi.material_override = pm
+			pmi.visibility_range_end = 160.0
+			_root.add_child(pmi)
+			var son: Dictionary = _ekranlar[_ekranlar.size() - 1]
+			son["mat"] = pm
+			son["kar"] = EKES.karanlik(p2)
+			son["yan"] = 0.0
+		else:
+			_ekran(st, es, p2, n, i)
 		caps.append([(p2 - Vector2(0.01, 0.0)) * PX, (p2 + Vector2(0.01, 0.0)) * PX, 0.16 * PX])
 	Game.set_solids("led_ekran", caps)
 	if _ekranlar.is_empty():
 		return
 	for pair in [[st, _mat], [es, _ekran_mat]]:
+		if PANEL_SONER and pair[1] == _ekran_mat:
+			continue                                           # v365: paneller ayrı çizildi
 		var mi: MeshInstance3D = MeshInstance3D.new()
 		mi.mesh = (pair[0] as SurfaceTool).commit()
 		mi.material_override = pair[1]
@@ -221,3 +244,27 @@ func _kutu(st: SurfaceTool, o: Vector3, b: Basis, c: Vector3, s: Vector3, col: C
 		st.set_normal(nn)
 		for idx in [0, 1, 2, 0, 2, 3]:
 			st.add_vertex(k[int(q[int(idx)])])
+
+
+# v365: panelin parıltısı kesintide söner; elektrik gelince kısa titreşimle yanar (0,14 sn adımlarla çağrılır).
+func _panel_isik(enerji: float) -> void:
+	for e in _ekranlar:
+		if not e.has("mat"):
+			continue
+		var pm: StandardMaterial3D = e["mat"]
+		var kar: bool = EKES.karanlik(e["p"] as Vector2)
+		if bool(e["kar"]) and not kar:
+			e["yan"] = 1.2                                     # elektrik geldi: titreşim
+		e["kar"] = kar
+		if kar:
+			pm.emission_energy_multiplier = 0.0
+			pm.albedo_color = Color(0.02, 0.02, 0.025)
+			continue
+		var y: float = float(e["yan"])
+		if y > 0.0:
+			e["yan"] = maxf(0.0, y - 0.14)
+			var ac: bool = (int(y * 20.0) % 3) != 0
+			pm.emission_energy_multiplier = enerji * (0.9 if ac else 0.05)
+		else:
+			pm.emission_energy_multiplier = enerji
+		pm.albedo_color = Color(0.04, 0.03, 0.02)

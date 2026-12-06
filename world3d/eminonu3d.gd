@@ -17,6 +17,8 @@ const WATER: int = 0
 const QUAY: int = 8
 const LANDMARK: int = 11
 const WATER_Y: float = -0.7
+const DLG = preload("res://world3d/dalga3d.gd")   # v365 balık-ekmek tekneleri su shader'ının dalgasıyla sallanır
+const DALGA_ON: bool = true                       # v365 KAPATMA: false → eski sinüs sallantısı
 const NB: Array = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
 var _wd = null
@@ -247,7 +249,7 @@ func _fish_boats(vp: Vector2) -> void:
 		pivot.rotation.y = atan2(nrm.x, nrm.y)                # yerel +z kıyıdan denize, -z karaya, x kıyı boyunca
 		_root.add_child(pivot)
 		_boat_mesh(pivot, hulls[b], b)
-		_boats.append([pivot, float(b) * 1.7])
+		_boats.append([pivot, float(b) * 1.7, pivot.transform])
 	# rıhtımda tabure ve alçak masalar, yiyenler
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -364,6 +366,12 @@ func _process(delta: float) -> void:
 	for bt in _boats:
 		var pv: Node3D = bt[0]
 		var ph: float = float(bt[1])
+		if DALGA_ON and DLG.ENABLED and bt.size() > 2:
+			# v365: boy yerel x (11 m), en yerel z (3.4 m); dalga3d.gemi L'yi yerel z'de ölçer. Rıhtım halatı hafif çeker.
+			var tb: Transform3D = bt[2]
+			tb = Transform3D(tb.basis * Basis(Vector3.UP, sin(_t * 0.6 + ph) * 0.01), tb.origin)
+			pv.transform = DLG.gemi(tb, 3.4, 11.0, 1.8)
+			continue
 		pv.position.y = WATER_Y + sin(_t * 1.1 + ph) * 0.08
 		pv.rotation.x = sin(_t * 1.3 + ph) * 0.045                     # yalpa (boy ekseni yerel x)
 		pv.rotation.z = sin(_t * 0.9 + ph * 1.3) * 0.02

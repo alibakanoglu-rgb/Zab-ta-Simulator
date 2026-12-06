@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v365 — 06.12.2026 (test bekliyor)
+- **Elektrik kesintisinde LED ekranlar artık tamamen kararıyor (D-OLAY2 kalan).** Önceden yalnız kayan yazı kayboluyordu, panel kehribar renkte parlamaya devam ediyordu; şimdi kesinti bölgesindeki ekranın camı koyulaşıyor, parıltısı sönüyor.
+- Elektrik geri gelince ekran ~1 saniye titreyip (yanıp sönerek) yeniden yanıyor, yazı ondan sonra kaymaya başlıyor. Kesinti dışındaki ekranlar etkilenmiyor (her panel ayrı).
+- **Eminönü balık-ekmek tekneleri gerçek dalgayla sallanıyor (G-GRAFİK g kalan).** Üç süslü tekne artık suyun shader dalgasıyla eş zamanlı iner-kalkar, dalga geçtikçe sırayla yalpalar; rıhtım halatı hafifçe çeker. Yağmurlu havada sallantı biraz büyür.
+- **Test:** akşam kesintisinde (elektrik_kesinti) bir kavşaktaki LED ekrana bak; elektrik gelişini bekle. Eminönü'nde Balık-Ekmek teknelerinin yanında dalgaları izle.
+- **Kapatma:** `world3d/led_ekran3d.gd` → `PANEL_SONER = false`; `world3d/eminonu3d.gd` → `DALGA_ON = false`.
+
 ## v364 — 06.12.2026 (test bekliyor)
 - **Zabıta aracı artık yıpranıyor, sanayi bakımı işe yarıyor (D11+ kalan).** Aracın 0-100 arası bir durumu var (ilk oyunda 72): sürdükçe (km başına 1,5) ve çarptıkça (−3, sert çarpışmada −8) düşüyor.
 - **50'nin altında** araç ağırlaşıyor (hızlanma ve azami hız biraz düşük), egzozdan ince gri duman çıkıyor. **30'un altında** fren de zayıflıyor, gaza basarken arada bir motor "öksürüyor" (hız bir anlığına düşer, "Pöh-pöh!" balonu), duman koyulaşıyor; 15'in altında kapkara.
