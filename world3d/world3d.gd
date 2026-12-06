@@ -11,6 +11,7 @@ const VM = preload("res://world3d/vehicle_mesh.gd")
 const PM = preload("res://world3d/props_mesh.gd")
 const AC = preload("res://world3d/arac_cesit.gd")     # v84 U6 araç çeşitliliği
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler (TR.ENABLED)
+const AGOLGE = preload("res://world3d/ayak_golge3d.gd")   # v271 uzak kalabalık gölgesi kaydı
 const TV3 = preload("res://world3d/tramvay3d.gd")     # v107 ACİL eklemli T1 (TV3.ENABLED)
 const HV = preload("res://world3d/halic_vapur3d.gd")  # v92 U3m-b Haliç tipi vapur (HV.ENABLED)
 const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur", "araba_vapur", "metrobus", "halic_vapur",
@@ -1076,6 +1077,7 @@ func _update_npcs() -> void:
 		yf = clampf(SR3.carpan("yaya", hr) * 1.05, 0.08, 1.0)
 	if yaya_model != null:
 		yaya_model.basla(get_process_delta_time())
+	AGOLGE.kal_temizle()                    # v271 uzak kalabalık temas gölgesi
 	for i in n:
 		var mm: MultiMesh = mms[_ped_var[i]]
 		var slot: int = _ped_slot[i]
@@ -1097,6 +1099,7 @@ func _update_npcs() -> void:
 		if sc != 1.0:
 			b = b.scaled(Vector3(sc, sc, sc))
 		mm.set_instance_transform(slot, Transform3D(b, w))
+		AGOLGE.kal_ekle(w)
 		var lk: Color = _ped_look[i]
 		lk.a = fmod(lk.a, 0.5) + (0.5 if walking else 0.0)
 		mm.set_instance_custom_data(slot, lk)

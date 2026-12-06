@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v271 — 06.12.2026 (test bekliyor)
+- **Uzaktaki kalabalık da yere basıyor (D-GRAFİK — grafik turu).** 30 m ötesinde basit gövdeyle çizilen yayaların ayağına da yumuşak temas gölgesi geldi (70 m'ye kadar, uzaklaştıkça siliniyor). İstiklal, Eminönü, pazar gibi kalabalık yerlerde uzaktaki insanlar artık asfaltın üstünde "yüzmüyor".
+- Gölgeler yakın karakterlerdeki gibi güneşin tersine kayıyor, sabah-akşam uzuyor, gece silikleşiyor.
+- **Yokuşta gölge zemine yatıyor:** Galata, Cihangir, Süleymaniye yokuşlarında karakter gölgeleri artık düz bir disk gibi yamaca gömülmüyor ya da havada kalmıyor; arazinin eğimine göre yatırılıyor.
+- Kalite: tek çizim çağrısı (aynı MultiMesh, üst sınır 160 → 280 leke).
+- **Test:** gündüz kalabalık bir caddede uzağa bak; sonra bir yokuşta yürüyen yayaların ayağına yakından bak.
+- **Riskler:** düşük. Çok kalabalık sahnede yakın modeller önce çizilir, uzak lekeler sınırdan sonra kesilir. Merdiven basamağında leke basamak kenarında hafif eğik görünebilir.
+- **Kapatma:** `world3d/ayak_golge3d.gd` → `UZAK_KALABALIK = false` (uzak kalabalık) / `EGIM = false` (yatırma); tümü `ENABLED = false`.
+
 ## v270 — 06.12.2026 (test bekliyor)
 - **Cuma cami önündeki çift sıra park artık görünür (D10b devamı).** Cuma 12.30-14.00 arası camiye en yakın caddede kaldırım şeridine dizilmiş 4 araç, yanlarında ikinci sırada 2 araç daha: dörtlüleri yanıp sönüyor, ön camlarında küçük beyaz "5 dk" kâğıdı. İkinci sıra şeridi kapatıyor, arkada trafik birikip korna çalıyor (v265 sistemi); öteki yön akmaya devam ediyor.
 - **Çıkışta cemaat kapıdan gerçekten çıkıyor:** 13.35'ten itibaren birer ikişer kapıdan çıkan amcalar ilk metrede ayakkabısını giyer gibi ağır ağır, sonra kaldırım boyunca iki yana dağılıp uzaklaşıyor.

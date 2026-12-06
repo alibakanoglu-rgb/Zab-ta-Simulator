@@ -6,13 +6,31 @@ extends Node3D
 #  * Gölge güneşin tersine hafif kayar ve gün ortasında kısa-koyu, sabah/akşam uzun-silik olur; gece sokak lambası
 #    altında yumuşak ve silik kalır. İç mekânlarda (kahvehane, banka, düğün salonu...) da çalışır.
 #  * Oturan (koltuk/sandalye) ya da araç içindeki modellerde de gölge kökte çizilir; araç gövdesi örter.
-# KAPATMA: ENABLED = false (karakter3d kayıt yapmaz, gölge çizilmez).
+#  * v271: (a) uzaktaki MultiMesh kalabalığının (30 m ötesi kutu gövdeli yayalar) ayağına da leke: world3d._update_npcs
+#    görünür yaya noktalarını `kalabalik` listesine yazar, 70 m'ye kadar mesafeyle incelen leke çizilir (UZAK_KALABALIK).
+#    (b) Yokuşta ve rampada leke zemine yatar: arazi eğimi (terrain3d) örneklenip leke yüzey normaline döndürülür (EGIM).
+# KAPATMA: ENABLED = false (karakter3d kayıt yapmaz, gölge çizilmez). Yalnız uzak kalabalık: UZAK_KALABALIK = false;
+#   yalnız eğim: EGIM = false.
 
 const ENABLED: bool = true
-const AZAMI: int = 160
+const AZAMI: int = 280
 const UZAK: float = 45.0
+const UZAK_KALABALIK: bool = true
+const KAL_UZAK: float = 70.0
+const EGIM: bool = true
+const TR3 = preload("res://world3d/terrain3d.gd")
 
 static var kayit: Array = []                 # Node3D (karakter kökleri)
+static var kalabalik: Array = []             # v271: Vector3, MultiMesh yayaların ayak noktası (world3d her kare yazar)
+
+
+static func kal_temizle() -> void:
+	kalabalik.clear()
+
+
+static func kal_ekle(p: Vector3) -> void:
+	if ENABLED and UZAK_KALABALIK and kalabalik.size() < 600:
+		kalabalik.append(p)
 
 
 static func ekle(n: Node3D) -> void:
@@ -86,7 +104,7 @@ func _process(delta: float) -> void:
 				yeni.append(n)
 		kayit = yeni
 	var cam: Camera3D = get_viewport().get_camera_3d()
-	if cam == null or kayit.is_empty():
+	if cam == null or (kayit.is_empty() and kalabalik.is_empty()):
 		_mm.visible_instance_count = 0
 		return
 	var cp: Vector3 = cam.global_position
@@ -123,7 +141,40 @@ func _process(delta: float) -> void:
 		var z_ek: Vector3 = Vector3(-yon.y, 0.0, yon.x) * 0.75
 		bs = Basis(x_ek, Vector3.UP, z_ek)
 		var mrk: Vector3 = Vector3(p.x + kay.x, p.y + 0.03, p.z + kay.y)
+		if EGIM and not ic:
+			bs = _yatir(bs, mrk)
 		_mm.set_instance_transform(i, Transform3D(bs, mrk))
 		_mm.set_instance_custom_data(i, Color(g, 0.0, 0.0, 0.0))
 		i += 1
+	# v271: uzak kalabalık (modelsiz yayalar); yakındakiler zaten modelle çizildi
+	if UZAK_KALABALIK and not ic:
+		var yon2: Vector2 = kay.normalized() if kay.length_squared() > 0.0001 else Vector2(0.0, 1.0)
+		var bk: Basis = Basis(Vector3(yon2.x, 0.0, yon2.y) * (0.7 * uzun), Vector3.UP, Vector3(-yon2.y, 0.0, yon2.x) * 0.7)
+		for q in kalabalik:
+			if i >= AZAMI:
+				break
+			var kp: Vector3 = q
+			var ex: float = kp.x - cp.x
+			var ez: float = kp.z - cp.z
+			var e2: float = ex * ex + ez * ez
+			if e2 > KAL_UZAK * KAL_UZAK:
+				continue
+			var g2: float = (1.0 - smoothstep(KAL_UZAK * 0.6, KAL_UZAK, sqrt(e2))) * 0.85
+			var km: Vector3 = Vector3(kp.x + kay.x, kp.y + 0.04, kp.z + kay.y)
+			var kb: Basis = _yatir(bk, km) if EGIM else bk
+			_mm.set_instance_transform(i, Transform3D(kb, km))
+			_mm.set_instance_custom_data(i, Color(g2, 0.0, 0.0, 0.0))
+			i += 1
 	_mm.visible_instance_count = i
+
+
+# v271: lekeyi arazi eğimine yatır (düzde dokunmaz).
+func _yatir(bs: Basis, p: Vector3) -> Basis:
+	if not TR3.ENABLED:
+		return bs
+	var hx: float = TR3.at(p.x + 0.5, p.z) - TR3.at(p.x - 0.5, p.z)
+	var hz: float = TR3.at(p.x, p.z + 0.5) - TR3.at(p.x, p.z - 0.5)
+	if absf(hx) < 0.01 and absf(hz) < 0.01:
+		return bs
+	var n: Vector3 = Vector3(-hx, 1.0, -hz).normalized()
+	return Basis(Quaternion(Vector3.UP, n)) * bs
