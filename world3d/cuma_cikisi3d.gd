@@ -7,7 +7,11 @@ extends Node3D
 #  * E (tezgâhların yanında): göz yum (Esnaf +1) / kaldırımı açmalarını söyle (Amir +1) / tutanak (Amir +2, Esnaf −1,
 #    Vicdan −1); kalabalıkta "ayakkabısını bulamayan amcaya yardım" (Vicdan +1). Cami başına günde bir.
 #  * Mizah yalnız satıcılar, park ve ayakkabı karmaşası üzerine; ibadetin kendisi konu edilmez.
-# KAPATMA: ENABLED = false → Cuma cami önü eskisi gibi.
+# v270 D10b devamı: (1) "Park durumuna bak"taki çift sıra park artık görünür: camiye en yakın caddede kaldırım şeridinde
+#  4 araç, onların yanında ikinci sırada 2 araç (dörtlüleri yanıp söner, ön camda "5 dk" kâğıdı); ikinci sıra şeridi
+#  kapatır, trafik arkada birikir (v265 ek_engel). 12.30-14.00 arası durur. (2) Çıkışta kalabalık kapıdan gerçekten çıkıyor:
+#  13.35'ten itibaren birer ikişer kapıdan çıkan cemaat ayakkabısını giyip kaldırım boyunca iki yana dağılıyor.
+# KAPATMA: ENABLED = false → Cuma cami önü eskisi gibi. Yalnız park: PARK_ON = false; yalnız dağılma: DAGIL_ON = false.
 
 const ENABLED: bool = true
 const KR = preload("res://world3d/karakter3d.gd")
@@ -15,6 +19,10 @@ const VM = preload("res://world3d/vehicle_mesh.gd")
 const TR3 = preload("res://world3d/terrain3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const PX: float = 8.0
+const PARK_ON: bool = true
+const DAGIL_ON: bool = true
+const RENKLER: Array = [Color(0.92, 0.92, 0.9), Color(0.08, 0.08, 0.09), Color(0.55, 0.56, 0.58), Color(0.15, 0.22, 0.4),
+	Color(0.5, 0.1, 0.1), Color(0.75, 0.72, 0.65), Color(0.2, 0.3, 0.25)]
 const YAKIN_M: float = 110.0
 const ERKEK: Array = ["yaya_amca_1", "yaya_amca_2", "yaya_amca_3", "yaya_genc_1", "yaya_esnaf_1", "yaya_esnaf_2", "kapici", "ogrenci"]
 const TEZGAH: Array = [
@@ -49,6 +57,12 @@ var _cami: Dictionary = {}
 var _t: float = 0.0
 var _an: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _dortlu: Array = []                      # MeshInstance3D (yanıp söner)
+var _dagilan: Array = []                     # {d, n, p, v, yol}
+var _dagil_t: float = 0.0
+var _kapi: Vector2 = Vector2.ZERO
+var _yon: Vector2 = Vector2.ZERO
+var _sedan: ArrayMesh = null
 
 
 func setup(world) -> void:
@@ -114,6 +128,11 @@ func _process(delta: float) -> void:
 	_an += delta
 	for k in _kisiler:
 		KR.poz(k[0], String(k[1]), _an, float(k[2]))
+	var yan_sonuk: bool = fmod(_an, 0.9) < 0.45
+	for dm in _dortlu:
+		if is_instance_valid(dm):
+			(dm as MeshInstance3D).visible = yan_sonuk
+	_dagil_adim(delta)
 	_t -= delta
 	if _t > 0.0:
 		return
@@ -148,6 +167,9 @@ func _temizle() -> void:
 		_root.queue_free()
 	_root = null
 	_kisiler.clear()
+	_dortlu.clear()
+	_dagilan.clear()
+	_engel("cuma_park", [])
 	_aktif = ""
 	_tezgah_p = Vector2(1e9, 1e9)
 	_kalab_p = Vector2(1e9, 1e9)
@@ -163,6 +185,11 @@ func _kur(c: Array, faz: String) -> void:
 	var yan: Vector2 = Vector2(-yon.y, yon.x)
 	var rr: RandomNumberGenerator = RandomNumberGenerator.new()
 	rr.seed = int(_cami.get("id", 0)) * 911 + Game.day
+	_kapi = kapi
+	_yon = yon
+	_dagil_t = 0.0
+	if PARK_ON:
+		_park_kur(kapi)
 	# tezgâhlar: kapının iki yanında, kalabalığın kenarında
 	var tp0: Vector2 = kapi - yon * 2.5 + yan * 3.2
 	_tezgah_p = tp0
@@ -198,6 +225,172 @@ func _kur(c: Array, faz: String) -> void:
 				var ap: Vector2 = sp + yan * ay
 				VM.box(st, Vector3(ap.x, y0 + 0.04, ap.y), (Vector3(yon.x, 0.0, yon.y) * 0.27 + Vector3(yan.x, 0.0, yan.y) * 0.09).abs() + Vector3(0.0, 0.07, 0.0), col)
 		_mesh(st, 40.0)
+
+
+# ---------- v270 çift sıra park ----------
+func _park_kur(kapi: Vector2) -> void:
+	var prng: RandomNumberGenerator = RandomNumberGenerator.new()
+	prng.seed = int(_cami.get("id", 0)) * 577 + Game.day * 13
+	var kt: Vector2i = Vector2i(int(floor(kapi.x / 6.0)), int(floor(kapi.y / 6.0)))
+	var en: float = 1e9
+	var sec: Vector2i = Vector2i(-99999, 0)
+	for dy in range(-6, 7):
+		for dx in range(-6, 7):
+			var t: Vector2i = kt + Vector2i(dx, dy)
+			if _karo(t) != 5:
+				continue
+			var d: float = Vector2(float(dx), float(dy)).length()
+			if d < en:
+				en = d
+				sec = t
+	if sec.x == -99999:
+		return
+	var along: Vector2 = Vector2.ZERO
+	if _karo(sec + Vector2i(1, 0)) == 5 or _karo(sec + Vector2i(-1, 0)) == 5:
+		along = Vector2(1, 0)
+	if _karo(sec + Vector2i(0, 1)) == 5 or _karo(sec + Vector2i(0, -1)) == 5:
+		if along == Vector2.ZERO or absf((kapi - _merkez(sec)).x) > absf((kapi - _merkez(sec)).y):
+			along = Vector2(0, 1)                 # kavşakta: kapının yan tarafındaki yol yönü
+	if along == Vector2.ZERO:
+		return
+	var perp: Vector2 = Vector2(-along.y, along.x)
+	var c0: Vector2 = _merkez(sec)
+	var side: float = signf((kapi - c0).dot(perp))
+	if side == 0.0:
+		side = 1.0
+	if _sedan == null:
+		_sedan = VM.sedan()
+	var mm: MultiMesh = MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = _sedan
+	var yer: Array = []
+	var engel: Array = []
+	for k in 4:
+		var p1: Vector2 = c0 + perp * side * 2.0 + along * (float(k) * 5.0 - 7.5)
+		if _karo(Vector2i(int(floor(p1.x / 6.0)), int(floor(p1.y / 6.0)))) == 5:
+			yer.append([p1, false])
+	for k in 2:
+		var p2: Vector2 = c0 + perp * side * 0.05 + along * (float(k) * 5.2 - 2.6)
+		if _karo(Vector2i(int(floor(p2.x / 6.0)), int(floor(p2.y / 6.0)))) == 5:
+			yer.append([p2, true])
+			engel.append(p2)
+	if yer.is_empty():
+		return
+	mm.instance_count = yer.size()
+	var dsurf: SurfaceTool = SurfaceTool.new()
+	dsurf.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var kagit: SurfaceTool = SurfaceTool.new()
+	kagit.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var yaw: float = atan2(-along.x, -along.y) + (PI if prng.randf() < 0.5 else 0.0)
+	for i in yer.size():
+		var e: Array = yer[i]
+		var p: Vector2 = e[0]
+		var y0: float = TR3.at(p.x, p.y)
+		var yw: float = yaw + prng.randf_range(-0.06, 0.06)
+		var b: Basis = Basis(Vector3.UP, yw)
+		var o: Vector3 = Vector3(p.x, y0, p.y)
+		mm.set_instance_transform(i, Transform3D(b, o))
+		var rk: Color = RENKLER[prng.randi() % RENKLER.size()]
+		mm.set_instance_custom_data(i, Color(rk.r, rk.g, rk.b, 0.7))
+		if bool(e[1]):
+			for q in [Vector3(-0.62, 0.74, -2.17), Vector3(0.62, 0.74, -2.17), Vector3(-0.62, 0.78, 2.17), Vector3(0.62, 0.78, 2.17)]:
+				VM.box(dsurf, o + b * (q as Vector3), Vector3(0.16, 0.1, 0.16), Color(1.0, 0.55, 0.05))
+		# ön camda "5 dk" kâğıdı (beyaz küçük dikdörtgen)
+		VM.box(kagit, o + b * Vector3(0.35, 1.2, -1.02), Vector3(0.22, 0.12, 0.02), Color(0.97, 0.97, 0.95))
+	var mmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	if w.get("veh_mat") != null and w.veh_mat != null:
+		mmi.material_override = w.veh_mat
+	mmi.visibility_range_end = 140.0
+	_root.add_child(mmi)
+	var km: MeshInstance3D = MeshInstance3D.new()
+	km.mesh = kagit.commit()
+	var kmat: StandardMaterial3D = StandardMaterial3D.new()
+	kmat.vertex_color_use_as_albedo = true
+	km.material_override = kmat
+	km.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	km.visibility_range_end = 40.0
+	_root.add_child(km)
+	if not engel.is_empty():
+		var dm: MeshInstance3D = MeshInstance3D.new()
+		dm.mesh = dsurf.commit()
+		var umat: StandardMaterial3D = StandardMaterial3D.new()
+		umat.vertex_color_use_as_albedo = true
+		umat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		dm.material_override = umat
+		dm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		dm.visibility_range_end = 120.0
+		_root.add_child(dm)
+		_dortlu.append(dm)
+		var pts: Array = []
+		for ep in engel:
+			var epv: Vector2 = ep
+			pts.append(epv - along * 2.4)
+			pts.append(epv + along * 2.4)
+		_engel("cuma_park", pts)
+
+
+func _karo(t: Vector2i) -> int:
+	return Game.tile_type(Vector2(float(t.x) + 0.5, float(t.y) + 0.5) * 48.0)
+
+
+static func _merkez(t: Vector2i) -> Vector2:
+	return Vector2(float(t.x) * 6.0 + 3.0, float(t.y) * 6.0 + 3.0)
+
+
+# v265 trafik engeli (world/vehicles.gd ek_engel); noktalar metre, boş liste kaldırır.
+func _engel(k: String, noktalar: Array) -> void:
+	if w == null or w.main == null or w.main.get("traffic") == null or not ("ek_engel" in w.main.traffic):
+		return
+	if noktalar.is_empty():
+		w.main.traffic.ek_engel.erase(k)
+		return
+	var px: Array = []
+	for n in noktalar:
+		px.append((n as Vector2) * PX)
+	w.main.traffic.ek_engel[k] = px
+
+
+# ---------- v270 çıkışta kapıdan dağılma ----------
+func _dagil_adim(delta: float) -> void:
+	if not DAGIL_ON or _root == null or not _aktif.contains("|cikis|"):
+		return
+	_dagil_t -= delta
+	if _dagil_t <= 0.0 and _dagilan.size() < 9:
+		_dagil_t = randf_range(1.6, 3.2)
+		var yan: Vector2 = Vector2(-_yon.y, _yon.x)
+		var sgn: float = 1.0 if randf() < 0.5 else -1.0
+		var p0: Vector2 = _kapi + _yon * 0.4 + yan * randf_range(-1.2, 1.2)
+		var v: Vector2 = (-_yon * 0.55 + yan * sgn).normalized()
+		var nd: Node3D = KR.yukle(String(ERKEK[randi() % ERKEK.size()]))
+		if nd != null:
+			_root.add_child(nd)
+			var d: Dictionary = KR.hazirla(nd)
+			if d.get("sk") == null:
+				nd.queue_free()
+			else:
+				nd.position = Vector3(p0.x, TR3.at(p0.x, p0.y), p0.y)
+				nd.rotation.y = atan2(-v.x, -v.y)
+				_dagilan.append({"d": d, "n": nd, "p": p0, "v": v, "yol": 0.0, "sd": randf() * 5.0})
+	var kalan: Array = []
+	for e in _dagilan:
+		var n: Node3D = e["n"]
+		if not is_instance_valid(n):
+			continue
+		var yol: float = float(e["yol"])
+		var hiz: float = 0.5 if yol < 1.0 else 1.15      # ilk metrede ayakkabı giyer gibi ağır
+		var adim: float = hiz * delta
+		e["yol"] = yol + adim
+		var p: Vector2 = (e["p"] as Vector2) + (e["v"] as Vector2) * adim
+		e["p"] = p
+		n.position = Vector3(p.x, TR3.at(p.x, p.y), p.y)
+		KR.poz(e["d"], "yuru", _an * (0.6 if yol < 1.0 else 1.2), float(e["sd"]))
+		if float(e["yol"]) > 24.0:
+			n.queue_free()
+			continue
+		kalan.append(e)
+	_dagilan = kalan
 
 
 func _mesh(st: SurfaceTool, menzil: float) -> void:

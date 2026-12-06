@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v270 — 06.12.2026 (test bekliyor)
+- **Cuma cami önündeki çift sıra park artık görünür (D10b devamı).** Cuma 12.30-14.00 arası camiye en yakın caddede kaldırım şeridine dizilmiş 4 araç, yanlarında ikinci sırada 2 araç daha: dörtlüleri yanıp sönüyor, ön camlarında küçük beyaz "5 dk" kâğıdı. İkinci sıra şeridi kapatıyor, arkada trafik birikip korna çalıyor (v265 sistemi); öteki yön akmaya devam ediyor.
+- **Çıkışta cemaat kapıdan gerçekten çıkıyor:** 13.35'ten itibaren birer ikişer kapıdan çıkan amcalar ilk metrede ayakkabısını giyer gibi ağır ağır, sonra kaldırım boyunca iki yana dağılıp uzaklaşıyor.
+- Mizah yine yalnız park ve kalabalık üstüne; ibadetin kendisi konu edilmiyor.
+- **Test:** Cuma 12.30-14.00 arası adında "Cami" geçen bir mekânın önüne git (harita M); en yakın caddede park sırasına ve arkasındaki trafiğe bak, 13.35'ten sonra kapıyı izle.
+- **Riskler:** orta-düşük. Cadde yönü karo komşuluğundan tahmin ediliyor; kavşak karosunda araçlar yan yola dönük dizilebilir. Caminin 36 m çevresinde cadde yoksa park sırası kurulmaz.
+- **Kapatma:** `world3d/cuma_cikisi3d.gd` → `PARK_ON = false` (park sırası) / `DAGIL_ON = false` (dağılma); tümü `ENABLED = false`.
+
 ## v269 — 06.12.2026 (test bekliyor)
 - **Velilerin şikâyet ettiği siyah cip artık gerçekten orada (D2c devamı).** Hafta içi sabah 07.50-08.20 ve öğleden sonra 15.25-15.55 arası, okul kapısının tam önüne, servislerin bir dış sırasına parlak siyah, koyu camlı bir cip yanaşıyor; dörtlüleri yanıp sönüyor ve şeridi kapatıyor (arkasında araçlar kuyruk olup korna çalıyor, v265 sistemi).
 - **E (cipin yanında):** tutanak yaz ("Ben veliyim! İki dakika dedim!" — Amir +1; o gün velinin şikâyetini dinlediysen kapıdaki veliler alkışlar, Vicdan +1) ya da kamyonetin kornasına basıp sahibini çağır (tutanaksız, beslenme çantalı baba koşarak gelir). İkisinde de cip gidiyor, kuyruk çözülüyor ve o okulun önüne o gün bir daha gelmiyor.
