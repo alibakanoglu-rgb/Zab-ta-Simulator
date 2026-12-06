@@ -216,6 +216,8 @@ func _process(delta: float) -> void:
 		root.position = p + Vector3(0.0, KD.facade_y(p.x, p.z), 0.0)   # v60: cephe tabanıyla birlikte
 		root.rotation = Vector3(0.0, float(pl[1]), 0.0)
 		root.visible = true
+		root.set_meta("vc", String(v2.get("c", "")))     # v317 tabela_saat3d: kategoriye göre gece kapanışı
+		root.set_meta("vn", String(v2.get("n", "")))
 	for j in range(k, _slots.size()):
 		var r: Node3D = _slots[j][0]
 		r.visible = false

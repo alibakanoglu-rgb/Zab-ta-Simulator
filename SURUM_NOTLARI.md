@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v317 — 06.12.2026 (test bekliyor)
+- **Dükkân tabelaları kapanış saatinde sönüyor (D-OLAY2 kalan).** Gece sokaklar artık hep aynı parlaklıkta değil: her dükkânın tabelası türüne göre kendi saatinde sönüyor — kamu binaları 18.30-19.30, esnaf ve sağlık 21.00-22.00, AVM 22.00-22.30, market 23.00-00.00, kafeler 23.00-00.30, lokantalar 23.30-01.00, eğlence yerleri 02.00-03.00.
+- Sönen tabelanın kutusu kararıyor, yazısı soluyor; önündeki vitrin ışığı ve yağmurda ıslak asfalttaki yansıması da kalkıyor.
+- İstisnalar: her dört marketten biri 24 saat açık, her gün bazı eczaneler **nöbetçi** (sabaha dek yanar), her dokuz tabeladan biri "unutulmuş" — sabaha kadar yanıyor. Sabah 07.00'de hepsi yeniden yanar.
+- Gece yarısı yürüyüşünde caddenin yavaş yavaş karardığını, geriye büfe, nöbetçi eczane ve birkaç unutulmuş tabelanın kaldığını göreceksin.
+- **Test:** akşam 21.00'den sonra Eminönü/Kadıköy çarşıda dükkân tabelalarına bak; saati ilerletip (uyuma yok, bekle) 00.30 civarı tekrar bak.
+- **Riskler:** düşük; elektrik kesintisinin kullandığı karartma kancasıyla aynı yol. **Kapatma:** `world3d/tabela_saat3d.gd` → `ENABLED = false`.
+
 ## v316 — 06.12.2026 (test bekliyor)
 - **Paramatik kuyruğuna sen de girebilirsin (D1b kalan).** Banka yanındaki ATM'de kuyruk varken **E → "Sıraya gir (≈N dk)"**: kişi başı ~2 dakika bekleyip sıranı alıyorsun, sonra Paramatik menüsü açılıyor (bakiye, para çek, kart borcuna asgari ödeme).
 - Bekleme kuyruğun hâline göre uzuyor: tartışma varsa +6 dk (öndeki "bir de doğalgaz" faturasını da ödüyor), kart yutulduysa +4 dk (amca "sen dene, belki seni sever" diyor), ayın 17'si emekli günüyse +4 dk.

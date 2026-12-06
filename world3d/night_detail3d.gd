@@ -12,6 +12,7 @@ const POOLS: int = 24
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const FLOOD: Color = Color(1.0, 0.8, 0.5)
 const EKES = preload("res://world3d/elektrik_kesinti3d.gd")   # v254 kesintide tabela/vitrin söner (EKES.TABELA)
+const TS = preload("res://world3d/tabela_saat3d.gd")   # v317 kapanış saatinde tabela söner (TS.sonuk = kesinti + saat)
 
 var w                                       # world3d.gd
 var _mm: MultiMesh
@@ -97,8 +98,8 @@ func _update_pools(show: bool) -> void:
 		var l2: Label3D = slot[3]
 		if l2 != null and l2.visible:
 			continue                                  # ayaklı tabela: önünde vitrin yok
-		if EKES.tabela_sonuk(Vector2(root.position.x, root.position.z)):
-			continue                                  # v254 elektrik kesintisi
+		if TS.sonuk(root):
+			continue                                  # v254 elektrik kesintisi / v317 dükkân kapandı
 		var yaw: float = root.rotation.y
 		var out: Vector3 = Vector3(sin(yaw), 0.0, cos(yaw))
 		var base: Vector3 = Vector3(root.position.x, 0.17 + TR.at(root.position.x, root.position.z), root.position.z) - out * 0.1   # v56
@@ -121,8 +122,8 @@ func _flicker(delta: float, night: bool) -> void:
 		var root: Node3D = slot[0]
 		var mi: MeshInstance3D = slot[1]
 		var lab: Label3D = slot[2]
-		if night and root.visible and EKES.tabela_sonuk(Vector2(root.position.x, root.position.z)):
-			mi.material_overlay = _dark              # v254 elektrik kesintisi: tabela sönük
+		if night and root.visible and TS.sonuk(root):
+			mi.material_overlay = _dark              # v254 elektrik kesintisi / v317 kapanış saati: tabela sönük
 			lab.modulate.a = 0.3
 			_flick.erase(i)
 			continue

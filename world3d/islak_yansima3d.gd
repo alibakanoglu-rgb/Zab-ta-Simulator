@@ -22,6 +22,7 @@ const ENABLED: bool = true
 const BIRIKINTI: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
 const EKES = preload("res://world3d/elektrik_kesinti3d.gd")   # v245
+const TS = preload("res://world3d/tabela_saat3d.gd")   # v317 kapanış saatinde tabela yansıması yok
 const TL = preload("res://world/traffic_lights.gd")
 const TURLER: Array = ["car", "classic", "taxi", "dolmus", "bus", "metrobus", "kurye", "kamyonet", "servis", "cop", "ambulans", "itfaiye"]
 const ADET: Array = [0, 40, 72]
@@ -293,8 +294,8 @@ func _vitrinler(cp: Vector3, lim: int, wet: float) -> void:
 		var l2: Label3D = slot[3]
 		if l2 != null and l2.visible:
 			continue
-		if EKES.tabela_sonuk(Vector2(root.position.x, root.position.z)):
-			continue                                 # v254 kesintide vitrin/neon yansıması yok
+		if TS.sonuk(root):
+			continue                                 # v254 kesintide / v317 kapanış saatinde vitrin/neon yansıması yok
 		var d2: float = Vector2(root.position.x - cp.x, root.position.z - cp.z).length_squared()
 		if d2 < 45.0 * 45.0:
 			aday.append([d2, root.position, root.rotation.y, i])
