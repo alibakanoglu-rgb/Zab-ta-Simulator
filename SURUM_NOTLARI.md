@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v349 — 06.12.2026 (test bekliyor)
+- **Okul servisleri artık gelip yanaşıyor (D2c kalan "servislerin geliş hâlâ statik").** Okul kapısının yakınındaysan servis minibüsleri birden belirmiyor: sabah 07.42'den, öğleden sonra 15.22'den itibaren birer birer, yol boyunca yavaşlayarak gelip kapının önüne yanaşıyor.
+- Şoför ve hostes abla servis durunca kapının yanında beliriyor; o servis yanaşmadan ona çocuk koşmuyor, sabah da ondan çocuk inmiyor.
+- Kalkış (v331) aynı yönde sürüyor: servisler bir uçtan gelip öbür uçtan gidiyor, sokak akışı tutarlı.
+- Sahne bu saatlerden sonra kurulursa (oyuncu geç gelirse) servisler eskisi gibi yerinde bekliyor.
+- **Test:** Hafta içi 07.35 ya da 15.15 civarı bir ilkokulun önünde bekle (Fatih, Kadıköy, Beşiktaş okulları); birkaç dakika içinde servislerin sırayla yanaştığını gör.
+- **Riskler:** servis geldiği yolda park araç/cip varsa içinden geçebilir (çarpışma yok); oyun saati hızına göre gelişler sık/seyrek görünebilir. **Kapatma:** `world3d/okul_cikisi3d.gd` → `SERVIS_GEL = false` (tüm okul sahnesi `ENABLED = false`).
+
 ## v348 — 06.12.2026 (test bekliyor)
 - **Kapıcının sabah ekmek turu artık görünüyor (D6b kalan "kapıcının apartman kapısına ekmek bırakması").** Her sabah 06.00-07.00 arası dışarıdaysan yakındaki bir kaldırımda kapıcı Remzi Efendi elinde ekmek dolu fileyle kapı kapı dolaşıyor.
 - Yalnız o sabah ekmek isteyen apartmanlara sapıyor, kapı koluna 1-3 poşet asıyor; file asıldıkça hafifliyor. Astığı poşetler orada kalıyor; 07.00'den sonra gördüğün kapı kolundaki ekmekler tam o poşetler.

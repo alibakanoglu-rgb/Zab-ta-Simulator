@@ -24,7 +24,10 @@ extends Node3D
 # v331 D2c kalan (SERVIS_GIT): servisler artık birden kaybolmuyor: çıkışta 16.30'da, girişte 08.24'te (çocuklar indikten
 #  sonra) şoför ve hostes biner, servisler birer buçuk saniye arayla sırayla motor çalıştırıp yol boyunca yavaşça
 #  hızlanarak uzaklaşır (~50 m sonra silinir).
-# KAPATMA: ENABLED = false. Yalnız servis kalkışı: SERVIS_GIT = false. Yalnız veliler: VELI_ON = false. Yalnız cip: CIP_ON = false. Yalnız koşan sahip: CIP_KOS = false. Yalnız sabah velileri: GIRIS_VELI = false.
+# v349 D2c kalan (SERVIS_GEL): servisler de birden belirmiyor: girişte 07.42'den, çıkışta 15.22'den itibaren
+#  ~2 dk arayla yol boyunca yavaşlayarak gelip kapının önüne yanaşır; şoför ve hostes servis durunca görünür,
+#  çocuk akışı yalnız yanaşmış servislerin kapısına gider. Sahne bu saatlerden sonra kurulursa servisler zaten yerinde.
+# KAPATMA: ENABLED = false. Yalnız servis gelişi: SERVIS_GEL = false. Yalnız servis kalkışı: SERVIS_GIT = false. Yalnız veliler: VELI_ON = false. Yalnız cip: CIP_ON = false. Yalnız koşan sahip: CIP_KOS = false. Yalnız sabah velileri: GIRIS_VELI = false.
 
 const ENABLED: bool = true
 const PX: float = 8.0
@@ -40,6 +43,8 @@ const COCUK_EN_COK: int = 7
 const VELI_ON: bool = true
 const CIP_KOS: bool = true                    # v287
 const SERVIS_GIT: bool = true                  # v331
+const SERVIS_GEL: bool = true                  # v349
+const GELIS_SN: float = 5.0                    # v349 yanaşma süresi (gerçek saniye)
 const CIP_ON: bool = true
 const GIRIS_VELI: bool = true
 const CIP_GIDER: Dictionary = {"giris": 8.33, "cikis": 15.92}
@@ -90,6 +95,7 @@ var _mat: StandardMaterial3D = null
 var _minibus: ArrayMesh = null
 var _giden: Array = []                         # v331 kalkan servisler {"n": MeshInstance3D, "p0": Vector2, "t": float}
 var _sabah_kalkti: String = ""
+var _gelen: Array = []                         # v349 yanaşan servisler {"n": MeshInstance3D, "p1": Vector2, "t": float}
 var _bozuk: Dictionary = {}
 var _cip: Node3D = null
 var _dortlu: MeshInstance3D = null
@@ -190,6 +196,8 @@ func _process(delta: float) -> void:
 	_cocuk_adim(delta)
 	if not _giden.is_empty():
 		_giden_adim(delta)
+	if not _gelen.is_empty():
+		_gelen_adim(delta)
 	_t -= delta
 	if _t > 0.0:
 		return
@@ -221,6 +229,8 @@ func _process(delta: float) -> void:
 		_giris_tik(h)
 	if CIP_ON:
 		_cip_tik(h)
+	if SERVIS_GEL:
+		_gelis_tik(h)
 	# satıcılar 16.45'te toplanır, servisler 16.30'da kalkar
 	if faz == "cikis" and h >= 16.5 and not _kapilar.is_empty():
 		_servisler_kalkti()
@@ -250,6 +260,7 @@ func _temizle() -> void:
 		if is_instance_valid(g["n"]):
 			(g["n"] as Node).queue_free()
 	_giden.clear()
+	_gelen.clear()
 	_cip_kaldir()
 	_cip_yer = Vector2(-1.0, 0.0)
 	_giris_plan.clear()
@@ -711,11 +722,68 @@ func _servis_koy(mp: Vector2, j: int, rr: RandomNumberGenerator) -> void:
 		lb.visibility_range_end = 45.0
 		mi.add_child(lb)
 	var kapi: Vector2 = mp + _f * 1.35 + _r * 0.6               # kaldırım tarafındaki sürgülü kapı
-	_kapilar.append(kapi)
+	var gel_h: float = (7.70 if _faz == "giris" else 15.37) + 0.035 * float(j)
+	var gec: bool = SERVIS_GEL and Game.hour() < gel_h
+	if gec:
+		mi.visible = false                                       # v349: saati gelince yol boyunca yanaşacak
+		mi.set_meta("gel_h", gel_h)
+		mi.set_meta("kapi", kapi)
+	else:
+		_kapilar.append(kapi)
+	var n0: int = _kisiler.size()
 	var once: bool = Game.hour() < ZIL
 	_kisi(PS.ad("servis_soforu", "yaya_esnaf_1"), "sofor", mp + _f * 1.5 + _r * 3.4, -_f if j % 2 == 0 else _r, "cay" if once and _faz == "cikis" else "konus", 1.1 + float(j))
 	if j == 0 or rr.randf() < 0.5:
 		_kisi(PS.ad("hostes", "yaya_teyze_1"), "hostes", kapi + _f * 0.5 - _r * 0.6, _f, "konus" if not once else "dur", 2.4 + float(j))
+	if gec:
+		for i in range(n0, _kisiler.size()):
+			var e: Dictionary = _kisiler[i]
+			e["servis_n"] = mi
+			if is_instance_valid(e["n"]):
+				(e["n"] as Node3D).visible = false
+
+
+# v349: saati gelen gizli servisi yolun gerisinden başlatır.
+func _gelis_tik(h: float) -> void:
+	for n in _parca:
+		if not is_instance_valid(n) or not (n is Node3D) or not (n as Node).has_meta("gel_h"):
+			continue
+		var gh: float = float((n as Node).get_meta("gel_h"))
+		if h < gh:
+			continue
+		(n as Node).remove_meta("gel_h")
+		var p3: Vector3 = (n as Node3D).position
+		_gelen.append({"n": n, "p1": Vector2(p3.x, p3.z), "t": 0.0})
+		_gelen_yerles(n, Vector2(p3.x, p3.z), GELIS_SN)
+		(n as Node3D).visible = true
+
+
+func _gelen_yerles(n: Node3D, p1: Vector2, kalan: float) -> void:
+	var yol: float = 0.7 * kalan * kalan                 # yavaşlayarak yanaşma (başta ~17 m geride)
+	var p: Vector2 = p1 - _r * yol
+	n.position = Vector3(p.x, TR.at(p.x, p.y), p.y)
+
+
+func _gelen_adim(delta: float) -> void:
+	var kalan: Array = []
+	for g in _gelen:
+		var n = g["n"]
+		if n == null or not is_instance_valid(n):
+			continue
+		var t: float = float(g["t"]) + delta
+		g["t"] = t
+		_gelen_yerles(n, g["p1"], maxf(GELIS_SN - t, 0.0))
+		if t < GELIS_SN:
+			kalan.append(g)
+			continue
+		if (n as Node).has_meta("kapi"):
+			_kapilar.append((n as Node).get_meta("kapi"))    # çocuk akışı artık bu kapıya
+		for e in _kisiler:
+			if e.has("servis_n") and e["servis_n"] == n:
+				e.erase("servis_n")
+				if is_instance_valid(e["n"]):
+					(e["n"] as Node3D).visible = true
+	_gelen = kalan
 
 
 func _kisi(model: String, tip: String, p: Vector2, bak: Vector2, kip: String, sd: float) -> void:
@@ -875,7 +943,7 @@ func _yakin() -> Dictionary:
 	var en: Dictionary = {}
 	var bd: float = 2.0
 	for k in _kisiler:
-		if not AD.has(String(k["tip"])) or not is_instance_valid(k["n"]):
+		if not AD.has(String(k["tip"])) or not is_instance_valid(k["n"]) or k.has("servis_n"):
 			continue
 		var dd: float = (k["p"] as Vector2).distance_to(me)
 		if dd < bd:
