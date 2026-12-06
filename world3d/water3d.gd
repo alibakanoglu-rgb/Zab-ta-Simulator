@@ -39,6 +39,8 @@ var _z0: float = 0.0
 var _s: int = 0
 var kspots: Dictionary = {}               # v144: rıhtım insanları (shore_life3d yazar, kopru_insan3d çizer)
 var krev: int = 0
+var bspots: Dictionary = {}               # v298: boş rıhtım bankları (shore_life3d yazar, sahil_mola3d oturtur)
+var brev: int = 0
 
 
 func _init() -> void:
@@ -83,6 +85,8 @@ func reset() -> void:
 	SL.reset()
 	kspots.clear()
 	krev += 1
+	bspots.clear()
+	brev += 1
 	_boat_mm.visible_instance_count = 0
 	_gull.clear()
 	_gull_seed_at = Vector3(1e9, 0, 0)

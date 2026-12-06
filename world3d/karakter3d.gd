@@ -278,6 +278,14 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 					ua_r = Vector2(0.4 + 0.35 * cy, 0.12)
 					fa_r = 1.1 + 1.0 * cy
 					head_x = 0.1 * cy
+				"simit":
+					# v298: rıhtım bankında simit koparıp yer (sol el kucakta simit tutar, sağ el ağza)
+					var sm2: float = _dalga(t, 5.5, sd)
+					ua_l = Vector2(0.55, -0.02)
+					fa_l = 1.25
+					ua_r = Vector2(0.45 + 0.45 * sm2, 0.1)
+					fa_r = 1.0 + 1.1 * sm2
+					head_x = -0.1 + 0.12 * sm2
 		"tepsi":
 			# v136: çaycı — ağır adımla yürür (d["yuru"] false ise durur), sağ el önde tepsiyi taşır, sol kol sallanır
 			var ph4: float = t * 3.6 + sd

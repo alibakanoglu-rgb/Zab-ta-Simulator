@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v298 — 06.12.2026 (test bekliyor)
+- **Rıhtım bankında simit-çay molası (D10b şehir ritmi).** Kıyıdaki boş banklara artık insanlar oturuyor: biri ince belli bardaktan çay yudumluyor, öbürü simit koparıyor; bankın ortasında kâğıt üstünde simitler ve iki çay bardağı.
+- Saatler: hafta sonu 08.00-12.30 bankların çoğu dolu, hafta içi sabah ve iş çıkışı daha seyrek; her akşam 20.00-22.30 çekirdek-çay molası. Yağmurda kimse oturmuyor.
+- Bankın önünde bir martı bekliyor; başını sallıyor, cıyaklıyor, ara ara atılan simit parçasını zıplayıp kapıyor.
+- Bankın yanında **E**: "Afiyet olsun" deyip sohbet, "Martıya simit atmayın" uyarısı (martı küsüp uçar, o bank o gün atmaz), yanlarına oturup bir çay iç (günde bir).
+- **Test:** hafta sonu sabahı Eminönü/Karaköy/Kadıköy rıhtımında boş banklara bak; akşam 20.00 sonrası çekirdekçiler.
+- **Riskler:** oturan modelin bank üstünde biraz yüksek/alçak durması (tespihli amcayla aynı yerleşim kullanıldı); martı kutu modelden.
+- **Kapatma:** `world3d/sahil_mola3d.gd` → `ENABLED = false`.
+
 ## v297 — 06.12.2026 (test bekliyor)
 - **Hafta sonu sabahı sahil kalabalığı (D10b şehir ritmi).** Cumartesi ve Pazar 08.00-12.30 arası rıhtıma yakınsan koşucular, köpek gezdirenler, kol kola yaşlı çiftler, bebek arabalılar ve fotoğrafçılar su kenarından 2 m içeride kıyı boyunca yürüyor.
 - Aynı anda 5 kişiye kadar, 10-22 saniyede bir yenisi geliyor; hat bitince kıyı boyunca bir sonraki rıhtım parçasına geçiyorlar.

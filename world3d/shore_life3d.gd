@@ -181,6 +181,14 @@ static func _bench(w, sd: SurfaceTool, tx: int, ty: int, s: int) -> void:
 		var uf: float = uu
 		w._bx(sd, w._w(1.9, uf, 0.0), w._w(2.3, uf + 0.08, 0.45), IRON)
 		w._bx(sd, w._w(2.25, uf, 0.45), w._w(2.32, uf + 0.08, 0.95), IRON)
+	if w.city._hash(tx * 9 + s, ty + 41) >= 0.45:
+		# v298: boş bank → sahil_mola3d (simit-çay molası) iki oturak + ön boşluk
+		var bk: String = "q%d,%d,%d,m" % [tx, ty, s]
+		if not w.bspots.has(bk):
+			w.brev += 1
+		w.bspots[bk] = {"p1": w._w(2.05, 2.45, 0.6), "p2": w._w(2.05, 3.55, 0.6), "orta": w._w(2.02, 3.0, 0.52),
+			"on": w._w(0.85, 3.0, 0.0), "face": _yon(w, w._w(0.0, 3.0, 0.0), w._w(-1.0, 3.0, 0.0)),
+			"h": w.city._hash(tx * 5 + s, ty * 3 + 77)}
 	if w.city._hash(tx * 9 + s, ty + 41) < 0.45:
 		# oturan amca: kasket, gri ceket, elinde tespih
 		var u: float = 2.6 + w.city._hash(tx, ty * 7 + s) * 0.9

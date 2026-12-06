@@ -1,0 +1,470 @@
+extends Node3D
+# v298 D10b kalan "sahil bankında simit-çay molası": rıhtımdaki BOŞ banklara (shore_life3d → water3d.bspots) saate göre
+# simit-çay molası verenler oturur.
+#  - Saatler: hafta sonu 08.00-12.30 (bankların ~%70'i), hafta içi 07.00-09.30 ve 16.30-19.30 (~%30), her akşam
+#    20.00-22.30 çekirdek-çay (~%25). Yağmurda kimse oturmaz. Hangi bankın dolu olduğu güne göre sabit (hash).
+#  - Bank başına 1-2 kişi (karakter3d "koltuk" kipi; biri "cay" yudumlar, öbürü "simit" koparır), bankın ortasında
+#    kâğıt üstünde simit + iki ince belli bardak (akşam çekirdek külahı).
+#  - Bankın önünde bir martı bekler: başını sallar, ara ara cıyaklar; oturanlardan biri 25-50 sn'de bir simit parçası
+#    atar, parça kavisle düşer, martı zıplayıp kapar ("Al bakalım, sen de ye.").
+#  - E (bankın 2.6 m yakını): afiyet olsun deyip sohbet, "martıya simit atmayın" uyarısı (o gün o bank atmaz, martı
+#    havalanıp gider; bazen itiraz), yanlarına oturup bir çay iç (günde bir kez).
+# Bağlar: world3d.setup → ek_etkilesim (hud_prompt / key_e). Boş bank kaydı shore_life3d._bench.
+# KAPATMA: ENABLED = false (banklar eskisi gibi boş kalır).
+
+const ENABLED: bool = true
+const PX: float = 8.0
+const KR = preload("res://world3d/karakter3d.gd")
+const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+const YAKIN_M: float = 45.0
+const BIRAK_M: float = 58.0
+const EN_COK: int = 4
+const E_M: float = 2.6
+const OTURAN: Array = ["yaya_amca_1", "yaya_amca_2", "yaya_amca_3", "yaya_teyze_1", "yaya_teyze_2", "yaya_teyze_3",
+	"yaya_genc_1", "yaya_genc_2", "yaya_turist_1", "yaya_esnaf_1", "teyze"]
+const SOHBET: Array = [
+	"\"Buyur memur bey, bir simit koparsana. Susamı bol, fırından yeni çıkmış.\"",
+	"\"Hafta boyu bu anı bekliyoruz: deniz, simit, çay. Başka bir şey istemez.\"",
+	"\"Çayı vapurda içmek ayrı, bankta içmek ayrı. Vapurda sallanıyor, burada martı var.\"",
+	"\"Eskiden simit bir liraydı... dur, bunu söylemeyeyim, moralimiz bozulmasın.\"",
+	"\"Biz her Pazar buradayız. Bank bizim sayılır, tapusu yok ama gönlümüzde var.\"",
+	"\"Kaşarlı simit mi, sade mi? Sade. Simidin hakkı sade yenir, bak yazın bunu.\"",
+	"\"Şu karşı kıyıya bak, evler küçücük. Oradakiler de bize bakıp aynısını söylüyor.\"",
+]
+const SOHBET_AKSAM: Array = [
+	"\"Çekirdek, çay, deniz... Akşamın en ucuz terapisi. Kabukları poşete koyuyoruz, merak etme.\"",
+	"\"Gün bitti mi bitmedi mi anlamak için buraya geliyoruz. Işıklar yanınca bitti.\"",
+	"\"Memur bey, siz de mesaiden mi? Otur, otur; çekirdek uzatayım.\"",
+]
+const MARTI_ITIRAZ: Array = [
+	"\"Ama bakıyor işte, insanın içi gidiyor! ...Peki, tamam, atmıyoruz.\"",
+	"\"Haklısın evladım, geçen hafta şapkamı kaptı. Simide alışınca insanı da simit sanıyor.\"",
+	"\"Bu martı bizim mahalleli ama... Tamam, tamam. Kendi yemeğini bulsun.\"",
+]
+const ATIS: Array = ["Al bakalım, sen de ye.", "Kavga etmeyin, herkese var!", "Hop! Yakaladı!", "Susamlısından ver ona."]
+const MARTI_SES: Array = ["Kiyaaa!", "Kyak kyak!", "Kiiii-yah!"]
+
+var w = null
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _tara: float = 1.0
+var _an: float = 0.0
+var _ler: Dictionary = {}            # bank anahtarı → durum
+var _havuz: Dictionary = {}          # model adı → [hazırlanmış karakter sözlüğü]
+var _bozuk: Dictionary = {}
+var _mat_cache: Dictionary = {}
+var _soz: Label3D = null
+var _soz_t: float = 0.0
+var _atmaz: Dictionary = {}          # "gün|anahtar" → true (uyarı sonrası o gün atmaz)
+var _aktif: String = ""
+
+
+func setup(wd) -> void:
+	w = wd
+	if not ENABLED:
+		set_process(false)
+		return
+	_rng.randomize()
+
+
+func _wt():
+	if w == null or w.city == null:
+		return null
+	return w.city.get("_wt")
+
+
+func _icerde() -> bool:
+	return w.mekan != null and bool(w.mekan.get("inside"))
+
+
+func _yagmur() -> bool:
+	return w.main.get("weather") != null and bool(w.main.weather.raining)
+
+
+# Saate göre doluluk oranı (0 = mola yok) ve akşam mı (çekirdek).
+func _oran() -> float:
+	if _yagmur():
+		return 0.0
+	var h: float = Game.hour()
+	if Game.weekday() >= 5 and h >= 8.0 and h < 12.5:
+		return 0.7
+	if Game.weekday() < 5 and ((h >= 7.0 and h < 9.5) or (h >= 16.5 and h < 19.5)):
+		return 0.3
+	if h >= 20.0 and h < 22.5:
+		return 0.25
+	return 0.0
+
+
+func _aksam() -> bool:
+	return Game.hour() >= 19.9
+
+
+func _gun_hash(key: String) -> float:
+	return float(absi(hash(key + "|" + str(Game.day))) % 1000) / 1000.0
+
+
+func _process(delta: float) -> void:
+	if w == null or w.main == null or Game.paused:
+		return
+	_an += delta
+	if _soz != null and _soz_t > 0.0:
+		_soz_t -= delta
+		_soz.visible = _soz_t > 0.0
+	for k in _ler.keys():
+		_canlandir(_ler[k], delta)
+	_tara -= delta
+	if _tara > 0.0:
+		return
+	_tara = 2.0
+	_tarama()
+
+
+func _tarama() -> void:
+	var wt = _wt()
+	var oran: float = _oran()
+	var pm: Vector2 = w.main.player.position / PX
+	var kapali: bool = wt == null or _icerde() or oran <= 0.0
+	# uzaklaşan / saati biten bankları boşalt (oyuncu dibindeyken saat bitse de kalkmasınlar, 12 m'den uzaksa kalkar)
+	for k in _ler.keys():
+		var e: Dictionary = _ler[k]
+		var o: Vector3 = e["orta"]
+		var L: float = pm.distance_to(Vector2(o.x, o.z))
+		if L > BIRAK_M or (kapali and L > 12.0) or wt == null or not wt.bspots.has(k):
+			_kaldir(String(k))
+	if kapali:
+		return
+	var adaylar: Array = []
+	for k in wt.bspots.keys():
+		if _ler.has(k):
+			continue
+		var b: Dictionary = wt.bspots[k]
+		var o2: Vector3 = b["orta"]
+		var L2: float = pm.distance_to(Vector2(o2.x, o2.z))
+		if L2 > YAKIN_M or L2 < 6.0:          # oyuncunun gözü önünde birden belirmesin
+			continue
+		if _gun_hash(String(k)) >= oran:
+			continue
+		adaylar.append([L2, String(k)])
+	adaylar.sort_custom(func(a, b): return float(a[0]) < float(b[0]))
+	for a in adaylar:
+		if _ler.size() >= EN_COK:
+			break
+		_kur(String(a[1]), wt.bspots[String(a[1])])
+
+
+# ---------- kurulum ----------
+func _model(ad: String) -> Dictionary:
+	if _bozuk.has(ad):
+		return {}
+	var hv: Array = _havuz.get(ad, [])
+	if not hv.is_empty():
+		var d0: Dictionary = hv.pop_back()
+		(d0["n"] as Node3D).visible = true
+		return d0
+	var n: Node3D = KR.yukle(ad)
+	if n == null:
+		_bozuk[ad] = true
+		return {}
+	add_child(n)
+	var d: Dictionary = KR.hazirla(n)
+	if d.get("sk") == null:
+		n.queue_free()
+		_bozuk[ad] = true
+		return {}
+	d["ad"] = ad
+	return d
+
+
+func _kur(key: String, b: Dictionary) -> void:
+	var face: Vector3 = b["face"]
+	var yaw: float = atan2(-face.x, -face.z)
+	var bas: Basis = Basis(Vector3.UP, yaw)
+	var h: float = float(b.get("h", 0.5))
+	var iki: bool = _gun_hash(key + "iki") < 0.65
+	var aksam: bool = _aksam()
+	var kisiler: Array = []
+	var yerler: Array = [b["p1"], b["p2"]] if iki else [b["p1"] if h < 0.5 else b["p2"]]
+	var i0: int = int(h * 97.0) + Game.day
+	for j in yerler.size():
+		var d: Dictionary = _model(String(OTURAN[(i0 + j * 5) % OTURAN.size()]))
+		if d.is_empty():
+			continue
+		var p: Vector3 = yerler[j]
+		var h1: Vector3 = d["hips0"]
+		(d["n"] as Node3D).transform = Transform3D(bas, p - bas * h1)
+		d["el"] = ("cay" if j == 0 else "simit") if not aksam else ("cay" if j == 0 else "")
+		d["sd"] = h * 31.0 + float(j) * 4.7
+		kisiler.append(d)
+	if kisiler.is_empty():
+		return
+	var e: Dictionary = {"key": key, "orta": b["orta"], "on": b["on"], "face": face, "yaw": yaw, "kisi": kisiler,
+		"aksam": aksam, "prop": _ikram(b["orta"], yaw, aksam), "marti": null, "m_t": 0.0, "m_hop": 0.0,
+		"at_t": _rng.randf_range(10.0, 30.0), "parca": null, "parca_t": -1.0, "ses_t": _rng.randf_range(6.0, 16.0),
+		"gidis": -1.0}
+	if not aksam:
+		e["marti"] = _marti(b["on"], yaw)
+	_ler[key] = e
+
+
+func _kaldir(key: String) -> void:
+	if not _ler.has(key):
+		return
+	var e: Dictionary = _ler[key]
+	_ler.erase(key)
+	for d in e["kisi"]:
+		var dd: Dictionary = d
+		(dd["n"] as Node3D).visible = false
+		var ad: String = String(dd.get("ad", ""))
+		if not _havuz.has(ad):
+			_havuz[ad] = []
+		(_havuz[ad] as Array).append(dd)
+	for nm in ["prop", "marti", "parca"]:
+		var n = e.get(nm)
+		if n != null and is_instance_valid(n):
+			(n as Node3D).queue_free()
+	if _aktif == key:
+		_aktif = ""
+
+
+func _mat(c: Color) -> StandardMaterial3D:
+	var k: String = c.to_html()
+	if _mat_cache.has(k):
+		return _mat_cache[k]
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = 0.75
+	_mat_cache[k] = m
+	return m
+
+
+func _kutu(ust: Node3D, boy: Vector3, poz: Vector3, c: Color, rot: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	var bm: BoxMesh = BoxMesh.new()
+	bm.size = boy
+	mi.mesh = bm
+	mi.material_override = _mat(c)
+	mi.position = poz
+	mi.rotation = rot
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 55.0
+	ust.add_child(mi)
+	return mi
+
+
+func _simit_halka(ust: Node3D, poz: Vector3, r: float) -> MeshInstance3D:
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	var tm: TorusMesh = TorusMesh.new()
+	tm.inner_radius = r * 0.55
+	tm.outer_radius = r
+	tm.rings = 14
+	tm.ring_segments = 6
+	mi.mesh = tm
+	mi.material_override = _mat(Color(0.7, 0.4, 0.17))
+	mi.position = poz
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 45.0
+	ust.add_child(mi)
+	return mi
+
+
+# Bankın ortasındaki ikram: kâğıt + simit + iki çay (akşam: çekirdek külahı + kabuk poşeti).
+func _ikram(o: Vector3, yaw: float, aksam: bool) -> Node3D:
+	var r: Node3D = Node3D.new()
+	add_child(r)
+	r.position = o
+	r.rotation.y = yaw
+	_kutu(r, Vector3(0.32, 0.005, 0.26), Vector3(0.0, 0.003, 0.0), Color(0.93, 0.9, 0.82))
+	if aksam:
+		_kutu(r, Vector3(0.09, 0.14, 0.09), Vector3(-0.06, 0.07, 0.02), Color(0.92, 0.88, 0.7), Vector3(0.0, 0.0, 0.12))
+		_kutu(r, Vector3(0.12, 0.08, 0.1), Vector3(0.09, 0.04, -0.02), Color(0.95, 0.95, 0.95))
+	else:
+		_simit_halka(r, Vector3(-0.03, 0.02, 0.02), 0.085)
+		var s2: MeshInstance3D = _simit_halka(r, Vector3(0.06, 0.035, -0.05), 0.08)
+		s2.rotation = Vector3(0.0, 0.0, 0.25)
+	for g in 2:
+		var gx: float = 0.12 if g == 0 else -0.13
+		_kutu(r, Vector3(0.045, 0.075, 0.045), Vector3(gx, 0.04, 0.09), Color(0.62, 0.22, 0.1, 1.0))
+		_kutu(r, Vector3(0.06, 0.006, 0.06), Vector3(gx, 0.004, 0.09), Color(0.9, 0.9, 0.92))
+	return r
+
+
+# Bankın önünde bekleyen martı (kutu gövde; ileri yönü −Z = suya, sonra banka döner).
+func _marti(on: Vector3, yaw: float) -> Node3D:
+	var r: Node3D = Node3D.new()
+	add_child(r)
+	r.position = on
+	r.rotation.y = yaw + PI           # yüzü banka
+	var beyaz: Color = Color(0.95, 0.95, 0.93)
+	var gri: Color = Color(0.62, 0.65, 0.68)
+	_kutu(r, Vector3(0.16, 0.15, 0.36), Vector3(0.0, 0.2, 0.0), beyaz)
+	var bas: MeshInstance3D = _kutu(r, Vector3(0.1, 0.1, 0.11), Vector3(0.0, 0.31, -0.17), beyaz)
+	bas.name = "bas"
+	_kutu(bas, Vector3(0.025, 0.025, 0.08), Vector3(0.0, -0.01, -0.09), Color(0.95, 0.75, 0.15))
+	for sx in [-1.0, 1.0]:
+		_kutu(r, Vector3(0.03, 0.1, 0.3), Vector3(0.09 * sx, 0.23, 0.03), gri)
+		_kutu(r, Vector3(0.02, 0.12, 0.02), Vector3(0.04 * sx, 0.06, 0.0), Color(0.9, 0.6, 0.35))
+	_kutu(r, Vector3(0.1, 0.04, 0.12), Vector3(0.0, 0.2, 0.22), Color(0.12, 0.12, 0.12))
+	return r
+
+
+# ---------- canlandırma ----------
+func _canlandir(e: Dictionary, delta: float) -> void:
+	for d in e["kisi"]:
+		var dd: Dictionary = d
+		if (dd["n"] as Node3D).visible:
+			KR.poz(dd, "koltuk", _an, float(dd["sd"]))
+	var m = e.get("marti")
+	if m == null or not is_instance_valid(m):
+		return
+	var mn: Node3D = m
+	var on: Vector3 = e["on"]
+	var face: Vector3 = e["face"]
+	# uyarıdan sonra havalanıp suya doğru uçar
+	if float(e["gidis"]) >= 0.0:
+		e["gidis"] = float(e["gidis"]) + delta
+		var g: float = float(e["gidis"])
+		mn.position = on + face * (g * 4.5) + Vector3(0.0, g * g * 1.2 + g * 1.5, 0.0)
+		if g > 4.0:
+			mn.queue_free()
+			e["marti"] = null
+		return
+	var bas = mn.get_node_or_null("bas")
+	if bas != null:
+		(bas as Node3D).rotation.x = sin(_an * 2.3 + float(e["yaw"])) * 0.25
+	# atılan parça
+	var pc = e.get("parca")
+	if float(e["parca_t"]) >= 0.0 and pc != null and is_instance_valid(pc):
+		e["parca_t"] = float(e["parca_t"]) + delta
+		var t: float = float(e["parca_t"])
+		var o: Vector3 = e["orta"]
+		var a0: Vector3 = o + Vector3(0.0, 0.5, 0.0) - face * 0.2
+		var hedef: Vector3 = on + Vector3(0.0, 0.05, 0.0)
+		var k: float = clampf(t / 0.8, 0.0, 1.0)
+		var pp: Vector3 = a0.lerp(hedef, k)
+		pp.y += sin(k * PI) * 0.9
+		(pc as Node3D).position = pp
+		if k >= 1.0:
+			(pc as Node3D).queue_free()
+			e["parca"] = null
+			e["parca_t"] = -1.0
+			e["m_hop"] = 0.45
+			if _rng.randf() < 0.6:
+				_balon(String(MARTI_SES[_rng.randi() % MARTI_SES.size()]), mn.position + Vector3(0.0, 0.7, 0.0), Color(1, 1, 1))
+	# zıplama
+	if float(e["m_hop"]) > 0.0:
+		e["m_hop"] = maxf(0.0, float(e["m_hop"]) - delta)
+		var hk: float = float(e["m_hop"]) / 0.45
+		mn.position = on + Vector3(0.0, sin(hk * PI) * 0.22, 0.0)
+	else:
+		mn.position = on
+	# ses ve atış zamanlayıcıları (yalnız oyuncu yakındayken anlamlı)
+	var pm: Vector2 = w.main.player.position / PX
+	var yakin: bool = pm.distance_to(Vector2(on.x, on.z)) < 22.0
+	e["ses_t"] = float(e["ses_t"]) - delta
+	if float(e["ses_t"]) <= 0.0:
+		e["ses_t"] = _rng.randf_range(9.0, 20.0)
+		if yakin:
+			_balon(String(MARTI_SES[_rng.randi() % MARTI_SES.size()]), mn.position + Vector3(0.0, 0.7, 0.0), Color(1, 1, 1))
+	if _atmaz.has(str(Game.day) + "|" + String(e["key"])):
+		return
+	e["at_t"] = float(e["at_t"]) - delta
+	if float(e["at_t"]) <= 0.0 and float(e["parca_t"]) < 0.0:
+		e["at_t"] = _rng.randf_range(25.0, 50.0)
+		if yakin:
+			var r: Node3D = Node3D.new()
+			add_child(r)
+			_kutu(r, Vector3(0.06, 0.03, 0.04), Vector3.ZERO, Color(0.72, 0.42, 0.18))
+			e["parca"] = r
+			e["parca_t"] = 0.0
+			var o2: Vector3 = e["orta"]
+			_balon(String(ATIS[_rng.randi() % ATIS.size()]), o2 + Vector3(0.0, 1.3, 0.0), Color(1.0, 0.95, 0.8))
+
+
+func _balon(s: String, p: Vector3, c: Color) -> void:
+	if _soz == null:
+		_soz = Label3D.new()
+		_soz.font = FONT
+		_soz.font_size = 40
+		_soz.pixel_size = 0.0045
+		_soz.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_soz.outline_size = 10
+		add_child(_soz)
+	_soz.modulate = c
+	_soz.text = s
+	_soz.position = p
+	_soz_t = 2.8
+	_soz.visible = true
+
+
+# ---------- etkileşim ----------
+func _yakindaki() -> String:
+	if not ENABLED or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
+		return ""
+	var pm: Vector2 = w.main.player.position / PX
+	var en: float = E_M
+	var r: String = ""
+	for k in _ler.keys():
+		var o: Vector3 = (_ler[k] as Dictionary)["orta"]
+		var L: float = pm.distance_to(Vector2(o.x, o.z))
+		if L < en:
+			en = L
+			r = String(k)
+	return r
+
+
+func hud_prompt() -> Dictionary:
+	var k: String = _yakindaki()
+	if k == "":
+		return {}
+	var e: Dictionary = _ler[k]
+	var ne: String = "çekirdek-çay" if bool(e["aksam"]) else "simit-çay"
+	return {"prompt": "Bankta %s molası" % ne, "prompt_sub": "E: afiyet olsun · martı uyarısı · bir çay iç", "prompt_key": "E"}
+
+
+func key_e() -> bool:
+	var k: String = _yakindaki()
+	if k == "":
+		return false
+	_aktif = k
+	var e: Dictionary = _ler[k]
+	var bas: String = "Bankta oturanlar kenara kaydı: \"Buyur memur bey, yer var.\""
+	if (e["kisi"] as Array).size() == 1:
+		bas = "Bankta tek başına oturan, çay bardağını tabağa koydu: \"Buyur evladım?\""
+	var ops: Array = [{"t": "\"Afiyet olsun!\" de, iki laf et", "cb": _sohbet}]
+	if e.get("marti") != null and not _atmaz.has(str(Game.day) + "|" + k):
+		ops.append({"t": "\"Martıya simit atmayın, alışıyor.\"", "cb": _marti_uyar})
+	if int(Game.flags.get("sahil_mola_cay", -1)) != Game.day:
+		ops.append({"t": "Yanlarına otur, bir çay iç", "cb": _cay_ic})
+	ops.append({"t": "Kolay gelsin", "cb": func() -> void: pass})
+	w.main.menu.open(bas, ops)
+	return true
+
+
+func _sohbet() -> void:
+	if not _ler.has(_aktif):
+		return
+	var e: Dictionary = _ler[_aktif]
+	var l: Array = SOHBET_AKSAM if bool(e["aksam"]) else SOHBET
+	Game.toast.emit(String(l[_rng.randi() % l.size()]))
+	Game.stat("sahil_mola_sohbet")
+
+
+func _marti_uyar() -> void:
+	if not _ler.has(_aktif):
+		return
+	var e: Dictionary = _ler[_aktif]
+	_atmaz[str(Game.day) + "|" + _aktif] = true
+	Game.toast.emit(String(MARTI_ITIRAZ[_rng.randi() % MARTI_ITIRAZ.size()]))
+	if e.get("marti") != null and float(e["gidis"]) < 0.0:
+		e["gidis"] = 0.0
+		var m: Node3D = e["marti"]
+		_balon("Kiyaaa! (küs)", m.position + Vector3(0.0, 0.7, 0.0), Color(1, 1, 1))
+	Game.stat("marti_uyari")
+
+
+func _cay_ic() -> void:
+	Game.flags["sahil_mola_cay"] = Game.day
+	var e: Dictionary = _ler.get(_aktif, {})
+	var aksam: bool = bool(e.get("aksam", false))
+	Game.toast.emit(("Bir bardak çay, bir avuç çekirdek, karşıda yanan ışıklar. Beş dakika kimse telsizden aramadı; mucize." if aksam
+		else "Bankın ucuna iliştin; biri çay uzattı, öbürü simidinden kopardı. Deniz kokusu, vapur düdüğü... Beş dakikalık tatil."))
+	Game.stat("sahil_mola_cay")
