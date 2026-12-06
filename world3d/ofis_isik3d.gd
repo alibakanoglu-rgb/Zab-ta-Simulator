@@ -117,7 +117,7 @@ func _process(delta: float) -> void:
 		var k: float = 1.0
 		var ph: float = fmod(_an, 5.3)
 		if ph > 4.2:
-			k = 0.35 + 0.65 * step(0.5, fmod(_an * 13.0, 1.0))
+			k = 0.35 + (0.65 if fmod(_an * 13.0, 1.0) >= 0.5 else 0.0)
 		_mat_tit.albedo_color = Color(k, k, k)
 	_t -= delta
 	if _t > 0.0:

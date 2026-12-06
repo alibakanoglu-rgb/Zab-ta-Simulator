@@ -97,6 +97,7 @@ _(FAZ 2 işleri bitti — U6b kalan kısmı gözlem bekliyor, BEKLEYEN'e taşın
 - v5–v30 testi: kullanıcı F5 ile deneyip ekran görüntüsü atacak.
 
 ## BİTENLER
+- v360 ACİL: ofis_isik3d.gd'de GDScript'te olmayan shader fonksiyonu step() düzeltildi; gdlint shader fonksiyonu çağrısını yakalıyor.
 - v359 ACİL: oyun açılmıyordu — 5 dosyada kaçışsız iç tırnak (parse hatası) düzeltildi; gdlint artık bu hatayı yakalıyor.
 - v358: D6b hurdacı Cengiz yolu karşıya geçerken önündeki araçlar durur (`hurdaci3d.gd` YAYA_ENGEL).
 - v357: D8c sepetli teyzenin veresiye defteri: çırak her seferinde deftere yazar (peşin/borç düşme günleri), E ile defteri sor ya da borcu kapat (Vicdan +2), sonraki sepette teyzenin şaşkın seslenişi (`sepet3d.gd` VERESIYE_ON).

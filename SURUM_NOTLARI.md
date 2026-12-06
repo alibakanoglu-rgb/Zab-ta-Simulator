@@ -2,6 +2,11 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v360 — 06.12.2026 (ACİL düzeltme, test bekliyor)
+- **Oyun açılırken "Function step() not found" hatasıyla duruyordu (ofis_isik3d.gd:120) — düzeltildi.** Dershanenin bozuk floresanının çıtırtısında shader dilindeki `step()` fonksiyonu GDScript içinde kullanılmıştı; GDScript'te böyle bir fonksiyon yok. Aynı işi yapan `(0.65 if ... >= 0.5 else 0.0)` yazıldı, görünüm aynı.
+- `tools/gdlint.py` artık GDScript içinde shader'a özgü fonksiyon çağrısını (step, mix, fract, vec3, dot, length...) da yakalıyor. Tüm projede başka örnek çıkmadı.
+- **Test:** Pull → F5. Oyun açılıp şehir yüklenmeli.
+
 ## v359 — 06.12.2026 (ACİL düzeltme, test bekliyor)
 - **Oyun açılmıyordu ("Failed to load script main.gd", "Could not resolve script elektrik_kesinti3d.gd" vb.) — düzeltildi.** Beş dosyada (elektrik kesintisi, kesintide esnaf, ATM kuyruğu, okul cipi, kütüphane/netkafe masalcısı) replik içindeki alıntı tırnakları kaçışsız yazılmıştı (`"... "Geldi!" ..."`), GDScript bunu metnin sonu sanıp parse hatası veriyordu; bu dosyaları yükleyen `world3d.gd` ve dolayısıyla `main.gd` hiç açılmıyordu. 33 satırda iç tırnaklar `\"` yapıldı, metinler aynı.
 - `tools/gdlint.py` artık bu hatayı yakalıyor ("kaçışsız iç tırnak?"); sonraki sürümler bu yüzden açılmama riskiyle çıkmayacak.

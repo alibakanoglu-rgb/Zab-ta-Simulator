@@ -52,7 +52,34 @@ def tirnak(f):
             continue
         i+=1
     return out
+# Shader'a özgü fonksiyonların GDScript'te çağrılması (step/mix/fract... GDScript'te yok, çalışırken parse hatası).
+SHADER_FN=('step','mix','fract','mod','vec2','vec3','vec4','dot','length','normalize','texture','saturate','inversesqrt')
+def kod(s):
+    out=[];i=0;n=len(s)
+    while i<n:
+        c=s[i]
+        if c=="#":
+            while i<n and s[i]!="\n": i+=1
+            continue
+        if c in "\"'":
+            q=c
+            if s[i:i+3]==q*3:
+                j=s.find(q*3,i+3)
+                if j<0: break
+                out.append('""'+"\n"*s[i:j].count("\n")); i=j+3; continue
+            i+=1
+            while i<n and s[i]!=q and s[i]!="\n":
+                if s[i]=="\\": i+=1
+                i+=1
+            i+=1; out.append('""'); continue
+        out.append(c); i+=1
+    return "".join(out)
 for f in glob.glob('**/*.gd',recursive=True):
     problems+=tirnak(f)
+    t=kod(open(f,encoding='utf-8').read())
+    own=set(re.findall(r'\bfunc\s+(\w+)',t))
+    for m in re.finditer(r'(?<![\w.$@])(\w+)[ \t]*\(',t):
+        if m.group(1) in SHADER_FN and m.group(1) not in own:
+            problems.append((f,t[:m.start()].count("\n")+1,'"%s()" GDScript\'te yok (shader fonksiyonu)'%m.group(1)))
 for p in problems: print(*p)
 print('toplam',len(problems))
