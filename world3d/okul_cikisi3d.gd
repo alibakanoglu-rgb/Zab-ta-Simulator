@@ -21,7 +21,10 @@ extends Node3D
 # v287 D2c devamı (CIP_KOS): tutanak ya da kornadan sonra cip anında kaybolmuyor: takım elbiseli baba okul kapısından
 #  koşarak (elinde beslenme çantası) cipe gelir, biner; dörtlüler söner, cip yavaşça kalkıp yol boyunca uzaklaşır
 #  (~10 s). Bu sırada şerit kapalı kalır, sonra açılır.
-# KAPATMA: ENABLED = false. Yalnız veliler: VELI_ON = false. Yalnız cip: CIP_ON = false. Yalnız koşan sahip: CIP_KOS = false. Yalnız sabah velileri: GIRIS_VELI = false.
+# v331 D2c kalan (SERVIS_GIT): servisler artık birden kaybolmuyor: çıkışta 16.30'da, girişte 08.24'te (çocuklar indikten
+#  sonra) şoför ve hostes biner, servisler birer buçuk saniye arayla sırayla motor çalıştırıp yol boyunca yavaşça
+#  hızlanarak uzaklaşır (~50 m sonra silinir).
+# KAPATMA: ENABLED = false. Yalnız servis kalkışı: SERVIS_GIT = false. Yalnız veliler: VELI_ON = false. Yalnız cip: CIP_ON = false. Yalnız koşan sahip: CIP_KOS = false. Yalnız sabah velileri: GIRIS_VELI = false.
 
 const ENABLED: bool = true
 const PX: float = 8.0
@@ -36,6 +39,7 @@ const ZIL: float = 15.5
 const COCUK_EN_COK: int = 7
 const VELI_ON: bool = true
 const CIP_KOS: bool = true                    # v287
+const SERVIS_GIT: bool = true                  # v331
 const CIP_ON: bool = true
 const GIRIS_VELI: bool = true
 const CIP_GIDER: Dictionary = {"giris": 8.33, "cikis": 15.92}
@@ -84,6 +88,8 @@ var _cocuklar: Array = []                    # {d, n, a, b, s, v, sd}
 var _kapilar: Array = []                     # servis kapı noktaları (metre)
 var _mat: StandardMaterial3D = null
 var _minibus: ArrayMesh = null
+var _giden: Array = []                         # v331 kalkan servisler {"n": MeshInstance3D, "p0": Vector2, "t": float}
+var _sabah_kalkti: String = ""
 var _bozuk: Dictionary = {}
 var _cip: Node3D = null
 var _dortlu: MeshInstance3D = null
@@ -182,6 +188,8 @@ func _process(delta: float) -> void:
 	if _dortlu != null and is_instance_valid(_dortlu):
 		_dortlu.visible = fmod(_an, 0.9) < 0.45
 	_cocuk_adim(delta)
+	if not _giden.is_empty():
+		_giden_adim(delta)
 	_t -= delta
 	if _t > 0.0:
 		return
@@ -216,6 +224,9 @@ func _process(delta: float) -> void:
 	# satıcılar 16.45'te toplanır, servisler 16.30'da kalkar
 	if faz == "cikis" and h >= 16.5 and not _kapilar.is_empty():
 		_servisler_kalkti()
+	if SERVIS_GIT and faz == "giris" and h >= 8.4 and _sabah_kalkti != _aktif:
+		_sabah_kalkti = _aktif
+		_servis_gonder()
 
 
 func _temizle() -> void:
@@ -235,6 +246,10 @@ func _temizle() -> void:
 	_cocuklar.clear()
 	_kapilar.clear()
 	_aktif = ""
+	for g in _giden:
+		if is_instance_valid(g["n"]):
+			(g["n"] as Node).queue_free()
+	_giden.clear()
 	_cip_kaldir()
 	_cip_yer = Vector2(-1.0, 0.0)
 	_giris_plan.clear()
@@ -242,6 +257,8 @@ func _temizle() -> void:
 
 func _servisler_kalkti() -> void:
 	# araçlar, şoför, hostes ve çocuklar gider; satıcılar ve öğretmen kalır
+	if SERVIS_GIT:
+		_servis_gonder()
 	for n in _parca:
 		if is_instance_valid(n) and bool((n as Node).get_meta("servis", false)):
 			(n as Node).queue_free()
@@ -625,6 +642,48 @@ func _cip_cik_adim(delta: float) -> void:
 			_cip.position = Vector3(cp.x, TR.at(cp.x, cp.y), cp.y)
 			if yol > 45.0 or tt > 9.0:
 				_cip_kaldir()
+
+
+# v331: servis araçlarını _parca'dan alıp sırayla kaldırır; şoför + hostes biner (silinir).
+func _servis_gonder() -> void:
+	var kalan_p: Array = []
+	var sira: int = 0
+	for n in _parca:
+		if is_instance_valid(n) and bool((n as Node).get_meta("servis", false)) and n is Node3D:
+			var p3: Vector3 = (n as Node3D).position
+			_giden.append({"n": n, "p0": Vector2(p3.x, p3.z), "t": -1.5 * float(sira)})
+			sira += 1
+		else:
+			kalan_p.append(n)
+	_parca = kalan_p
+	var kalan: Array = []
+	for e in _kisiler:
+		if String(e["tip"]) == "sofor" or String(e["tip"]) == "hostes":
+			if is_instance_valid(e["n"]):
+				(e["n"] as Node).queue_free()
+		else:
+			kalan.append(e)
+	_kisiler = kalan
+
+
+func _giden_adim(delta: float) -> void:
+	var kalan: Array = []
+	for g in _giden:
+		var n = g["n"]
+		if n == null or not is_instance_valid(n):
+			continue
+		var t: float = float(g["t"]) + delta
+		g["t"] = t
+		if t > 1.0:
+			var tt: float = t - 1.0               # ilk saniye motor çalışıyor
+			var yol: float = 0.8 * tt * tt
+			var p: Vector2 = Vector2(g["p0"]) + _r * yol
+			(n as Node3D).position = Vector3(p.x, TR.at(p.x, p.y), p.y)
+			if yol > 50.0 or tt > 9.0:
+				(n as Node).queue_free()
+				continue
+		kalan.append(g)
+	_giden = kalan
 
 
 func _servis_koy(mp: Vector2, j: int, rr: RandomNumberGenerator) -> void:

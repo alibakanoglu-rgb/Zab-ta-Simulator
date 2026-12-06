@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v331 — 06.12.2026 (test bekliyor)
+- **Okul servisleri sırayla kalkıp gidiyor (D2c kalan).** Çıkışta 16.30'da servis minibüsleri artık bir anda yok olmuyor: şoför ve hostes biniyor, servisler birer buçuk saniye arayla motor çalıştırıp yol boyunca yavaşça hızlanarak uzaklaşıyor.
+- Sabah da aynısı: 08.24'te, çocuklar indikten sonra servisler sırayla kalkıyor (eskiden 08.35'te hepsi birden kayboluyordu).
+- **Test:** hafta içi 16.25'te bir okulun (Süleymaniye İlkokulu, Kadıköy Lisesi...) önünde bekle.
+- **Riskler:** servis giderken trafikteki araçlarla çarpışmaz, içlerinden geçebilir; yol bitince (50 m) silinir. **Kapatma:** `world3d/okul_cikisi3d.gd` → `SERVIS_GIT = false`.
+
 ## v330 — 06.12.2026 (test bekliyor)
 - **Vapurların kıçındaki bayrak artık gerçek Türk bayrağı (v326 devamı).** Eskiden düz kırmızı bir kutuydu; şimdi hilal-yıldızlı, kumaş gibi dalgalanan bayrak, vapurun gidişine göre kıça doğru açılıyor ve direkle birlikte sallanıyor.
 - **Kız Kulesi'nin tepesindeki bayrak** da aynı dalgalanan bayrağa geçti; rüzgârın yönüne dönüyor, uzaktan (400 m) görünüyor.
