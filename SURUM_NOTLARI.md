@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v266 — 06.12.2026 (test bekliyor)
+- **Kedinin gece dağıttığı çöp sabaha kalıyor (D7c devamı).** Gece kedinin konteynerden çekip yırttığı poşetin dağınığı (v260) artık 08.00'de sihirle kaybolmuyor: sabah 10.00'a kadar kaldırımda duruyor.
+- **Şafakta martılar:** 06.00'dan itibaren kedi çekiliyor, dağınığa 2-4 martı iniyor; gagalıyor, birbirini kovalıyor. 4 m'ye yaklaşınca çığlık atıp havalanıyorlar, yarım dakika sonra geri iniyorlar.
+- **Sabah çöpçüsü:** 07.00-09.10 arası her dağınığa kendi saatinde turuncu yelekli çöpçü abi geliyor: kaldırım boyunca yanaşıyor, süpürüyor (toz kalkıyor), çöpü yığıp yeni poşete dolduruyor ve gidiyor; martılar onu görünce dağılıyor. Yanındayken **E:** faraşı tutup yardım et (iş hemen biter, Vicdan +1) ya da sohbet ("Bu kedi her gece aynı konteyner. Ben ona Necati diyorum.").
+- Dağınığı gece kendin topladıysan sabah ne martı ne çöpçü gelir; sabah toplarsan martılar sana çatıdan kırgın kırgın bağırır.
+- **Test:** 19.00'dan sonra konteynerli bir sokakta kedi sahnesini izle (v260), sonra bekleyerek (1 oyun dakikası = 1 sn) sabah 06.00-09.30'a gel ve aynı konteynere dön.
+- **Riskler:** düşük. Çöpçü kaldırım boyunca konteynerin yanından yürür; dar kaldırımda bir direğin içinden geçebilir (çarpışma yok). Sahne yalnız gece gerçekten oynamışsa sabaha kalır.
+- **Kapatma:** `world3d/kedi_cop3d.gd` → `MARTI_ON = false` (martılar) / `SABAH_ON = false` (çöpçü); ikisi de kapalıysa eski gibi 08.00'de kaybolur. Tümü: `ENABLED = false`.
+
 ## v265 — 06.12.2026 (test bekliyor)
 - **Yolu kapatan mikser ve tanker artık trafiği gerçekten durduruyor (D-İNŞAAT b + D8b).** Şantiye önüne yanaşan beton mikseri (10.00-15.00) ve su kesintisinde çeşme önüne gelen SUDAŞ tankeri durdukları şeridi kapatıyor: o şeritteki arabalar arkalarında durup kuyruk oluyor (öteki şerit akmaya devam ediyor), araçların içinden geçme bitti.
 - Kuyruktakiler yakındaysan korna çalıp söyleniyor: "Çek şu kamyonu!", "Beş dakika dedin, yarım saat oldu!", "Ver şu betonu da gidelim!"
