@@ -26,6 +26,7 @@ const R_PANO: float = 240.0
 const R_AFIS: float = 110.0
 const YENILE_M: float = 70.0
 const WALK_Y: float = 0.15
+static var PANOLAR: Array = []               # v264: [Vector3 yüz merkezi (dünya), yükseklik (yerden), Color fon, Vector2 p] (islak_yansima3d okur)
 const ILAN: Array = [
 	["KAYIP KEDİ", "Adı Pamuk. Beyaz, bir gözü mavi. Bulana ödül: sonsuz minnet."],
 	["EVDEN EVE NAKLİYAT", "Asansörlü, sigortalı, sabırlı. 5. kat ve piyano: ek ücret."],
@@ -161,6 +162,7 @@ func _kur(pm: Vector2) -> void:
 	_root.name = "Reklam"
 	add_child(_root)
 	_nokta.clear()
+	PANOLAR.clear()
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var gl: SurfaceTool = SurfaceTool.new()
@@ -270,6 +272,8 @@ func _pano(st: SurfaceTool, gl: SurfaceTool, a: Dictionary, caps: Array) -> void
 		_yazi(String(rk.get("slogan", "")), dis, y0 + alt + 0.08 + bant * 0.5, n * float(sy), 22 if mega else 16, fon.darkened(0.5), g)
 		if ruhsat:
 			_kutu(st, yuz + n * float(sy) * 0.006 + al * (ha - 0.2), al, n, 0.06, 0.004, y0 + alt + 0.02, y0 + alt + 0.07, Color(0.85, 0.85, 0.2))
+	var ym: float = (alt + ust) * 0.5 + WALK_Y
+	PANOLAR.append([Vector3(p.x, y0 + ym - WALK_Y, p.y), ym, fon, p])
 	_nokta.append({"p": p - n * 0.6, "tur": "pano", "k": "pano_%d_%d" % [tx, ty], "i": 0, "ruhsat": ruhsat, "mega": mega,
 		"marka": String(rk.get("marka", ""))})
 

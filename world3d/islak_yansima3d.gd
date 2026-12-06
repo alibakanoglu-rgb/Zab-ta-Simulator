@@ -12,7 +12,9 @@ extends Node3D
 #  * v253: oyuncunun kendi aracı (zabıta kamyoneti) — arkadan bakarken stop lambaları (fren yapınca parlar), karşıdan
 #    bakarken farlar ve tepedeki turuncu-mavi döner lambanın asfaltta yanıp sönen yansıması; dükkân tabelasının kendi
 #    renginde (kategori rengi: eczane yeşil, kasap kırmızı...) dar ikinci bir şerit (neon yansıması).
-# KAPATMA: ENABLED = false. Yalnız v229 eki: ISIK = false. Yalnız v253 ekleri: OYUNCU = false, NEON = false.
+#  * v264: kavşak LED ekranlarının (led_ekran3d) kehribar ve reklam panolarının (reklam3d CLP/megalight) fon renginde
+#    geniş yansıması; yansıma iki yönden de (pano iki yüzlü) gelir, kesintide söner.
+# KAPATMA: ENABLED = false. Yalnız v229 eki: ISIK = false. Yalnız v253 ekleri: OYUNCU = false, NEON = false. v264: REKLAM = false.
 
 const ENABLED: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
@@ -35,6 +37,11 @@ const VITRIN_R: Color = Color(1.0, 0.88, 0.7)
 const ISIK_R: Array = [Color(0.25, 1.0, 0.45), Color(1.0, 0.7, 0.12), Color(1.0, 0.12, 0.08)]
 const OYUNCU: bool = true                   # v253: oyuncu aracının far/stop/tepe lambası yansıması
 const NEON: bool = true                     # v253: tabela renginde dar yansıma şeridi
+const REKLAM: bool = true                   # v264: LED ekran + reklam panosu yansıması
+const REKLAM_N: Array = [0, 4, 7]
+const LED_R: Color = Color(1.0, 0.62, 0.12)
+const LED = preload("res://world3d/led_ekran3d.gd")
+const RK = preload("res://world3d/reklam3d.gd")
 
 var w = null
 var _mm: MultiMesh = null
@@ -123,6 +130,8 @@ func _process(delta: float) -> void:
 	if ISIK:
 		_isiklar(cp, mini(lim, _n + int(ISIK_N[q])), wet)
 		_vitrinler(cp, mini(lim, _n + int(VITRIN_N[q])), wet)
+	if REKLAM:
+		_reklamlar(cp, mini(lim, _n + int(REKLAM_N[q])), wet)
 	_lambalar(cp, lim, wet)
 	_mm.visible_instance_count = _n
 
@@ -291,6 +300,30 @@ func _vitrinler(cp: Vector3, lim: int, wet: float) -> void:
 				var nc: Color = Color(tc.r / mx, tc.g / mx, tc.b / mx) * 0.85
 				var th: float = clampf(rp.y - TR.at(rp.x, rp.z), 2.0, 6.0)
 				_serit(cp, Vector3(rp.x + o.x, rp.y, rp.z + o.z), th, nc, 0.55, wet, float(int(e[3]) % 53) * 0.019 + 0.3)
+
+
+# v264: LED ekranı (kehribar) ve reklam panosu (fon rengi, açık tonlu) yansımaları; en yakınlar önce.
+func _reklamlar(cp: Vector3, lim: int, wet: float) -> void:
+	var aday: Array = []
+	for e in LED.ISIKLAR:
+		var a: Array = e
+		var lp: Vector3 = a[0]
+		var d2: float = Vector2(lp.x - cp.x, lp.z - cp.z).length_squared()
+		if d2 < 60.0 * 60.0 and not EKES.karanlik(a[2] as Vector2):
+			aday.append([d2, lp, float(a[1]), LED_R * 0.8, 1.5])
+	for e in RK.PANOLAR:
+		var a: Array = e
+		var lp: Vector3 = a[0]
+		var d2: float = Vector2(lp.x - cp.x, lp.z - cp.z).length_squared()
+		if d2 < 55.0 * 55.0 and not EKES.karanlik(a[3] as Vector2):
+			var fc: Color = (a[2] as Color).lerp(Color(1, 1, 1), 0.35)
+			aday.append([d2, lp, float(a[1]), fc * 0.75, 1.25])
+	aday.sort_custom(func(x, y) -> bool: return float(x[0]) < float(y[0]))
+	for i in aday.size():
+		if _n >= lim:
+			return
+		var e2: Array = aday[i]
+		_serit(cp, e2[1], float(e2[2]), e2[3], float(e2[4]), wet, float(i % 37) * 0.027 + 0.5)
 
 
 # Kameraya en yakın sokak lambaları (isik_konisi3d / atmosphere3d ile aynı kural).

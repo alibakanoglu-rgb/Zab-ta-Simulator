@@ -12,6 +12,7 @@ const VM = preload("res://world3d/vehicle_mesh.gd")
 const TR = preload("res://world3d/terrain3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const EKES = preload("res://world3d/elektrik_kesinti3d.gd")   # v249
+static var ISIKLAR: Array = []              # v264: [Vector3 ekran merkezi (dünya), yükseklik (yerden), Vector2 p] (islak_yansima3d okur)
 const PX: float = 8.0
 const T_STREET: int = 1
 const T_PLAZA: int = 2
@@ -113,6 +114,7 @@ func _kur(me: Vector2) -> void:
 	if _root != null and is_instance_valid(_root):
 		_root.queue_free()
 	_ekranlar.clear()
+	ISIKLAR.clear()
 	_root = Node3D.new()
 	_root.name = "LedEkran"
 	add_child(_root)
@@ -182,6 +184,7 @@ func _ekran(st: SurfaceTool, es: SurfaceTool, p: Vector2, n: Vector2, sira: int)
 	_kutu(st, o, b, Vector3(0.0, 4.55, 0.0), Vector3(2.8, 1.05, 0.22), siyah)
 	_kutu(st, o, b, Vector3(0.0, 5.12, 0.0), Vector3(2.9, 0.08, 0.3), gri)
 	_kutu(es, o, b, Vector3(0.0, 4.55, 0.0), Vector3(2.6, 0.88, 0.24), Color(1, 1, 1))
+	ISIKLAR.append([o + Vector3(0.0, 4.55, 0.0), 4.7, p])
 	var lbs: Array = []
 	for sd in [1.0, -1.0]:
 		var lb: Label3D = Label3D.new()

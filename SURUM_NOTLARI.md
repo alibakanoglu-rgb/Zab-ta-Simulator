@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v264 — 06.12.2026 (test bekliyor)
+- **Islak asfaltta LED ekran ve reklam panosu yansıması (D-GRAFİK a — grafik turu).** Yağmurlu gecede kavşaklardaki belediye LED ekranlarının kehribar ışığı ve cadde kenarındaki ışıklı reklam panolarının (CLP / megalight) kendi fon renginde (mavi, kırmızı, yeşil...) geniş, dalgalı yansıması asfaltta kameraya doğru uzanıyor — GTA gecelerindeki renkli ışık çizgileri artık sokak lambası ve arabalarla sınırlı değil.
+- Yansıma yalnız ekran/pano yanıyorken: elektrik kesintisi alanında söner.
+- Kalite: Düşük kapalı, Orta 4, Yüksek 7 en yakın kaynak (öncelik araç ve trafik ışığında; şerit bütçesi aynı).
+- **Test:** yağmurlu bir gecede (Esc → hava ya da yağmur bekle) geniş bir caddede reklam panosuna ve kavşaktaki LED ekrana doğru yürü; asfalta bak.
+- **Riskler:** düşük. Pano yansıması lamba yansımalarıyla aynı şerit bütçesini paylaşır; çok kalabalık kavşakta uzaktaki sokak lambası yansımaları biraz azalabilir.
+- **Kapatma:** yalnız bu ek: `world3d/islak_yansima3d.gd` → `REKLAM = false`; tüm yansımalar: `ENABLED = false`.
+
 ## v263 — 06.12.2026 (test bekliyor)
 - **Sepet gerçek bakkala iniyor (D8c devamı).** Balkondan sepet sarkıtan teyzenin çırağı artık rastgele yönden değil, 70 m içindeki en yakın gerçek bakkal/marketin (haritadaki market mekânları: Hamdi Bakkal, Vefa Manavı, BAM Beyazıt...) tarafından geliyor ve o tarafa dönüyor; dükkân yakınsa kısa, uzaksa uzun yürüyor. Teyze bazen dükkânın adıyla sesleniyor: "Hamdi Bakkal! Sepet iniyor, ekmek!"
 - **Sabah simitçisi:** 11.00'e kadar sepetlerin üçte biri simitçiye iniyor: "Simitçiii! Üç simit, bir de poğaça!" — tablalı simitçi geliyor, sepete susamlı simitleri koyuyor; teyze "Simitçi, yarın da gel!" diye sepeti çekiyor.
