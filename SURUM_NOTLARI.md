@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v277 — 06.12.2026 (test bekliyor)
+- **Tekneler ve vapurlar gördüğün dalgayla sallanıyor (G-GRAFİK (g) — grafik turu).** Su yüzeyindeki uzun dalgaların aynısı artık teknelere de işliyor: dalga tepesi altından geçerken tekne yükseliyor, pruva ile kıç arasındaki farkla baş vuruyor, iki yanı arasındaki farkla yalpa yapıyor.
+- Rıhtıma yan yana bağlı tekneler eskiden hep birlikte aynı ritimde sallanırdı; şimdi dalga geçtikçe sırayla kalkıp iniyorlar.
+- Trafikteki vapurlar, araba vapurları ve Haliç vapurları da hafifçe iner-kalkar ve baş vurur (büyük gövde olduğu için sakin). Binmiş olduğun vapur ve yakınındakiler oynamaz (güverte sabit kalsın diye).
+- Yağmurlu/ıslak havada sallantı biraz büyüyor.
+- **Test:** Eminönü / Karaköy rıhtımında bağlı teknelere bir süre bak; sonra iskeleden geçen vapuru izle. Yağmurda tekrar bak.
+- **Riskler:** düşük. Vapur iskeleye yanaşırken birkaç santim iner-kalkar; iskele tahtasıyla arada küçük oynama görünebilir.
+- **Kapatma:** `world3d/dalga3d.gd` → `ENABLED = false` (eski sinüs sallantısı geri gelir, vapurlar düz gider).
+
 ## v276 — 06.12.2026 (test bekliyor)
 - **Cuma çift sıra parkına müdahale (D10b devamı).** Cami önündeki ikinci sıra araçların yanına gidince artık E ile seçenek çıkıyor:
   - **Ön cama uyarı kâğıdı:** iki aracın camında "5 dk" kâğıdının yanında sarı uyarı kâğıdı beliriyor (Amir +1).

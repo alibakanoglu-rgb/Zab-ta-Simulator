@@ -12,6 +12,7 @@ const PM = preload("res://world3d/props_mesh.gd")
 const AC = preload("res://world3d/arac_cesit.gd")     # v84 U6 araç çeşitliliği
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler (TR.ENABLED)
 const AGOLGE = preload("res://world3d/ayak_golge3d.gd")   # v271 uzak kalabalık gölgesi kaydı
+const DLG = preload("res://world3d/dalga3d.gd")   # v277 vapurların dalgada sallanması (dalga3d.gd ENABLED)
 const TV3 = preload("res://world3d/tramvay3d.gd")     # v107 ACİL eklemli T1 (TV3.ENABLED)
 const HV = preload("res://world3d/halic_vapur3d.gd")  # v92 U3m-b Haliç tipi vapur (HV.ENABLED)
 const VEH_KINDS: Array = ["car", "classic", "taxi", "dolmus", "bus", "tram", "nostalji", "vapur", "araba_vapur", "metrobus", "halic_vapur",
@@ -1188,6 +1189,8 @@ func _update_vehicles() -> void:
 			var vxf: Transform3D = Transform3D(TR.tilt(w, yaw_of(pose[1]), 2.0), w)   # v56: yokuşa yatık
 			if k == "halic_vapur":
 				vxf = HV.xf(vxf)                      # v92: pruva ucu sabit, kısa ve dar gövde
+			if y == WATER_Y and DLG.ENABLED and not (main.vapur.riding and w.distance_to(me) < 60.0):
+				vxf = DLG.gemi(vxf, 32.0 if k != "halic_vapur" else 22.0, 9.0, 1.0)   # v277 dalgayla iner-kalkar, baş vurur
 			mm2.set_instance_transform(n, vxf)
 
 

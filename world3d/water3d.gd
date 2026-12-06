@@ -18,6 +18,7 @@ const BOAT_MAX: int = 120
 const BOAT_R: float = 260.0
 const GULLS: int = 22
 const SL = preload("res://world3d/shore_life3d.gd")
+const DLG = preload("res://world3d/dalga3d.gd")   # v277 dalgaya göre sallantı (ENABLED)
 const GRANITE: Color = Color(0.78, 0.76, 0.72)
 const IRON: Color = Color(0.1, 0.1, 0.11)
 
@@ -240,6 +241,7 @@ func _process(delta: float) -> void:
 	var night: float = float(nt) if nt != null else 0.0
 	material.set_shader_parameter("night", night)
 	material.set_shader_parameter("wet", float(wt) if wt != null else 0.0)
+	DLG.islak = float(wt) if wt != null else 0.0     # v277
 	_gull_mat.set_shader_parameter("night", night)
 	var f: Vector3 = Vector3(city.focus_px.x / 8.0, 0.0, city.focus_px.y / 8.0)
 	_scan_t -= delta
@@ -258,6 +260,11 @@ func _process(delta: float) -> void:
 		var p2: Vector3 = e2[0]
 		var yaw: float = float(e2[1])
 		var ph: float = float(i) * 1.37
+		if DLG.ENABLED:
+			# v277: shader dalgasıyla eş zamanlı (dalga geçtikçe tekneler sırayla kalkar) + çok hafif rıhtım çekişi
+			var bx: Transform3D = Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.BACK, sin(_t * 0.7 + ph) * 0.012), p2)
+			_boat_mm.set_instance_transform(i, DLG.gemi(bx, 6.0, 2.2, 2.4))
+			continue
 		var b: Basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, sin(_t * 1.1 + ph) * 0.05) * Basis(Vector3.BACK, sin(_t * 0.8 + ph) * 0.025)
 		_boat_mm.set_instance_transform(i, Transform3D(b, p2 + Vector3(0, sin(_t * 1.3 + ph) * 0.07, 0)))
 	_boat_mm.visible_instance_count = _near.size()
