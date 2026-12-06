@@ -144,3 +144,84 @@ static func tente(b, st: SurfaceTool, s: int, liste: Array, wall: Color) -> void
 		var u1: float = float(ea[1])
 		var yt: float = float(ea[2])
 		_q4(b, st, s, u0 + 0.02, u1 - 0.02, yt - TENTE_H, yt, wall, wall, dk, dk, D * 1.8)   # cumba altı şeridiyle çakışmasın (önde)
+		if ZEMIN_ON and b.get("tente_zemin") != null:
+			var gu: Array = [u0 - 0.1, u0 + 0.3, u0 + (u1 - u0) - 0.3, u1 + 0.1]
+			var satir: Array = []
+			for zd in ZEMIN_D:
+				var sr: Array = []
+				for uu in gu:
+					sr.append(b._p(s, float(uu), float(zd), 0.0))
+				satir.append(sr)
+			(b.tente_zemin as Array).append(satir)
+
+
+# v308 D-GRAFİK (c) kalan "kaldırıma yarı saydam tente gölgesi": tentenin altındaki kaldırıma yumuşak kenarlı karartma.
+#  buildings3d.tente_zemin her parça (chunk) için toplanır, city3d parça bitince zemin_mesh() ile tek bir yarı saydam,
+#  ışıksız (unshaded) mesh kurar (parçanın çocuğu; parça silinince gider). Köşe yüksekliği arazi + kaldırım (0,15 m)
+#  + 2 cm. Izgara 4 (boyuna) × 3 (derinlik): duvar dibi ve tentenin altı koyu, dış kenar ve iki yan sönümlü.
+#  Gece/gündüz farkı alfa ile: GECE_K (gece lamba ışığında gölge zayıf). KAPATMA: ZEMIN_ON = false.
+const ZEMIN_ON: bool = true
+const ZEMIN_D: Array = [0.02, 0.95, 1.45]   # duvardan uzaklık (m): koyu, koyu, sönük
+const ZEMIN_A: float = 0.3                  # en koyu alfa (gündüz)
+const ZEMIN_Y: float = 0.172                # kaldırım üstü (0,15 m + bordür 0,16 m üstü)
+const ZEMIN_GOR: float = 90.0
+const TR3 = preload("res://world3d/terrain3d.gd")
+static var _zmat: StandardMaterial3D = null
+
+
+static func zemin_mat() -> StandardMaterial3D:
+	if _zmat == null:
+		_zmat = StandardMaterial3D.new()
+		_zmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_zmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_zmat.vertex_color_use_as_albedo = true
+		_zmat.albedo_color = Color(1.0, 1.0, 1.0, 1.0)
+		_zmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_zmat.render_priority = -1
+	return _zmat
+
+
+# Gün ışığına göre gölge koyuluğu (world3d her birkaç saniyede bir çağırabilir; çağrılmazsa gündüz değeri).
+static func zemin_isik(gunduz: float) -> void:
+	var m: StandardMaterial3D = zemin_mat()
+	m.albedo_color = Color(1.0, 1.0, 1.0, lerpf(0.45, 1.0, clampf(gunduz, 0.0, 1.0)))
+
+
+static func zemin_mesh(liste: Array) -> MeshInstance3D:
+	if not ENABLED or not ZEMIN_ON or liste.is_empty():
+		return null
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var au: Array = [0.0, 1.0, 1.0, 0.0]
+	var ad: Array = [1.0, 0.85, 0.0]
+	for e in liste:
+		var g: Array = e
+		var pts: Array = []
+		var cols: Array = []
+		for r in 3:
+			var sr: Array = g[r]
+			var pr: Array = []
+			var cr: Array = []
+			for c in 4:
+				var p: Vector3 = sr[c]
+				p.y = TR3.at(p.x, p.z) + ZEMIN_Y
+				pr.append(p)
+				cr.append(Color(0.0, 0.0, 0.0, ZEMIN_A * float(au[c]) * float(ad[r])))
+			pts.append(pr)
+			cols.append(cr)
+		for r in 2:
+			for c in 3:
+				var q: Array = [[r, c], [r, c + 1], [r + 1, c + 1], [r, c], [r + 1, c + 1], [r + 1, c]]
+				for ij in q:
+					var i: int = int(ij[0])
+					var j: int = int(ij[1])
+					st.set_color(cols[i][j])
+					st.set_normal(Vector3.UP)
+					st.add_vertex(pts[i][j])
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.name = "TenteZemin"
+	mi.mesh = st.commit()
+	mi.material_override = zemin_mat()
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = ZEMIN_GOR
+	return mi

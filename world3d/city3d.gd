@@ -531,6 +531,8 @@ func _build_chunk(k: Vector2i) -> void:
 		_bld.flush_ads(mi2)                       # v35 kalkan duvarı reklam yazıları
 	TR.cull(mi2)                                  # v56: tepe yüksekliği sınır kutusunda yok
 	TR.lift_children(mi2)                         # v56: yazılar yokuşta zemine otursun
+	if Bld.ENABLED:
+		_bld.flush_tente_zemin(mi2)               # v308 kaldırıma yarı saydam tente gölgesi (balkon_golge3d ZEMIN_ON)
 	if sdet != null:
 		var arr: Array = sdet.commit_to_arrays()
 		var verts = arr[Mesh.ARRAY_VERTEX]

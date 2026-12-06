@@ -858,6 +858,7 @@ func _update_daylight() -> void:
 	var day: float = clampf(elev * 2.5, 0.0, 1.0)
 	sun.rotation = Vector3(-deg_to_rad(maxf(elev * 65.0, 8.0)), deg_to_rad(-40.0 + (h - 6.0) * 10.0), 0.0)
 	sun.light_energy = lerpf(0.12, 1.15, day)
+	preload("res://world3d/balkon_golge3d.gd").zemin_isik(day)     # v308 kaldırım tente gölgesi gece zayıflar
 	sun.light_color = Color(1.0, 0.92, 0.82).lerp(Color(0.55, 0.62, 0.9), 1.0 - day)
 	sky_mat.sky_top_color = Color(0.06, 0.08, 0.16).lerp(Color(0.3, 0.52, 0.82), day)
 	sky_mat.sky_horizon_color = Color(0.12, 0.13, 0.22).lerp(Color(0.72, 0.8, 0.88), day)

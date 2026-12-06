@@ -85,6 +85,7 @@ var _wood_ax: int = 0
 var _wood_ay: int = 0
 var _round: bool = false       # v104: pahlı köşede kavisli balkon (kose3d)
 var _carsi: bool = false       # v103: çarşı dükkânı zemin katı (carsi3d)
+var tente_zemin: Array = []     # v308 kaldırım tente gölgesi köşeleri (balkon_golge3d.tente doldurur)
 var _worn: bool = false        # v99: yıpranmış cephe (yipranma3d; facade_life çamaşır sıklığı)
 
 
@@ -837,6 +838,15 @@ func _plaza(st: SurfaceTool, sd: SurfaceTool, street: Array, tx: int, ty: int, h
 # v35: parça kurulurken boyanan duvar reklamlarının yazıları (city3d._build_chunk çağırır)
 func ads_begin() -> void:
 	_pc.ads_begin()
+	tente_zemin = []                    # v308 parça başına kaldırım tente gölgesi (BG.tente doldurur)
+
+
+# v308: parçanın tente kaldırım gölgelerini tek yarı saydam mesh olarak parent'a ekle.
+func flush_tente_zemin(parent: Node3D) -> void:
+	var mi: MeshInstance3D = BG.zemin_mesh(tente_zemin)
+	tente_zemin = []
+	if mi != null:
+		parent.add_child(mi)
 
 
 func flush_ads(parent: Node3D) -> void:

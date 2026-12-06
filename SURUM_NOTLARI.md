@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v308 — 06.12.2026 (test bekliyor)
+- **Tentelerin kaldırıma gölgesi (D-GRAFİK c, v303 devamı).** Dükkân tentelerinin altındaki kaldırım artık hafifçe kararıyor: duvar dibinden tentenin ucuna kadar yumuşak bir gölge, iki yanı ve dış kenarı sönerek bitiyor. Tenteli dükkân sıraları "yere oturmuş" görünüyor.
+- Gölge gündüz belirgin, akşam-gece yarı yarıya zayıflıyor (lamba ışığında sert gölge olmaz).
+- Çarşı sokaklarında art arda tenteler kesintisiz bir gölge bandı oluşturuyor.
+- **Test:** gündüz bir ana caddede (Beyoğlu, Kadıköy, Eminönü çarşı sokakları) tenteli dükkânların önüne yaklaş; akşamüstü tekrar bak.
+- **Riskler:** düşük-orta; kaldırımı olmayan bir cephede gölge yoldan 17 cm yukarıda süzülebilir; çok eğimli sokakta gölgenin bir köşesi kaldırıma gömülebilir. Yarı saydam katman parça başına tek mesh (FPS etkisi küçük, 90 m'den uzakta çizilmez).
+- **Kapatma:** `world3d/balkon_golge3d.gd` → `ZEMIN_ON = false`.
+
 ## v307 — 06.12.2026 (test bekliyor)
 - **Güvercin "hediyesi" (D8b kalan).** Meydanda güvercin sürüsünün ortasından geçip bir anda 8+ kuşu havalandırırsan, bazen (günde en çok bir kez) omzuna sıcak bir hediye düşüyor: sağ omzunda beyaz leke ve önden inen damla görünür. Yemci teyze: "Uğurdur evladım, uğur!"
 - **Balkon halı tozu da artık görünür:** tepene toz yağınca iki omzun gri tozla kaplanıyor.
