@@ -23,6 +23,7 @@ extends Node3D
 const ENABLED: bool = true
 const PX: float = 8.0
 const KR = preload("res://world3d/karakter3d.gd")
+const SEM = preload("res://world3d/semsiye_ek3d.gd")   # v281
 const TR = preload("res://world3d/terrain3d.gd")
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const PS = preload("res://world3d/ic_sablon/personel3d.gd")
@@ -590,6 +591,8 @@ func _kisi(model: String, tip: String, p: Vector2, bak: Vector2, kip: String, sd
 	if tip == "sofor" or tip == "hostes":
 		n.set_meta("servis", true)
 	_kisiler.append({"d": d, "n": n, "tip": tip, "p": p, "kip": kip, "sd": sd})
+	if tip == "veli" or tip == "veli_g":
+		SEM.tak(n, int(sd * 13.0) + int(p.x * 3.0), w)   # v281 yağmurda şemsiyeli veliler
 
 
 func _satici(tip: String, p: Vector2, rr: RandomNumberGenerator) -> void:

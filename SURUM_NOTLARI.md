@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v281 — 06.12.2026 (test bekliyor)
+- **Yağmurda şemsiyeli veliler ve cemaat (D2c devamı).** Yağmur yağarken okul önündeki veliler (çıkışta bekleyenler ve sabah çocuğunu kapıya getirenler) ile Cuma cami önü kalabalığının çoğu artık açık şemsiye taşıyor; yaklaşık her on kişiden yedisi, kalanı kapüşonuna güveniyor.
+- Şemsiyeler sokaktaki yayaların şemsiyeleriyle aynı biçimde; renkler kişiye göre (siyah, lacivert, bordo, yeşil, hardal, mor, gri, krem, petrol). Gölge düşürüyorlar.
+- Veli çocuğunu alıp yürürken şemsiye de onunla gidiyor.
+- **Test:** yağmurlu bir hafta içi sabah 08.00 civarı ya da 15.30-16.30 arası bir okulun önüne git; yağmurlu bir Cuma 12.30-14.00 cami önüne bak.
+- **Riskler:** düşük. Şemsiye sahne kurulurken yağıyorsa takılır; yağmur sonradan başlarsa o sahnede şemsiye çıkmaz (sonraki kurulumda gelir). Kol pozu şemsiyeyi tutmuyor (sokak yayalarındaki gibi).
+- **Kapatma:** `world3d/semsiye_ek3d.gd` → `ENABLED = false`.
+
 ## v280 — 06.12.2026 (test bekliyor)
 - **Su birikintisinde ışık yansıması ayna gibi keskin (D-GRAFİK (a) — grafik turu).** Yağmurlu gecede asfalttaki lamba, far, stop, trafik ışığı, vitrin ve reklam yansımaları artık birikintinin üstüne gelince daralıp parlıyor ve neredeyse kıpırdamıyor; birikintiden çıkınca yine ıslak asfaltın geniş, dalgalı ışık şeridine dönüşüyor.
 - Birikinti deseni zemin shader'ıyla aynı formülden hesaplandığı için keskin yansıma tam görünen su birikintisinin içinde kalıyor; tek bir ışık şeridi asfalttan birikintiye geçerken bulanıktan keskine dönüyor.

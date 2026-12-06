@@ -19,6 +19,7 @@ extends Node3D
 
 const ENABLED: bool = true
 const KR = preload("res://world3d/karakter3d.gd")
+const SEM = preload("res://world3d/semsiye_ek3d.gd")   # v281
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const TR3 = preload("res://world3d/terrain3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
@@ -471,6 +472,7 @@ func _kisi(ad: String, p: Vector2, bak: Vector2, kip: String, sd: float) -> void
 	var b: Vector2 = bak.normalized() if bak.length() > 0.01 else Vector2(0, 1)
 	nd.rotation.y = atan2(-b.x, -b.y)
 	_kisiler.append([d, kip, sd])
+	SEM.tak(nd, int(sd * 17.0) + int(p.y * 5.0), w)   # v281 yağmurda şemsiye
 
 
 # ---------- etkileşim ----------
