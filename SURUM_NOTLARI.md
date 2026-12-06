@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v283 — 06.12.2026 (test bekliyor)
+- **Balkondan düşen çamaşır (detay defteri §3 sokak olayı).** Gündüz 09.00-18.00, yağmursuz günlerde, çevrendeki çamaşır ipli balkonlardan birinden ara sıra (günde en çok 3) bir çamaşır savrularak, dönerek kaldırıma süzülüyor: çiçekli nevresim, amcanın atleti, tek çorap, okul gömleği, bebek tulumu, eşofman altı.
+- Balkona teyze çıkıp el sallıyor, tepesinde sesleniyor ("Çorabın teki! Hep teki gidiyor zaten!").
+- **E (çamaşırın yanında):** yukarı seslen, teyze sepet sarkıtsın (Vicdan +1) · apartmana çıkıp kapıya teslim et (12 dk, Vicdan +2, börek: enerji +4) · dokunma, teyze insin.
+- Kimse almazsa birkaç dakika sonra teyze terlikle inip alıyor; yakındaysan bir de laf ediyor.
+- **Test:** gündüz, yağmursuz bir günde apartmanlı (balkonlarında çamaşır ipi olan) bir sokakta birkaç dakika dolaş; düşüş anında yakındaysan bildirim gelir.
+- **Riskler:** düşük. Teyze balkondaki çamaşırların içinde durabilir; çamaşır park etmiş bir aracın içinden geçerek yere inebilir (araçlarla çarpışma yok).
+- **Kapatma:** `world3d/camasir_dus3d.gd` → `ENABLED = false`.
+
 ## v282 — 06.12.2026 (test bekliyor)
 - **Hafta sonu sabahı kaldırıma taşan kahvaltı (D10b haftalık ritim).** Pazar 09.00-12.30 (Cumartesi 09.30-11.30, daha sakin) kafe, kahvaltıcı, börekçi, pastane, lokanta önlerinde kaldırıma 2-4 masa taşıyor: örtülü plastik masalar, renkli sandalyeler, masada serpme kahvaltı tabakları, sucuklu yumurta sahanı, çaydanlık ve ince belli bardaklar.
 - Masalarda oturan aileler yiyip sohbet ediyor; tepsili garson kapıyla masalar arasında dolaşıyor. Pazar 09.30-12.00 kapının yanında sıra bekleyenler var, tepelerinde sıra replikleri ("Rezervasyon yaptırmıştık..."). Kapıda "SERPME KAHVALTI" ayaklı kara tahta.
