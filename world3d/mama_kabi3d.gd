@@ -9,6 +9,9 @@ extends Node3D
 #   - "sonra bakarım".
 #  Dolunca kap dolu çizilir, kedi başını eğip yer; günün ilk doldurması Vicdan +1. Doldurulan kap o yarım gün dolu kalır.
 # v305: kedi teyzesi Saadet Hanım (kedi_hayat3d) bir köşede mama döktüğünde o köşenin kabı da dolar (teyze_doldur).
+# v312 kalan "köpek mama kabı": sokak köpeklerinin (kulağı sarı küpeli, uyuyan) metal kabının da bir kısmı boş; boş kabın
+#  dibi görünür, köpek "Hav?" der. Aynı E menüsü (çantadaki mama ortak; marketten "köpek maması"); dolunca "Hav! Hav!".
+#  Kayıt: street_furniture3d._dog → furniture_life.add_dog_bowl. KAPATMA: KOPEK_ON = false.
 # Bağlar: street_furniture3d._cats → furniture_life.add_bowl; world3d.setup → ek_etkilesim. KAPATMA: ENABLED = false.
 
 const ENABLED: bool = true
@@ -23,6 +26,12 @@ const E_M: float = 1.6
 const BOS_P: float = 0.35
 const PAKET: int = 60
 const PAKET_PORSIYON: int = 5
+const KOPEK_ON: bool = true          # v312
+const KOPEK_DOLDUR: Array = [
+	"Mamayı metal kaba döktün; tıkırtıyı duyan köpek gözünü açtı, kulağındaki sarı küpe parladı. Kalktı, kuyruğunu iki kez salladı, gömüldü.",
+	"Kap doldu. Köpek önce elini kokladı, sonra mamayı. Mama kazandı ama sen de ikinci oldun; fena değil.",
+	"Köpeğe kedi maması verdin. Burun kıvırmadı: sokakta seçici olan yaşamaz. Kuyruk sallaması pervane gibi.",
+]
 const KEDI_RENK: Array = [
 	[Color(0.85, 0.52, 0.22), Color(0.95, 0.85, 0.7)],
 	[Color(0.45, 0.45, 0.47), Color(0.85, 0.85, 0.85)],
@@ -43,6 +52,7 @@ var w = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _mat: StandardMaterial3D = null
 var _bos_mesh: ArrayMesh = null
+var _kopek_bos: ArrayMesh = null     # v312
 var _ye_mesh: Array = []             # renk başına başı eğik kedi
 var _otur_m: Array = []              # renk başına oturan kedi
 var _root: Node3D = null
@@ -99,6 +109,11 @@ func setup(wd) -> void:
 	VM.box(so, Vector3(0.0, 0.0, 0.0), Vector3(0.145, 0.004, 0.145), Color(0.17, 0.33, 0.72))   # boş kabın dibi
 	VM.box(so, Vector3(0.03, 0.003, -0.02), Vector3(0.018, 0.004, 0.012), Color(0.42, 0.27, 0.14))  # tek kırıntı
 	_bos_mesh = so.commit()
+	var sk2: SurfaceTool = SurfaceTool.new()
+	sk2.begin(Mesh.PRIMITIVE_TRIANGLES)
+	VM.box(sk2, Vector3(0.0, 0.0, 0.0), Vector3(0.185, 0.004, 0.185), Color(0.5, 0.5, 0.52))       # boş metal kabın dibi
+	VM.box(sk2, Vector3(-0.04, 0.003, 0.03), Vector3(0.02, 0.004, 0.015), Color(0.42, 0.28, 0.15))
+	_kopek_bos = sk2.commit()
 
 
 func _icerde() -> bool:
@@ -132,7 +147,7 @@ func _process(delta: float) -> void:
 	var pm: Vector2 = w.main.player.position / PX
 	var h: float = Game.hour()
 	var acik: bool = h >= 6.5 and h < 22.5 and not _icerde()
-	var anah: String = "%s|%d|%d|%d|%s" % [_yarim(), FLIFE.bowls.size(), int(floor(pm.x / 15.0)), int(floor(pm.y / 15.0)), str(acik)]
+	var anah: String = "%s|%d|%d|%d|%s" % [_yarim(), FLIFE.bowls.size() + FLIFE.dog_bowls.size() * 1000, int(floor(pm.x / 15.0)), int(floor(pm.y / 15.0)), str(acik)]
 	if anah == _anah:
 		return
 	_anah = anah
@@ -190,9 +205,37 @@ func _kur(pm: Vector2, acik: bool) -> void:
 			e["ort"] = ort
 		_kaplar.append(e)
 		_kedi_mesh(e)
+	if KOPEK_ON:
+		for b in FLIFE.dog_bowls:
+			var ba2: Array = b
+			var km: Vector2 = ba2[0]
+			if km.distance_to(pm) > YAKIN_M:
+				continue
+			var key2: String = "k" + _anahtar(km)
+			if _h(key2 + "|" + y) >= BOS_P:
+				continue
+			var kb: Vector2 = ba2[1]
+			var dolu2: bool = _dolu.has(y + "|" + key2)
+			var e2: Dictionary = {"key": key2, "mama": km, "su": kb, "dolu": dolu2, "renk": 0, "kedi": null, "ort": null, "kopek": true}
+			var bn: Node3D = Node3D.new()            # köpek başı noktası (köpek street_furniture'da sabit çizili)
+			bn.position = Vector3(kb.x, TR.at(kb.x, kb.y) + WALK_Y + 0.2, kb.y)
+			_root.add_child(bn)
+			e2["kedi"] = bn
+			if not dolu2:
+				var ort2: MeshInstance3D = MeshInstance3D.new()
+				ort2.mesh = _kopek_bos
+				ort2.material_override = _mat
+				ort2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				ort2.visibility_range_end = 30.0
+				ort2.position = Vector3(km.x, TR.at(km.x, km.y) + WALK_Y + 0.0765, km.y)
+				_root.add_child(ort2)
+				e2["ort"] = ort2
+			_kaplar.append(e2)
 
 
 func _kedi_mesh(e: Dictionary) -> void:
+	if bool(e.get("kopek", false)):
+		return
 	var kn: MeshInstance3D = e["kedi"]
 	var r: int = int(e["renk"])
 	kn.mesh = _ye_mesh[r] if bool(e["dolu"]) else _otur_m[r]
@@ -207,8 +250,15 @@ func _animasyon(delta: float) -> void:
 	var en_e: Dictionary = {}
 	for e in _kaplar:
 		var ed: Dictionary = e
-		var kn: MeshInstance3D = ed["kedi"]
+		var kn: Node3D = ed["kedi"]
 		if not is_instance_valid(kn):
+			continue
+		if bool(ed.get("kopek", false)):
+			if not bool(ed["dolu"]):
+				var L2: float = pm.distance_to(Vector2(kn.position.x, kn.position.z))
+				if L2 < en:
+					en = L2
+					en_e = ed
 			continue
 		var sd: float = _h(String(ed["key"])) * 10.0
 		if bool(ed["dolu"]):
@@ -224,8 +274,11 @@ func _animasyon(delta: float) -> void:
 	if not en_e.is_empty() and _miyav_t <= 0.0:
 		_miyav_t = _rng.randf_range(7.0, 14.0)
 		var kp: Vector3 = (en_e["kedi"] as Node3D).position
-		_balon(["Miyav?", "Mrrav...", "Miyaaav! (kaba bakar)"][_rng.randi() % 3], kp + Vector3(0.0, 0.7, 0.0))
-		Sfx.play("miyav", -8.0, _rng.randf_range(0.95, 1.2))
+		if bool(en_e.get("kopek", false)):
+			_balon(["Hav?", "Hıhh... (gözünü açıp kaba bakar)", "Hav! (kuyruk yere vurur)"][_rng.randi() % 3], kp + Vector3(0.0, 0.6, 0.0))
+		else:
+			_balon(["Miyav?", "Mrrav...", "Miyaaav! (kaba bakar)"][_rng.randi() % 3], kp + Vector3(0.0, 0.7, 0.0))
+			Sfx.play("miyav", -8.0, _rng.randf_range(0.95, 1.2))
 
 
 func _balon(s: String, p: Vector3) -> void:
@@ -276,7 +329,8 @@ func hud_prompt() -> Dictionary:
 	if i < 0:
 		return {}
 	var alt: String = "E: mamadan doldur (çantada %d)" % _porsiyon() if _porsiyon() > 0 else "E: mama al, kabı doldur"
-	return {"prompt": "Boş mama kabı", "prompt_sub": alt, "prompt_key": "E"}
+	var ad: String = "Köpeğin mama kabı boş" if bool((_kaplar[i] as Dictionary).get("kopek", false)) else "Boş mama kabı"
+	return {"prompt": ad, "prompt_sub": alt, "prompt_key": "E"}
 
 
 func key_e() -> bool:
@@ -286,6 +340,8 @@ func key_e() -> bool:
 	_aktif = i
 	var ops: Array = []
 	var bas: String = "Mama kabı boş; dibinde tek bir kırıntı. Yanındaki kedi sana bakıyor, sonra kaba, sonra yine sana."
+	if bool((_kaplar[i] as Dictionary).get("kopek", false)):
+		bas = "Metal kap boş, yalanmış parlıyor. Kulağı sarı küpeli köpek bir gözünü açtı: önce kaba, sonra sana baktı. Kuyruk yere bir kez vurdu."
 	if _porsiyon() > 0:
 		ops.append({"t": "Çantadaki mamadan doldur (%d porsiyon kaldı)" % _porsiyon(), "cb": _doldur.bind(false)})
 	elif _market_var():
@@ -320,13 +376,18 @@ func _doldur(satin: bool) -> void:
 	_kedi_mesh(e)
 	var kn: Node3D = e["kedi"]
 	kn.rotation.z = 0.0
+	var kop: bool = bool(e.get("kopek", false))
+	var l: Array = KOPEK_DOLDUR if kop else DOLDUR
 	if int(Game.flags.get("mama_vicdan_gun", -1)) != Game.day:
 		Game.flags["mama_vicdan_gun"] = Game.day
 		Game.apply_fx({"vicdan": 1})
-		Game.toast.emit(String(DOLDUR[_rng.randi() % DOLDUR.size()]) + " (Vicdan +1)")
+		Game.toast.emit(String(l[_rng.randi() % l.size()]) + " (Vicdan +1)")
 	else:
-		Game.toast.emit(String(DOLDUR[_rng.randi() % DOLDUR.size()]))
-	Sfx.play("miyav", -5.0, 1.1)
+		Game.toast.emit(String(l[_rng.randi() % l.size()]))
+	if kop:
+		_balon("Hav! Hav!", kn.position + Vector3(0.0, 0.6, 0.0))
+	else:
+		Sfx.play("miyav", -5.0, 1.1)
 	Game.stat("mama_doldur")
 
 

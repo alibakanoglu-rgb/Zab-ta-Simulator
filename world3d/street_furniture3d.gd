@@ -464,3 +464,5 @@ func _dog(sd: SurfaceTool, u0: float) -> void:
 	_b(sd, c + 0.15, c + 0.21, u - 0.35, u, y, y + 0.06, col.darkened(0.1), col.darkened(0.1))
 	_b(sd, 0.75, 0.97, u0 + 1.0, u0 + 1.22, WALK_Y, WALK_Y + 0.07, Color(0.6, 0.6, 0.62), Color(0.55, 0.55, 0.57))
 	_b(sd, 0.77, 0.95, u0 + 1.02, u0 + 1.2, WALK_Y + 0.07, WALK_Y + 0.075, Color(0.42, 0.28, 0.15), Color(0.42, 0.28, 0.15))
+	if _reg:
+		FLIFE.add_dog_bowl(_w(0.86, u0 + 1.11), _w(c + 0.18, u + 1.0))   # v312 mama_kabi3d: boş köpek kabı

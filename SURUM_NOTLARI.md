@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v312 — 06.12.2026 (test bekliyor)
+- **Köpek mama kabı (D7c kalan).** Kaldırımda uyuyan, kulağı sarı küpeli sokak köpeklerinin metal mama kabı da artık bazen boş: kabın yalanmış dibi görünüyor, yaklaşınca köpek "Hav?" diyor, kuyruğu yere vuruyor.
+- Boş kabın yanında **E**: kedi kaplarıyla aynı menü — çantadaki mamadan doldur ya da yakındaki bakkaldan paket al. Dolunca "Hav! Hav!" ve sevimli bir not ("Köpeğe kedi maması verdin. Burun kıvırmadı: sokakta seçici olan yaşamaz.").
+- Günün ilk doldurması (kedi ya da köpek fark etmez) Vicdan +1; boş kaplar sabah/akşam değişiyor (~üçte biri).
+- **Test:** ara sokaklarda yatan köpeklerin yanındaki gri metal kaba yaklaş.
+- **Riskler:** düşük; boş kap dibi, sabit çizili mamanın 1,5 mm üstüne konan ince bir levha. **Kapatma:** `world3d/mama_kabi3d.gd` → `KOPEK_ON = false`.
+
 ## v311 — 06.12.2026 (test bekliyor)
 - **Vapurların arkasında köpük izi (G-GRAFİK g kalan).** Seyirdeki vapurun kıçından arkaya, giderek genişleyip sönen kaynar beyaz bir pervane köpüğü uzanıyor; köpüklü su turkuaza açılıyor.
 - Pruvadan iki yana açılan **V biçimli dalga kolları** (Kelvin izi, ~19,5°): üzerinde kıpır kıpır beyaz sırtlar, dalga yüzeyi de kırılıyor (ışık yansıması değişir). Pruvanın iki yanında baş dalgası kabarıyor.
