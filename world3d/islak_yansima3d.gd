@@ -14,9 +14,12 @@ extends Node3D
 #    renginde (kategori rengi: eczane yeşil, kasap kırmızı...) dar ikinci bir şerit (neon yansıması).
 #  * v264: kavşak LED ekranlarının (led_ekran3d) kehribar ve reklam panolarının (reklam3d CLP/megalight) fon renginde
 #    geniş yansıması; yansıma iki yönden de (pano iki yüzlü) gelir, kesintide söner.
-# KAPATMA: ENABLED = false. Yalnız v229 eki: ISIK = false. Yalnız v253 ekleri: OYUNCU = false, NEON = false. v264: REKLAM = false.
+#  * v280: su birikintisinin üstünde yansıma keskinleşir: city.gdshader'daki birikinti deseni (aynı formül) burada da
+#    hesaplanır; birikintide şerit dar, parlak ve neredeyse kıpırtısız (ayna), ıslak asfaltta eskisi gibi geniş ve dalgalı.
+# KAPATMA: ENABLED = false. Yalnız v280 birikinti keskinliği: BIRIKINTI = false. Yalnız v229 eki: ISIK = false. Yalnız v253 ekleri: OYUNCU = false, NEON = false. v264: REKLAM = false.
 
 const ENABLED: bool = true
+const BIRIKINTI: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
 const EKES = preload("res://world3d/elektrik_kesinti3d.gd")   # v245
 const TL = preload("res://world/traffic_lights.gd")
@@ -66,19 +69,30 @@ func setup(wd) -> void:
 	sh.code = """shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
 uniform float k = 0.0;
+uniform float keskin = 1.0;
+varying vec3 wp;
+void vertex() {
+	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
 void fragment() {
 	// UV.y = 0 ışık tarafı, 1 kamera tarafı; COLOR.a = tohum
 	float x = (UV.x - 0.5) * 2.0;
 	float y = UV.y;
-	float yan = exp(-x * x * 5.0);
+	// v280: city.gdshader birikinti deseni (aynı formül) — birikintide ayna gibi keskin
+	float n = sin(wp.x * 0.83 + sin(wp.z * 0.31) * 2.0) * sin(wp.z * 0.71 + sin(wp.x * 0.27) * 2.0);
+	float pud = smoothstep(0.45, 0.75, n) * step(wp.y, 0.5) * keskin;
+	float yan = mix(exp(-x * x * 5.0), exp(-x * x * 26.0) * 1.15 + exp(-x * x * 6.0) * 0.25, pud);
 	float boy = smoothstep(0.0, 0.2, y) * (1.0 - smoothstep(0.35, 1.0, y));
 	float dal = 0.7 + 0.3 * sin(y * 46.0 + TIME * 5.0 + COLOR.a * 40.0) * sin(y * 17.0 - TIME * 3.0);
 	float kir = 0.8 + 0.2 * sin(x * 9.0 + y * 23.0 + TIME * 2.0);
-	ALBEDO = COLOR.rgb * yan * boy * dal * kir * k;
+	dal = mix(dal, 0.95 + 0.05 * sin(y * 30.0 + TIME * 1.5), pud);
+	kir = mix(kir, 1.0, pud);
+	ALBEDO = COLOR.rgb * yan * boy * dal * kir * k * (1.0 + 0.7 * pud);
 }
 """
 	_mat = ShaderMaterial.new()
 	_mat.shader = sh
+	_mat.set_shader_parameter("keskin", 1.0 if BIRIKINTI else 0.0)
 	var pl: PlaneMesh = PlaneMesh.new()
 	pl.size = Vector2(1.0, 1.0)
 	_mm = MultiMesh.new()

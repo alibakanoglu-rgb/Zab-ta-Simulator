@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v280 — 06.12.2026 (test bekliyor)
+- **Su birikintisinde ışık yansıması ayna gibi keskin (D-GRAFİK (a) — grafik turu).** Yağmurlu gecede asfalttaki lamba, far, stop, trafik ışığı, vitrin ve reklam yansımaları artık birikintinin üstüne gelince daralıp parlıyor ve neredeyse kıpırdamıyor; birikintiden çıkınca yine ıslak asfaltın geniş, dalgalı ışık şeridine dönüşüyor.
+- Birikinti deseni zemin shader'ıyla aynı formülden hesaplandığı için keskin yansıma tam görünen su birikintisinin içinde kalıyor; tek bir ışık şeridi asfalttan birikintiye geçerken bulanıktan keskine dönüyor.
+- **Test:** yağmurda ya da yağmurdan hemen sonra gece bir caddede dur; sokak lambası ve geçen araçların asfalttaki yansımasına bak, özellikle su birikintilerinin üstünden geçen kısımlarına.
+- **Riskler:** düşük (yalnız tek bir shader'a birkaç satır). Tepelerde (zeminin 0,5 m üstü) birikinti olmadığı için orada eskisi gibi bulanık.
+- **Kapatma:** `world3d/islak_yansima3d.gd` → `BIRIKINTI = false`.
+
 ## v279 — 06.12.2026 (test bekliyor)
 - **Pamuk'u kucağında sahibine götürüyorsun (D7c devamı).** Kayıp beyaz kedi Pamuk'u bulunca E artık onu kucağına alıyor; anında teslim yok. Gülten Hanım telefonda adres veriyor, apartmanı (60-170 m ötede bir dükkânın yanı) haritanda hedef olarak işaretleniyor.
 - Yürürken Pamuk göğüs hizasında kucağında: hafifçe kıpırdıyor, ara ara mırlıyor; yoldan geçenler laf atıyor ("Aaa, zabıtanın kedisi mi var?"). Araca binersen ön koltuğa geçiyor (görünmüyor).
