@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v269 — 06.12.2026 (test bekliyor)
+- **Velilerin şikâyet ettiği siyah cip artık gerçekten orada (D2c devamı).** Hafta içi sabah 07.50-08.20 ve öğleden sonra 15.25-15.55 arası, okul kapısının tam önüne, servislerin bir dış sırasına parlak siyah, koyu camlı bir cip yanaşıyor; dörtlüleri yanıp sönüyor ve şeridi kapatıyor (arkasında araçlar kuyruk olup korna çalıyor, v265 sistemi).
+- **E (cipin yanında):** tutanak yaz ("Ben veliyim! İki dakika dedim!" — Amir +1; o gün velinin şikâyetini dinlediysen kapıdaki veliler alkışlar, Vicdan +1) ya da kamyonetin kornasına basıp sahibini çağır (tutanaksız, beslenme çantalı baba koşarak gelir). İkisinde de cip gidiyor, kuyruk çözülüyor ve o okulun önüne o gün bir daha gelmiyor.
+- **Sabah girişte veliler:** ilkokul ve ortaokulda 07.45-08.25 arası 4-7 veli çocuğunu yanında yürüterek kaldırım boyunca kapıya getiriyor; çocuk kapıdan giriyor, veli arkasından bakıp geldiği yöne dönüyor.
+- **Test:** hafta içi 07.50-08.20 ya da 15.25-15.55 arası bir ilkokul/ortaokulun (harita M, "İlkokulu"/"Ortaokulu") önüne git; cipi bul, arkasındaki trafiğe bak, E ile dene. Sabah 07.45'ten itibaren kaldırımdan gelen velileri izle.
+- **Riskler:** düşük-orta. Cip, servislerin bir dışındaki şeride konuyor; çok dar sokakta karşı kaldırıma yakın durabilir. Okulun önünde cadde yoksa cip sokak karosuna konur ve trafik engeli eklenmez.
+- **Kapatma:** `world3d/okul_cikisi3d.gd` → `CIP_ON = false` (cip) / `GIRIS_VELI = false` (sabah velileri); tüm okul önü: `ENABLED = false`.
+
 ## v268 — 06.12.2026 (test bekliyor)
 - **Refüj direklerinin ışığı gece gerçekten görünüyor (D-GRAFİK h — grafik turu).** Geniş caddelerin ortasındaki çift kollu aydınlatma direklerinin iki lamba başından da şeritlere inen uzun, geniş, yumuşak ışık konisi (7,5 m; sokak lambası konisinden daha beyaz, LED armatür tonu). Yağmurda ve sisli gecede belirginleşiyor.
 - Aynı lamba başları merceğe düşen küçük yıldız parıltısı veriyor (v231 sokak lambalarındaki gibi).

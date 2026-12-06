@@ -13,7 +13,12 @@ extends Node3D
 # v262 D2c: veli kalabalığı (ilkokul/ortaokul çıkışı): 15.20'den zile kadar kapının iki yanında 6-10 veli bekler (kimi bebek
 #  arabalı, kimi iş çıkışı), zilden sonra her veli kendi saatinde çocuğunu yanına alıp kaldırım boyunca yürüyerek uzaklaşır.
 #  Lisede veli yok. E (veli): sohbet (WhatsApp grubu, nöbetçi veli, servis ücreti) ve kapı önüne çift sıra park şikâyeti.
-# KAPATMA: ENABLED = false. Yalnız veliler: VELI_ON = false.
+# v269 D2c devamı: (1) Kapıya çift sıra yanaşan siyah cip artık görünür: giriş (07.50-08.20) ve çıkışta (15.25-15.55) servis
+#  sırasının bir dışına, okul kapısının tam önüne park eder, dörtlüleri yanıp söner, şeridi kapatır (arkada kuyruk, v265
+#  ek_engel). E: tutanak (Amir +1; veli şikâyetini dinlediysen Vicdan +1, veliler alkışlar) ya da korna çalıp sahibini çağır;
+#  iki yolda da cip gider, o okulun önüne o gün bir daha gelmez. (2) Sabah girişte ilk/ortaokulda 4-7 veli çocuğunu
+#  elinden tutup kaldırım boyunca kapıya getirir; çocuk kapıdan girer, veli el sallayıp geri döner.
+# KAPATMA: ENABLED = false. Yalnız veliler: VELI_ON = false. Yalnız cip: CIP_ON = false. Yalnız sabah velileri: GIRIS_VELI = false.
 
 const ENABLED: bool = true
 const PX: float = 8.0
@@ -26,6 +31,10 @@ const YAKIN_M: float = 90.0
 const ZIL: float = 15.5
 const COCUK_EN_COK: int = 7
 const VELI_ON: bool = true
+const CIP_ON: bool = true
+const GIRIS_VELI: bool = true
+const CIP_GIDER: Dictionary = {"giris": 8.33, "cikis": 15.92}
+const CIP_GELIR: Dictionary = {"giris": 7.83, "cikis": 15.42}
 const VELI_MODEL: Array = ["bebek_anne", "teyze", "yaya_teyze_1", "yaya_teyze_3", "yaya_amca_2", "beyaz_yaka_kadin", "bebek_baba", "yaya_genc_2"]
 const VELI_COCUK: Array = ["yaya_afacan_1", "yaya_afacan_2", "yaya_afacan_3"]
 
@@ -71,6 +80,11 @@ var _kapilar: Array = []                     # servis kapı noktaları (metre)
 var _mat: StandardMaterial3D = null
 var _minibus: ArrayMesh = null
 var _bozuk: Dictionary = {}
+var _cip: Node3D = null
+var _dortlu: MeshInstance3D = null
+var _cip_p: Vector2 = Vector2.ZERO
+var _cip_yer: Vector2 = Vector2(-1.0, 0.0)       # x < 0: bu sahnede cip yeri yok
+var _giris_plan: Array = []                       # {t, yan, uz, m, cm, sd}
 
 
 func setup(wd) -> void:
@@ -155,6 +169,10 @@ func _process(delta: float) -> void:
 		KR.poz(e["d"], String(e["kip"]), _an, float(e["sd"]))
 		if e.has("v"):
 			_veli_adim(e, delta)
+			if e.has("hedef") and not e.has("dondu") and float(e["yol"]) >= float(e["hedef"]):
+				_giris_teslim(e)
+	if _dortlu != null and is_instance_valid(_dortlu):
+		_dortlu.visible = fmod(_an, 0.9) < 0.45
 	_cocuk_adim(delta)
 	_t -= delta
 	if _t > 0.0:
@@ -183,6 +201,10 @@ func _process(delta: float) -> void:
 		_kur(en, faz)
 	if VELI_ON and faz == "cikis":
 		_veli_tik(h)
+	if GIRIS_VELI and faz == "giris":
+		_giris_tik(h)
+	if CIP_ON:
+		_cip_tik(h)
 	# satıcılar 16.45'te toplanır, servisler 16.30'da kalkar
 	if faz == "cikis" and h >= 16.5 and not _kapilar.is_empty():
 		_servisler_kalkti()
@@ -205,6 +227,9 @@ func _temizle() -> void:
 	_cocuklar.clear()
 	_kapilar.clear()
 	_aktif = ""
+	_cip_kaldir()
+	_cip_yer = Vector2(-1.0, 0.0)
+	_giris_plan.clear()
 
 
 func _servisler_kalkti() -> void:
@@ -270,6 +295,17 @@ func _kur(v: Dictionary, faz: String) -> void:
 		_satici("pamuk", _a + _f * 0.9 - _r * 6.5, rr)
 	if VELI_ON and faz == "cikis" and not _lise and h < ZIL + 0.3:
 		_veliler(rr)
+	# v269: siyah cipin yeri — servis sırasının bir dışı, kapının tam önü (yalnız gerçek cadde/sokak karosu)
+	if CIP_ON and yol_d > 0.0:
+		var cp: Vector2 = _a - _f * (yol_d + 2.2) + _r * 0.6
+		if _tt(cp) == 5 or _yurunur(cp):
+			_cip_yer = cp
+	if GIRIS_VELI and faz == "giris" and not _lise:
+		var adet: int = 4 + rr.randi() % 4
+		for i in adet:
+			_giris_plan.append({"t": 7.75 + rr.randf() * 0.62, "yan": -1.0 if i % 2 == 0 else 1.0, "uz": rr.randf_range(11.0, 19.0),
+				"m": String(VELI_MODEL[rr.randi() % VELI_MODEL.size()]), "cm": String(VELI_COCUK[rr.randi() % VELI_COCUK.size()]),
+				"sd": 9.0 + float(i) * 0.9})
 
 
 # v262 D2c: kapının iki yanında bekleyen veliler; her biri zilden sonra kendi saatinde çocuğuyla yürüyüp gider.
@@ -335,6 +371,179 @@ func _veli_adim(e: Dictionary, delta: float) -> void:
 		if is_instance_valid(cn):
 			var cp: Vector2 = p + _f * 0.55
 			cn.position = Vector3(cp.x, _zemin(cp), cp.y)
+
+
+# ---------- v269 sabah girişi: veli çocuğunu kapıya getirir ----------
+func _giris_tik(h: float) -> void:
+	var kalan: Array = []
+	for g in _giris_plan:
+		if h < float(g["t"]):
+			kalan.append(g)
+			continue
+		var yan: float = float(g["yan"])
+		var uz: float = float(g["uz"])
+		var p: Vector2 = _a - _f * 2.5 + _r * yan * uz
+		if not _yurunur(p):
+			continue
+		var once: int = _kisiler.size()
+		var yon: Vector2 = -_r * yan
+		_kisi(String(g["m"]), "veli_g", p, yon, "yuru", float(g["sd"]))
+		if _kisiler.size() == once:
+			continue
+		var e: Dictionary = _kisiler[_kisiler.size() - 1]
+		e["v"] = yon
+		e["yol"] = 0.0
+		e["hedef"] = uz - 0.6
+		var dc: Dictionary = _model(String(g["cm"]))
+		if not dc.is_empty():
+			var cn: Node3D = dc["n"]
+			cn.scale = Vector3(0.78, 0.78, 0.78)
+			var cp: Vector2 = p + _f * 0.55
+			cn.position = Vector3(cp.x, _zemin(cp), cp.y)
+			_yon(cn, yon)
+			e["c"] = dc
+	_giris_plan = kalan
+	# dönen veliler 22 m sonra silinir
+	var kal2: Array = []
+	for e2 in _kisiler:
+		if String(e2["tip"]) == "veli_g" and e2.has("dondu") and float(e2["yol"]) > float(e2["hedef"]) + 22.0:
+			if is_instance_valid(e2["n"]):
+				(e2["n"] as Node).queue_free()
+			continue
+		kal2.append(e2)
+	_kisiler = kal2
+
+
+# Kapıya varınca: çocuk kapıdan girer (silinir), veli arkasından bakıp geri döner.
+func _giris_teslim(e: Dictionary) -> void:
+	e["dondu"] = true
+	if e.has("c"):
+		var cn = e["c"]["n"]
+		if is_instance_valid(cn):
+			(cn as Node).queue_free()
+		e.erase("c")
+	e["v"] = -(e["v"] as Vector2)
+	_yon(e["n"], e["v"])
+
+
+# ---------- v269 siyah cip ----------
+func _cip_tik(h: float) -> void:
+	var bayrak: String = "okul_cip_%d_%d" % [int(_okul.get("id", 0)), Game.day]
+	var olmali: bool = _cip_yer.x >= 0.0 and not Game.flags.has(bayrak) and h >= float(CIP_GELIR.get(_faz, 99.0)) \
+		and h < float(CIP_GIDER.get(_faz, 0.0))
+	if olmali and _cip == null:
+		_cip_kur()
+	elif not olmali and _cip != null:
+		_cip_kaldir()
+
+
+func _cip_kur() -> void:
+	_cip_p = _cip_yer
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var siyah: Color = Color(0.04, 0.04, 0.05)
+	var cam: Color = Color(0.02, 0.025, 0.03)
+	var krom: Color = Color(0.7, 0.72, 0.74)
+	var w2: float = 1.95
+	var l: float = 4.85
+	VM.box(st, Vector3(0, 0.78, 0), Vector3(w2, 0.72, l), siyah)                    # yüksek gövde
+	VM.box(st, Vector3(0, 1.17, -1.75), Vector3(w2 - 0.04, 0.1, 1.2), siyah)        # kaput
+	VM.box(st, Vector3(0, 1.5, 0.35), Vector3(w2 - 0.1, 0.58, 3.0), cam)            # koyu filmli camlar
+	VM.box(st, Vector3(0, 1.82, 0.35), Vector3(w2 - 0.08, 0.07, 3.05), siyah)       # tavan
+	for z in [-1.0, 0.35, 1.6]:
+		VM.box(st, Vector3(0, 1.5, z), Vector3(w2 - 0.06, 0.58, 0.1), siyah)
+	for sx in [-0.55, 0.55]:
+		VM.box(st, Vector3(sx * 1.4, 1.9, 0.35), Vector3(0.05, 0.05, 2.6), krom)    # tavan rayı
+	VM.box(st, Vector3(0, 0.88, -l / 2.0 - 0.01), Vector3(1.1, 0.34, 0.05), krom)   # büyük ızgara
+	VM.box(st, Vector3(0, 0.45, -l / 2.0), Vector3(w2 + 0.04, 0.22, 0.14), siyah)
+	VM.box(st, Vector3(0, 0.45, l / 2.0), Vector3(w2 + 0.04, 0.22, 0.14), siyah)
+	for sx in [-0.72, 0.72]:
+		VM.box(st, Vector3(sx, 1.0, -l / 2.0 - 0.02), Vector3(0.34, 0.12, 0.04), Color(0.95, 0.95, 0.9))
+		VM.box(st, Vector3(sx, 1.02, l / 2.0 + 0.02), Vector3(0.3, 0.14, 0.04), Color(0.55, 0.05, 0.05))
+		for z in [-1.45, 1.45]:
+			VM.box(st, Vector3(sx * 1.32, 0.38, z), Vector3(0.26, 0.76, 0.76), Color(0.08, 0.08, 0.08))
+			VM.box(st, Vector3(sx * 1.32 + signf(sx) * 0.13, 0.38, z), Vector3(0.02, 0.44, 0.44), krom)
+	st.generate_normals()
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = st.commit()
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.roughness = 0.18
+	m.metallic = 0.35
+	mi.material_override = m
+	mi.visibility_range_end = 120.0
+	mi.position = Vector3(_cip_p.x, TR.at(_cip_p.x, _cip_p.y), _cip_p.y)
+	_yon(mi, _r)
+	add_child(mi)
+	_cip = mi
+	# dörtlüler: dört köşede turuncu, ışıksız malzeme (yanıp söner)
+	var sd: SurfaceTool = SurfaceTool.new()
+	sd.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for sx in [-0.86, 0.86]:
+		VM.box(sd, Vector3(sx, 0.9, -l / 2.0 - 0.03), Vector3(0.12, 0.07, 0.04), Color(1.0, 0.55, 0.05))
+		VM.box(sd, Vector3(sx, 0.92, l / 2.0 + 0.03), Vector3(0.12, 0.08, 0.04), Color(1.0, 0.55, 0.05))
+		VM.box(sd, Vector3(sx * 1.13, 1.2, -1.0), Vector3(0.04, 0.05, 0.12), Color(1.0, 0.55, 0.05))
+	_dortlu = MeshInstance3D.new()
+	_dortlu.mesh = sd.commit()
+	var dm: StandardMaterial3D = StandardMaterial3D.new()
+	dm.vertex_color_use_as_albedo = true
+	dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_dortlu.material_override = dm
+	_dortlu.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.add_child(_dortlu)
+	if _tt(_cip_p) == 5:
+		_engel("okul_cip", [_cip_p - _r * 2.6, _cip_p, _cip_p + _r * 2.6])
+
+
+func _cip_kaldir() -> void:
+	if _cip != null and is_instance_valid(_cip):
+		_cip.queue_free()
+	_cip = null
+	_dortlu = null
+	_engel("okul_cip", [])
+
+
+# v265 trafik engeli (world/vehicles.gd ek_engel); noktalar metre, boş liste kaldırır.
+func _engel(k: String, noktalar: Array) -> void:
+	if w == null or w.main == null or w.main.get("traffic") == null or not ("ek_engel" in w.main.traffic):
+		return
+	if noktalar.is_empty():
+		w.main.traffic.ek_engel.erase(k)
+		return
+	var px: Array = []
+	for n in noktalar:
+		px.append((n as Vector2) * PX)
+	w.main.traffic.ek_engel[k] = px
+
+
+func _cip_yakin() -> bool:
+	if _cip == null or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
+		return false
+	return _cip_p.distance_to(w.main.player.position / PX) < 3.6
+
+
+func _cip_tutanak() -> void:
+	Game.advance_minutes(5)
+	Game.stat("ceza")
+	Game.flags["okul_cip_%d_%d" % [int(_okul.get("id", 0)), Game.day]] = true
+	Game.amir += 1
+	var veli_dedi: bool = Game.flags.has("okul_veli_%d_%d" % [int(_okul.get("id", 0)), Game.day])
+	if veli_dedi:
+		Game.vicdan += 1
+	Game.stats_changed.emit()
+	_cip_kaldir()
+	var t: String = "Sileceğe tutanağı sıkıştırdığın an sahibi koşarak geldi: "Ben veliyim! İki dakika dedim!" Saat yirmi dakikayı gösteriyordu. Cip homurdanarak çekildi, servisler nefes aldı, arkadaki kuyruk çözüldü. (Amir +1)"
+	if veli_dedi:
+		t += " Kapıdaki veliler alkışladı; volkan maketçisi anne başparmağını kaldırdı. (Vicdan +1)"
+	Game.toast.emit(t)
+
+
+func _cip_korna() -> void:
+	Game.advance_minutes(2)
+	Game.flags["okul_cip_%d_%d" % [int(_okul.get("id", 0)), Game.day]] = true
+	Sfx.play("korna", -4.0, 0.85)
+	_cip_kaldir()
+	Game.toast.emit("Kamyonetin kornasına uzun uzun bastın. Okulun kapısından takım elbiseli bir baba fırladı, elinde çocuğunun beslenme çantası: "Tamam tamam, gidiyorum!" Cip gitti; tutanak yok, ders verildi.")
 
 
 func _servis_koy(mp: Vector2, j: int, rr: RandomNumberGenerator) -> void:
@@ -534,6 +743,8 @@ func _yakin() -> Dictionary:
 
 
 func hud_prompt() -> Dictionary:
+	if _cip_yakin():
+		return {"prompt": "Okul kapısına çift sıra yanaşmış siyah cip", "prompt_sub": "E: tutanak · korna çal", "prompt_key": "E"}
 	var k: Dictionary = _yakin()
 	if k.is_empty():
 		return {}
@@ -541,6 +752,12 @@ func hud_prompt() -> Dictionary:
 
 
 func key_e() -> bool:
+	if _cip_yakin():
+		w.main.menu.open("Siyah cip servislerin önünü kesmiş, dörtlüleri yanıyor; camlar o kadar koyu ki içi boş mu dolu mu belli değil. Arkasında üç araç kuyruk olmuş.", [
+			{"t": "Tutanak: okul önünde çift sıra park", "cb": _cip_tutanak},
+			{"t": "Kornaya bas, sahibini çağır", "cb": _cip_korna},
+		])
+		return true
 	var k: Dictionary = _yakin()
 	if k.is_empty():
 		return false
