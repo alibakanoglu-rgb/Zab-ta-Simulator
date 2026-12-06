@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v345 — 06.12.2026 (test bekliyor)
+- **Kesme taş binalar (D-GRAFİK kalan "kesme taş blok derzi").** Taş binaların yaklaşık yarısının cephesi artık kesme taş: 42 cm'lik sıralar, her sırada farklı boyda şaşırtmalı bloklar, blok blok hafif ton farkı ve ince koyu derzler. Renkleri bal-kum taş tonuna kaydı; Beyoğlu, Galata, Karaköy'deki taş apartmanlar aynı kalıptan çıkmış gibi durmuyor.
+- Kabartma açıkken (Orta/Yüksek kalite) blok kenarları derze doğru eğiliyor: alçak güneşte ve sokak lambası altında her taşın kenarı ayrı ışık alıyor.
+- Pencereler, kat silmeleri ve alınlıklar desenin üstünde eskisi gibi; desen 60-140 m arasında yumuşakça kayboluyor (uzakta titreşim yok).
+- **Test:** Beyoğlu/Galata'da taş apartmanların önünden yürü; akşamüstü güneşe karşı ve gece lamba altında cepheye yakından bak.
+- **Riskler:** gölgelendiriciye eklenen kod derlenemezse şehir pembe/gri görünür (o durumda kapatma satırı yeter). **Kapatma:** `world3d/kesme_tas3d.gd` → `ENABLED = false`.
+
 ## v344 — 06.12.2026 (test bekliyor)
 - **Kapalıçarşı'nın içine girilebiliyor (D11+ kalan "kuyumcular sokağı").** Beyazıt'taki Kapalıçarşı kapısında E → 46 m uzunluğunda, tonozlu bir çarşı sokağı: kırmızı-krem taşlı kemerler, tepe pencerelerinden gün ışığı, koridorun ortasından sarkan renkli mozaik lambalar.
 - İlk sokak **Kuyumcular Caddesi**: iki yanda 12 kuyumcu (kadife tezgâhta sıra sıra altın, arka duvarda bilezik panosu, beyaz ışık), kapıda "Buyrun abla, bakmak bedava!" diyen çığırtkanlar. Sonra **Halıcılar Sokağı**: halıcı, ışıl ışıl mozaik lambacı, çinici, çantacı, peştemalci, antikacı; en sonda çarşı çeşmesi.

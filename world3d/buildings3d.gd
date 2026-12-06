@@ -64,6 +64,7 @@ const PC = preload("res://world3d/parcels3d.gd")      # v35 H1b parseller, köş
 const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c sabit bina tabanı + istinat kaidesi (KD.ENABLED)
 const TA = preload("res://world3d/tas_apartman3d.gd")  # v98 Ö3 Beyoğlu taş apartmanı balkonları, köşe kuşağı (TA.ENABLED)
 const YP = preload("res://world3d/yipranma3d.gd")    # v99 Ö3 Tarlabaşı yıpranması (YP.ENABLED)
+const KT = preload("res://world3d/kesme_tas3d.gd")   # v345 kesme taş blok derzi (KT.ENABLED)
 const MO = preload("res://world3d/moda3d.gd")        # v100 Ö3 Kadıköy/Moda apartmanı (MO.ENABLED)
 const KB = preload("res://world3d/kapali_balkon3d.gd")  # v101 Ö3 Beşiktaş kapalı cam balkon (KB.ENABLED)
 const AE = preload("res://world3d/ahsap_ev3d.gd")    # v102 Ö3 Üsküdar ahşap evi (AE.ENABLED)
@@ -353,6 +354,8 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 	_round = KO.is_round(city, ax, ay)
 	if _worn:
 		wall = YP.wall(wall, k)
+	elif not _moda and KT.is_kesme(city, k, ax, ay):
+		wall = KT.duvar(wall)                  # v345 kesme taş cephe (kesme_tas3d.gd ENABLED)
 	var blank: Color = _wa(Color(wall.r, wall.g, wall.b).lerp(Color(0.70, 0.68, 0.64), 0.55), A_BLANK)
 	if k == PLAZA:
 		blank = wall

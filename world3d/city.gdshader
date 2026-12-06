@@ -15,6 +15,7 @@ uniform float arazi_on = 0.0;
 uniform vec2 arazi_boyut = vec2(1.0, 1.0);
 uniform float saat = -1.0;               // v192: 0-24 ise pencere ışıkları saate göre yanar/söner (pencere3d.gd); -1 eski sabit desen
 uniform float islak_parlak = 0.0;        // v188 D-GRAFİK(a): 1 ise ıslak zemin/birikinti/cam yansır, birikintide damla halkası (islak3d.gd)
+uniform float kesme_tas = 0.0;           // v345 D-GRAFİK(c): >0 ise kesme taş binalarda (köşe alfası 0.265-0.30) blok + derz (kesme_tas3d.gd)
 uniform float kabartma = 0.0;            // v218 D-GRAFİK(c): >0 ise cephe kabartması (pervaz, silme, derz, kepenk oluğu) normalle (kabartma3d.gd)
 uniform float salinim = 0.0;             // v195: >0 ise çamaşırlar rüzgârda sallanır (UV2.y < -0.5 işaretli köşeler; salinim3d.gd)
 uniform float kepenk = 0.0;              // v32: 1 ise gece dükkânların çoğu kepenk indirir (facade_life3d.gd)
@@ -136,6 +137,7 @@ void fragment() {
 	bool wall = kind <= 5 && vert;
 	bool worn = wall && ((kind == 2 && a < 0.235) || (kind == 0 && a < 0.47));   // v99 yıpranmış cephe
 	bool wood = wall && kind == 1 && a < 0.135;                                       // v102 Üsküdar ahşap kaplama (ahsap_ev3d.gd)
+	bool kesme = wall && kind == 2 && a > 0.265 && kesme_tas > 0.0;                // v345 kesme taş cephe (kesme_tas3d.gd)
 	bool moda = wall && kind == 0 && a > 0.515;                                      // v100 Moda apartmanı (moda3d.gd)
 	if (kind == 6) {
 		// korkuluk: COLOR.r demir tonu, COLOR.b = üst kenar (mod 4 m) / 4; aralar delinir
@@ -275,6 +277,29 @@ void fragment() {
 				}
 			} else if (kind == 5) {
 				c *= 0.93 + 0.07 * rnd(vec2(floor(along * 1.5), 1.0));          // kalkan duvarı lekeleri
+			}
+			if (kesme) {
+				// v345: kesme taş — 42 cm sıra, sıra başına blok boyu ve kaydırma, blok tonu, ince koyu derz
+				float kf2 = kesme_tas * (1.0 - smoothstep(60.0, 140.0, cam_d));
+				float rh = 0.42;
+				float krow = floor(wpos.y / rh);
+				float bl = 0.8 + 0.45 * rnd(vec2(krow, 4.7));
+				float bu = (along + rnd(vec2(krow, 1.9)) * bl) / bl;
+				float fby = fract(wpos.y / rh);
+				float fbx = fract(bu);
+				float bid = rnd(vec2(floor(bu), krow + 0.37));
+				c *= mix(1.0, 0.9 + 0.16 * bid, kf2);
+				float dzy = 0.03 / rh;
+				float dzx = 0.03 / bl;
+				if (fby < dzy || fbx < dzx) {
+					c = mix(c, c * 0.68, kf2);
+				}
+				if (kf2 > 0.01) {
+					kb.y = fby < dzy ? 0.0 : (fby < dzy * 2.5 ? -0.3 : (fby > 1.0 - dzy * 1.5 ? 0.3 : 0.0));
+					kb.x = fbx < dzx ? 0.0 : (fbx < dzx * 2.5 ? -0.25 : (fbx > 1.0 - dzx * 1.5 ? 0.25 : 0.0));
+				}
+			}
+			if (kind == 3 || kind == 1 || kind == 5) {
 			} else if (fy < 0.05) {
 				c *= 0.82;                                                        // kat silmesi
 				kb.y = fy > 0.025 ? 0.5 : -0.5;                                   // v218: silme üstü ışık, altı gölge

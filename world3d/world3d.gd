@@ -186,6 +186,9 @@ func setup(m) -> void:
 	var kabartma = preload("res://world3d/kabartma3d.gd").new()   # v218 cephe kabartması: pervaz, silme, derz normalleri (kabartma3d.gd ENABLED)
 	add_child(kabartma)
 	kabartma.setup(self)
+	var kesme_tas = preload("res://world3d/kesme_tas3d.gd").new()   # v345 kesme taş cephe: blok + derz (kesme_tas3d.gd ENABLED)
+	add_child(kesme_tas)
+	kesme_tas.setup(self)
 	var move_snd = preload("res://world3d/move_sounds.gd").new()   # adım ve motor sesleri
 	add_child(move_snd)
 	move_snd.setup(self)
