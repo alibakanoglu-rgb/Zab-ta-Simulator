@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v358 — 06.12.2026 (test bekliyor)
+- **Hurdacı Cengiz yolu karşıya geçerken araçlar duruyor (v353 kalanı).** Balkon yolun karşısındaysa Cengiz kamyonetten inip yürürken bulunduğu noktada gelen araçlar ondan önce duruyor; artık arabalar onun içinden geçmiyor.
+- Sırtında eşyayla dönerken de aynı: kaldırıma çıkınca ya da sahne bitince yol açılıyor.
+- **Test:** v353'teki gibi hurdacının balkon pazarlığını bekle; Cengiz yolu geçerken trafiği izle.
+- **Riskler:** Cengiz yavaş yürüdüğü için kısa bir kuyruk oluşabilir (amaçlanan). **Kapatma:** `world3d/hurdaci3d.gd` → `YAYA_ENGEL = false`.
+
 ## v357 — 06.12.2026 (test bekliyor)
 - **Sepetli teyzenin veresiye defteri (D8c kalan).** Bakkal çırağı sepete ekmeği/peyniri koyunca teyzenin borcu bakkalın veresiye defterine yazılıyor; çırak dönerken "Deftere yazdım teyze!" diye bağırıyor. Listede para olan gün peşin ödeniyor, "dünkü borcu da al" yazan gün borç düşüyor.
 - Sepet yerdeyken **E**: "Bakkala veresiye defterini sor" — yağlı kapaklı defterde teyzenin sayfası, üstü çizilmiş ödeme tarihleri ("Bayramda", "Emekli ikramiyesinde", "Torun gelince").

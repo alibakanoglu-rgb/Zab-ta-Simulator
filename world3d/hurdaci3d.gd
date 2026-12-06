@@ -16,10 +16,13 @@ extends Node3D
 #    yukarı-aşağı pazarlık eder, apartmana girer, sırtında eski eşyayla (çamaşır makinesi/tüplü TV/soba) döner; eşya tavana
 #    eklenir, kamyonet yoluna devam eder. Bu sırada E: "Pazarlığa aracı ol" (Vicdan +1) ya da "Şeridi kapattın, çabuk ol"
 #    (Amir +1, Cengiz koşar). Oyuncu uzaklaşırsa (≥150 m) ya da iç mekâna girerse sahne hemen kapanır.
+# v358: Cengiz yolda yürürken (balkon yolun karşısındaysa) bulunduğu noktada araçlar durur (vehicles ek_engel
+#    "hurdaci_cengiz"); kaldırıma çıkınca ya da sahne bitince engel kalkar. KAPATMA: YAYA_ENGEL = false.
 # KAPATMA: ENABLED = false (hepsi) · SESLEN_ON = false (yalnız balkondan seslenme).
 
 const ENABLED: bool = true
 const SESLEN_ON: bool = true
+const YAYA_ENGEL: bool = true                # v358
 const VEH = preload("res://world/vehicles.gd")
 const BH = preload("res://world3d/balkon_hayat3d.gd")
 const KR = preload("res://world3d/karakter3d.gd")
@@ -356,6 +359,12 @@ func _sahne_adim(delta: float, pp: Vector2, dr: Vector2, dl: float) -> void:
 	var kapi: Vector2 = vm - yan * 1.3 + dr.normalized() * -0.4
 	if not ty.is_empty() and is_instance_valid(ty["n"]):
 		KR.poz(ty["d"], "selam" if faz == "durdur" or faz == "pazarlik" else "dur", _an, 0.7)
+	if YAYA_ENGEL:
+		var eng: Array = []
+		if (faz == "git" or faz == "don") and not cz.is_empty() and is_instance_valid(cz["n"]):
+			var c3: Vector3 = (cz["n"] as Node3D).position
+			eng.append(Vector2(c3.x, c3.z) * PX)
+		_yaya_engel(eng)
 	match faz:
 		"durdur":
 			if t > 3.0:
@@ -438,7 +447,18 @@ func _yuk_tavana() -> void:
 	_sahne["yuk"] = null
 
 
+# v358: yürüyen Cengiz'in önünde araçlar durur (world/vehicles.gd ek_engel; px nokta, boş liste kaldırır).
+func _yaya_engel(px: Array) -> void:
+	if w == null or w.main == null or w.main.get("traffic") == null or not ("ek_engel" in w.main.traffic):
+		return
+	if px.is_empty():
+		w.main.traffic.ek_engel.erase("hurdaci_cengiz")
+	else:
+		w.main.traffic.ek_engel["hurdaci_cengiz"] = px
+
+
 func _sahne_bitir() -> void:
+	_yaya_engel([])
 	if _sahne.is_empty():
 		return
 	for a in ["teyze", "cengiz"]:
