@@ -9,6 +9,9 @@ extends Node3D
 #  * E (kuyruğun yanında): tartışmada araya gir (Vicdan +1) / ikisine de uyarı (Amir +1); kart yutulunca teselli et ya da
 #    bankayı çağır (açıksa güvenlik çıkar); her zaman kuyruğu dinle (laf).
 #  * Oyuncunun 70 m çevresinde en çok 2 banka; Düşük kalitede en çok 3 kişi.
+#  * v316 (D1b kalan): oyuncu da sıraya girer: kuyruğun yanında E → "Sıraya gir" (kişi başı ~2 dk, tartışma/kart yutma
+#    süreyi uzatır, olaya göre laf), sıra gelince Paramatik menüsü (banka_ici3d._atm_menu: bakiye, para çek, asgari
+#    ödeme). Kuyruk yoksa ATM'nin önünde doğrudan E: Paramatik. Kapatma: SIRA_ON = false.
 # KAPATMA: ENABLED = false → ATM önleri boş.
 
 const ENABLED: bool = true
@@ -17,6 +20,8 @@ const TR3 = preload("res://world3d/terrain3d.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const PX: float = 8.0
 const R_KUR: float = 70.0
+const SIRA_ON: bool = true
+const BK = preload("res://world3d/ic_sablon/banka_ici3d.gd")
 const YENILE_M: float = 20.0
 const GENEL: Array = ["yaya_genc_1", "beyaz_yaka_kadin", "yaya_amca_2", "yaya_teyze_1", "yaya_asosyal_1", "yaya_esnaf_1", "yaya_amca_1", "yaya_teyze_3"]
 const YASLI: Array = ["yaya_teyze_1", "yaya_amca_1", "yaya_teyze_2", "yaya_amca_2", "yaya_teyze_3", "yaya_amca_3", "teyze"]
@@ -60,6 +65,16 @@ var _kuyruklar: Array = []                   # {"p": kuyruk ortası, "olay": "",
 var _t: float = 0.0
 var _an: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _atmler: Array = []                      # v316 {"c": ATM merkezi, "f", "v", "q": kuyruk (boş olabilir)}
+var _bk = null                               # banka_ici3d örneği (yalnız _atm_menu için)
+var _ad = null
+
+
+# banka_ici3d._atm_menu "t" olarak mekân örneği bekler; yalnız _wd ve _rng alanlarını kullanır.
+class AtmAdaptor:
+	extends RefCounted
+	var _wd = null
+	var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func setup(world) -> void:
@@ -163,6 +178,7 @@ func _kur(pm: Vector2) -> void:
 	add_child(_root)
 	_kisiler.clear()
 	_kuyruklar.clear()
+	_atmler.clear()
 	var aday: Array = []
 	for b in _bankalar:
 		var c: Vector2 = b[1]
@@ -171,10 +187,12 @@ func _kur(pm: Vector2) -> void:
 			aday.append([d, b])
 	aday.sort_custom(func(x, y) -> bool: return float(x[0]) < float(y[0]))
 	for i in mini(2, aday.size()):
-		_kuyruk_kur(aday[i][1])
+		var b: Array = aday[i][1]
+		var q: Dictionary = _kuyruk_kur(b)
+		_atmler.append({"c": b[1], "f": b[2], "v": b[0], "q": q})
 
 
-func _kuyruk_kur(b: Array) -> void:
+func _kuyruk_kur(b: Array) -> Dictionary:
 	var v: Dictionary = b[0]
 	var c: Vector2 = b[1]
 	var f: Vector2 = b[2]
@@ -185,7 +203,7 @@ func _kuyruk_kur(b: Array) -> void:
 	if _kalite() == 0:
 		n = mini(n, 3)
 	if n <= 0:
-		return
+		return {}
 	var maas: bool = Game.day_of_month() == 17
 	var havuz: Array = YASLI if maas else GENEL
 	var olay: String = ""
@@ -217,7 +235,7 @@ func _kuyruk_kur(b: Array) -> void:
 		if olay == "yuttu" and i == 0:
 			kip = "it"
 		_kisi(String(havuz[(i + int(v.get("id", 0)) + Game.day) % havuz.size()]), p, bak, kip, float(i) * 1.1 + rr.randf())
-	var q: Dictionary = {"p": c - f * 1.0 + r * (0.36 * float(n)), "olay": olay, "v": v, "ac": acik, "maas": maas}
+	var q: Dictionary = {"p": c - f * 1.0 + r * (0.36 * float(n)), "olay": olay, "v": v, "ac": acik, "maas": maas, "n": n}
 	if olay != "":
 		var lb: Label3D = Label3D.new()
 		lb.font = FONT
@@ -236,6 +254,7 @@ func _kuyruk_kur(b: Array) -> void:
 		q["lbl"] = lb
 		q["satir"] = TARTISMA[rr.randi() % TARTISMA.size()] if olay == "tartisma" else YUTTU
 	_kuyruklar.append(q)
+	return q
 
 
 func _kisi(ad: String, p: Vector2, bak: Vector2, kip: String, sd: float) -> void:
@@ -265,23 +284,46 @@ func _yakin() -> Dictionary:
 	return {}
 
 
+# v316: kuyruksuz ATM'nin önü (1,3 m).
+func _yakin_atm() -> Dictionary:
+	if not SIRA_ON or not ENABLED or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
+		return {}
+	var pm: Vector2 = w.main.player.position / PX
+	for a in _atmler:
+		var ad: Dictionary = a
+		if not (ad["q"] as Dictionary).is_empty():
+			continue
+		var on: Vector2 = Vector2(ad["c"]) - Vector2(ad["f"]) * 0.9
+		if on.distance_to(pm) < 1.3:
+			return ad
+	return {}
+
+
 func hud_prompt() -> Dictionary:
 	var q: Dictionary = _yakin()
 	if q.is_empty():
+		if not _yakin_atm().is_empty():
+			return {"prompt": "Paramatik (7/24)", "prompt_sub": "E: bakiye · para çek · asgari ödeme", "prompt_key": "E"}
 		return {}
 	match String(q["olay"]):
 		"tartisma":
 			return {"prompt": "ATM kuyruğunda tartışma", "prompt_sub": "E: araya gir · uyar · dinle", "prompt_key": "E"}
 		"yuttu":
 			return {"prompt": "Paramatik kartı yuttu!", "prompt_sub": "E: teselli et · bankayı çağır", "prompt_key": "E"}
-	return {"prompt": "Paramatik kuyruğu", "prompt_sub": "E: kuyruğu dinle", "prompt_key": "E"}
+	return {"prompt": "Paramatik kuyruğu (%d kişi)" % int(q.get("n", 1)), "prompt_sub": "E: sıraya gir · kuyruğu dinle" if SIRA_ON else "E: kuyruğu dinle", "prompt_key": "E"}
 
 
 func key_e() -> bool:
 	var q: Dictionary = _yakin()
 	if q.is_empty():
-		return false
+		var a: Dictionary = _yakin_atm()
+		if a.is_empty():
+			return false
+		_atm_ac(a["v"], "")
+		return true
 	var ops: Array = []
+	if SIRA_ON:
+		ops.append({"t": "Sıraya gir (≈%d dk)" % _bekleme(q), "cb": _siraya_gir.bind(q)})
 	var bas: String = "%s önündeki Paramatik'te kuyruk; makinenin ekranı \"İşleminiz yapılıyor\" diyor, kuyruk buna inanmıyor." % String((q["v"] as Dictionary).get("n", "Banka"))
 	var anah: String = "atm_%d" % int((q["v"] as Dictionary).get("id", 0))
 	var bugun: bool = int(Game.flags.get(anah, -1)) == Game.day
@@ -299,6 +341,46 @@ func key_e() -> bool:
 	ops.append({"t": "Kuyruğu dinle (1 dk)", "cb": _dinle.bind(bool(q["maas"]))})
 	w.main.menu.open(bas, ops)
 	return true
+
+
+# ---------- v316 sıraya girme ----------
+func _bekleme(q: Dictionary) -> int:
+	var dk: int = int(q.get("n", 1)) * 2
+	match String(q["olay"]):
+		"tartisma":
+			dk += 6
+		"yuttu":
+			dk += 4
+	if bool(q.get("maas", false)):
+		dk += 4                                      # emekli günü: her işlem fatura + bakiye + çekim
+	return dk
+
+
+func _atm_ac(v: Dictionary, on_not: String) -> void:
+	if _bk == null:
+		_bk = BK.new()
+		_ad = AtmAdaptor.new()
+		_ad._wd = w
+		_ad._rng.randomize()
+	var bas: String = "%s — Cüzdan: %s ₺   Kart borcu: %s ₺" % [String(v.get("n", "")), Game.fmt(Game.money), Game.fmt(Game.debt)]
+	if on_not != "":
+		Game.toast.emit(on_not)
+	_bk._atm_menu(_ad, bas)
+
+
+func _siraya_gir(q: Dictionary) -> void:
+	var dk: int = _bekleme(q)
+	Game.advance_minutes(dk)
+	Game.stat("atm_sira")
+	var not_: String = "Kuyruğun sonuna geçtin. %d dakika sonra sıra sana geldi; öndeki "Kolay gelsin" deyip makineyi sana bıraktı." % dk
+	match String(q["olay"]):
+		"tartisma":
+			not_ = "Sıraya girdin. Öndeki faturaların sonuncusunu öderken arkadaki "Bir de doğalgazı mı ödeyeceksin?" diye bağırdı; ödedi. %d dakika sonra makine senin." % dk
+		"yuttu":
+			not_ = "Sıraya girdin. Kartı yutulan amca makineye son bir kez vurup çekildi: "Sen dene, belki seni sever." %d dakika sonra sıra sende." % dk
+	if bool(q.get("maas", false)):
+		not_ += " Emekli günü: önündeki teyze bakiyeyi üç kez sorguladı, "belki değişmiştir" diye."
+	_atm_ac(q["v"], not_)
 
 
 func _ara_gir(anah: String) -> void:

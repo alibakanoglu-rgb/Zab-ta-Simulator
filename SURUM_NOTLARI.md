@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v316 — 06.12.2026 (test bekliyor)
+- **Paramatik kuyruğuna sen de girebilirsin (D1b kalan).** Banka yanındaki ATM'de kuyruk varken **E → "Sıraya gir (≈N dk)"**: kişi başı ~2 dakika bekleyip sıranı alıyorsun, sonra Paramatik menüsü açılıyor (bakiye, para çek, kart borcuna asgari ödeme).
+- Bekleme kuyruğun hâline göre uzuyor: tartışma varsa +6 dk (öndeki "bir de doğalgaz" faturasını da ödüyor), kart yutulduysa +4 dk (amca "sen dene, belki seni sever" diyor), ayın 17'si emekli günüyse +4 dk.
+- Kuyruk yokken ATM'nin önüne geçince doğrudan **E: Paramatik (7/24)** — banka açıkken de, içeri girmeden.
+- Kuyruk yazısında kaç kişi olduğu görünüyor ("Paramatik kuyruğu (3 kişi)").
+- **Test:** bir banka şubesinin kapısının sağındaki ATM'ye git; öğle arası ya da ayın 1-3'ü kuyruk daha uzun.
+- **Riskler:** düşük; ATM menüsü banka içindekiyle aynı kod. Kapı ile ATM önü ~2,9 m ayrık; kapalı bankada kapı E'si de aynı menüyü açar. **Kapatma:** `world3d/atm_kuyruk3d.gd` → `SIRA_ON = false`.
+
 ## v315 — 06.12.2026 (test bekliyor)
 - **Sarı POSTAŞ posta kutuları (D8b kalan).** Bina duvarlarına vidalı sarı posta kutuları: mavi şerit, eğimli yağmurluk, mektup ağzı, "POSTAŞ / MEKTUP" yazısı, altında "TOPLAMA 10.00 - 17.00" levhası (17.00'den sonra "BUGÜN TOPLANDI"). Eminönü, Sirkeci, İstiklal, Kadıköy çarşı gibi merkezlerde sık, mahallelerde seyrek.
 - Her gün kutuların bir kısmının üstüne **kaçak ilan** yapışıyor ("ÖZEL DERS MATEMATİK", "TESİSATÇI 7/24"...) ya da **ağzı simit poşeti/çekirdek kabuğuyla tıkanıyor**.
