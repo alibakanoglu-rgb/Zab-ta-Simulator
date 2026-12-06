@@ -10,6 +10,9 @@ extends RefCounted
 #    Gişede tür işlemleri (vergi ödeme, esnaf levha sorgusu, itiraz / fatura, kargo, tebligat, pul). Zabıta sırasız
 #    "resmî yazı" teslim edebilir (günde bir, Amir +1; salon "Torpil!" der).
 #  * Sokakta: POSTAŞ kapısının yanında sarı posta kutusu (çarpışmalı); Vergi Dairesi cephesinde pirinç levha.
+#  * v335 (YURU_ON): ekran ilerleyince çağrılan vatandaş koltuktan kalkar, koltuk sıraları arasındaki koridordan yürüyüp
+#    gişeye gider; gişedeki eski vatandaş işini bitirip sağ koridordan kapıya yürür ve çıkar. Senin numaran çağrılınca da
+#    gişedeki kişi yer açar.
 # KAPATMA: ic_temel3d.gd TURLER'den "vergi" ve "ptt" satırlarını sil (ya da IC_ENABLED = false).
 
 const PS = preload("res://world3d/ic_sablon/personel3d.gd")
@@ -20,6 +23,9 @@ const GISE_Z: float = 5.85                    # vatandaşın gişe önünde durd
 const NUM_P: Vector2 = Vector2(4.7, 1.4)
 const SIRA_Z: Array = [2.9, 4.2]
 const SIRA_CX: Array = [-2.6, 0.7]
+const YURU_ON: bool = true                    # v335
+const KORIDOR_X: Array = [-0.95, 3.0]         # koltuk blokları arası ve sağ koridor
+const YURU_HIZ: float = 1.0
 const MUSTERI: Array = ["yaya_amca_1", "yaya_teyze_1", "yaya_esnaf_1", "yaya_genc_1", "yaya_amca_2", "yaya_teyze_3", "yaya_esnaf_2",
 	"yaya_amca_3", "yaya_asosyal_2", "yaya_teyze_2", "yaya_hoduk_1", "yaya_genc_2", "yaya_esnaf_3", "beyaz_yaka"]
 const LAF_VERGI: Array = ["Ben sadece bir imza için geldim. İmza için numara mı alınıyor?",
@@ -52,6 +58,8 @@ var _cokuk: bool = false
 var _acik: Array = []
 var _ekran: Label3D = null
 var _koltuk: Array = []
+var _gise_m: Dictionary = {}                  # v335 gişe no → gişedeki vatandaş (_npc kaydı)
+var _yuruyen: Array = []                      # v335 {"e": _npc kaydı, "yol": Array[Vector2], "i": int, "g": int (-1 = çıkış)}
 
 
 static func acik_ozel(_v: Dictionary) -> bool:
@@ -200,6 +208,8 @@ func _koltuklar(t, st: SurfaceTool) -> void:
 
 func insanlar(t) -> void:
 	var rng: RandomNumberGenerator = t._rng
+	_gise_m.clear()
+	_yuruyen.clear()
 	for i in _acik:
 		var gx: float = float(GX[int(i)])
 		var md: String = PS.ad("banka_memure" if int(i) % 2 == 0 else "banka_memuru", "yaya_genc_3")
@@ -207,7 +217,10 @@ func insanlar(t) -> void:
 			md = PS.ad("postaci", "yaya_esnaf_2")
 		t._isci(md, gx, 7.55, 0.0, "cay" if _cokuk else "kasa")
 		if not _cokuk and t._npc.size() < EN_COK:
+			var once: int = t._npc.size()
 			t._isci(String(MUSTERI[rng.randi() % MUSTERI.size()]), gx + rng.randf_range(-0.2, 0.2), GISE_Z, PI, "konus")
+			if t._npc.size() > once:
+				_gise_m[int(i)] = t._npc[t._npc.size() - 1]
 	var h: float = Game.hour()
 	var adet: int = 3 + rng.randi() % 4
 	if h >= 9.0 and h < 12.0:
@@ -249,6 +262,8 @@ func _ekran_yaz(g: int) -> void:
 
 
 func adim(t, delta: float, _lp: Vector2) -> void:
+	if YURU_ON and not _yuruyen.is_empty():
+		_yuru_adim(t, delta)
 	if _cokuk:
 		if _ekran != null:
 			_ekran.visible = fposmod(float(t._t), 1.6) < 1.1
@@ -269,12 +284,105 @@ func adim(t, delta: float, _lp: Vector2) -> void:
 	sira += 1
 	var g: int = int(_acik[rng.randi() % _acik.size()])
 	_ekran_yaz(g)
+	if YURU_ON:
+		_gise_bosalt(t, g)
+		if not (benim >= 0 and sira >= benim):
+			_koltuktan_gonder(t, g)
 	if benim >= 0 and sira >= benim:
 		sira = benim
 		cagri = g
 		_bekle_t = 45.0
 		_ekran_yaz(g)
 		Game.toast.emit("Ding! Ekranda A%03d → %d. Sıra sende: %d numaralı gişeye git (E)." % [benim, g + 1, g + 1])
+
+
+# ---------- v335 yürüyen vatandaşlar ----------
+func _gise_bosalt(t, g: int) -> void:
+	var e = _gise_m.get(g)
+	_gise_m.erase(g)
+	if e == null:
+		return
+	var var_mi: bool = false
+	for x in t._npc:
+		if is_same(x, e):
+			var_mi = true
+	if not var_mi:
+		return
+	var p: Vector2 = e["p"]
+	var yol: Array = [Vector2(p.x, 5.2), Vector2(float(KORIDOR_X[1]), 5.2), Vector2(float(KORIDOR_X[1]), 1.0), Vector2(0.0, 0.35)]
+	_yuru_basla(e, yol, -1)
+
+
+func _koltuktan_gonder(t, g: int) -> void:
+	var adaylar: Array = []
+	for e in t._npc:
+		if String(e["kip"]) == "koltuk":
+			adaylar.append(e)
+	if adaylar.is_empty():
+		return
+	var e: Dictionary = adaylar[t._rng.randi() % adaylar.size()]
+	var p: Vector2 = e["p"]
+	var gx: float = float(GX[g])
+	var on_z: float = p.y + 0.6
+	var yol: Array = [Vector2(p.x, on_z)]
+	if p.y < 4.0:
+		var kx: float = float(KORIDOR_X[0]) if absf(p.x - float(KORIDOR_X[0])) < absf(p.x - float(KORIDOR_X[1])) else float(KORIDOR_X[1])
+		yol.append(Vector2(kx, on_z))
+		yol.append(Vector2(kx, 5.0))
+	else:
+		yol.append(Vector2(p.x, 5.0))
+	yol.append(Vector2(gx, 5.0))
+	yol.append(Vector2(gx + t._rng.randf_range(-0.2, 0.2), GISE_Z))
+	# koltuktan kalk: kalça ofsetsiz ayakta duruş
+	(e["n"] as Node3D).transform = Transform3D(Basis(Vector3.UP, PI), Vector3(p.x, 0.0, p.y))
+	e["ayakta"] = true
+	_yuru_basla(e, yol, g)
+
+
+func _yuru_basla(e: Dictionary, yol: Array, g: int) -> void:
+	for y in _yuruyen:
+		if is_same(y["e"], e):
+			return
+	e["kip"] = "yuru"
+	_yuruyen.append({"e": e, "yol": yol, "i": 0, "g": g})
+
+
+func _yuru_adim(t, delta: float) -> void:
+	var liste: Array = _yuruyen
+	_yuruyen = []                                # _gise_bosalt yeni yürüyüşü buraya ekleyebilir
+	for y in liste:
+		var e: Dictionary = y["e"]
+		var n = e.get("n")
+		if n == null or not is_instance_valid(n) or not t._npc.has(e):
+			continue
+		var yol: Array = y["yol"]
+		var i: int = int(y["i"])
+		var p: Vector2 = e["p"]
+		var hedef: Vector2 = yol[i]
+		var fark: Vector2 = hedef - p
+		var ad_m: float = YURU_HIZ * delta
+		if fark.length() <= ad_m:
+			p = hedef
+			i += 1
+			y["i"] = i
+		else:
+			p += fark.normalized() * ad_m
+		e["p"] = p
+		var yon: float = atan2(-fark.x, -fark.y) if fark.length() > 0.01 else (n as Node3D).rotation.y
+		(n as Node3D).transform = Transform3D(Basis(Vector3.UP, yon), Vector3(p.x, 0.0, p.y))
+		if i < yol.size():
+			_yuruyen.append(y)
+			continue
+		var g: int = int(y["g"])
+		if g < 0:
+			t._npc.erase(e)
+			(n as Node).queue_free()
+			continue
+		e["kip"] = "konus"
+		(n as Node3D).transform = Transform3D(Basis(Vector3.UP, PI), Vector3(p.x, 0.0, p.y))
+		if _gise_m.has(g):
+			_gise_bosalt(t, g)               # bu arada gişeye biri geldiyse o çıksın
+		_gise_m[g] = e
 
 
 # ---------- etkileşim ----------

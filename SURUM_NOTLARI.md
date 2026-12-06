@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v335 — 06.12.2026 (test bekliyor)
+- **Gişe salonunda insanlar artık yürüyor (D13 kalan).** Vergi dairesi ve POSTAŞ şubesinde ekranda numara ilerleyince bekleme koltuklarından biri kalkıyor, koltuk sıralarının arasındaki koridordan yürüyüp çağrılan gişeye gidiyor.
+- O gişede işini bitiren vatandaş da sağ koridordan kapıya yürüyüp çıkıyor; salon zamanla seyreliyor.
+- Senin numaran çağrılınca gişedeki kişi yer açıyor, gişe boş kalıyor.
+- **Test:** Cağaloğlu Vergi Dairesi ya da PTT Sirkeci/Kadıköy'e gir, numara al ve ekranı izle (her 7-13 sn'de bir ilerler).
+- **Riskler:** yürüyenler koltuklara/insanlara çarpmaz, köşede birbirinin içinden geçebilir. **Kapatma:** `world3d/ic_sablon/kamu_ici3d.gd` → `YURU_ON = false`.
+
 ## v334 — 06.12.2026 (test bekliyor)
 - **PS maçı artık oynanıyor: penaltı atışları mini oyunu (D17 kalan).** İnternet kafede kasadan "PS maçı" deyince maç 1-1 bitmiş sayılıyor ve penaltılara gidiliyor: ekranda kale, kaleci ve top çizimi.
 - **Atarken:** 1 sol köşe · 2 ortaya sert · 3 sağ köşe · 4 Panenka (kaleci yana atlarsa gol, yerinde kalırsa kanepe yerlere yatar). Aynı köşeye üst üste atarsan rakip kaleci okuyup o tarafa atlıyor; arada bir top auta gidiyor.
