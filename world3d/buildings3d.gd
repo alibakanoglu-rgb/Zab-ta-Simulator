@@ -588,6 +588,8 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			entrance = false
 	if _round and _pc.on:
 		KO.round_balconies(self, sd, gh, fh, n, slab, _moda)
+		if BG.ENABLED and BG.KOSE_ON:
+			KO.round_shadow(self, st, gh, fh, n, wall, BG.ALT_H, BG.ALT_K)   # v294 köşe balkonu altı temas gölgesi
 	else:
 		_pc.corner_balconies(sd, gh, fh, n, slab)
 	_pc.corner_shop(st, sd, gh, wall, _wa(GLASS_PAL[0], A_GLASS))

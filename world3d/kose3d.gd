@@ -80,6 +80,32 @@ static func _ri(a: float) -> float:
 	return t
 
 
+# v294 D-GRAFİK (c) kalan "köşe/yuvarlak balkonlar": kavisli köşe balkonlarının altında pahlı köşe duvarına temas gölgesi
+#  (balkon_golge3d ile aynı yöntem: duvar rengi ve alfası, üst kenar koyu). Birinci kattan itibaren (zemin kat dükkân bandı
+#  hariç) her döşemenin ve en üstteki örtü döşemesinin altında. Çağıran: buildings3d (_round dalı). KAPATMA: BG.KOSE_ON.
+static func round_shadow(b, st: SurfaceTool, gh: float, fh: float, n: int, wall: Color, hh: float, k: float) -> void:
+	var pc = b._pc
+	if not pc.on:
+		return
+	var dk: Color = Color(wall.r * k, wall.g * k, wall.b * k, wall.a)
+	for i in range(1, n + 1):
+		var yb: float = gh + float(i) * fh
+		var lo: Vector3 = Vector3(0, yb - hh, 0)
+		var hi: Vector3 = Vector3(0, yb, 0)
+		for kk in SEG:
+			var a0: float = float(kk) / float(SEG) * PI * 0.5
+			var a1: float = float(kk + 1) / float(SEG) * PI * 0.5
+			var r0: float = _ri(a0)
+			var r1: float = _ri(a1)
+			var nr: Vector3 = _wn(pc, -cos((a0 + a1) * 0.5), -sin((a0 + a1) * 0.5))
+			var i0: Vector3 = _uv(pc, R - cos(a0) * r0, R - sin(a0) * r0, 0.0) + nr * 0.012
+			var i1: Vector3 = _uv(pc, R - cos(a1) * r1, R - sin(a1) * r1, 0.0) + nr * 0.012
+			for e in [[i0 + lo, wall], [i1 + lo, wall], [i1 + hi, dk], [i0 + lo, wall], [i1 + hi, dk], [i0 + hi, dk]]:
+				st.set_color(e[1])
+				st.set_normal(nr)
+				st.add_vertex(e[0])
+
+
 static func round_balconies(b, sd: SurfaceTool, gh: float, fh: float, n: int, slab: Color, moda: bool) -> void:
 	var pc = b._pc
 	if not pc.on:

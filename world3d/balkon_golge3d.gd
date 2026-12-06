@@ -60,6 +60,7 @@ static func ciz(b, st: SurfaceTool, s: int, u0: float, u1: float, yb: float, wal
 
 
 const CUMBA_ON: bool = true          # v289
+const KOSE_ON: bool = true           # v294 kavisli köşe balkonlarının altı (kose3d.round_shadow)
 
 
 # Yalnız alt şerit (+ yan sönümler): çıkma derinliği dd (m) gölge boyunu, k karanlığı belirler. d: duvar yüzeyinin

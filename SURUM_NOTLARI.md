@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v294 — 06.12.2026 (test bekliyor)
+- **Kavisli köşe balkonlarının altında yumuşak gölge (D-GRAFİK).** Moda, Nişantaşı tarzı yuvarlak köşeli apartmanlarda her balkon döşemesinin altında, pahlı köşe duvarında koyu → duvar rengi geçişli temas gölgesi var. En üstteki örtü döşemesinin altında da.
+- Cephe balkonlarıyla (v284) aynı yöntem; köşe artık "yapıştırılmış" gibi değil, kat kat derinlikli görünüyor.
+- Zemin kat dükkân bandı gölgelenmiyor.
+- **Test:** kavisli köşeli bir apartman köşesine öğle saatinde bak (Moda sahil tarafı ya da `kavisli_kose` semtleri).
+- **Riskler:** çok düşük.
+- **Kapatma:** `world3d/balkon_golge3d.gd` → `KOSE_ON = false`.
+
 ## v293 — 06.12.2026 (test bekliyor)
 - **Kesintide kahvehane, lokanta, ocakbaşı ve börekçi de karanlık (D-OLAY2 devamı).** Eski iç mekânlarda da lambalar sönük, kapı yanında ve dipte şarjlı fener yanıyor.
 - Girişte türe özel not: kahvehanede semaver tüpe bağlı ve okey el yordamıyla; lokantada "ocak tüplü, kasa elektrikli"; börekçide fırın sustu, son ılık tepsiler.
