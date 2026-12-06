@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v304 — 06.12.2026 (test bekliyor)
+- **Meydanda yem alan turist (v299 güvercinlerin devamı).** Yemci teyze tezgâhdayken 40-80 saniyede bir bir turist geliyor, teyzeden yem alıyor ("One please! Bir!"), meydanın ortasına yürüyüp avucunu açıyor.
+- Sürü turistin ayağının dibine üşüşüyor; üç güvercin sırayla omzuna ve kollarına konup kanat çırpıyor. Turist "Oh my god!", "Kafama kondu!", "Take a photo, quick!" diye bağırıp gülüyor.
+- Sonra kaçar gibi uzaklaşıyor; çevresindeki güvercinler de havalanıyor.
+- Sen o sırada yem veriyorsan sürü seni seçiyor.
+- **Test:** gündüz 08.00-18.00 arası Yeni Cami önü ya da Beyazıt'ta yemci teyzenin yakınında bir iki dakika bekle.
+- **Riskler:** turist geldiği noktaya (meydanın ~20 m dışı) dönüp orada kayboluyor; o noktaya bakıyorsan bir anda yok olur. Kola konan güvercinler model eline tam oturmayabilir (sabit konum).
+- **Kapatma:** `world3d/meydan_guvercin3d.gd` → `TURIST_ON = false`.
+
 ## v303 — 06.12.2026 (test bekliyor)
 - **Dükkân tentelerinin altına duvar gölgesi (D-GRAFİK c).** Apartman ve taş binaların zemin kat tentelerinin duvara bağlandığı çizginin altında artık yumuşak bir karartma var; tente duvardan "kopuk" durmuyor, vitrinin üst bandı hafif gölgede kalıyor.
 - **Apartman cumbasının altı da gölgeli:** iki pencereli apartman cumbalarının (birinci kattan yukarı çıkma) altında, dükkân bandının üstünde temas gölgesi (taş apartman cumbasında v289'dan beri vardı).

@@ -9,6 +9,10 @@ extends Node3D
 #    ara ara "Yem var yem!" diye seslenir.
 #    E: bir kap yem al (20 ₺) → 25 sn boyunca sürü ayağının dibine üşüşür (bu sırada kaçmazlar); sohbet;
 #    "izinsiz satış" uyarısı (Amir +1, Vicdan −1; teyze o gün tezgâhı toplar, güvercinler yine de kalır).
+# v304 kalan "turistin elinden yem kapan sürü": yemci varken (oyuncu 35 m içindeyse) 40-80 sn'de bir turist gelir,
+#  teyzeden yem alır, meydanın ortasına yürüyüp avucunu açar; sürü ayağının dibine üşüşür, ikisi kollarına/omzuna
+#  konar, turist çığlık atıp güler ("Oh my god!"), sonra kaçar gibi uzaklaşır. Oyuncu o an yem veriyorsa sürü
+#  oyuncuyu seçer. KAPATMA: TURIST_ON = false.
 # Bağlar: world3d.setup → ek_etkilesim (hud_prompt / key_e). Meydan yerleri Game.venues (ad listesi MEYDAN).
 # KAPATMA: ENABLED = false.
 
@@ -40,6 +44,11 @@ const YEM_AL: Array = [
 	"Yemi serptin; meydan bir anda gri bir halıya döndü. Yanından geçen turist telefonu çıkardı: zabıta ve güvercinler, Instagram'da günün karesi.",
 	"Avucunu açtın, en cesuru bileğine kondu. Teyze uzaktan seslendi: \"Bak, Şahin seni sevdi!\"",
 ]
+const TURIST_ON: bool = true                # v304
+const TURIST_AD: Array = ["turist", "yaya_turist_1", "yaya_turist_2"]
+const TURIST_SES: Array = ["Oh my god! Oh my god!", "Aaa, kafama kondu!", "Take a photo, quick!", "Ahaha, it tickles!",
+	"Bu kadar çok olacağını söylemediniz!"]
+const TURIST_AL: Array = ["One please! Bir!", "Yem, yem... how much? Yirmi? Okay!", "Bir tane lütfen. Teşekkürler!"]
 const UYARI: String = "\"Teyzeciğim, meydanda izinsiz satış var, biliyorsun.\" Teyze masayı katlarken söylendi: \"Evladım bunlar aç kalır ama... Peki, peki. Yarın yine buradayım, haberin olsun.\" (Amir +1, Vicdan −1)"
 
 var w = null
@@ -58,6 +67,9 @@ var _kuslar: Array = []
 var _yemci: Dictionary = {}          # {d, p: Vector2, sd}
 var _yem_t: float = 0.0
 var _yem_p: Vector2 = Vector2.ZERO
+var _yem_kim: String = ""            # v304 "oyuncu" / "turist"
+var _turist: Dictionary = {}         # v304 {d, n, p, hal, hedef, t, kuslar: [MeshInstance3D]}
+var _turist_bekle: float = 15.0
 var _ses_t: float = 12.0
 var _soz: Label3D = null
 var _soz_t: float = 0.0
@@ -129,6 +141,8 @@ func _process(delta: float) -> void:
 		_kus_adim(delta, pm)
 	if not _yemci.is_empty():
 		_yemci_adim(delta, pm)
+	if TURIST_ON:
+		_turist_adim(delta, pm)
 	_tara -= delta
 	if _tara > 0.0:
 		return
@@ -162,6 +176,7 @@ func _temizle() -> void:
 	_kuslar.clear()
 	_yemci = {}
 	_yem_t = 0.0
+	_turist = {}
 	if _root != null and is_instance_valid(_root):
 		_root.queue_free()
 	_root = null
@@ -500,6 +515,7 @@ func _yem_al() -> void:
 		Game.toast.emit(String(YEM_AL[_rng.randi() % YEM_AL.size()]))
 	_yem_t = 25.0
 	_yem_p = w.main.player.position / PX
+	_yem_kim = "oyuncu"
 	for k in _kuslar:
 		(k as Dictionary).erase("yh")
 	Game.stat("guvercin_yem")
@@ -518,3 +534,134 @@ func _uyar() -> void:
 				(nd as Node3D).queue_free()
 	_yemci = {}
 	_anah = _anah.replace("|true", "|false")
+
+
+# ---------- v304 yem alan turist ----------
+func _turist_adim(delta: float, pm: Vector2) -> void:
+	if _turist.is_empty():
+		if _yemci.is_empty() or _root == null or _kuslar.is_empty():
+			return
+		_turist_bekle -= delta
+		if _turist_bekle > 0.0:
+			return
+		_turist_bekle = _rng.randf_range(40.0, 80.0)
+		if pm.distance_to(_merkez) > 35.0 or bool(w.main.car.driving):
+			return
+		_turist_kur(pm)
+		return
+	var nd: Node3D = _turist["n"]
+	if not is_instance_valid(nd):
+		_turist = {}
+		return
+	var d: Dictionary = _turist["d"]
+	var p: Vector2 = _turist["p"]
+	var hal: String = String(_turist["hal"])
+	var kip: String = "yuru"
+	if hal == "al" or hal == "besle":
+		_turist["t"] = float(_turist["t"]) - delta
+		kip = "sat" if hal == "besle" else "konus"
+		if hal == "besle":
+			if _yem_t <= 0.0 or _yem_kim == "turist":
+				_yem_t = 0.4
+				_yem_p = p + (_merkez - p).normalized() * 0.5
+				_yem_kim = "turist"
+			var kt: float = float(_turist["t"])
+			var kl: Array = _turist["kuslar"]
+			for i in kl.size():
+				var km: MeshInstance3D = kl[i]
+				var gor: bool = kt < 9.0 - float(i) * 1.5 and kt > 1.5
+				km.visible = gor
+				if gor:
+					km.scale = Vector3(1.0 + 0.4 * absf(sin(_an * (20.0 + float(i) * 3.0))), 1.0, 1.0)
+			_turist["ses_t"] = float(_turist["ses_t"]) - delta
+			if float(_turist["ses_t"]) <= 0.0:
+				_turist["ses_t"] = _rng.randf_range(2.5, 4.0)
+				if pm.distance_to(p) < 25.0:
+					_balon(String(TURIST_SES[_rng.randi() % TURIST_SES.size()]), Vector3(p.x, _y(p) + 2.1, p.y))
+		if float(_turist["t"]) <= 0.0:
+			if hal == "al":
+				_turist["hal"] = "git"
+				var a: float = _rng.randf() * TAU
+				var fp: Vector2 = _merkez + Vector2(cos(a), sin(a)) * _rng.randf_range(0.5, 2.0)
+				_turist["hedef"] = fp if _yurur(_tip(fp)) else _merkez
+			else:
+				_turist["hal"] = "kac"
+				for km2 in _turist["kuslar"]:
+					(km2 as Node3D).visible = false
+				_turist["hedef"] = _turist["bas"]           # geldiği yürünür noktaya döner, orada kaybolur
+				if _yem_kim == "turist":
+					_yem_t = 0.0
+				# kalkan turist sürünün bir kısmını da kaldırır
+				for k in _kuslar:
+					var kp: Vector3 = (k as Dictionary)["p"]
+					if Vector2(kp.x, kp.z).distance_to(p) < 2.2:
+						_kaldir(k, _rng.randf() * 0.3)
+	else:
+		var hd: Vector2 = _turist["hedef"]
+		var dv: Vector2 = hd - p
+		var hiz: float = 1.6 if hal == "kac" else 1.1
+		if dv.length() < 0.15:
+			match hal:
+				"gel":
+					_turist["hal"] = "al"
+					_turist["t"] = 3.0
+					var yp: Vector2 = _yemci.get("p", p) if not _yemci.is_empty() else p
+					var bak: Vector2 = yp - p
+					nd.rotation.y = atan2(-bak.x, -bak.y)
+					if pm.distance_to(p) < 20.0:
+						_balon(String(TURIST_AL[_rng.randi() % TURIST_AL.size()]), Vector3(p.x, _y(p) + 2.1, p.y))
+				"git":
+					_turist["hal"] = "besle"
+					_turist["t"] = 11.0
+					_turist["ses_t"] = 2.0
+				"kac":
+					nd.queue_free()
+					_turist = {}
+					return
+		else:
+			p += dv.normalized() * minf(dv.length(), hiz * delta)
+			_turist["p"] = p
+			nd.rotation.y = lerp_angle(nd.rotation.y, atan2(-dv.x, -dv.y), clampf(delta * 7.0, 0.0, 1.0))
+	nd.position = Vector3(p.x, _y(p), p.y)
+	KR.poz(d, kip, _an, 0.9)
+
+
+func _turist_kur(pm: Vector2) -> void:
+	if _yemci.is_empty():
+		return
+	var yp: Vector2 = _yemci["p"]
+	var ic: Vector2 = (_merkez - yp).normalized()
+	# yemcinin önü (masanın merkez tarafı, 1.2 m)
+	var on: Vector2 = yp + ic * 1.25 + ic.orthogonal() * 0.3
+	# başlangıç: oyuncunun öbür yanında, meydanın kenarında yürünür bir yer
+	var bas: Vector2 = Vector2(-1.0, -1.0)
+	for i in 10:
+		var a: float = _rng.randf() * TAU
+		var q: Vector2 = _merkez + Vector2(cos(a), sin(a)) * (_yaricap * 2.2 + 4.0)
+		if _yurur(_tip(q)) and q.distance_to(pm) > 12.0:
+			bas = q
+			break
+	if bas.x < 0.0:
+		return
+	var nd: Node3D = KR.yukle(String(TURIST_AD[_rng.randi() % TURIST_AD.size()]))
+	if nd == null:
+		return
+	_root.add_child(nd)
+	var d: Dictionary = KR.hazirla(nd)
+	if d.get("sk") == null:
+		nd.queue_free()
+		return
+	# kollarına/omzuna konacak üç güvercin (modelin çocuğu; ileri −Z)
+	var kl: Array = []
+	for o in [Vector3(0.22, 1.45, -0.02), Vector3(-0.3, 1.18, -0.38), Vector3(0.05, 1.12, -0.52)]:
+		var km: MeshInstance3D = MeshInstance3D.new()
+		km.mesh = _guv_mesh
+		km.material_override = _mat
+		km.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		km.position = o
+		km.rotation.y = _rng.randf() * TAU
+		km.visible = false
+		nd.add_child(km)
+		kl.append(km)
+	nd.position = Vector3(bas.x, _y(bas), bas.y)
+	_turist = {"d": d, "n": nd, "p": bas, "hal": "gel", "hedef": on, "t": 0.0, "kuslar": kl, "ses_t": 2.0, "bas": bas}
