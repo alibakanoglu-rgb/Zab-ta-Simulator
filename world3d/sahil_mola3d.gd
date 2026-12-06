@@ -10,6 +10,9 @@ extends Node3D
 #  - E (bankın 2.6 m yakını): afiyet olsun deyip sohbet, "martıya simit atmayın" uyarısı (o gün o bank atmaz, martı
 #    havalanıp gider; bazen itiraz), yanlarına oturup bir çay iç (günde bir kez).
 # Bağlar: world3d.setup → ek_etkilesim (hud_prompt / key_e). Boş bank kaydı shore_life3d._bench.
+# v301 kalan "tepsiyle dolaşan çaycı": en az iki bank doluyken (oyuncu yakınsa) çaycı tepsiyle bankların önünde sırayla
+#  dolaşır, her bankta durup bardak bırakır (oturanların elinde çay), boşları toplar. Yakınındayken E: bir çay al
+#  (10 ₺), sohbet. Bank menüsünden önce gelir. KAPATMA: CAYCI_ON = false.
 # KAPATMA: ENABLED = false (banklar eskisi gibi boş kalır).
 
 const ENABLED: bool = true
@@ -42,6 +45,15 @@ const MARTI_ITIRAZ: Array = [
 	"\"Bu martı bizim mahalleli ama... Tamam, tamam. Kendi yemeğini bulsun.\"",
 ]
 const ATIS: Array = ["Al bakalım, sen de ye.", "Kavga etmeyin, herkese var!", "Hop! Yakaladı!", "Susamlısından ver ona."]
+const CAYCI_ON: bool = true                 # v301
+const CAYCI_HIZ: float = 1.05
+const CAY_FIYAT: int = 10
+const CAYCI_SES: Array = ["Çaylar taze, çaylar!", "Çay isteyen? Demli, açık!", "Simidin yanına çay şart abla!", "Tavşan kanı, tavşan kanı!"]
+const CAYCI_SOHBET: Array = [
+	"Çaycı: \"Sabah altıda semaveri yaktım abi. Pazar günü bu sahil benim; vapur iskelesinden şu ağaca kadar.\"",
+	"Çaycı: \"Kimisi açık ister, kimisi tavşan kanı, kimisi 'bardak sıcak olmasın'. Ben hepsini ezbere bilirim.\"",
+	"Çaycı: \"Martılar beni tanır, tepsiye konmazlar. Bir kere kondu, o da Kadıköylüydü, yabancı.\"",
+]
 const MARTI_SES: Array = ["Kiyaaa!", "Kyak kyak!", "Kiiii-yah!"]
 
 var w = null
@@ -56,6 +68,7 @@ var _soz: Label3D = null
 var _soz_t: float = 0.0
 var _atmaz: Dictionary = {}          # "gün|anahtar" → true (uyarı sonrası o gün atmaz)
 var _aktif: String = ""
+var _cayci: Dictionary = {}          # v301 {d, n, tepsi, p: Vector3, i, bekle, ses_t}
 
 
 func setup(wd) -> void:
@@ -111,6 +124,8 @@ func _process(delta: float) -> void:
 		_soz.visible = _soz_t > 0.0
 	for k in _ler.keys():
 		_canlandir(_ler[k], delta)
+	if not _cayci.is_empty():
+		_cayci_adim(delta)
 	_tara -= delta
 	if _tara > 0.0:
 		return
@@ -131,6 +146,7 @@ func _tarama() -> void:
 		if L > BIRAK_M or (kapali and L > 12.0) or wt == null or not wt.bspots.has(k):
 			_kaldir(String(k))
 	if kapali:
+		_cayci_denetle(pm)
 		return
 	var adaylar: Array = []
 	for k in wt.bspots.keys():
@@ -149,6 +165,7 @@ func _tarama() -> void:
 		if _ler.size() >= EN_COK:
 			break
 		_kur(String(a[1]), wt.bspots[String(a[1])])
+	_cayci_denetle(pm)
 
 
 # ---------- kurulum ----------
@@ -412,6 +429,8 @@ func _yakindaki() -> String:
 
 
 func hud_prompt() -> Dictionary:
+	if _cayci_yakin():
+		return {"prompt": "Sahil çaycısı", "prompt_sub": "E: bir çay al (%d ₺) · sohbet" % CAY_FIYAT, "prompt_key": "E"}
 	var k: String = _yakindaki()
 	if k == "":
 		return {}
@@ -421,6 +440,14 @@ func hud_prompt() -> Dictionary:
 
 
 func key_e() -> bool:
+	if _cayci_yakin():
+		_cayci["bekle"] = maxf(float(_cayci["bekle"]), 6.0)
+		w.main.menu.open("Çaycı tepsiyi dengeledi: \"Buyur amirim, demli mi olsun açık mı?\"", [
+			{"t": "Bir çay al (%d ₺)" % CAY_FIYAT, "cb": _cay_al},
+			{"t": "Sohbet et", "cb": func() -> void: Game.toast.emit(String(CAYCI_SOHBET[_rng.randi() % CAYCI_SOHBET.size()]))},
+			{"t": "Kolay gelsin", "cb": func() -> void: pass},
+		])
+		return true
 	var k: String = _yakindaki()
 	if k == "":
 		return false
@@ -468,3 +495,139 @@ func _cay_ic() -> void:
 	Game.toast.emit(("Bir bardak çay, bir avuç çekirdek, karşıda yanan ışıklar. Beş dakika kimse telsizden aramadı; mucize." if aksam
 		else "Bankın ucuna iliştin; biri çay uzattı, öbürü simidinden kopardı. Deniz kokusu, vapur düdüğü... Beş dakikalık tatil."))
 	Game.stat("sahil_mola_cay")
+
+
+# ---------- v301 tepsiyle dolaşan çaycı ----------
+func _cayci_denetle(pm: Vector2) -> void:
+	var gerek: bool = CAYCI_ON and _ler.size() >= 2 and not _icerde()
+	if not _cayci.is_empty():
+		var cp: Vector3 = _cayci["p"]
+		if not gerek or pm.distance_to(Vector2(cp.x, cp.z)) > BIRAK_M:
+			_cayci_kaldir()
+		return
+	if not gerek:
+		return
+	var nd: Node3D = KR.yukle("cayci")
+	if nd == null:
+		return
+	add_child(nd)
+	var d: Dictionary = KR.hazirla(nd)
+	if d.get("sk") == null:
+		nd.queue_free()
+		return
+	# en uzaktaki dolu bankın önünden başlar (oyuncunun gözü önünde belirmesin)
+	var en_k: String = ""
+	var en_L: float = -1.0
+	for k in _ler.keys():
+		var o: Vector3 = (_ler[k] as Dictionary)["on"]
+		var L: float = pm.distance_to(Vector2(o.x, o.z))
+		if L > en_L:
+			en_L = L
+			en_k = String(k)
+	var bas: Vector3 = (_ler[en_k] as Dictionary)["on"]
+	var tr: Node3D = Node3D.new()
+	add_child(tr)
+	_kutu(tr, Vector3(0.32, 0.015, 0.32), Vector3.ZERO, Color(0.78, 0.62, 0.28))
+	_kutu(tr, Vector3(0.012, 0.32, 0.012), Vector3(0.0, 0.17, 0.0), Color(0.7, 0.56, 0.25))
+	_kutu(tr, Vector3(0.09, 0.012, 0.012), Vector3(0.0, 0.33, 0.0), Color(0.7, 0.56, 0.25))
+	for k2 in 4:
+		_kutu(tr, Vector3(0.04, 0.075, 0.04), Vector3(-0.1 + float(k2 % 2) * 0.2, 0.045, -0.08 + floor(float(k2) / 2.0) * 0.16), Color(0.62, 0.16, 0.06))
+	_cayci = {"d": d, "n": nd, "tepsi": tr, "p": bas, "hedef": en_k, "bekle": 1.0, "ses_t": _rng.randf_range(4.0, 10.0), "gecti": [en_k]}
+
+
+func _cayci_kaldir() -> void:
+	for nm in ["n", "tepsi"]:
+		var n = _cayci.get(nm)
+		if n != null and is_instance_valid(n):
+			(n as Node3D).queue_free()
+	_cayci = {}
+
+
+func _cayci_sonraki() -> String:
+	var gecti: Array = _cayci["gecti"]
+	var cp: Vector3 = _cayci["p"]
+	var en: float = 1e9
+	var r: String = ""
+	for k in _ler.keys():
+		if gecti.has(k):
+			continue
+		var o: Vector3 = (_ler[k] as Dictionary)["on"]
+		var L: float = Vector2(o.x - cp.x, o.z - cp.z).length()
+		if L < en and L < 40.0:
+			en = L
+			r = String(k)
+	if r == "":
+		gecti.clear()                           # tur bitti, baştan
+	return r
+
+
+func _cayci_adim(delta: float) -> void:
+	var c: Dictionary = _cayci
+	var nd: Node3D = c["n"]
+	var tr: Node3D = c["tepsi"]
+	if not is_instance_valid(nd) or not is_instance_valid(tr):
+		_cayci = {}
+		return
+	var d: Dictionary = c["d"]
+	var p: Vector3 = c["p"]
+	var hk: String = String(c["hedef"])
+	if float(c["bekle"]) > 0.0:
+		c["bekle"] = float(c["bekle"]) - delta
+		d["yuru"] = false
+		if float(c["bekle"]) <= 0.0:
+			c["hedef"] = _cayci_sonraki()
+			if String(c["hedef"]) == "":
+				c["bekle"] = 4.0
+	elif not _ler.has(hk):
+		c["hedef"] = _cayci_sonraki()
+		if String(c["hedef"]) == "":
+			c["bekle"] = 4.0
+	else:
+		var e: Dictionary = _ler[hk]
+		var hedef: Vector3 = Vector3(e["on"]) - Vector3(e["face"]) * 0.25
+		var dv: Vector3 = hedef - p
+		dv.y = 0.0
+		if dv.length() < 0.15:
+			c["bekle"] = _rng.randf_range(4.0, 7.0)
+			(c["gecti"] as Array).append(hk)
+			nd.rotation.y = float(e["yaw"]) + PI       # banka döner
+			for kd in e["kisi"]:
+				var kdd: Dictionary = kd
+				if String(kdd.get("el", "")) == "":
+					kdd["el"] = "cay"
+			if w.main.player.position.distance_to(Vector2(p.x, p.z) * PX) < 14.0 * PX and _rng.randf() < 0.5:
+				_balon("Buyrun, taze demledim!", p + Vector3(0.0, 2.0, 0.0), Color(1.0, 0.95, 0.8))
+		else:
+			var st: float = minf(dv.length(), CAYCI_HIZ * delta)
+			p += dv.normalized() * st
+			p.y = lerpf(p.y, hedef.y, clampf(delta * 3.0, 0.0, 1.0))
+			c["p"] = p
+			d["yuru"] = true
+			nd.rotation.y = lerp_angle(nd.rotation.y, atan2(-dv.x, -dv.z), clampf(delta * 8.0, 0.0, 1.0))
+	nd.position = p
+	KR.poz(d, "tepsi", _an, 0.7)
+	var yb: Basis = Basis(Vector3.UP, nd.rotation.y)
+	tr.position = p + yb * Vector3(0.16, 1.02, -0.36)
+	tr.rotation.y = nd.rotation.y
+	c["ses_t"] = float(c["ses_t"]) - delta
+	if float(c["ses_t"]) <= 0.0:
+		c["ses_t"] = _rng.randf_range(14.0, 26.0)
+		if w.main.player.position.distance_to(Vector2(p.x, p.z) * PX) < 20.0 * PX:
+			_balon(String(CAYCI_SES[_rng.randi() % CAYCI_SES.size()]), p + Vector3(0.0, 2.0, 0.0), Color(1.0, 0.95, 0.8))
+
+
+func _cayci_yakin() -> bool:
+	if _cayci.is_empty() or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
+		return false
+	var p: Vector3 = _cayci["p"]
+	return Vector2(p.x, p.z).distance_to(w.main.player.position / PX) < 2.2
+
+
+func _cay_al() -> void:
+	if int(Game.money) < CAY_FIYAT:
+		Game.toast.emit("Çaycı: \"Bozuk yok mu? Olsun abi, sonra verirsin. Sahil kaçmıyor.\"")
+	else:
+		Game.apply_fx({"para": -CAY_FIYAT})
+		Game.toast.emit(["Tepsiden ince belli bardağı aldın; çaycı tabağa iki şeker bıraktı, \"karıştırmadan iç, tadı kaçmasın\" dedi.",
+			"Çayın buharı denize karıştı. Çaycı gözünü kırptı: \"Zabıtaya çay her zaman var, ama pazarlık yok.\""][_rng.randi() % 2])
+	Game.stat("sahil_cayci")

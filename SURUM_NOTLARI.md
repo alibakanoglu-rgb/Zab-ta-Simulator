@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v301 — 06.12.2026 (test bekliyor)
+- **Sahil çaycısı (v298 simit-çay molasının devamı).** Rıhtımda en az iki bank doluyken tepsili bir çaycı bankların önünde sırayla dolaşıyor: her bankta durup bankta oturanlara döner, bardak bırakır (eli boş olan artık çay yudumluyor), sonra sıradaki banka geçiyor.
+- Ara ara "Çaylar taze, çaylar!", "Tavşan kanı!" diye sesleniyor.
+- Çaycının yanında **E**: bir çay al (10 ₺), sohbet. Bank ile çaycı yan yanaysa önce çaycı menüsü açılır.
+- **Test:** hafta sonu sabahı ya da akşam 20.00 sonrası, birkaç bankı dolu bir rıhtımda bekle.
+- **Riskler:** çaycı banklar arasında düz çizgide yürüyor; rıhtım köşe dönüyorsa kısa bir an suyun üstünden geçebilir (bankların en çok 40 m uzağına gider). Tepsi elin biraz önünde yüzer gibi durabilir.
+- **Kapatma:** `world3d/sahil_mola3d.gd` → `CAYCI_ON = false` (tüm sistem: `ENABLED = false`).
+
 ## v300 — 06.12.2026 (test bekliyor)
 - **Pahlı köşe balkonlarının altına gölge (D-GRAFİK c).** Köşesi kesik (pahlı) apartmanların köşedeki üçgen balkonlarının altında, köşegen duvarda artık yumuşak bir temas gölgesi var; döşemenin hemen üstünde de ince bir köşe gölgesi.
 - Kavisli köşe balkonlarında (v294) ve düz cephe balkonlarında (v284) olan derinlik hissi artık köşe binalarında da tutarlı: balkonlar duvara "yapıştırılmış" gibi değil, oturmuş görünüyor.
