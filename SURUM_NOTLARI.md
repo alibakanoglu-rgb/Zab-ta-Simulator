@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v328 — 06.12.2026 (test bekliyor)
+- **Postacı kutuya yürüyerek geliyor, yürüyerek gidiyor (v325 devamı).** 16.30'da postacı artık kutunun önünde birden belirmiyor: kaldırım boyunca ~9 m öteden yürüyüp geliyor, sonra kapağı açıp çuvalı yere koyuyor ve boşaltıyor.
+- 17.00'de kapağı kapatıp çuvalı alıyor, öbür yöne yürüyerek uzaklaşıyor.
+- Yürürken E yok; kutunun önünde dururken eskisi gibi mektubunu elden verebilirsin.
+- **Test:** hafta içi 16.25'te Eminönü/Sirkeci'de sarı bir posta kutusunun yanında bekle; 17.00'ye kadar kal.
+- **Riskler:** postacı duvara paralel düz yürür; köşede binanın içinden geçebilir (çarpışma yok). **Kapatma:** `world3d/posta_kutusu3d.gd` → `YURUME_ON = false` (eski davranış: kutunun önünde sabit).
+
 ## v327 — 06.12.2026 (test bekliyor)
 - **ATM kuyruğunda sıra sana gelince kuyruk gerçekten kısalıyor (D1b kalan).** "Sıraya gir" dedikten sonra bekleme bitince önündekiler işini bitirip gitmiş oluyor: sen Paramatik'in önüne (kuyruk başının yerine) geçiyorsun, arkanda yalnız sen beklerken gelen 0-1 kişi duruyor. Tartışma ya da kart yutma olayı da o arada bitmiş oluyor.
 - Paramatik menüsünü kapatıp tekrar E'ye basarsan "Paramatik — sıra sende" çıkıyor; arkandaki teyze omzunun üstünden ekrana bakıyor.

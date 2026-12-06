@@ -12,6 +12,8 @@ extends Node3D
 #  * v325 (TOPLAMA_ON): hafta içi 16.30-17.00 arası oyuncunun 45 m çevresindeki en yakın kutunun önünde POSTAŞ postacısı
 #    kutuyu boşaltır: kapağı açık, yerde lacivert posta çuvalı, balonda "Toplama!" ve kutunun hâline göre laf.
 #    Yanında E: mektubunu elden ver / sohbet.
+#  * v328 (YURUME_ON): postacı kutuya kaldırım boyunca ~9 m öteden yürüyerek gelir (çuval sırtında, gizli), kapağı açıp
+#    boşaltır; 17.00'de çuvalı alıp öbür yöne yürüyerek gider. Yürürken E yok.
 # Bağlar: world3d.setup → ek_etkilesim. KAPATMA: ENABLED = false. Yalnız toplama: TOPLAMA_ON = false.
 
 const ENABLED: bool = true
@@ -34,6 +36,9 @@ const PUL: int = 15
 const TOPLAMA_ON: bool = true
 const KR = preload("res://world3d/karakter3d.gd")
 const TOP_R: float = 45.0
+const YURUME_ON: bool = true                 # v328
+const YURU_M: float = 9.0
+const YURU_HIZ: float = 1.25                 # m/sn
 const TOP_SES: Array = ["Toplama!", "Bugün üç mektup, bir fatura itirazı...", "Biri yine çekirdek atmış!", "Pul yok bunda, pul!", "Hadi bakalım, son toplama!"]
 const TOP_SOHBET: Array = [
 	"Postacı çuvalı bağlarken: \"Eskiden bu kutu günde iki kez dolardı. Şimdi bayramdan bayrama. Bir de seçim zamanı, broşür atıyorlar.\"",
@@ -104,7 +109,9 @@ func _process(delta: float) -> void:
 	if w == null or w.main == null or w.city == null:
 		return
 	_an += delta
-	if not _top.is_empty():
+	if not _top.is_empty() and String(_top.get("faz", "is")) != "is":
+		_yuru_adim(delta)
+	elif not _top.is_empty():
 		KR.poz(_top["d"], "it" if fmod(_an, 6.0) < 3.5 else "dur", _an, 1.3)
 		var lb = _top.get("lbl")
 		if lb != null and is_instance_valid(lb):
@@ -143,8 +150,13 @@ func _top_kaldir() -> void:
 
 # v325: toplama saatinde en yakın kutunun önüne postacı.
 func _toplama(pm: Vector2) -> void:
+	if not _top.is_empty() and String(_top.get("faz", "is")) == "git":
+		return                                       # v328: giden postacı yürüyüşünü bitirsin
 	if not _toplama_saati():
-		_top_kaldir()
+		if YURUME_ON and not _top.is_empty() and String(_top.get("faz", "is")) == "is" and Game.hour() >= 17.0 and Game.hour() < 17.2:
+			_git_basla()
+		else:
+			_top_kaldir()
 		return
 	var en: float = TOP_R
 	var sec: Dictionary = {}
@@ -208,8 +220,64 @@ func _toplama(pm: Vector2) -> void:
 	lb.position = nd.position + Vector3(0.0, 2.15, 0.0)
 	lb.visibility_range_end = 30.0
 	kok.add_child(lb)
-	_top = {"id": int(sec["id"]), "kok": kok, "d": d, "lbl": lb, "p": p}
+	_top = {"id": int(sec["id"]), "kok": kok, "d": d, "lbl": lb, "p": p, "nd": nd, "cuval": cuval, "kap": kap, "faz": "is",
+		"yon": nd.rotation.y}
+	if YURUME_ON:
+		var isr: float = 1.0 if int(sec["id"]) % 2 == 0 else -1.0
+		_top["yan"] = yan * isr
+		_top["bas"] = p + yan * isr * YURU_M
+		_top["son"] = p
+		_top["s"] = 0.0
+		_top["faz"] = "gel"
+		_gorunur(false)
+		var bp: Vector2 = _top["bas"]
+		nd.position = Vector3(bp.x, TR3.at(bp.x, bp.y) + WALK_Y, bp.y)
+		var yd: Vector2 = p - bp
+		nd.rotation.y = atan2(-yd.x, -yd.y)
 
+
+# v328: kapak, çuval ve balon yalnız boşaltırken görünür.
+func _gorunur(v: bool) -> void:
+	for ad in ["cuval", "kap", "lbl"]:
+		var n = _top.get(ad)
+		if n != null and is_instance_valid(n):
+			(n as Node3D).visible = v
+
+
+func _git_basla() -> void:
+	_gorunur(false)
+	var p: Vector2 = _top["p"]
+	var yn: Vector2 = _top.get("yan", Vector2(1, 0))
+	_top["bas"] = p
+	_top["son"] = p - yn * YURU_M
+	_top["s"] = 0.0
+	_top["faz"] = "git"
+	var nd = _top.get("nd")
+	if nd != null and is_instance_valid(nd):
+		var yd: Vector2 = -yn
+		(nd as Node3D).rotation.y = atan2(-yd.x, -yd.y)
+
+
+func _yuru_adim(delta: float) -> void:
+	var nd = _top.get("nd")
+	if nd == null or not is_instance_valid(nd):
+		_top_kaldir()
+		return
+	var a: Vector2 = _top["bas"]
+	var b: Vector2 = _top["son"]
+	var s: float = float(_top["s"]) + delta * YURU_HIZ / maxf(a.distance_to(b), 0.5)
+	_top["s"] = s
+	var q: Vector2 = a.lerp(b, clampf(s, 0.0, 1.0))
+	(nd as Node3D).position = Vector3(q.x, TR3.at(q.x, q.y) + WALK_Y, q.y)
+	KR.poz(_top["d"], "yuru", _an, 1.3)
+	if s < 1.0:
+		return
+	if String(_top["faz"]) == "git":
+		_top_kaldir()
+		return
+	_top["faz"] = "is"
+	(nd as Node3D).rotation.y = float(_top["yon"])
+	_gorunur(true)
 
 # Kartpostal atıldıktan iki gün sonra annen arar (gün değişiminde, içerideyken de olur).
 func _anne_kontrol() -> void:
@@ -399,7 +467,7 @@ func _yakin() -> Dictionary:
 
 
 func _postaci_yakin() -> bool:
-	if _top.is_empty() or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
+	if _top.is_empty() or String(_top.get("faz", "is")) != "is" or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
 		return false
 	return (_top["p"] as Vector2).distance_to(w.main.player.position / PX) < 1.4
 
