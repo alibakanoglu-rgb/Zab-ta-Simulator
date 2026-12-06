@@ -77,6 +77,24 @@ static func _kutup(v: Dictionary) -> bool:
 
 
 var _k: bool = false
+# v339 D17 kalan "masal sonunda veliler gelip çocukları alsın": 11.40'tan sonra kapıdan veliler birer birer girer,
+#  çocuğunun yanına yürür, çocuk kalkar, el ele kapıdan çıkarlar (her ~4 oyun dakikasında bir). Kapıda bekleyen anne
+#  da ilk sırada çocuğunu alır. Yeniden girişte saate göre kalan çocuk sayısı kurulur. KAPATMA: VELI_ON = false.
+const VELI_ON: bool = true
+const VELI_BAS: float = 11.66
+const VELI_ARA: float = 0.065              # saat cinsinden (~4 dk)
+const VELI_HIZ: float = 1.15
+const KAPI: Vector2 = Vector2(0.0, 0.35)
+const VELI_TIP: Array = ["yaya_teyze_1", "yaya_amca_1", "yaya_esnaf_1", "yaya_teyze_3", "yaya_amca_2"]
+const VELI_LAF: Array = ["Hadi kuzum, baban arabayı dörtlüye aldı, koşalım!", "Teşekkür ettin mi ablaya? Et bakalım.",
+	"Ne anlattı bugün? Kurt mu? Yine mi kurt?", "Montunu giy, dışarısı soğuk. Kitabı da bırak, kütüphanenin o.",
+	"Abla haftaya da gelir miyiz? — Gelirsiniz canım, Cumartesi 11.00."]
+const COCUK_LAF: Array = ["Anne kurt konuşuyordu!", "Baba ben de masalcı olacağım!", "Bir daha ne zaman? Yarın mı?",
+	"Kurdun sesini zabıta amca yaptı!"]
+var _cocuklar: Array = []                  # masal çocuklarının _npc kayıtları (oturuş sırasıyla)
+var _anne: Dictionary = {}                 # kapıda bekleyen veli kaydı
+var _veli_yuru: Array = []                 # {"e": kayıt, "yol": Array, "i": int, "bitis": String, "es": kayıt}
+var _alinan: int = 0
 
 
 # ---------- kurulum ----------
@@ -250,15 +268,30 @@ func insanlar(t) -> void:
 			adlar = ["yaya_genc_1", "yaya_genc_3", "ogrenci", "yaya_genc_2", "yaya_asosyal_1", "yaya_asosyal_2", "ogrenci"]
 			t._isci("yaya_genc_2", 5.25, 6.35, -PI * 0.5 - 0.5, "konus")             # priz kavgası (birbirine dönük)
 			t._isci("yaya_asosyal_3", 5.25, 7.25, -PI * 0.5 + 0.5, "konus")
+		_cocuklar.clear()
+		_anne = {}
+		_veli_yuru.clear()
+		_alinan = 0
 		if masal_vakti():
 			_oturt(t, "ogretmen_kadin", MASAL_C.x, MASAL_C.y, 0.0, "gazete")         # masalcı, kitapla
 			var cocuk: Array = ["yaya_afacan_1", "yaya_afacan_2", "yaya_afacan_3", "ogrenci", "yaya_afacan_2"]
+			var gitti: int = _veli_hedef() if VELI_ON else 0
 			for i in range(5):
 				var a: float = -0.9 + float(i) * 0.45
 				var cp: Vector2 = MASAL_C + Vector2(sin(a), -cos(a)) * 1.15
 				var yon: Vector2 = MASAL_C - cp
+				if i < gitti:
+					_cocuklar.append({})                                            # bu çocuk çoktan alındı
+					continue
+				var n0: int = t._npc.size()
 				t._isci(String(cocuk[i]), cp.x, cp.y, atan2(-yon.x, -yon.y), "otur")
-			t._isci("bebek_anne", -1.4, 0.8, PI + 0.6, "tel")                      # kapıda bekleyen veli
+				_cocuklar.append(t._npc[n0] if t._npc.size() > n0 else {})
+			_alinan = gitti
+			if gitti == 0:
+				var n1: int = t._npc.size()
+				t._isci("bebek_anne", -1.4, 0.8, PI + 0.6, "tel")                      # kapıda bekleyen veli
+				if t._npc.size() > n1:
+					_anne = t._npc[n1]
 		for i in range(yerler.size()):
 			if rng.randf() < oran:
 				var y: Array = yerler[i]
@@ -279,8 +312,103 @@ func insanlar(t) -> void:
 			_oturt(t, "yaya_genc_1", 2.6, float(zp) + 0.35, -PI * 0.5, "telefon")
 
 
-func adim(_t, _delta: float, _lp: Vector2) -> void:
-	pass
+func adim(t, delta: float, _lp: Vector2) -> void:
+	if not _k or not VELI_ON:
+		return
+	if not _veli_yuru.is_empty():
+		_veli_adim(t, delta)
+	if masal_vakti() and _veli_yuru.is_empty() and _alinan < _cocuklar.size() and _alinan < _veli_hedef():
+		_veli_gonder(t)
+
+
+# Saate göre şimdiye kadar alınmış olması gereken çocuk sayısı (0..5).
+func _veli_hedef() -> int:
+	var h: float = Game.hour()
+	if h < VELI_BAS:
+		return 0
+	return mini(5, int(floor((h - VELI_BAS) / VELI_ARA)) + 1)
+
+
+func _veli_gonder(t) -> void:
+	var i: int = _alinan
+	_alinan += 1
+	var c = _cocuklar[i]
+	if typeof(c) != TYPE_DICTIONARY or (c as Dictionary).is_empty() or not t._npc.has(c):
+		return
+	var cp: Vector2 = c["p"]
+	var yan: Vector2 = cp + (KAPI - cp).normalized() * 0.55
+	var e: Dictionary = {}
+	var bas: Vector2 = KAPI
+	if not _anne.is_empty() and t._npc.has(_anne):
+		e = _anne
+		bas = _anne["p"]
+		_anne = {}
+	else:
+		var n0: int = t._npc.size()
+		t._isci(String(VELI_TIP[t._rng.randi() % VELI_TIP.size()]), KAPI.x, KAPI.y, PI, "yuru")
+		if t._npc.size() <= n0:
+			return
+		e = t._npc[n0]
+	e["kip"] = "yuru"
+	var yol: Array = [Vector2(bas.x, maxf(bas.y, 1.1)), Vector2(cp.x + 0.9, 1.1), yan]
+	_veli_yuru.append({"e": e, "yol": yol, "i": 0, "bitis": "al", "es": c})
+
+
+func _veli_adim(t, delta: float) -> void:
+	var liste: Array = _veli_yuru
+	_veli_yuru = []
+	for y in liste:
+		var e: Dictionary = y["e"]
+		var n = e.get("n")
+		if n == null or not is_instance_valid(n) or not t._npc.has(e):
+			continue
+		var yol: Array = y["yol"]
+		var i: int = int(y["i"])
+		var p: Vector2 = e["p"]
+		var fark: Vector2 = (yol[i] as Vector2) - p
+		var ad_m: float = VELI_HIZ * (0.85 if String(y["bitis"]) == "cocuk" else 1.0) * delta
+		if fark.length() <= ad_m:
+			p = yol[i]
+			i += 1
+			y["i"] = i
+		else:
+			p += fark.normalized() * ad_m
+		e["p"] = p
+		var yon: float = atan2(-fark.x, -fark.y) if fark.length() > 0.01 else (n as Node3D).rotation.y
+		(n as Node3D).transform = Transform3D(Basis(Vector3.UP, yon), Vector3(p.x, 0.0, p.y))
+		if i < yol.size():
+			_veli_yuru.append(y)
+			continue
+		match String(y["bitis"]):
+			"al":
+				# veli çocuğun yanında: çocuk kalkar, ikisi kapıya yürür
+				var c: Dictionary = y["es"]
+				t._balon(e, String(VELI_LAF[t._rng.randi() % VELI_LAF.size()]))
+				var cyol: Array = [Vector2(p.x + 0.35, maxf(p.y, 1.1)), Vector2(0.35, 1.0), KAPI]
+				_veli_yuru.append({"e": e, "yol": [Vector2(p.x, maxf(p.y, 1.1)), Vector2(0.0, 1.05), KAPI], "i": 0, "bitis": "cik", "es": {}})
+				if t._npc.has(c):
+					c["kip"] = "yuru"
+					c["ayakta"] = true
+					_veli_yuru.append({"e": c, "yol": cyol, "i": 0, "bitis": "cocuk", "es": {}})
+			_:
+				if String(y["bitis"]) == "cocuk" and t._rng.randf() < 0.5:
+					t._balon(e, String(COCUK_LAF[t._rng.randi() % COCUK_LAF.size()]))
+				t._npc.erase(e)
+				(n as Node).queue_free()
+				if _alinan >= _cocuklar.size() and _veli_yuru.is_empty() and _hepsi_cikti(liste, y):
+					Game.toast.emit("Son çocuk da annesinin elini tutup çıktı. Masalcı abla minderleri üst üste koydu, kitabı rafa kaldırdı: \"Haftaya Keloğlan.\" Okuma masalarından biri rahat bir nefes verdi.")
+
+
+# Bu karede başka yürüyen kalmadıysa true (liste: bu karenin işlenen kayıtları).
+func _hepsi_cikti(liste: Array, son: Dictionary) -> bool:
+	var sonra: bool = false
+	for y in liste:
+		if is_same(y, son):
+			sonra = true
+			continue
+		if sonra:
+			return false
+	return true
 
 
 # ---------- etkileşim ----------

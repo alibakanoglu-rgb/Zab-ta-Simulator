@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v339 — 06.12.2026 (test bekliyor)
+- **Masal saati bitince veliler çocuklarını almaya geliyor (D17 kalan).** Cumartesi 11.40'tan sonra kütüphanenin kapısından birer birer veliler giriyor, minderdeki çocuğunun yanına yürüyor; çocuk kalkıyor ve ikisi kapıdan çıkıyor (yaklaşık her 4 oyun dakikasında bir).
+- Kapıda telefonla bekleyen anne ilk sırada kendi çocuğunu alıyor. Velilerin ve çocukların konuşma balonları: "Kurdun sesini zabıta amca yaptı!", "Montunu giy, kitabı bırak, kütüphanenin o."
+- Son çocuk da çıkınca masalcı abla minderleri topluyor: "Haftaya Keloğlan."
+- Kütüphaneden çıkıp tekrar girersen saate göre kalan çocuk sayısı kadar çocuk oturuyor.
+- **Test:** Cumartesi 11.30 civarı bir kütüphaneye (Beyazıt) gir, masal köşesinin yanında bekle.
+- **Riskler:** yürüyenlerin çarpışması yok (masa/insan içinden geçebilirler). **Kapatma:** `world3d/ic_sablon/netkafe_ici3d.gd` → `VELI_ON = false`.
+
 ## v338 — 06.12.2026 (test bekliyor)
 - **Gölgeler daha net ve duruma göre ayarlı (G-GRAFİK f).** Güneş gölgesinin yakın kademesi oyuncunun çevresine sıkıştırıldı: karakter, bank, direk, tente gölgeleri ayağının dibinde daha keskin.
 - **Kaliteye göre:** Düşük 2 kademe + küçük gölge haritası (FPS kazancı), Orta 4 kademe (yakın 0-10 m), Yüksek 4 kademe + kademe geçişlerinde yumuşak karışım + temas noktasında keskin, uzağa doğru yumuşayan gölge.
