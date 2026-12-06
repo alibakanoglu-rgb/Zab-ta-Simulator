@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v322 — 06.12.2026 (test bekliyor)
+- **Elektrik kesintisinde çay bahçesinde mum ışığı (D-OLAY2 kalan).** Çay bahçesi kesinti alanındaysa ampul zincirleri, fenerler ve kapı lambaları sönüyor; her masada cam kavanozun içinde bir mum yanıyor, ışığı titreşiyor. Semaver tüpte fokurdamaya devam ediyor.
+- İçerideyken kesinti başlarsa bahçede bir "Ooo!" yükseliyor, çaycı mumları masalara dağıtıyor; elektrik gelince ampuller pırpır edip yanıyor, bahçe alkışlıyor, mumlar "yakıştı" diye bırakılıyor.
+- Girişte kesintiye özel not ("Romantik oldu abi, fiyat aynı").
+- **Test:** akşam kesintisi olan bir semtte (kesinti duyurusu çıkınca) Moda / Gülhane / Cihangir gibi bir çay bahçesine gir.
+- **Riskler:** her iki masadan birinde küçük bir ışık (7 ışık); düşük donanımda FPS'e etkisi az. **Kapatma:** `world3d/cay_bahcesi3d.gd` → `MUM_ON = false`.
+
 ## v321 — 06.12.2026 (test bekliyor)
 - **Kınalı el lafı (v319 devamı).** Kına gecesinde avucuna kına yaktırdıysan o gece ve ertesi gün sokakta laf yiyorsun: simitçi "Ne zaman evlendin?" diye soruyor, bakkal kınanın kimin elinden çıktığını tahmin ediyor, bir çocuk "Zabıta amca gelin mi olacak?" diye fısıldıyor, esnaf "kınalı elle ceza yazılmaz" diye uyduruyor; telsizden amir bile kameradan görmüş.
 - Lafların sıklığı üniforma lekesiyle aynı (70-130 sn'de bir, günde en çok 3); üniforma lekeliyse önce leke lafı gelir.

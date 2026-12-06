@@ -15,10 +15,17 @@ extends "res://world3d/mekan_ici3d.gd"
 #  * E: kulübede menü (çay, semaver, tost, tavla, fal, denetim), simitçiden simit/ruhsat, kedi sev, korkulukta manzara,
 #    müşterilerle sohbet, kapıda çıkış.
 #  * Kıyıdaki shore_life3d çay bahçeleri (rıhtım karolarına süs) ayrı; bu bahçe yerden yüksekte kurulduğu için çakışmaz.
+# v322 D-OLAY2 kalan "çay bahçesinde masalara mum": bahçe elektrik kesintisi alanındaysa (EKES.karanlik) ampul
+#  zincirleri, fenerler ve kapı lambaları söner; her masada kavanoz içinde bir mum yanar (titreyen küçük ışık),
+#  semaver tüpte kaynamaya devam eder. Girişte ve kesinti başlayınca/bitince not. KAPATMA: MUM_ON = false.
 # KAPATMA: BAHCE_ENABLED = false → çay bahçeleri eskisi gibi kapıda çay menüsü açar (üst sınıf davranışı değişmez).
 #  (Üst sınıfta zaten ENABLED adlı sabit olduğu için burada farklı ad kullanıldı.)
 
 const BAHCE_ENABLED: bool = true
+const MUM_ON: bool = true
+const EKES_B = preload("res://world3d/elektrik_kesinti3d.gd")
+const MUM_MASA: Array = [Vector2(-4.2, 9.2), Vector2(1.2, 7.6), Vector2(3.6, 9.2), Vector2(-4.0, 2.2), Vector2(3.2, 2.2), Vector2(6.0, 2.4),
+	Vector2(8.3, 2.6), Vector2(8.4, 5.2), Vector2(-7.8, 2.0), Vector2(-8.6, 8.0), Vector2(-3.6, 13.6), Vector2(0.8, 13.4), Vector2(8.8, 9.0)]
 const BAHCE_Y: float = 220.0                 # bahçe zemini (dünya y, m)
 const DENIZ_Y: float = -4.0                  # deniz yüzeyi (bahçe zeminine göre)
 const ALT_Y: float = -4.6                    # duvarların indiği alt kot
@@ -70,6 +77,9 @@ var _martilar: Array = []                    # {"n": Node3D, "c": Vector3, "r", 
 var _kediler: Array = []                     # {"n": Node3D, "p": Vector2, "h": Vector2, "bekle"}
 var _simitci: Dictionary = {}                # {"d", "n", "p", "i", "bekle", "gorunur", "dur"}
 var _ferry_mesh: ArrayMesh = null
+var _mumlar: Array = []                      # v322 {"n": Node3D, "l": OmniLight3D, "ph": float}
+var _mum_mat: StandardMaterial3D = null
+var _karanlik: bool = false
 
 
 func setup(wd) -> void:
@@ -155,7 +165,10 @@ func gir(v: Dictionary) -> bool:
 	_wd.main.player.position = _dunya(Vector2(0.0, 1.3)) * PX
 	_set_inside(true)
 	var n: String = String(v["n"])
-	if bool(_wd.main.weather.raining):
+	_karanlik = _kesinti_mi()
+	if _karanlik:
+		Game.toast.emit("%s: mahallede elektrik yok. Ampul zincirleri sönük; her masada kavanozda bir mum yanıyor, semaver tüpte fokurduyor. Çaycı: \"Romantik oldu abi, fiyat aynı.\"" % n)
+	elif bool(_wd.main.weather.raining):
 		Game.toast.emit("%s: yağmurda bile dolu. Çaycı tepsiyi naylonla örtmüş, çınarlar şemsiye yerine geçiyor." % n)
 	elif float(_wd.night_k) > 0.5:
 		Game.toast.emit(("%s: ampul zincirleri yanmış, karşı kıyının ışıkları suda titriyor. Semaver hâlâ fokurduyor." if _deniz else "%s: ampul zincirleri yanmış, park lambaları çınarların arasından titriyor. Semaver hâlâ fokurduyor.") % n)
@@ -167,6 +180,56 @@ func gir(v: Dictionary) -> bool:
 
 
 # ---------- kurulum ----------
+func _kesinti_mi() -> bool:
+	return MUM_ON and not _v.is_empty() and EKES_B.karanlik(Game.venue_pos(_v) / PX)
+
+
+# v322: her masaya kavanozda mum (kesintide görünür).
+func _mum_kur() -> void:
+	_mumlar.clear()
+	if not MUM_ON:
+		return
+	if _mum_mat == null:
+		_mum_mat = StandardMaterial3D.new()
+		_mum_mat.albedo_color = Color(1.0, 0.78, 0.4)
+		_mum_mat.emission_enabled = true
+		_mum_mat.emission = Color(1.0, 0.62, 0.22)
+		_mum_mat.emission_energy_multiplier = 2.5
+	var kav: StandardMaterial3D = StandardMaterial3D.new()
+	kav.albedo_color = Color(0.85, 0.92, 0.95, 0.35)
+	kav.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	kav.roughness = 0.1
+	var gov: StandardMaterial3D = StandardMaterial3D.new()
+	gov.albedo_color = Color(0.96, 0.94, 0.88)
+	for i in range(MUM_MASA.size()):
+		var m: Vector2 = MUM_MASA[i]
+		var n: Node3D = Node3D.new()
+		n.position = Vector3(m.x + 0.12, 0.75, m.y - 0.1)
+		_root.add_child(n)
+		var parc: Array = [[Vector3(0.07, 0.1, 0.07), Vector3(0.0, 0.05, 0.0), kav], [Vector3(0.035, 0.05, 0.035), Vector3(0.0, 0.025, 0.0), gov],
+			[Vector3(0.014, 0.025, 0.014), Vector3(0.0, 0.065, 0.0), _mum_mat]]
+		for pa in parc:
+			var mi: MeshInstance3D = MeshInstance3D.new()
+			var bm: BoxMesh = BoxMesh.new()
+			bm.size = pa[0]
+			mi.mesh = bm
+			mi.position = pa[1]
+			mi.material_override = pa[2]
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			n.add_child(mi)
+		var ol: OmniLight3D = null
+		if i % 2 == 0:                               # her iki masadan birinde gerçek ışık (FPS)
+			ol = OmniLight3D.new()
+			ol.position = Vector3(0.0, 0.15, 0.0)
+			ol.omni_range = 2.6
+			ol.light_color = Color(1.0, 0.7, 0.4)
+			ol.light_energy = 0.0
+			ol.shadow_enabled = false
+			n.add_child(ol)
+		n.visible = false
+		_mumlar.append({"n": n, "l": ol, "ph": float(i) * 1.7})
+
+
 func _kur(v: Dictionary, t: String) -> void:
 	if t != "bahce":
 		floor_y = DERIN
@@ -251,6 +314,7 @@ func _kur(v: Dictionary, t: String) -> void:
 		Vector2(1.8, 4.4), Vector2(6.8, 4.0), Vector2(5.6, 7.0), Vector2(7.9, 9.8), Vector2(5.9, 11.8), Vector2(-0.8, 12.2), Vector2(-5.4, 12.6)])
 	_simitci_kur()
 	_kedi_kur()
+	_mum_kur()
 	if _deniz:
 		_gemi_kur()
 		_marti_kur()
@@ -938,10 +1002,26 @@ func _process(delta: float) -> void:
 	if not inside or tip != "bahce" or _root == null or _wd == null:
 		return
 	var nk: float = float(_wd.night_k)
+	var kes: bool = _kesinti_mi()
+	if kes != _karanlik:
+		_karanlik = kes
+		Game.toast.emit("Ampul zincirleri bir anda söndü; bahçede bir \"Ooo!\" yükseldi. Çaycı kulübeden kavanozlu mumları getirip masalara dağıttı." if kes else "Ampuller pırpır edip yandı; bahçe alkışladı. Mumlar söndürülmedi: \"Dursun abi, yakıştı.\"")
+	var lk: float = 0.0 if kes else nk
 	for l in _lights:
-		(l as OmniLight3D).light_energy = 1.9 * nk
-	_pen_mat.albedo_color = Color(0.32, 0.35, 0.4).lerp(Color(1.0, 1.0, 1.0), nk)
-	_isik_mat.albedo_color = Color(0.8, 0.78, 0.7).lerp(Color(1.0, 1.0, 1.0), nk)
+		(l as OmniLight3D).light_energy = 1.9 * lk
+	_pen_mat.albedo_color = Color(0.32, 0.35, 0.4).lerp(Color(1.0, 1.0, 1.0), lk)
+	_isik_mat.albedo_color = Color(0.8, 0.78, 0.7).lerp(Color(1.0, 1.0, 1.0), lk) if not kes else Color(0.35, 0.33, 0.3)
+	var an: float = float(Time.get_ticks_msec()) / 1000.0
+	for mm in _mumlar:
+		var md: Dictionary = mm
+		var mn: Node3D = md["n"]
+		if not is_instance_valid(mn):
+			continue
+		mn.visible = kes
+		var ml = md.get("l")
+		if ml != null and is_instance_valid(ml):
+			var tit: float = 0.8 + 0.2 * sin(an * 11.0 + float(md["ph"])) * sin(an * 4.3 + float(md["ph"]) * 0.7)
+			(ml as OmniLight3D).light_energy = (0.9 * tit * maxf(nk, 0.35)) if kes else 0.0
 	_sea_mat.set_shader_parameter("night", nk)
 	_sea_mat.set_shader_parameter("wet", 1.0 if bool(_wd.main.weather.raining) else 0.0)
 	for g in _gemiler:
