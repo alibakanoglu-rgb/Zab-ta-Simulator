@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v341 — 06.12.2026 (test bekliyor)
+- **Galata Kulesi'nde bayrak (D-GRAFİK kalan).** Kulenin seyir galerisinin güney tarafına dik bir gönder ve tepesinde büyük, rüzgârla dalgalanan Türk bayrağı eklendi; rüzgâr yönüne dönüyor (Kız Kulesi'ndeki gibi). Büyük olduğu için Eminönü'nden, Karaköy'den, Haliç'ten siluette okunuyor (400 m'ye kadar görünür).
+- **Elektrik gelince iş hanı kâğıdı kalkıyor (D-OLAY2 kalan).** Kesintide holde asansörün üstüne asılan "ELEKTRİK YOK — ASANSÖR ÇALIŞMAZ" kâğıdı, elektrik gelince sökülüyor; kapıcı Hasan Efendi bandı cebine koyuyor: "Bir dahakine lazım."
+- **Test:** Galata'ya Karaköy rıhtımından ya da köprüden bak. İş hanı için akşam elektrik kesintisinde bir iş hanının holünde bekle.
+- **Riskler:** bayrak çok kuvvetli rüzgârda kuleye doğru dönerse külaha yakın geçer (hesapta değmiyor). **Kapatma:** `world3d/landmark_detail3d.gd` → `GALATA_BAYRAK = false`; `world3d/ic_sablon/ishani_ici3d.gd` → `KAGIT_KALK = false`.
+
 ## v340 — 06.12.2026 (test bekliyor)
 - **ATM önüne park eden aracın sahibi artık koşarak geliyor (D1b kalan).** Dörtlüleri yanan araca E → "Sahibine seslen" dediğinde araç anında kaybolmuyor: ATM'nin önünden biri (takım elbiseli, esnaf, genç ya da amca) koşarak aracın kaldırım tarafına geliyor ve biniyor.
 - Dörtlüler sönüyor, motor bir saniye çalışıyor, araç yavaşça kalkıp yol boyunca uzaklaşıyor; araç kıpırdadığı an kapattığı şerit açılıyor ve trafik akıyor.

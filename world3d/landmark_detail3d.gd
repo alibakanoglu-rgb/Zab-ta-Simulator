@@ -16,6 +16,7 @@ const DARK: Color = Color(0.12, 0.13, 0.15)
 const MARBLE: Color = Color(0.9, 0.89, 0.86)
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const BY = preload("res://world3d/bayrak3d.gd")   # v330 Kız Kulesi bayrağı
+const GALATA_BAYRAK: bool = true                   # v341 Galata Kulesi galerisinde gönder + dalgalanan bayrak
 
 
 static func _alem(L, top: Vector3, s: float) -> void:
@@ -264,6 +265,19 @@ static func galata(L, p: Vector3) -> void:
 	L._add(L._cyl(r * 1.08, r * 1.08, 0.6, 24), p + Vector3(0, gy + 3.9, 0), stone)
 	L._add(L._cyl(0.0, r * 1.12, 12.0, 24), p + Vector3(0, gy + 4.2 + 6.0, 0), LEAD)
 	_alem(L, p + Vector3(0, gy + 4.2 + 12.0, 0), 1.0)
+	if GALATA_BAYRAK and BY.ENABLED:
+		# v341: galeri korkuluğunun güney (Haliç) tarafında, korkuluğun hemen dışında dik gönder; büyük bayrak uzaktan
+		#  siluette okunsun (g >= 1.5: 400 m görünür). Rüzgâr yönüne döner (bayrak3d SABIT). Bayrak 2,4 m: kuleye dönse bile
+		#  külaha değmez (gönder ekseni 1,2r, o yükseklikte külah yarıçapı ~0,67r).
+		var gp: Vector3 = p + Vector3(0.0, gy + 1.3, r * 1.2)
+		L._add(L._cyl(0.07, 0.09, 9.5, 6), gp + Vector3(0, 4.75, 0), DARK)
+		L._add(L._cyl(0.14, 0.14, 0.2, 8), gp + Vector3(0, 9.6, 0), GOLD)
+		L._add(L._box(Vector3(0.12, 0.12, r * 0.08)), gp + Vector3(0, 0.1, -r * 0.03), DARK)        # korkuluğa kelepçe
+		var by: Node3D = BY.bayrak_dugum(1.6)
+		by.set_meta("keep", true)
+		by.position = gp + Vector3(0, 8.7, 0)
+		L.add_child(by)
+		BY.sabit_kaydet(by)
 
 
 # Saat kulesi: dört yüzde akrep/yelkovan → L.hands'e kaydedilir (landmarks._process oyun saatine göre döndürür).

@@ -24,6 +24,7 @@ const KESINTI_LAF: Array = [
 #  katlarda kapı yanında ve odanın dibinde şarjlı fener titreyerek yanar. Elektrik gelince her şey kendiliğinden geri döner.
 #  KAPATMA: KESINTI_KARANLIK = false.
 const KESINTI_KARANLIK: bool = true
+const KAGIT_KALK: bool = true                         # v341 elektrik gelince holdeki "ELEKTRİK YOK" kâğıdı kalkar
 const KARANLIK_LAF: Array = [
 	"Karanlıkta biri: \"Telefonun feneri açık mı? Yüzüme tutma kardeşim!\"",
 	"\"Bilgisayar kapandı, kaydetmemiştim...\" Derin bir iç çekiş.",
@@ -633,6 +634,8 @@ func _karanlik_kur(t) -> void:
 		_mum_koy(t, Vector3(2.7, 0.0, 7.95), false)        # kapıcının yanında şarjlı fener
 		_mum_koy(t, Vector3(-4.92, 1.87, 2.0), true)       # posta kutularının üstünde mum
 		t._yazi("ELEKTRİK YOK\nASANSÖR ÇALIŞMAZ\n— Yönetim", Vector3(0.0, 1.62, 8.77), PI, 16, Color(0.15, 0.15, 0.2))
+		if KAGIT_KALK and t._root != null and t._root.get_child_count() > 0:
+			_mum_dugum.append(t._root.get_child(t._root.get_child_count() - 1))    # v341: elektrik gelince kâğıt da kalkar
 	else:
 		_mum_koy(t, Vector3(1.3, 0.0, 0.9), false)         # kapı yanında şarjlı fener
 		_mum_koy(t, Vector3(-3.6, 0.0, 6.2), false)        # odanın dibinde ikinci fener
@@ -703,6 +706,9 @@ func _karanlik_bitir(t) -> void:
 			(n as Node).queue_free()
 	_mum.clear()
 	_mum_dugum.clear()
+	if KAGIT_KALK and _tur == "hol":
+		Game.toast.emit("Işıklar geldi! Hasan Efendi asansörün üstündeki \"ELEKTRİK YOK\" kâğıdını söktü, bandı katlayıp cebine koydu: \"Bir dahakine lazım.\" Asansör ding etti.")
+		return
 	Game.toast.emit("Işıklar geldi! Koridordan bir alkış sesi; birisi \"Kaydetmemiştim!\" diye bağırdı.")
 
 
