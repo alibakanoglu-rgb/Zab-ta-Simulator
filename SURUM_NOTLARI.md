@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v300 — 06.12.2026 (test bekliyor)
+- **Pahlı köşe balkonlarının altına gölge (D-GRAFİK c).** Köşesi kesik (pahlı) apartmanların köşedeki üçgen balkonlarının altında, köşegen duvarda artık yumuşak bir temas gölgesi var; döşemenin hemen üstünde de ince bir köşe gölgesi.
+- Kavisli köşe balkonlarında (v294) ve düz cephe balkonlarında (v284) olan derinlik hissi artık köşe binalarında da tutarlı: balkonlar duvara "yapıştırılmış" gibi değil, oturmuş görünüyor.
+- Zemin kat dükkân bandına dokunmuyor; en üstteki saçağın altı da gölgeli.
+- **Test:** Beyoğlu/Şişli tarafında köşe apartmanlarına aşağıdan, öğle ve akşam ışığında bak.
+- **Riskler:** çok düşük; yalnız geometri ekliyor. Gölge şeridi pencereye denk gelirse pencere hafif koyulaşır (diğer balkonlardaki gibi).
+- **Kapatma:** `world3d/balkon_golge3d.gd` → `PAH_ON = false`.
+
 ## v299 — 06.12.2026 (test bekliyor)
 - **Meydanlarda güvercin sürüsü (D8b).** Yeni Cami önü, Beyazıt, Sultanahmet, Kadıköy (Boğa ve rıhtım), Taksim ve Üsküdar iskelesi meydanlarında gündüz 28-42 güvercinlik sürü: gagalıyor, sekerek yer değiştiriyor.
 - İçlerinden yürüyünce ürkenler zincirleme havalanıyor, meydanın üstünde 4-6 m'de tur atıp başka bir yere konuyor. Ortadan geçersen bütün sürü kalkıyor.

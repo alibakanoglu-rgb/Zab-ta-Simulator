@@ -83,3 +83,43 @@ static func alt(b, st: SurfaceTool, s: int, u0: float, u1: float, yb: float, wal
 		_q4(b, st, s, u0 - YAN, u0, y0, yb, wall, wall, dk, wall, d)
 	if u1 + YAN <= hi + 0.001:
 		_q4(b, st, s, u1, u1 + YAN, y0, yb, wall, wall, wall, dk, d)
+
+
+const PAH_ON: bool = true            # v300 düz pahlı köşe balkonlarının altı/üstü (parcels3d.corner_balconies)
+
+
+# v300 D-GRAFİK (c) kalan "düz pahlı köşe balkonları": pahlı köşenin üçgen balkonlarının altında köşegen duvara temas
+#  gölgesi (ALT_H boyunda, üst kenar koyu) + döşemenin üstünde ince köşe gölgesi. Birinci kattan itibaren (zemin kat dükkân
+#  bandı hariç), en üstteki saçağın altı dahil. Duvarın 1,2 cm önünde, duvar rengi ve alfasıyla (round_shadow gibi).
+#  Çağıran: buildings3d (_apt ve _stone, corner_balconies'in hemen yanında). KAPATMA: PAH_ON = false.
+static func pah(b, st: SurfaceTool, gh: float, fh: float, n: int, wall: Color) -> void:
+	if not ENABLED or not PAH_ON:
+		return
+	var pc = b.get("_pc")
+	if pc == null or not bool(pc.on):
+		return
+	var dn: Vector3 = pc._dn()
+	var off: Vector3 = dn * D
+	var dk: Color = _k(wall, ALT_K)
+	var du: Color = _k(wall, UST_K)
+	for i in range(1, n + 1):
+		var yb: float = gh + float(i) * fh
+		var a0: Vector3 = pc._pa(yb - ALT_H) + off
+		var b0: Vector3 = pc._pb(yb - ALT_H) + off
+		var b1: Vector3 = pc._pb(yb) + off
+		var a1: Vector3 = pc._pa(yb) + off
+		for e in [[a0, wall], [b0, wall], [b1, dk], [a0, wall], [b1, dk], [a1, dk]]:
+			st.set_color(e[1])
+			st.set_normal(dn)
+			st.add_vertex(e[0])
+		if i == n:
+			break                               # en üst: saçak, üstünde duvar yok
+		var ya: float = yb + 0.15
+		var c0: Vector3 = pc._pa(ya) + off
+		var d0: Vector3 = pc._pb(ya) + off
+		var d1: Vector3 = pc._pb(ya + UST_H) + off
+		var c1: Vector3 = pc._pa(ya + UST_H) + off
+		for e2 in [[c0, du], [d0, du], [d1, wall], [c0, du], [d1, wall], [c1, wall]]:
+			st.set_color(e2[1])
+			st.set_normal(dn)
+			st.add_vertex(e2[0])

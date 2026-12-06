@@ -592,6 +592,7 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 			KO.round_shadow(self, st, gh, fh, n, wall, BG.ALT_H, BG.ALT_K)   # v294 köşe balkonu altı temas gölgesi
 	else:
 		_pc.corner_balconies(sd, gh, fh, n, slab)
+		BG.pah(self, st, gh, fh, n, wall)   # v300 pahlı köşe balkonu altı temas gölgesi (balkon_golge3d.gd PAH_ON)
 	_pc.corner_shop(st, sd, gh, wall, _wa(GLASS_PAL[0], A_GLASS))
 	if not hip:
 		_pc.diag_band(sd, h - 0.1, h + 0.06, 0.12, trim, _dk(trim, 0.85), true)
@@ -750,6 +751,7 @@ func _stone(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: floa
 		TA.crown(self, st, h, light)
 	else:
 		_pc.corner_balconies(sd, gh, fh, n, slab)
+		BG.pah(self, st, gh, fh, n, wall)   # v300
 	_pc.corner_shop(st, sd, gh, wall, _wa(GLASS_PAL[0], A_GLASS))
 	_pc.diag_band(st, h - 0.75, h - 0.42, 0.55, light, _dk(light, 0.88), true)      # v40: köşegen korniş
 	_pc.diag_band(sd, h - 0.98, h - 0.75, 0.28, _dk(light, 0.95), _dk(light, 0.8), true)
