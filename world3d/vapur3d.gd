@@ -17,6 +17,7 @@ const VH = preload("res://world/vapur_hatti.gd")
 const TR = preload("res://world3d/terrain3d.gd")
 const HV = preload("res://world3d/halic_vapur3d.gd")   # v92: Haliç tipi gövde ölçeği
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+const BY = preload("res://world3d/bayrak3d.gd")   # v330 kıç bayrağı
 const POOL: int = 5
 const RANGE_M: float = 240.0
 const GULLS: int = 9
@@ -231,7 +232,13 @@ func _make_slot(i: int) -> Array:
 	var piv: Node3D = Node3D.new()                  # bayrak direğin etrafında dalgalansın
 	piv.position = Vector3(0, DECK_Y + 2.05, 16.15)
 	root.add_child(piv)
-	piv.add_child(fl)
+	if BY.ENABLED:                                  # v330: dalgalanan Türk bayrağı (bayrak3d.gdshader), kıça doğru açılır
+		fl.free()
+		var by: Node3D = BY.bayrak_dugum(0.62)
+		by.rotation.y = -PI * 0.5
+		piv.add_child(by)
+	else:
+		piv.add_child(fl)
 	# iskele tahtası (yanaşınca pruvadan iner)
 	var gw: MeshInstance3D = MeshInstance3D.new()
 	var gst: SurfaceTool = SurfaceTool.new()

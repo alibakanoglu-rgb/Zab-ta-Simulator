@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v330 — 06.12.2026 (test bekliyor)
+- **Vapurların kıçındaki bayrak artık gerçek Türk bayrağı (v326 devamı).** Eskiden düz kırmızı bir kutuydu; şimdi hilal-yıldızlı, kumaş gibi dalgalanan bayrak, vapurun gidişine göre kıça doğru açılıyor ve direkle birlikte sallanıyor.
+- **Kız Kulesi'nin tepesindeki bayrak** da aynı dalgalanan bayrağa geçti; rüzgârın yönüne dönüyor, uzaktan (400 m) görünüyor.
+- **Test:** Eminönü/Karaköy/Kadıköy iskelesinde yanaşan bir vapurun kıçına bak; Üsküdar sahilinden Kız Kulesi'ne bak.
+- **Riskler:** düşük; vapur bayrağı direğin 0,5 m arkasına taşabilir. **Kapatma:** `world3d/bayrak3d.gd` → `ENABLED = false` (vapur ve kule eski kırmızı kutuya döner).
+
 ## v329 — 06.12.2026 (test bekliyor)
 - **Kuyumcuda bozdurma ve tartı (D11+ kalan).** Cebinde kutulu çeyrek varsa ustaya "Cebindeki çeyreği bozdur" diyebiliyorsun: panodaki alış fiyatından nakit ("kutusu bizden olsun").
 - **Teyzenin bilezik bozdurmasına şahit ol** (dükkân başına günde bir): çoğu zaman tartı dürüst; bazen terazinin darası kaymış → sıfırlatırsın, teyze tam parasını alır (Vicdan +1, Esnaf −1); bazen usta "eskime payı" diye fazla kesinti düşer → panodaki fiyatı gösterip uyarırsın (Amir +1).

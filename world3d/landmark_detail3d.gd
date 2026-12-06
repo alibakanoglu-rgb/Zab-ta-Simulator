@@ -15,6 +15,7 @@ const GOLD: Color = Color(0.86, 0.68, 0.26)
 const DARK: Color = Color(0.12, 0.13, 0.15)
 const MARBLE: Color = Color(0.9, 0.89, 0.86)
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+const BY = preload("res://world3d/bayrak3d.gd")   # v330 Kız Kulesi bayrağı
 
 
 static func _alem(L, top: Vector3, s: float) -> void:
@@ -228,7 +229,14 @@ static func maiden_tower(L, p: Vector3) -> void:
 	lamp.set_meta("keep", true)                                 # _merge emisyonu silmesin
 	L._add(L._cyl(0.0, 2.1, 3.2, 12), t + Vector3(0, 22.75, 0), LEAD)                                    # kurşun külah
 	L._add(L._cyl(0.05, 0.05, 3.0, 4), t + Vector3(0, 25.8, 0), DARK)                                     # bayrak direği
-	L._add(L._box(Vector3(0.05, 0.7, 1.1)), t + Vector3(0, 26.8, 0.55), Color(0.85, 0.1, 0.12))
+	if BY.ENABLED:                                                                                         # v330 dalgalanan bayrak
+		var by: Node3D = BY.bayrak_dugum(0.8)
+		by.set_meta("keep", true)
+		by.position = t + Vector3(0, 26.8, 0)
+		L.add_child(by)
+		BY.sabit_kaydet(by)
+	else:
+		L._add(L._box(Vector3(0.05, 0.7, 1.1)), t + Vector3(0, 26.8, 0.55), Color(0.85, 0.1, 0.12))
 
 
 # Galata Kulesi.

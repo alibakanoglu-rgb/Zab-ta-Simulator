@@ -11,6 +11,8 @@ extends Node3D
 #    yazı ("İSTİKLAL MARŞI") ve günde bir küçük not.
 #  * Bayrak shader'da çizilir (bayrak.gdshader: hilal + yıldız oranları, kılıf şeridi), doku dosyası yok. Gölge atmaz,
 #    150 m'den sonra görünmez. Oyuncunun 120 m çevresi kurulur; 50 m yürüyünce yeniden.
+#  * v330: aynı bayrak vapurların kıç direğinde (vapur3d, direkle sallanır) ve Kız Kulesi'nin direğinde
+#    (landmark_detail3d, rüzgâr yönüne döner: SABIT kaydı). Ortak malzeme/mesh: ortak_mat(), bayrak_dugum().
 # Bağlar: world3d.setup. KAPATMA: ENABLED = false. Yalnız balkonlar: BALKON_ON = false. Yalnız tören: TOREN_ON = false.
 
 const ENABLED: bool = true
@@ -32,6 +34,42 @@ const TOREN_NOT: Array = [
 	"Okulda bayrak töreni: İstiklal Marşı okunuyor. Kaldırımdaki simitçi tablasını yere bırakıp hazır ola geçti; sen de geçtin.",
 	"Okul bahçesinden İstiklal Marşı yükseliyor; arka sıradaki çocuklar her zamanki gibi bir kıta geriden geliyor. Bayrak gönderde yavaşça yükseliyor.",
 ]
+
+static var _smat: ShaderMaterial = null
+static var _smesh: ArrayMesh = null
+static var SABIT: Array = []        # v330 rüzgâra dönen sabit bayraklar (simge yapılar): Node3D pivotları
+
+
+static func ortak_mat() -> ShaderMaterial:
+	if _smat == null:
+		_smat = ShaderMaterial.new()
+		_smat.shader = preload("res://world3d/bayrak.gdshader")
+	return _smat
+
+
+static func ortak_mesh() -> ArrayMesh:
+	if _smesh == null:
+		_smesh = _bayrak_mesh()
+	return _smesh
+
+
+# v330: ağaca eklenmemiş bayrak düğümü (orijin = gönderde bayrağın orta yüksekliği, bayrak yerel +x'e uzanır). g = en (m).
+static func bayrak_dugum(g: float) -> Node3D:
+	var n: Node3D = Node3D.new()
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = ortak_mesh()
+	mi.material_override = ortak_mat()
+	mi.scale = Vector3(g, g, g)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 150.0 if g < 1.5 else 400.0
+	mi.extra_cull_margin = 0.5
+	n.add_child(mi)
+	return n
+
+
+static func sabit_kaydet(n: Node3D) -> void:
+	SABIT.append(n)
+
 
 var w = null
 var _root: Node3D = null
@@ -55,8 +93,7 @@ func setup(world) -> void:
 	if not ENABLED:
 		set_process(false)
 		return
-	_mat = ShaderMaterial.new()
-	_mat.shader = preload("res://world3d/bayrak.gdshader")
+	_mat = ortak_mat()
 	_gmat = StandardMaterial3D.new()
 	_gmat.albedo_color = Color(0.72, 0.73, 0.74)
 	_gmat.metallic = 0.6
@@ -65,7 +102,7 @@ func setup(world) -> void:
 	_altin.albedo_color = Color(0.85, 0.66, 0.2)
 	_altin.metallic = 0.8
 	_altin.roughness = 0.3
-	_mesh = _bayrak_mesh()
+	_mesh = ortak_mesh()
 
 
 func _icerde() -> bool:
@@ -320,22 +357,19 @@ func _balkon_kur(pm: Vector2) -> void:
 
 # g = bayrak eni (m); düğümün orijini gönder üzerinde bayrağın orta yüksekliği.
 func _bayrak(p: Vector3, g: float) -> Node3D:
-	var n: Node3D = Node3D.new()
+	var n: Node3D = bayrak_dugum(g)
 	n.position = p
-	var mi: MeshInstance3D = MeshInstance3D.new()
-	mi.mesh = _mesh
-	mi.material_override = _mat
-	mi.scale = Vector3(g, g, g)
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.visibility_range_end = 150.0
-	mi.extra_cull_margin = 0.5
-	n.add_child(mi)
 	_root.add_child(n)
 	return n
 
 
 # Bayrak rüzgârın estiği yöne açılır; balkon bayrağı duvara doğru esen rüzgârda duvarın içine dönmez (dış yarım düzleme yansıtılır).
 func _yonelt() -> void:
+	for sn in SABIT:
+		if sn == null or not is_instance_valid(sn) or not (sn as Node3D).is_inside_tree():
+			continue
+		var yx: Vector3 = Vector3(_ruz_yon.x, 0.0, _ruz_yon.y)
+		(sn as Node3D).global_basis = Basis(yx, Vector3.UP, yx.cross(Vector3.UP))
 	for e in _bayraklar:
 		var n: Node3D = e["n"]
 		if not is_instance_valid(n):
