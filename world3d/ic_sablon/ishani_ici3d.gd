@@ -12,6 +12,13 @@ extends RefCounted
 # KAPATMA: ic_temel3d.gd TURLER'den "ishani" satırını sil (ya da IC_ENABLED = false).
 
 const AG = preload("res://world3d/asansor_gecis.gd")    # v243 kat geçişi (AG.ENABLED)
+const EKES = preload("res://world3d/elektrik_kesinti3d.gd")   # v288 kesintide asansör çalışmaz
+const KESINTI_ASANSOR: bool = true                      # v288 (false: kesintide de asansör çalışır)
+const KESINTI_LAF: Array = [
+	"Asansörün düğmesine bastın; ışık yanmadı. Kapıcı Hasan Efendi mum ışığında seslendi: \"Elektrik gitti zabıta bey! Jeneratör yalnız benim çaydanlığa yetiyor.\"",
+	"Asansör kapısında el yazısıyla kâğıt: \"ELEKTRİK YOK. İÇERİDE KİMSE KALMADI, KONTROL ETTİK.\" Altına başka bir kalemle: \"Ben kaldım, 2. kat arası — şaka şaka.\"",
+	"Asansör sessiz. Merdiven boşluğundan telefon fenerleri iniyor; üçüncü kattaki diş kliniğinin hastası ağzı uyuşuk, \"Daha dolgu yapılmadı\" diye mırıldanıyor.",
+]
 const KAT_H: float = 3.2
 const EN_COK: int = 22
 const SOYAD: Array = ["Yılmaz", "Kaya", "Demir", "Şahin", "Çelik", "Yıldız", "Aydın", "Öztürk", "Arslan", "Doğan", "Kılıç", "Korkmaz", "Erdem", "Koç", "Tekin", "Ünal"]
@@ -610,6 +617,9 @@ func _kat_menu(t, merdiven: bool) -> void:
 	var v: Dictionary = t._v
 	var opts: Array = []
 	var asansor_yok: bool = muhurlu(v)
+	var kesik: bool = kesintide(v)                       # v288
+	if kesik:
+		asansor_yok = true
 	for k in range(_plan.size() - 1, -1, -1):
 		if k == _k:
 			continue
@@ -622,7 +632,17 @@ func _kat_menu(t, merdiven: bool) -> void:
 	var baslik: String = "Merdiven — hangi kat?" if merdiven or asansor_yok else "Asansör — hangi kat?"
 	if asansor_yok and not merdiven:
 		baslik = "Asansör mühürlü — merdivenle hangi kat?"
+	if kesik and not merdiven:
+		baslik = "Elektrik kesik, asansör çalışmıyor — merdivenle hangi kat?"
+		Game.toast.emit(String(KESINTI_LAF[t._rng.randi() % KESINTI_LAF.size()]))
 	t._wd.main.menu.open(baslik, opts)
+
+
+# v288 D-OLAY2: bina elektrik kesintisi alanındaysa asansör çalışmaz (merdiven karanlık ama açık).
+static func kesintide(v: Dictionary) -> bool:
+	if not KESINTI_ASANSOR or not EKES.ENABLED:
+		return false
+	return EKES.karanlik(Game.venue_pos(v) / 8.0)
 
 
 func _git(t, k: int, merdiven: bool) -> void:

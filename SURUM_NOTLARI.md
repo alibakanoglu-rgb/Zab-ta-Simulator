@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v288 — 06.12.2026 (test bekliyor)
+- **Elektrik kesintisinde iş hanının asansörü çalışmıyor (D-OLAY2 kesinti devamı).** Kesinti alanındaki çok katlı bir binada (iş hanı / ofisli apartman) asansöre E dediğinde düğme yanmıyor; menü "Elektrik kesik, asansör çalışmıyor — merdivenle hangi kat?" diye açılıyor ve kat değişimi merdivenden (zaman + yukarı çıkarken enerji) oluyor.
+- Asansörün önünde kesintiye özel laflar: mum ışığında kapıcı Hasan Efendi ("Jeneratör yalnız benim çaydanlığa yetiyor"), kapıdaki el yazısı kâğıt, ağzı uyuşuk inen diş hastası.
+- Elektrik gelince asansör kendiliğinden yine çalışıyor.
+- **Test:** akşam elektrik kesintisi olan bir mahallede (sokak lambaları sönük) bir iş hanına gir, asansöre E.
+- **Riskler:** çok düşük (yalnız menü koşulu).
+- **Kapatma:** `world3d/ic_sablon/ishani_ici3d.gd` → `KESINTI_ASANSOR = false`.
+
 ## v287 — 06.12.2026 (test bekliyor)
 - **Siyah cipin sahibi koşarak geliyor (D2c okul önü devamı).** Okul kapısına çift sıra yanaşan siyah cipe tutanak yazınca ya da kornaya basınca cip artık bir anda kaybolmuyor: takım elbiseli baba okul kapısından koşarak çıkıyor, cipin yanına gelip biniyor.
 - Dörtlüler sönüyor, motor bir saniye çalışıyor, cip yavaşça kalkıp hızlanarak yol boyunca uzaklaşıyor (~10 saniye). Bu sırada arkadaki şerit kapalı kalıyor, cip gidince açılıyor.
