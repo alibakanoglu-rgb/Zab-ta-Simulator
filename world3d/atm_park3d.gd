@@ -6,8 +6,14 @@ extends Node3D
 #  * E (aracın yanında): sahibine seslen (ATM'deki kişi koşar, araç gider), uyarı kâğıdı (sarı kâğıt cama, Amir +1),
 #    tutanak (park cezası: Amir +1, Esnaf −1; araç çekilir). Banka + gün başına bir kez; sonra o gün araç gelmez.
 # Bağlar: world3d.setup → ek_etkilesim. KAPATMA: ENABLED = false.
+# v340 D1b kalan "sahibinin ATM'den koşup araca binmesi": "Sahibine seslen" deyince ATM'nin önünden biri koşarak
+#  aracın kaldırım tarafına gelir, biner; dörtlüler söner, araç yavaşça kalkıp yol boyunca uzaklaşır, şerit açılır.
+#  KAPATMA: KOS_ON = false (eskisi gibi anında kaybolur).
 
 const ENABLED: bool = true
+const KOS_ON: bool = true                    # v340
+const KR = preload("res://world3d/karakter3d.gd")
+const SAHIP: Array = ["beyaz_yaka", "yaya_esnaf_1", "yaya_genc_2", "yaya_amca_1"]
 const VM = preload("res://world3d/vehicle_mesh.gd")
 const TR3 = preload("res://world3d/terrain3d.gd")
 const PX: float = 8.0
@@ -33,6 +39,7 @@ var _t: float = 0.0
 var _an: float = 0.0
 var _sedan: ArrayMesh = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _cik: Dictionary = {}                    # v340 {"d", "n", "p", "hedef", "asama", "t"}
 
 
 func setup(world) -> void:
@@ -90,6 +97,9 @@ func _process(delta: float) -> void:
 		var dm = _arac.get("dortlu")
 		if dm != null and is_instance_valid(dm):
 			(dm as MeshInstance3D).visible = fmod(_an, 0.9) < 0.45
+	if not _cik.is_empty():
+		_cik_adim(delta)
+		return
 	_t -= delta
 	if _t > 0.0:
 		return
@@ -116,6 +126,11 @@ func _process(delta: float) -> void:
 
 
 func _temizle() -> void:
+	if not _cik.is_empty():
+		var cn = _cik.get("n")
+		if cn != null and is_instance_valid(cn):
+			(cn as Node).queue_free()
+		_cik = {}
 	if _root != null and is_instance_valid(_root):
 		_root.queue_free()
 	_root = null
@@ -189,7 +204,7 @@ func _kur(b: Array) -> void:
 	km.visibility_range_end = 40.0
 	_root.add_child(km)
 	var ileri: Vector2 = Vector2(-sin(yaw), -cos(yaw))
-	_arac = {"p": p, "anah": _anah(v), "dortlu": dm, "v": v}
+	_arac = {"p": p, "anah": _anah(v), "dortlu": dm, "v": v, "c": c, "f": f, "yaw": yaw}
 	_engel([p - ileri * 2.4, p + ileri * 2.4])
 
 
@@ -208,7 +223,7 @@ func _engel(noktalar: Array) -> void:
 
 # ---------- etkileşim ----------
 func _yakin() -> bool:
-	if not ENABLED or _arac.is_empty() or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
+	if not ENABLED or _arac.is_empty() or not _cik.is_empty() or w == null or w.main == null or bool(w.main.car.driving) or _icerde():
 		return false
 	var pm: Vector2 = w.main.player.position / PX
 	return (_arac["p"] as Vector2).distance_to(pm) < 3.4
@@ -240,7 +255,82 @@ func _seslen() -> void:
 	Game.advance_minutes(2)
 	Game.stat("atm_park")
 	Game.toast.emit(String(SESLEN[_rng.randi() % SESLEN.size()]))
-	_bitir()
+	if not _kos_basla():
+		_bitir()
+
+
+# ---------- v340 sahibi koşar, araç kalkar ----------
+func _kos_basla() -> bool:
+	if not KOS_ON or _arac.is_empty() or _root == null or not is_instance_valid(_root) or not _arac.has("c"):
+		return false
+	var n: Node3D = KR.yukle(String(SAHIP[_rng.randi() % SAHIP.size()]))
+	if n == null:
+		return false
+	add_child(n)
+	var d: Dictionary = KR.hazirla(n)
+	if d.get("sk") == null:
+		n.queue_free()
+		return false
+	Game.flags[String(_arac.get("anah", ""))] = Game.day       # bugün bir daha gelmesin
+	var c: Vector2 = _arac["c"]
+	var f: Vector2 = _arac["f"]
+	var p0: Vector2 = c - f * 0.7
+	n.position = Vector3(p0.x, TR3.at(p0.x, p0.y), p0.y)
+	_cik = {"d": d, "n": n, "p": p0, "hedef": (_arac["p"] as Vector2) + f * 1.05, "asama": "kos", "t": 0.0}
+	return true
+
+
+func _cik_adim(delta: float) -> void:
+	if _root == null or not is_instance_valid(_root):
+		_cik = {}
+		_bitir()
+		return
+	_cik["t"] = float(_cik["t"]) + delta
+	var n = _cik.get("n")
+	var d: Dictionary = _cik["d"]
+	match String(_cik["asama"]):
+		"kos":
+			var p: Vector2 = _cik["p"]
+			var fark: Vector2 = (_cik["hedef"] as Vector2) - p
+			var adim: float = 3.4 * delta
+			if fark.length() <= adim or float(_cik["t"]) > 8.0:
+				p = _cik["hedef"]
+				_cik["asama"] = "bin"
+				_cik["t"] = 0.0
+			elif n != null and is_instance_valid(n):
+				p += fark.normalized() * adim
+				(n as Node3D).rotation.y = atan2(-fark.x, -fark.y)
+			_cik["p"] = p
+			if n != null and is_instance_valid(n):
+				(n as Node3D).position = Vector3(p.x, TR3.at(p.x, p.y), p.y)
+				KR.poz(d, "kos", _an, 0.4)
+		"bin":
+			if n != null and is_instance_valid(n):
+				KR.poz(d, "dur", _an, 0.4)
+			if float(_cik["t"]) > 0.8:
+				if n != null and is_instance_valid(n):
+					(n as Node).queue_free()
+				_cik["n"] = null
+				var dm = _arac.get("dortlu")
+				if dm != null and is_instance_valid(dm):
+					(dm as Node).queue_free()
+				_arac.erase("dortlu")
+				_cik["asama"] = "git"
+				_cik["t"] = 0.0
+		"git":
+			var t: float = float(_cik["t"])
+			if t < 1.0:
+				return                            # motor çalışıyor
+			if t - delta < 1.0:
+				_engel([])                        # araç kıpırdadı: şerit açılır
+			var tt: float = t - 1.0
+			var yol: float = 1.0 * tt * tt
+			var yaw: float = float(_arac.get("yaw", 0.0))
+			var ileri: Vector2 = Vector2(-sin(yaw), -cos(yaw))
+			_root.position = Vector3(ileri.x * yol, 0.0, ileri.y * yol)
+			if yol > 40.0 or tt > 8.0:
+				_cik = {}
+				_bitir()
 
 
 func _uyari() -> void:

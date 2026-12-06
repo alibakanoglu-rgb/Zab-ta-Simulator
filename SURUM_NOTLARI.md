@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v340 — 06.12.2026 (test bekliyor)
+- **ATM önüne park eden aracın sahibi artık koşarak geliyor (D1b kalan).** Dörtlüleri yanan araca E → "Sahibine seslen" dediğinde araç anında kaybolmuyor: ATM'nin önünden biri (takım elbiseli, esnaf, genç ya da amca) koşarak aracın kaldırım tarafına geliyor ve biniyor.
+- Dörtlüler sönüyor, motor bir saniye çalışıyor, araç yavaşça kalkıp yol boyunca uzaklaşıyor; araç kıpırdadığı an kapattığı şerit açılıyor ve trafik akıyor.
+- Uyarı kâğıdı ve tutanak seçenekleri eskisi gibi.
+- **Test:** 08.00-22.00 arası bir banka şubesinin (Eminönü/Karaköy) önünde dörtlüsü yanan araç ara, yanında E → Sahibine seslen.
+- **Riskler:** koşan kişinin çarpışması yok; araç kalkarken önündeki trafikle çakışabilir (içinden geçebilir). **Kapatma:** `world3d/atm_park3d.gd` → `KOS_ON = false`.
+
 ## v339 — 06.12.2026 (test bekliyor)
 - **Masal saati bitince veliler çocuklarını almaya geliyor (D17 kalan).** Cumartesi 11.40'tan sonra kütüphanenin kapısından birer birer veliler giriyor, minderdeki çocuğunun yanına yürüyor; çocuk kalkıyor ve ikisi kapıdan çıkıyor (yaklaşık her 4 oyun dakikasında bir).
 - Kapıda telefonla bekleyen anne ilk sırada kendi çocuğunu alıyor. Velilerin ve çocukların konuşma balonları: "Kurdun sesini zabıta amca yaptı!", "Montunu giy, kitabı bırak, kütüphanenin o."
