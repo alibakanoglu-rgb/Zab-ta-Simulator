@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v338 — 06.12.2026 (test bekliyor)
+- **Gölgeler daha net ve duruma göre ayarlı (G-GRAFİK f).** Güneş gölgesinin yakın kademesi oyuncunun çevresine sıkıştırıldı: karakter, bank, direk, tente gölgeleri ayağının dibinde daha keskin.
+- **Kaliteye göre:** Düşük 2 kademe + küçük gölge haritası (FPS kazancı), Orta 4 kademe (yakın 0-10 m), Yüksek 4 kademe + kademe geçişlerinde yumuşak karışım + temas noktasında keskin, uzağa doğru yumuşayan gölge.
+- **Duruma göre:** mekân ve çarşı içinde gölge alanı 40 m'ye iner (iç mekânda çok net gölge), hızlı araç sürerken uzar (önündeki yol gölgesiz kalmaz), sabah/akşam alçak güneşte uzun gölgelerdeki tırtıklı "gölge sivilcesi" giderildi, gece ay ışığında gölge alanı küçülür.
+- **Test:** G ile kaliteyi değiştir; öğlen ve 18.00 civarı kaldırımda kendi gölgene, bir kahvehaneye girince masa gölgelerine bak; F3 ile FPS'i karşılaştır.
+- **Riskler:** eski kartlarda Yüksek'teki yumuşak gölge FPS düşürebilir. **Kapatma:** `world3d/golge_kalite3d.gd` → `ENABLED = false` (v337 gölgesi).
+
 ## v337 — 06.12.2026 (test bekliyor)
 - **Asansörün artık sesi var (D-KAT2 d kalan).** Kapılar kapanınca kabinin motor uğultusu ve rayda iki tık; kata gelince kapılar açılırken iki tonlu "ding". Merdivende ses yok. Sesler koddan üretildi (`tools/asansor_sesi.py` → `sfx/asansor_ding.wav`, `sfx/asansor_ugultu.wav`).
 - **Kapı açılınca bekleyen biri.** İş hanında asansörle üst kata çıktığında (mesai saatinde ya da konut katında) çoğu zaman kapının önünde asansör bekleyen biri duruyor; kat türüne göre lafı var: diş kliniğinde yanağı şiş amca, dershanede düğmeye beş kez basan öğrenciler, mali müşavirde beyanname telaşı, konut katında poşetli teyze.
