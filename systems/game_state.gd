@@ -10,6 +10,7 @@ signal chapter_started(n: int, cfg: Dictionary)
 signal region_changed(region: String)
 
 const WORLD_SCALE := 48.0                 # 1 harita pikseli = 1 karo = 48 dünya pikseli
+const CAMI = preload("res://world3d/cami_plan.gd")   # v369 L1 gerçek ölçülü camiler
 const WALKABLE := [1, 2, 4, 5, 6, 7, 8, 13]    # tilegen.py: sokak, meydan, park, cadde, ray, köprü, rıhtım, kum
 const SAVE_PATH := "user://kayit.json"
 const SECONDS_PER_GAME_MINUTE := 1.0   # 1 gerçek saniye = 1 oyun dakikası (1 gün = 24 dk)
@@ -92,6 +93,8 @@ func load_region(r: String) -> void:
 	for v in venues:
 		by_id[int(v["id"])] = v
 	land = (load(rpath("tiles.png")) as Texture2D).get_image()
+	if CAMI.ENABLED:
+		CAMI.clear(land, venues, world_size)   # v369 L1: cami harim/avlu altı meydan, mekân noktası avluya
 	flags["bolge_" + r] = true      # bir kez gidilen bölge şehirler arası yolculukta açık kalır
 	ihbar = {}
 	event_ids.clear()

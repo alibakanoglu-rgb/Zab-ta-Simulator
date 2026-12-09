@@ -9,6 +9,8 @@ const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const HI = preload("res://world3d/halic_iskele3d.gd")  # v78 U3j Haliç iskeleleri
 const GK = preload("res://world3d/gokdelen3d.gd")      # v113 H11 Şişli gökdelenleri (GK.ENABLED)
 const YC = preload("res://world3d/yapi_carpisma.gd")   # v166 P1 simge yapı çarpışması (YC.ENABLED)
+const CP = preload("res://world3d/cami_plan.gd")      # v369 L1 cami planı/ölçüleri
+const C3 = preload("res://world3d/cami3d.gd")         # v369 L1 gerçek ölçülü cami çizimi
 var hands: Array = []                              # v47: saat kulesi akrep/yelkovan [[akrep, yelkovan], ...]
 var _clock_min: int = -1
 
@@ -40,6 +42,8 @@ func rebuild() -> void:
 func _build_one(v: Dictionary, n: String, tier: int, p: Vector3, gk_caps: Array) -> void:
 	if GK.handles(n):
 		GK.build(self, p, n, gk_caps)
+	elif CP.ENABLED and CP.is_cami(n):
+		C3.build(self, v)                                       # v369 L1 gerçek ölçülü cami (cami_plan.gd ENABLED)
 	elif LD.ENABLED and (n.contains("Camii") or n.begins_with("Ayasofya")):
 		LD.mosque(self, p, 1.0 if tier == 1 else 0.55, Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE, tier, n)
 	elif LD.ENABLED and n == "Kız Kulesi":

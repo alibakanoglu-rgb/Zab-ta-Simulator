@@ -2,6 +2,8 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v369: L1 camiler gerçek ölçüde (data/camiler.json + OSM izi), kıbleye dönük, revaklı yürünebilir avlu, şadırvan, gerçek yarım kubbe, hazire, Rüstem Paşa terası; karo temizliği çalışma anında (world3d/cami3d.gd, cami_plan.gd)
+
 - v368: E1 tramvay koridoru — yayalar raya girmez/kenara çekilir, T1 hattında hemzemin geçit, vatman zili + 6 sn emniyet, geçit "busy" sızıntısı ve tramvay-otobüs engeli düzeltildi (world/tram_koridor.gd)
 
 - v367: hayalet modu (F7) mini harita kamerayı izler + karakter mavi nokta, M haritası açılır ve tıklanan yere uçulur, F7 çıkışında karakter kameranın altına iner (`hayalet3d.gd` HARITA_ON/CIKIS_IN).

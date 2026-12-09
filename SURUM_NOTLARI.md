@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v369 — 10.12.2026 (test bekliyor)
+- **Camiler artık gerçek ölçüde (L1).** Süleymaniye'nin kubbesi 27,4 m çapında, 49,5 m yüksekte; dört minaresi 76 ve 56 m, toplam 10 şerefe. Sultanahmet 6 minare (16 şerefe), 23,5 m kubbe, dört yarım kubbe. Yeni Cami, Ayasofya, Rüstem Paşa ve yarımadanın 15 mahalle camisi de kendi ölçüsünde (OSM bina izinden). Önceden hepsi aynı kalıptan ve yarı boyuttaydı.
+- **Camiler kıbleye dönük, avlu arkada:** revaklı avlu (üç kapı, kubbecik sırası, şadırvan) yürünebilir; E ile caminin etkileşimi artık avludan ya da kapının önünden.
+- **Daha gerçek siluet:** gerçek yarım kubbeler (önceki tam küreler yerine), eksedralar, ağırlık kuleleri, pencereli kasnak, pencere sıraları, mihrap çıkıntısı, taç kapı, son cemaat revakı. Süleymaniye'nin arkasında mezar taşlı ve servili hazire, Rüstem Paşa dükkânların üstünde yüksek terasta, Arap Camii kare kuleli ve kırma çatılı, Zeyrek/Küçük Ayasofya tuğla.
+- Caminin altına düşen bina ve sokak karoları oyun açılırken meydana çevriliyor (yola/suya binmeyen konum seçiliyor; yarımadada hiçbir cami yola binmiyor).
+- **Test:** Haliç'ten/Galata'dan Süleymaniye–Yeni Cami siluetine bak; Süleymaniye avlusunda yürü; Sultanahmet'in 6 minaresini say. Kalan: cami içi, gece kubbe ışığı/mahya.
+- **Riskler:** eğimli zeminde avlu revakı havada/gömülü görünebilir; yeni avluya taşınan mekân noktası. **Kapatma:** `world3d/cami_plan.gd` → `ENABLED = false` (eski camiler ve karolar).
+
 ## v368 — 10.12.2026 (test bekliyor)
 - **Yayalar artık tramvay rayında yürümüyor (E1).** Kaldırımdaki insanlar tramvay yatağına adım atmıyor; rayın üstünde kalmış biri varsa en yakın kenara çekiliyor.
 - **Tramvay hattına hemzemin yaya geçitleri geldi** (~60 m arayla, raylar beyaz şeritlerin üstünde görünür). İnsanlar karşıya buradan geçiyor; tramvay yalnız geçitte biri varken duruyor, arabalar bu geçitlerde durmuyor.

@@ -1,0 +1,354 @@
+{
+ "_not": "v369 L1: camilerin gerçek ölçüleri (m). w/d: harim eni (kıbleye dik) / derinliği; D/H: ana kubbe çapı / tepe yüksekliği; yon: kıble yönü (kuzeyden saat yönü, derece); avlu: [en, derinlik]; sc: son cemaat revakı derinliği; minare: [yer, boy, şerefe] (yer: kose=harim köşeleri, birlesim=harim-avlu birleşimi, avlu_uc=avlunun uzak köşeleri, bati=giriş solu); yarim: yok/iki/dort/kose; kaide: yükseltilmiş teras (m); merkez: harim|toplam (mekân noktası neyin ortası). Kaynak: Kültür Portalı, Fatih Belediyesi, Archnet, MWNF; OSM bina izi (© OpenStreetMap katkıcıları, ODbL) yon/en/derinlik için.",
+ "Süleymaniye Camii": {
+  "w": 63,
+  "d": 59,
+  "D": 27.4,
+  "H": 49.5,
+  "yon": 137,
+  "yarim": "iki",
+  "avlu": [
+   63,
+   46
+  ],
+  "minare": [
+   [
+    "birlesim",
+    76,
+    3
+   ],
+   [
+    "avlu_uc",
+    56,
+    2
+   ]
+  ],
+  "hazire": true,
+  "pencere": 32
+ },
+ "Sultanahmet Camii": {
+  "w": 64,
+  "d": 64,
+  "D": 23.5,
+  "H": 43,
+  "yon": 137,
+  "yarim": "dort",
+  "avlu": [
+   64,
+   56
+  ],
+  "minare": [
+   [
+    "kose",
+    64,
+    3
+   ],
+   [
+    "avlu_uc",
+    64,
+    2
+   ]
+  ],
+  "pencere": 28
+ },
+ "Yeni Camii": {
+  "w": 41,
+  "d": 41,
+  "D": 17.5,
+  "H": 36,
+  "yon": 140,
+  "yarim": "dort",
+  "avlu": [
+   39,
+   39
+  ],
+  "minare": [
+   [
+    "birlesim",
+    60,
+    3
+   ]
+  ],
+  "pencere": 24
+ },
+ "Ayasofya": {
+  "w": 71,
+  "d": 77,
+  "D": 31,
+  "H": 55.6,
+  "yon": 118,
+  "yarim": "iki",
+  "minare": [
+   [
+    "kose4",
+    60,
+    1
+   ]
+  ],
+  "renk": "ayasofya",
+  "payanda": true,
+  "sc": 10,
+  "pencere": 40
+ },
+ "Rüstem Paşa Camii": {
+  "w": 26.8,
+  "d": 19.6,
+  "D": 15.2,
+  "H": 22.8,
+  "yarim": "kose",
+  "kaide": 5.5,
+  "sc": 9,
+  "minare": [
+   [
+    "bati",
+    42,
+    1
+   ]
+  ],
+  "merkez": "toplam",
+  "pencere": 24,
+  "yon": 135.8,
+  "osm": [
+   46.4,
+   39.4
+  ]
+ },
+ "Kılıç Ali Paşa Camii": {
+  "D": 12.7,
+  "H": 25,
+  "yarim": "iki",
+  "minare": [
+   [
+    "bati",
+    40,
+    1
+   ]
+  ],
+  "yon": 130.8,
+  "osm": [
+   31.4,
+   40.1
+  ],
+  "merkez": "toplam"
+ },
+ "Arap Camii": {
+  "cati": true,
+  "minare": [
+   [
+    "kare",
+    28,
+    0
+   ]
+  ],
+  "avlu_yok": true,
+  "yon": 136.4,
+  "osm": [
+   24.8,
+   51.6
+  ],
+  "merkez": "toplam"
+ },
+ "Küçük Ayasofya Camii": {
+  "D": 17,
+  "H": 20,
+  "renk": "tugla",
+  "minare": [
+   [
+    "bati",
+    26,
+    1
+   ]
+  ],
+  "avlu_yok": true,
+  "yon": 195.3,
+  "osm": [
+   45.6,
+   28.4
+  ],
+  "merkez": "toplam"
+ },
+ "Zeyrek Molla Camii": {
+  "D": 8,
+  "H": 17,
+  "renk": "tugla",
+  "coklu": 3,
+  "minare": [
+   [
+    "bati",
+    22,
+    1
+   ]
+  ],
+  "avlu_yok": true,
+  "yon": 113.6,
+  "osm": [
+   58.8,
+   31.0
+  ],
+  "merkez": "toplam"
+ },
+ "Nusretiye Camii": {
+  "D": 13,
+  "H": 30,
+  "renk": "beyaz",
+  "minare": [
+   [
+    "on2",
+    45,
+    1
+   ]
+  ],
+  "avlu_yok": true,
+  "yon": 183.0,
+  "osm": [
+   43.3,
+   39.7
+  ],
+  "merkez": "toplam"
+ },
+ "Aksaray Valide Sultan Camii": {
+  "D": 14,
+  "H": 27,
+  "kaide": 2.0,
+  "minare": [
+   [
+    "on2",
+    40,
+    2
+   ]
+  ],
+  "avlu_yok": true,
+  "yon": 136.3,
+  "osm": [
+   33.5,
+   28.0
+  ],
+  "merkez": "toplam"
+ },
+ "Mahmut Paşa Camii": {
+  "D": 13,
+  "H": 24,
+  "eksen2": true,
+  "avlu_yok": true,
+  "yon": 163.8,
+  "osm": [
+   34.9,
+   42.4
+  ],
+  "merkez": "toplam"
+ },
+ "Muratpasa Camii": {
+  "D": 11,
+  "H": 20,
+  "eksen2": true,
+  "avlu_yok": true,
+  "yon": 141.7,
+  "osm": [
+   30.9,
+   36.4
+  ],
+  "merkez": "toplam"
+ },
+ "Hırka-i Şerif Camii": {
+  "D": 12,
+  "H": 24,
+  "renk": "beyaz",
+  "minare": [
+   [
+    "on2",
+    36,
+    1
+   ]
+  ],
+  "avlu_yok": true,
+  "yon": 142.2,
+  "osm": [
+   37.7,
+   37.2
+  ],
+  "merkez": "toplam"
+ },
+ "Mihrimah Sultan Camii": {
+  "w": 30,
+  "d": 24,
+  "D": 11.5,
+  "H": 24,
+  "yon": 150,
+  "yarim": "dort",
+  "sc": 10,
+  "minare": [
+   [
+    "birlesim",
+    38,
+    1
+   ]
+  ],
+  "pencere": 16
+ },
+ "Sabancı Merkez Camii": {
+  "w": 74,
+  "d": 70,
+  "D": 32,
+  "H": 54,
+  "yon": 148,
+  "yarim": "dort",
+  "avlu": [
+   74,
+   50
+  ],
+  "minare": [
+   [
+    "kose",
+    99,
+    3
+   ],
+   [
+    "avlu_uc",
+    75,
+    2
+   ]
+  ],
+  "renk": "beyaz",
+  "pencere": 36
+ },
+ "Gazi Atik Ali Paşa Camii": {
+  "yon": 137.3,
+  "osm": [
+   35.1,
+   33.8
+  ],
+  "merkez": "toplam"
+ },
+ "Mesih Ali Paşa Camii": {
+  "yon": 136.7,
+  "osm": [
+   35.2,
+   48.8
+  ],
+  "merkez": "toplam"
+ },
+ "Davutpaşa Camii": {
+  "yon": 139.7,
+  "osm": [
+   37.1,
+   30.4
+  ],
+  "merkez": "toplam"
+ },
+ "Cerrahpaşa Camii": {
+  "yon": 137.9,
+  "osm": [
+   38.7,
+   36.2
+  ],
+  "merkez": "toplam"
+ },
+ "Hafız Ahmet Paşa Camii ve Medresesi": {
+  "yon": 158.5,
+  "osm": [
+   35.7,
+   33.5
+  ],
+  "merkez": "toplam"
+ }
+}
