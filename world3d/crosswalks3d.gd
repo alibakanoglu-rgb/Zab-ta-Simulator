@@ -50,8 +50,9 @@ func _rebuild() -> void:
 		var a: Vector2 = c["a"]
 		var b: Vector2 = c["b"]
 		var n: Vector2 = c["n"]
-		var a3: Vector3 = Vector3(a.x / PX_PER_M, 0.04, a.y / PX_PER_M)
-		var b3: Vector3 = Vector3(b.x / PX_PER_M, 0.04, b.y / PX_PER_M)
+		var zy: float = 0.026 if bool(c.get("ray", false)) else 0.04   # v368: tramvay geçidinde şerit rayın altında (raylar görünür)
+		var a3: Vector3 = Vector3(a.x / PX_PER_M, zy, a.y / PX_PER_M)
+		var b3: Vector3 = Vector3(b.x / PX_PER_M, zy, b.y / PX_PER_M)
 		var len_m: float = a3.distance_to(b3)
 		if len_m < 1.0:
 			continue

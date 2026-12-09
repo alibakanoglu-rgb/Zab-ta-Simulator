@@ -2,6 +2,8 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v368: E1 tramvay koridoru — yayalar raya girmez/kenara çekilir, T1 hattında hemzemin geçit, vatman zili + 6 sn emniyet, geçit "busy" sızıntısı ve tramvay-otobüs engeli düzeltildi (world/tram_koridor.gd)
+
 - v367: hayalet modu (F7) mini harita kamerayı izler + karakter mavi nokta, M haritası açılır ve tıklanan yere uçulur, F7 çıkışında karakter kameranın altına iner (`hayalet3d.gd` HARITA_ON/CIKIS_IN).
 - v366: iş hanında bekleyen kişi asansöre biner: ding, kayan kapı kanatları, kabin içi ışığı, yürüyüp kaybolma (`ishani_ici3d.gd` BINIS_ON).
 - v365: LED ekran paneli kesintide kararır, elektrik gelince titreşir (`led_ekran3d.gd` PANEL_SONER) + Eminönü balık-ekmek tekneleri su dalgasıyla sallanır (`eminonu3d.gd` DALGA_ON).

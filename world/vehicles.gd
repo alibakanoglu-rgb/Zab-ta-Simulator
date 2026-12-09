@@ -11,6 +11,7 @@ var tex: Texture2D = preload("res://art/vehicles.png")
 var focus: Node2D
 var lights                 # world/traffic_lights.gd (main bağlar; yoksa ışık yok)
 var crossings              # world/crosswalks.gd (yaya geçidi)
+var koridor                # v368 E1 world/tram_koridor.gd: tramvay önündeki yaya (main bağlar; yoksa eski davranış)
 const PULL_PX: float = 12.0   # sirende sağa çekilme (≈1.5 m)
 var siren                  # world/siren.gd: açıkken öndeki araçlar sağa çekilip durur
 var ignore_focus: bool = false   # v65: oyuncu dolmuştayken araçlar onun için durmaz (world/dolmus.gd yazar)
@@ -158,8 +159,11 @@ func _process(delta: float) -> void:
 			blocked = ahead > 0.0 and ahead < 60.0 and side < 16.0
 			if blocked and float(v["honk_cd"]) <= 0.0:
 				v["honk_cd"] = 4.0
-				honk.emit(pos, KORNA[_rng.randi() % KORNA.size()])
-		if not blocked and not obstacles.is_empty() and String(p["kind"]) != "vapur" and String(p["kind"]) != "tram" and not mbk:
+				if String(p["kind"]) == "ray" and koridor != null:
+					koridor.ring_player(pos)      # v368: vatman korna değil zil çalar
+				else:
+					honk.emit(pos, KORNA[_rng.randi() % KORNA.size()])
+		if not blocked and not obstacles.is_empty() and String(p["kind"]) != "vapur" and String(p["kind"]) != "ray" and not mbk:   # v368: "tram" diye yol türü yok, tramvay duran otobüse takılıyordu
 			for ob in obstacles:
 				var orel: Vector2 = Vector2(ob) - pos
 				var oah: float = orel.dot(dir)
@@ -186,6 +190,8 @@ func _process(delta: float) -> void:
 		if hold > 0.0:
 			v["hold"] = hold - delta           # v55: T1 durakta bekleme (world/tramvay.gd)
 			blocked = true
+		if not blocked and koridor != null and String(p["kind"]) == "ray" and koridor.tram_wait(v, pos, dir, delta):
+			blocked = true                     # v368 E1: rayda yaya var, vatman zil çalıp bekler (en çok 6 sn)
 		var pull_to: float = KERB_PULL if bool(v.get("kerb", false)) else 0.0   # v82: el kaldırılan taksi kaldırıma yanaşır (world/taksi_el.gd)
 		if parked:
 			blocked = true
@@ -209,7 +215,7 @@ func _process(delta: float) -> void:
 			blocked = true                     # kırmızı/sarı ışık
 		if not blocked and SK.ENABLED and not is_acil and (String(p["kind"]) == "yol" or String(p["kind"]) == "kopru") and SK.bekle(self, v, pos, dir, delta):
 			blocked = true                     # v259: ışığı sönük kavşakta bakınıp bekler (world/sonuk_kavsak.gd)
-		if not blocked and crossings != null and String(p["kind"]) != "vapur" and not mbk and crossings.must_yield(pos, dir):
+		if not blocked and crossings != null and String(p["kind"]) != "vapur" and not mbk and crossings.must_yield(pos, dir, String(p["kind"]) == "ray"):
 			blocked = true                     # geçitte yaya var
 		if not mbk and not parked and (String(p["kind"]) == "yol" or String(p["kind"]) == "kopru"):
 			if kilit.check(v, int(v["path"]), blocked):

@@ -13,6 +13,7 @@ var _clock := 0.0
 var _rng := RandomNumberGenerator.new()
 const CW = preload("res://world/crosswalks.gd")
 const YC = preload("res://world3d/yapi_carpisma.gd")   # v167 P1b
+var koridor                    # v368 E1 world/tram_koridor.gd (main bağlar): yayalar tramvay yatağında yürümez
 var _jay_keep: float = 0.996 if CW.ENABLED else 0.985    # geçit varken yayalar yoldan rastgele daha az geçer
 
 
@@ -56,7 +57,13 @@ func _process(delta: float) -> void:
 		if ped["t"] <= 0.0:
 			ped["t"] = _rng.randf_range(2.0, 6.0)
 			ped["v"] = _rand_dir() if _rng.randf() > 0.2 else Vector2.ZERO
+		if koridor != null and koridor.steer_out(ped, delta):
+			continue                           # v368: rayın üstündeydi, en yakın kenara çekiliyor
 		var np: Vector2 = ped["p"] + ped["v"] * delta
+		if koridor != null and koridor.blocks_step(pp, np):
+			var kv: Vector2 = ped["v"]
+			ped["v"] = -kv                     # v368: tramvay yatağına adım atmaz (karşıya geçit yoluyla geçer)
+			continue
 		var into_road: bool = Game.tile_type(np) == ROAD and Game.tile_type(pp) != ROAD
 		if into_road and _rng.randf() < _jay_keep:
 			var rv: Vector2 = ped["v"]

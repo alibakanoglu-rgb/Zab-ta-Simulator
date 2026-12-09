@@ -34,6 +34,7 @@ var car = preload("res://world/player_car.gd").new()
 var lights = preload("res://world/traffic_lights.gd").new()   # trafik ışıkları (kapatmak: traffic_lights.gd ENABLED)
 var red_fine = preload("res://world/red_light_fine.gd").new()
 var siren = preload("res://world/siren.gd").new()        # G: siren (kapatmak: world/siren.gd ENABLED)
+var koridor = preload("res://world/tram_koridor.gd").new()   # v368 E1 tramvay hattı/yaya (kapatmak: tram_koridor.gd ENABLED)
 var crossings = preload("res://world/crosswalks.gd").new()   # yaya geçitleri (kapatmak: crosswalks.gd ENABLED)
 var settings = preload("res://ui/settings.gd").new()   # ayarlar (kapatmak: settings.gd ENABLED)
 var flife = preload("res://world/furniture_life.gd").new()   # v42 sokak eşyası: katı eşya, kedi sevme, durak (ENABLED)
@@ -141,6 +142,12 @@ func _build_world() -> void:
 	crossings.lights = lights
 	traffic.crossings = crossings
 	add_child(crossings)
+	koridor.traffic = traffic
+	koridor.npcs = npcs
+	if preload("res://world/tram_koridor.gd").ENABLED:
+		traffic.koridor = koridor
+		npcs.koridor = koridor
+	add_child(koridor)
 	add_child(car)
 	car.crash.connect(_on_car_crash)
 	street.main = self
@@ -158,6 +165,8 @@ func _build_world() -> void:
 	player.add_child(cam)
 	add_child(bubbles)
 	traffic.honk.connect(bubbles.say)
+	koridor.zil.connect(bubbles.say)
+	koridor.zil.connect(func(_p: Vector2, _t: String) -> void: Sfx.play("tramvay", -10.0, randf_range(0.95, 1.08)))
 	traffic.honk.connect(func(_p: Vector2, _t: String) -> void: Sfx.play("korna", -8.0, randf_range(0.9, 1.1)))
 	weather.cam = cam
 	add_child(weather)

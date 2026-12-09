@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v368 — 10.12.2026 (test bekliyor)
+- **Yayalar artık tramvay rayında yürümüyor (E1).** Kaldırımdaki insanlar tramvay yatağına adım atmıyor; rayın üstünde kalmış biri varsa en yakın kenara çekiliyor.
+- **Tramvay hattına hemzemin yaya geçitleri geldi** (~60 m arayla, raylar beyaz şeritlerin üstünde görünür). İnsanlar karşıya buradan geçiyor; tramvay yalnız geçitte biri varken duruyor, arabalar bu geçitlerde durmuyor.
+- **Vatman zile basıyor:** önünde biri varsa "Dıııın dıııın!" balonu ve zil sesi, yaya kaçıyor, tramvay en çok 6 sn bekleyip yoluna devam ediyor — artık kilitlenmiyor. Sen raydaysan korna yerine zil çalıyor.
+- **Kilitlenme kök nedeni düzeltildi:** yaya geçidinin "dolu" sayacı yayalar yeniden doğunca düşmüyordu, geçit sonsuza dek dolu kalıp araçları ve tramvayı durduruyordu; ayrıca tramvay duraktaki otobüse takılıyordu. Geçit boşalınca 2,5 sn ara: bekleyen araç geçebiliyor.
+- **Test:** Sultanahmet/Eminönü T1 hattında yürü; yayaların raydan uzak durduğuna, geçitten geçtiğine, tramvayın zil çalıp beklemeden aktığına bak. Rayın ortasında dur: zil + "Zabıta bey, rayın üstündesiniz!".
+- **Riskler:** dar sokakta iki yanı bina olan rayda yaya eskisi gibi kalabilir. **Kapatma:** `world/tram_koridor.gd` → `ENABLED = false` (geçit sayacı düzeltmesi açık kalır).
+
 ## v367 — 09.12.2026 (test bekliyor)
 - **Hayalet modunda (F7) mini harita artık kamerayla birlikte kayıyor.** Sol alttaki harita uçtuğun yeri gösteriyor, ok kameranın baktığı yönü; karakterin kaldığı yer ayrı **mavi nokta** (uzaktaysa haritanın kenarına sabitlenir).
 - **Hayalette M (ya da Tab) ile büyük harita açılıyor.** Kamera turkuaz halka + bakış çizgisiyle "Kamera" diye işaretli. **Sol tık = oraya uç:** harita kapanır, kamera o noktanın 40 m (ya da daha) yukarısına geçer. Arama (F), yakınlaştırma, kaydırma eskisi gibi; Boşluk kameraya döner. Harita açıkken WASD yalnız haritayı kaydırır.

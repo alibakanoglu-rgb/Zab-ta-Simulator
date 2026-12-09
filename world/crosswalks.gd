@@ -12,6 +12,9 @@ const JUNCTION_OFF: float = 60.0     # ışıklı kavşak merkezinden uzaklık
 const CROSS_SPEED: float = 15.0      # karşıya geçen yaya (1.9 m/s)
 const START_P: float = 0.3           # her 0.5 sn'de boş geçitte birinin geçmeye başlama olasılığı
 const ACTIVE_R: float = 1000.0
+const TK = preload("res://world/tram_koridor.gd")   # v368 E1: tramvay hattı boyunca hemzemin geçit
+const RAY_EVERY: float = 480.0       # tramvay hattında geçit aralığı (60 m)
+const COOL: float = 2.5              # v368: geçit boşalınca bekleyen araç/tramvay geçsin diye kısa ara
 
 var traffic                          # world/vehicles.gd
 var npcs                             # world/npc_layer.gd
@@ -75,7 +78,25 @@ func _try_add(q: Vector2, d: Vector2) -> void:
 	crossings.append({"a": a, "b": b, "c": (a + b) * 0.5, "n": d, "half": (da + db) * 0.5 + 8.0, "busy": 0})
 
 
+# v368 E1: tramvay hattını dik kesen yaya geçidi (yalnız tramvay bunun için durur).
+func _try_add_ray(q: Vector2, d: Vector2, h: float) -> void:
+	for c in crossings:
+		var cc: Vector2 = c["c"]
+		if cc.distance_to(q) < 120.0:
+			return
+	var m: Vector2 = Vector2(-d.y, d.x)
+	var a: Vector2 = q + m * (h + 8.0)
+	var b: Vector2 = q - m * (h + 8.0)
+	if not Game.is_land(a) or not Game.is_land(b) or Game.tile_type(a) == ROAD or Game.tile_type(b) == ROAD:
+		return
+	crossings.append({"a": a, "b": b, "c": q, "n": d, "half": h + 8.0, "busy": 0, "ray": true})
+
+
 func rebuild() -> void:
+	if npcs != null:
+		for i in _active:
+			if i < npcs.peds.size():
+				npcs.peds[i].erase("cross")    # v368: geçit listesi yenilenince yarıda kalan yaya donup kalmasın
 	crossings.clear()
 	_active.clear()
 	revision += 1
@@ -112,16 +133,31 @@ func rebuild() -> void:
 			var smp2: Array = traffic._sample(p, s)
 			_try_add(smp2[0], smp2[1])
 			s += EVERY
+	if TK.ENABLED:
+		for p2 in traffic.paths:
+			if String(p2["kind"]) != "ray":
+				continue
+			var h: float = float(TK.HALF.get(String(p2["id"]), 14.0))
+			var plen2: float = float(p2["len"])
+			var s2: float = RAY_EVERY * 0.5
+			while s2 < plen2:
+				var smp3: Array = traffic._sample(p2, s2)
+				_try_add_ray(smp3[0], smp3[1], h)
+				s2 += RAY_EVERY
 
 
 func _start_some() -> void:
 	var fp: Vector2 = npcs.focus.position if npcs.focus else Vector2.ZERO
 	var late: bool = Game.hour() < 6.0
+	_recount()
 	if late:
 		return
 	for ci in crossings.size():
 		var c: Dictionary = crossings[ci]
 		var cc: Vector2 = c["c"]
+		if float(c.get("cool", 0.0)) > 0.0:
+			c["cool"] = float(c["cool"]) - 0.5
+			continue
 		if int(c["busy"]) > 0 or cc.distance_to(fp) > ACTIVE_R or randf() > START_P:
 			continue
 		# bir araç geçidin tam üstündeyse bekle
@@ -168,6 +204,8 @@ func _move(delta: float) -> void:
 				continue
 			var c: Dictionary = crossings[int(cr["ci"])]
 			c["busy"] = maxi(0, int(c["busy"]) - 1)
+			if int(c["busy"]) == 0:
+				c["cool"] = COOL
 			ped.erase("cross")
 			ped["t"] = randf_range(2.0, 5.0)
 			ped["v"] = Vector2.ZERO
@@ -182,14 +220,33 @@ func _move(delta: float) -> void:
 		_active.erase(i)
 
 
+# v368 E1: "busy" sayacı gerçek geçen yayalardan yeniden sayılır. Önceden yayalar yeniden doğunca (bölge
+# değişimi) ya da geçiş başka sistemce kesilince sayaç düşmüyordu: geçit sonsuza dek "dolu" kalıp araçları ve
+# tramvayı kilitliyordu.
+func _recount() -> void:
+	var cnt: Dictionary = {}
+	for i in _active:
+		if i < npcs.peds.size() and npcs.peds[i].has("cross"):
+			var ci: int = int(npcs.peds[i]["cross"]["ci"])
+			cnt[ci] = int(cnt.get(ci, 0)) + 1
+	for ci in crossings.size():
+		var c: Dictionary = crossings[ci]
+		var nb: int = int(cnt.get(ci, 0))
+		if int(c["busy"]) > 0 and nb == 0:
+			c["cool"] = COOL
+		c["busy"] = nb
+
+
 # Araç geçidin önündeyse ve geçitte yaya varsa durmalı mı?
-func must_yield(pos: Vector2, dir: Vector2) -> bool:
+func must_yield(pos: Vector2, dir: Vector2, tram: bool = false) -> bool:
 	if not ENABLED or _active.is_empty():
 		return false
 	var side_v: Vector2 = Vector2(-dir.y, dir.x)
 	for c in crossings:
 		if int(c["busy"]) <= 0:
 			continue
+		if bool(c.get("ray", false)) and not tram:
+			continue                           # v368: tramvay geçidi yalnız tramvayı durdurur
 		var cc: Vector2 = c["c"]
 		var rel: Vector2 = cc - pos
 		if absf(rel.x) > 160.0 or absf(rel.y) > 160.0:
