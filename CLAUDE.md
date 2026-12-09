@@ -11,9 +11,14 @@ Bu depo, Steam için geliştirilen mizahi açık dünya oyunu **Zabıta Simülat
 5. `python3 tools/gdlint.py` çalıştır, "toplam 0" görmeden commit etme.
 6. `project.godot` içindeki `config/name` sürüm numarasını ve `ui/title_screen.gd` içindeki "3D Prototip vN (...)" yazısını bir artır.
 7. `SURUM_NOTLARI.md` en üste yeni sürüm: ne değişti (oyuncunun göreceği dille, 3-6 madde), riskler, "test bekliyor".
-8. `YAPILACAKLAR.md`: işi "BİTENLER"e taşı, iş sırasında fark ettiğin yeni işleri "SIRADAKİ"ye ekle.
+8. `YAPILACAKLAR.md`: biten işi listeden sil ve `docs/biten-isler.md` en üstüne tek satır ekle (dosyayı okumadan, Python ile başa yaz); maddede kısmen biten kısım varsa "✔ vN ..." geçmişini maddeye yazma, arşive yaz — maddede yalnız "kalan" metni kalsın. İş sırasında fark ettiğin yeni işleri "SIRADAKİ"ye ekle.
 9. Commit + `main`'e push. Commit mesajı Türkçe: `vN: kısa özet`.
 10. Son mesajında kullanıcıya bu oturumda çıkan tüm sürümlerin kısa özetini ver (ne yapıldı, nasıl test edilir, hangi ENABLED satırı kapatır).
+
+## Token verimliliği (kullanıcı kararı 09.12)
+- **Okuma:** `YAPILACAKLAR.md` dışında hiçbir belgeyi baştan sona okuma. `SURUM_NOTLARI.md` için yalnız `head -30`; `docs/*.md`, `docs/biten-isler.md` ve büyük `.gd` dosyaları için `grep -n` + satır aralığı. Aynı dosyayı iki kez okuma.
+- **Model dağılımı:** Oturum Opus ile çalışır; kod tasarımı, yeni sistem, hata kök nedeni ve gerçekçilik/görsel kararları Opus'ta kalır. Mekanik işleri (uyarı temizliği, toplu yeniden adlandırma, geniş grep taraması, metin/replik ekleme, denetim aracı çıktısını sınıflama) `Agent` aracıyla `model: "sonnet"` (çok basit tarama için `"haiku"`) alt ajana ver; görevi dar ve dosya yolu belirterek yaz, sonucu kendin `gdlint` ile doğrula. Alt ajan commit/push yapmaz.
+- **Yazma:** Sürüm notu 3-6 kısa madde; `YAPILACAKLAR.md` maddeleri kısa ve yalnız "kalan" iş.
 
 ## Kod kuralları (önemli, uyulmazsa oyun açılmaz)
 - GDScript'te **Variant kaynaklı `:=` YASAK** (kullanıcının Godot sürümü tip çıkarımında hata veriyor). Açık tip yaz: `var x: int = ...` ya da `var x = ...`.
