@@ -12,6 +12,7 @@ var ihbar = null                 # telsiz ihbarı konumu (turuncu)
 var heading := Vector2.UP
 var cam_fwd := Vector2.UP        # kamera ileri yönü (dünya pikseli)
 var route = null                 # ui/route_line.gd (hedefe yürüme yolu)
+var karakter = null              # v367: hayalet modunda karakterin yeri (mavi nokta; harita kamerayı izler)
 
 
 func _ready() -> void:
@@ -74,6 +75,11 @@ func _draw() -> void:
 	var npos: Vector2 = (SIZE / 2.0 + Vector2(0, -1).rotated(rot) * 200.0).clamp(Vector2(12, 14), SIZE - Vector2(12, 8))
 	draw_circle(npos, 10.0, Color(0, 0, 0, 0.75))
 	draw_string(S.font("Bold"), npos + Vector2(-5, 5), "K", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+	# v367: hayalet modunda karakter ayrı (mavi nokta, ekran dışındaysa kenara sabitlenir)
+	if karakter != null:
+		var kp: Vector2 = _to_map(karakter, c, k, rot).clamp(inner.position, inner.end)
+		draw_circle(kp, 7.0, Color.BLACK)
+		draw_circle(kp, 5.0, Color(0.35, 0.75, 1.0))
 	# oyuncu oku
 	var mid: Vector2 = SIZE / 2.0
 	var h: Vector2 = (heading.normalized() if heading != Vector2.ZERO else Vector2.UP).rotated(rot)

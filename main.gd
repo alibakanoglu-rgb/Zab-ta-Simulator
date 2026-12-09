@@ -434,9 +434,11 @@ func _on_key(k: int) -> void:
 			_on_toast(w3d.hayalet.screenshot())    # v169 P6b
 		elif k == KEY_ESCAPE or k == KEY_F3:
 			pass
+		elif (k == KEY_M or k == KEY_TAB) and w3d.hayalet.HARITA_ON:
+			pass                                   # v367: hayalette M haritası açılır (tıkla = oraya uç)
 		else:
 			return
-		if k != KEY_ESCAPE and k != KEY_F3:
+		if k != KEY_ESCAPE and k != KEY_F3 and k != KEY_M and k != KEY_TAB:
 			return
 	match k:
 		KEY_F6:
@@ -1130,6 +1132,11 @@ func _physics_process(delta: float) -> void:
 	minimap.player_pos = player.position
 	minimap.heading = heading
 	minimap.cam_fwd = w3d.forward_px()
+	minimap.karakter = null
+	if w3d != null and w3d.hayalet != null and w3d.hayalet.on and w3d.hayalet.HARITA_ON:
+		minimap.player_pos = w3d.hayalet.focus_px()   # v367: hayalette mini harita kamerayla kayar
+		minimap.heading = w3d.forward_px()
+		minimap.karakter = player.position
 	phone.player_pos = player.position
 	var mt = nav_target()
 	minimap.target = mt

@@ -47,6 +47,9 @@ func _init() -> void:
 func open() -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	center = main.player.position / Game.WORLD_SCALE
+	var hy = _hayalet()
+	if hy != null:
+		center = hy.focus_px() / Game.WORLD_SCALE      # v367: hayalette harita kameranın üstünde açılır
 	zoom = 2.5
 	searching = false
 	_hover = {}
@@ -197,7 +200,26 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+# v367: hayalet modu açıksa (ve HARITA_ON) hayalet düğümü, değilse null.
+func _hayalet():
+	if main == null or main.w3d == null or main.w3d.hayalet == null:
+		return null
+	var hy = main.w3d.hayalet
+	if hy.on and hy.HARITA_ON:
+		return hy
+	return null
+
+
 func _click(sp: Vector2) -> void:
+	var hy = _hayalet()
+	if hy != null:
+		var hm: Vector2 = _to_map(sp)
+		if hm.x < 0.0 or hm.y < 0.0 or hm.x >= Game.map_size.x or hm.y >= Game.map_size.y:
+			return
+		hy.uc(hm * Game.WORLD_SCALE)                 # v367: hayalette sol tık = oraya uç, harita kapanır
+		Sfx.play("tik", -8.0)
+		main._toggle_map()
+		return
 	var wp = main.phone.waypoint
 	if wp != null and _to_screen(Vector2(wp) / Game.WORLD_SCALE).distance_to(sp) < 14.0:
 		_clear_wp()
@@ -292,6 +314,9 @@ func handle_key(k: int) -> bool:
 			return true
 		KEY_SPACE:
 			center = main.player.position / Game.WORLD_SCALE
+			var hy = _hayalet()
+			if hy != null:
+				center = hy.focus_px() / Game.WORLD_SCALE
 			layout()
 			return true
 		KEY_EQUAL, KEY_PLUS, KEY_KP_ADD, KEY_E:
@@ -407,6 +432,17 @@ func _draw() -> void:
 	draw_colored_polygon(tri, Color(0.1, 0.1, 0.1))
 	var tri2: PackedVector2Array = PackedVector2Array([pp + hd * 12.0, pp - hd * 6.5 + sd * 7.5, pp - hd * 2.5, pp - hd * 6.5 - sd * 7.5])
 	draw_colored_polygon(tri2, Color(0.35, 0.75, 1.0))
+	# v367: hayalet kamera işareti (turkuaz halka + bakış yönü)
+	var hyk = _hayalet()
+	if hyk != null:
+		var gp: Vector2 = _to_screen(hyk.focus_px() / Game.WORLD_SCALE)
+		var gd: Vector2 = main.w3d.forward_px()
+		draw_circle(gp, 13.0, Color(0, 0, 0, 0.7))
+		draw_arc(gp, 11.0, 0.0, TAU, 28, Color(0.3, 1.0, 0.95), 3.0)
+		draw_line(gp, gp + gd * 24.0, Color(0, 0, 0, 0.8), 5.0)
+		draw_line(gp, gp + gd * 24.0, Color(0.3, 1.0, 0.95), 3.0)
+		draw_string_outline(font, gp + Vector2(15, -10), "Kamera", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0, 0, 0, 0.85))
+		draw_string(font, gp + Vector2(15, -10), "Kamera", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.3, 1.0, 0.95))
 	# kuzey işareti
 	var nc: Vector2 = Vector2(vp.x - 60.0, vp.y - 120.0)
 	draw_circle(nc, 22.0, Color(0, 0, 0, 0.6))
@@ -470,6 +506,8 @@ func _draw() -> void:
 	var hint: String = "Tekerlek/+−: yakınlaş  ·  Sağ tık sürükle / WASD: kaydır  ·  Sol tık: hedef koy  ·  1-6 katman  ·  F: ara  ·  Boşluk: bana dön  ·  M: kapat"
 	if searching:
 		hint = "Yaz: mekân adı  ·  ↑↓ seç  ·  Enter: hedef yap  ·  Esc: aramayı kapat"
+	elif _hayalet() != null:
+		hint = "HAYALET  ·  Sol tık: oraya uç  ·  Tekerlek: yakınlaş  ·  Sağ tık sürükle / WASD: kaydır  ·  F: ara  ·  Boşluk: kameraya dön  ·  M: kapat"
 	var hw2: float = font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	draw_rect(Rect2((vp.x - hw2) / 2.0 - 10, vp.y - 34, hw2 + 20, 26), Color(0, 0, 0, 0.6))
 	draw_string(font, Vector2((vp.x - hw2) / 2.0, vp.y - 15), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.92, 0.92, 0.92))

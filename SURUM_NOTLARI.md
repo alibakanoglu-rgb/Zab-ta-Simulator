@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v367 — 09.12.2026 (test bekliyor)
+- **Hayalet modunda (F7) mini harita artık kamerayla birlikte kayıyor.** Sol alttaki harita uçtuğun yeri gösteriyor, ok kameranın baktığı yönü; karakterin kaldığı yer ayrı **mavi nokta** (uzaktaysa haritanın kenarına sabitlenir).
+- **Hayalette M (ya da Tab) ile büyük harita açılıyor.** Kamera turkuaz halka + bakış çizgisiyle "Kamera" diye işaretli. **Sol tık = oraya uç:** harita kapanır, kamera o noktanın 40 m (ya da daha) yukarısına geçer. Arama (F), yakınlaştırma, kaydırma eskisi gibi; Boşluk kameraya döner. Harita açıkken WASD yalnız haritayı kaydırır.
+- **F7 ile çıkınca artık başladığın yere dönmüyorsun:** karakter kameranın altındaki en yakın yürünebilir noktaya iniyor ("85 metreden süzülüp buraya indin"). Altı su/bina ise ya da araçtaysan eskisi gibi bıraktığın yerde kalır.
+- **Test:** F7 → Shift+W ile uç, sol alttaki haritanın kaydığına bak → M → uzak bir semte sol tık → oraya ışınlanan kameradan Ctrl ile alçal → F7 (oraya inmelisin).
+- **Riskler:** düşük. **Kapatma:** `world3d/hayalet3d.gd` → `HARITA_ON = false` (harita eski hâli), `CIKIS_IN = false` (F7 eski yerine döner).
+
 ## v366 — 06.12.2026 (test bekliyor)
 - **İş hanında asansör bekleyen kişi artık gerçekten binip gidiyor (D-KAT2 d kalan).** Asansörle üst kata çıkınca kapının önünde biri bekliyorsa, 7-12 sn sonra asansör geliyor: "ding" sesi (kapıdan gelen 3D ses), metal kapı kanatları iki yana kayarak açılıyor, içeride sıcak ışıklı kabin görünüyor.
 - Bekleyen kişi yürüyerek kabine giriyor, kapılar kapanıyor ve gidiyor; kat girişindeki "bekleyen" lafı da onunla birlikte düşüyor.

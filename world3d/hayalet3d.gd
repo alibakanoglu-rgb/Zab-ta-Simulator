@@ -10,12 +10,17 @@ extends Node
 # Açılamadığı yerler: toplu taşıma/taksi yolculuğu, mekân/çarşı içi, üst geçit (kendi kameraları var).
 # v169 P6b: F6 ekran görüntüsü (hayalette de, normal oyunda da) → user://tarama/g<gün>_<saat>_<x>_<y>.png; P7 bozulma
 # taraması ve yol/bina raporları için. Görüntü yalnız diske yazılır, oyuna etkisi yok.
-# KAPATMA: ENABLED = false → F7 hiçbir şey yapmaz.
+# v367: hayalette mini harita kamerayla kayar (karakter ayrı mavi noktayla), M haritası açılır: hayalet kamera
+#  turkuaz işaret, sol tık = oraya uç. F7 ile çıkınca karakter başlangıç yerine dönmez, kameranın altındaki en
+#  yakın yürünebilir noktaya iner (araçta/scooterdaysa ya da altı su/binaysa eski davranış: bıraktığın yerde).
+# KAPATMA: ENABLED = false → F7 hiçbir şey yapmaz. Yalnız v367 eklerini kapatmak: HARITA_ON / CIKIS_IN = false.
 
 const ENABLED: bool = true
 const PX: float = 8.0
 const HIZ_MIN: float = 4.0
 const HIZ_MAX: float = 240.0
+const HARITA_ON: bool = true             # v367: mini harita + M haritası hayalet kamerayı izler, haritadan uç
+const CIKIS_IN: bool = true              # v367: F7 çıkışında kameranın altına in (başlangıca dönme)
 
 var on: bool = false
 var pos: Vector3 = Vector3.ZERO
@@ -52,8 +57,12 @@ func toggle() -> String:
 	if not ENABLED or _wd == null:
 		return ""
 	if on:
+		if CIKIS_IN:
+			var ln: String = _land_at(focus_px())
+			if ln != "":
+				return ln
 		_exit()
-		return "Hayalet modu kapandı."
+		return "Hayalet modu kapandı (karakter bıraktığın yerde)."
 	var m = _wd.main
 	if m.tram.riding or m.vapur.riding or m.dolmus.riding or m.otobus.riding or m.metrobus.riding or m.taksi.riding:
 		return "Yolculukta hayalet modu açılmaz; önce in."
@@ -63,7 +72,7 @@ func toggle() -> String:
 	pos = (_wd.cam as Camera3D).global_position
 	pos.y = maxf(pos.y, 3.0) + 6.0                     # biraz yukarıdan başla: sokak hemen görünsün
 	_layer.visible = true
-	return "Hayalet modu: WASD uç, Space/Ctrl yüksel/alçal, Shift hızlı, tekerlek hız, T buraya in, F7 çık."
+	return "Hayalet modu: WASD uç, Space/Ctrl yüksel/alçal, Shift hızlı, tekerlek hız, M harita (tıkla = uç), T buraya in, F7 çık (aşağıya inersin)."
 
 
 func _exit() -> void:
@@ -89,18 +98,41 @@ func land() -> String:
 	var m = _wd.main
 	if m.car.driving or m.on_scooter:
 		return "Araçtayken/scooterdayken inilmez; önce F7 ile dön ve araçtan in."
-	var base: Vector2 = focus_px()
+	var r: String = _land_at(focus_px())
+	if r == "":
+		return "Yakında yürünebilir yer yok (su/bina); biraz kaydır."
+	return r
+
+
+# v367: base (dünya pikseli) çevresindeki en yakın yürünebilir noktaya karakteri koy ve hayaletten çık.
+# Döner: bilgi metni; "" = yer bulunamadı ya da araçta (hiçbir şey değişmedi).
+func _land_at(base: Vector2) -> String:
+	var m = _wd.main
+	if m.car.driving or m.on_scooter:
+		return ""
 	for rr in range(0, 600, 12):
 		for a in 16:
 			var q: Vector2 = base + Vector2.from_angle(float(a) * TAU / 16.0) * float(rr)
 			if m._fits(q):
+				var yuk: int = int(round(pos.y))
 				m.player.position = q
 				m.cam.reset_smoothing()
 				_exit()
+				if yuk > 25:
+					return "%d metreden süzülüp buraya indin." % yuk
 				return "Buraya indin."
 			if rr == 0:
 				break
-	return "Yakında yürünebilir yer yok (su/bina); biraz kaydır."
+	return ""
+
+
+# v367: M haritasından tıklanan noktaya uç (dünya pikseli). Yükseklik korunur, en az 40 m (çatılara çarpmadan bak).
+func uc(px: Vector2) -> void:
+	if not on:
+		return
+	pos.x = px.x / PX
+	pos.z = px.y / PX
+	pos.y = maxf(pos.y, 40.0)
 
 
 # world3d._update_camera her karede çağırır (hayalet açıkken).
@@ -119,6 +151,8 @@ func camera(cam: Camera3D, delta: float) -> void:
 	var up_in: float = float(Input.is_key_pressed(KEY_SPACE)) - float(Input.is_key_pressed(KEY_CTRL))
 	var mv: Vector3 = f * fwd_in + r * side_in + Vector3.UP * up_in
 	var spd: float = hiz * (4.0 if Input.is_key_pressed(KEY_SHIFT) else 1.0)
+	if _wd.main.map_open:
+		mv = Vector3.ZERO                    # v367: M haritası açıkken WASD haritayı kaydırır, kamera uçmaz
 	if mv.length() > 0.001:
 		pos += mv.normalized() * spd * minf(delta, 0.1)
 	var ws: Vector2 = Game.world_size / PX
@@ -128,7 +162,7 @@ func camera(cam: Camera3D, delta: float) -> void:
 	cam.fov = lerpf(cam.fov, 70.0, clampf(delta * 3.0, 0.0, 1.0))
 	cam.global_position = pos
 	cam.look_at(pos + look, Vector3.UP)
-	_lbl.text = "HAYALET  %d m/sn%s  ·  yükseklik %d m  ·  WASD uç · Space/Ctrl yüksel/alçal · Shift hızlı · tekerlek hız · T buraya in · F7 çık" % [
+	_lbl.text = "HAYALET  %d m/sn%s  ·  yükseklik %d m  ·  WASD uç · Space/Ctrl yüksel/alçal · Shift hızlı · tekerlek hız · M harita · T buraya in · F7 çık (aşağı in)" % [
 		int(round(spd)), " (hızlı)" if spd > hiz else "", int(round(pos.y))]
 
 
