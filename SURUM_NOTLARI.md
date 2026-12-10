@@ -2,6 +2,11 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v398 — 10.12.2026 (test bekliyor)
+- **Lastik izi (A1-c).** Zabıta aracı el freniyle ya da savrularak giderken arka tekerlerin altında asfalta koyu, 22 cm genişliğinde iz kalıyor; kayma ne kadar sertse iz o kadar koyu. İzler 90 saniyede silikleşiyor (en çok 360 parça, eskiler sırayla yerini yenisine bırakır).
+- **Test:** düz yolda hızlan, A/D ile birlikte Space'e bas; aracın arkasında yay çizen iki koyu iz görmelisin.
+- **Kapatma:** `world3d/lastik_izi3d.gd` `const ENABLED: bool = true` → false.
+
 ## v397 — 10.12.2026 (test bekliyor)
 - **El freni ve savrulma (A1-c, gerçekçilik).** Araçta Space el freni: arka teker kilitlenir, araç saniyede ~15 m/sn² yavaşlar; direksiyonla birlikte çekersen kuyruk savrulur ve araç bir süre yana kayarak döner (dar sokakta 90° dönüş).
 - Hızlı virajda (yaklaşık 70 km/s üstü) araç artık raydaymış gibi dönmüyor: hızın bir kısmı yanal kayma olarak kalıp yavaşça toparlanıyor. Duvara çarpınca kayma sıfırlanıyor.
