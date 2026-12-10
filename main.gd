@@ -464,6 +464,8 @@ func _on_key(k: int) -> void:
 			title.open_pause()
 		KEY_M, KEY_TAB:
 			_toggle_map()
+		KEY_J:
+			_arac_cagir()                          # v395 A1-a: telsizle aracı çağır
 		KEY_R:
 			missions.cila.yeniden_dene()          # v385: başarısız ana görevi yeniden dene
 		KEY_P:
@@ -735,25 +737,61 @@ func _park_car() -> void:
 			var base = Game.venue_pos(v)
 			# v385: araç yola (ROAD/STREET) ve yolun yönüne paralel park edilir, önü-arkası 6 m boş olmalı
 			# (eski: ilk sığan noktaya kuzeye bakarak → dar ara sokakta sıkışıp kalıyordu).
-			for r in range(40, 600, 12):
-				for a in 16:
-					var q = base + Vector2.from_angle(a * TAU / 16.0) * r
-					var tt: int = Game.tile_type(q)
-					if tt != 5 and tt != 1:
-						continue
-					for yon in [0.0, PI * 0.5, PI, PI * 1.5]:
-						var ro: float = yon
-						var ax: Vector2 = Vector2.UP.rotated(ro)
-						if car._fits_at(q, ro) and car._fits_at(q + ax * 48.0, ro) and car._fits_at(q - ax * 48.0, ro) and car._fits_at(q + ax * 24.0, ro):
-							car.park_at(q)
-							car.rotation = ro
-							return
+			if _arac_yerlestir(base, 40, 600):
+				return
 			for r in range(60, 500, 12):
 				for a in 12:
 					var q = base + Vector2.from_angle(a * TAU / 12.0) * r
 					if car._fits_at(q, 0.0):
 						car.park_at(q)
 						return
+
+
+# v386/v395: base çevresinde (rmin..rmax px) yola paralel, önü arkası boş park yeri bul ve aracı oraya koy.
+func _arac_yerlestir(base: Vector2, rmin: int, rmax: int) -> bool:
+	for r in range(rmin, rmax, 12):
+		for a in 16:
+			var q: Vector2 = base + Vector2.from_angle(a * TAU / 16.0) * float(r)
+			var tt: int = Game.tile_type(q)
+			if tt != 5 and tt != 1:
+				continue
+			for yon in [0.0, PI * 0.5, PI, PI * 1.5]:
+				var ro: float = yon
+				var ax: Vector2 = Vector2.UP.rotated(ro)
+				if car._fits_at(q, ro) and car._fits_at(q + ax * 48.0, ro) and car._fits_at(q - ax * 48.0, ro) and car._fits_at(q + ax * 24.0, ro):
+					car.park_at(q)
+					car.rotation = ro
+					return true
+	return false
+
+
+# v395 A1-a: J = telsizle aracı çağır. Nöbetçi memur aracı en yakın uygun yola getirir (oyun saatiyle 8 dk;
+# 2 dk gerçek zaman bekleme). İç mekânda, araçta, toplu taşımada çalışmaz. KAPATMA: ARAC_CAGIR = false.
+const ARAC_CAGIR: bool = true
+var _cagir_t: float = 0.0
+
+
+func _arac_cagir() -> void:
+	if not ARAC_CAGIR or car.driving or _icerde():
+		return
+	if tram.riding or vapur.riding or dolmus.riding or otobus.riding or metrobus.riding or taksi.riding:
+		return
+	var dd: float = player.position.distance_to(car.position)
+	if dd < 160.0:
+		_on_toast("Araç zaten yanında (%d m). F ile bin." % int(dd / 8.0))
+		return
+	var simdi: float = Time.get_ticks_msec() / 1000.0
+	if simdi < _cagir_t:
+		_on_toast("Telsiz: \"Az önce getirdik ya amirim, %d saniye sabret.\"" % int(_cagir_t - simdi))
+		return
+	if not _arac_yerlestir(player.position, 24, 480):
+		_on_toast("Telsiz: \"Oraya araç girmez amirim, ana yola çık.\"")
+		return
+	_cagir_t = simdi + 120.0
+	for _i in 8:
+		Game._tick()                           # 8 oyun dakikası (gün dönümü ve olaylar normal işler)
+	Sfx.play("korna", -12.0, 1.3)
+	_on_toast("Telsiz: \"Araç geldi amirim, %d m ilerde.\" Mini haritada beyaz-mavi kare. F ile bin." % int(player.position.distance_to(car.position) / 8.0))
 
 
 func _enter_car() -> void:

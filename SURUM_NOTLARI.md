@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v395 — 10.12.2026 (test bekliyor)
+- **J: telsizle aracı çağır (A1-a).** Zabıta aracından uzaktaysan J'ye bas: nöbetçi memur aracı sana en yakın uygun yola, yolun yönüne paralel ve önü arkası boş park eder (oyun saatiyle 8 dakika geçer). Mini haritadaki beyaz-mavi kareye yürü, F ile bin.
+- Araç 20 m içindeyse "zaten yanında" der; iki çağrı arası 2 dakika (gerçek zaman). İç mekânda, toplu taşımada ve araçtayken çalışmaz; yol yoksa "ana yola çık" der.
+- Başlık ekranındaki tuş listesine J ve R (başarısız görevi yeniden dene) eklendi.
+- **Test:** amirlikten uzaklaş (ya da hayaletle başka semte in), J'ye bas, mini haritada aracı bul, bin.
+- **Kapatma:** `main.gd` `const ARAC_CAGIR: bool = true` → false.
+
 ## v394 — 10.12.2026 (test bekliyor)
 - **Gece sokak lambaları dengelendi.** Lamba ışığı eskiden dibindeki yüzeyi (beyaz masa, araç tavanı, açık renk duvar) bembeyaz patlatıp hale saçıyor, 5 m ötede karanlığa düşüyordu. Şimdi menzil 10 m'den 13 m'ye çıktı, sönüm yumuşadı, parlaklık %40 azaldı: ışık sokağa yayılıyor, dibinde patlama yok.
 - Lamba ışığının parlak yüzeylerdeki beyaz yansıması kısıldı. Hale (bloom) artık yalnız gerçekten parlayan şeylerde (lamba başı, far, neon) çıkıyor.
