@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v399: A1-c: lastik cıyaklaması (sfx/lastik.wav üretildi, lastik_izi3d SES).
 - v398: A1-c: lastik izi (lastik_izi3d.gd; el freni/savrulmada arka teker izi, 90 sn'de solar).
 - v397: A1-c: el freni (Space) ve hızlı virajda yanal kayma (player_car KAYMA).
 - v396: A1-b: araçtan Q ile camdan sözlü uyarı (13 m, ≤5 m/sn; main._camdan_uyar, patrol.nearest menzil).

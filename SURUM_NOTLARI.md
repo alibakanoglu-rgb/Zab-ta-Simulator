@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v399 — 11.12.2026 (test bekliyor)
+- **Lastik cıyaklaması (A1-c).** El freniyle ya da savrularak giderken lastik sesi çıkıyor: kayma ne kadar sertse o kadar yüksek, hızlandıkça perdesi biraz artıyor; kayma bitince çeyrek saniyede sönüyor. Ses Python ile üretildi (`sfx/lastik.wav`, 50 KB).
+- Ses ayarlarındaki efekt düzeyine uyuyor.
+- **Test:** düz yolda hızlan, A/D ile birlikte Space'e bas; iz çıkarken cıyaklama duyulmalı, durunca kesilmeli.
+- **Kapatma:** `world3d/lastik_izi3d.gd` `const SES: bool = true` → false (iz kalır, ses gider).
+
 ## v398 — 10.12.2026 (test bekliyor)
 - **Lastik izi (A1-c).** Zabıta aracı el freniyle ya da savrularak giderken arka tekerlerin altında asfalta koyu, 22 cm genişliğinde iz kalıyor; kayma ne kadar sertse iz o kadar koyu. İzler 90 saniyede silikleşiyor (en çok 360 parça, eskiler sırayla yerini yenisine bırakır).
 - **Test:** düz yolda hızlan, A/D ile birlikte Space'e bas; aracın arkasında yay çizen iki koyu iz görmelisin.

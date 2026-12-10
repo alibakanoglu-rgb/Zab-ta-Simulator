@@ -2,6 +2,8 @@ extends Node3D
 # v398 A1-c kalan: lastik izi. Zabıta aracı el freniyle ya da savrularak (yanal kayma > ~2.5 m/s) giderken arka
 # tekerlerin altında asfalta koyu iz bırakır; 22 cm genişlik (lastik), 40 cm'lik parçalar. Halka tampon: en çok
 # 360 parça, eskiler sırayla yerini yenilere bırakır; iz 90 saniyede silikleşir (shader yaşa göre soldurur).
+# v399: lastik cıyaklaması (sfx/lastik.wav, Python+numpy ile üretildi): kayarken döngüde çalar, kaymanın gücüyle
+#  yükselir, hızla perdesi biraz artar; kayma bitince 0.25 sn'de söner. Yalnız ses: SES = false.
 # KAPATMA: ENABLED = false.
 
 const ENABLED: bool = true
@@ -9,6 +11,7 @@ const TR = preload("res://world3d/terrain3d.gd")
 const ADET: int = 360
 const ADIM_PX: float = 3.2               # 40 cm'de bir parça
 const OMUR: float = 90.0
+const SES: bool = true
 
 var w = null
 var _mm: MultiMesh = null
@@ -16,6 +19,8 @@ var _mat: ShaderMaterial = null
 var _i: int = 0
 var _son: Array = [Vector2.INF, Vector2.INF]
 var _t: float = 0.0
+var _ses: AudioStreamPlayer = null
+var _ses_k: float = 0.0
 
 
 func setup(wd) -> void:
@@ -59,6 +64,16 @@ void fragment() {
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.custom_aabb = AABB(Vector3(-100000.0, -1000.0, -100000.0), Vector3(200000.0, 2000.0, 200000.0))
 	add_child(mi)
+	if SES and ResourceLoader.exists("res://sfx/lastik.wav"):
+		var st: AudioStreamWAV = load("res://sfx/lastik.wav")
+		if st != null:
+			st.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			st.loop_begin = 0
+			st.loop_end = int(st.get_length() * st.mix_rate)
+			_ses = AudioStreamPlayer.new()
+			_ses.stream = st
+			_ses.volume_db = -60.0
+			add_child(_ses)
 
 
 func _process(delta: float) -> void:
@@ -69,9 +84,12 @@ func _process(delta: float) -> void:
 	var car = w.main.car
 	if car == null or not bool(car.driving) or not car.get("kayma") is Vector2:
 		_son = [Vector2.INF, Vector2.INF]
+		_ses_ayarla(0.0, 1.0, delta)
 		return
 	var ky: Vector2 = car.kayma
 	var kayiyor: bool = ky.length() > 20.0 or (bool(car.el_freni) and absf(float(car.speed)) > 30.0)
+	var sg: float = clampf(ky.length() / 90.0 + (0.45 if bool(car.el_freni) and absf(float(car.speed)) > 30.0 else 0.0), 0.0, 1.0) if kayiyor else 0.0
+	_ses_ayarla(sg, 0.9 + clampf(absf(float(car.speed)) / 240.0, 0.0, 1.0) * 0.25, delta)
 	if not kayiyor:
 		_son = [Vector2.INF, Vector2.INF]
 		return
@@ -97,3 +115,17 @@ func _process(delta: float) -> void:
 		_mm.set_instance_custom_data(_i, Color(_t, guc, 0.0, 0.0))
 		_i = (_i + 1) % ADET
 		_son[s] = p
+
+
+func _ses_ayarla(hedef: float, perde: float, delta: float) -> void:
+	if _ses == null:
+		return
+	_ses_k = move_toward(_ses_k, hedef, delta * 4.0)
+	if _ses_k <= 0.01:
+		if _ses.playing:
+			_ses.stop()
+		return
+	if not _ses.playing:
+		_ses.play()
+	_ses.volume_db = linear_to_db(_ses_k * 0.7) + float(Sfx.fx_db)
+	_ses.pitch_scale = perde
