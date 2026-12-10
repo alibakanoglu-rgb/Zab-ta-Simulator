@@ -34,11 +34,13 @@ func setup(w3d) -> void:
 		quality = clampi(int(st.get("quality")), 0, 2)
 	for i in POOL[2]:
 		var l: OmniLight3D = OmniLight3D.new()
-		l.omni_range = 10.0
-		l.omni_attenuation = 1.4
+		# v394 (kullanıcı 10.12 "ışıklandırma bir garip"): eski 10 m / 1.4 sönüm lambanın dibini beyaza patlatıp 5 m ötede
+		# karanlığa düşüyordu (beyaz masa, araç tavanı yanıp hale saçıyordu). Şimdi daha geniş, daha yumuşak, daha az parlak.
+		l.omni_range = 13.0
+		l.omni_attenuation = 0.85
 		l.light_color = LAMP_COL
 		l.shadow_enabled = false
-		l.light_specular = 0.3
+		l.light_specular = 0.12                   # v394: ıslak/parlak yüzeyde beyaz leke yapmasın
 		l.visible = false
 		add_child(l)
 		_lights.append(l)
@@ -58,8 +60,8 @@ func set_quality(q: int) -> void:
 	env.adjustment_contrast = 1.05
 	env.glow_enabled = quality >= 1
 	env.glow_intensity = 0.7
-	env.glow_bloom = 0.04
-	env.glow_hdr_threshold = 1.1
+	env.glow_bloom = 0.015
+	env.glow_hdr_threshold = 1.4             # v394: yalnız gerçekten parlayanlar (lamba başı, far) hale saçsın
 	env.ssao_enabled = quality >= 2
 	env.ssao_radius = 1.2
 	env.ssao_intensity = 1.6
@@ -110,7 +112,7 @@ func _update_lamps() -> void:
 			(l as OmniLight3D).visible = false
 		return
 	_scan -= get_process_delta_time()
-	var energy: float = clampf((_night - 0.3) / 0.4, 0.0, 1.0) * 1.8
+	var energy: float = clampf((_night - 0.3) / 0.4, 0.0, 1.0) * 1.05   # v394: 1.8 → yakın yüzeyler patlıyordu
 	if _scan > 0.0:
 		for i in n:
 			var l2: OmniLight3D = _lights[i]

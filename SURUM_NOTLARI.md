@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v394 — 10.12.2026 (test bekliyor)
+- **Gece sokak lambaları dengelendi.** Lamba ışığı eskiden dibindeki yüzeyi (beyaz masa, araç tavanı, açık renk duvar) bembeyaz patlatıp hale saçıyor, 5 m ötede karanlığa düşüyordu. Şimdi menzil 10 m'den 13 m'ye çıktı, sönüm yumuşadı, parlaklık %40 azaldı: ışık sokağa yayılıyor, dibinde patlama yok.
+- Lamba ışığının parlak yüzeylerdeki beyaz yansıması kısıldı. Hale (bloom) artık yalnız gerçekten parlayan şeylerde (lamba başı, far, neon) çıkıyor.
+- **Pencereler artık dev beyaz dikdörtgen değil.** Gece yanan pencerelerin parlaklığı her hanede farklı ve loş (%30-65), iç ışık sıcak sarı; LED avizeli evler hafif soğuk beyaz.
+- **Test:** akşam 18-20 arası dar bir ara sokakta dur: lamba altındaki masa ve araçlar seçilebilmeli, pencereler loş ve farklı tonlarda olmalı.
+- **Kapatma:** `world3d/atmosphere3d.gd` lamba ayarları (omni_range, attenuation, energy) ve glow_hdr_threshold eski değerlere döndürülebilir; pencere parlaklığı `city.gdshader` "v394" satırları.
+
 ## v393 — 10.12.2026 (test bekliyor)
 - **Kapalıçarşı yapıldı ve girilebiliyor.** Eskiden çarşının kapı noktası koca bina bloğunun ortasında kalıyordu (varılamıyordu); etraf da 4-5 katlı apartman cepheli sokaklardı. Şimdi gerçek alanına yakın 204 x 156 m'lik bir ayak izi (gerçekte ~30.700 m², 66 sokak) tek katlı taş dükkân sıralarına dönüştü.
 - **Sokakların üstü kapalı.** Çarşı sokaklarının üstünde beşik tonoz var: içi krem, her 6 m'de kırmızı-krem taşlı kemer kuşağı, tepeden sarkan mozaik fenerler (gece yanar). Kavşaklarda düz örtü. Kamera tonozun altında kalıyor.

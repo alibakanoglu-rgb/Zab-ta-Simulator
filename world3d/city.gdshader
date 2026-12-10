@@ -407,7 +407,7 @@ void fragment() {
 				}
 				if (saat < 0.0) {
 					if (wid > 0.55) {
-						em = night;
+						em = night * 0.5;                                         // v394: loş
 						if (wid > 0.93) {
 							emc = vec3(0.55, 0.7, 1.0);                           // televizyon ışığı
 						}
@@ -421,14 +421,16 @@ void fragment() {
 					float hh = saat < 12.0 ? saat + 24.0 : saat;                   // akşam-gece tek eksende
 					bool yanik = (hh >= gel && hh < yat) || (saat >= kalk && saat < kalk + 1.1);
 					if (yanik) {
-						em = night;
+						// v394: pencereler eskiden tam parlaklıkta beyaz dikdörtgen gibi yanıyordu; gerçekte perde/tül ardından
+						// loş ve her hanede farklı: %30-65 arası, iç ışık sıcak.
+						em = night * (0.3 + 0.35 * rnd(hid + vec2(6.1, 2.2)));
 						float tur = rnd(hid + vec2(9.3, 3.3));
 						if (tur > 0.82 && hh >= 19.0 && hh < yat) {
 							// televizyon: mavi titreşim (sahne değişimi)
 							float fl2 = rnd(vec2(floor(TIME * 1.7 + tur * 13.0), tur));
 							emc = vec3(0.5, 0.66, 1.0) * (0.7 + 0.45 * fl2);
 						} else if (tur > 0.55) {
-							emc = vec3(0.95, 0.93, 0.85);                         // beyaz LED avize
+							emc = vec3(0.92, 0.9, 0.84);                          // beyaz LED avize
 						} else if (tur < 0.08 && hh > yat - 1.0) {
 							em = night * 0.35;                                    // gece lambası / koridor ışığı
 						}
