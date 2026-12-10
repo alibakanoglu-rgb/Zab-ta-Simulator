@@ -106,7 +106,9 @@ func _apply_sky() -> void:
 	w.sky_mat.sky_horizon_color = hor.lerp(Color(gh, gh, gh * 1.03) * 0.9, k)
 	w.sun.light_energy *= 1.0 - 0.6 * wet
 	w.env.ambient_light_energy *= 1.0 - 0.15 * wet
-	w.env.fog_density = 0.0035 + 0.005 * wet
+	# v383: eski 0.0035 + 0.005*wet sağanakta 100 m'de manzaranın yarısını siliyordu (kullanıcı: "aşırı beyaz sis").
+	# Şimdi kuru havada far_city ile aynı 0.0026, sağanakta 0.0046 → 100 m'de %37, 200 m'de %60 sis.
+	w.env.fog_density = 0.0026 + 0.002 * wet
 
 
 func _update_umbrellas(raining: bool) -> void:

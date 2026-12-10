@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v384: ACİL (Ali 10.12): yağmurda aşırı beyaz sis açıldı (rain_look3d fog 0.0026+0.002*wet, hacimsel sis yağmur eki 0.001), gece birikinti gök yansıması kısıldı.
 - v383: ACİL (Ali 10.12): yerdeki tekrar eden oval birikinti deseni ve gece sarı oval parlamalar düzeltildi (city.gdshader + islak_yansima3d birikinti()).
 - v382: L1-a cami içi (gerçek ölçülü harim, kubbe kalem işi, mihrap, minber, kürsü, mahfil, avize çemberi; `ic_sablon/cami_ici3d.gd`).
 

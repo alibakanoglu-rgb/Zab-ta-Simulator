@@ -75,7 +75,7 @@ func update(h: float, elev: float, day: float) -> void:
 	if _q >= 2 and AGIR and w.env != null:
 		var low: float = clampf(1.0 - elev / 0.38, 0.0, 1.0) * clampf(day * 1.6, 0.0, 1.0)
 		# alçak güneşte ışın demetleri belirgin, öğlen ve gece hafif
-		w.env.volumetric_fog_density = 0.003 + low * 0.007 + (0.003 if yagmur else 0.0)
+		w.env.volumetric_fog_density = 0.003 + low * 0.007 + (0.001 if yagmur else 0.0)   # v383: 0.003 → yağmurda süt beyazı
 		w.sun.light_volumetric_fog_energy = 0.6 + low * 1.6
 
 

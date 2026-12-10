@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v384 — 10.12.2026 (test bekliyor)
+- **Yağmurdaki süt beyazı sis açıldı.** Sağanakta sis eskiden 100 m'de manzaranın yarısını siliyordu; şimdi 100 m'de yaklaşık üçte biri. Kuru havada sis uzak siluet ayarıyla aynı (eskiden yağmur sistemi bunu her kare biraz koyulaştırıyordu).
+- Yüksek grafik ayarında yağmurdaki hacimsel sis de üçte birine indi.
+- Gece ıslak zeminde birikintilerin gökyüzü yansıması kısıldı (yukarıdan bakınca bej oval parlamalar).
+- **Test:** yağmurda Eminönü meydanında dur, karşı kıyıyı ve camileri görebilmelisin; F7 hayalet modda 50 m yükselip bak.
+- **Kapatma:** `world3d/rain_look3d.gd` `_apply_sky()` son satırı (fog_density) eski değere döndürülebilir.
+
 ## v383 — 10.12.2026 (test bekliyor)
 - **Yerdeki tekrar eden oval lekeler kalktı.** Yağmur sonrası su birikintileri artık düzenli bir ızgara gibi her 7-8 metrede bir aynı oval değil; çukur ve kenar diplerine rastgele dağılan, farklı boyda düzensiz su birikintileri.
 - **Gece yerde yanan sarı ovaller kalktı.** Birikintiler kendi kendine ışık saçıyordu; artık yalnız sokak lambasını ve gökyüzünü yansıtıyor.

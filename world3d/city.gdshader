@@ -574,7 +574,7 @@ void fragment() {
 			rough = mix(rough, 0.25, wet);
 			if (islak_parlak > 0.5) {
 				// v188: ıslak asfalt hafif, birikinti ayna gibi yansır (SSR Yüksek'te lambaları da yansıtır)
-				spec = mix(0.18, 0.5, pud) * wet;
+				spec = mix(0.18, 0.5 - 0.3 * night, pud) * wet;   // v383: gece gök yansıması kısık (bej oval parlama)
 				rough = mix(rough, 0.04, pud);
 				// birikintide yağmur damlası halkaları (yakında; dünya hücresi başına rastgele evre)
 				if (pud > 0.05 && cam_d < 45.0) {
