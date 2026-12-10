@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v382 — 10.12.2026 (test bekliyor)
+- **Camilere içeri girilebiliyor (L1-a).** Süleymaniye, Sultanahmet, Yeni Camii, Ayasofya, Rüstem Paşa ve öteki camilerde avludaki kapı noktasında E. Ölçüler gerçek (data/camiler.json): Süleymaniye'de 27.4 m çaplı kubbenin tepesi yerden 49.5 m.
+- İçeride: dört fil ayağı, pandantif halkası, pencereli kasnak ve kalem işli kubbe (göbek madalyonu, 16 dilim rumi motifi, etekte yazı kuşağı); kıble duvarında mukarnaslı mermer mihrap ve iki şamdan, 14 basamaklı minber ve külahlı köşkü, vaaz kürsüsü, müezzin mahfili, kapıda ayakkabılık.
+- Kırmızı halıda saf çizgileri, alt duvarda çini kuşağı, iki sıra pencere; kubbenin altında 4.2 m'de cam kandilli avize çemberi.
+- Kapı yanında görevli: E ile dinlen (enerji +10), kubbe bilgisi (gerçek ölçüler), bağış kutusu. Birkaç ziyaretçi dolaşıyor. Saat 05-23 açık.
+- **Test:** Süleymaniye ya da Yeni Camii avlusunda kapı noktasında E; içeride yukarı bak, mihraba yürü.
+- **Risk:** kubbe çok yüksek; kamera tavanda takılırsa bildir. **Kapatma:** `data/ic_mekan.json`'da "cami" kaydını sil ya da `world3d/ic_sablon/ic_temel3d.gd` TURLER'den "cami" satırını kaldır.
+
 ## v381 — 10.12.2026 (test bekliyor)
 - **Tek katlı yeme-içme mekânlarına da vitrin camı (E7a-4, E7a bitti).** Cephesine tabela sığmayan alçak binalarda (önünde ayaklı tabela duran) da artık v374'teki doğramalı cam vitrin ve camın ardında iç mekân görünüyor; cam, tabelanın 1 m gerisindeki cephede.
 - 3.2 m'den alçak kulübe ve büfelere cam konmuyor (sığmaz).

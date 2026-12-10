@@ -208,6 +208,14 @@
 			"kategori": ["landmark"],
 			"saat": [8.5, 19.0],
 			"kapali_gun": [6]
+		},
+		"cami": {
+			"ad": "Cami (v382 L1-a; gerçek ölçülü harim, kubbe, mihrap, minber, kürsü, mahfil, avize çemberi)",
+			"anahtar": ["Camii", "Ayasofya"],
+			"haric": ["Meydan", "Avlusu"],
+			"kategori": ["landmark"],
+			"saat": [5.0, 23.0],
+			"kapali_gun": []
 		}
 	}
 }

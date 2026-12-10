@@ -2,6 +2,8 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v382: L1-a cami içi (gerçek ölçülü harim, kubbe kalem işi, mihrap, minber, kürsü, mahfil, avize çemberi; `ic_sablon/cami_ici3d.gd`).
+
 - v381: E7a-4 ayaklı tabelalı tek katlı mekânlara vitrin camı; E7a (yeme-içme girilebilir + yayılım) tamamlandı.
 
 - v380: E7a-2 çay bahçesi dışı: asma çardağı (oyuk yaprak gölgesi), gerçek ölçülü masa/sandalye, çaycı + müşteri NPC.

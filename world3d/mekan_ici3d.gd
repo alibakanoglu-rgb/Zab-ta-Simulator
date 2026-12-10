@@ -84,6 +84,7 @@ var _glow: StandardMaterial3D
 var _win: StandardMaterial3D
 var _cati: bool = false                     # v378 çatı kafe: sağ duvar camlı + panorama (cati_manzara.gd)
 var _pano_mat: ShaderMaterial = null
+var _kubbe_r: float = 0.0                    # v382 cami: >0 ise tavanda kubbe için kare açıklık (ic_sablon/cami_ici3d.gd)
 var _lights: Array = []
 var _seats: Array = []                      # {"p": Vector3 kalça, "yaw", "oyun", "m": Vector2 masa}
 var _npc: Array = []                        # {"d": karakter durumu, "kip", "sd", "n": Node3D, "p": Vector2 yerel}
@@ -721,6 +722,7 @@ func _kur(v: Dictionary, t: String) -> void:
 	_pano_mat = null
 	if _cati and CATI.ENABLED:
 		_pano_mat = CATI.kur(self)              # v378 çatı kafe panoraması
+	_cati = false                               # v382: ic_temel türleri _oda'yı bu bayrak eskimiş hâlde çağırmasın
 	for pair in [[st, _mat], [gl, _glow], [wn, _win]]:
 		var mi: MeshInstance3D = MeshInstance3D.new()
 		mi.mesh = (pair[0] as SurfaceTool).commit()
@@ -859,7 +861,15 @@ func _oda(st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool, x0: float, x1: floa
 	else:
 		_b(st, x1, 0.0, -w, x1 + w, h, d + w, duvar)
 	_b(st, x0, 0.0, d, x1, h, d + w, duvar)
-	_b(st, x0, h, -w, x1, h + 0.15, d + w, tavan)
+	if _kubbe_r > 0.0:
+		var dc: float = d * 0.5
+		var kr: float = _kubbe_r
+		_b(st, x0, h, -w, x1, h + 0.15, dc - kr, tavan)
+		_b(st, x0, h, dc + kr, x1, h + 0.15, d + w, tavan)
+		_b(st, x0, h, dc - kr, -kr, h + 0.15, dc + kr, tavan)
+		_b(st, kr, h, dc - kr, x1, h + 0.15, dc + kr, tavan)
+	else:
+		_b(st, x0, h, -w, x1, h + 0.15, d + w, tavan)
 	# lambri (iç yüzlerde ince kaplama)
 	_b(st, x0, 0.0, 0.0, x0 + 0.03, lambri_h, d, lambri)
 	_b(st, x1 - 0.03, 0.0, 0.0, x1, lambri_h, d, lambri)
