@@ -18,7 +18,7 @@ const MI = preload("res://world3d/mekan_ici3d.gd")
 const SIGN_Y: float = 3.35                     # shop_signs3d tabela ortası (cephe tabanından)
 const ALT: float = 0.30                        # camın kaldırımdan yüksekliği (eşik + alt kayıt)
 const CAM_H: float = 2.60                      # cam/doğrama yüksekliği (tabelanın altına kadar)
-const TIPLER: Array = ["kahvehane", "lokanta", "ocakbasi", "borekci", "kafe", "meyhane"]
+const TIPLER: Array = ["kahvehane", "lokanta", "ocakbasi", "borekci", "kafe", "meyhane", "nargile"]
 
 var w                                          # world3d.gd
 var _mm: MultiMesh

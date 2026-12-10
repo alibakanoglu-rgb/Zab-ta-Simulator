@@ -2,6 +2,8 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v376: E7a-3 nargile salonu iç mekânı (`world3d/mekan_ici_nargile.gd`), yarımadada 6 kafe salona çevrildi.
+
 - v375: E7a-2 yarımadaya 23 yeni çay bahçesi (sahil/park/meydan, `tools/cay_bahcesi_yay.py`) + dış görünüm (`world3d/cay_bahcesi_dis3d.gd`).
 
 - v374: E7a-4 yeme-içme vitrin camı + iç mekân eşleme gölgelendiricisi (`world3d/vitrin_ic3d.gd`).

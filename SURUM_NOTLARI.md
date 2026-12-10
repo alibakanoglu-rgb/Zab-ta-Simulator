@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v376 — 10.12.2026 (test bekliyor)
+- **Nargile salonlarına girilebiliyor (E7a-3).** Tophane Nargile Salonu ve yarımadada 6 yeni salon (Beyazıt "Medrese Avlusu", Laleli, Kumkapı, Sirkeci, Tophane Yokuşu, Karagümrük; v373'ün bazı kafeleri salona çevrildi).
+- İçeride: duvar boyunca kırmızı sedirler ve renkli yastıklar, kilimler, bakır tepsili alçak sehpalar, her sehpada nargile (cam fanus, pirinç gövde, köz), köşede köz ocağı ve davlumbaz, rafta hazır nargileler, renkli cam fenerler, duvarda maç yayını. Közcü sehpadan sehpaya dolaşıyor.
+- Menü: nargile + çay (40 dk), sade çay + tavla, maçın ikinci yarısı; denetim: havalandırma, tek kullanımlık ağızlık, bandrol. Akşam 20'den sonra kalabalık.
+- Nargile salonlarının camında da v374 iç mekân görüntüsü var.
+- **Test:** Kumkapı ya da Laleli'de "Nargile Salonu" tabelalı kapıda E.
+- **Kapatma:** `world3d/mekan_ici_nargile.gd` → `ENABLED = false` (salonlar kafe içine açılır).
+
 ## v375 — 10.12.2026 (test bekliyor)
 - **Yarımadaya 23 yeni çay bahçesi (E7a-2); hepsine girilebiliyor.** Önce yalnız 3 tane vardı (Güvercin, Gülhane, Samatya). Şimdi her semtte 1-2 tane: sahil/rıhtım kenarında ("Kumkapı Sahil Çay Bahçesi", "Rıhtım Çay Bahçesi (Fener Sahil)"), park kenarında ("Aile Çay Bahçesi", "Edirnekapı Parkı Çay Bahçesi") ve geniş meydan köşesinde ("Şadırvan Çay Bahçesi").
 - Sahildekilerin içinde deniz ve vapur, parktakilerin içinde çim ve mahalle silueti görünür (v147 çay bahçesi sistemi adına bakıyor).

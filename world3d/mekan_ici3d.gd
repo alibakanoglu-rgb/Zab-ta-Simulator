@@ -465,6 +465,7 @@ func _menu() -> void:
 			"ocakbasi": "Denetim: baca filtresi ve duman şikâyeti", "borekci": "Denetim: ekmek/simit gramajı tartımı"}
 		dt["kafe"] = "Denetim: fiyat listesi ve son kullanma etiketleri"
 		dt["meyhane"] = "Denetim: meze dolabı ısısı, balık tazeliği, hesap"
+		dt["nargile"] = "Denetim: havalandırma, tek kullanımlık ağızlık, tütün bandrolü"
 		opts.append({"t": String(dt.get(tip, "Denetim")) + " (zabıta)", "cb": _denetim.bind(dk)})
 	if opts.is_empty():
 		return
@@ -707,7 +708,7 @@ func _kur(v: Dictionary, t: String) -> void:
 			_lokanta(st, gl, wn)
 		"ocakbasi":
 			_ocakbasi(st, gl, wn)
-		"kafe", "meyhane":
+		"kafe", "meyhane", "nargile":
 			EK.kur(self, st, gl, wn)           # v372
 		_:
 			_borekci(st, gl, wn)

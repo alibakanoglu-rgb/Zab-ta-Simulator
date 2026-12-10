@@ -12,38 +12,49 @@ extends RefCounted
 # KAPATMA: ENABLED = false → bu mekânlara eskisi gibi girilmez (kapıda menü).
 
 const ENABLED: bool = true
+const NG = preload("res://world3d/mekan_ici_nargile.gd")   # v376 nargile salonu
 const TIP: Array = [
 	["kafe", ["Starkahve", "Kafe", "Kafein", "Pastane", "Boza"]],
 	["meyhane", ["Meyhane", "Restoran", "Balıkçı", "Balık Lokanta", "Balıkçısı"]],
 	["borekci", ["Kumpir", "Fast Food", "Ekmek Arası"]]]
-const SAAT: Dictionary = {"kafe": [8.0, 24.0], "meyhane": [12.0, 26.0]}
+const SAAT: Dictionary = {"kafe": [8.0, 24.0], "meyhane": [12.0, 26.0], "nargile": [11.0, 26.0]}
 const GIRIS: Dictionary = {
 	"kafe": "%s'ye girdin. Değirmenin vızıltısı, süt köpüğünün tıslaması; köşedeki üç kişi aynı anda laptopuna eğilmiş.",
-	"meyhane": "%s'ye girdin. Beyaz örtüler, buğulu sürahiler; meze dolabının önünde biri \"hepsinden birer tane\" diyor."}
-const ALT: Dictionary = {"kafe": "E: kahve söyle · tatlı · laptopla çalış · denetim", "meyhane": "E: meze · balık · fasıl · denetim"}
+	"meyhane": "%s'ye girdin. Beyaz örtüler, buğulu sürahiler; meze dolabının önünde biri \"hepsinden birer tane\" diyor.",
+	"nargile": "%s'na girdin. Elma kokulu ince bir duman, fokur fokur sesler; közcü maşasıyla sehpadan sehpaya koşuyor, ekranda maç."}
+const ALT: Dictionary = {"kafe": "E: kahve söyle · tatlı · laptopla çalış · denetim", "meyhane": "E: meze · balık · fasıl · denetim", "nargile": "E: nargile · çay + tavla · maç · denetim"}
 const LAF: Dictionary = {
 	"kafe": ["Bir yulaf sütlü latte, şurupsuz, köpüksüz, sıcak değil ılık.", "Şifre neydi? Şifre \"kahve1234\" mü?",
 		"Abi bu prizi ben tuttum, şarjım yüzde üç.", "Türk kahvesi var mı? Var. Oh be.", "Bu masa üç saattir tek filtre kahveyle duruyor."],
 	"meyhane": ["Ustam bir haydari, bir de deniz börülcesi.", "Fasıl başlasın, ilk şarkı benden!", "Balık taze mi? Sabah denizdeydi abi, sen de daha uyanmamıştın.",
-		"Hesabı ayrı mı yapalım? Ayrı yapalım ama ben ödeyeyim.", "Şerefe! Zabıta beye de bir şalgam!"]}
+		"Hesabı ayrı mı yapalım? Ayrı yapalım ama ben ödeyeyim.", "Şerefe! Zabıta beye de bir şalgam!"],
+	"nargile": ["Köz abi! Köz! Bu söndü!", "Ofsayt değil o, ben buradan gördüm.", "Bir naneli daha, bu sefer hafif olsun.",
+		"Hortumu bana ver, sen konuşurken iki saat geçti.", "Közcü kardeş, sen olmasan bu salon donar."]}
 const SOHBET: Dictionary = {
 	"kafe": ["\"Zabıta bey, ben burada startup kuruyorum. Ne startup'ı? Henüz bilmiyoruz ama ofisimiz burası.\"",
 		"\"Üç senedir bu kafede tez yazıyorum. Garsonlar artık hocamdan daha çok soruyor.\"",
 		"\"Kahvenin fiyatı yemekle aynı olmuş ama manzarası bedava, öyle düşünüyorum.\""],
 	"meyhane": ["\"Bu masada otuz yıldır her perşembe aynı dört kişi oturuyor. Biri gelmezse ona da meze söylüyoruz.\"",
 		"\"Zabıta bey, siz görevdesiniz biliyorum; şu acılı ezmeyi tadın bari, devlete yük olmaz.\"",
-		"\"Fasıl heyeti \"Kâtibim\"i çalınca bütün masalar susar, sonra herkes başka nakarat söyler.\""]}
+		"\"Fasıl heyeti \"Kâtibim\"i çalınca bütün masalar susar, sonra herkes başka nakarat söyler.\""],
+	"nargile": ["\"Zabıta bey, ben buraya ders çalışmaya geliyorum. Kitap çantada, çanta evde.\"",
+		"\"Közcülük meslek abi, közü ne zaman değiştireceğini dumanın renginden anlarsın.\"",
+		"\"Maçı evde izlesem yalnız bağırıyorum, burada kırk kişi bağırıyoruz; daha sosyal.\""]}
 const TEMIZ: Dictionary = {
 	"kafe": "Fiyat listesi kasanın yanında, son kullanma tarihleri etikette. Barista sütün sıcaklığını bile termometreyle gösterdi.",
-	"meyhane": "Meze dolabı 3 derece, balıkların gözü parlak, fiyatlar menüde KDV dahil. Garson: \"Müfettişe de böyle demiştik.\""}
+	"meyhane": "Meze dolabı 3 derece, balıkların gözü parlak, fiyatlar menüde KDV dahil. Garson: \"Müfettişe de böyle demiştik.\"",
+	"nargile": "Havalandırma çalışıyor, ağızlıklar tek kullanımlık ve paketinde, tütünlerin bandrolü tamam. Közcü yangın tüpünü bile gösterdi."}
 const UYARI: Dictionary = {
 	"kafe": "Menüde \"fiyat için barista'ya sorunuz\" yazıyor. Barista da bilmiyor. Fiyat listesi asılana kadar sözlü uyarı.",
-	"meyhane": "Masaya sorulmadan \"servis ücreti\" eklenmiş. Hesaptan çıkarttırdın, garson gülümsemeyi unuttu. Tutanak yazdın."}
+	"meyhane": "Masaya sorulmadan \"servis ücreti\" eklenmiş. Hesaptan çıkarttırdın, garson gülümsemeyi unuttu. Tutanak yazdın.",
+	"nargile": "Havalandırma fanı \"gürültü yapıyor\" diye kapatılmış, salon sis bulutu. Fanı açtırdın, ağızlık kutusunu masaya koydurdun. Tutanak yazdın."}
 
 
 static func tip_of(n: String) -> String:
 	if not ENABLED or n.contains("Ekmek Teknesi") or n.contains("Balık-Ekmek"):
 		return ""
+	if NG.tip_of(n) != "":
+		return "nargile"
 	for e in TIP:
 		for k in (e[1] as Array):
 			if n.contains(String(k)):
@@ -56,6 +67,8 @@ static func yogun(t: String, h: float) -> float:
 		return 1.0 if (h >= 10.0 and h < 13.0) or (h >= 15.0 and h < 19.0) else 0.45
 	if t == "meyhane":
 		return 1.0 if h >= 19.5 or h < 1.0 else 0.3
+	if t == "nargile":
+		return 1.0 if h >= 20.0 or h < 1.5 else 0.4
 	return -1.0
 
 
@@ -64,12 +77,16 @@ static func adlar(t: String) -> Array:
 		return ["yaya_genc_1", "ogrenci", "yaya_asosyal_1", "yaya_genc_3", "yaya_turist_1", "yaya_teyze_2", "yaya_asosyal_2"]
 	if t == "meyhane":
 		return ["yaya_amca_1", "yaya_hoduk_1", "yaya_esnaf_2", "yaya_teyze_1", "yaya_amca_3", "yaya_genc_2", "yaya_turist_1"]
+	if t == "nargile":
+		return ["yaya_genc_1", "yaya_genc_2", "yaya_genc_3", "ogrenci", "yaya_amca_1", "yaya_hoduk_1", "yaya_turist_1"]
 	return []
 
 
 static func menu(mk, m, opts: Array) -> void:
 	var n: String = String(mk._v.get("n", ""))
-	if mk.tip == "kafe":
+	if mk.tip == "nargile":
+		NG.menu(mk, m, opts)
+	elif mk.tip == "kafe":
 		opts.append({"t": "Filtre kahve + cheesecake — %d ₺ (enerji +20)" % mk._fiyat(230), "cb": m._buy.bind("Kahve meyveli notalıymış, barista söyledi. Sen cheesecake'e odaklandın", mk._fiyat(230), 20, 15)})
 		opts.append({"t": "Türk kahvesi + lokum — %d ₺ (enerji +10)" % mk._fiyat(110), "cb": m._buy.bind("Köpüğü tam. Fincanı kapatmadın, barista yine de \"falına bakayım mı\" diye sordu", mk._fiyat(110), 10, 10)})
 		if n.contains("Boza"):
@@ -83,7 +100,9 @@ static func menu(mk, m, opts: Array) -> void:
 
 
 static func kur(mk, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
-	if mk.tip == "kafe":
+	if mk.tip == "nargile":
+		NG.kur(mk, st, gl, wn)
+	elif mk.tip == "kafe":
 		_kafe(mk, st, gl, wn)
 	else:
 		_meyhane(mk, st, gl, wn)
