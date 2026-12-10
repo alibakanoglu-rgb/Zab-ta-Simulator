@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v380 — 10.12.2026 (test bekliyor)
+- **Çay bahçelerinin dışı gerçekçileşti (gerçekçilik işi + E7a-2).** Masaların üstünde asma çardağı var: ahşap dikmeler, 2.55 m'de kirişler, çıtalar, üstte yaprak örtüsü ve sarkan üzüm salkımları. Güneşte masalara benekli gölge düşüyor.
+- Masalar artık kuşaklı ve dört ayaklı (60x60 cm, 72 cm). Etrafında katlanır ahşap sandalyeler var (oturak 44 cm, arkalık 82 cm), bazı masalarda plastik tabure. İnce belli bardaklar tabağıyla duruyor.
+- En yakın çay bahçesinde (45 m) sabah 7'den gece yarısına kadar çaycı tepsiyle kulübe ile masalar arasında gidip geliyor, 2-4 müşteri oturup çay içiyor.
+- Ampuller artık çardak kirişlerinden sarkıyor; gece yanıyor, elektrik kesintisinde sönüyor.
+- **Test:** Kumkapı sahili ya da Beyazıt parkı kenarındaki bir çay bahçesine gündüz yürü; çardak gölgesine ve çaycıya bak.
+- **Kapatma:** `world3d/cay_bahcesi_dis3d.gd` → `ENABLED = false` (hepsi), `NPC_ON = false` (yalnız çaycı/müşteri).
+
 ## v379 — 10.12.2026 (test bekliyor)
 - **Girilebilir yeme-içme mekânları öteki haritalara da yayıldı (E7a-4).** Eski İstanbul haritasına 55, Antalya'ya 33, Bodrum'a 31, Adana'ya 29 yeni mekân; semt başına 4-5, aralarında 70-85 m. Hepsine kapıdan E ile girilir.
 - Türler: kıraathane, esnaf lokantası, kebapçı/dönerci/köfteci, börekçi/pideci, kafe/pastane, meyhane/balıkçı.
