@@ -1165,6 +1165,7 @@ func _physics_process(delta: float) -> void:
 		missions.update(player.position)
 		yan_gorev.update(player.position)
 	minimap.player_pos = player.position
+	minimap.arac = null if car.driving else car.position   # v391: aracın yeri mini haritada
 	minimap.heading = heading
 	minimap.cam_fwd = w3d.forward_px()
 	minimap.karakter = null

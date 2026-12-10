@@ -12,6 +12,7 @@ var ihbar = null                 # telsiz ihbarı konumu (turuncu)
 var heading := Vector2.UP
 var cam_fwd := Vector2.UP        # kamera ileri yönü (dünya pikseli)
 var route = null                 # ui/route_line.gd (hedefe yürüme yolu)
+var arac = null                  # v391: park hâlindeki zabıta aracı (beyaz-mavi kare; ekran dışındaysa kenarda)
 var karakter = null              # v367: hayalet modunda karakterin yeri (mavi nokta; harita kamerayı izler)
 
 
@@ -71,6 +72,11 @@ func _draw() -> void:
 		var ip: Vector2 = _to_map(ihbar, c, k, rot).clamp(inner.position, inner.end)
 		draw_circle(ip, 8.0, Color.BLACK)
 		draw_circle(ip, 6.0, Color("f0813a"))
+	if arac != null:
+		var ap: Vector2 = _to_map(arac, c, k, rot).clamp(inner.position, inner.end)
+		draw_rect(Rect2(ap - Vector2(8, 8), Vector2(16, 16)), Color.BLACK)
+		draw_rect(Rect2(ap - Vector2(6, 6), Vector2(12, 12)), Color(0.92, 0.95, 1.0))
+		draw_rect(Rect2(ap - Vector2(6, 1.5), Vector2(12, 3)), Color(0.15, 0.4, 0.95))
 	# kuzey işareti
 	var npos: Vector2 = (SIZE / 2.0 + Vector2(0, -1).rotated(rot) * 200.0).clamp(Vector2(12, 14), SIZE - Vector2(12, 8))
 	draw_circle(npos, 10.0, Color(0, 0, 0, 0.75))

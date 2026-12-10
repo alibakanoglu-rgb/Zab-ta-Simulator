@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v391 — 10.12.2026 (test bekliyor)
+- **Zabıta aracı mini haritada.** Araç park hâlindeyken mini haritada beyaz-mavi kare olarak görünüyor; uzaktaysa haritanın kenarında yönünü gösteriyor. Aracın nerede kaldığını artık arayıp bulmak gerekmiyor.
+- Araç kullanımını genişletme işi (telsizle aracı çağırma, araçtan işgale müdahale, el freni ve kayma) yapılacaklara A1 olarak en üste eklendi.
+- **Test:** amirlikten uzaklaş, mini haritada kareyi takip ederek araca dön, F ile bin.
+- **Kapatma:** `main.gd` içinde `minimap.arac = ...` satırını sil.
+
 ## v390 — 10.12.2026 (test bekliyor)
 - **Cami içi aydınlandı.** Eskiden 40 m'lik harimi dört uzak lamba aydınlatmaya çalışıyordu; gece zemin simsiyah, duvarlar koyu kahve görünüyordu. Şimdi 5.5 m yükseklikte yaklaşık 10 m arayla sıcak dolgu ışıkları, kubbeye yukarıdan dolgu ve avize çemberinin altını gerçekten aydınlatan ışık var. Krem duvarlar, mavi çini kuşağı, mihrap ve minber seçiliyor.
 - **Halı ızgara görünümü kalktı.** Halı 1.2 m'lik damalı karolardan oluşuyordu, karo kenarları ışık alıp kırmızı-siyah ızgara çiziyordu; artık tek parça kırmızı halı, üstünde koyu kırmızı saf şeritleri ve ince altın kenar.

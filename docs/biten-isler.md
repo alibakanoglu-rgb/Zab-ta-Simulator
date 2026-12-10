@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v391: Ali 10.12: zabıta aracı mini haritada işaretli (ui/minimap.gd arac); A1 araç kullanımı SIRADAKİ'ye eklendi.
 - v390: ACİL (Ali 10.12): cami içi aydınlatma (ızgara dolgu ışıkları, kubbe dolgusu, avize ışığı; mekan_ici3d ışık meta k) ve tek parça halı.
 - v389: ACİL (Ali 10.12): yaya ayrımı (yaya-yaya, oyuncu, görev kişisi, sokak eşyası; world/yaya_ayrik.gd), görev kişileri 1.75 m arayla, etiketler kademeli, konuşmada mekân kartı gizli.
 - v388: ACİL (Ali 10.12): işgal yerleri sınıflandı (sokak/meydan/rıhtım, cami harim+avlu ve anıt çevresi hariç, engel içi hariç); iç mekânda dış yazılar ve Q kapalı.
