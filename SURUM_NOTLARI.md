@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v371 — 10.12.2026 (test bekliyor)
+- **Koca dolu bloklar açıldı (L2).** Kapalıçarşı–Mahmutpaşa–Beyazıt arasındaki bina bloğu sokaktan 78 m içeriye kadar tek dolu kütleydi; şimdi içinden her ~36 m'de bir dar çarşı/han sokağı geçiyor, uçları dış sokaklara bağlı ve yürünebilir.
+- Ara sokakların çevirdiği adacıkların ortasında **12 × 12 m han avluları** var; binalar bu sokaklara ve avlulara cephe, kapı ve pencere veriyor (yukarıdan bakınca dama gibi han çatıları).
+- Yarımadanın diğer derin blokları da aynı yolla açıldı: en derin bina artık sokaktan 24 m içeride (önce 78 m). Toplam 1353 sokak, 284 avlu karosu.
+- **Test:** Kapalıçarşı'nın kuzeyinden (Mahmutpaşa yokuşu) içeri yürü; hayalet modunda (F7) yukarıdan avlulara bak.
+- **Riskler:** ara sokaklar ızgara düzeninde (gerçek çarşı dokusu daha eğri); bazı bloklarda sokak bir binayı ikiye bölebilir. **Kapatma:** `world3d/buyuk_blok.gd` → `ENABLED = false`. Veri: `tools/blok_ac.py` → `data/yarimada/blok_ac.json`.
+
 ## v370 — 10.12.2026 (test bekliyor)
 - **Camilerin taşı artık kesme taş (gerçekçilik turu).** Duvar, minare, kasnak ve avlu revakları 52 cm'lik sıralar hâlinde şaşırtmalı bloklarla örülü görünüyor: blok başına ton farkı, koyu derz, yağmur izi ve kir lekesi.
 - **Zeyrek ve Küçük Ayasofya Bizans usulü almaşık duvarlı** (tuğla sıraları arasında taş hatıl, kalın açık harç); **Ayasofya lekeli sıva.**

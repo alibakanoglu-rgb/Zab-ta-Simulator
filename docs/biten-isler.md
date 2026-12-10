@@ -2,6 +2,8 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v371: L2 koca bina bloklarına ara sokak (her 36 m) + 12x12 m han avlusu, en derin bina 78 m → 24 m (tools/blok_ac.py, world3d/buyuk_blok.gd, data/yarimada/blok_ac.json)
+
 - v370: cami kesme taş/almaşık tuğla/sıva shader, kurşun levha + patina shader, gece projektör aydınlatması (world3d/cami_malzeme.gd, cami_tas.gdshader, kursun.gdshader)
 
 - v369: L1 camiler gerçek ölçüde (data/camiler.json + OSM izi), kıbleye dönük, revaklı yürünebilir avlu, şadırvan, gerçek yarım kubbe, hazire, Rüstem Paşa terası; karo temizliği çalışma anında (world3d/cami3d.gd, cami_plan.gd)
