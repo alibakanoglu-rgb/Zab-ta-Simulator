@@ -2,6 +2,8 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v372: E7a-1 kafe ve meyhane/restoran/balıkçı iç mekânları, kumpir/fast food/ekmek arası → börekçi şablonu; girilebilir yeme-içme 27 → 39 (world3d/mekan_ici_ek.gd)
+
 - v371: L2 koca bina bloklarına ara sokak (her 36 m) + 12x12 m han avlusu, en derin bina 78 m → 24 m (tools/blok_ac.py, world3d/buyuk_blok.gd, data/yarimada/blok_ac.json)
 
 - v370: cami kesme taş/almaşık tuğla/sıva shader, kurşun levha + patina shader, gece projektör aydınlatması (world3d/cami_malzeme.gd, cami_tas.gdshader, kursun.gdshader)

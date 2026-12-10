@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v372 — 10.12.2026 (test bekliyor)
+- **Kafelere girilebiliyor (E7a-1).** Starkahve, Galata Çatı Kafe, Kafein & Duman, Eski Boza Evi gibi mekânlarda kapıda E: ahşap döşeme, tuğla duvar, taş tezgâhlı bar, espresso makinesi ve değirmen, ışıklı pasta vitrini, tebeşir menü, sokağa bakan bar (laptopçular), 2'lik masalar, ortak masa, koltuk köşesi, sarkıt sıcak lambalar. Barista ve masa toplayan garson var.
+- **Meyhane, restoran ve balıkçılara girilebiliyor:** beyaz örtülü masalar (sürahi, ince bardak, meze tabakları), girişte ışıklı meze dolabı, eski İstanbul fotoğrafları; balıkçıda buz tezgâhında balıklar ve duvarda ağ, meyhanede fasıl köşesi (saz, darbuka, fasıl heyeti).
+- Menüler: filtre kahve + cheesecake, Türk kahvesi, boza; meze tabağı, günün balığı, fasıla şarkı isteği, prize yakın masada rapor yazmak. Her mekânda günlük zabıta denetimi (fiyat listesi, meze dolabı ısısı, servis ücreti).
+- **Kumpirci, fast food ve ekmek arası** mekânlarına da girilebiliyor (börekçi tezgâhı şablonu). Yarımadada girilebilir yeme-içme mekânı 27'den 39'a çıktı (44 mekândan; kalan 3 çay bahçesi, balık-ekmek teknesi ve nargile salonu).
+- **Test:** Karaköy Starkahve, Kumkapı Meyhane Sokağı, Samatya Balıkçısı kapısında E; içeride tezgâha yaklaşıp E, boş sandalyede E (otur).
+- **Kapatma:** `world3d/mekan_ici_ek.gd` → `ENABLED = false`. Sıradaki: çay bahçeleri (açık hava).
+
 ## v371 — 10.12.2026 (test bekliyor)
 - **Koca dolu bloklar açıldı (L2).** Kapalıçarşı–Mahmutpaşa–Beyazıt arasındaki bina bloğu sokaktan 78 m içeriye kadar tek dolu kütleydi; şimdi içinden her ~36 m'de bir dar çarşı/han sokağı geçiyor, uçları dış sokaklara bağlı ve yürünebilir.
 - Ara sokakların çevirdiği adacıkların ortasında **12 × 12 m han avluları** var; binalar bu sokaklara ve avlulara cephe, kapı ve pencere veriyor (yukarıdan bakınca dama gibi han çatıları).

@@ -18,6 +18,7 @@ const VM = preload("res://world3d/vehicle_mesh.gd")
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const MY = preload("res://world3d/mekan_yasam.gd")   # v148 İ3: el kaldıran müşteri, mini-oyunlar, müdavim, kapanış, duman (MY.ENABLED)
 const GY = preload("res://world3d/garson_yol.gd")    # v164 G3c: garson masaların arasından dolaşır (GY.ENABLED)
+const EK = preload("res://world3d/mekan_ici_ek.gd")   # v372 E7a-1 kafe + meyhane/balıkçı (EK.ENABLED)
 const MM = preload("res://world3d/mekan_masa.gd")    # v149 İ3b: oturma, masaya servis, kapanışta sandalye çevirme (MM.ENABLED)
 const PX: float = 8.0
 const DERIN: float = -80.0                  # oda döşemesi (dünya y, m)
@@ -124,6 +125,9 @@ static func tip_of(v: Dictionary) -> String:
 	if c != "kahve" and c != "yemek":
 		return ""
 	var n: String = String(v.get("n", ""))
+	var ek: String = EK.tip_of(n)
+	if ek != "":
+		return ek                              # v372: kafe / meyhane / (kumpir, fast food → börekçi)
 	if n.contains("Çay Bahçesi") or n.contains("Starkahve") or n.contains("Kafe") or n.contains("lüks") or n.contains("Fast Food"):
 		return ""
 	for e in TIP_ANAHTAR:
@@ -144,7 +148,7 @@ func _tip(v: Dictionary) -> String:
 
 
 func _acik(t: String) -> bool:
-	var a: Array = ACIK_SAAT.get(t, [0.0, 24.0])
+	var a: Array = ACIK_SAAT.get(t, EK.SAAT.get(t, [0.0, 24.0]))
 	var h: float = Game.hour()
 	return (h >= float(a[0]) and h < float(a[1])) or (h + 24.0 >= float(a[0]) and h + 24.0 < float(a[1]))
 
@@ -207,7 +211,7 @@ func gir(v: Dictionary) -> bool:
 		"ocakbasi": "%s'na girdin. Köz kokusu kapıda seni karşıladı, usta başını kaldırmadan \"Buyur abi\" dedi.",
 		"borekci": "%s'na girdin. Fırından yeni çıkan su böreğinin kokusu kararlarını senin yerine verdi."}
 	var n: String = String(v["n"])
-	Game.toast.emit(String(giris.get(t, "%s")) % n)
+	Game.toast.emit(String(giris.get(t, EK.GIRIS.get(t, "%s"))) % n)
 	if yasam != null:
 		yasam.ziyaret(self)
 	return true
@@ -371,7 +375,7 @@ func key_e() -> bool:
 		if dd < bd:
 			bd = dd
 			en = e
-	var sl: Array = _satirlar("sohbet", SOHBET.get(tip, []))
+	var sl: Array = _satirlar("sohbet", SOHBET.get(tip, EK.SOHBET.get(tip, [])))
 	if not en.is_empty() and not sl.is_empty():
 		var s: String = String(sl[_rng.randi() % sl.size()])
 		_balon(en, s.replace("\"", ""))
@@ -401,7 +405,7 @@ func hud_prompt() -> Dictionary:
 	if lp.distance_to(_tezgah) < 1.8:
 		var alt: Dictionary = {"kahvehane": "E: çay söyle · okey · tavla · gazete · denetim", "lokanta": "E: yemek seç · veresiye · mutfak denetimi",
 			"ocakbasi": "E: şiş söyle · ustayla laf · duman denetimi", "borekci": "E: börek / simit al · gramaj denetimi"}
-		return {"prompt": _tezgah_ad, "prompt_sub": String(alt.get(tip, "E")), "prompt_key": "E"}
+		return {"prompt": _tezgah_ad, "prompt_sub": String(alt.get(tip, EK.ALT.get(tip, "E"))), "prompt_key": "E"}
 	if masa != null and masa.yakin_bos(self, lp) >= 0:
 		return {"prompt": "Boş sandalye", "prompt_sub": "E: otur", "prompt_key": "E"}
 	for e in _npc:
@@ -411,7 +415,7 @@ func hud_prompt() -> Dictionary:
 
 
 func kapanis_saati() -> float:
-	var a: Array = ACIK_SAAT.get(tip, [0.0, 24.0])
+	var a: Array = ACIK_SAAT.get(tip, EK.SAAT.get(tip, [0.0, 24.0]))
 	return float(a[1])
 
 
@@ -453,10 +457,14 @@ func _menu() -> void:
 			opts.append({"t": "Su böreği (porsiyon) + çay — %d ₺ (enerji +30)" % _fiyat(110), "cb": m._buy.bind("Su böreği sıcak sıcak, çay ince belli. Ayakta masada yedin, cam kenarından sokağı izledin", _fiyat(110), 30, 15)})
 			opts.append({"t": "Simit + poğaça (paket) — 45 ₺ (enerji +15)", "cb": m._buy.bind("Kesekâğıdı daha kapıda yağ çekmeye başladı. Bu iyiye işaret", 45, 15, 5)})
 			opts.append({"t": "Sıcak tepsiyi bekle (15 dk, bedava tadım)", "cb": _tepsi_bekle})
+		_:
+			EK.menu(self, m, opts)             # v372 kafe / meyhane
 	var dk: String = "mekan_denetim_%d_%d" % [id, Game.day]
 	if not Game.flags.has(dk):
 		var dt: Dictionary = {"kahvehane": "Denetim: ruhsat, fiyat listesi, masada para var mı?", "lokanta": "Denetim: mutfak hijyeni ve fiyat listesi",
 			"ocakbasi": "Denetim: baca filtresi ve duman şikâyeti", "borekci": "Denetim: ekmek/simit gramajı tartımı"}
+		dt["kafe"] = "Denetim: fiyat listesi ve son kullanma etiketleri"
+		dt["meyhane"] = "Denetim: meze dolabı ısısı, balık tazeliği, hesap"
 		opts.append({"t": String(dt.get(tip, "Denetim")) + " (zabıta)", "cb": _denetim.bind(dk)})
 	if opts.is_empty():
 		return
@@ -577,15 +585,15 @@ func _denetim(key: String) -> void:
 		"ocakbasi": "Baca filtresi en son başka bir belediye başkanı döneminde değişmiş. 7 gün süre verdin.",
 		"borekci": "Simit 85 gram çıktı. Fırıncı: \"Fırında buharlaştı abi.\" Tutanak yazdın, fırıncı tartıyı kendisi de tarttı."}
 	if _rng.randf() < 0.55:
-		Game.toast.emit(String(temiz.get(tip, "Her şey yolunda.")))
+		Game.toast.emit(String(temiz.get(tip, EK.TEMIZ.get(tip, "Her şey yolunda."))))
 	else:
 		Game.stat("uyari")
-		Game.toast.emit(String(uyari.get(tip, "Sözlü uyarı verdin.")))
+		Game.toast.emit(String(uyari.get(tip, EK.UYARI.get(tip, "Sözlü uyarı verdin."))))
 
 
 # ---------- yaşam ----------
 func _laf_at() -> void:
-	var l: Array = _satirlar("laf", LAF.get(tip, []))
+	var l: Array = _satirlar("laf", LAF.get(tip, EK.LAF.get(tip, [])))
 	if l.is_empty() or _npc.is_empty():
 		return
 	var e: Dictionary = _npc[_rng.randi() % _npc.size()]
@@ -699,6 +707,8 @@ func _kur(v: Dictionary, t: String) -> void:
 			_lokanta(st, gl, wn)
 		"ocakbasi":
 			_ocakbasi(st, gl, wn)
+		"kafe", "meyhane":
+			EK.kur(self, st, gl, wn)           # v372
 		_:
 			_borekci(st, gl, wn)
 	for pair in [[st, _mat], [gl, _glow], [wn, _win]]:
@@ -726,6 +736,9 @@ func _kur(v: Dictionary, t: String) -> void:
 
 func _yogun() -> float:
 	var h: float = Game.hour()
+	var ey: float = EK.yogun(tip, h)
+	if ey >= 0.0:
+		return ey                              # v372 kafe / meyhane
 	match tip:
 		"lokanta":
 			return 1.0 if (h >= 11.5 and h < 14.5) or (h >= 18.0 and h < 20.5) else 0.35
@@ -743,6 +756,8 @@ func _musteriler() -> void:
 		"lokanta": ["yaya_esnaf_1", "yaya_genc_1", "yaya_hoduk_1", "yaya_teyze_1", "yaya_amca_1", "yaya_esnaf_3", "yaya_asosyal_1"],
 		"ocakbasi": ["yaya_genc_2", "yaya_hoduk_2", "yaya_asosyal_2", "yaya_teyze_2", "yaya_turist_1", "yaya_genc_3", "yaya_esnaf_1"],
 		"borekci": ["yaya_teyze_3", "ogrenci", "yaya_esnaf_2", "yaya_genc_1", "yaya_teyze_1"]}.get(tip, ["yaya_amca_1"])
+	if not EK.adlar(tip).is_empty():
+		adlar = EK.adlar(tip)                  # v372
 	var i: int = 0
 	for s in _seats:
 		var oyun: String = String(s.get("oyun", ""))
