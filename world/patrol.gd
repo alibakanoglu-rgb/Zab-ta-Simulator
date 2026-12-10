@@ -85,8 +85,8 @@ func respawn_some(rain: bool = false) -> void:
 	queue_redraw()
 
 
-func nearest(p: Vector2) -> int:
-	var best = REACH
+func nearest(p: Vector2, menzil: float = REACH) -> int:
+	var best = menzil
 	var idx = -1
 	for i in items.size():
 		if items[i]["state"] == 2:
@@ -103,8 +103,8 @@ func count_at(spot: int) -> int:
 	return int(actions_at.get(spot, 0))
 
 
-func act(p: Vector2, collect: bool) -> String:
-	var i = nearest(p)
+func act(p: Vector2, collect: bool, menzil: float = REACH) -> String:
+	var i = nearest(p, menzil)
 	if i < 0:
 		return ""
 	var it: Dictionary = items[i]

@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v396 — 10.12.2026 (test bekliyor)
+- **Araçtan camdan uyarı (A1-b).** Zabıta aracıyla yavaş giderken (5 m/sn altı) 13 m içinde kaldırım işgali varsa alttaki kart "Kaldırım işgali (araçtan) · Q: camdan uyar" der. Q'ya basınca hafif korna, esnafın cevabı balonla çıkar, görev sayacı (ör. Sicilin Başı 4 işgal) ilerler.
+- Hızlı giderken Q: "Bu hızda camdan bağırırsan yalnız rüzgâr duyar." Toplamak için araçtan F ile inmek gerekiyor (uyarı esnafı az kızdırır, toplamak amiri sevindirir; denge aynı).
+- **Test:** Sicilin Başı'nın Eminönü adımında araçla iskele meydanının kenarında yavaşla, Q ile işgalleri camdan uyar; sayaç artmalı.
+- **Kapatma:** `main.gd` KEY_Q satırında `_camdan_uyar()` yerine eski `_patrol_act(false)`.
+
 ## v395 — 10.12.2026 (test bekliyor)
 - **J: telsizle aracı çağır (A1-a).** Zabıta aracından uzaktaysan J'ye bas: nöbetçi memur aracı sana en yakın uygun yola, yolun yönüne paralel ve önü arkası boş park eder (oyun saatiyle 8 dakika geçer). Mini haritadaki beyaz-mavi kareye yürü, F ile bin.
 - Araç 20 m içindeyse "zaten yanında" der; iki çağrı arası 2 dakika (gerçek zaman). İç mekânda, toplu taşımada ve araçtayken çalışmaz; yol yoksa "ana yola çık" der.

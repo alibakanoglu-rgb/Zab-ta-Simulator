@@ -474,7 +474,10 @@ func _on_key(k: int) -> void:
 		KEY_E:
 			_interact()
 		KEY_Q:
-			_patrol_act(false)
+			if car.driving:
+				_camdan_uyar()                     # v396 A1-b: araçtan camdan sözlü uyarı
+			else:
+				_patrol_act(false)
 		KEY_F:
 			if tram.riding or vapur.riding or dolmus.riding or otobus.riding or metrobus.riding or ust_gecit.on or taksi.riding:
 				return                             # v87: üst geçitteyken araç/scooter yok
@@ -684,6 +687,33 @@ func _icerde() -> bool:
 	if w3d == null:
 		return false
 	return (w3d.mekan != null and w3d.mekan.inside) or (w3d.carsi != null and w3d.carsi.inside)
+
+
+# v396 A1-b: araç yavaşken (≤ 5 m/s) 13 m içindeki işgale camdan sözlü uyarı. Toplamak için inmek gerekir.
+const CAM_MENZIL: float = 104.0
+const CAM_HIZ: float = 40.0
+
+
+func _camdan_uyar_mumkun() -> bool:
+	return car.driving and absf(car.speed) <= CAM_HIZ and patrol.nearest(car.position, CAM_MENZIL) >= 0
+
+
+func _camdan_uyar() -> void:
+	if not car.driving:
+		return
+	if absf(car.speed) > CAM_HIZ:
+		_on_toast("Bu hızda camdan bağırırsan yalnız rüzgâr duyar. Yavaşla.")
+		return
+	var i: int = patrol.nearest(car.position, CAM_MENZIL)
+	if i < 0:
+		return
+	var ip: Vector2 = patrol.items[i]["pos"]
+	var msg: String = patrol.act(car.position, false, CAM_MENZIL)
+	Sfx.play("korna", -14.0, 1.4)
+	var q = msg.find("\"")
+	if q >= 0:
+		bubbles.say(ip, msg.substr(q).replace("\"", ""))
+	_on_toast("Camdan: " + msg)
 
 
 func _patrol_act(collect: bool) -> void:
@@ -1383,6 +1413,10 @@ func _update_hud() -> void:
 		st["prompt"] = "Zabıta aracı"
 		st["prompt_sub"] = "W/S gaz-fren · A/D direksiyon · H korna · F ile in"
 		st["prompt_key"] = "F"
+		if _camdan_uyar_mumkun():
+			st["prompt"] = "Kaldırım işgali (araçtan)"     # v396 A1-b
+			st["prompt_sub"] = "Q: camdan uyar  ·  toplamak için F ile in"
+			st["prompt_key"] = "Q"
 	elif patrol.nearest(player.position) >= 0:
 		st["prompt"] = "Kaldırım işgali"
 		st["prompt_sub"] = "E ile topla  ·  Q ile sözlü uyar"
