@@ -1,3 +1,4 @@
+- v374 (10.12): E7a-4 yeme-içme vitrin camı + iç mekân eşleme gölgelendiricisi (`world3d/vitrin_ic3d.gd`).
 # Biten işler arşivi
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).

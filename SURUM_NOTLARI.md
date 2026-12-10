@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v374 — 10.12.2026 (test bekliyor)
+- **Yeme-içme mekânlarının cephesinde gerçek vitrin camı (gerçekçilik işi).** Girilebilir kahvehane, lokanta, ocakbaşı, börekçi, kafe ve meyhanelerin tabelasının altında artık alüminyum doğramalı cam vitrin ve cam kapı var (kapı ~1 m genişlik, vasistas kaydı, alt dolu pano, çekme kolu).
+- Camın ardında içerisi görünüyor: yürürken açı değiştikçe zemin, tavan, duvarlar, arka tezgâh ve raflar, masalar, sandalyeler ve oturan müşteriler gerçek derinlikle kayıyor (oda aslında yok; "iç mekân eşleme" gölgelendiricisi).
+- Her türün kendi içi var: kahvehanede floresan, yeşil çuhalı masa ve duvarda televizyon; lokantada vitrin dibinde çelik benmari ve beyaz fayans; kafede tuğla duvar ve sarkıt lambalar; meyhanede loş sarı ışık ve beyaz örtüler; ocakbaşında köz parıltısı.
+- Gündüz cam koyu ve yansıtıcı, içi loş; gece iç ışık sokağa vurur. Kapanış saatinde ya da elektrik kesintisinde içerisi kararır.
+- **Test:** Gece Eminönü ya da Balat'ta bir lokanta/kafe önünde yürü, cama farklı açılardan bak.
+- **Risk:** MultiMesh örneğinde `MODEL_MATRIX` tersiyle kamera hesaplanıyor; içerisi kaymış ya da düz görünürse bildir. **Kapatma:** `world3d/vitrin_ic3d.gd` → `ENABLED = false`.
+
 ## v373 — 10.12.2026 (test bekliyor)
 - **Yarımadaya 108 yeni yeme-içme mekânı yayıldı (E7a-4); hepsine girilebiliyor.** Önce 44 mekân vardı, çoğu Eminönü, Karaköy ve Kumkapı'daydı; Balat, Karagümrük, Çapa, Samatya gibi semtlerde 1-3 tane kalıyordu. Şimdi her semtte 7-10 yeni mekân var, aralarında en az ~100 m mesafe.
 - Mekânlar işlek sokak cephelerinde (caddeye 3 karo içinde, bina dibinde): kıraathane ve okey salonu, esnaf lokantası, kebapçı, dönerci, kokoreççi, börekçi, taş fırın pide, kafe, pastane, meyhane ve balıkçı. Her birinin cephesinde tabelası var, kapısında E ile içeri girilir.
