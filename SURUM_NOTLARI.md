@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v390 — 10.12.2026 (test bekliyor)
+- **Cami içi aydınlandı.** Eskiden 40 m'lik harimi dört uzak lamba aydınlatmaya çalışıyordu; gece zemin simsiyah, duvarlar koyu kahve görünüyordu. Şimdi 5.5 m yükseklikte yaklaşık 10 m arayla sıcak dolgu ışıkları, kubbeye yukarıdan dolgu ve avize çemberinin altını gerçekten aydınlatan ışık var. Krem duvarlar, mavi çini kuşağı, mihrap ve minber seçiliyor.
+- **Halı ızgara görünümü kalktı.** Halı 1.2 m'lik damalı karolardan oluşuyordu, karo kenarları ışık alıp kırmızı-siyah ızgara çiziyordu; artık tek parça kırmızı halı, üstünde koyu kırmızı saf şeritleri ve ince altın kenar.
+- **Test:** gece Yeni Camii'ye gir; zemin kırmızı halı, duvarlar açık renk olmalı, yukarı bakınca kubbe ve avize görünmeli.
+- **Kapatma:** ışık çarpanı `world3d/ic_sablon/cami_ici3d.gd` içinde `set_meta("k", ...)` değerleri; eski hal için `data/ic_mekan.json`'dan "cami" kaydı silinir.
+
 ## v389 — 10.12.2026 (test bekliyor)
 - **Yayalar artık birbirinin içinden geçmiyor.** 0.75 m'den yakın iki yaya yana çekiliyor; oyuncunun ve görev kişilerinin (Amir Rıza, nöbetçi memur) içine girmiyor, 1 m'de yön değiştiriyor. Bank, direk, kulübe gibi sokak eşyasının içine de yürümüyorlar.
 - **Görev kişileri yan yana duruyor.** Amirlik önündeki Amir Rıza ile nöbetçi memur eskiden 1 m arayla, yer bulamayınca aynı noktada iç içe doğuyordu; artık en az 1.75 m arayla, boş yer bulana kadar halkayı büyütüyor.

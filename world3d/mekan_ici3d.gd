@@ -280,7 +280,7 @@ func _process(delta: float) -> void:
 		_pano_mat.set_shader_parameter("gece", nk)
 	_win.emission = Color(0.95, 0.96, 0.9).lerp(Color(0.95, 0.6, 0.3), nk * 0.8)
 	for l in _lights:
-		(l as OmniLight3D).light_energy = 0.7 + 1.1 * nk
+		(l as OmniLight3D).light_energy = (0.7 + 1.1 * nk) * float((l as OmniLight3D).get_meta("k", 1.0))   # v390: büyük salonlarda ışık çarpanı
 	for ni in range(_npc.size()):
 		var e: Dictionary = _npc[ni]
 		var d: Dictionary = e["d"]

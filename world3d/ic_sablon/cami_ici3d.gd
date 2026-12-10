@@ -42,15 +42,17 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 	var dc: float = d * 0.5
 	var x0: float = -w * 0.5
 	var x1: float = w * 0.5
-	var hali: Color = Color(0.58, 0.09, 0.08)
+	var hali: Color = Color(0.62, 0.13, 0.11)
 	t._kubbe_r = r
-	t._oda(st, gl, wn, x0, x1, d, hw, hali, hali.darkened(0.06), Color(0.93, 0.9, 0.82), Color(0.72, 0.8, 0.88), 2.6,
-		Color(0.55, 0.38, 0.22) if cati else Color(0.9, 0.86, 0.76), 1.2)
+	# v390: halı tek parça (1.2 m damalı karolar yandan ışık alıp kırmızı-siyah ızgara gibi görünüyordu)
+	t._oda(st, gl, wn, x0, x1, d, hw, hali, hali, Color(0.93, 0.9, 0.82), Color(0.72, 0.8, 0.88), 2.6,
+		Color(0.55, 0.38, 0.22) if cati else Color(0.9, 0.86, 0.76), maxf(w, d) + 1.0)
 	t._kubbe_r = 0.0
 	# halı: saf çizgileri (kıble duvarına paralel) ve kenar bordürü
 	var z: float = 2.2
 	while z < d - 3.0:
-		t._b(st, x0, 0.0, z, x1, 0.006, z + 0.05, Color(0.85, 0.7, 0.35))
+		t._b(st, x0, 0.0, z, x1, 0.004, z + 0.08, Color(0.5, 0.09, 0.08))     # v390: koyu kırmızı saf şeridi
+		t._b(st, x0, 0.0, z + 0.08, x1, 0.004, z + 0.1, Color(0.78, 0.6, 0.3))  # ince altın kenar
 		z += 1.2
 	t._b(st, x0, 0.0, 0.0, x1, 0.007, 0.35, Color(0.15, 0.2, 0.4))
 	# çini kuşağı üstünde rumi bordür (lambri üstü)
@@ -126,16 +128,30 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 			t._b(st, ax - 0.85, 0.3 + float(k) * 0.35, 0.22, ax + 0.85, 0.33 + float(k) * 0.35, 0.6, Color(0.3, 0.2, 0.12))
 		t._blk(ax - 0.9, 0.2, ax + 0.9, 0.6)
 	_avize(t, st, gl, r if r > 0.0 else minf(w, d) * 0.22, hw if r <= 0.0 else hw + 2.0 + r * 0.9, dc)
-	# ışık: kubbe altı geniş dolgu + avize
-	var menzil: float = maxf(22.0, maxf(w, d) * 0.75)
-	for p in [Vector3(-w * 0.25, hw * 0.55, dc - d * 0.2), Vector3(w * 0.25, hw * 0.55, dc - d * 0.2), Vector3(-w * 0.25, hw * 0.55, dc + d * 0.2), Vector3(w * 0.25, hw * 0.55, dc + d * 0.2)]:
-		var ol: OmniLight3D = OmniLight3D.new()
-		ol.position = p
-		ol.omni_range = menzil
-		ol.light_color = Color(1.0, 0.92, 0.8)
-		ol.shadow_enabled = false
-		t._root.add_child(ol)
-		t._lights.append(ol)
+	# ışık (v390): eski 4 uzak lamba 40 m'lik harimi aydınlatamıyordu (gece zemin simsiyah). Şimdi 5.5 m yükseklikte
+	# ~10 m arayla ızgara dolgu (gerçekte avize çemberlerinin ve kandillerin ışığı) + kubbe için yukarı dolgu.
+	var nx: int = clampi(int(ceilf(w / 11.0)), 2, 5)
+	var nz: int = clampi(int(ceilf(d / 11.0)), 2, 5)
+	for ix in nx:
+		for iz in nz:
+			var ol: OmniLight3D = OmniLight3D.new()
+			ol.position = Vector3(x0 + w * (float(ix) + 0.5) / float(nx), 5.5, d * (float(iz) + 0.5) / float(nz))
+			ol.omni_range = maxf(w / float(nx), d / float(nz)) * 1.15
+			ol.omni_attenuation = 0.7
+			ol.light_color = Color(1.0, 0.9, 0.74)
+			ol.shadow_enabled = false
+			ol.set_meta("k", 2.2)
+			t._root.add_child(ol)
+			t._lights.append(ol)
+	var ku: OmniLight3D = OmniLight3D.new()
+	ku.position = Vector3(0.0, hw * 0.75, dc)
+	ku.omni_range = maxf(w, d) * 0.9
+	ku.omni_attenuation = 0.5
+	ku.light_color = Color(1.0, 0.94, 0.84)
+	ku.shadow_enabled = false
+	ku.set_meta("k", 1.6)
+	t._root.add_child(ku)
+	t._lights.append(ku)
 
 
 # Pandantif halkası: kare açıklığı (2r) daire (r) ağzına bağlayan yatay dolgu, aşağıdan görünür (iki yüzlü).
@@ -260,6 +276,8 @@ func _avize(t, st: SurfaceTool, gl: SurfaceTool, rr: float, tavan: float, dc: fl
 	var ol: OmniLight3D = OmniLight3D.new()
 	ol.position = Vector3(0.0, y + 0.5, dc)
 	ol.omni_range = ra * 2.5
+	ol.omni_attenuation = 0.6
+	ol.set_meta("k", 3.0)                     # v390: avize çemberi altını gerçekten aydınlatsın
 	ol.light_color = Color(1.0, 0.85, 0.6)
 	ol.shadow_enabled = false
 	t._root.add_child(ol)
