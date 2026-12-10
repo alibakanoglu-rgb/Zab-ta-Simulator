@@ -29,6 +29,8 @@ const PX_PER_M: float = 8.0
 const KUR_M: float = 70.0
 const KALDIR_M: float = 90.0
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+const YA = preload("res://world/yaya_ayrik.gd")   # v389: yayalar görev kişilerinin içine girmez
+const ARA_PX: float = 14.0                         # v389: iki görev kişisi arası 1.75 m (eski 1.1 m, sığmazsa üst üste)
 
 var w3d = null
 var _anahtar: String = ""
@@ -57,6 +59,7 @@ func _temizle() -> void:
 		if l != null:
 			l.queue_free()
 	_kisiler.clear()
+	YA.engeller.clear()
 	_anahtar = ""
 
 
@@ -208,17 +211,36 @@ func _yer_bul(hp: Vector2) -> Vector2:
 	return hp
 
 
+# v389: kişiyi ortanın çevresine, önceki kişilerden en az ARA_PX uzağa ve yürünür yere koy; yoksa halkayı büyüt.
+func _yer_ayir(orta: Vector2, konan: Array, i: int, n_k: int) -> Vector2:
+	if n_k <= 1:
+		return orta
+	for r in [ARA_PX * 0.6, ARA_PX, ARA_PX * 1.5, ARA_PX * 2.2]:
+		for j in 12:
+			var a: float = TAU * float(i) / float(n_k) + 0.6 + float(j) * TAU / 12.0
+			var p: Vector2 = orta + Vector2(cos(a), sin(a)) * float(r)
+			if not w3d.main._fits(p):
+				continue
+			var bos: bool = true
+			for q in konan:
+				if p.distance_to(q) < ARA_PX:
+					bos = false
+					break
+			if bos:
+				return p
+	return orta + Vector2(cos(float(i) * 2.4), sin(float(i) * 2.4)) * ARA_PX
+
+
 func _kur(key: String, s: Dictionary, hp: Vector2) -> void:
 	_anahtar = key
 	var orta: Vector2 = _yer_bul(hp)
 	var ks: Array = s.get("kisiler", [])
 	var n_k: int = ks.size()
+	var konan: Array = []
 	for i in n_k:
 		var k: Dictionary = ks[i]
-		var a: float = TAU * float(i) / float(maxi(n_k, 1)) + 0.6
-		var p: Vector2 = orta + Vector2(cos(a), sin(a)) * (9.0 if n_k > 1 else 0.0)
-		if not w3d.main._fits(p):
-			p = orta
+		var p: Vector2 = _yer_ayir(orta, konan, i, n_k)
+		konan.append(p)
 		var n: Node3D = KR.yukle(String(k.get("m", "yaya_amca_1")))
 		if n == null:
 			continue
@@ -238,9 +260,10 @@ func _kur(key: String, s: Dictionary, hp: Vector2) -> void:
 		l.outline_size = 10
 		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		l.modulate = Color(1.0, 0.9, 0.55)
-		l.position = p3 + Vector3(0, 2.15, 0)
+		l.position = p3 + Vector3(0, 2.15 + 0.32 * float(i % 2), 0)   # v389: yan yana adlar üst üste binmesin
 		l.visibility_range_end = 25.0
 		add_child(l)
+		YA.engeller.append(p)
 		_kisiler.append({"d": d, "lbl": l, "kip": String(k.get("kip", "dur")), "sd": float(i) * 7.3 + 1.0,
 			"p": p, "th0": th, "th": th, "ad": String(k.get("ad", "")), "selam": false, "selam_t": -10.0})
 

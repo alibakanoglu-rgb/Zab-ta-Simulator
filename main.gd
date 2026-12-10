@@ -1464,4 +1464,8 @@ func _update_hud() -> void:
 		var dpp: Dictionary = dolmus.hud_prompt()
 		if not dpp.is_empty():
 			st.merge(dpp, true)                # v65: dolmuş (başka yazı yoksa)
+	if dialogue.active:
+		st.erase("prompt")                     # v389: konuşma kutusunun arkasında mekân kartı görünmesin
+		st.erase("prompt_sub")
+		st.erase("prompt_key")
 	hud.update_state(st)

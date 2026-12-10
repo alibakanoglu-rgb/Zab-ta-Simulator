@@ -42,7 +42,7 @@ func _show_title() -> void:
 	if FileAccess.file_exists(Game.SAVE_PATH):
 		t += "2) Devam Et (kayıttan)\n"
 	t += "\n\n" + _help()
-	t += "\nTekerlek: kamera yakınlaştır   H: korna   V: 1./3. kişi (araçta: araç kamerası)   C: sinematik   G: siren   F3: FPS sayacı   F6: ekran görüntüsü   F7: hayalet modu\n\n3D Prototip v388 (işgal yerleri) • Harita taslak • Replikler taslak\nTarihi Yarımada harita verisi © OpenStreetMap katkıcıları (ODbL)"
+	t += "\nTekerlek: kamera yakınlaştır   H: korna   V: 1./3. kişi (araçta: araç kamerası)   C: sinematik   G: siren   F3: FPS sayacı   F6: ekran görüntüsü   F7: hayalet modu\n\n3D Prototip v389 (iç içe geçme) • Harita taslak • Replikler taslak\nTarihi Yarımada harita verisi © OpenStreetMap katkıcıları (ODbL)"
 	_text.text = t
 
 

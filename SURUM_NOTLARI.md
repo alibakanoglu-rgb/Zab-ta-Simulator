@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v389 — 10.12.2026 (test bekliyor)
+- **Yayalar artık birbirinin içinden geçmiyor.** 0.75 m'den yakın iki yaya yana çekiliyor; oyuncunun ve görev kişilerinin (Amir Rıza, nöbetçi memur) içine girmiyor, 1 m'de yön değiştiriyor. Bank, direk, kulübe gibi sokak eşyasının içine de yürümüyorlar.
+- **Görev kişileri yan yana duruyor.** Amirlik önündeki Amir Rıza ile nöbetçi memur eskiden 1 m arayla, yer bulamayınca aynı noktada iç içe doğuyordu; artık en az 1.75 m arayla, boş yer bulana kadar halkayı büyütüyor.
+- İsim etiketleri yan yana kişilerde farklı yükseklikte; "Amir Rıza" ve "Nöbetçi memur" yazıları üst üste binmiyor.
+- Konuşma kutusu açıkken arkada mekân kartı ("Zabıta Amirliği...") görünmüyor.
+- **Test:** yeni oyunda amirliğe git: iki kişi ayrı durmalı, adlar okunmalı. Kalabalık Eminönü'nde yayaların içinden geçmeye çalış.
+- **Kapatma:** `world/yaya_ayrik.gd` `const ENABLED: bool = true` → false (yaya ayrımı).
+
 ## v388 — 10.12.2026 (test bekliyor)
 - **Kaldırım işgalleri yalnız uygun yerde çıkıyor.** Masa, sandalye, tezgâh artık yalnız kaldırım/sokak, meydan ve rıhtımda; araç yolu, park, ray, köprü ve kumda çıkmaz. Engellerin (direk, bank, duvar) içine düşmez.
 - **Cami içinde ve avlusunda işgal yok.** v369'da cami harimi ve avlusu haritada meydan sayıldığı için işgaller Yeni Camii'nin içine düşüyordu; artık her caminin harim, son cemaat yeri, avlu ve kaide alanı 3 m payla dışarıda tutuluyor, anıt karolarına 9 m'den yakın işgal çıkmıyor.

@@ -13,6 +13,7 @@ var _clock := 0.0
 var _rng := RandomNumberGenerator.new()
 const CW = preload("res://world/crosswalks.gd")
 const YC = preload("res://world3d/yapi_carpisma.gd")   # v167 P1b
+const YA = preload("res://world/yaya_ayrik.gd")         # v389 yayalar iç içe geçmez (YA.ENABLED)
 var koridor                    # v368 E1 world/tram_koridor.gd (main bağlar): yayalar tramvay yatağında yürümez
 var _jay_keep: float = 0.996 if CW.ENABLED else 0.985    # geçit varken yayalar yoldan rastgele daha az geçer
 
@@ -68,11 +69,13 @@ func _process(delta: float) -> void:
 		if into_road and _rng.randf() < _jay_keep:
 			var rv: Vector2 = ped["v"]
 			ped["v"] = -rv                     # kaldırımda kal (çok azı kırmızıda geçer)
-		elif Game.is_land(np) and (not YC.blocks(np) or YC.blocks(pp)):
+		elif Game.is_land(np) and (not YC.blocks(np) or YC.blocks(pp)) and YA.adim_serbest(pp, np):
 			ped["p"] = np                          # v167: simge yapı duvarından geçmez (içinde doğduysa çıkabilir)
 		else:
 			var pv: Vector2 = ped["v"]
 			ped["v"] = -pv
+	if focus:
+		YA.uygula(peds, fp, CULL, fp)
 	if visible:
 		queue_redraw()
 

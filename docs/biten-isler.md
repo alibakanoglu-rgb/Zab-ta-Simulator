@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v389: ACİL (Ali 10.12): yaya ayrımı (yaya-yaya, oyuncu, görev kişisi, sokak eşyası; world/yaya_ayrik.gd), görev kişileri 1.75 m arayla, etiketler kademeli, konuşmada mekân kartı gizli.
 - v388: ACİL (Ali 10.12): işgal yerleri sınıflandı (sokak/meydan/rıhtım, cami harim+avlu ve anıt çevresi hariç, engel içi hariç); iç mekânda dış yazılar ve Q kapalı.
 - v387: ACİL (Ali 10.12): kamerayla yukarı bakış (PITCH_MIN -0.75, bakış noktası kalkar; 1. şahıs ~77°).
 - v386: ACİL (Ali 10.12): görev aracı sürülebilir (yola paralel park, duvar boyunca kayma, sıkışınca çıkış, F 15 m, araç kartı önceliği, Amir Rıza repliği).
