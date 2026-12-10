@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v386 — 10.12.2026 (test bekliyor)
+- **Zabıta aracı gerçekten sürülebiliyor.** Araç amirliğin yakınında artık ilk boş köşeye kuzeye bakarak değil, yola ve yolun yönüne paralel, önü arkası 6 m boş olacak şekilde park ediliyor (eskiden dar ara sokakta sıkışıp kalıyordu).
+- Duvara sürtünce araç geri sekip durmak yerine duvar boyunca kayıyor; köşeyi sıyırırsan yoluna devam edersin. Dar yerde gaz/geri + direksiyonla yavaş manevra yapılabiliyor; sıkışık doğarsa her yöne çıkabiliyor.
+- Araca 15 m'den F ile binilir (eskiden 10 m, uzaktaysan scooter kiralıyordu). Aracın yanındayken alttaki kart mekân/scooter yerine "Zabıta aracına bin" yazıyor.
+- Amir Rıza ilk konuşmada aracın kapının önünde olduğunu ve F ile binileceğini söylüyor.
+- **Kapatma:** `world/player_car.gd` `const SURTUN: bool = true` → false (eski sekme).
+
 ## v385 — 10.12.2026 (test bekliyor)
 - **Başarısız görev artık gerçekten biter.** Süreli bir ana görev adımında süre dolunca görev eskisi gibi anında yeniden başlamıyor: durur, haritadaki hedef işareti ve rota kalkar, üstteki görev kartı kırmızı **"GÖREV BAŞARISIZ"** olur ve nedenini yazar.
 - **R: yeniden dene.** Başarısız ana görevi istediğin an R ile baştan (ya da görevin "geri" adımından) başlatırsın; o zamana kadar serbest dolaşırsın.

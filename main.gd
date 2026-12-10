@@ -478,7 +478,7 @@ func _on_key(k: int) -> void:
 				return                             # v87: üst geçitteyken araç/scooter yok
 			if car.driving:
 				_exit_car()
-			elif player.position.distance_to(car.position) < 80.0:
+			elif player.position.distance_to(car.position) < 120.0:   # v385: 10 m → 15 m
 				_enter_car()
 			else:
 				_toggle_scooter(false)
@@ -724,6 +724,21 @@ func _park_car() -> void:
 	for v in Game.venues:
 		if String(v["n"]).contains("Zabıta Amirliği"):
 			var base = Game.venue_pos(v)
+			# v385: araç yola (ROAD/STREET) ve yolun yönüne paralel park edilir, önü-arkası 6 m boş olmalı
+			# (eski: ilk sığan noktaya kuzeye bakarak → dar ara sokakta sıkışıp kalıyordu).
+			for r in range(40, 600, 12):
+				for a in 16:
+					var q = base + Vector2.from_angle(a * TAU / 16.0) * r
+					var tt: int = Game.tile_type(q)
+					if tt != 5 and tt != 1:
+						continue
+					for yon in [0.0, PI * 0.5, PI, PI * 1.5]:
+						var ro: float = yon
+						var ax: Vector2 = Vector2.UP.rotated(ro)
+						if car._fits_at(q, ro) and car._fits_at(q + ax * 48.0, ro) and car._fits_at(q - ax * 48.0, ro) and car._fits_at(q + ax * 24.0, ro):
+							car.park_at(q)
+							car.rotation = ro
+							return
 			for r in range(60, 500, 12):
 				for a in 12:
 					var q = base + Vector2.from_angle(a * TAU / 12.0) * r
@@ -1337,6 +1352,10 @@ func _update_hud() -> void:
 	var scp: Dictionary = scooter_agi.hud_prompt()
 	if not scp.is_empty():
 		st.merge(scp, true)                    # v93: kiralık scooter (yakında / sürüşte)
+	if not car.driving and not on_scooter and player.position.distance_to(car.position) < 120.0:
+		st["prompt"] = "Zabıta aracına bin"        # v385: araç yanındayken mekân/scooter yazısı onu gizlemesin
+		st["prompt_sub"] = "F ile bin  ·  W/S gaz-fren · A/D direksiyon"
+		st["prompt_key"] = "F"
 	if not car.driving:
 		var cpp: Dictionary = copd.hud_prompt(player.position)
 		if not cpp.is_empty():

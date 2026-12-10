@@ -10,6 +10,7 @@ const MAX_SPEED := 240.0      # 30 m/s
 const REVERSE_MAX := -60.0
 const FRICTION := 40.0
 const TURN := 1.9            # rad/sn (tam hızda)
+const SURTUN: bool = true    # v385: duvar boyunca kayma; false = eski sekme
 const CORNERS := [Vector2(-7, -17), Vector2(7, -17), Vector2(-7, 17), Vector2(7, 17)]
 const CRASH_LINES := ["GÜMM! Tampon: hafif yaralı. Sen: utangaç.", "Duvar kazandı. Araç 'ben iyiyim' dedi.", "Ön far şimdi biraz şaşı bakıyor.", "Esnaf alkışladı. Neden, bilmiyorsun."]
 
@@ -72,17 +73,51 @@ func drive(delta: float) -> void:
 	speed = clampf(speed, REVERSE_MAX, MAX_SPEED * hiz_k)
 	# hız arttıkça direksiyon etkisi artar, durağanken dönmez
 	var turn_k = clampf(absf(speed) / 60.0, 0.0, 1.0) * signf(speed)
+	if SURTUN and absf(speed) < 12.0 and steer != 0.0 and (gas > 0.0 or rev > 0.0):
+		turn_k = 0.35 * (1.0 if gas > 0.0 else -1.0)      # v385: dar yerde gaz/geri + direksiyonla yavaşça manevra
 	var new_rot = rotation + steer * TURN * turn_k * delta
 	var fwd = Vector2.UP.rotated(new_rot)
 	var np = position + fwd * speed * delta
+	# v385 (kullanıcı 10.12 "arabayı harbiden kullanabilelim"): araç zaten sıkışmışsa (engel içinde doğduysa)
+	# her harekete izin ver ki çıkabilsin; duvara sürtünce sekmek yerine duvar boyunca kayar.
+	if not _fits_at(position, rotation):
+		position = np
+		rotation = new_rot
+		return
 	if _fits_at(np, new_rot):
 		position = np
 		rotation = new_rot
-	else:
-		if absf(speed) > 60.0 and _crash_cd <= 0.0:
-			_crash_cd = 1.2
-			crash.emit(position + fwd * 20.0, CRASH_LINES[randi() % CRASH_LINES.size()], absf(speed) > 160.0)
-		speed = -speed * 0.3
+		return
+	if SURTUN and _kay(np, new_rot, fwd, delta):
+		return
+	if absf(speed) > 60.0 and _crash_cd <= 0.0:
+		_crash_cd = 1.2
+		crash.emit(position + fwd * 20.0, CRASH_LINES[randi() % CRASH_LINES.size()], absf(speed) > 160.0)
+	speed = -speed * 0.3
+
+
+# v385: duvar sürtünmesi. Sırayla dene: (1) dönmeden ilerle, (2) yanlara 1-3 px kayarak ilerle (köşeyi sıyır),
+# (3) yerinde dön. Başarılı olursa hız sürtünmeyle azalır, çarpışma sayılmaz. true = hareket etti.
+func _kay(np: Vector2, new_rot: float, fwd: Vector2, delta: float) -> bool:
+	var yan: Vector2 = fwd.orthogonal()
+	var adaylar: Array = [[position + Vector2.UP.rotated(rotation) * speed * delta, rotation]]
+	for d in [1.5, -1.5, 3.0, -3.0]:
+		var df: float = d
+		adaylar.append([np + yan * df, new_rot])
+		adaylar.append([np + yan * df, rotation])
+	adaylar.append([position, new_rot])
+	for a in adaylar:
+		var p: Vector2 = a[0]
+		var r: float = a[1]
+		if _fits_at(p, r):
+			position = p
+			rotation = r
+			speed *= 1.0 - minf(1.0, 2.5 * delta)          # sürtünme: saniyede ~%92 hız kaybı değil, yumuşak
+			if absf(speed) > 150.0 and _crash_cd <= 0.0:
+				_crash_cd = 1.2
+				crash.emit(position + fwd * 20.0, CRASH_LINES[randi() % CRASH_LINES.size()], false)
+			return true
+	return false
 
 
 func _draw() -> void:
