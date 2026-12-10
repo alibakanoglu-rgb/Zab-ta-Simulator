@@ -6,7 +6,7 @@ En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemed
 - **Camilerin taşı artık kesme taş (gerçekçilik turu).** Duvar, minare, kasnak ve avlu revakları 52 cm'lik sıralar hâlinde şaşırtmalı bloklarla örülü görünüyor: blok başına ton farkı, koyu derz, yağmur izi ve kir lekesi.
 - **Zeyrek ve Küçük Ayasofya Bizans usulü almaşık duvarlı** (tuğla sıraları arasında taş hatıl, kalın açık harç); **Ayasofya lekeli sıva.**
 - **Kubbeler ve külahlar kurşun levha kaplı:** 0,9 × 1,6 m levhalar, açık renkli bindirme dikişleri, beyazımsı oksit lekeleri ve yarı metal parıltı. Bu bütün simge yapıların kurşun örtüsüne uygulanıyor.
-- **Gece projektör aydınlatması:** akşam 18.30-20.00 arası yavaşça yanıyor, sabah söniyor; duvarlar sıcak beyaz, kubbeler hafif altın tonda.
+- **Gece projektör aydınlatması:** akşam 18.30-20.00 arası yavaşça yanıyor, sabah sönüyor; duvarlar sıcak beyaz, kubbeler hafif altın tonda.
 - Desen yakında görünür, 90-220 m arasında düz renge geçer (uzakta titreme yok). **Test:** öğlen Süleymaniye avlusunda duvara yaklaş, sonra akşamı bekle (ya da saati ilerlet) ve Haliç'ten bak.
 - **Riskler:** eğri yüzeylerde (kasnak, minare) blok sıraları yer yer kayık görünebilir. **Kapatma:** `world3d/cami_malzeme.gd` → `ENABLED = false`.
 
