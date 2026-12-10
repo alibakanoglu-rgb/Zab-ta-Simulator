@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v375 — 10.12.2026 (test bekliyor)
+- **Yarımadaya 23 yeni çay bahçesi (E7a-2); hepsine girilebiliyor.** Önce yalnız 3 tane vardı (Güvercin, Gülhane, Samatya). Şimdi her semtte 1-2 tane: sahil/rıhtım kenarında ("Kumkapı Sahil Çay Bahçesi", "Rıhtım Çay Bahçesi (Fener Sahil)"), park kenarında ("Aile Çay Bahçesi", "Edirnekapı Parkı Çay Bahçesi") ve geniş meydan köşesinde ("Şadırvan Çay Bahçesi").
+- Sahildekilerin içinde deniz ve vapur, parktakilerin içinde çim ve mahalle silueti görünür (v147 çay bahçesi sistemi adına bakıyor).
+- **Dışarıdan da görünüyorlar:** kapının önünde 60x60 cm ahşap masalar (yarısında ekose örtü, üstünde ince belli bardak), 42 cm'lik renkli tabureler, sac çatılı çay ocağı kulübesi (semaver, tezgâh, "ÇAY" levhası) ve direkler arasında sarkık ampul zinciri; gece yanar, elektrik kesintisinde söner.
+- **Test:** Kumkapı ya da Fener sahilinde, Beyazıt/Aksaray park kenarında masaları gör, kapıda E ile gir.
+- **Kapatma:** dış görünüm `world3d/cay_bahcesi_dis3d.gd` → `ENABLED = false`; yeni mekânlar veri: `venues.json`'da `"yay":2` olanları sil. Harita denetimi değişmedi (14 hata).
+
 ## v374 — 10.12.2026 (test bekliyor)
 - **Yeme-içme mekânlarının cephesinde gerçek vitrin camı (gerçekçilik işi).** Girilebilir kahvehane, lokanta, ocakbaşı, börekçi, kafe ve meyhanelerin tabelasının altında artık alüminyum doğramalı cam vitrin ve cam kapı var (kapı ~1 m genişlik, vasistas kaydı, alt dolu pano, çekme kolu).
 - Camın ardında içerisi görünüyor: yürürken açı değiştikçe zemin, tavan, duvarlar, arka tezgâh ve raflar, masalar, sandalyeler ve oturan müşteriler gerçek derinlikle kayıyor (oda aslında yok; "iç mekân eşleme" gölgelendiricisi).

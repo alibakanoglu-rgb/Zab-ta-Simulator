@@ -1,7 +1,10 @@
-- v374 (10.12): E7a-4 yeme-içme vitrin camı + iç mekân eşleme gölgelendiricisi (`world3d/vitrin_ic3d.gd`).
 # Biten işler arşivi
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
+
+- v375: E7a-2 yarımadaya 23 yeni çay bahçesi (sahil/park/meydan, `tools/cay_bahcesi_yay.py`) + dış görünüm (`world3d/cay_bahcesi_dis3d.gd`).
+
+- v374: E7a-4 yeme-içme vitrin camı + iç mekân eşleme gölgelendiricisi (`world3d/vitrin_ic3d.gd`).
 
 - v373: E7a-4 yarımadaya 108 girilebilir yeme-içme mekânı yayıldı, semt başına 7-10, aralar ~100 m (tools/yeme_icme_yay.py, venues "yay":1)
 
