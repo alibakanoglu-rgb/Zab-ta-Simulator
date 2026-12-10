@@ -19,6 +19,7 @@ const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const MY = preload("res://world3d/mekan_yasam.gd")   # v148 İ3: el kaldıran müşteri, mini-oyunlar, müdavim, kapanış, duman (MY.ENABLED)
 const GY = preload("res://world3d/garson_yol.gd")    # v164 G3c: garson masaların arasından dolaşır (GY.ENABLED)
 const EK = preload("res://world3d/mekan_ici_ek.gd")   # v372 E7a-1 kafe + meyhane/balıkçı (EK.ENABLED)
+const CATI = preload("res://world3d/cati_manzara.gd")   # v378 çatı kafe / restoran camlı teras
 const MM = preload("res://world3d/mekan_masa.gd")    # v149 İ3b: oturma, masaya servis, kapanışta sandalye çevirme (MM.ENABLED)
 const PX: float = 8.0
 const DERIN: float = -80.0                  # oda döşemesi (dünya y, m)
@@ -81,6 +82,8 @@ var _root: Node3D = null
 var _mat: StandardMaterial3D
 var _glow: StandardMaterial3D
 var _win: StandardMaterial3D
+var _cati: bool = false                     # v378 çatı kafe: sağ duvar camlı + panorama (cati_manzara.gd)
+var _pano_mat: ShaderMaterial = null
 var _lights: Array = []
 var _seats: Array = []                      # {"p": Vector3 kalça, "yaw", "oyun", "m": Vector2 masa}
 var _npc: Array = []                        # {"d": karakter durumu, "kip", "sd", "n": Node3D, "p": Vector2 yerel}
@@ -272,6 +275,8 @@ func _process(delta: float) -> void:
 		return
 	var nk: float = float(_wd.night_k)
 	_win.emission_energy_multiplier = 1.5 * (1.0 - nk) + 0.25
+	if _pano_mat != null:
+		_pano_mat.set_shader_parameter("gece", nk)
 	_win.emission = Color(0.95, 0.96, 0.9).lerp(Color(0.95, 0.6, 0.3), nk * 0.8)
 	for l in _lights:
 		(l as OmniLight3D).light_energy = 0.7 + 1.1 * nk
@@ -701,6 +706,7 @@ func _kur(v: Dictionary, t: String) -> void:
 	gl.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var wn: SurfaceTool = SurfaceTool.new()
 	wn.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_cati = false
 	match t:
 		"kahvehane":
 			_kahvehane(st, gl, wn)
@@ -712,6 +718,9 @@ func _kur(v: Dictionary, t: String) -> void:
 			EK.kur(self, st, gl, wn)           # v372
 		_:
 			_borekci(st, gl, wn)
+	_pano_mat = null
+	if _cati and CATI.ENABLED:
+		_pano_mat = CATI.kur(self)              # v378 çatı kafe panoraması
 	for pair in [[st, _mat], [gl, _glow], [wn, _win]]:
 		var mi: MeshInstance3D = MeshInstance3D.new()
 		mi.mesh = (pair[0] as SurfaceTool).commit()
@@ -838,7 +847,17 @@ func _oda(st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool, x0: float, x1: floa
 			_b(st, x0 + ix * karo, -0.05, iz * karo, minf(x1, x0 + (ix + 1) * karo), 0.0, minf(d, (iz + 1) * karo), c)
 	var w: float = 0.2
 	_b(st, x0 - w, 0.0, -w, x0, h, d + w, duvar)
-	_b(st, x1, 0.0, -w, x1 + w, h, d + w, duvar)
+	if _cati:
+		# v378 kış bahçesi: 1.0 m korkuluk, üst kiriş, 1.6 m'de bir dikme; aralar açık cam (ötesi panorama)
+		_b(st, x1, 0.0, -w, x1 + w, 1.0, d + w, duvar)
+		_b(st, x1 - 0.05, 1.0, -w, x1 + w, 1.06, d + w, Color(0.2, 0.2, 0.21))
+		_b(st, x1, h - 0.3, -w, x1 + w, h, d + w, duvar)
+		var nd: int = maxi(2, int(d / 1.6))
+		for k in range(nd + 1):
+			var mz: float = d * float(k) / float(nd)
+			_b(st, x1, 1.0, mz - 0.05, x1 + 0.08, h - 0.3, mz + 0.05, Color(0.2, 0.2, 0.21))
+	else:
+		_b(st, x1, 0.0, -w, x1 + w, h, d + w, duvar)
 	_b(st, x0, 0.0, d, x1, h, d + w, duvar)
 	_b(st, x0, h, -w, x1, h + 0.15, d + w, tavan)
 	# lambri (iç yüzlerde ince kaplama)

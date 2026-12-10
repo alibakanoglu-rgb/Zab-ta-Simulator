@@ -12,6 +12,7 @@ extends RefCounted
 # KAPATMA: ENABLED = false → bu mekânlara eskisi gibi girilmez (kapıda menü).
 
 const ENABLED: bool = true
+const CT = preload("res://world3d/cati_manzara.gd")   # v378 çatı kafe
 const NG = preload("res://world3d/mekan_ici_nargile.gd")   # v376 nargile salonu
 const TIP: Array = [
 	["kafe", ["Starkahve", "Kafe", "Kafein", "Pastane", "Boza"]],
@@ -100,6 +101,7 @@ static func menu(mk, m, opts: Array) -> void:
 
 
 static func kur(mk, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
+	mk._cati = CT.cati_mi(String(mk._v.get("n", "")))    # v378: _oda'dan önce
 	if mk.tip == "nargile":
 		NG.kur(mk, st, gl, wn)
 	elif mk.tip == "kafe":

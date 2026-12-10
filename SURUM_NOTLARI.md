@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v378 — 10.12.2026 (test bekliyor)
+- **Çatı kafe ve çatı restoranlarda camlı teras ve manzara (E7a-1b).** Galata Çatı Kafe, Turistik Çatı Restoran ve 4 yeni çatı kafede (Karaköy, Tahtakale, Balat, Samatya; v373 kafelerinden çevrildi) bir duvar boydan cam: 1 m korkuluk, ince dikmeler.
+- Camın ötesinde manzara: Galata/Karaköy/Tahtakale/Balat'tan Haliç ve tepelerinde kubbeli, minareli camileriyle Tarihi Yarımada; Sultanahmet ve Samatya'dan Marmara, karşı yakanın tepeleri ve denizde küçük bir kule. Suda ağır ağır bir vapur geçiyor.
+- Gök saate göre değişiyor: gündüz mavi, akşamüstü turuncu, gece lacivert; gece karşı kıyıda pencere ışıkları, camilerde projektör, suda ışık yansıması.
+- Not: balık-ekmek teknesi zaten v73'ten beri Eminönü'nde var (tekneden alınıp rıhtımda tabureye oturuluyor, gerçekte de öyle); listeden düşüldü.
+- **Test:** Galata Çatı Kafe ya da Karaköy Çatı Kafe'ye gir, sağ duvardaki cama yürü; gece tekrar bak.
+- **Kapatma:** `world3d/cati_manzara.gd` → `ENABLED = false` (çatı mekânları normal salon olur).
+
 ## v377 — 10.12.2026 (test bekliyor)
 - **Cami taşı ve kurşun örtüde kabartma (gerçekçilik işi, L1-d).** Kesme taş duvarlarda derzler artık 1.5 cm içeride: güneş yandan vurunca her blok gölgesiyle ayrı görünüyor, taş kenarları hafif yuvarlak, yüzeyde keski ve aşınma pürüzü var.
 - Almaşık tuğla duvarlarda (Zeyrek, Küçük Ayasofya) tuğla ve kalın harç arası kabarık; sıvalı yüzeylerde yalnız ince pürüz.
