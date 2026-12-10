@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v373 — 10.12.2026 (test bekliyor)
+- **Yarımadaya 108 yeni yeme-içme mekânı yayıldı (E7a-4); hepsine girilebiliyor.** Önce 44 mekân vardı, çoğu Eminönü, Karaköy ve Kumkapı'daydı; Balat, Karagümrük, Çapa, Samatya gibi semtlerde 1-3 tane kalıyordu. Şimdi her semtte 7-10 yeni mekân var, aralarında en az ~100 m mesafe.
+- Mekânlar işlek sokak cephelerinde (caddeye 3 karo içinde, bina dibinde): kıraathane ve okey salonu, esnaf lokantası, kebapçı, dönerci, kokoreççi, börekçi, taş fırın pide, kafe, pastane, meyhane ve balıkçı. Her birinin cephesinde tabelası var, kapısında E ile içeri girilir.
+- Adlar parodi ve semtli ("Balat Kıraathanesi", "Vefa Kafe", "Cankurtaran Meyhanesi", "Gece Kokoreç"...), açıklamaları kısa mahalle gözlemi.
+- Düzeltme: v372 notunda çay bahçeleri kapalı yazıyordu; yanlıştı, Güvercin, Gülhane ve Samatya çay bahçelerine v147'den beri giriliyor. Yarımadada artık 152 yeme-içme mekânından 149'una girilebiliyor.
+- **Test:** Balat ya da Samatya ara sokaklarında yürü; tabelası olan bir lokanta ya da kafenin kapısında E.
+- **Kapatma:** yeni mekânlar veri: geri almak için `data/yarimada/venues.json`'da `"yay":1` olanları sil (ya da `tools/yeme_icme_yay.py` içinde HEDEF'leri 0 yapıp çalıştır). Harita denetimi değişmedi (14 hata).
+
 ## v372 — 10.12.2026 (test bekliyor)
 - **Kafelere girilebiliyor (E7a-1).** Starkahve, Galata Çatı Kafe, Kafein & Duman, Eski Boza Evi gibi mekânlarda kapıda E: ahşap döşeme, tuğla duvar, taş tezgâhlı bar, espresso makinesi ve değirmen, ışıklı pasta vitrini, tebeşir menü, sokağa bakan bar (laptopçular), 2'lik masalar, ortak masa, koltuk köşesi, sarkıt sıcak lambalar. Barista ve masa toplayan garson var.
 - **Meyhane, restoran ve balıkçılara girilebiliyor:** beyaz örtülü masalar (sürahi, ince bardak, meze tabakları), girişte ışıklı meze dolabı, eski İstanbul fotoğrafları; balıkçıda buz tezgâhında balıklar ve duvarda ağ, meyhanede fasıl köşesi (saz, darbuka, fasıl heyeti).
