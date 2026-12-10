@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v392 — 10.12.2026 (test bekliyor)
+- **Kubbeler artık yumurta değil, yarım küre.** Tüm camilerde ve simge yapılarda (ana kubbe, yarım kubbe omuzları, köşe ve revak kubbecikleri, ağırlık kuleleri) kubbeler gerçek boyunun iki katı yüksekti; Godot'nun yarım küre ölçüsü yanlış okunuyordu. Şimdi kubbe yüksekliği yarıçapına eşit, alem tam tepede.
+- Süleymaniye, Sultanahmet ve Yeni Camii'nin silueti gerçeğe yaklaştı: basık, geniş kubbe kademeleri.
+- **Test:** F7 hayalet modla Süleymaniye ve Sultanahmet'in üstünden geç; kubbeler basık yarım küre olmalı, alemler kubbenin üstünde.
+- **Kapatma:** `world3d/landmarks.gd` `_dome()` içinde `s.height = r` → `r * 2.0`.
+
 ## v391 — 10.12.2026 (test bekliyor)
 - **Zabıta aracı mini haritada.** Araç park hâlindeyken mini haritada beyaz-mavi kare olarak görünüyor; uzaktaysa haritanın kenarında yönünü gösteriyor. Aracın nerede kaldığını artık arayıp bulmak gerekmiyor.
 - Araç kullanımını genişletme işi (telsizle aracı çağırma, araçtan işgale müdahale, el freni ve kayma) yapılacaklara A1 olarak en üste eklendi.

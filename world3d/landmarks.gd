@@ -156,7 +156,9 @@ func _cyl(r_top: float, r_bot: float, h: float, seg: int = 16) -> CylinderMesh:
 func _dome(r: float) -> SphereMesh:
 	var s: SphereMesh = SphereMesh.new()
 	s.radius = r
-	s.height = r * 2.0
+	# v392: Godot 4'te yarım kürede "height" yarım kürenin kendi boyu (tam kürenin değil). Eski r * 2 kubbeleri
+	# iki kat yüksek, yumurta gibi yapıyordu (kullanıcı videosu 10.12). Gerçek Osmanlı kubbesi yarım küre: boy = r.
+	s.height = r
 	s.is_hemisphere = true
 	return s
 
