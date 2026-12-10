@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v379 — 10.12.2026 (test bekliyor)
+- **Girilebilir yeme-içme mekânları öteki haritalara da yayıldı (E7a-4).** Eski İstanbul haritasına 55, Antalya'ya 33, Bodrum'a 31, Adana'ya 29 yeni mekân; semt başına 4-5, aralarında 70-85 m. Hepsine kapıdan E ile girilir.
+- Türler: kıraathane, esnaf lokantası, kebapçı/dönerci/köfteci, börekçi/pideci, kafe/pastane, meyhane/balıkçı.
+- Şehre özgü olanlar: Adana'da ciğer kebap salonu, Adana kebap ocağı, bici bici kafe; Antalya'da piyazlı şiş köfte, tandır pide fırını, Kaleiçi kahve kafe; Bodrum'da Ege meyhanesi, ahtapot balıkçısı, beyaz ev kafe.
+- **Test:** Antalya, Bodrum ya da Adana'yı seç; çarşı sokaklarında tabelalı bir mekânın kapısında E.
+- **Kapatma:** veri: ilgili `venues.json`'da `"yay":3` olanları sil (`tools/yeme_icme_bolge.py` yeniden üretir). Harita denetimi değişmedi (14 hata).
+
 ## v378 — 10.12.2026 (test bekliyor)
 - **Çatı kafe ve çatı restoranlarda camlı teras ve manzara (E7a-1b).** Galata Çatı Kafe, Turistik Çatı Restoran ve 4 yeni çatı kafede (Karaköy, Tahtakale, Balat, Samatya; v373 kafelerinden çevrildi) bir duvar boydan cam: 1 m korkuluk, ince dikmeler.
 - Camın ötesinde manzara: Galata/Karaköy/Tahtakale/Balat'tan Haliç ve tepelerinde kubbeli, minareli camileriyle Tarihi Yarımada; Sultanahmet ve Samatya'dan Marmara, karşı yakanın tepeleri ve denizde küçük bir kule. Suda ağır ağır bir vapur geçiyor.

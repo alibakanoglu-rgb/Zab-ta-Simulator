@@ -2,6 +2,8 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v379: E7a-4 eski İstanbul/Antalya/Bodrum/Adana'ya 148 girilebilir yeme-içme mekânı (`tools/yeme_icme_bolge.py`, "yay":3).
+
 - v378: E7a-1b çatı kafe camlı teras + kodla çizilen Haliç/Marmara panoraması (`world3d/cati_manzara.gd`); balık-ekmek teknesi zaten v73'te vardı.
 
 - v377: L1-d cami taşı ve kurşun örtüde gölgelendirici kabartması (derz, yastık, pürüz, kurşun dikişi).
