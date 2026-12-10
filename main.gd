@@ -677,7 +677,16 @@ func chat_ped_at(i: int) -> void:
 
 
 # Devriye eylemi: sonuç hem bildirime hem esnafın konuşma balonuna gider.
+# v388: oyuncu bir iç mekânda (mekân/cami/çarşı) mı — dışarıdaki işgaller ve yazılar o sırada yok sayılır
+func _icerde() -> bool:
+	if w3d == null:
+		return false
+	return (w3d.mekan != null and w3d.mekan.inside) or (w3d.carsi != null and w3d.carsi.inside)
+
+
 func _patrol_act(collect: bool) -> void:
+	if _icerde():
+		return
 	var at: Vector2 = player.position
 	if w3d.odak != null:
 		var ot: Vector2 = w3d.odak.esnaf_target()
@@ -1431,6 +1440,10 @@ func _update_hud() -> void:
 	var kyp: Dictionary = kuruyemis.hud_prompt()
 	if not kyp.is_empty():
 		st.merge(kyp, true)                    # v82: Yemiş kuruyemişçileri
+	if _icerde():
+		st.erase("prompt")                     # v388: iç mekânda dışarıdaki işgal/mekân/araç yazısı görünmez
+		st.erase("prompt_sub")
+		st.erase("prompt_key")
 	if w3d.carsi != null:
 		var cpp2: Dictionary = w3d.carsi.hud_prompt()
 		if not cpp2.is_empty():

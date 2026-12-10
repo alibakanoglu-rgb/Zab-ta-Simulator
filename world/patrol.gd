@@ -23,6 +23,10 @@ func reload() -> void:
 	_rng.seed = 42
 	var d: Dictionary = Game.load_dict(Game.rpath("devriye.json"))
 	kinds = d.get("kinds", [])
+	_camiler.clear()
+	for v in Game.venues:
+		if (v as Dictionary).has("_cami"):
+			_camiler.append(v["_cami"])
 	for s in d.get("spots", []):
 		_spawn_spot(int(s["id"]), int(s["n"]), float(s["r"]))
 	queue_redraw()
@@ -37,12 +41,40 @@ func _spawn_spot(id: int, n: int, r: float) -> void:
 	while placed < n and tries < n * 15:
 		tries += 1
 		var p = c + Vector2(_rng.randf_range(-r, r), _rng.randf_range(-r, r)) * Game.WORLD_SCALE
-		if Game.is_land(p):
+		if uygun_yer(p):
 			var ki = _rng.randi() % kinds.size()
 			var k: Dictionary = kinds[ki]
 			items.append({"pos": p, "kind": String(k["n"]), "icon": int(k.get("icon", mini(ki, 4))), "color": Color(String(k["c"])),
 				"lines": k.get("lines", []), "spot": id, "state": 0})
 			placed += 1
+
+
+# v388 (kullanıcı 10.12 "yan görevler saçma yerlerde çıkmasın, cami içinde kaldırım işgali"): işgal yalnız
+# kaldırım/sokak (1), meydan (2) ve rıhtımda (8) çıkar; cadde (araç yolu), park, ray, köprü, kum olmaz. Cami ve anıt
+# (LANDMARK 11) karosuna 9 m'den yakın olmaz (avlu ve cami içi), bir engelin (direk, bank, duvar) içine düşmez.
+# Kapatma: SINIF = false (eski: yürünür her yer).
+const SINIF: bool = true
+const IZINLI: Array = [1, 2, 8]
+const CP = preload("res://world3d/cami_plan.gd")
+var _camiler: Array = []     # cami_plan planları (harim+avlu karoları meydana çevrildiği için karo türü yetmez)
+
+
+func uygun_yer(p: Vector2) -> bool:
+	if not Game.is_land(p):
+		return false
+	if not SINIF:
+		return true
+	if not IZINLI.has(Game.tile_type(p)):
+		return false
+	for a in 8:
+		if Game.tile_type(p + Vector2.from_angle(a * TAU / 8.0) * 72.0) == 11:
+			return false
+	if Game.solid_at(p, 5.0):
+		return false
+	for pl in _camiler:
+		if CP.alanda(pl, p, 3.0):
+			return false
+	return true
 
 
 # Gün değişince toplanan eşyaların bir kısmı geri gelir (esnaf inatçıdır).

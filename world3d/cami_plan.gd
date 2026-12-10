@@ -134,6 +134,20 @@ static func _score(land: Image, pl: Dictionary, rs: Array) -> float:
 
 
 # Caminin planı (mekân sözlüğünde "_cami" olarak saklanır): o = asıl mekân noktası (px), yaw, off (yerel m kayma), s, rs.
+# v388: dünya pikseli p bu caminin harim / son cemaat / avlu / kaide alanında mı (pay: metre). patrol.gd işgali buraya koymaz.
+static func alanda(pl: Dictionary, p: Vector2, pay: float = 2.0) -> bool:
+	var wm: Vector2 = (p - Vector2(pl["o"])) / M_PX
+	var yaw: float = float(pl["yaw"])
+	var off: Vector2 = pl["off"]
+	var lx: float = wm.x * cos(yaw) - wm.y * sin(yaw) - off.x
+	var lz: float = wm.x * sin(yaw) + wm.y * cos(yaw) - off.y
+	for r0 in pl["rs"]:
+		var r: Array = r0
+		if absf(lx - float(r[0])) <= float(r[2]) + pay and absf(lz - float(r[1])) <= float(r[3]) + pay:
+			return true
+	return false
+
+
 static func plan(v: Dictionary, land: Image, ws: Vector2) -> Dictionary:
 	if v.has("_cami"):
 		return v["_cami"]

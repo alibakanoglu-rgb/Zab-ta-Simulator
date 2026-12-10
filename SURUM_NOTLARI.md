@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v388 — 10.12.2026 (test bekliyor)
+- **Kaldırım işgalleri yalnız uygun yerde çıkıyor.** Masa, sandalye, tezgâh artık yalnız kaldırım/sokak, meydan ve rıhtımda; araç yolu, park, ray, köprü ve kumda çıkmaz. Engellerin (direk, bank, duvar) içine düşmez.
+- **Cami içinde ve avlusunda işgal yok.** v369'da cami harimi ve avlusu haritada meydan sayıldığı için işgaller Yeni Camii'nin içine düşüyordu; artık her caminin harim, son cemaat yeri, avlu ve kaide alanı 3 m payla dışarıda tutuluyor, anıt karolarına 9 m'den yakın işgal çıkmıyor.
+- **İç mekândayken dışarının yazıları görünmüyor.** Camide, kahvehanede, çarşıda dışarıdaki "Kaldırım işgali", mekân adı ya da araç yazısı çıkmaz; Q ile uyarı da çalışmaz.
+- **Test:** Yeni Camii'ye gir, alttaki kartta yalnız caminin kendi yazıları olmalı; Eminönü meydanında işgaller caminin dışında, meydanda.
+- **Kapatma:** `world/patrol.gd` `const SINIF: bool = true` → false.
+
 ## v387 — 10.12.2026 (test bekliyor)
 - **Kamerayla yukarı bakılabiliyor.** Fareyi yukarı itince kamera eskiden yatay çizgide duruyordu; artık yere yakın kalıp başını kaldırıyor (yaklaşık 70°'ye kadar): minareler, kubbeler, cami içinde kubbe ve avize görülebilir.
 - Birinci şahıs bakışta (V) yukarı bakış sınırı ~77°'ye çıktı; omuz üstü nişan bakışında da biraz yukarı bakılabiliyor.
