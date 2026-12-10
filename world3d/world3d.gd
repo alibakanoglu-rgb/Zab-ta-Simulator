@@ -385,6 +385,9 @@ func setup(m) -> void:
 	var vitrin_ic = preload("res://world3d/vitrin_ic3d.gd").new()   # v374 yeme-içme vitrin camı + iç mekân eşleme (ENABLED)
 	add_child(vitrin_ic)
 	vitrin_ic.setup(self)
+	kapalicarsi = preload("res://world3d/kapalicarsi_dis3d.gd").new()   # v393 Kapalıçarşı tonozları, kubbeleri, kapıları (ENABLED)
+	add_child(kapalicarsi)
+	kapalicarsi.setup(self)
 	var cay_dis = preload("res://world3d/cay_bahcesi_dis3d.gd").new()   # v375 çay bahçesi dış görünümü (ENABLED)
 	add_child(cay_dis)
 	cay_dis.setup(self)
@@ -1065,6 +1068,8 @@ func _update_camera(delta: float) -> void:
 			break
 	var pos: Vector3 = target + dir * use
 	var bak: Vector3 = target + Vector3.UP * (dist * tan(maxf(0.0, 0.05 - pitch) * 1.6))   # v387 yukarı bakış
+	if kapalicarsi != null:
+		pos = kapalicarsi.cam_fix(pos, target)   # v393: çarşı sokağında kamera tonozun altında
 	if carsi != null and carsi.inside:
 		pos = carsi.cam_fix(target + dir * dist, target)   # v75: kamera çarşı koridorunda, tonozun altında
 	if mekan != null and mekan.inside:
@@ -1100,6 +1105,7 @@ var metro_giris = null                # v63 yer altı hat girişleri (main._open
 var tram3d = null                     # v107 eklemli T1 (world3d/tramvay3d.gd; hide_v iç mekân kancası)
 var vapur3d = null                    # v64 vapur iskeleleri + güverte (oyuncuyu güverteye koyar)
 var eminonu = null                    # v73 Eminönü (v75: tekneye E ile sipariş, çarşı tabanı)
+var kapalicarsi = null                # v393 Kapalıçarşı dış yapı + tonoz altı kamera
 var mekan = null                      # v146 İ1 mekân içleri (kahvehane, lokanta, ocakbaşı, börekçi)
 var carsi = null                      # v75 Mısır Çarşısı içi (içerideyken kamera/zemin/yürünür alan)
 var guvercin = null                   # v72 güvercin sürüleri (v74: main E ile yem al / at)

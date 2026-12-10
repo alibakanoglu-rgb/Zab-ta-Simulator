@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v393 — 10.12.2026 (test bekliyor)
+- **Kapalıçarşı yapıldı ve girilebiliyor.** Eskiden çarşının kapı noktası koca bina bloğunun ortasında kalıyordu (varılamıyordu); etraf da 4-5 katlı apartman cepheli sokaklardı. Şimdi gerçek alanına yakın 204 x 156 m'lik bir ayak izi (gerçekte ~30.700 m², 66 sokak) tek katlı taş dükkân sıralarına dönüştü.
+- **Sokakların üstü kapalı.** Çarşı sokaklarının üstünde beşik tonoz var: içi krem, her 6 m'de kırmızı-krem taşlı kemer kuşağı, tepeden sarkan mozaik fenerler (gece yanar). Kavşaklarda düz örtü. Kamera tonozun altında kalıyor.
+- Damda kurşun kubbecikler, ortada Cevahir Bedesteni havasında daha büyük, kasnaklı kubbe kümesi.
+- **Kapılar:** çarşıya dış sokaktan girilen her yerde taş kapı var (kırmızı-krem kemer, korniş, yeşil-altın tuğra levhası). Batıdaki kapı (Beyazıt tarafı) çarşının noktası: kapıda E ile Kuyumcular Caddesi içi açılıyor.
+- **Test:** haritada Kapalıçarşı'yı seç, batı kapısına git, tonozlu sokaklarda dolaş; kapıda E. F7 ile üstten kubbeleri gör.
+- **Risk:** tonozun altında yağmur damlası düşebilir; kapı ayakları sokak kenarına biraz taşabilir. **Kapatma:** `world3d/kapalicarsi_dis3d.gd` `const ENABLED: bool = true` → false.
+
 ## v392 — 10.12.2026 (test bekliyor)
 - **Kubbeler artık yumurta değil, yarım küre.** Tüm camilerde ve simge yapılarda (ana kubbe, yarım kubbe omuzları, köşe ve revak kubbecikleri, ağırlık kuleleri) kubbeler gerçek boyunun iki katı yüksekti; Godot'nun yarım küre ölçüsü yanlış okunuyordu. Şimdi kubbe yüksekliği yarıçapına eşit, alem tam tepede.
 - Süleymaniye, Sultanahmet ve Yeni Camii'nin silueti gerçeğe yaklaştı: basık, geniş kubbe kademeleri.

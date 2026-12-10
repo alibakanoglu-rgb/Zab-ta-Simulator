@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v393: Ali 10.12: Kapalıçarşı dış yapı (204x156 m tek katlı dükkân sırası, beşik tonozlu sokaklar, fenerler, kubbeler, taş kapılar, kapı noktası batı kapısına; kapalicarsi_dis3d.gd).
 - v392: Ali videosu 10.12: yumurta kubbeler düzeldi (landmarks._dome yarım küre boyu r).
 - v391: Ali 10.12: zabıta aracı mini haritada işaretli (ui/minimap.gd arac); A1 araç kullanımı SIRADAKİ'ye eklendi.
 - v390: ACİL (Ali 10.12): cami içi aydınlatma (ızgara dolgu ışıkları, kubbe dolgusu, avize ışığı; mekan_ici3d ışık meta k) ve tek parça halı.

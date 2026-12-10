@@ -71,6 +71,7 @@ const AE = preload("res://world3d/ahsap_ev3d.gd")    # v102 Ö3 Üsküdar ahşap
 const CS = preload("res://world3d/carsi3d.gd")       # v103 Ö3 Eminönü çarşı zemin katı (CS.ENABLED)
 const KO = preload("res://world3d/kose3d.gd")        # v104 Ö3b kavisli köşe balkonu, Üsküdar köşe cumbası (KO.ENABLED)
 const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
+const KC = preload("res://world3d/kapalicarsi_dis3d.gd")   # v393 Kapalıçarşı (KC.ENABLED)
 const BD = preload("res://world3d/baca_dumani3d.gd")  # v204 çatı bacaları + duman (BD.ENABLED)
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
@@ -112,6 +113,8 @@ func reset(w: int, h: int) -> void:
 func kind_of(tx: int, ty: int) -> int:
 	if tx < 0 or ty < 0 or tx >= _w or ty >= _h:
 		return APT
+	if KC.icinde(tx, ty):
+		return STONE                            # v393: Kapalıçarşı tek katlı taş dükkân sırası
 	var i: int = ty * _w + tx
 	var v: int = _type[i]
 	if v != 255:
@@ -157,6 +160,8 @@ func _road_near(x0: int, y0: int, x1: int, y1: int) -> bool:
 
 # Üst kat sayısı (zemin kat hariç).
 func _floors(k: int, tx: int, ty: int) -> int:
+	if KC.icinde(tx, ty):
+		return 0                                # v393: Kapalıçarşı tek kat
 	if PC.ENABLED and k != PLAZA:
 		var a: Vector2i = _pc.anchor(tx, ty)
 		tx = a.x
