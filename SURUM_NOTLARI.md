@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v387 — 10.12.2026 (test bekliyor)
+- **Kamerayla yukarı bakılabiliyor.** Fareyi yukarı itince kamera eskiden yatay çizgide duruyordu; artık yere yakın kalıp başını kaldırıyor (yaklaşık 70°'ye kadar): minareler, kubbeler, cami içinde kubbe ve avize görülebilir.
+- Birinci şahıs bakışta (V) yukarı bakış sınırı ~77°'ye çıktı; omuz üstü nişan bakışında da biraz yukarı bakılabiliyor.
+- **Test:** Yeni Camii avlusunda fareyi yukarı it, minare ucunu gör; cami içinde kubbeye bak.
+- **Kapatma:** `world3d/world3d.gd` `const PITCH_MIN: float = -0.75` → 0.05.
+
 ## v386 — 10.12.2026 (test bekliyor)
 - **Zabıta aracı gerçekten sürülebiliyor.** Araç amirliğin yakınında artık ilk boş köşeye kuzeye bakarak değil, yola ve yolun yönüne paralel, önü arkası 6 m boş olacak şekilde park ediliyor (eskiden dar ara sokakta sıkışıp kalıyordu).
 - Duvara sürtünce araç geri sekip durmak yerine duvar boyunca kayıyor; köşeyi sıyırırsan yoluna devam edersin. Dar yerde gaz/geri + direksiyonla yavaş manevra yapılabiliyor; sıkışık doğarsa her yöne çıkabiliyor.

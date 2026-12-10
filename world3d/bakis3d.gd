@@ -128,7 +128,7 @@ func _first(cam: Camera3D, delta: float) -> void:
 		return
 	_wd.player_root.visible = false
 	var yaw: float = float(_wd.yaw)
-	var el: float = 0.6 - float(_wd.pitch) * 1.25           # fare aşağı → aşağı bak
+	var el: float = clampf(0.6 - float(_wd.pitch) * 1.25, -1.3, 1.35)   # fare aşağı → aşağı bak (v387: yukarı ~77°)
 	var moving: bool = m.last_move.length() > 0.01 and not bool(m.on_scooter)
 	var ph: float = float(_wd._walk_phase)
 	var sway: float = sin(ph * 0.5) * 0.035 if moving else 0.0

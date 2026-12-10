@@ -43,6 +43,9 @@ var env: Environment
 var sky_mat: ProceduralSkyMaterial
 var yaw: float = 0.0
 var pitch: float = 0.55
+# v387 (kullanıcı 10.12 "kafamı yukarı kaldıramıyorum"): pitch 0.05'in altına inince kamera yere yakın kalır,
+# bakış noktası yukarı kalkar (en çok ~70°). Kapatma: PITCH_MIN = 0.05.
+const PITCH_MIN: float = -0.75
 var player_root: Node3D
 var scooter: Node3D
 var body_mat: ShaderMaterial
@@ -854,7 +857,7 @@ func zoom(d: float) -> void:
 
 func look(rel: Vector2) -> void:
 	yaw -= rel.x * 0.0035 * mouse_k
-	pitch = clampf(pitch + rel.y * 0.003 * mouse_k, 0.05, 1.3)
+	pitch = clampf(pitch + rel.y * 0.003 * mouse_k, PITCH_MIN, 1.3)   # v387: yukarı bakış (eski alt sınır 0.05)
 
 
 # Kamerayı oyuncunun etrafındaki en açık yöne çevir (başlangıçta duvara bakmasın).
@@ -1050,7 +1053,7 @@ func _update_camera(delta: float) -> void:
 		dist = cam_dist + 3.5
 		# araç sürerken kamera yavaşça aracın arkasına döner
 		yaw = lerp_angle(yaw, -float(main.car.rotation), clampf(delta * 2.5, 0.0, 1.0))
-	var dir: Vector3 = Basis(Vector3.UP, yaw) * (Basis(Vector3.RIGHT, -pitch) * Vector3(0.0, 0.0, 1.0))
+	var dir: Vector3 = Basis(Vector3.UP, yaw) * (Basis(Vector3.RIGHT, -maxf(pitch, 0.05)) * Vector3(0.0, 0.0, 1.0))
 	# kamera binanın içine girmesin: hedeften dışa doğru örnekle
 	var use: float = dist
 	for i in range(1, 11):
@@ -1061,6 +1064,7 @@ func _update_camera(delta: float) -> void:
 			use = maxf(1.2, dist * f - 0.8)
 			break
 	var pos: Vector3 = target + dir * use
+	var bak: Vector3 = target + Vector3.UP * (dist * tan(maxf(0.0, 0.05 - pitch) * 1.6))   # v387 yukarı bakış
 	if carsi != null and carsi.inside:
 		pos = carsi.cam_fix(target + dir * dist, target)   # v75: kamera çarşı koridorunda, tonozun altında
 	if mekan != null and mekan.inside:
@@ -1072,13 +1076,13 @@ func _update_camera(delta: float) -> void:
 		else:
 			cam.global_position = cam.global_position.lerp(pos, clampf(delta * 12.0, 0.0, 1.0))
 		if cam.global_position.distance_to(target) > 0.2:
-			cam.look_at(target, Vector3.UP)
+			cam.look_at(bak, Vector3.UP)
 		return
 	if vapur_salon != null and vapur_salon.inside():
 		pos = vapur_salon.cam_fix(pos)        # v71: salonun içinde kal, gecikmesiz (vapur hızla gidiyor)
 		cam.global_position = pos
 		if pos.distance_to(target) > 0.2:
-			cam.look_at(target, Vector3.UP)
+			cam.look_at(bak, Vector3.UP)
 		return
 	pos = main.ust_gecit.cam_fix(pos, target)   # v87: üst geçitte kamera çatının altında
 	if _clock < 0.2 or _cam_snap:
@@ -1087,7 +1091,7 @@ func _update_camera(delta: float) -> void:
 	else:
 		cam.global_position = cam.global_position.lerp(pos, clampf(delta * 10.0, 0.0, 1.0))
 	if cam.global_position.distance_to(target) > 0.2:
-		cam.look_at(target, Vector3.UP)
+		cam.look_at(bak, Vector3.UP)
 
 
 var _cam_snap: bool = false
