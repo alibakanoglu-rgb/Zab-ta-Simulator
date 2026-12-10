@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v383 — 10.12.2026 (test bekliyor)
+- **Yerdeki tekrar eden oval lekeler kalktı.** Yağmur sonrası su birikintileri artık düzenli bir ızgara gibi her 7-8 metrede bir aynı oval değil; çukur ve kenar diplerine rastgele dağılan, farklı boyda düzensiz su birikintileri.
+- **Gece yerde yanan sarı ovaller kalktı.** Birikintiler kendi kendine ışık saçıyordu; artık yalnız sokak lambasını ve gökyüzünü yansıtıyor.
+- **Test:** yağmurlu ya da yağmur sonrası bir gecede meydanda dolaş; yerde aynı aralıkla tekrar eden leke ya da sarı parlama görmemelisin.
+- **Kapatma:** `world3d/islak_yansima3d.gd` başındaki ENABLED (yansımalar); zemin deseni `world3d/city.gdshader` içinde `birikinti()`.
+
 ## v382 — 10.12.2026 (test bekliyor)
 - **Camilere içeri girilebiliyor (L1-a).** Süleymaniye, Sultanahmet, Yeni Camii, Ayasofya, Rüstem Paşa ve öteki camilerde avludaki kapı noktasında E. Ölçüler gerçek (data/camiler.json): Süleymaniye'de 27.4 m çaplı kubbenin tepesi yerden 49.5 m.
 - İçeride: dört fil ayağı, pandantif halkası, pencereli kasnak ve kalem işli kubbe (göbek madalyonu, 16 dilim rumi motifi, etekte yazı kuşağı); kıble duvarında mukarnaslı mermer mihrap ve iki şamdan, 14 basamaklı minber ve külahlı köşkü, vaaz kürsüsü, müezzin mahfili, kapıda ayakkabılık.

@@ -32,6 +32,22 @@ varying vec3 wpos;
 varying vec3 wnrm;
 varying float arazi_y;
 
+// v383: birikinti deseni (gerçekçi): iki katlı değer gürültüsü; seyrek (~%8), farklı boyda, düzensiz kenarlı.
+// Eski sin x sin deseni her 7.5 m'de bir aynı ovali tekrarlıyordu (kullanıcı ekran görüntüsü 10.12).
+float pud_h(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+float pud_vn(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(pud_h(i), pud_h(i + vec2(1.0, 0.0)), f.x), mix(pud_h(i + vec2(0.0, 1.0)), pud_h(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float birikinti(vec2 xz) {
+	float n = pud_vn(xz * 0.11) * 0.6 + pud_vn(xz * 0.37 + vec2(17.3, 5.1)) * 0.28 + pud_vn(xz * 1.3 + vec2(3.7, 9.2)) * 0.12;
+	return smoothstep(0.66, 0.74, n);
+}
+
 float rnd(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 }
@@ -550,11 +566,11 @@ void fragment() {
 	if (wet > 0.001) {
 		if (!wall && wnrm.y > 0.5 && wpos.y < 0.5) {
 			// zemin: koyulaşır, yer yer gökyüzünü yansıtan birikinti
-			float n = sin(wpos.x * 0.83 + sin(wpos.z * 0.31) * 2.0) * sin(wpos.z * 0.71 + sin(wpos.x * 0.27) * 2.0);
-			float pud = smoothstep(0.45, 0.75, n) * wet;
+			float pud = birikinti(wpos.xz) * wet;   // v383: seyrek, düzensiz birikinti
 			c *= 1.0 - 0.38 * wet;
 			c = mix(c, vec3(0.46, 0.5, 0.56) * (1.0 - night * 0.75), pud * (islak_parlak > 0.5 ? 0.3 : 0.5));
-			em += pud * night * 0.35;               // gece lamba ışığı birikintide parlar
+			// v383: eski "gece birikinti parlar" ışıması kaldırıldı (ışık kaynağı olmadan sarı oval lekeler yapıyordu);
+			// gece birikintide yalnız gerçek ışıkların yansıması görünür (islak_yansima3d + SSR).
 			rough = mix(rough, 0.25, wet);
 			if (islak_parlak > 0.5) {
 				// v188: ıslak asfalt hafif, birikinti ayna gibi yansır (SSR Yüksek'te lambaları da yansıtır)

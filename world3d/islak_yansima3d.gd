@@ -75,13 +75,27 @@ varying vec3 wp;
 void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
+// v383: birikinti deseni (gerçekçi): iki katlı değer gürültüsü; seyrek (~%8), farklı boyda, düzensiz kenarlı.
+// Eski sin x sin deseni her 7.5 m'de bir aynı ovali tekrarlıyordu (kullanıcı ekran görüntüsü 10.12).
+float pud_h(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+float pud_vn(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(pud_h(i), pud_h(i + vec2(1.0, 0.0)), f.x), mix(pud_h(i + vec2(0.0, 1.0)), pud_h(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float birikinti(vec2 xz) {
+	float n = pud_vn(xz * 0.11) * 0.6 + pud_vn(xz * 0.37 + vec2(17.3, 5.1)) * 0.28 + pud_vn(xz * 1.3 + vec2(3.7, 9.2)) * 0.12;
+	return smoothstep(0.66, 0.74, n);
+}
 void fragment() {
 	// UV.y = 0 ışık tarafı, 1 kamera tarafı; COLOR.a = tohum
 	float x = (UV.x - 0.5) * 2.0;
 	float y = UV.y;
 	// v280: city.gdshader birikinti deseni (aynı formül) — birikintide ayna gibi keskin
-	float n = sin(wp.x * 0.83 + sin(wp.z * 0.31) * 2.0) * sin(wp.z * 0.71 + sin(wp.x * 0.27) * 2.0);
-	float pud = smoothstep(0.45, 0.75, n) * step(wp.y, 0.5) * keskin;
+	float pud = birikinti(wp.xz) * step(wp.y, 0.5) * keskin;   // v383: city.gdshader ile aynı desen
 	float yan = mix(exp(-x * x * 5.0), exp(-x * x * 26.0) * 1.15 + exp(-x * x * 6.0) * 0.25, pud);
 	float boy = smoothstep(0.0, 0.2, y) * (1.0 - smoothstep(0.35, 1.0, y));
 	float dal = 0.7 + 0.3 * sin(y * 46.0 + TIME * 5.0 + COLOR.a * 40.0) * sin(y * 17.0 - TIME * 3.0);

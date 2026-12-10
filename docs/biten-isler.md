@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v383: ACİL (Ali 10.12): yerdeki tekrar eden oval birikinti deseni ve gece sarı oval parlamalar düzeltildi (city.gdshader + islak_yansima3d birikinti()).
 - v382: L1-a cami içi (gerçek ölçülü harim, kubbe kalem işi, mihrap, minber, kürsü, mahfil, avize çemberi; `ic_sablon/cami_ici3d.gd`).
 
 - v381: E7a-4 ayaklı tabelalı tek katlı mekânlara vitrin camı; E7a (yeme-içme girilebilir + yayılım) tamamlandı.
