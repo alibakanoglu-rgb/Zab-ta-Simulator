@@ -1,0 +1,66 @@
+shader_type spatial;
+// v370 cami taş malzemesi (world3d/cami_malzeme.gd). Dünya koordinatında kesme taş sıraları: 52 cm sıra,
+// şaşırtmalı 1.15 m blok, blok başına ton, koyu derz, yağmur izi ve kir. desen 1: Bizans almaşık tuğla
+// (tuğla sıraları + taş hatıl, kalın açık harç); desen 2: sıva (blok yok, lekeli). 90-220 m arasında düz renge söner.
+// gece > 0: projektör aydınlatması (sıcak beyaz, aşağıdan yukarı hafif azalan).
+uniform vec3 albedo : source_color = vec3(0.84, 0.8, 0.72);
+uniform float desen = 0.0;
+uniform float gece = 0.0;
+varying vec3 wp;
+varying vec3 wn;
+
+void vertex() {
+	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+float h21(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+float vn(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+void fragment() {
+	vec3 n = normalize(wn);
+	vec2 uv;
+	if (abs(n.y) > 0.7) {
+		uv = wp.xz;
+	} else {
+		vec2 t = normalize(vec2(-n.z, n.x) + vec2(0.0001, 0.0));
+		uv = vec2(dot(wp.xz, t), wp.y);
+	}
+	float tug = step(0.5, desen) * (1.0 - step(1.5, desen));
+	float siva = step(1.5, desen);
+	float ch = mix(0.52, 0.3, tug);
+	float bl = mix(1.15, 0.62, tug);
+	float row = floor(uv.y / ch);
+	float off = fract(row * 0.5) * bl + h21(vec2(row, 3.1)) * 0.3;
+	float u = uv.x + off;
+	float ci = floor(u / bl);
+	vec2 f = vec2(fract(u / bl) * bl, fract(uv.y / ch) * ch);
+	float dz = mix(0.02, 0.045, tug);
+	float jm = min(min(f.x, bl - f.x), min(f.y, ch - f.y));
+	float joint = (1.0 - smoothstep(dz * 0.5, dz, jm)) * (1.0 - siva);
+	float bh = h21(vec2(ci, row));
+	vec3 c = albedo * (0.93 + 0.12 * bh * (1.0 - siva));
+	float hatil = tug * step(mod(row, 8.0), 1.5);
+	c = mix(c, vec3(0.8, 0.76, 0.68), hatil * 0.85);
+	float st = vn(vec2(uv.x * 0.7, wp.y * 0.06));
+	float dirt = vn(uv * 0.35);
+	c *= 0.9 + 0.12 * st;
+	c *= 0.94 + 0.08 * dirt;
+	c *= 1.0 - siva * 0.1 * vn(uv * 1.3);
+	vec3 harc = mix(albedo * 0.62, vec3(0.8, 0.76, 0.68), tug);
+	c = mix(c, harc, joint);
+	float fade = smoothstep(90.0, 220.0, length(VERTEX));
+	c = mix(c, albedo * (0.96 + 0.06 * dirt), fade);
+	ALBEDO = c;
+	ROUGHNESS = 0.88 - 0.08 * bh;
+	float havuz = 0.75 + 0.25 * vn(vec2(uv.x * 0.08, 0.5));
+	EMISSION = c * vec3(1.0, 0.82, 0.56) * gece * 0.3 * havuz;
+}

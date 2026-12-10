@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v370 — 10.12.2026 (test bekliyor)
+- **Camilerin taşı artık kesme taş (gerçekçilik turu).** Duvar, minare, kasnak ve avlu revakları 52 cm'lik sıralar hâlinde şaşırtmalı bloklarla örülü görünüyor: blok başına ton farkı, koyu derz, yağmur izi ve kir lekesi.
+- **Zeyrek ve Küçük Ayasofya Bizans usulü almaşık duvarlı** (tuğla sıraları arasında taş hatıl, kalın açık harç); **Ayasofya lekeli sıva.**
+- **Kubbeler ve külahlar kurşun levha kaplı:** 0,9 × 1,6 m levhalar, açık renkli bindirme dikişleri, beyazımsı oksit lekeleri ve yarı metal parıltı. Bu bütün simge yapıların kurşun örtüsüne uygulanıyor.
+- **Gece projektör aydınlatması:** akşam 18.30-20.00 arası yavaşça yanıyor, sabah söniyor; duvarlar sıcak beyaz, kubbeler hafif altın tonda.
+- Desen yakında görünür, 90-220 m arasında düz renge geçer (uzakta titreme yok). **Test:** öğlen Süleymaniye avlusunda duvara yaklaş, sonra akşamı bekle (ya da saati ilerlet) ve Haliç'ten bak.
+- **Riskler:** eğri yüzeylerde (kasnak, minare) blok sıraları yer yer kayık görünebilir. **Kapatma:** `world3d/cami_malzeme.gd` → `ENABLED = false`.
+
 ## v369 — 10.12.2026 (test bekliyor)
 - **Camiler artık gerçek ölçüde (L1).** Süleymaniye'nin kubbesi 27,4 m çapında, 49,5 m yüksekte; dört minaresi 76 ve 56 m, toplam 10 şerefe. Sultanahmet 6 minare (16 şerefe), 23,5 m kubbe, dört yarım kubbe. Yeni Cami, Ayasofya, Rüstem Paşa ve yarımadanın 15 mahalle camisi de kendi ölçüsünde (OSM bina izinden). Önceden hepsi aynı kalıptan ve yarı boyuttaydı.
 - **Camiler kıbleye dönük, avlu arkada:** revaklı avlu (üç kapı, kubbecik sırası, şadırvan) yürünebilir; E ile caminin etkileşimi artık avludan ya da kapının önünden.

@@ -11,6 +11,7 @@ const GK = preload("res://world3d/gokdelen3d.gd")      # v113 H11 Şişli gökde
 const YC = preload("res://world3d/yapi_carpisma.gd")   # v166 P1 simge yapı çarpışması (YC.ENABLED)
 const CP = preload("res://world3d/cami_plan.gd")      # v369 L1 cami planı/ölçüleri
 const C3 = preload("res://world3d/cami3d.gd")         # v369 L1 gerçek ölçülü cami çizimi
+const CM = preload("res://world3d/cami_malzeme.gd")   # v370 cami taş/kurşun malzemesi + gece ışığı
 var hands: Array = []                              # v47: saat kulesi akrep/yelkovan [[akrep, yelkovan], ...]
 var _clock_min: int = -1
 
@@ -116,7 +117,8 @@ func _merge() -> void:
 	for key2 in groups:
 		var out: MeshInstance3D = MeshInstance3D.new()
 		out.mesh = (groups[key2] as SurfaceTool).commit()
-		out.material_override = _mat(key2)
+		var sm: Material = CM.mat_for(key2) if CM.ENABLED else null   # v370 taş/kurşun shader (cami_malzeme.gd ENABLED)
+		out.material_override = sm if sm != null else _mat(key2)
 		add_child(out)
 
 
@@ -241,6 +243,7 @@ func _monument(p: Vector3, gate: bool) -> void:
 
 # v47: saat kulesi kolları oyun saatini gösterir (dakikada bir güncellenir).
 func _process(_d: float) -> void:
+	CM.tick()
 	if hands.is_empty():
 		return
 	var mins: int = int(Game.hour() * 60.0)

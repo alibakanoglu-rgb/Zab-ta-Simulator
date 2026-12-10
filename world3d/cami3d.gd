@@ -11,6 +11,7 @@ extends RefCounted
 const CP = preload("res://world3d/cami_plan.gd")
 const LD = preload("res://world3d/landmark_detail3d.gd")
 const TR = preload("res://world3d/terrain3d.gd")
+const CM = preload("res://world3d/cami_malzeme.gd")
 const LEAD: Color = Color(0.52, 0.58, 0.63)
 const DARK: Color = Color(0.12, 0.13, 0.15)
 const MARBLE: Color = Color(0.9, 0.89, 0.86)
@@ -39,6 +40,8 @@ static func build(L, v: Dictionary) -> void:
 			continue
 		L.remove_child(nd)
 		pivot.add_child(nd)
+	if CM.ENABLED:
+		CM.kaydet(pivot, String(s["renk"]))   # v370 taş deseni (cami_malzeme.gd)
 
 
 static func _b(L, c: Vector3, sz: Vector3, col: Color) -> MeshInstance3D:
