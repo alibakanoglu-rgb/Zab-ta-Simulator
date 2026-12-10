@@ -464,6 +464,8 @@ func _on_key(k: int) -> void:
 			title.open_pause()
 		KEY_M, KEY_TAB:
 			_toggle_map()
+		KEY_R:
+			missions.cila.yeniden_dene()          # v385: başarısız ana görevi yeniden dene
 		KEY_P:
 			phone.toggle()
 			Sfx.play("tik", -8.0)
@@ -1310,7 +1312,7 @@ func _update_hud() -> void:
 		"energy": Game.energy,
 		"stats": "Amir %d   ·   Esnaf %d   ·   Vicdan %d" % [Game.amir, Game.esnaf, Game.vicdan],
 		"unread": phone.unread_count(),
-		"objective": yan_gorev.objective_text() if yan_gorev.aktif_mi() else missions.objective_text(),
+		"objective": yan_gorev.hud_hedef(missions),   # v385: başarısız görev kartı (yan_gorev.gd)
 	}
 	if on_scooter:
 		st["stats"] = String(st["stats"]) + "   ·   SCOOTER"

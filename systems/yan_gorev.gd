@@ -32,6 +32,8 @@ var _bant: Label = null
 var _bant_alt: Label = null
 var _bant_t: float = 0.0
 var _saat_uyarildi: bool = false
+var _bas_t: float = 0.0                 # v385: başarısızlıktan sonra HUD kartı birkaç saniye kırmızı kalır
+var _bas_metin: String = ""
 
 
 func _init() -> void:
@@ -115,6 +117,15 @@ func _saat_uygun(s: Dictionary) -> bool:
 
 
 # ---------- HUD / hedef ----------
+# v385: HUD hedef kartı tek yerden (main._update_hud): aktif yan görev > yeni başarısızlık > ana görev
+func hud_hedef(mis) -> String:
+	if aktif_mi():
+		return objective_text()
+	if _bas_t > 0.0:
+		return _bas_metin
+	return mis.objective_text()
+
+
 func objective_text() -> String:
 	var g: Dictionary = gorev()
 	var s: Dictionary = adim()
@@ -174,6 +185,8 @@ static func _ad_uyar(n: String, adlar: Array, haric: Array) -> bool:
 
 # ---------- kare başı (main._process, missions.update'ten sonra) ----------
 func _process(delta: float) -> void:
+	if _bas_t > 0.0:
+		_bas_t -= delta
 	if _bant_t > 0.0:
 		_bant_t -= delta
 		(_bant.get_parent() as Control).modulate.a = clampf(_bant_t / 0.8, 0.0, 1.0)
@@ -263,6 +276,8 @@ func _basarisiz(neden: String) -> void:
 	_girildi = false
 	_hedef_id = -1
 	bant("GÖREV BAŞARISIZ", neden, Color(0.95, 0.25, 0.2))
+	_bas_t = 10.0
+	_bas_metin = "!Yan görev — %s: %s  —  yarın aynı yerden yeniden alabilirsin" % [String(g.get("title", "")), neden]
 	Game.toast.emit("Yan görev başarısız: %s. Yarın aynı mekândan yeniden isteyebilirsin." % String(g.get("title", "")))
 
 

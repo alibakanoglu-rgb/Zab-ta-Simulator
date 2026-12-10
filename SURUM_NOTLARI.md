@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v385 — 10.12.2026 (test bekliyor)
+- **Başarısız görev artık gerçekten biter.** Süreli bir ana görev adımında süre dolunca görev eskisi gibi anında yeniden başlamıyor: durur, haritadaki hedef işareti ve rota kalkar, üstteki görev kartı kırmızı **"GÖREV BAŞARISIZ"** olur ve nedenini yazar.
+- **R: yeniden dene.** Başarısız ana görevi istediğin an R ile baştan (ya da görevin "geri" adımından) başlatırsın; o zamana kadar serbest dolaşırsın.
+- Yan görev başarısız olunca kart 10 saniye kırmızı kalıp nedenini ve "yarın aynı yerden yeniden alabilirsin" notunu gösteriyor; sonra ana göreve dönüyor (eskiden anında ana görev yazısına dönüyordu, görev sürüyormuş gibi görünüyordu).
+- **Test:** bir yan görev al (kahvehanede tezgâhta E → "İş: ...") ve süresini doldur; kart kırmızı olmalı. Süreli ana görevde (Bölüm 2+) süreyi kaçır, R'ye bas.
+- **Kapatma:** `systems/gorev_cila.gd` `const DURDUR: bool = true` → false (eski anında yeniden başlama).
+
 ## v384 — 10.12.2026 (test bekliyor)
 - **Yağmurdaki süt beyazı sis açıldı.** Sağanakta sis eskiden 100 m'de manzaranın yarısını siliyordu; şimdi 100 m'de yaklaşık üçte biri. Kuru havada sis uzak siluet ayarıyla aynı (eskiden yağmur sistemi bunu her kare biraz koyulaştırıyordu).
 - Yüksek grafik ayarında yağmurdaki hacimsel sis de üçte birine indi.

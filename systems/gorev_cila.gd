@@ -7,11 +7,15 @@ extends RefCounted
 #  * Yeni adım türü "mekan": "id" (belirli mekân) ya da "tip" (en yakın kahvehane/lokanta/ocakbasi/borekci), "eylem",
 #    "lines". Mekânın içinde tezgâhta E menüsünün en üstünde "► eylem (görev)". Mekân kapalıysa ya da iç mekânlar
 #    kapalıysa (mekan_ici3d.ENABLED=false) kapının önüne gelince konuşma dışarıda oynar → görev hiç kilitlenmez.
+# v385 (kullanıcı 10.12 "başarısız olunca görev hâlâ devam ediyor"): süre dolunca görev artık hemen yeniden başlamaz;
+#  DURUR (Game.flags.ana_dur): hedef işareti ve rota kalkar, HUD kartı kırmızı "GÖREV BAŞARISIZ" olur ve
+#  "R: yeniden dene" der. R'ye basınca görev "geri" adımından baştan başlar. Kapatma: DURDUR = false (eski davranış).
 # KAPATMA: ENABLED = false → bant/süre yok, "mekan" adımı kapıya varınca dışarıda konuşma olarak oynar (goto+talk gibi).
 
 const ENABLED: bool = true
 const MI = preload("res://world3d/mekan_ici3d.gd")
 const KAPI_R: float = 70.0
+const DURDUR: bool = true
 
 var mis = null          # systems/missions.gd
 var main = null
@@ -81,7 +85,33 @@ func kontrol(s: Dictionary) -> bool:
 	mis._entered = false
 	Sfx.play("duduk", -8.0, 0.8)
 	_bant("GÖREV BAŞARISIZ", String(s.get("basarisiz", "Süre doldu.")), Color(0.95, 0.25, 0.2))
-	Game.toast.emit("Yeniden dene: %s" % String(m.get("title", "")))
+	if DURDUR:
+		Game.flags["ana_dur"] = true
+		Game.flags["ana_dur_neden"] = String(s.get("basarisiz", "Süre doldu."))
+		Game.toast.emit("Görev durdu. Yeniden denemek için R.")
+	else:
+		Game.toast.emit("Yeniden dene: %s" % String(m.get("title", "")))
+	return true
+
+
+# v385: başarısız görev durdu mu (hedef/HUD/ilerleme kapalı)
+func durdu() -> bool:
+	return ENABLED and DURDUR and bool(Game.flags.get("ana_dur", false))
+
+
+func durdu_metin() -> String:
+	var m: Dictionary = mis.current_mission()
+	return "!%s: %s  —  R: yeniden dene" % [String(m.get("title", "")), String(Game.flags.get("ana_dur_neden", "Süre doldu."))]
+
+
+# main._on_key(KEY_R); true dönerse tuş kullanıldı
+func yeniden_dene() -> bool:
+	if not durdu():
+		return false
+	Game.flags["ana_dur"] = false
+	mis._entered = false
+	Sfx.play("tik", -6.0)
+	_bant("YENİDEN DENE", String(mis.current_mission().get("title", "")), Color(0.55, 0.85, 1.0))
 	return true
 
 

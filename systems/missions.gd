@@ -48,6 +48,8 @@ func objective_text() -> String:
 	var m = current_mission()
 	if m.is_empty():
 		return "Serbest dolaşım. (Tüm prototip görevleri bitti)"
+	if cila.durdu():
+		return cila.durdu_metin()              # v385: başarısız görev durdu
 	var s = current_step()
 	var t = String(s.get("obj", ""))
 	match String(s.get("type", "")):
@@ -71,6 +73,8 @@ func mission_region(m: Dictionary) -> String:
 
 
 func target_pos() -> Variant:
+	if cila.durdu():
+		return null                            # v385: başarısız görevde hedef işareti yok
 	var s = current_step()
 	var t = String(s.get("type", ""))
 	if t in ["goto", "patrol", "pazar"]:
@@ -118,6 +122,8 @@ func update(player_pos: Vector2) -> void:
 	cila.tick()
 	if dialogue.active or _waiting_dialogue:
 		return
+	if cila.durdu():
+		return                                 # v385: başarısız; R ile yeniden denenene kadar ilerlemez
 	var s = current_step()
 	if s.is_empty():
 		if not current_mission().is_empty():
@@ -178,6 +184,8 @@ func _on_dialogue_done(_choice: String) -> void:
 
 
 func on_sleep() -> void:
+	if cila.durdu():
+		return
 	if String(current_step().get("type", "")) == "sleep":
 		_advance()
 

@@ -119,9 +119,13 @@ func update_state(st: Dictionary) -> void:
 	_phone.text = ("%d okunmamış sohbet  ·  P" % unread) if unread > 0 else ""
 	_phone.visible = unread > 0
 	var obj: String = String(st.get("objective", ""))
+	var bas: bool = obj.begins_with("!")          # v385: başarısız görev kartı (kırmızı başlık)
+	if bas:
+		obj = obj.substr(1)
+	_obj_title.add_theme_color_override("font_color", S.BAD if bas else S.ACCENT)
 	var parts: PackedStringArray = obj.split(": ", false, 1)
 	if parts.size() == 2:
-		_obj_title.text = "GÖREV  ·  " + parts[0].to_upper()
+		_obj_title.text = ("GÖREV BAŞARISIZ  ·  " if bas else "GÖREV  ·  ") + parts[0].to_upper()
 		_obj_text.text = parts[1]
 	else:
 		_obj_title.text = "SERBEST DOLAŞIM"
