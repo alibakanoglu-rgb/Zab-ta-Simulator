@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v381 — 10.12.2026 (test bekliyor)
+- **Tek katlı yeme-içme mekânlarına da vitrin camı (E7a-4, E7a bitti).** Cephesine tabela sığmayan alçak binalarda (önünde ayaklı tabela duran) da artık v374'teki doğramalı cam vitrin ve camın ardında iç mekân görünüyor; cam, tabelanın 1 m gerisindeki cephede.
+- 3.2 m'den alçak kulübe ve büfelere cam konmuyor (sığmaz).
+- Bu sürümle kullanıcı önceliği E7a (yeme-içme mekânları girilebilir ve haritaya yayılsın) tamamlandı: kafe, restoran/meyhane/balıkçı, nargile, çatı kafe, 26 çay bahçesi; yarımadada 108, öteki haritalarda 148 yeni mekân.
+- **Test:** Bodrum ya da Adana'da tek katlı bir lokantanın önünde (ayaklı tabelalı) cama bak.
+- **Kapatma:** `world3d/vitrin_ic3d.gd` → `ENABLED = false`.
+
 ## v380 — 10.12.2026 (test bekliyor)
 - **Çay bahçelerinin dışı gerçekçileşti (gerçekçilik işi + E7a-2).** Masaların üstünde asma çardağı var: ahşap dikmeler, 2.55 m'de kirişler, çıtalar, üstte yaprak örtüsü ve sarkan üzüm salkımları. Güneşte masalara benekli gölge düşüyor.
 - Masalar artık kuşaklı ve dört ayaklı (60x60 cm, 72 cm). Etrafında katlanır ahşap sandalyeler var (oturak 44 cm, arkalık 82 cm), bazı masalarda plastik tabure. İnce belli bardaklar tabağıyla duruyor.

@@ -2,6 +2,8 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v381: E7a-4 ayaklı tabelalı tek katlı mekânlara vitrin camı; E7a (yeme-içme girilebilir + yayılım) tamamlandı.
+
 - v380: E7a-2 çay bahçesi dışı: asma çardağı (oyuk yaprak gölgesi), gerçek ölçülü masa/sandalye, çaycı + müşteri NPC.
 
 - v379: E7a-4 eski İstanbul/Antalya/Bodrum/Adana'ya 148 girilebilir yeme-içme mekânı (`tools/yeme_icme_bolge.py`, "yay":3).

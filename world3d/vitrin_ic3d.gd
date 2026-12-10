@@ -7,6 +7,7 @@ extends Node3D
 #  - Türe göre ışık: kahvehane/lokanta/börekçi soğuk floresan çubuk, kafe sarkıt sıcak lamba,
 #    meyhane loş sarı ışık + beyaz örtü, ocakbaşı közlü kırmızımsı. Lokantada vitrin dibinde çelik benmari.
 #  - Gündüz cam koyu ve yansıtıcı (iç loş), gece iç ışık dışarı vurur; kapanış/elektrik kesintisinde söner (TS.sonuk).
+# v381: ayaklı tabelalı tek katlı binalarda (yüksekliği >= 3.2 m) cam, tabelanın 1 m gerisindeki cepheye konur.
 # KAPATMA: ENABLED = false → cephede eski boyalı vitrin deseni kalır.
 
 const ENABLED: bool = true
@@ -16,6 +17,7 @@ const TR = preload("res://world3d/terrain3d.gd")
 const TS = preload("res://world3d/tabela_saat3d.gd")
 const MI = preload("res://world3d/mekan_ici3d.gd")
 const SIGN_Y: float = 3.35                     # shop_signs3d tabela ortası (cephe tabanından)
+const STAND_Y: float = 1.15                    # shop_signs3d ayaklı tabela levha ortası (v381)
 const ALT: float = 0.30                        # camın kaldırımdan yüksekliği (eşik + alt kayıt)
 const CAM_H: float = 2.60                      # cam/doğrama yüksekliği (tabelanın altına kadar)
 const TIPLER: Array = ["kahvehane", "lokanta", "ocakbasi", "borekci", "kafe", "meyhane", "nargile"]
@@ -82,8 +84,7 @@ func _process(delta: float) -> void:
 		if not root.visible or not root.has_meta("vn"):
 			continue
 		var l2: Label3D = slot[3]
-		if l2 != null and l2.visible:
-			continue                                  # ayaklı tabela: tek katlı bina, cephe yok
+		var ayakli: bool = l2 != null and l2.visible    # v381: ayaklı tabela = tek katlı bina, cephe 1 m geride
 		var ti: int = _tur(String(root.get_meta("vn", "")), String(root.get_meta("vc", "")))
 		if ti < 0:
 			continue
@@ -94,7 +95,15 @@ func _process(delta: float) -> void:
 		var yaw: float = root.rotation.y
 		var out: Vector3 = Vector3(sin(yaw), 0.0, cos(yaw))
 		var taban: float = root.position.y - SIGN_Y
-		var p: Vector3 = Vector3(root.position.x, taban + ALT, root.position.z) - out * 0.06
+		var geri: float = 0.06
+		if ayakli:
+			taban = root.position.y - STAND_Y
+			geri = 0.96
+			gen = 3.0
+			var ic: Vector3 = root.position - out * 3.0           # binanın içindeki karo
+			if float(w.city.height_at(int(floor(ic.x / 6.0)), int(floor(ic.z / 6.0)))) < ALT + CAM_H + 0.3:
+				continue                                  # çok alçak yapı (büfe, kulübe): cam sığmaz
+		var p: Vector3 = Vector3(root.position.x, taban + ALT, root.position.z) - out * geri
 		var b: Basis = Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(gen, CAM_H, 1.0))
 		_mm.set_instance_transform(n, Transform3D(b, p))
 		var tohum: float = float(absi(hash(String(root.get_meta("vn", "")))) % 97) / 97.0
