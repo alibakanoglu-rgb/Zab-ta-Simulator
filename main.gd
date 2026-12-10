@@ -1411,7 +1411,7 @@ func _update_hud() -> void:
 		st["stats"] = String(st["stats"]) + "   ·   SCOOTER"
 	if car.driving:
 		st["prompt"] = "Zabıta aracı"
-		st["prompt_sub"] = "W/S gaz-fren · A/D direksiyon · H korna · F ile in"
+		st["prompt_sub"] = "W/S gaz-fren · A/D direksiyon · Space el freni · H korna · F ile in"
 		st["prompt_key"] = "F"
 		if _camdan_uyar_mumkun():
 			st["prompt"] = "Kaldırım işgali (araçtan)"     # v396 A1-b

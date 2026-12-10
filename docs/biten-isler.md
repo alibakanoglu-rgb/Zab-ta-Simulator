@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v397: A1-c: el freni (Space) ve hızlı virajda yanal kayma (player_car KAYMA).
 - v396: A1-b: araçtan Q ile camdan sözlü uyarı (13 m, ≤5 m/sn; main._camdan_uyar, patrol.nearest menzil).
 - v395: A1-a: J ile telsizden aracı çağırma (main._arac_cagir, _arac_yerlestir).
 - v394: Ali 10.12: gece aydınlatma dengesi (lamba menzil 13 m, sönüm 0.85, enerji 1.05, specular 0.12, glow eşiği 1.4; pencereler loş %30-65).

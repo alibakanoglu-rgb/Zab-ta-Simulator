@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v397 — 10.12.2026 (test bekliyor)
+- **El freni ve savrulma (A1-c, gerçekçilik).** Araçta Space el freni: arka teker kilitlenir, araç saniyede ~15 m/sn² yavaşlar; direksiyonla birlikte çekersen kuyruk savrulur ve araç bir süre yana kayarak döner (dar sokakta 90° dönüş).
+- Hızlı virajda (yaklaşık 70 km/s üstü) araç artık raydaymış gibi dönmüyor: hızın bir kısmı yanal kayma olarak kalıp yavaşça toparlanıyor. Duvara çarpınca kayma sıfırlanıyor.
+- Araç kartında "Space el freni" yazıyor.
+- **Test:** Kennedy Caddesi gibi düz yolda hızlan, A/D ile birlikte Space'e bas; araç savrulmalı. Yavaşken normal dönüş eskisi gibi olmalı.
+- **Kapatma:** `world/player_car.gd` `const KAYMA: bool = true` → false.
+
 ## v396 — 10.12.2026 (test bekliyor)
 - **Araçtan camdan uyarı (A1-b).** Zabıta aracıyla yavaş giderken (5 m/sn altı) 13 m içinde kaldırım işgali varsa alttaki kart "Kaldırım işgali (araçtan) · Q: camdan uyar" der. Q'ya basınca hafif korna, esnafın cevabı balonla çıkar, görev sayacı (ör. Sicilin Başı 4 işgal) ilerler.
 - Hızlı giderken Q: "Bu hızda camdan bağırırsan yalnız rüzgâr duyar." Toplamak için araçtan F ile inmek gerekiyor (uyarı esnafı az kızdırır, toplamak amiri sevindirir; denge aynı).
