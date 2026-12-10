@@ -2,7 +2,7 @@ shader_type spatial;
 // v370 cami taş malzemesi (world3d/cami_malzeme.gd). Dünya koordinatında kesme taş sıraları: 52 cm sıra,
 // şaşırtmalı 1.15 m blok, blok başına ton, koyu derz, yağmur izi ve kir. desen 1: Bizans almaşık tuğla
 // (tuğla sıraları + taş hatıl, kalın açık harç); desen 2: sıva (blok yok, lekeli). 90-220 m arasında düz renge söner.
-// gece > 0: projektör aydınlatması (sıcak beyaz, aşağıdan yukarı hafif azalan).
+// v377: yakında derz/yüz kabartması (normal + AO). gece > 0: projektör aydınlatması (sıcak beyaz, aşağıdan yukarı hafif azalan).
 uniform vec3 albedo : source_color = vec3(0.84, 0.8, 0.72);
 uniform float desen = 0.0;
 uniform float gece = 0.0;
@@ -23,6 +23,23 @@ float vn(vec2 p) {
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+// v377: kabartma yüksekliği (metre): derz 1.5 cm (tuğlada 1 cm) içeride, taş yüzü kenarda hafif yuvarlanır
+// (yastık), yüzeyde 2-3 mm keski/aşınma pürüzü. Sıvada yalnız pürüz.
+float yuk(vec2 uv, float tug, float siva) {
+	float ch = mix(0.52, 0.3, tug);
+	float bl = mix(1.15, 0.62, tug);
+	float row = floor(uv.y / ch);
+	float off = fract(row * 0.5) * bl + h21(vec2(row, 3.1)) * 0.3;
+	float u = uv.x + off;
+	vec2 f = vec2(fract(u / bl) * bl, fract(uv.y / ch) * ch);
+	float dz = mix(0.02, 0.045, tug);
+	float jm = min(min(f.x, bl - f.x), min(f.y, ch - f.y));
+	float yuz = smoothstep(dz * 0.5, dz * 2.2, jm);
+	float puruz = vn(uv * 9.0) * 0.6 + vn(uv * 23.0) * 0.4;
+	float bh = h21(vec2(floor(u / bl), row));
+	return (1.0 - siva) * (yuz * mix(0.015, 0.01, tug) + bh * 0.002) + puruz * mix(0.0025, 0.0015, siva);
 }
 
 void fragment() {
@@ -61,6 +78,28 @@ void fragment() {
 	c = mix(c, albedo * (0.96 + 0.06 * dirt), fade);
 	ALBEDO = c;
 	ROUGHNESS = 0.88 - 0.08 * bh;
+	// v377 kabartma: yükseklik alanının sonlu farkıyla dünya normali eğilir; 60 m ötede söner
+	float kb = 1.0 - smoothstep(25.0, 60.0, length(VERTEX));
+	if (kb > 0.001) {
+		float e = 0.006;
+		float h0 = yuk(uv, tug, siva);
+		float gu = (yuk(uv + vec2(e, 0.0), tug, siva) - h0) / e;
+		float gv = (yuk(uv + vec2(0.0, e), tug, siva) - h0) / e;
+		vec3 T;
+		vec3 B;
+		if (abs(n.y) > 0.7) {
+			T = vec3(1.0, 0.0, 0.0);
+			B = vec3(0.0, 0.0, 1.0);
+		} else {
+			vec2 t2 = normalize(vec2(-n.z, n.x) + vec2(0.0001, 0.0));
+			T = vec3(t2.x, 0.0, t2.y);
+			B = vec3(0.0, 1.0, 0.0);
+		}
+		vec3 nw = normalize(n - (gu * T + gv * B) * kb);
+		NORMAL = normalize((VIEW_MATRIX * vec4(nw, 0.0)).xyz);
+		AO = mix(1.0, 0.55 + 0.45 * smoothstep(0.0, 0.012, h0), kb * (1.0 - siva));   // derz içi gölgeli
+		AO_LIGHT_AFFECT = 0.6;
+	}
 	float havuz = 0.75 + 0.25 * vn(vec2(uv.x * 0.08, 0.5));
 	EMISSION = c * vec3(1.0, 0.82, 0.56) * gece * 0.3 * havuz;
 }

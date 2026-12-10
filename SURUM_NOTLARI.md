@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v377 — 10.12.2026 (test bekliyor)
+- **Cami taşı ve kurşun örtüde kabartma (gerçekçilik işi, L1-d).** Kesme taş duvarlarda derzler artık 1.5 cm içeride: güneş yandan vurunca her blok gölgesiyle ayrı görünüyor, taş kenarları hafif yuvarlak, yüzeyde keski ve aşınma pürüzü var.
+- Almaşık tuğla duvarlarda (Zeyrek, Küçük Ayasofya) tuğla ve kalın harç arası kabarık; sıvalı yüzeylerde yalnız ince pürüz.
+- Kubbe ve külahlardaki kurşun levhalarda kabarık dikişler, levhaların birbirinin üstüne bindiği basamak ve levha ortasında hafif çukurluk görünüyor.
+- Derz içleri biraz daha gölgeli (ortam kapanması). Kabartma yalnız yakında (taş 60 m, kurşun 70 m) hesaplanıyor, uzakta eskisi gibi düz.
+- **Test:** Süleymaniye ya da Yeni Cami duvarına sabah/akşamüstü yakından bak; kubbeye yakın bir yerden (Galata Köprüsü, avlu) bak.
+- **Kapatma:** `world3d/cami_malzeme.gd` → `ENABLED = false` (v369 düz malzemesine döner).
+
 ## v376 — 10.12.2026 (test bekliyor)
 - **Nargile salonlarına girilebiliyor (E7a-3).** Tophane Nargile Salonu ve yarımadada 6 yeni salon (Beyazıt "Medrese Avlusu", Laleli, Kumkapı, Sirkeci, Tophane Yokuşu, Karagümrük; v373'ün bazı kafeleri salona çevrildi).
 - İçeride: duvar boyunca kırmızı sedirler ve renkli yastıklar, kilimler, bakır tepsili alçak sehpalar, her sehpada nargile (cam fanus, pirinç gövde, köz), köşede köz ocağı ve davlumbaz, rafta hazır nargileler, renkli cam fenerler, duvarda maç yayını. Közcü sehpadan sehpaya dolaşıyor.
