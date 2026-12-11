@@ -89,6 +89,8 @@ def denetle(bolge, ayrinti, duzelt=False):
 		iz, _ = ayak_izi(ad, int(v.get("t", 2)))
 		if "pier" in v:
 			iz = None                 # Haliç iskelesi: köşk suda, yeri iskele_yerlestir.py denetler
+		if "Camii" in ad or ad.startswith("Ayasofya"):
+			iz = None                 # v405: cami ayak izi gerçek ölçüde; altındaki bina karoları oyunda cami_plan.clear ile açılır
 		if iz:
 			cx = v["x"] / 100.0 * ms[0] * TILE_M
 			cz = v["y"] / 100.0 * ms[1] * TILE_M
