@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v402 — 11.12.2026 (test bekliyor)
+- **Cami kapıları artık düz siyah değil (Ali 10.12).** Taç kapı: mermer çerçeve içinde çift kanatlı ceviz kapı, her kanatta üç göbekli pano, pirinç tokmaklar, üstte yeşil zeminli kitabe şeridi.
+- **Cami pencereleri cam oldu:** gündüz gökyüzünü hafifçe yansıtıyor, akşam 18.30'dan sonra içeriden sarı ışıkla yanıyor. Her pencerede mermer söve, lento ve denizlik; zemin sırasında demir parmaklık. Kasnak ve minare kaidesi pencereleri de camlı.
+- **Hayalet modundan inince (T) karakter duvar dibine konmuyor:** önce çevresinde 2,5 m boşluk olan yer aranıyor, yoksa eskisi gibi en yakın yürünebilir nokta.
+- **Test:** Yeni Camii ya da Süleymaniye'nin taç kapısına yaklaş; kapıda ahşap panolar seçilmeli. Akşamı bekle, pencereler yanmalı. F7 ile hayalete geç, bir bina köşesine yakın T'ye bas; karakter duvardan biraz açıkta inmeli.
+- **Kapatma:** kapı/pencere `world3d/cami3d.gd` `const KAPI_PENCERE: bool = true` → false; iniş `world3d/hayalet3d.gd` `const BOSLUK: float = 20.0` → 0.0.
+
 ## v401 — 11.12.2026 (test bekliyor)
 - **Araçla devriye (A1-b).** Zabıta aracındayken **J** (telsiz) amirlikten 4 noktalı bir devriye hattı ister. Noktalar 200-500 m arayla, araç girebilen yollarda seçilir; sarı hedef mini haritada ve ışık sütunuyla gösterilir, üstteki görev kartında kalan metre ve saniye yazar.
 - Üç tür nokta var: **kontrol** (araçla yanından geç), **işgal** (Q ile camdan uyar ya da inip E ile topla), **acil** (kısa süre; G ile siren açık varırsan amir ayrıca memnun).

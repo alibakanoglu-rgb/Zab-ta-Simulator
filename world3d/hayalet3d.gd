@@ -110,10 +110,36 @@ func _land_at(base: Vector2) -> String:
 	var m = _wd.main
 	if m.car.driving or m.on_scooter:
 		return ""
+	# v402 (Ali 10.12: "inince duvara çok yakın kalıyorum"): önce çevresinde 2,5 m boşluk olan nokta aranır,
+	# bulunmazsa eski usul en yakın yürünebilir nokta. KAPATMA: BOSLUK = 0.0.
+	for bos in [BOSLUK, 0.0]:
+		var r: String = _land_tara(base, float(bos))
+		if r != "":
+			return r
+	return ""
+
+
+const BOSLUK: float = 20.0
+
+
+func _bos_mu(q: Vector2, bos: float) -> bool:
+	var m = _wd.main
+	if not m._fits(q):
+		return false
+	if bos <= 0.0:
+		return true
+	for a in 8:
+		if not m._fits(q + Vector2.from_angle(float(a) * TAU / 8.0) * bos):
+			return false
+	return true
+
+
+func _land_tara(base: Vector2, bos: float) -> String:
+	var m = _wd.main
 	for rr in range(0, 600, 12):
 		for a in 16:
 			var q: Vector2 = base + Vector2.from_angle(float(a) * TAU / 16.0) * float(rr)
-			if m._fits(q):
+			if _bos_mu(q, bos):
 				var yuk: int = int(round(pos.y))
 				m.player.position = q
 				m.cam.reset_smoothing()

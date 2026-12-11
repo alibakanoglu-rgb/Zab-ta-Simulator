@@ -9,6 +9,9 @@ extends RefCounted
 
 const ENABLED: bool = true
 const LEAD: Color = Color(0.52, 0.58, 0.63)
+const CAM: Color = Color(0.2, 0.26, 0.3)         # v402: cami pencere camı (cami3d.CAM ile aynı) — yansır, gece içerden sarı yanar
+const PIRINC: Color = Color(0.76, 0.6, 0.28)      # v402 kapı tokmağı (taş desenine girmesin)
+const CAM_ISIK: Color = Color(1.0, 0.76, 0.42)
 const SH_TAS: Shader = preload("res://world3d/cami_tas.gdshader")
 const SH_KURSUN: Shader = preload("res://world3d/kursun.gdshader")
 
@@ -37,7 +40,7 @@ static func kaydet(root: Node, renk: String) -> void:
 		var c: Color = m.albedo_color
 		var mx: float = maxf(c.r, maxf(c.g, c.b))
 		var mn: float = minf(c.r, minf(c.g, c.b))
-		if c.is_equal_approx(LEAD) or mx - mn < 0.045 or c.g > c.r or (c.r + c.g + c.b) / 3.0 < 0.35:
+		if c.is_equal_approx(LEAD) or c.is_equal_approx(PIRINC) or mx - mn < 0.045 or c.g > c.r or (c.r + c.g + c.b) / 3.0 < 0.35:
 			continue
 		_desen[c] = d
 
@@ -48,6 +51,16 @@ static func mat_for(c: Color) -> Material:
 		return null
 	if _mats.has(c):
 		return _mats[c]
+	if c.is_equal_approx(CAM):
+		var gm: StandardMaterial3D = StandardMaterial3D.new()
+		gm.albedo_color = CAM
+		gm.metallic = 0.45
+		gm.roughness = 0.1
+		gm.emission_enabled = true
+		gm.emission = CAM_ISIK
+		gm.emission_energy_multiplier = maxf(0.0, _gece) * 1.1
+		_mats[c] = gm
+		return gm
 	var sh: Shader = null
 	var d: int = 0
 	if c.is_equal_approx(LEAD):
@@ -86,4 +99,8 @@ static func tick() -> void:
 		return
 	_gece = g
 	for k in _mats:
-		(_mats[k] as ShaderMaterial).set_shader_parameter("gece", g)
+		var mt: Material = _mats[k]
+		if mt is ShaderMaterial:
+			(mt as ShaderMaterial).set_shader_parameter("gece", g)
+		elif mt is StandardMaterial3D:
+			(mt as StandardMaterial3D).emission_energy_multiplier = g * 1.1   # v402 pencere camı

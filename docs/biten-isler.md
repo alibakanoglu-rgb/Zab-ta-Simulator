@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v402: Ali 10.12: cami taç kapısı ceviz çift kanat + kitabe, pencereler cam (gece yanar, cami_malzeme CAM), mermer söve/parmaklık; hayalet inişi 2,5 m boşluk (hayalet3d BOSLUK).
 - v401: A1-b: araçla devriye (systems/arac_devriye.gd; araçta J, 4 nokta kontrol/işgal/acil, süre, ödül, günde 3).
 - v400: A1-c: oyuncu aracında hasar görünümü (vehicle.gdshader hasar, car_mat kopyası, sabah onarım).
 - v399: A1-c: lastik cıyaklaması (sfx/lastik.wav üretildi, lastik_izi3d SES).

@@ -15,6 +15,16 @@ const CM = preload("res://world3d/cami_malzeme.gd")
 const LEAD: Color = Color(0.52, 0.58, 0.63)
 const DARK: Color = Color(0.12, 0.13, 0.15)
 const MARBLE: Color = Color(0.9, 0.89, 0.86)
+# v402 (Ali 10.12: "cami kapıları düz siyah"): pencereler cam (cami_malzeme yansıtır, gece yanar), mermer
+# söve + alt sırada demir parmaklık; taç kapı çift kanatlı ceviz kapı (göbekli panolar, pirinç tokmak, kitabe).
+# KAPATMA: KAPI_PENCERE = false → v401 düz koyu dikdörtgenler.
+const KAPI_PENCERE: bool = true
+const CAM: Color = Color(0.2, 0.26, 0.3)
+const AHSAP: Color = Color(0.3, 0.18, 0.1)
+const AHSAP_ACIK: Color = Color(0.42, 0.27, 0.15)
+const PIRINC: Color = Color(0.76, 0.6, 0.28)
+const KITABE: Color = Color(0.1, 0.27, 0.2)
+const DEMIR: Color = Color(0.08, 0.08, 0.09)
 const SERVI: Color = Color(0.16, 0.27, 0.17)
 const RENK: Dictionary = {"tas": Color(0.84, 0.8, 0.72), "tugla": Color(0.66, 0.43, 0.34),
 	"ayasofya": Color(0.82, 0.6, 0.5), "beyaz": Color(0.9, 0.88, 0.84)}
@@ -46,6 +56,49 @@ static func build(L, v: Dictionary) -> void:
 
 static func _b(L, c: Vector3, sz: Vector3, col: Color) -> MeshInstance3D:
 	return L._add(L._box(sz), c, col)
+
+
+# v402: harim penceresi. c = dış yüz merkezi, ry = yüzün dönüşü (0: +Z'ye bakar), alt = zemin sırası (parmaklıklı).
+static func _pencere(L, c: Vector3, ry: float, alt: bool) -> void:
+	if not KAPI_PENCERE:
+		var w0: MeshInstance3D = _b(L, c, Vector3(1.3, 2.1, 0.14), DARK)
+		w0.rotation.y = ry
+		return
+	var dis: Vector3 = Vector3(sin(ry), 0.0, cos(ry))
+	var sag: Vector3 = Vector3(cos(ry), 0.0, -sin(ry))
+	var parca: Array = [
+		[Vector3.ZERO, Vector3(1.3, 2.1, 0.14), CAM],
+		[Vector3(0, 1.17, 0.03), Vector3(1.7, 0.24, 0.14), MARBLE],      # lento
+		[Vector3(0, -1.15, 0.06), Vector3(1.6, 0.16, 0.26), MARBLE],     # denizlik
+	]
+	for xs in [-1.0, 1.0]:
+		parca.append([Vector3(float(xs) * 0.74, 0, 0.03), Vector3(0.18, 2.1, 0.14), MARBLE])   # söve
+	if alt:
+		for k in 4:
+			parca.append([Vector3(-0.45 + 0.3 * float(k), 0, 0.06), Vector3(0.05, 2.0, 0.05), DEMIR])
+		parca.append([Vector3(0, 0.3, 0.06), Vector3(1.24, 0.05, 0.05), DEMIR])
+	for pr in parca:
+		var o: Vector3 = pr[0]
+		var mi: MeshInstance3D = _b(L, c + sag * o.x + Vector3(0, o.y, 0) + dis * o.z, pr[1], pr[2])
+		mi.rotation.y = ry
+
+
+# v402: taç kapı — mermer çerçeve, çift kanat ceviz kapı (her kanatta 3 göbekli pano), pirinç tokmak, üstte kitabe.
+# c = kapının dış yüz merkezi; kapı -Z'ye (dışarı) bakar.
+static func _kapi(L, c: Vector3, gen: float, yuk: float) -> void:
+	_b(L, c + Vector3(0, 0.25, 0.08), Vector3(gen + 0.8, yuk + 0.9, 0.2), MARBLE)
+	_b(L, c + Vector3(0, yuk * 0.5 + 0.42, -0.06), Vector3(gen + 0.3, 0.55, 0.06), KITABE)
+	_b(L, c + Vector3(0, yuk * 0.5 + 0.42, -0.1), Vector3(gen - 0.2, 0.06, 0.02), PIRINC)
+	var kg: float = gen * 0.5 - 0.04
+	for xs in [-1.0, 1.0]:
+		var kx: float = float(xs) * gen * 0.25
+		_b(L, c + Vector3(kx, 0, -0.04), Vector3(kg, yuk, 0.1), AHSAP)
+		for k in 3:
+			var py: float = -yuk * 0.3 + yuk * 0.3 * float(k)
+			_b(L, c + Vector3(kx, py, -0.1), Vector3(kg * 0.72, yuk * 0.24, 0.04), AHSAP_ACIK)
+			_b(L, c + Vector3(kx, py, -0.13), Vector3(kg * 0.3, yuk * 0.09, 0.03), AHSAP)
+		_b(L, c + Vector3(float(xs) * 0.16, -0.15, -0.14), Vector3(0.12, 0.12, 0.08), PIRINC)
+	_b(L, c + Vector3(0, 0, -0.1), Vector3(0.04, yuk, 0.03), AHSAP_ACIK)   # kanat birleşimi
 
 
 # Çeyrek küre (yarım kubbe): taban yarım çemberi XZ düzleminde, açık yüzü -Z (ana kubbeye bakar), +Z dışa.
@@ -161,17 +214,20 @@ static func _body(L, s: Dictionary) -> void:
 			continue
 		for i in nx:
 			var x2: float = -w * 0.5 + w * (float(i) + 0.5) / float(nx)
-			_b(L, hc + Vector3(x2, y, d * 0.5 + 0.03), Vector3(1.3, 2.1, 0.14), DARK)
+			_pencere(L, hc + Vector3(x2, y, d * 0.5 + 0.03), 0.0, float(ry) < 3.0)
 			if absf(x2) > 3.6 or float(ry) > 7.0:
-				_b(L, hc + Vector3(x2, y, -d * 0.5 - 0.03), Vector3(1.3, 2.1, 0.14), DARK)
+				_pencere(L, hc + Vector3(x2, y, -d * 0.5 - 0.03), PI, float(ry) < 3.0)
 		for i in nz:
 			var z2: float = -d * 0.5 + d * (float(i) + 0.5) / float(nz)
 			for xs in [-1.0, 1.0]:
-				_b(L, hc + Vector3(float(xs) * (w * 0.5 + 0.03), y, z2), Vector3(0.14, 2.1, 1.3), DARK)
+				_pencere(L, hc + Vector3(float(xs) * (w * 0.5 + 0.03), y, z2), PI * 0.5 * float(xs), float(ry) < 3.0)
 	# mihrap çıkıntısı (kıble duvarı) + taç kapı
 	_b(L, hc + Vector3(0, K + hw * 0.35, d * 0.5 + 1.2), Vector3(minf(7.0, w * 0.25), hw * 0.7, 2.4), col.darkened(0.04))
 	_b(L, hc + Vector3(0, K + minf(hw * 0.45, 6.0), -d * 0.5 - 0.3), Vector3(6.0, minf(hw * 0.9, 12.0), 0.8), col.darkened(0.06))
-	_b(L, hc + Vector3(0, K + 2.2, -d * 0.5 - 0.72), Vector3(2.6, 4.4, 0.12), DARK)
+	if KAPI_PENCERE:
+		_kapi(L, hc + Vector3(0, K + 2.2, -d * 0.5 - 0.72), 2.6, 4.4)
+	else:
+		_b(L, hc + Vector3(0, K + 2.2, -d * 0.5 - 0.72), Vector3(2.6, 4.4, 0.12), DARK)
 	# --- örtü
 	if bool(s["cati"]):
 		L._add(_kirma(w + 1.0, d + 1.0, w * 0.28), hc + Vector3(0, K + hw, 0), Color(0.55, 0.3, 0.24))
@@ -217,7 +273,7 @@ static func _pencere_halka(L, c: Vector3, rr: float, drum: float, n: int) -> voi
 	var ww: float = TAU * rr / float(n) * 0.45
 	for i in n:
 		var a: float = (float(i) + 0.5) / float(n) * TAU
-		var wm: MeshInstance3D = _b(L, c + Vector3(sin(a) * rr, 0, cos(a) * rr), Vector3(ww, drum * 0.62, 0.14), DARK)
+		var wm: MeshInstance3D = _b(L, c + Vector3(sin(a) * rr, 0, cos(a) * rr), Vector3(ww, drum * 0.62, 0.14), CAM if KAPI_PENCERE else DARK)
 		wm.rotation.y = a
 
 
@@ -415,7 +471,7 @@ static func _minareler(L, s: Dictionary, col: Color) -> void:
 				for yy in [h * 0.55, h * 0.8]:
 					for a4 in 4:
 						var aa: float = float(a4) * PI * 0.5
-						var wm: MeshInstance3D = _b(L, kp + Vector3(sin(aa) * 2.52, float(yy), cos(aa) * 2.52), Vector3(1.0, 2.4, 0.12), DARK)
+						var wm: MeshInstance3D = _b(L, kp + Vector3(sin(aa) * 2.52, float(yy), cos(aa) * 2.52), Vector3(1.0, 2.4, 0.12), CAM if KAPI_PENCERE else DARK)
 						wm.rotation.y = aa
 				L._add(_kirma(5.4, 5.4, 4.5), kp + Vector3(0, h, 0), Color(0.55, 0.3, 0.24))
 				continue
