@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v401 — 11.12.2026 (test bekliyor)
+- **Araçla devriye (A1-b).** Zabıta aracındayken **J** (telsiz) amirlikten 4 noktalı bir devriye hattı ister. Noktalar 200-500 m arayla, araç girebilen yollarda seçilir; sarı hedef mini haritada ve ışık sütunuyla gösterilir, üstteki görev kartında kalan metre ve saniye yazar.
+- Üç tür nokta var: **kontrol** (araçla yanından geç), **işgal** (Q ile camdan uyar ya da inip E ile topla), **acil** (kısa süre; G ile siren açık varırsan amir ayrıca memnun).
+- Her nokta +60 ₺; hat bitince Amir +1 (acile sirenle yetiştiysen +2), hiç sert çarpışma yoksa +100 ₺ prim. Süre biterse ya da 3 sert çarpışmada devriye başarısız olur, kırmızı kart 6 sn sonra kapanır. Günde en çok 3 devriye; devriyeyi bırakmak için J'ye 3 sn içinde iki kez bas (Amir -1).
+- **Test:** amirliğin önündeki araca bin (F), J'ye bas; bandı ve sarı hedefi gör, noktalara sür. İşgal noktasında yavaşla, Q'ya bas; sayaç ilerlemeli. Bir ayakta oyalanıp süreyi bitir; kart kırmızı olup kapanmalı.
+- **Kapatma:** `systems/arac_devriye.gd` `const ENABLED: bool = true` → false.
+
 ## v400 — 11.12.2026 (test bekliyor)
 - **Zabıta aracında hasar görünümü (A1-c).** Duvara ya da araca her çarpışta kaportada hasar birikir: ince açık çizikler, ezik gölgeleri ve tampon köşelerinde boya atığı (hafif çarpma %10, sert çarpma %25). Hasar yalnız senin aracında; trafikteki araçlar etkilenmez.
 - Araç her sabah amirlikteki park yerine atölyeden onarılmış olarak gelir.

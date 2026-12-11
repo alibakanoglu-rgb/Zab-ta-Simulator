@@ -18,6 +18,7 @@ var patrol = preload("res://world/patrol.gd").new()
 var npcs = preload("res://world/npc_layer.gd").new()
 var missions = preload("res://systems/missions.gd").new()
 var yan_gorev = preload("res://systems/yan_gorev.gd").new()   # v150 G1a: mekândan alınan yan görevler (ENABLED)
+var arac_devriye = preload("res://systems/arac_devriye.gd").new()   # v401 A1-b: araçta J = devriye hattı (ENABLED)
 var dialogue = preload("res://ui/dialogue_box.gd").new()
 var phone = preload("res://ui/phone.gd").new()
 var pazar = preload("res://ui/pazar_panel.gd").new()
@@ -115,6 +116,8 @@ func _ready() -> void:
 	add_child(missions)
 	yan_gorev.setup(self)
 	add_child(yan_gorev)
+	arac_devriye.setup(self)
+	add_child(arac_devriye)
 	pazar.inspected.connect(missions.on_pazar_inspected)
 	# Oyun başlık ekranıyla açılır; görevler "Yeni Oyun" seçilince akmaya başlar.
 
@@ -329,6 +332,8 @@ func nav_target() -> Variant:
 			phone.waypoint_name = ""
 		else:
 			return wp
+	if arac_devriye.aktif_mi():
+		return arac_devriye.target_pos()
 	if yan_gorev.aktif_mi():
 		var yt = yan_gorev.target_pos()
 		if yt != null:
@@ -465,7 +470,10 @@ func _on_key(k: int) -> void:
 		KEY_M, KEY_TAB:
 			_toggle_map()
 		KEY_J:
-			_arac_cagir()                          # v395 A1-a: telsizle aracı çağır
+			if car.driving:
+				arac_devriye.telsiz()              # v401 A1-b: araçta telsizden devriye hattı
+			else:
+				_arac_cagir()                      # v395 A1-a: telsizle aracı çağır
 		KEY_R:
 			missions.cila.yeniden_dene()          # v385: başarısız ana görevi yeniden dene
 		KEY_P:
@@ -746,6 +754,7 @@ func _apply_region(_r: String) -> void:
 	vl.venues = Game.venues
 	vl.world_size = Game.world_size
 	patrol.reload()
+	arac_devriye.iptal_sessiz()
 	npcs.respawn()
 	traffic.rebuild()
 	minimap.reload()
@@ -847,6 +856,7 @@ func _exit_car() -> void:
 func _on_car_crash(p: Vector2, text: String, hard: bool) -> void:
 	Sfx.play("topla", -2.0, 0.7)
 	car.hasar = minf(1.0, car.hasar + (0.25 if hard else 0.1))   # v400: kaportada çizik/ezik birikir
+	arac_devriye.carpti(hard)
 	bubbles.say(p, text)
 	if hard:
 		Game.apply_fx({"amir": -1})
@@ -1409,11 +1419,14 @@ func _update_hud() -> void:
 		"unread": phone.unread_count(),
 		"objective": yan_gorev.hud_hedef(missions),   # v385: başarısız görev kartı (yan_gorev.gd)
 	}
+	var adt: String = arac_devriye.hud_text()
+	if adt != "":
+		st["objective"] = adt                   # v401 A1-b: araç devriyesi kartı
 	if on_scooter:
 		st["stats"] = String(st["stats"]) + "   ·   SCOOTER"
 	if car.driving:
 		st["prompt"] = "Zabıta aracı"
-		st["prompt_sub"] = "W/S gaz-fren · A/D direksiyon · Space el freni · H korna · F ile in"
+		st["prompt_sub"] = "W/S gaz-fren · A/D direksiyon · Space el freni · H korna · J devriye · F ile in"
 		st["prompt_key"] = "F"
 		if _camdan_uyar_mumkun():
 			st["prompt"] = "Kaldırım işgali (araçtan)"     # v396 A1-b
