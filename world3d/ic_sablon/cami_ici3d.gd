@@ -16,6 +16,7 @@ extends RefCounted
 const ENABLED: bool = true
 const CP = preload("res://world3d/cami_plan.gd")
 const CMI = preload("res://world3d/ic_sablon/cami_malzeme_ic.gd")
+const AYA = preload("res://world3d/ic_sablon/ayasofya_ic.gd")   # v412 Ayasofya altın kubbe + hat levhaları (AYA.ENABLED)
 const CIS = preload("res://world3d/ic_sablon/cami_isik_ic.gd")   # v406 pencereden süzülen gün ışığı (CIS.ENABLED)
 const GOREVLI_P: Vector2 = Vector2(2.4, 2.0)
 const LAF: Array = ["(fısıltıyla) Bak, kubbede yazı var. — Okuyabiliyor musun? — Hayır ama güzel.",
@@ -36,6 +37,7 @@ const NAMAZ_LAF: Array = ["(Cemaat namazda; kubbenin altında yalnız imamın se
 var _namaz: String = ""
 var _sp: Dictionary = {}
 var _isik = null
+var _aya: bool = false
 
 
 static func acik_ozel(_v: Dictionary) -> bool:
@@ -45,6 +47,7 @@ static func acik_ozel(_v: Dictionary) -> bool:
 func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 	var n: String = String(t._v.get("n", ""))
 	_sp = CP.spec(n, int(t._v.get("t", 2)))
+	_aya = AYA.aktif(n)
 	var w: float = clampf(float(_sp["w"]), 14.0, 64.0)
 	var d: float = clampf(float(_sp["d"]), 14.0, 64.0)
 	var cati: bool = bool(_sp["cati"])
@@ -140,6 +143,8 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 		t._blk(ax - 0.9, 0.2, ax + 0.9, 0.6)
 	if CMI.ENABLED:
 		CMI.kur(t, w, d, hw, r, clampf(r * 0.32, 1.4, 6.5))   # v403 çini, kesme taş, büyük kemerler (cami_malzeme_ic.gd)
+	if _aya:
+		AYA.madalyonlar(t, r, hw, dc, clampf(r * 0.32, 1.4, 6.5))
 	if CIS.ENABLED:
 		_isik = CIS.new()
 		_isik.kur(w, d, hw, r, clampi(int(_sp.get("pencere", 24)), 12, 40))
@@ -241,7 +246,7 @@ func _kubbe(t, r: float, y: float, dc: float) -> void:
 				st.set_normal(-(pv - Vector3(0.0, y, dc)).normalized())
 				st.add_vertex(pv)
 	var sh: Shader = Shader.new()
-	sh.code = KALEM
+	sh.code = AYA.KUBBE if _aya else KALEM
 	var m: ShaderMaterial = ShaderMaterial.new()
 	m.shader = sh
 	var mi: MeshInstance3D = MeshInstance3D.new()

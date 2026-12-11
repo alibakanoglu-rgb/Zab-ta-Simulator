@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v412 — 11.12.2026 (test bekliyor)
+- **Ayasofya'nın içi kendine özgü oldu (L1-a).** Kubbe artık Osmanlı kalem işi değil, Bizans altın mozaiği: binlerce küçük sırlı taş, her biri ışığı biraz farklı yansıtıyor. Kubbe eteğinden tepeye 40 kaburga uzanıyor, tepede yeşil zeminli altın halkalı yazı madalyonu var.
+- **Sekiz dev hat levhası:** dört fil ayağının harime bakan yüzlerinde, galeri hizasında asılı. Koyu yeşil zemin, altın çerçeve, altın hat kıvrımları var. Gerçekteki levhalar 7,5 m çapında, 1850'lerde asıldı.
+- Diğer camilerin içi değişmedi.
+- **Test:** Ayasofya'ya gir, yukarı bak. Kubbe altın gibi parlamalı, ayakların üstünde yuvarlak yeşil levhalar olmalı. Levha ayağın içine gömülü ya da havada kalmışsa ekran görüntüsü at.
+- **Kapatma:** `world3d/ic_sablon/ayasofya_ic.gd` `const ENABLED: bool = true` → false.
+
 ## v411 — 11.12.2026 (test bekliyor)
 - **Cami avlusu taş döşeme (gerçekçilik işi).** Avluların zemini artık şehir meydanı karosu değil. 1,4 × 0,9 m'lik mermer ve küfeki plakalar sıra sıra şaşırtmalı dizili, aralarında ince koyu derz var, kenarları hafif yuvarlatılmış.
 - Plakaların her birinin tonu biraz farklı, yer yer mermer damarı görünüyor. Kapıdan harime giden orta aks ve şadırvanın çevresi yıllarca basılmaktan parlamış, köşelerde kir birikmiş.

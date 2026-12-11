@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v412: L1-a: Ayasofya içi altın mozaik kubbe + 8 hat levhası fil ayaklarında (ic_sablon/ayasofya_ic.gd).
 - v411: Gerçekçilik: cami avlusu mermer/küfeki plaka döşeme, aşınmış orta aks, arazi izleyen zemin (world3d/avlu_zemin3d.gd).
 - v410: L1-b: minare şerefelerinde gece kandil halkası, Ramazan'da (8 Şub-9 Mar) iki minare arasında mahya ipi + ışık yazısı (world3d/cami_kandil3d.gd).
 - v409: L1-a: namaz vakitlerinde imam + saflar, eşzamanlı kıyam/rükû/secde/oturuş (karakter3d "namaz" kipi, cami_ici3d NAMAZ_ON).
