@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v408 — 11.12.2026 (test bekliyor)
+- **Ayasofya'nın payandaları gerçek biçiminde (L1-f).** Yan duvarlardaki 8 dev destek artık düz kutu değil. Duvar dibinde tam yükseklikte başlıyorlar, dışa doğru iki eğimle alçalıyorlar, ortada kısa bir dik basamak var. Mimar Sinan'ın 16. yüzyılda yapıyı ayakta tutmak için eklediği kademeli Osmanlı payandaları gibi duruyorlar.
+- Siluet uzaktan da değişti: Sultanahmet Meydanı'ndan bakınca Ayasofya'nın yanları basamak basamak iniyor.
+- **Test:** Sultanahmet Meydanı'ndan Ayasofya'nın uzun yanına bak; payandalar eğimli inmeli. Bir payanda havada kalır ya da içinden geçilirse ekran görüntüsü at.
+- **Kapatma:** `world3d/cami3d.gd` `const PAYANDA_EGIK: bool = true` → false (eski kutular döner).
+
 ## v407 — 11.12.2026 (test bekliyor)
 - **Kapalıçarşı'da tonozun altına yağmur yağmıyor (L2-b).** Çarşı sokaklarına girince yağmur damlaları kesiliyor. Dışarıda yağmur sürerken tonozun altındaki zemin kuru kalıyor: birikinti yok, taşlar koyulaşmıyor.
 - **Kapılarda gerçek ad levhası:** her kapının yeşil levhasında altın harflerle "KAPALIÇARŞI", altında kapının adı ve numarası. Adlar kapının yönüne göre: batıda Beyazıt, doğuda Nuruosmaniye, kuzeydoğuda Mahmutpaşa, kuzeybatıda Örücüler, güneyde Çarşıkapı / Fesçiler / Kalcılar Hanı, kuzeyde Mercan.

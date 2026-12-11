@@ -19,6 +19,7 @@ const MARBLE: Color = Color(0.9, 0.89, 0.86)
 # söve + alt sırada demir parmaklık; taç kapı çift kanatlı ceviz kapı (göbekli panolar, pirinç tokmak, kitabe).
 # KAPATMA: KAPI_PENCERE = false → v401 düz koyu dikdörtgenler.
 const KAPI_PENCERE: bool = true
+const PAYANDA_EGIK: bool = true     # v408 Ayasofya payandaları: kutu yerine eğimli, kademeli Osmanlı payandası
 const CAM: Color = Color(0.2, 0.26, 0.3)
 const AHSAP: Color = Color(0.3, 0.18, 0.1)
 const AHSAP_ACIK: Color = Color(0.42, 0.27, 0.15)
@@ -157,6 +158,35 @@ static func _kirma(w: float, d: float, h: float) -> ArrayMesh:
 	return st.commit()
 
 
+# v408 Ayasofya payandası (L1-f): duvardan dışa ln m taşan, duvar dibinde h yüksekliğinde, dışa doğru iki eğimle alçalan
+# kademeli kitle (Mimar Sinan'ın 1570'lerde eklediği payandalar gibi). sg: +1 sağ (+x), -1 sol duvar. bw: duvar boyunca eni.
+static func _payanda(ln: float, h: float, bw: float, sg: float) -> ArrayMesh:
+	var pr: Array = [Vector2(0.0, 0.0), Vector2(ln, 0.0), Vector2(ln, h * 0.3), Vector2(ln * 0.5, h * 0.72),
+		Vector2(ln * 0.5, h * 0.8), Vector2(0.0, h)]
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var z: float = bw * 0.5
+	for i in pr.size():
+		var a: Vector2 = pr[i]
+		var b: Vector2 = pr[(i + 1) % pr.size()]
+		var e: Vector2 = b - a
+		var n2: Vector2 = Vector2(e.y, -e.x).normalized()      # profil saat yönünün tersine: sağ normal dışa bakar
+		var n: Vector3 = Vector3(n2.x * sg, n2.y, 0.0)
+		var q: Array = [Vector3(a.x * sg, a.y, -z), Vector3(b.x * sg, b.y, -z), Vector3(b.x * sg, b.y, z), Vector3(a.x * sg, a.y, z)]
+		for k in [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]:
+			st.set_normal(n)
+			st.add_vertex(q[k])
+	for zz in [-z, z]:
+		var nz: Vector3 = Vector3(0.0, 0.0, signf(float(zz)))
+		for i in range(1, pr.size() - 1):
+			var t: Array = [pr[0], pr[i], pr[i + 1]]
+			for k in [0, 1, 2, 0, 2, 1]:
+				var p2: Vector2 = t[k]
+				st.set_normal(nz)
+				st.add_vertex(Vector3(p2.x * sg, p2.y, float(zz)))
+	return st.commit()
+
+
 # Yarım kubbe: dir (yerel XZ birim) yönünde dışa bakar; c taban merkezi.
 static func _yarim(L, c: Vector3, r: float, dir: Vector3) -> void:
 	var mi: MeshInstance3D = L._add(_ceyrek(r), c, LEAD)
@@ -245,7 +275,10 @@ static func _body(L, s: Dictionary) -> void:
 		for xs in [-1.0, 1.0]:
 			for i in 4:
 				var zb: float = -d * 0.36 + d * 0.24 * float(i)
-				_b(L, hc + Vector3(float(xs) * (w * 0.5 + 3.0), (K + H * 0.5) * 0.5, zb), Vector3(6.0, K + H * 0.5, 7.0), col.darkened(0.06))
+				if PAYANDA_EGIK:
+					L._add(_payanda(6.0, K + H * 0.5, 7.0, float(xs)), hc + Vector3(float(xs) * w * 0.5, 0.0, zb), col.darkened(0.06))
+				else:
+					_b(L, hc + Vector3(float(xs) * (w * 0.5 + 3.0), (K + H * 0.5) * 0.5, zb), Vector3(6.0, K + H * 0.5, 7.0), col.darkened(0.06))
 	# --- son cemaat revakı (avlusuz)
 	var av: Array = s["avlu"]
 	if sc > 0.0 and av.is_empty():
