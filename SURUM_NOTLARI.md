@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v418 — 11.12.2026 (test bekliyor)
+- **Esnafla seçenekli konuşma (E2).** Yürürken bir kaldırım işgaline Q'ya basınca artık anında uyarı yapılmıyor; esnafla konuşma penceresi açılıyor. Esnafın adı (Bakkal Remzi, Çaycı Necdet...) ve işgal türü yazıyor, esnaf bir laf ediyor, sen 1-4 ile cevap seçiyorsun: **Kibar**, **Sert**, **Şaka** ya da **el koy**.
+- Her seçimin esnaf cevabı ve itibar etkisi ayrı: kibar esnafı sevindiriyor, sert amiri memnun edip esnafı küstürüyor, şaka vicdanına iyi geliyor, el koymak malı topluyor.
+- Bazen (%30) esnaf ikram teklif ediyor (çay, kolonya, çekirdek, tişört). O zaman iki "rüşvete kapalı" cevap ve bir "ikramı al, göz yum" seçeneği çıkıyor; göz yumarsan işgal yerinde kalıyor, vicdan -3, amir -1.
+- Araçtan camdan uyarı, zaten uyarılmış işgal ve E ile toplama eskisi gibi anında. Görev sayaçları konuşmadan sonra eskisi gibi ilerliyor.
+- **Test:** bir sandalye ya da tezgâh işgaline yürü, Q'ya bas; pencere açılmalı, 1-4 ile seç, esnafın cevabı gelmeli, işgalin çerçevesi yeşile dönmeli. Birkaç kez dene, ikram çıkınca seçenekler değişmeli. Replikler `data/diyalog_secenek.json`'da.
+- **Kapatma:** `systems/diyalog_secim.gd` `const ENABLED: bool = true` → false (Q eskisi gibi anında uyarır).
+
 ## v417 — 11.12.2026 (test bekliyor)
 - **Taş binalarda köşe taşı dişlemesi (L1-d, gerçekçilik).** İki cephesi de sokağa bakan taş apartmanların köşelerinde, zemin kat silmesinden saçağa kadar iri kesme taş bloklar: bir sıra uzun kol bir yüzde, kısa kol öbür yüzde, sonraki sırada yer değiştiriyor (Beyoğlu, Galata ve Karaköy kâgir binalarındaki "dişli" köşe).
 - Bloklar cepheden 3,5 cm taşıyor, duvardan bir ton açık, aralarında ince derz var. Gün ışığında köşe kabartması gölge yapıyor.

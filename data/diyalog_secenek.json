@@ -1,0 +1,35 @@
+{
+	"_not": "v418 E2: işgalde sözlü uyarı (Q, yaya) konuşma penceresiyle olur. Esnafın açılış lafı (devriye.json kinds.lines ya da aşağıdaki 'acilis'), sonra 3-4 seçenek. Her seçenek: t (zabıtanın sözü), tur (kibar/sert/saka/kural), fx (amir/esnaf/vicdan/para), sonuc (uyar = esnaf toplar, işgal 'uyarıldı'; topla = el konur; birak = işgal kalır), r (esnafın cevapları, biri rastgele). 'ikram' açılışında rüşvete kapalı seçenekler gelir. Metinleri düzenlerken JSON'u bozma; sekmeli girinti.",
+	"esnaf_ad": ["Bakkal Remzi", "Manav Selami", "Çaycı Necdet", "Tuhafiyeci Nermin Hanım", "Kasap Hikmet", "Börekçi Cemil", "Züccaciyeci Aysel Abla", "Kuruyemişçi Ferhat", "Seyyar Ahmet", "Terzi Kemal Usta"],
+	"acilis": [
+		"Amirim hoş geldin! Bir şey mi oldu?",
+		"Ooo zabıta bey, yine mi biz?",
+		"Abi valla iki dakika koydum, şimdi kaldıracaktım.",
+		"Hayırdır amirim, kaldırım geniş ya!"
+	],
+	"ikram_olasilik": 0.3,
+	"ikram": [
+		"Amirim önce bir çay içelim, sonra konuşuruz. Oğlum, amire bir çay!",
+		"Zabıta bey şu kolonyadan bir alın, bu sıcakta iyi gelir. Kaldırımı da sonra hallederiz...",
+		"Amirim size bir kilo çekirdek tartayım, evde yersiniz. Tezgâh orada kalsa olmaz mı?",
+		"Abi bu tişörtten bir tane de sana, bedeni tutar. Bugünlük göz yumsan?"
+	],
+	"secenek": [
+		{"t": "Komşum, kaldırım yayanın. Şunları içeri alalım, rica ediyorum.", "tur": "kibar", "fx": {"esnaf": 2}, "sonuc": "uyar",
+			"r": ["Haklısın amirim, hemen topluyorum. Sağ ol, güzel söyledin.", "Tamam tamam, sen öyle tatlı deyince kıramıyoruz.", "Peki amirim. Bebek arabası geçemiyordu zaten, ben de fark ettim."]},
+		{"t": "Bunu kaçıncı söyleyişim? Beş dakikaya toplamazsan tutanak tutarım!", "tur": "sert", "fx": {"amir": 1, "esnaf": -1}, "sonuc": "uyar",
+			"r": ["Tamam amirim, bağırmana gerek yok, topluyoruz.", "(homurdanarak) Herkes koyuyor bir bize mi... Tamam, kaldırıyorum.", "Yazma yazma! Bak kaldırdım, bak!"]},
+		{"t": "Kaldırımı da dükkâna katmışsın, tapusu nerede? Tapu yoksa tezgâh içeri.", "tur": "saka", "fx": {"esnaf": 1, "vicdan": 1}, "sonuc": "uyar",
+			"r": ["(gülerek) Tapu bende yok amirim, belediyede var. Tamam, içeri alıyorum.", "Haha, iyiydi amirim! Tamam, toplayalım.", "Tapusu dedemden kaldı diyecektim ama inanmazsın. Topluyorum."]},
+		{"t": "Konuşacak bir şey yok. Bu malları muhafaza altına alıyorum.", "tur": "sert", "fx": {"amir": 1, "esnaf": -2, "vicdan": -1}, "sonuc": "topla",
+			"r": ["Amirim yapma! Ekmek paramız bu!", "Bir uyarsaydın bari... Tamam, depodan alırım.", "Dur dur, ben kaldırıyordum zaten! Ah..."]}
+	],
+	"ikram_secenek": [
+		{"t": "Sağ ol komşum, ikramına gerek yok. Kaldırımı açarsan en büyük ikram o.", "tur": "kural", "fx": {"esnaf": 1, "vicdan": 2}, "sonuc": "uyar",
+			"r": ["Peki amirim, sen bilirsin. Topluyorum.", "Vay, prensip adamısın. Tamam, kaldırıyoruz.", "Eh, bir dahakine o zaman. Hemen içeri alıyorum."]},
+		{"t": "Görevdeyken bir şey alamam, bunu bilirsin. Malları sen mi toplarsın, ben mi?", "tur": "kural", "fx": {"amir": 1, "vicdan": 1}, "sonuc": "uyar",
+			"r": ["Ben toplarım amirim, ben! Hemen.", "Tamam, anlaşıldı. Bir şey demedik farz et.", "Kusura bakma amirim, adet yerini bulsun demiştim."]},
+		{"t": "(ikramı al) Peki, bugünlük göz yumuyorum.", "tur": "rusvet", "fx": {"esnaf": 2, "vicdan": -3, "amir": -1}, "sonuc": "birak",
+			"r": ["İşte bu! Afiyet olsun amirim.", "Sen adamsın amirim, adam! Yarın da beklerim.", "Bak gördün mü, anlaşıyoruz."]}
+	]
+}

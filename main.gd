@@ -18,6 +18,7 @@ var patrol = preload("res://world/patrol.gd").new()
 var npcs = preload("res://world/npc_layer.gd").new()
 var missions = preload("res://systems/missions.gd").new()
 var yan_gorev = preload("res://systems/yan_gorev.gd").new()   # v150 G1a: mekândan alınan yan görevler (ENABLED)
+var diyalog_secim = preload("res://systems/diyalog_secim.gd").new()   # v418 E2: işgalde konuşma seçenekleri (ENABLED)
 var arac_devriye = preload("res://systems/arac_devriye.gd").new()   # v401 A1-b: araçta J = devriye hattı (ENABLED)
 var dialogue = preload("res://ui/dialogue_box.gd").new()
 var phone = preload("res://ui/phone.gd").new()
@@ -117,6 +118,8 @@ func _ready() -> void:
 	yan_gorev.setup(self)
 	add_child(yan_gorev)
 	arac_devriye.setup(self)
+	diyalog_secim.setup(self)
+	add_child(diyalog_secim)
 	add_child(arac_devriye)
 	pazar.inspected.connect(missions.on_pazar_inspected)
 	# Oyun başlık ekranıyla açılır; görevler "Yeni Oyun" seçilince akmaya başlar.
@@ -732,6 +735,8 @@ func _patrol_act(collect: bool) -> void:
 		var ot: Vector2 = w3d.odak.esnaf_target()
 		if ot != Vector2.INF and player.position.distance_to(ot) <= float(patrol.REACH):
 			at = ot                            # v122: odaktaki esnaf (en yakındaki değil)
+	if not collect and diyalog_secim.ac(at):
+		return                                 # v418 E2: sözlü uyarı konuşma seçenekleriyle
 	patrol_act_at(at, collect)
 
 
