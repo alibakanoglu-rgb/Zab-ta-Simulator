@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v405: L1-e: carpisma_denetim cami ayak izi camiler.json gerçek ölçüsüyle (harim+son cemaat+avlu, kıble yönlü) + cami altında yol/su uyarısı.
 - v404: L1-c: cami çevresinde çınar sırası + camiye bakan banklar (çarpışmalı), avluda gagalayan/kaçan güvercinler (world3d/cami_cevre3d.gd).
 - v403: L1-a: cami içi İznik çinisi lambri, kesme taş üst duvar + kalem işi kuşak, 4 büyük almaşık kemer, vitrin gizlendi (ic_sablon/cami_malzeme_ic.gd).
 - v402: Ali 10.12: cami taç kapısı ceviz çift kanat + kitabe, pencereler cam (gece yanar, cami_malzeme CAM), mermer söve/parmaklık; hayalet inişi 2,5 m boşluk (hayalet3d BOSLUK).

@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v405 — 11.12.2026 (test bekliyor)
+- **Cami çarpışma denetimi gerçek ölçüde (L1-e, araç işi; oyunda görünür değişiklik yok).** `tools/carpisma_denetim.py` camileri artık 20×20 m kutu saymıyor: `data/camiler.json`'daki harim, son cemaat revakı ve avlu ölçüleriyle, kıble yönüne döndürülmüş olarak ölçüyor.
+- Denetim cami ayak izinin altına cadde, su ya da ray düşünce uyarı veriyor. Yarımadada 3 cami çıktı: Aksaray Valide Sultan (20 karo cadde), Mesih Ali Paşa (12), Gazi Atik Ali Paşa (1).
+- **Test:** Oyunda Aksaray Valide Sultan Camii'ne bak (Aksaray kavşağı). Avlu ya da duvar caddenin üstüne taşmışsa ekran görüntüsü at.
+- **Kapatma:** yok; yalnız denetim aracı değişti.
+
 ## v404 — 11.12.2026 (test bekliyor)
 - **Camilerin çevresi yeşillendi (L1-c).** Gerçek ölçülü her caminin duvarlarının 6-7 m dışında, meydan zemininde yaşlı çınarlar var: kalın alacalı gövde, 5,5 m'de dallanma, ~11 m genişliğinde taç. Taçlar cadde ağaçları gibi rüzgârda sallanıyor, Aralık'ta sararmış.
 - **Duvar diplerinde banklar:** dökme demir ayaklı ahşap banklar camiye bakıyor (1,8 m, oturak 45 cm). Taç kapının, yan kapıların ve dükkân kapılarının önü boş bırakıldı.

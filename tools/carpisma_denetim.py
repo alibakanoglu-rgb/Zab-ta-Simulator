@@ -27,6 +27,50 @@ ADLAR = {0: "su", 1: "sokak", 2: "meydan", 3: "bina", 4: "park", 5: "cadde", 6: 
 TILE_M = 6.0
 
 
+_CAMILER = None
+
+
+def cami_izi(ad: str, tier: int):
+	"""cami_plan.gd spec + rects'in Python eşi: harim, son cemaat revakı, avlu kutuları (m), kıble yönüyle döndürülmüş
+	merkez + döndürülmüş kutunun eksen hizalı sınırı. Oyundaki küçük konum kaydırması (plan 'off' araması) yok sayılır."""
+	global _CAMILER
+	if _CAMILER is None:
+		_CAMILER = json.loads((KOK / "data/camiler.json").read_text(encoding="utf-8"))
+	e = _CAMILER.get(ad, {})
+	osm = e.get("osm", [])
+	avlu = list(e.get("avlu", []))
+	sc = float(e.get("sc", 0.0))
+	cati = bool(e.get("cati", False))
+	if "w" in e:
+		w, d = float(e["w"]), float(e["d"])
+	elif len(osm) == 2:
+		w, d = float(osm[0]), float(osm[1])
+		if d > w * 1.3 and not e.get("avlu_yok", False) and not avlu:
+			avlu = [w * 0.95, d - w]
+			d = w
+		elif not cati and sc <= 0.0:
+			sc = 6.0
+			d = max(10.0, d - sc)
+	else:
+		w = 40.0 if tier == 1 else 18.0
+		d = w
+	if not avlu and sc <= 0.0 and not cati:
+		sc = 6.0 if w >= 14.0 else 4.0
+	ad_ = float(avlu[1]) if len(avlu) == 2 else 0.0
+	z0 = (ad_ + sc) * 0.5 if e.get("merkez", "harim") == "toplam" else 0.0
+	kutu = [(0.0, z0, w, d)]
+	if sc > 0.0:
+		kutu.append((0.0, z0 - d * 0.5 - sc * 0.5, w, sc))
+	if len(avlu) == 2:
+		kutu.append((0.0, z0 - d * 0.5 - sc - ad_ * 0.5, float(avlu[0]), ad_))
+	yaw = math.radians(180.0 - float(e.get("yon", 137.0)))
+	c, s_ = math.cos(yaw), math.sin(yaw)
+	out = []
+	for (x, z, a, b) in kutu:
+		out.append(("k", x * c + z * s_, -x * s_ + z * c, abs(a * c) + abs(b * s_), abs(a * s_) + abs(b * c)))
+	return out
+
+
 def ayak_izi(ad: str, tier: int):
 	"""landmarks.gd dal sırasıyla aynı: [(tür, dx, dz, a, b)] metre; tür 'k' kutu (a×b), 'd' daire (a=yarıçap).
 	Dönüş (cami avlusu yönü) yok sayılır: avlu dört yönden birine düşer, rapor gövdeyi ölçer.
@@ -34,8 +78,7 @@ def ayak_izi(ad: str, tier: int):
 	if ad in ("Safir Kulesi", "Büyükdere İkiz Kulesi"):
 		return [], True                               # gokdelen3d.gd kendi kapsüllerini kurar
 	if "Camii" in ad or ad.startswith("Ayasofya"):
-		k = 1.0 if tier == 1 else 0.55
-		return [("k", 0, 0, 20 * k, 20 * k)], True
+		return cami_izi(ad, tier), True               # v405: data/camiler.json gerçek ölçüsü (cami_plan.gd spec ile aynı)
 	if ad == "Kız Kulesi":
 		return [("d", 0, 0, 5.0, 0)], True
 	if "Galata Kulesi" in ad:
@@ -94,6 +137,7 @@ def denetle(bolge: str, ayrinti: bool) -> int:
 	h, w = T.shape
 	acik = 0
 	toplam = 0
+	uyari = 0
 	print(f"== {cfg.get('ad', bolge)} ({w}x{h} karo, {len(venues)} mekân)")
 	for v in venues:
 		ad = v["n"]
@@ -127,7 +171,11 @@ def denetle(bolge: str, ayrinti: bool) -> int:
 		if ayrinti or oran > 0.25:
 			dag = ", ".join(f"{ADLAR.get(k, k)}:{c}" for k, c in sorted(say.items(), key=lambda e: -e[1]))
 			print(f"  #{v['id']:<5} {ad[:34]:<34} yürünebilir %{oran * 100:5.1f}  [{dag}]  → {durum}")
-	print(f"  {toplam} simge yapı tarandı; kapsanmayan açık: {acik}")
+		kotu = sum(c for k, c in say.items() if k in (0, 5, 6, 7, 8))
+		if kotu and ("Camii" in ad or ad.startswith("Ayasofya")):
+			uyari += 1
+			print(f"  ⚠ #{v['id']} {ad}: ayak izinde {kotu} karo su/cadde/ray/köprü/rıhtım (cami_plan.plan kaydırması çözemezse cami yola taşar)")
+	print(f"  {toplam} simge yapı tarandı; kapsanmayan açık: {acik}; cami yol/su uyarısı: {uyari}")
 	return acik
 
 
