@@ -79,7 +79,7 @@ func otur_mumkun() -> bool:
 		return false
 	if main.w3d == null or main.w3d._kahraman.kalca_y() < 0.0:
 		return false
-	if not Game.nearest_venue(main.player.position, main.NEAR_DIST).is_empty():
+	if not Game.nearest_venue(main.player.position, 32.0).is_empty():
 		return false                         # mekân kapısında E mekâna gider
 	return not yakin(main.player.position).is_empty()
 
