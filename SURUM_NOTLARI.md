@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v404 — 11.12.2026 (test bekliyor)
+- **Camilerin çevresi yeşillendi (L1-c).** Gerçek ölçülü her caminin duvarlarının 6-7 m dışında, meydan zemininde yaşlı çınarlar var: kalın alacalı gövde, 5,5 m'de dallanma, ~11 m genişliğinde taç. Taçlar cadde ağaçları gibi rüzgârda sallanıyor, Aralık'ta sararmış.
+- **Duvar diplerinde banklar:** dökme demir ayaklı ahşap banklar camiye bakıyor (1,8 m, oturak 45 cm). Taç kapının, yan kapıların ve dükkân kapılarının önü boş bırakıldı.
+- Ağaçlar ve banklar katı: oyuncu da yayalar da içinden geçmiyor.
+- **Avluda güvercinler:** şadırvanın çevresinde 14-25 güvercin gagalıyor; 3 m'ye yaklaşınca sekerek kenara kaçıyorlar, hava kararınca çekiliyorlar. Avlusu olmayan camide kapının önündeler.
+- **Test:** Süleymaniye, Sultanahmet ya da Yeni Camii'nin çevresinde dolaş. Ağaç bir binanın, yolun ya da kapının içine düştüyse veya bank duvara gömüldüyse ekran görüntüsü at. Avluda güvercinlerin arasından yürü.
+- **Kapatma:** `world3d/cami_cevre3d.gd` `const ENABLED: bool = true` → false.
+
 ## v403 — 11.12.2026 (test bekliyor)
 - **Cami içi malzeme (L1-a, Ali'nin Yeni Camii isteği).** Duvarların alt 2,6 metresi artık İznik çinisi: 25 cm'lik sırlı karolar, kobalt mavi ve firuze çiçek göbekleri, karolar birleşince köşelerde yeni motif, üstte lacivert yazı kuşağı. Sırlı yüzey avize ışığında parlıyor.
 - **Üst duvarlar kesme taş:** şaşırtmalı sıralar, ince derzler, taştan taşa hafif renk farkı; tavana 1 m kala kırmızı-lacivert kalem işi kuşak. Fil ayakları da altta çini, üstte taş.

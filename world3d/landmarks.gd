@@ -8,6 +8,7 @@ const LD = preload("res://world3d/landmark_detail3d.gd")   # v47 H9 ayrıntılı
 const TR = preload("res://world3d/terrain3d.gd")      # v56 H6b tepeler
 const HI = preload("res://world3d/halic_iskele3d.gd")  # v78 U3j Haliç iskeleleri
 const GK = preload("res://world3d/gokdelen3d.gd")      # v113 H11 Şişli gökdelenleri (GK.ENABLED)
+const CC = preload("res://world3d/cami_cevre3d.gd")     # v404 L1-c cami çevresi çınar/bank/güvercin (CC.ENABLED)
 const YC = preload("res://world3d/yapi_carpisma.gd")   # v166 P1 simge yapı çarpışması (YC.ENABLED)
 const CP = preload("res://world3d/cami_plan.gd")      # v369 L1 cami planı/ölçüleri
 const C3 = preload("res://world3d/cami3d.gd")         # v369 L1 gerçek ölçülü cami çizimi
@@ -23,6 +24,7 @@ func rebuild() -> void:
 	_clock_min = -1
 	var gk_caps: Array = []
 	var yc_caps: Array = []
+	CC.caps = []
 	for v in Game.venues:
 		var n: String = String(v["n"])
 		var tier: int = int(v["t"])
@@ -33,6 +35,7 @@ func rebuild() -> void:
 		_build_one(v, n, tier, p, gk_caps)
 		if YC.ENABLED and get_child_count() > n0 and not GK.handles(n) and not YC.skip(n):
 			YC.collect(self, n0, p.y, pv, yc_caps)
+	Game.set_solids("cami_cevre", CC.caps)        # v404
 	Game.set_solids("simge", yc_caps)             # v166: boş liste = kaldır
 	Game.set_solids("gokdelen", gk_caps)          # v113: boş liste = kaldır (başka bölgede)
 	if LD.ENABLED:
@@ -45,6 +48,7 @@ func _build_one(v: Dictionary, n: String, tier: int, p: Vector3, gk_caps: Array)
 		GK.build(self, p, n, gk_caps)
 	elif CP.ENABLED and CP.is_cami(n):
 		C3.build(self, v)                                       # v369 L1 gerçek ölçülü cami (cami_plan.gd ENABLED)
+		CC.build(self, v)                                       # v404 çevre çınar/bank, avlu güvercini
 	elif LD.ENABLED and (n.contains("Camii") or n.begins_with("Ayasofya")):
 		LD.mosque(self, p, 1.0 if tier == 1 else 0.55, Color(0.82, 0.6, 0.5) if n.begins_with("Ayasofya") else STONE, tier, n)
 	elif LD.ENABLED and n == "Kız Kulesi":

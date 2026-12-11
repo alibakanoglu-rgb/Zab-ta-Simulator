@@ -947,6 +947,7 @@ func _update_daylight() -> void:
 		car_mat.set_shader_parameter("night", 1.0 - day)
 		car_mat.set_shader_parameter("hasar", float(main.car.hasar))
 	night_k = 1.0 - day
+	preload("res://world3d/cami_cevre3d.gd").guncelle(1.0 - day, Vector3(main.player.position.x / 8.0, 0.0, main.player.position.y / 8.0))   # v404 avlu güvercinleri
 	if atmo != null:
 		atmo.update(h, elev, day)
 	if gfx != null:
