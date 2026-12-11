@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v409 — 11.12.2026 (test bekliyor)
+- **Namaz vaktinde camide cemaat var (L1-a).** Beş vakitte (sabah 06:45, öğle 13:05, ikindi 15:20, akşam 17:40, yatsı 19:10) vakitten 5 dakika önceden 22 dakika sonrasına kadar harimde imam mihrabın önünde, cemaat arkasında saf saf duruyor.
+- Saflar birlikte kıyam, rükû, secde ve oturuş yapıyor. Herkes aynı anda eğilip kalkıyor, iki rekatta bir oturuşa geçiyor.
+- Cuma öğlesi 6 saf dolu, sabah tek saf, diğer vakitlerde 2 saf. Fil ayaklarının ve minberin olduğu yere kimse durmuyor.
+- Namaz sırasında fısıltılar kesiliyor, yerine sessiz gözlem satırları çıkıyor. Kapının dibinde bekleyen bir turist var.
+- **Test:** Saati 13:00'e getir ve Yeni Camii'ye gir (Cuma günü daha kalabalık). Secdede kafa yere gömülüyor ya da dizler havada kalıyorsa ekran görüntüsü at; açılar `world3d/karakter3d.gd` NAMAZ_* satırlarında.
+- **Kapatma:** `world3d/ic_sablon/cami_ici3d.gd` `const NAMAZ_ON: bool = true` → false.
+
 ## v408 — 11.12.2026 (test bekliyor)
 - **Ayasofya'nın payandaları gerçek biçiminde (L1-f).** Yan duvarlardaki 8 dev destek artık düz kutu değil. Duvar dibinde tam yükseklikte başlıyorlar, dışa doğru iki eğimle alçalıyorlar, ortada kısa bir dik basamak var. Mimar Sinan'ın 16. yüzyılda yapıyı ayakta tutmak için eklediği kademeli Osmanlı payandaları gibi duruyorlar.
 - Siluet uzaktan da değişti: Sultanahmet Meydanı'ndan bakınca Ayasofya'nın yanları basamak basamak iniyor.

@@ -26,6 +26,14 @@ const SOHBET: Array = ["\"Zabıta bey, bu kubbe dört yüz yıldır deprem gör�
 	"\"Mimar Sinan kubbenin sesini bile hesaplamış derler; imam fısıldasa arka safta duyulurmuş.\"",
 	"\"Turist hanım başını örtmek için şal istedi, verdik; çıkarken şalı katlayıp teşekkür etti. Biz de şaşırdık.\""]
 
+# v409 L1-a: namaz vakitlerinde cemaat (İstanbul, Aralık; dakika). Vakitten 5 dk önce - 22 dk sonra harimde saflar.
+const NAMAZ_ON: bool = true
+const VAKIT: Array = [[405, "sabah"], [785, "öğle"], [920, "ikindi"], [1060, "akşam"], [1150, "yatsı"]]
+const NAMAZ_LAF: Array = ["(Cemaat namazda; kubbenin altında yalnız imamın sesi yankılanıyor.)",
+	"(Arka safta bir telefon titredi; sahibi kıpkırmızı oldu, ama kıpırdamadı.)",
+	"(Saflar birlikte eğildi; halının üstünde bir hışırtı dalgası gitti geldi.)",
+	"(Kapının yanındaki turist çift fısıldamayı bıraktı; telefonlarını da indirdiler.)"]
+var _namaz: String = ""
 var _sp: Dictionary = {}
 var _isik = null
 
@@ -297,6 +305,11 @@ func _avize(t, st: SurfaceTool, gl: SurfaceTool, rr: float, tavan: float, dc: fl
 func insanlar(t) -> void:
 	var rng: RandomNumberGenerator = t._rng
 	t._isci("yaya_amca_1", GOREVLI_P.x, GOREVLI_P.y + 0.6, 0.0, "dur")                     # cami görevlisi
+	_namaz = _vakit() if NAMAZ_ON else ""
+	if _namaz != "":
+		_cemaat(t, rng)
+		t._isci("yaya_turist_1", -2.6, 1.6, PI * 0.9, "dur")                               # kapı dibinde bekleyen turist
+		return
 	var havuz: Array = ["yaya_turist_1", "yaya_amca_3", "yaya_teyze_1", "yaya_genc_2", "yaya_turist_1", "yaya_amca_2"]
 	var w: float = float(t._x1) - float(t._x0)
 	var d: float = float(t._d)
@@ -304,6 +317,51 @@ func insanlar(t) -> void:
 		var x: float = rng.randf_range(-w * 0.3, w * 0.3)
 		var z: float = rng.randf_range(3.0, d * 0.45)
 		t._isci(String(havuz[rng.randi() % havuz.size()]), x, z, rng.randf_range(-PI, PI), "dur" if i % 2 == 0 else "telefon")
+
+
+func _vakit() -> String:
+	var m: int = int(Game.minute) % 1440
+	for v0 in VAKIT:
+		var v: Array = v0
+		if m >= int(v[0]) - 5 and m < int(v[0]) + 22:
+			return String(v[1])
+	return ""
+
+
+# İmam mihrabın önünde, cemaat arkasında 1,25 m arayla saflar (omuz omuza ~0,8 m). Cuma öğlesi kalabalık.
+func _cemaat(t, rng: RandomNumberGenerator) -> void:
+	var w: float = float(t._x1) - float(t._x0)
+	var d: float = float(t._d)
+	t._isci("yaya_amca_2", 0.0, d - 2.7, PI, "namaz")
+	var saf: int = 2
+	if _namaz == "öğle" and Game.weekday() == 4:
+		saf = 6
+	elif _namaz == "sabah":
+		saf = 1
+	var kisi_saf: int = clampi(int((w - 4.0) / 0.8), 4, 14)
+	var havuz: Array = ["yaya_amca_1", "yaya_amca_2", "yaya_amca_3", "yaya_genc_1", "yaya_genc_2", "yaya_genc_3",
+		"yaya_esnaf_1", "yaya_esnaf_2", "yaya_esnaf_3", "muhtar", "kapici", "simitci", "beyaz_yaka"]
+	var toplam: int = 0
+	for i in saf:
+		var z: float = d - 4.3 - float(i) * 1.25
+		if z < 3.0:
+			break
+		var n: int = kisi_saf if i < saf - 1 else maxi(3, kisi_saf - rng.randi_range(0, kisi_saf >> 1))
+		for j in n:
+			if toplam >= 40:
+				return
+			var x: float = (float(j) - float(n - 1) * 0.5) * 0.8      # saf ortadan iki yana dolar
+			if _blokta(t, x, z):
+				continue
+			t._isci(String(havuz[rng.randi() % havuz.size()]), x, z, PI, "namaz")
+			toplam += 1
+
+
+func _blokta(t, x: float, z: float) -> bool:
+	for r0 in t._blocks:
+		if (r0 as Rect2).grow(0.35).has_point(Vector2(x, z)):
+			return true
+	return false
 
 
 func adim(t, delta: float, _lp: Vector2) -> void:
@@ -335,7 +393,7 @@ func key_e(t, lp: Vector2) -> bool:
 
 
 func laf() -> Array:
-	return LAF
+	return NAMAZ_LAF if _namaz != "" else LAF
 
 
 func sohbet() -> Array:

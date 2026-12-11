@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v409: L1-a: namaz vakitlerinde imam + saflar, eşzamanlı kıyam/rükû/secde/oturuş (karakter3d "namaz" kipi, cami_ici3d NAMAZ_ON).
 - v408: L1-f: Ayasofya payandaları eğimli kademeli kitle (cami3d._payanda, PAYANDA_EGIK).
 - v407: L2-b: Kapalıçarşı tonoz altında yağmur yok + kuru zemin (city.gdshader kuru_alan), kapılarda gerçek ad levhası (kapalicarsi_dis3d.gd).
 - v406: L1-a: cami içine güneş yönüyle dönen pencere huzmeleri + toz zerresi + halıda ışık lekesi (ic_sablon/cami_isik_ic.gd).

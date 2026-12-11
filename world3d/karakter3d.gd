@@ -108,6 +108,52 @@ static func _hips(d: Dictionary, off: Vector3) -> void:
 	(d["sk"] as Skeleton3D).set_bone_pose_position(i, Vector3(d["hips0"]) + off)
 
 
+# v409 namaz evreleri (sn, poz). Kalça y 0 = ayakta (değişmez). Kemik açıları karakter3d eksen kuralıyla.
+const NAMAZ_KIYAM: Array = [0.0, 0.0, 0.0, 0.0, 0.32, -0.18, 1.45, 0.12]
+const NAMAZ_RUKU: Array = [1.42, 0.0, 0.05, 0.0, -1.05, 0.05, 0.05, -0.25]
+const NAMAZ_SECDE: Array = [1.75, 0.46, 0.62, -2.15, -1.25, 0.12, 0.35, 0.45]
+const NAMAZ_OTUR: Array = [0.08, 0.27, 1.5, -2.95, 0.55, 0.0, 0.35, 0.18]
+const NAMAZ_SIRA: Array = [[14.0, "k"], [5.0, "r"], [2.5, "k"], [4.0, "s"], [2.2, "o"], [4.0, "s"],
+	[14.0, "k"], [5.0, "r"], [2.5, "k"], [4.0, "s"], [2.2, "o"], [4.0, "s"], [12.0, "o"]]
+
+
+static func _namaz_poz(t: float, h0: float) -> Array:
+	var top: float = 0.0
+	for e in NAMAZ_SIRA:
+		top += float((e as Array)[0])
+	var ph: float = fposmod(t, top)
+	var onceki: String = String((NAMAZ_SIRA[NAMAZ_SIRA.size() - 1] as Array)[1])
+	for e2 in NAMAZ_SIRA:
+		var ea: Array = e2
+		var sure: float = float(ea[0])
+		if ph < sure:
+			var k: float = smoothstep(0.0, 1.1, ph)          # 1,1 sn'de bir sonraki evreye geçiş
+			var a: Array = _namaz_ev(onceki)
+			var b: Array = _namaz_ev(String(ea[1]))
+			var out: Array = []
+			for i in a.size():
+				var va: float = h0 if i == 1 and float(a[i]) <= 0.0 else float(a[i])   # kalça 0 = ayakta boyu
+				var vb: float = h0 if i == 1 and float(b[i]) <= 0.0 else float(b[i])
+				out.append(lerpf(va, vb, k))
+			return out
+		ph -= sure
+		onceki = String(ea[1])
+	var son: Array = NAMAZ_KIYAM.duplicate()
+	son[1] = h0
+	return son
+
+
+static func _namaz_ev(c: String) -> Array:
+	match c:
+		"r":
+			return NAMAZ_RUKU
+		"s":
+			return NAMAZ_SECDE
+		"o":
+			return NAMAZ_OTUR
+	return NAMAZ_KIYAM
+
+
 static func _dalga(t: float, per: float, sd: float) -> float:
 	# 0..1 arası yumuşak "ara ara" darbesi (per sn'de bir, ~1.6 sn sürer)
 	var ph: float = fposmod(t + sd * 7.3, per)
@@ -439,6 +485,23 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			hips_off = Vector3(sin(op) * 0.05, -0.04, 0.0)
 			spine = 0.05
 			head_x = sin(op * 2.0) * 0.05
+		"namaz":
+			# v409 L1-a: cemaatle namaz — kıyam (eller bağlı), rükû, secde, celse, secde, kalkış; 2 rekatta bir oturuş.
+			# Herkes aynı t ile çağrılır → saf birlikte eğilir (imama uyar). Poz: [spine, kalça y, uyluk, baldır, kol x, kol z, önkol, baş]
+			var np: Array = _namaz_poz(t, Vector3(d["hips0"]).y)
+			spine = float(np[0])
+			hips_off = Vector3(0.0, float(np[1]) - Vector3(d["hips0"]).y, 0.0)
+			th_l = float(np[2])
+			th_r = th_l
+			sh_l = float(np[3])
+			sh_r = sh_l
+			ua_l = Vector2(float(np[4]), -float(np[5]))
+			ua_r = Vector2(float(np[4]), float(np[5]))
+			fa_l = float(np[6])
+			fa_r = fa_l
+			head_x = float(np[7])
+			nefes *= 0.4
+			bak = 0.0
 		"otur":
 			hips_off = Vector3(0.0, -(Vector3(d["hips0"]).y - 0.15), 0.0)
 			th_l = 1.5
