@@ -377,6 +377,21 @@ static func poz(d: Dictionary, kip: String, t: float, sd: float) -> void:
 			th_r = -0.03 - ag2 * 0.03
 			hips_off.x = ag2 * 0.015
 			bak *= 0.35
+		"bank":
+			# v419 E3: bankta/sandalyede oturur (kök, kalça oturakta olacak şekilde indirilir); eller dizlerde,
+			# ara sıra öne eğilip etrafı seyreder.
+			th_l = 1.5
+			th_r = 1.5
+			sh_l = -1.45
+			sh_r = -1.4
+			var eg: float = _dalga(t, 11.0, sd)
+			spine = 0.06 + 0.12 * eg
+			ua_l = Vector2(0.55 + 0.1 * eg, -0.1)
+			ua_r = Vector2(0.55 + 0.1 * eg, 0.1)
+			fa_l = 0.75
+			fa_r = 0.75
+			head_x = 0.05 - 0.1 * eg
+			bak *= 1.4
 		"masa":
 			# v143: lokanta masasında oturur (kök, kalça sandalyede olacak şekilde konur); sol kol masada, sağ elle
 			# çatalı ağzına götürür, arada karşısındakiyle konuşur.

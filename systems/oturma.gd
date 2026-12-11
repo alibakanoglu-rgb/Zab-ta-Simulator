@@ -1,0 +1,147 @@
+extends Node
+# v419 E3: Oturulabilir mobilya. Park bankı (city3d park karoları) ve cami çevresi bankları (cami_cevre3d kayıt eder)
+# yanında E → otur: karakter bankın ortasına, sırtı arkalığa dönük oturur (karakter3d "bank" kipi, kalça 48 cm).
+# Otururken: oyun saati 3 kat hızlı akar, enerji yavaşça dolar (dakikada +0.15), ara sıra yoldan geçenden/martıdan
+# bir laf; W/A/S/D, E ya da F ile kalkılır (kalkınca bankın önüne çıkar). İç mekân, araç ve toplu taşımada çalışmaz.
+# Çay bahçesi/durak oturakları sonra aynı kayda eklenir (kaydet()).
+# Bağlantı: main._interact başında + _physics yürüme dalında + world3d._update_player (kip + yükseklik).
+# KAPATMA: ENABLED = false.
+
+const ENABLED: bool = true
+const ARA: float = 16.0               # 2 m: E ile oturma menzili (px)
+const OTURAK_Y: float = 0.5           # kalça yüksekliği (m)
+const LAF: Array = [
+	"Banka oturdun. Bir martı yanına kondu, simit yok diye anlayınca küsüp gitti.",
+	"Yan banktaki amca: \"Zabıta bey, siz de mi mola? Hak ettiniz valla.\"",
+	"Bir teyze geçerken: \"Oğlum kalk da biraz yürü, oturmak kalbe zararlı.\" Sonra kendisi oturdu.",
+	"Çaycı uzaktan el etti: \"Amirim çay getireyim mi?\" Gelmedi ama niyet güzel.",
+	"Karşıdan iki üniversiteli geçti; biri arkadaşına \"Bak zabıta oturuyor, demek ki saat beş\" dedi.",
+	"Bir kedi gelip bacağına süründü, sonra bankın altına yattı. Artık ortaksınız.",
+]
+
+static var kayit: Array = []          # [bolge, konum px, bakış yönü (px birim), etiket]
+
+var main = null
+var oturuyor: bool = false
+var _yer: Vector2 = Vector2.ZERO
+var _yon: Vector2 = Vector2.UP
+var _laf_t: float = 0.0
+var _dk: float = 0.0
+var _en: float = 0.0
+
+
+static func kaydet(p: Vector2, yon: Vector2, etiket: String) -> void:
+	if not ENABLED:
+		return
+	var b: String = String(Game.region)
+	for k in kayit:
+		if String(k[0]) == b and (k[1] as Vector2).distance_to(p) < 4.0:
+			return
+	kayit.append([b, p, yon.normalized(), etiket])
+
+
+func setup(m) -> void:
+	main = m
+
+
+# Yakındaki oturak: {p, yon, ad}; yoksa boş.
+func yakin(at: Vector2) -> Dictionary:
+	var en: float = ARA
+	var out: Dictionary = {}
+	var b: String = String(Game.region)
+	for k in kayit:
+		if String(k[0]) != b:
+			continue
+		var d: float = (k[1] as Vector2).distance_to(at)
+		if d < en:
+			en = d
+			out = {"p": k[1], "yon": k[2], "ad": k[3]}
+	var city = main.w3d.city if main.w3d != null else null
+	if city != null:
+		var tx: int = int(floorf(at.x / 48.0))
+		var ty: int = int(floorf(at.y / 48.0))
+		for dy in [-1, 0, 1]:
+			for dx in [-1, 0, 1]:
+				var x: int = tx + int(dx)
+				var y: int = ty + int(dy)
+				if city.t_at(x, y) != city.PARK or city._hash(x, y) <= 0.3 or city._hash(x + 2, y + 2) <= 0.6:
+					continue
+				var sp: Vector2 = Vector2(float(x) * 48.0 + 1.7 * 8.0, float(y) * 48.0 + 4.62 * 8.0)   # city3d park bankı
+				var d2: float = sp.distance_to(at)
+				if d2 < en:
+					en = d2
+					out = {"p": sp, "yon": Vector2(0, -1), "ad": "Park bankı"}
+	return out
+
+
+func otur_mumkun() -> bool:
+	if not ENABLED or oturuyor or main.car.driving or main.on_scooter or main._icerde():
+		return false
+	if main.w3d == null or main.w3d._kahraman.kalca_y() < 0.0:
+		return false
+	if not Game.nearest_venue(main.player.position, main.NEAR_DIST).is_empty():
+		return false                         # mekân kapısında E mekâna gider
+	return not yakin(main.player.position).is_empty()
+
+
+# E: oturmaya çalış; true = oturdu (çağıran başka etkileşime geçmesin).
+func otur() -> bool:
+	if not otur_mumkun():
+		return false
+	var o: Dictionary = yakin(main.player.position)
+	_yer = o["p"]
+	_yon = o["yon"]
+	oturuyor = true
+	_dk = 0.0
+	_laf_t = 3.0
+	main.player.position = _yer + _yon * 0.8        # 10 cm öne: kalça oturak üstünde, arkalığa girmez
+	main.heading = _yon
+	main.w3d._kahraman.kip = "bank"
+	main._on_toast("%s: oturdun. Saat hızlı akar, enerji yavaşça dolar. Kalkmak için W/A/S/D ya da E." % String(o["ad"]))
+	return true
+
+
+func kalk() -> void:
+	if not oturuyor:
+		return
+	oturuyor = false
+	main.w3d._kahraman.kip = ""
+	for r in [16.0, 24.0, 32.0]:
+		var q: Vector2 = _yer + _yon * float(r)
+		if main._fits(q):
+			main.player.position = q
+			return
+
+
+# main yürüme dalında çağrılır: true = oturuyor (yürüme yok).
+func adim(delta: float) -> bool:
+	if not oturuyor:
+		return false
+	var tus: bool = Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_D)
+	if tus or main.car.driving or main._icerde():
+		kalk()
+		return false
+	main.last_move = Vector2.ZERO
+	main.heading = _yon
+	# saat 3 kat: oyunun kendi dakikasına ek olarak gerçek saniye başına 2 dakika daha
+	_dk += delta * 2.0
+	while _dk >= 1.0:
+		_dk -= 1.0
+		Game._tick()
+		_en += 0.15
+		if _en >= 1.0:
+			_en -= 1.0
+			Game.energy = mini(100, Game.energy + 1)
+	_laf_t -= delta
+	if _laf_t <= 0.0:
+		_laf_t = 40.0
+		main._on_toast(String(LAF[randi() % LAF.size()]))
+	return true
+
+
+# world3d: oturan karakterin kökü ne kadar inmeli (m, negatif).
+func y_fark() -> float:
+	if not oturuyor or main.w3d == null:
+		return 0.0
+	var h: float = main.w3d._kahraman.kalca_y()
+	return OTURAK_Y - h if h > 0.0 else 0.0

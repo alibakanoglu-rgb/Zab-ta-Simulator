@@ -11,6 +11,7 @@ extends RefCounted
 # Bağlar: landmarks._build_one (cami3d.build'den sonra), landmarks.rebuild (çarpışma "cami_cevre"),
 #  world3d._update_daylight (güvercin gece/oyuncu). KAPATMA: ENABLED = false.
 
+const OT = preload("res://systems/oturma.gd")   # v419 E3 oturak kaydı
 const ENABLED: bool = true
 const CP = preload("res://world3d/cami_plan.gd")
 const TR = preload("res://world3d/terrain3d.gd")
@@ -123,6 +124,7 @@ static func build(L: Node3D, v: Dictionary) -> void:
 			var ic: Vector2 = ba[1]
 			var bb: Basis = Basis(Vector3.UP, yaw + atan2(ic.x, ic.y))   # yerel +z (oturanın baktığı) → camiye doğru
 			tb.append(Transform3D(bb, Vector3(bp.x / PX, TR.at(bp.x / PX, bp.y / PX), bp.y / PX)))
+			OT.kaydet(bp, Vector2(bb.z.x, bb.z.z), "Cami bankı")   # v419 E3 oturulabilir
 			var ex: Vector3 = bb.x * 0.8
 			caps.append([bp - Vector2(ex.x, ex.z) * PX, bp + Vector2(ex.x, ex.z) * PX, 0.28 * PX])
 		_mm(L, _bank, _mat, tb, 90.0, false)

@@ -19,6 +19,7 @@ var npcs = preload("res://world/npc_layer.gd").new()
 var missions = preload("res://systems/missions.gd").new()
 var yan_gorev = preload("res://systems/yan_gorev.gd").new()   # v150 G1a: mekândan alınan yan görevler (ENABLED)
 var diyalog_secim = preload("res://systems/diyalog_secim.gd").new()   # v418 E2: işgalde konuşma seçenekleri (ENABLED)
+var oturma = preload("res://systems/oturma.gd").new()   # v419 E3: bankta oturma (ENABLED)
 var arac_devriye = preload("res://systems/arac_devriye.gd").new()   # v401 A1-b: araçta J = devriye hattı (ENABLED)
 var dialogue = preload("res://ui/dialogue_box.gd").new()
 var phone = preload("res://ui/phone.gd").new()
@@ -119,6 +120,8 @@ func _ready() -> void:
 	add_child(yan_gorev)
 	arac_devriye.setup(self)
 	diyalog_secim.setup(self)
+	oturma.setup(self)
+	add_child(oturma)
 	add_child(diyalog_secim)
 	add_child(arac_devriye)
 	pazar.inspected.connect(missions.on_pazar_inspected)
@@ -550,6 +553,9 @@ func _toggle_map() -> void:
 # E tuşu: en anlamlı etkileşimi seç.
 # Öncelik: pazar > durak/iskele > özel olaylar > ev > yakındaki işgal nesnesi > yemek/çay.
 func _interact() -> void:
+	if oturma.oturuyor:
+		oturma.kalk()                          # v419 E3: otururken E = kalk
+		return
 	if taksi.riding:
 		taksi.key_e()                          # v108: takside E = şoföre seslen (yoldaki duraklar karışmasın)
 		return
@@ -609,6 +615,8 @@ func _interact() -> void:
 		return                                 # v44: taşan konteyner / moloz / eski eşya denetimi
 	if w3d.eminonu != null and w3d.eminonu.key_e():
 		return                                 # v75: balık-ekmek teknesine sipariş
+	if oturma.otur():
+		return                                 # v419 E3: yakındaki banka otur
 	var v: Dictionary = Game.nearest_venue(pos, NEAR_DIST)
 	if not v.is_empty():
 		var id = int(v["id"])
@@ -1241,6 +1249,8 @@ func _physics_process(delta: float) -> void:
 			last_move = Vector2.ZERO               # v168: hayalet modunda oyuncu yerinde bekler
 		elif vapur.riding:
 			vapur.deck_move(delta)                 # v66 U3b: güvertede yürünür; v68 araba vapurunda araç güvertede durur
+		elif oturma.adim(delta):
+			pass                                   # v419 E3: bankta oturuyor (W/A/S/D kalkar)
 		elif car.driving:
 			_drive(delta)
 		elif tram.riding or dolmus.riding or otobus.riding or metrobus.riding or taksi.riding:
@@ -1440,6 +1450,14 @@ func _update_hud() -> void:
 	elif patrol.nearest(player.position) >= 0:
 		st["prompt"] = "Kaldırım işgali"
 		st["prompt_sub"] = "E ile topla  ·  Q ile sözlü uyar"
+	elif oturma.oturuyor:
+		st["prompt"] = "Bankta oturuyorsun"            # v419 E3
+		st["prompt_sub"] = "Saat hızlı akar, enerji dolar  ·  E ya da W/A/S/D ile kalk"
+		st["prompt_key"] = "E"
+	elif oturma.otur_mumkun():
+		st["prompt"] = "Bank"
+		st["prompt_sub"] = "E ile otur"
+		st["prompt_key"] = "E"
 	else:
 		var v: Dictionary = Game.nearest_venue(player.position, NEAR_DIST)
 		if not v.is_empty():

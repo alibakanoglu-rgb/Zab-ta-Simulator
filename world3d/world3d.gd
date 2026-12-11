@@ -974,6 +974,7 @@ func _update_player(delta: float) -> void:
 		player_root.position.y = float(mekan.floor_y) + bob    # v146: mekân içi (yer altı hücresi)
 	player_root.position.y += float(main.metrobus.plat_y())    # v80: metrobüs peronu zeminden 35 cm yüksek
 	player_root.position.y += float(main.ust_gecit.lift())     # v87: üst geçit merdiveni / döşemesi
+	player_root.position.y += float(main.oturma.y_fark())      # v419 E3: bankta oturunca kalça oturağa iner
 	if player_body:
 		# iskelet gelene kadar basit yürüme hissi: öne eğilme + yana salınım
 		var lean: float = (0.1 if running else 0.03) if moving else 0.0

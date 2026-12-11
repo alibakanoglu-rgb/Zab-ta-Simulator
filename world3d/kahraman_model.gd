@@ -56,4 +56,14 @@ func adim(delta: float, moving: bool, running: bool) -> void:
 	if d.is_empty() or d.get("sk") == null:
 		return
 	_t += delta * ((2.2 if running else 1.5) if moving else 1.0)
-	KR.poz(d, "yuru" if moving else "dur", _t, 0.0)
+	KR.poz(d, kip if kip != "" else ("yuru" if moving else "dur"), _t, 0.0)
+
+
+# v419 E3: oturma vb. özel kip ("" = yürü/dur). Kalçanın dik duruştaki yüksekliği (m); model yoksa -1.
+var kip: String = ""
+
+
+func kalca_y() -> float:
+	if d.is_empty() or d.get("sk") == null:
+		return -1.0
+	return float((d["hips0"] as Vector3).y)

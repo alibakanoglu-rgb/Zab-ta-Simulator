@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v419 — 11.12.2026 (test bekliyor)
+- **Bankta oturma (E3).** Park banklarının ve cami çevresindeki bankların yanında alttaki kart "Bank · E ile otur" diyor. E'ye basınca karakter bankın ortasına, sırtı arkalığa dönük oturuyor: eller dizlerde, ara sıra öne eğilip etrafı seyrediyor.
+- Otururken saat 3 kat hızlı akıyor, enerji yavaşça doluyor, ara sıra martı, kedi ya da yoldan geçen biriyle küçük bir an yaşanıyor.
+- W/A/S/D ya da E ile kalkılıyor; karakter bankın önüne çıkıyor. Mekân kapısının dibindeki bankta E yine mekâna girer.
+- **Test:** bir parka ya da Yeni Camii çevresine git, banka yaklaş, E'ye bas. Karakter havada kalıyor ya da bankın içine gömülüyorsa ekran görüntüsü at (oturma yüksekliği `systems/oturma.gd` `OTURAK_Y`).
+- **Kapatma:** `systems/oturma.gd` `const ENABLED: bool = true` → false.
+
 ## v418 — 11.12.2026 (test bekliyor)
 - **Esnafla seçenekli konuşma (E2).** Yürürken bir kaldırım işgaline Q'ya basınca artık anında uyarı yapılmıyor; esnafla konuşma penceresi açılıyor. Esnafın adı (Bakkal Remzi, Çaycı Necdet...) ve işgal türü yazıyor, esnaf bir laf ediyor, sen 1-4 ile cevap seçiyorsun: **Kibar**, **Sert**, **Şaka** ya da **el koy**.
 - Her seçimin esnaf cevabı ve itibar etkisi ayrı: kibar esnafı sevindiriyor, sert amiri memnun edip esnafı küstürüyor, şaka vicdanına iyi geliyor, el koymak malı topluyor.
