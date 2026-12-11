@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v416 — 11.12.2026 (test bekliyor)
+- **Kadınlar mahfili (L1-a).** Camilerin giriş duvarı boyunca, kapının üstünden geçen ahşap döşemeli üst galeri: altında ahşap kirişli tavan, önünde mermer kaideli ve başlıklı payeler, galerinin önünde ahşap kafes korkuluk.
+- Sol uçta duvar boyunca galeriye çıkan mermer merdiven. Galeriye çıkılmıyor (yalnız görünüm); payeler ve merdivenin içinden geçilmiyor.
+- Kapı önü boş: içeri girince payelere çarpmadan düz yürünüyor. Ayasofya'da yok (onun galeri katı ayrı iş).
+- **Test:** herhangi bir camiye gir, arkana dön: kapının üstünde kafesli galeri ve solda merdiven görmelisin. Pencereyi, görevliyi ya da müezzin mahfilini kapatıyorsa ekran görüntüsü at.
+- **Kapatma:** `world3d/ic_sablon/cami_mahfil_ic.gd` `const ENABLED: bool = true` → false.
+
 ## v415 — 11.12.2026 (test bekliyor)
 - **Cami içinde yarım kubbeler (L1-a).** Dışarıdan yarım kubbeli görünen camilerin içinde de artık büyük kemerlerin arkasında yarım kubbe var: Yeni Camii ve Sultanahmet'te dört yanda, Süleymaniye ve Ayasofya'da kıble ekseninde iki tane.
 - Yarım kubbelerin içi kalem işi: tepeden eteğe ışınsal dilimler, rumi motifleri, eteğinde sivri kemerli pencere dizisi (gündüz aydınlık, gece sönük). Ayasofya'da altın mozaik tonunda.

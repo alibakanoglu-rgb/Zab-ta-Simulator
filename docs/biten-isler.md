@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v416: L1-a: kadınlar mahfili (giriş duvarı boyunca ahşap galeri, mermer payeler, kafes korkuluk, merdiven; ic_sablon/cami_mahfil_ic.gd).
 - v415: L1-a: cami içi yarım kubbeler (iki/dort, kemer profiline oturan çeyrek elipsoit, kalem işi + pencere dizisi, silme, 45° payeler; ic_sablon/cami_yarim_ic.gd).
 - v414: Gerçekçilik: Ayasofya içi kitap açılımlı renkli mermer levhalar + üstte altın lekeli sıva (cami_malzeme_ic MERMER).
 - v413: L1-b: kandil gecelerinde (Diyanet 2026-27) parlak şerefe + KANDİLİNİZ MÜBAREK mahyası (cami_kandil3d KANDILLER).
