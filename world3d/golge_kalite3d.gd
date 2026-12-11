@@ -17,6 +17,7 @@ extends Node
 
 const ENABLED: bool = true
 const ATM = preload("res://world3d/atmosphere3d.gd")
+const IG = preload("res://world3d/ic_golge3d.gd")
 const ATLAS: Array = [2048, 4096, 4096, 8192]
 const BOLME: Array = [[0.15, 0.3, 0.6], [0.07, 0.2, 0.5], [0.05, 0.16, 0.42], [0.035, 0.12, 0.36]]
 const SECIM_ON: bool = true                  # v362
@@ -92,6 +93,7 @@ func _process(delta: float) -> void:
 	if q >= 3:
 		m *= ULTRA_M
 	var ic: bool = (w.mekan != null and bool(w.mekan.inside)) or (w.carsi != null and bool(w.carsi.inside))
+	IG.guncelle(w, q, ic)                     # v420 iç mekân lambalarında gölge (ic_golge3d.gd ENABLED)
 	var h: float = Game.hour()
 	var elev: float = sin((h - 6.0) / 12.0 * PI)
 	var gece: bool = elev < 0.05

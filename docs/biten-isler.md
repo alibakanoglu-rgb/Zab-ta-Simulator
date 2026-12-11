@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v420: G-GRAFİK: iç mekânda en yakın 1 (Yüksek) / 2 (Ultra) lamba çift paraboloit gölge, histerezisli (ic_golge3d.gd).
 - v419: E3: park/cami bankında E ile oturma (karakter3d "bank" kipi, saat 3x, enerji, laf; systems/oturma.gd, oturak kaydı OT.kaydet).
 - v418: E2: işgalde Q ile esnafla seçenekli konuşma (kibar/sert/şaka/el koy, %30 ikram → rüşvete kapalı/göz yum; diyalog_secim.gd + data/diyalog_secenek.json).
 - v417: L1-d: taş bina köşelerinde dişli köşe taşı (40 cm sıra, 90/45 cm kollar, alfa 1; kose_tasi3d.gd, buildings3d tek satır).

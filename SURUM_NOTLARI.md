@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v420 — 12.12.2026 (test bekliyor)
+- **İç mekân lambaları gölge atıyor (gerçekçilik işi).** Dükkân, kahvehane, lokanta ya da cami içindeyken gölge kalitesi Yüksek ise sana en yakın tavan lambası, Ultra ise en yakın iki lamba gerçek gölge düşürüyor: masa, sandalye, tezgâh ve insanların gölgesi yere ve duvara vuruyor.
+- İçeride yürüdükçe gölge atan lamba sana yakın olana geçiyor; sınırda pırpır etmesin diye yeni lamba belirgin şekilde yakın olunca değişiyor.
+- Düşük ve Orta kalitede ve dışarıda değişiklik yok (FPS bütçesi).
+- **Test:** Esc → gölge kalitesini (Y) Yüksek yap, bir kahvehaneye ya da lokantaya gir; masaların altında ve oturanların arkasında gölge görmelisin. FPS belirgin düşerse yaz.
+- **Kapatma:** `world3d/ic_golge3d.gd` `const ENABLED: bool = true` → false.
+
 ## v419 — 11.12.2026 (test bekliyor)
 - **Bankta oturma (E3).** Park banklarının ve cami çevresindeki bankların yanında alttaki kart "Bank · E ile otur" diyor. E'ye basınca karakter bankın ortasına, sırtı arkalığa dönük oturuyor: eller dizlerde, ara sıra öne eğilip etrafı seyrediyor.
 - Otururken saat 3 kat hızlı akıyor, enerji yavaşça doluyor, ara sıra martı, kedi ya da yoldan geçen biriyle küçük bir an yaşanıyor.
