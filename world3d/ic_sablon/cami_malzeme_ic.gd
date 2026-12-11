@@ -15,7 +15,7 @@ const KIRMIZI: Color = Color(0.68, 0.24, 0.18)
 const BEYAZ: Color = Color(0.93, 0.9, 0.83)
 
 
-static func kur(t, w: float, d: float, hw: float, r: float, ps: float) -> void:
+static func kur(t, w: float, d: float, hw: float, r: float, ps: float, aya: bool = false) -> void:
 	var x0: float = -w * 0.5
 	var x1: float = w * 0.5
 	var dc: float = d * 0.5
@@ -48,8 +48,12 @@ static func kur(t, w: float, d: float, hw: float, r: float, ps: float) -> void:
 		for sg in [-1.0, 1.0]:
 			_kemer(ta, vc, r, rise, ys, hw, dc + float(sg) * r, dc + float(sg) * (r + ps), false, dc)
 			_kemer(ta, vc, r, rise, ys, hw, float(sg) * r, float(sg) * (r + ps), true, dc)
-	_ekle(t, ci, _mat(CINI, hw))
-	_ekle(t, ta, _mat(TAS, hw))
+	if aya and MERMER_ON:
+		_ekle(t, ci, _mat(MERMER, hw))                     # v414 Ayasofya: çini yerine kitap açılımlı renkli mermer
+		_ekle(t, ta, _mat(MERMER, hw))
+	else:
+		_ekle(t, ci, _mat(CINI, hw))
+		_ekle(t, ta, _mat(TAS, hw))
 	var vm: StandardMaterial3D = StandardMaterial3D.new()
 	vm.vertex_color_use_as_albedo = true
 	vm.roughness = 0.75
@@ -158,6 +162,54 @@ static func _n(yan_z: bool, s: float) -> Vector3:
 	return Vector3(s, 0, 0) if yan_z else Vector3(0, 0, s)
 
 
+# v414 gerçekçilik (Ayasofya içi): duvarlar galeri kotuna kadar (tavanın %42'si) Bizans usulü "kitap açılımlı" mermer
+# levhalar: aynı bloktan kesilmiş iki levha ayna gibi yan yana (damar simetrik), sıra sıra Prokonnesos beyazı, pembe
+# (rosso) ve yeşil (verde antico) levhalar, aralarında koyu yeşil çerçeve şeritleri; üstte yaşlı, altın lekeli sıva.
+const MERMER_ON: bool = true
+const MERMER: String = """shader_type spatial;
+render_mode cull_disabled;
+uniform float tavan = 10.0;
+float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+void fragment() {
+	float kat = tavan * 0.42;
+	vec2 u = UV;
+	if (u.y > kat) {
+		float n = vn(u * 0.7) * 0.6 + vn(u * 3.1) * 0.4;
+		vec3 c = mix(vec3(0.78, 0.7, 0.55), vec3(0.62, 0.52, 0.36), n);
+		c = mix(c, vec3(0.8, 0.63, 0.3), step(0.82, vn(u * 1.3 + 7.0)) * 0.5);   // altın mozaik kalıntısı
+		ALBEDO = c;
+		ROUGHNESS = 0.85;
+	} else {
+		float pw = 1.6;
+		float ph = 2.4;
+		float sira = floor(u.y / ph);
+		float ix = floor(u.x / pw);
+		float fx = fract(u.x / pw);
+		float fy = fract(u.y / ph);
+		float kx = mod(ix, 2.0) < 1.0 ? fx : 1.0 - fx;               // kitap açılımı: komşu levha ayna
+		float blok = floor(ix * 0.5) + sira * 17.0;
+		float tur = h2(vec2(sira, 3.3));
+		vec3 zemin = tur < 0.5 ? vec3(0.86, 0.86, 0.84) : (tur < 0.78 ? vec3(0.78, 0.6, 0.55) : vec3(0.32, 0.42, 0.36));
+		vec2 dp = vec2(kx * 1.3 + h2(vec2(blok, 1.0)) * 9.0, fy * 3.4);
+		float damar = abs(vn(dp * vec2(2.2, 0.9)) * 2.0 - 1.0 + 0.4 * sin(dp.y * 2.2 + dp.x * 1.4));
+		float d1 = 1.0 - smoothstep(0.02, 0.09, damar);
+		vec3 dr = tur < 0.5 ? vec3(0.45, 0.47, 0.5) : (tur < 0.78 ? vec3(0.95, 0.88, 0.85) : vec3(0.78, 0.84, 0.78));
+		vec3 c = mix(zemin * (0.93 + 0.1 * vn(dp * 6.0)), dr, d1 * 0.7);
+		float kenar = min(min(fx, 1.0 - fx) * pw, min(fy, 1.0 - fy) * ph);
+		c = mix(vec3(0.1, 0.2, 0.15), c, smoothstep(0.05, 0.07, kenar));     // verde çerçeve şeridi
+		if (kenar < 0.008) c *= 0.5;
+		ALBEDO = c;
+		ROUGHNESS = 0.22 + 0.1 * vn(dp * 4.0);
+		SPECULAR = 0.6;
+	}
+}
+"""
 const CINI: String = """shader_type spatial;
 render_mode cull_disabled;
 uniform float tavan = 10.0;

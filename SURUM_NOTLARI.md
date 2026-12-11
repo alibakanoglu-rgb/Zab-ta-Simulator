@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v414 — 11.12.2026 (test bekliyor)
+- **Ayasofya'nın duvarları renkli mermer (gerçekçilik işi).** Ayasofya'nın içinde İznik çinisi ve kesme taş yerine, galeri hizasına kadar Bizans usulü "kitap açılımlı" mermer levhalar var. Aynı bloktan kesilmiş iki levha ayna gibi yan yana durduğu için damarlar simetrik.
+- Levha sıraları beyaz (Prokonnesos), pembe ve yeşil mermer, aralarında koyu yeşil çerçeve şeritleri. Cilalı yüzey avize ışığını yansıtıyor.
+- Galerinin üstünde yaşlanmış, yer yer altın mozaik kalıntılı sıva var. Fil ayakları da aynı mermerle kaplı. Diğer camiler değişmedi.
+- **Test:** Ayasofya'ya gir, duvarlara yakından bak: simetrik damarlı büyük levhalar görmelisin.
+- **Kapatma:** `world3d/ic_sablon/cami_malzeme_ic.gd` `const MERMER_ON: bool = true` → false.
+
 ## v413 — 11.12.2026 (test bekliyor)
 - **Kandil geceleri camiler süsleniyor (L1-b).** Diyanet takvimine göre Regaip (10 Aralık), Miraç (4 Ocak), Berat (22 Ocak) ve Kadir (5 Mart) gecelerinde şerefe kandilleri her zamankinden çok daha parlak yanıyor.
 - İki minareli camilerde o gece mahya da geriliyor ve "KANDİLİNİZ MÜBAREK" yazıyor; minareler arası kısaysa "MÜBAREK GECE". Ramazan'da mahya yine Ramazan yazısını gösteriyor.

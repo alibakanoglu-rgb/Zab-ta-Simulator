@@ -142,7 +142,7 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 			t._b(st, ax - 0.85, 0.3 + float(k) * 0.35, 0.22, ax + 0.85, 0.33 + float(k) * 0.35, 0.6, Color(0.3, 0.2, 0.12))
 		t._blk(ax - 0.9, 0.2, ax + 0.9, 0.6)
 	if CMI.ENABLED:
-		CMI.kur(t, w, d, hw, r, clampf(r * 0.32, 1.4, 6.5))   # v403 çini, kesme taş, büyük kemerler (cami_malzeme_ic.gd)
+		CMI.kur(t, w, d, hw, r, clampf(r * 0.32, 1.4, 6.5), _aya)   # v403 çini, kesme taş, büyük kemerler (cami_malzeme_ic.gd)
 	if _aya:
 		AYA.madalyonlar(t, r, hw, dc, clampf(r * 0.32, 1.4, 6.5))
 	if CIS.ENABLED:

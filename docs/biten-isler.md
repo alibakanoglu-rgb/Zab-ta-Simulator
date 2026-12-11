@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v414: Gerçekçilik: Ayasofya içi kitap açılımlı renkli mermer levhalar + üstte altın lekeli sıva (cami_malzeme_ic MERMER).
 - v413: L1-b: kandil gecelerinde (Diyanet 2026-27) parlak şerefe + KANDİLİNİZ MÜBAREK mahyası (cami_kandil3d KANDILLER).
 - v412: L1-a: Ayasofya içi altın mozaik kubbe + 8 hat levhası fil ayaklarında (ic_sablon/ayasofya_ic.gd).
 - v411: Gerçekçilik: cami avlusu mermer/küfeki plaka döşeme, aşınmış orta aks, arazi izleyen zemin (world3d/avlu_zemin3d.gd).
