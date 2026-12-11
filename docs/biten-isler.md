@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v410: L1-b: minare şerefelerinde gece kandil halkası, Ramazan'da (8 Şub-9 Mar) iki minare arasında mahya ipi + ışık yazısı (world3d/cami_kandil3d.gd).
 - v409: L1-a: namaz vakitlerinde imam + saflar, eşzamanlı kıyam/rükû/secde/oturuş (karakter3d "namaz" kipi, cami_ici3d NAMAZ_ON).
 - v408: L1-f: Ayasofya payandaları eğimli kademeli kitle (cami3d._payanda, PAYANDA_EGIK).
 - v407: L2-b: Kapalıçarşı tonoz altında yağmur yok + kuru zemin (city.gdshader kuru_alan), kapılarda gerçek ad levhası (kapalicarsi_dis3d.gd).

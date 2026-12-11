@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v410 — 11.12.2026 (test bekliyor)
+- **Minare şerefelerinde kandiller (L1-b).** Her minarenin her şerefesinin korkuluğunda bir sıra sıcak sarı ampul var. Akşam karanlığında yanıyor, sabah sönüyor; gece Haliç'ten bakınca minareler ışık halkalarıyla görünüyor.
+- **Ramazan'da mahya:** iki ya da daha çok minaresi olan camilerde en uzak iki minarenin arasına sarkık bir ampul ipi geriliyor, altında ışıklı yazı asılı ("ORUÇ SABIRDIR", "KOMŞUNU UNUTMA", "PAYLAŞ"...). Yazı minarelerin arası uzunsa daha uzun seçiliyor. Yalnız oyun takviminde 8 Şubat - 9 Mart (2027 Ramazanı) gecelerinde görünüyor.
+- **Test:** Akşam 20:00'den sonra Yeni Camii, Süleymaniye ya da Sultanahmet'e uzaktan bak; şerefelerde sarı halkalar olmalı. Mahyayı görmek için oyunda Şubat'a gelmek gerekiyor; ondan önce görünmemesi doğru.
+- **Kapatma:** `world3d/cami_kandil3d.gd` `const ENABLED: bool = true` → false. Yalnız mahya için `MAHYA_ON`.
+
 ## v409 — 11.12.2026 (test bekliyor)
 - **Namaz vaktinde camide cemaat var (L1-a).** Beş vakitte (sabah 06:45, öğle 13:05, ikindi 15:20, akşam 17:40, yatsı 19:10) vakitten 5 dakika önceden 22 dakika sonrasına kadar harimde imam mihrabın önünde, cemaat arkasında saf saf duruyor.
 - Saflar birlikte kıyam, rükû, secde ve oturuş yapıyor. Herkes aynı anda eğilip kalkıyor, iki rekatta bir oturuşa geçiyor.

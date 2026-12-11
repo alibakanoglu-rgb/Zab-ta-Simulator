@@ -98,6 +98,7 @@ static func tick() -> void:
 	if absf(g - _gece) < 0.01:
 		return
 	_gece = g
+	preload("res://world3d/cami_kandil3d.gd").tick(g)   # v410 şerefe kandilleri / mahya
 	for k in _mats:
 		var mt: Material = _mats[k]
 		if mt is ShaderMaterial:

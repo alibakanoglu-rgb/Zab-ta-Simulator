@@ -12,6 +12,7 @@ const CP = preload("res://world3d/cami_plan.gd")
 const LD = preload("res://world3d/landmark_detail3d.gd")
 const TR = preload("res://world3d/terrain3d.gd")
 const CM = preload("res://world3d/cami_malzeme.gd")
+const CK = preload("res://world3d/cami_kandil3d.gd")    # v410 şerefe kandilleri + Ramazan mahyası (CK.ENABLED)
 const LEAD: Color = Color(0.52, 0.58, 0.63)
 const DARK: Color = Color(0.12, 0.13, 0.15)
 const MARBLE: Color = Color(0.9, 0.89, 0.86)
@@ -37,7 +38,9 @@ static func build(L, v: Dictionary) -> void:
 	var org: Vector2 = CP.to_px(pl, 0.0, 0.0) / CP.M_PX
 	var gy: float = TR.at(org.x, org.y)
 	var before: int = L.get_child_count()
+	CK.basla()
 	_body(L, s)
+	CK.mahya(L, String(v.get("n", "")))
 	var pivot: Node3D = Node3D.new()
 	pivot.position = Vector3(org.x, gy, org.y)
 	pivot.rotation.y = float(pl["yaw"])
@@ -513,3 +516,4 @@ static func _minareler(L, s: Dictionary, col: Color) -> void:
 		for q0 in pts:
 			var q: Vector2 = q0
 			LD.minaret(L, Vector3(q.x, K, q.y), h, mr, col, maxi(1, ser))
+			CK.minare(L, Vector3(q.x, K, q.y), h, mr, maxi(1, ser))
