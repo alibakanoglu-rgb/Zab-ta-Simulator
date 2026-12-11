@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v411 — 11.12.2026 (test bekliyor)
+- **Cami avlusu taş döşeme (gerçekçilik işi).** Avluların zemini artık şehir meydanı karosu değil. 1,4 × 0,9 m'lik mermer ve küfeki plakalar sıra sıra şaşırtmalı dizili, aralarında ince koyu derz var, kenarları hafif yuvarlatılmış.
+- Plakaların her birinin tonu biraz farklı, yer yer mermer damarı görünüyor. Kapıdan harime giden orta aks ve şadırvanın çevresi yıllarca basılmaktan parlamış, köşelerde kir birikmiş.
+- Döşeme yokuşta araziyi izliyor; kaideli camilerde düz terasta kalıyor. Avlu güvercinleri de döşemenin üstüne oturtuldu.
+- **Test:** Süleymaniye ya da Yeni Camii avlusuna gir, yere bak. Döşeme bir yerde titreşirse (şehir zeminiyle çakışma) ya da havada kalırsa ekran görüntüsü at.
+- **Kapatma:** `world3d/avlu_zemin3d.gd` `const ENABLED: bool = true` → false.
+
 ## v410 — 11.12.2026 (test bekliyor)
 - **Minare şerefelerinde kandiller (L1-b).** Her minarenin her şerefesinin korkuluğunda bir sıra sıcak sarı ampul var. Akşam karanlığında yanıyor, sabah sönüyor; gece Haliç'ten bakınca minareler ışık halkalarıyla görünüyor.
 - **Ramazan'da mahya:** iki ya da daha çok minaresi olan camilerde en uzak iki minarenin arasına sarkık bir ampul ipi geriliyor, altında ışıklı yazı asılı ("ORUÇ SABIRDIR", "KOMŞUNU UNUTMA", "PAYLAŞ"...). Yazı minarelerin arası uzunsa daha uzun seçiliyor. Yalnız oyun takviminde 8 Şubat - 9 Mart (2027 Ramazanı) gecelerinde görünüyor.

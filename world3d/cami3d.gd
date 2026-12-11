@@ -12,6 +12,7 @@ const CP = preload("res://world3d/cami_plan.gd")
 const LD = preload("res://world3d/landmark_detail3d.gd")
 const TR = preload("res://world3d/terrain3d.gd")
 const CM = preload("res://world3d/cami_malzeme.gd")
+const AZ = preload("res://world3d/avlu_zemin3d.gd")     # v411 avlu taş döşemesi (AZ.ENABLED)
 const CK = preload("res://world3d/cami_kandil3d.gd")    # v410 şerefe kandilleri + Ramazan mahyası (CK.ENABLED)
 const LEAD: Color = Color(0.52, 0.58, 0.63)
 const DARK: Color = Color(0.12, 0.13, 0.15)
@@ -412,6 +413,7 @@ static func _revak_don(L, c: Vector3, yaw: float, ln: float, dp: float, h: float
 static func _avlu(L, c: Vector3, aw: float, ad: float, col: Color) -> void:
 	var ha: float = clampf(3.5 + aw * 0.04, 5.0, 7.0)
 	var t: float = 1.2
+	AZ.kur(L, c, aw, ad, t, col)                      # v411 taş döşemeli avlu terası (avlu_zemin3d.gd ENABLED)
 	var gap: float = 5.0
 	var seg: float = (aw - gap) * 0.5
 	for sg in [-1.0, 1.0]:                          # ön duvar, ortada taç kapı aralığı

@@ -158,7 +158,7 @@ static func _guvercinler(L: Node3D, pl: Dictionary, s: Dictionary, avc: float, h
 		var wp: Vector2 = CP.to_px(pl, lp.x, lp.y)
 		if aw == 0.0 and not _uygun_karo(wp, [1, 2]):
 			continue
-		var y: float = TR.at(wp.x / PX, wp.y / PX) + 0.02
+		var y: float = TR.at(wp.x / PX, wp.y / PX) + 0.06
 		tl.append(Transform3D(Basis(Vector3.UP, float((hs + i * 41) % 628) / 100.0), Vector3(wp.x / PX, y, wp.y / PX)))
 	if not tl.is_empty():
 		_mm(L, _guv, _guv_mat, tl, 60.0, false)
