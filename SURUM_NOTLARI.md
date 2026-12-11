@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v413 — 11.12.2026 (test bekliyor)
+- **Kandil geceleri camiler süsleniyor (L1-b).** Diyanet takvimine göre Regaip (10 Aralık), Miraç (4 Ocak), Berat (22 Ocak) ve Kadir (5 Mart) gecelerinde şerefe kandilleri her zamankinden çok daha parlak yanıyor.
+- İki minareli camilerde o gece mahya da geriliyor ve "KANDİLİNİZ MÜBAREK" yazıyor; minareler arası kısaysa "MÜBAREK GECE". Ramazan'da mahya yine Ramazan yazısını gösteriyor.
+- **Test:** Oyunun 10. günü (10 Aralık, Regaip Kandili) akşam 20:00'den sonra Yeni Camii ya da Süleymaniye'ye bak; mahya ve parlak şerefeler görünmeli. Ertesi gece sönmeli.
+- **Kapatma:** `world3d/cami_kandil3d.gd` `MAHYA_ON` (mahya) ya da `ENABLED` (hepsi) → false.
+
 ## v412 — 11.12.2026 (test bekliyor)
 - **Ayasofya'nın içi kendine özgü oldu (L1-a).** Kubbe artık Osmanlı kalem işi değil, Bizans altın mozaiği: binlerce küçük sırlı taş, her biri ışığı biraz farklı yansıtıyor. Kubbe eteğinden tepeye 40 kaburga uzanıyor, tepede yeşil zeminli altın halkalı yazı madalyonu var.
 - **Sekiz dev hat levhası:** dört fil ayağının harime bakan yüzlerinde, galeri hizasında asılı. Koyu yeşil zemin, altın çerçeve, altın hat kıvrımları var. Gerçekteki levhalar 7,5 m çapında, 1850'lerde asıldı.

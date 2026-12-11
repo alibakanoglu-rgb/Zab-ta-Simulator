@@ -5,6 +5,8 @@ extends RefCounted
 #  * Ramazan'da (takvimde 8 Şubat - 9 Mart 2027) iki minareli camilerde en yüksek iki minare arasına mahya gerilir:
 #    sarkık ip üstünde ampul dizisi ve noktalı ışık yazısı ("RAMAZAN BEREKETTİR" gibi). Gerçek mahyalarda olduğu gibi
 #    yazı iki minare arasının ortasında, alt şerefe hizasının biraz altında asılı durur.
+#  * v413 kandil geceleri (Regaip 10 Aralık, Miraç 4 Ocak, Berat 22 Ocak, Kadir 5 Mart; Diyanet takvimi): şerefe
+#    kandilleri daha parlak, mahya da gerilir ve "KANDİLİNİZ MÜBAREK" yazar (sığmazsa "MÜBAREK GECE").
 # Bağlar: cami3d._minareler (şerefe noktaları), cami3d.build sonu (mahya), cami_malzeme.tick (gece/Ramazan).
 # KAPATMA: ENABLED = false. Yalnız mahya: MAHYA_ON = false.
 
@@ -114,6 +116,11 @@ static func mahya(L: Node3D, ad: String) -> void:
 	if sec.is_empty():
 		return
 	var metin: String = String(sec[absi(hash(ad)) % sec.size()])
+	var kan: String = metin
+	for kt in ["KANDİLİNİZ MÜBAREK", "MÜBAREK GECE"]:
+		if String(kt).length() * 1.9 <= ln * 0.85:
+			kan = String(kt)
+			break
 	var orta: Vector3 = p0.lerp(p1, 0.5) - Vector3(0.0, seh + 3.0, 0.0)
 	var yaw: float = atan2(u.x, u.z) - PI * 0.5      # Label3D +z yüzü ipe dik
 	for yon in [0.0, PI]:
@@ -129,7 +136,11 @@ static func mahya(L: Node3D, ad: String) -> void:
 		l.rotation.y = yaw + float(yon)
 		l.visibility_range_end = 900.0
 		l.set_meta("keep", true)
-		l.visible = ramazan() and _gece > 0.25
+		l.set_meta("ram", metin)
+		l.set_meta("kan", kan)
+		l.visible = (ramazan() or kandil() != "") and _gece > 0.25
+		if kandil() != "" and not ramazan():
+			l.text = kan
 		L.add_child(l)
 		_yazilar.append(l)
 
@@ -139,17 +150,35 @@ static func tick(g: float) -> void:
 	if _mat == null:
 		return
 	_gece = g
-	_mat.emission_energy_multiplier = g * 2.4
+	var kn: bool = kandil() != ""
+	_mat.emission_energy_multiplier = g * (4.2 if kn else 2.4)          # v413 kandil gecesi şerefeler daha parlak
 	var ram: bool = ramazan()
-	_mahya_mat.emission_energy_multiplier = g * 3.0 if ram else 0.0
+	_mahya_mat.emission_energy_multiplier = g * 3.0 if (ram or kn) else 0.0
 	var temiz: Array = []
 	for n0 in _yazilar:
 		if not is_instance_valid(n0):
 			continue
 		var nd: Node3D = n0 as Node3D
-		nd.visible = ram and g > 0.25
+		nd.visible = (ram or kn) and g > 0.25
+		var lb: Label3D = nd as Label3D
+		if lb != null and lb.has_meta("kan"):
+			lb.text = String(lb.get_meta("ram")) if ram else String(lb.get_meta("kan"))   # v413
 		temiz.append(nd)
 	_yazilar = temiz
+
+
+# v413 Diyanet 2026-27 dinî günler: kandil geceleri (takvim ayı, gün) → ad. Kadir Gecesi Ramazan içinde.
+const KANDILLER: Array = [[12, 10, "Regaip Kandili"], [1, 4, "Miraç Kandili"], [1, 22, "Berat Kandili"], [3, 5, "Kadir Gecesi"]]
+
+
+static func kandil() -> String:
+	var ay: int = (12 - 1 + Game.month() - 1) % 12 + 1
+	var gun: int = Game.day_of_month()
+	for k0 in KANDILLER:
+		var k: Array = k0
+		if int(k[0]) == ay and int(k[1]) == gun:
+			return String(k[2])
+	return ""
 
 
 # Oyun takvimi (agac_ruzgar3d.takvim_ayi: oyun Aralık'ta başlar) → 2027 Ramazanı: 8 Şubat - 9 Mart.
