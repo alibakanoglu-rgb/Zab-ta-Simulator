@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v417 — 11.12.2026 (test bekliyor)
+- **Taş binalarda köşe taşı dişlemesi (L1-d, gerçekçilik).** İki cephesi de sokağa bakan taş apartmanların köşelerinde, zemin kat silmesinden saçağa kadar iri kesme taş bloklar: bir sıra uzun kol bir yüzde, kısa kol öbür yüzde, sonraki sırada yer değiştiriyor (Beyoğlu, Galata ve Karaköy kâgir binalarındaki "dişli" köşe).
+- Bloklar cepheden 3,5 cm taşıyor, duvardan bir ton açık, aralarında ince derz var. Gün ışığında köşe kabartması gölge yapıyor.
+- **Test:** Galata ya da Karaköy'de bir sokak kavşağında taş binanın köşesine bak: köşeden yukarı merdiven gibi dişli açık renk bloklar görmelisin. Pencere ya da balkonla çakışan köşe olursa ekran görüntüsü at.
+- **Kapatma:** `world3d/kose_tasi3d.gd` `const ENABLED: bool = true` → false.
+
 ## v416 — 11.12.2026 (test bekliyor)
 - **Kadınlar mahfili (L1-a).** Camilerin giriş duvarı boyunca, kapının üstünden geçen ahşap döşemeli üst galeri: altında ahşap kirişli tavan, önünde mermer kaideli ve başlıklı payeler, galerinin önünde ahşap kafes korkuluk.
 - Sol uçta duvar boyunca galeriye çıkan mermer merdiven. Galeriye çıkılmıyor (yalnız görünüm); payeler ve merdivenin içinden geçilmiyor.

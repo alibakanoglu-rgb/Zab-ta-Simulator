@@ -64,6 +64,7 @@ const PC = preload("res://world3d/parcels3d.gd")      # v35 H1b parseller, köş
 const KD = preload("res://world3d/kaide3d.gd")       # v60 H6c sabit bina tabanı + istinat kaidesi (KD.ENABLED)
 const TA = preload("res://world3d/tas_apartman3d.gd")  # v98 Ö3 Beyoğlu taş apartmanı balkonları, köşe kuşağı (TA.ENABLED)
 const YP = preload("res://world3d/yipranma3d.gd")    # v99 Ö3 Tarlabaşı yıpranması (YP.ENABLED)
+const KTS = preload("res://world3d/kose_tasi3d.gd")   # v417 köşe taşı dişlemesi (KTS.ENABLED)
 const KT = preload("res://world3d/kesme_tas3d.gd")   # v345 kesme taş blok derzi (KT.ENABLED)
 const MO = preload("res://world3d/moda3d.gd")        # v100 Ö3 Kadıköy/Moda apartmanı (MO.ENABLED)
 const KB = preload("res://world3d/kapali_balkon3d.gd")  # v101 Ö3 Beşiktaş kapalı cam balkon (KB.ENABLED)
@@ -396,6 +397,8 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 			_plaza(st, sd, street, tx, ty, h, wall)
 		_:
 			_apt(st, sd, street, gh, fh, n, h, wall, roof, sty, hip)
+	if k == STONE and not _moda:
+		KTS.ekle(self, sd, street, gh, h, wall)  # v417 köşe taşı dişlemesi (kose_tasi3d.gd ENABLED)
 	if BD.ENABLED and k != PLAZA:
 		_baca(sd, k, h, hip, tx, ty)
 

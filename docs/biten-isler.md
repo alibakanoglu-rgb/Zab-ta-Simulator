@@ -2,6 +2,7 @@
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).
 
+- v417: L1-d: taş bina köşelerinde dişli köşe taşı (40 cm sıra, 90/45 cm kollar, alfa 1; kose_tasi3d.gd, buildings3d tek satır).
 - v416: L1-a: kadınlar mahfili (giriş duvarı boyunca ahşap galeri, mermer payeler, kafes korkuluk, merdiven; ic_sablon/cami_mahfil_ic.gd).
 - v415: L1-a: cami içi yarım kubbeler (iki/dort, kemer profiline oturan çeyrek elipsoit, kalem işi + pencere dizisi, silme, 45° payeler; ic_sablon/cami_yarim_ic.gd).
 - v414: Gerçekçilik: Ayasofya içi kitap açılımlı renkli mermer levhalar + üstte altın lekeli sıva (cami_malzeme_ic MERMER).
