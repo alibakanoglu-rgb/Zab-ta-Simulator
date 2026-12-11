@@ -73,6 +73,7 @@ var _ped_var: PackedInt32Array = PackedInt32Array()
 var _ped_region: String = ""
 var veh_mms: Dictionary = {}        # tür → MultiMeshInstance3D
 var veh_mat: ShaderMaterial
+var car_mat: ShaderMaterial = null      # v400 oyuncu aracı malzemesi (hasar)
 var _veh_kind: Array = []          # araç indeksi → [tür, gövde rengi]
 var _veh_slots: Dictionary = {}    # tür → [araç indeksleri]
 var item_mms: Array = []           # devriye eşyası ikon sırasıyla
@@ -806,7 +807,8 @@ func _build_car() -> void:
 	add_child(car_root)
 	var mi: MeshInstance3D = MeshInstance3D.new()
 	mi.mesh = VM.pickup()
-	mi.material_override = veh_mat
+	mi.material_override = veh_mat.duplicate()      # v400: oyuncu aracının kendi kopyası (hasar yalnız ona)
+	car_mat = mi.material_override as ShaderMaterial
 	car_root.add_child(mi)
 	_part(car_root, _box_mesh(Vector3(1.3, 0.12, 0.3)), Vector3(0.0, 1.72, -0.6), Color(0.15, 0.15, 0.17))   # lamba tabanı
 	car_light = _part(car_root, _box_mesh(Vector3(1.2, 0.14, 0.26)), Vector3(0.0, 1.84, -0.6), Color(1.0, 0.5, 0.1))
@@ -941,6 +943,9 @@ func _update_daylight() -> void:
 	env.fog_light_color = Color(0.1, 0.12, 0.2).lerp(Color(0.72, 0.78, 0.86), day)
 	city.material.set_shader_parameter("night", 1.0 - day)
 	veh_mat.set_shader_parameter("night", 1.0 - day)
+	if car_mat != null:
+		car_mat.set_shader_parameter("night", 1.0 - day)
+		car_mat.set_shader_parameter("hasar", float(main.car.hasar))
 	night_k = 1.0 - day
 	if atmo != null:
 		atmo.update(h, elev, day)

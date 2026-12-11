@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v400 — 11.12.2026 (test bekliyor)
+- **Zabıta aracında hasar görünümü (A1-c).** Duvara ya da araca her çarpışta kaportada hasar birikir: ince açık çizikler, ezik gölgeleri ve tampon köşelerinde boya atığı (hafif çarpma %10, sert çarpma %25). Hasar yalnız senin aracında; trafikteki araçlar etkilenmez.
+- Araç her sabah amirlikteki park yerine atölyeden onarılmış olarak gelir.
+- **Test:** aracı birkaç kez duvara sür; kaportada çizik ve koyu lekeler belirmeli. Yeni günde temiz olmalı.
+- **Kapatma:** `main.gd` `_on_car_crash` içindeki `car.hasar` satırı silinirse hasar birikmez.
+
 ## v399 — 11.12.2026 (test bekliyor)
 - **Lastik cıyaklaması (A1-c).** El freniyle ya da savrularak giderken lastik sesi çıkıyor: kayma ne kadar sertse o kadar yüksek, hızlandıkça perdesi biraz artıyor; kayma bitince çeyrek saniyede sönüyor. Ses Python ile üretildi (`sfx/lastik.wav`, 50 KB).
 - Ses ayarlarındaki efekt düzeyine uyuyor.

@@ -28,6 +28,7 @@ var hiz_k: float = 1.0          # v364: azami hız çarpanı
 var fren_k: float = 1.0         # v364: fren çarpanı
 var kayma: Vector2 = Vector2.ZERO   # v397: yanal kayma hızı (px/s)
 var el_freni: bool = false
+var hasar: float = 0.0           # v400 A1-c: 0 temiz, 1 hurdaya dönmüş (görünüm; her sabah atölyeden onarılmış gelir)
 
 
 func _ready() -> void:

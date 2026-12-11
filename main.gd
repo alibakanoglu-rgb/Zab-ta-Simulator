@@ -762,6 +762,7 @@ func _apply_region(_r: String) -> void:
 func _park_car() -> void:
 	if car.driving:
 		_exit_car()
+	car.hasar = 0.0                            # v400: araç atölyeden onarılmış gelir
 	for v in Game.venues:
 		if String(v["n"]).contains("Zabıta Amirliği"):
 			var base = Game.venue_pos(v)
@@ -845,6 +846,7 @@ func _exit_car() -> void:
 
 func _on_car_crash(p: Vector2, text: String, hard: bool) -> void:
 	Sfx.play("topla", -2.0, 0.7)
+	car.hasar = minf(1.0, car.hasar + (0.25 if hard else 0.1))   # v400: kaportada çizik/ezik birikir
 	bubbles.say(p, text)
 	if hard:
 		Game.apply_fx({"amir": -1})
