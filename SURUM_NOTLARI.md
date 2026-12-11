@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v406 — 11.12.2026 (test bekliyor)
+- **Camiye pencereden gün ışığı süzülüyor (L1-a, gerçekçilik işi).** Gündüz, güneşin vurduğu yandaki duvar pencerelerinden, kıble duvarından ve kubbe kasnağındaki pencerelerden eğik ışık huzmeleri iniyor. Yönleri dışarıdaki güneşle aynı ve gün içinde dönüyor.
+- Huzmelerde yavaşça dönen toz ve arada parlayan zerreler var. Işığın halıya düştüğü yerde yumuşak kenarlı sıcak bir leke oluşuyor.
+- Sabah ve akşam huzmeler uzun ve turuncu, öğlen kısa ve beyaz. Yağmurda çok sönük, gece hiç yok.
+- **Test:** Gündüz (10:00-16:00 arası iyi) Yeni Camii ya da Süleymaniye'ye gir. Kubbenin altında çapraz inen ışık sütunları görmelisin. Işık duvardan dışarı taşarsa ya da ekran bembeyaz parlarsa ekran görüntüsü at.
+- **Kapatma:** `world3d/ic_sablon/cami_isik_ic.gd` `const ENABLED: bool = true` → false.
+
 ## v405 — 11.12.2026 (test bekliyor)
 - **Cami çarpışma denetimi gerçek ölçüde (L1-e, araç işi; oyunda görünür değişiklik yok).** `tools/carpisma_denetim.py` camileri artık 20×20 m kutu saymıyor: `data/camiler.json`'daki harim, son cemaat revakı ve avlu ölçüleriyle, kıble yönüne döndürülmüş olarak ölçüyor.
 - Denetim cami ayak izinin altına cadde, su ya da ray düşünce uyarı veriyor. Yarımadada 3 cami çıktı: Aksaray Valide Sultan (20 karo cadde), Mesih Ali Paşa (12), Gazi Atik Ali Paşa (1).

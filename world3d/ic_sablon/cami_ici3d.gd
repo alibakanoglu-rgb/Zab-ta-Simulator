@@ -16,6 +16,7 @@ extends RefCounted
 const ENABLED: bool = true
 const CP = preload("res://world3d/cami_plan.gd")
 const CMI = preload("res://world3d/ic_sablon/cami_malzeme_ic.gd")
+const CIS = preload("res://world3d/ic_sablon/cami_isik_ic.gd")   # v406 pencereden süzülen gün ışığı (CIS.ENABLED)
 const GOREVLI_P: Vector2 = Vector2(2.4, 2.0)
 const LAF: Array = ["(fısıltıyla) Bak, kubbede yazı var. — Okuyabiliyor musun? — Hayır ama güzel.",
 	"Telefonu sessize aldın mı? — Aldım. — Titreşimi de kapat, halı titriyor.",
@@ -26,6 +27,7 @@ const SOHBET: Array = ["\"Zabıta bey, bu kubbe dört yüz yıldır deprem gör�
 	"\"Turist hanım başını örtmek için şal istedi, verdik; çıkarken şalı katlayıp teşekkür etti. Biz de şaşırdık.\""]
 
 var _sp: Dictionary = {}
+var _isik = null
 
 
 static func acik_ozel(_v: Dictionary) -> bool:
@@ -130,6 +132,11 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 		t._blk(ax - 0.9, 0.2, ax + 0.9, 0.6)
 	if CMI.ENABLED:
 		CMI.kur(t, w, d, hw, r, clampf(r * 0.32, 1.4, 6.5))   # v403 çini, kesme taş, büyük kemerler (cami_malzeme_ic.gd)
+	if CIS.ENABLED:
+		_isik = CIS.new()
+		_isik.kur(w, d, hw, r, clampi(int(_sp.get("pencere", 24)), 12, 40))
+	else:
+		_isik = null
 	_avize(t, st, gl, r if r > 0.0 else minf(w, d) * 0.22, hw if r <= 0.0 else hw + 2.0 + r * 0.9, dc)
 	# ışık (v390): eski 4 uzak lamba 40 m'lik harimi aydınlatamıyordu (gece zemin simsiyah). Şimdi 5.5 m yükseklikte
 	# ~10 m arayla ızgara dolgu (gerçekte avize çemberlerinin ve kandillerin ışığı) + kubbe için yukarı dolgu.
@@ -299,8 +306,9 @@ func insanlar(t) -> void:
 		t._isci(String(havuz[rng.randi() % havuz.size()]), x, z, rng.randf_range(-PI, PI), "dur" if i % 2 == 0 else "telefon")
 
 
-func adim(_t, _delta: float, _lp: Vector2) -> void:
-	pass
+func adim(t, delta: float, _lp: Vector2) -> void:
+	if _isik != null:
+		_isik.adim(t, delta)
 
 
 func hud(_t, lp: Vector2) -> Dictionary:
