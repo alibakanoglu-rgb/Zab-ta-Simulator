@@ -5,6 +5,7 @@ render_mode cull_disabled;   // v188: specular açık ama SPECULAR varsayılan 0
 
 uniform float night = 0.0;
 uniform float wet = 0.0;                 // yağmur: 0 kuru, 1 sırılsıklam (rain_look3d.gd)
+uniform vec4 kuru_alan = vec4(0.0);      // v407: x0,z0,x1,z1 (m) üstü örtülü alan: zemin ıslanmaz (Kapalıçarşı tonozu, kapalicarsi_dis3d.gd)
 uniform float doku = 0.0;                // v33 H3: 1 ise sıva/taş/asfalt/grafiti dokuları (doku3d.gd)
 uniform sampler2D siva_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D tas_tex : filter_linear_mipmap, repeat_enable;
@@ -567,16 +568,20 @@ void fragment() {
 	}
 	if (wet > 0.001) {
 		if (!wall && wnrm.y > 0.5 && wpos.y < 0.5) {
+			float wt = wet;
+			if (kuru_alan.z > kuru_alan.x && wpos.x > kuru_alan.x && wpos.x < kuru_alan.z && wpos.z > kuru_alan.y && wpos.z < kuru_alan.w) {
+				wt *= 0.08;                        // v407: tonoz altı kuru (kapıdan sızan nem kadar)
+			}
 			// zemin: koyulaşır, yer yer gökyüzünü yansıtan birikinti
-			float pud = birikinti(wpos.xz) * wet;   // v383: seyrek, düzensiz birikinti
-			c *= 1.0 - 0.38 * wet;
+			float pud = birikinti(wpos.xz) * wt;   // v383: seyrek, düzensiz birikinti
+			c *= 1.0 - 0.38 * wt;
 			c = mix(c, vec3(0.46, 0.5, 0.56) * (1.0 - night * 0.75), pud * (islak_parlak > 0.5 ? 0.3 : 0.5));
 			// v383: eski "gece birikinti parlar" ışıması kaldırıldı (ışık kaynağı olmadan sarı oval lekeler yapıyordu);
 			// gece birikintide yalnız gerçek ışıkların yansıması görünür (islak_yansima3d + SSR).
-			rough = mix(rough, 0.25, wet);
+			rough = mix(rough, 0.25, wt);
 			if (islak_parlak > 0.5) {
 				// v188: ıslak asfalt hafif, birikinti ayna gibi yansır (SSR Yüksek'te lambaları da yansıtır)
-				spec = mix(0.18, 0.5 - 0.3 * night, pud) * wet;   // v383: gece gök yansıması kısık (bej oval parlama)
+				spec = mix(0.18, 0.5 - 0.3 * night, pud) * wt;   // v383: gece gök yansıması kısık (bej oval parlama)
 				rough = mix(rough, 0.04, pud);
 				// birikintide yağmur damlası halkaları (yakında; dünya hücresi başına rastgele evre)
 				if (pud > 0.05 && cam_d < 45.0) {

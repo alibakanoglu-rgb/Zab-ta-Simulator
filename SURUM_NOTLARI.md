@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v407 — 11.12.2026 (test bekliyor)
+- **Kapalıçarşı'da tonozun altına yağmur yağmıyor (L2-b).** Çarşı sokaklarına girince yağmur damlaları kesiliyor. Dışarıda yağmur sürerken tonozun altındaki zemin kuru kalıyor: birikinti yok, taşlar koyulaşmıyor.
+- **Kapılarda gerçek ad levhası:** her kapının yeşil levhasında altın harflerle "KAPALIÇARŞI", altında kapının adı ve numarası. Adlar kapının yönüne göre: batıda Beyazıt, doğuda Nuruosmaniye, kuzeydoğuda Mahmutpaşa, kuzeybatıda Örücüler, güneyde Çarşıkapı / Fesçiler / Kalcılar Hanı, kuzeyde Mercan.
+- **Test:** Yağmurlu bir günde (ya da yağmur başlayınca) Kapalıçarşı'ya batı kapısından gir; içeride damla görmemelisin, zemin kuru olmalı. Kapının üstündeki levhayı içeriden ve dışarıdan oku.
+- **Kapatma:** `world3d/kapalicarsi_dis3d.gd` `const YAGMUR_ON: bool = true` (yağmur/kuru zemin) ve `const LEVHA_ON: bool = true` (levhalar) → false; hepsi `ENABLED`.
+
 ## v406 — 11.12.2026 (test bekliyor)
 - **Camiye pencereden gün ışığı süzülüyor (L1-a, gerçekçilik işi).** Gündüz, güneşin vurduğu yandaki duvar pencerelerinden, kıble duvarından ve kubbe kasnağındaki pencerelerden eğik ışık huzmeleri iniyor. Yönleri dışarıdaki güneşle aynı ve gün içinde dönüyor.
 - Huzmelerde yavaşça dönen toz ve arada parlayan zerreler var. Işığın halıya düştüğü yerde yumuşak kenarlı sıcak bir leke oluşuyor.

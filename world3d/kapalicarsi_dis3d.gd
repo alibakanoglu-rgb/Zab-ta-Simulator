@@ -25,6 +25,13 @@ const KREM: Color = Color(0.9, 0.85, 0.74)
 const KIRMIZI: Color = Color(0.66, 0.24, 0.18)
 const KURSUN: Color = Color(0.52, 0.58, 0.63)
 const TAS: Color = Color(0.83, 0.77, 0.65)
+const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
+const YAGMUR_ON: bool = true                    # v407 tonoz altında yağmur yağmaz, zemin kuru kalır
+const LEVHA_ON: bool = true                     # v407 kapılarda gerçek ad levhası
+# v407: kapının çarşı ortasına göre yönü (8 dilim, doğudan saat yönüyle: D, GD, G, GB, B, KB, K, KD) → gerçek kapı adı.
+# Batı Beyazıt, doğu Nuruosmaniye, kuzeydoğu Mahmutpaşa, kuzeybatı Örücüler (Kapalıçarşı'nın 4 ana kapısı ve yakınları).
+const KAPI_AD: Array = ["Nuruosmaniye Kapısı", "Kalcılar Hanı Kapısı", "Çarşıkapı", "Fesçiler Kapısı",
+	"Beyazıt Kapısı", "Örücüler Kapısı", "Mercan Kapısı", "Mahmutpaşa Kapısı"]
 
 static var _bolge: String = "-"
 static var _fp: Rect2i = Rect2i()
@@ -125,10 +132,29 @@ func _process(_d: float) -> void:
 		_kok = null
 	_hazirla()
 	if _fp.size.x == 0:
+		_kuru_alan()
 		return
 	_kok = Node3D.new()
 	add_child(_kok)
 	_kur()
+	_kuru_alan()
+
+
+# v407: city.gdshader zemininde ayak izi kuru kalsın (bölgede çarşı yoksa sıfırlanır).
+func _kuru_alan() -> void:
+	if w == null or w.city == null or w.city.material == null:
+		return
+	var v4: Vector4 = Vector4.ZERO
+	if YAGMUR_ON and _fp.size.x > 0:
+		v4 = Vector4(float(_fp.position.x) * 6.0, float(_fp.position.y) * 6.0, float(_fp.end.x) * 6.0, float(_fp.end.y) * 6.0)
+	w.city.material.set_shader_parameter("kuru_alan", v4)
+
+
+# v407 world3d: oyuncu (2D px) tonozun altındaysa yağmur yağdırma.
+func cati_altinda(pp: Vector2) -> bool:
+	if not ENABLED or not YAGMUR_ON:
+		return false
+	return icinde(int(floor(pp.x / 48.0)), int(floor(pp.y / 48.0)))
 
 
 static func _y(x: float, z: float) -> float:
@@ -185,8 +211,10 @@ func _kur() -> void:
 	_kok.add_child(md)
 	_kubbeler(kubbe)
 	_fenerler(fener)
+	var no: int = 0
 	for k in kapilar():
-		_kapi(k[0], k[1])
+		no += 1
+		_kapi(k[0], k[1], no, orta)
 
 
 # Beşik tonoz: x yönünde (boyuna=true) ya da z yönünde. İç yüz krem + kemer kuşağı, dış yüz kurşun.
@@ -330,7 +358,7 @@ func _fenerler(fs: Array) -> void:
 
 
 # Taş kapı: karo kenarında, dışa bakan yüzde. Kemer açıklığı sokak genişliği (6 m), kemer tepesi 6 m, kapı 9.5 m.
-func _kapi(t: Vector2i, d: Vector2i) -> void:
+func _kapi(t: Vector2i, d: Vector2i, no: int = 0, orta: Vector2 = Vector2.ZERO) -> void:
 	var c: Vector3 = Vector3((float(t.x) + 0.5) * 6.0 + float(d.x) * 3.0, 0.0, (float(t.y) + 0.5) * 6.0 + float(d.y) * 3.0)
 	var yaw: float = 0.0 if d.y != 0 else PI * 0.5
 	var kok: Node3D = Node3D.new()
@@ -365,6 +393,33 @@ func _kapi(t: Vector2i, d: Vector2i) -> void:
 	for sz in [-1.0, 1.0]:
 		_kutu(kok, Vector3(0.0, 8.35, float(sz) * 0.64), Vector3(2.3, 1.2, 0.06), altin)
 		_kutu(kok, Vector3(0.0, 8.35, float(sz) * 0.68), Vector3(2.0, 0.95, 0.06), yesil)
+	if LEVHA_ON and no > 0:
+		var yon: Vector2 = Vector2(t) + Vector2(0.5, 0.5) - orta
+		var dilim: int = posmod(int(round(atan2(yon.y, yon.x) / (PI * 0.25))), 8)
+		var ad: String = String(KAPI_AD[dilim])
+		for sz2 in [-1.0, 1.0]:
+			var ust: Label3D = _yazi("KAPALIÇARŞI", 46, Color(0.93, 0.78, 0.38))
+			ust.position = Vector3(0.0, 8.5, float(sz2) * 0.72)
+			ust.rotation.y = 0.0 if sz2 > 0.0 else PI
+			kok.add_child(ust)
+			var alt: Label3D = _yazi("%s · %d" % [ad, no], 21, Color(0.95, 0.93, 0.86))
+			alt.position = Vector3(0.0, 8.1, float(sz2) * 0.72)
+			alt.rotation.y = ust.rotation.y
+			kok.add_child(alt)
+
+
+func _yazi(m: String, boy: int, renk: Color) -> Label3D:
+	var l: Label3D = Label3D.new()
+	l.text = m
+	l.font = FONT
+	l.font_size = boy
+	l.pixel_size = 0.006
+	l.modulate = renk
+	l.outline_size = 0
+	l.double_sided = false
+	l.shaded = true
+	l.visibility_range_end = 70.0
+	return l
 
 
 func _kutu(kok: Node3D, p: Vector3, s: Vector3, m: Material) -> MeshInstance3D:

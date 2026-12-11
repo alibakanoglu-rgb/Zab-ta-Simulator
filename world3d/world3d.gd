@@ -923,7 +923,7 @@ func _process(delta: float) -> void:
 		_update_signs()
 	_update_bubbles()
 	_update_beams()
-	rain.emitting = bool(main.weather.raining) and not (mekan != null and mekan.inside and not bool(mekan.acik_hava))   # v146: içeride yağmur yok (v147: çay bahçesinde yağar)
+	rain.emitting = bool(main.weather.raining) and not (mekan != null and mekan.inside and not bool(mekan.acik_hava)) and not (kapalicarsi != null and kapalicarsi.cati_altinda(main.player.position))   # v146: içeride yağmur yok (v147: çay bahçesinde yağar)   # v407 tonoz altı
 	rain.global_position = cam.global_position + Vector3(0.0, 16.0, 0.0)
 
 
