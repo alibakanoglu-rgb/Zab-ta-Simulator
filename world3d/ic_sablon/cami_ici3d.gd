@@ -16,6 +16,7 @@ extends RefCounted
 const ENABLED: bool = true
 const CP = preload("res://world3d/cami_plan.gd")
 const CMI = preload("res://world3d/ic_sablon/cami_malzeme_ic.gd")
+const CYI = preload("res://world3d/ic_sablon/cami_yarim_ic.gd")   # v415 yarım kubbeler (CYI.ENABLED)
 const AYA = preload("res://world3d/ic_sablon/ayasofya_ic.gd")   # v412 Ayasofya altın kubbe + hat levhaları (AYA.ENABLED)
 const CIS = preload("res://world3d/ic_sablon/cami_isik_ic.gd")   # v406 pencereden süzülen gün ışığı (CIS.ENABLED)
 const GOREVLI_P: Vector2 = Vector2(2.4, 2.0)
@@ -143,6 +144,8 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 		t._blk(ax - 0.9, 0.2, ax + 0.9, 0.6)
 	if CMI.ENABLED:
 		CMI.kur(t, w, d, hw, r, clampf(r * 0.32, 1.4, 6.5), _aya)   # v403 çini, kesme taş, büyük kemerler (cami_malzeme_ic.gd)
+	if CYI.ENABLED:
+		CYI.kur(t, st, String(_sp.get("yarim", "yok")), w, d, hw, r, clampf(r * 0.32, 1.4, 6.5), _aya)   # v415 yarım kubbeler
 	if _aya:
 		AYA.madalyonlar(t, r, hw, dc, clampf(r * 0.32, 1.4, 6.5))
 	if CIS.ENABLED:

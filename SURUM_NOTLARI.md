@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v415 — 11.12.2026 (test bekliyor)
+- **Cami içinde yarım kubbeler (L1-a).** Dışarıdan yarım kubbeli görünen camilerin içinde de artık büyük kemerlerin arkasında yarım kubbe var: Yeni Camii ve Sultanahmet'te dört yanda, Süleymaniye ve Ayasofya'da kıble ekseninde iki tane.
+- Yarım kubbelerin içi kalem işi: tepeden eteğe ışınsal dilimler, rumi motifleri, eteğinde sivri kemerli pencere dizisi (gündüz aydınlık, gece sönük). Ayasofya'da altın mozaik tonunda.
+- Ağız kenarında taş silme, her yarım kubbenin altında iki ince taşıyıcı paye (altları çini, içinden geçilmez).
+- **Test:** Yeni Camii'ye gir, kubbenin altına geç ve dört yana bak: her kemerin ardında yukarı doğru kavislenen bir yarım kubbe görmelisin. Payeler kapıyı, mihrabı ya da minberi kapatıyorsa ekran görüntüsü at.
+- **Kapatma:** `world3d/ic_sablon/cami_yarim_ic.gd` `const ENABLED: bool = true` → false.
+
 ## v414 — 11.12.2026 (test bekliyor)
 - **Ayasofya'nın duvarları renkli mermer (gerçekçilik işi).** Ayasofya'nın içinde İznik çinisi ve kesme taş yerine, galeri hizasına kadar Bizans usulü "kitap açılımlı" mermer levhalar var. Aynı bloktan kesilmiş iki levha ayna gibi yan yana durduğu için damarlar simetrik.
 - Levha sıraları beyaz (Prokonnesos), pembe ve yeşil mermer, aralarında koyu yeşil çerçeve şeritleri. Cilalı yüzey avize ışığını yansıtıyor.
