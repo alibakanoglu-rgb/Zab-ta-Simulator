@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v403 — 11.12.2026 (test bekliyor)
+- **Cami içi malzeme (L1-a, Ali'nin Yeni Camii isteği).** Duvarların alt 2,6 metresi artık İznik çinisi: 25 cm'lik sırlı karolar, kobalt mavi ve firuze çiçek göbekleri, karolar birleşince köşelerde yeni motif, üstte lacivert yazı kuşağı. Sırlı yüzey avize ışığında parlıyor.
+- **Üst duvarlar kesme taş:** şaşırtmalı sıralar, ince derzler, taştan taşa hafif renk farkı; tavana 1 m kala kırmızı-lacivert kalem işi kuşak. Fil ayakları da altta çini, üstte taş.
+- **Kubbeyi taşıyan dört büyük kemer:** fil ayağından fil ayağına, kırmızı-beyaz almaşık kemer taşları, üstü tavana kadar taş dolgu. Harim artık tek kutu oda gibi değil, kubbe altı ayrı bir mekân gibi görünüyor.
+- Ön duvardaki dükkân vitrini ve tül perde cami içinde artık görünmüyor (çini ve taşın arkasında kaldı).
+- **Test:** Yeni Camii'ye avludaki kapıdan gir (E); duvar diplerinde mavi çini, yukarıda taş blokları, kubbenin dört yanında çizgili kemerler görmelisin. Kemer ya da çini bir yerde havada kalırsa ya da titreşirse ekran görüntüsü at.
+- **Kapatma:** `world3d/ic_sablon/cami_malzeme_ic.gd` `const ENABLED: bool = true` → false.
+
 ## v402 — 11.12.2026 (test bekliyor)
 - **Cami kapıları artık düz siyah değil (Ali 10.12).** Taç kapı: mermer çerçeve içinde çift kanatlı ceviz kapı, her kanatta üç göbekli pano, pirinç tokmaklar, üstte yeşil zeminli kitabe şeridi.
 - **Cami pencereleri cam oldu:** gündüz gökyüzünü hafifçe yansıtıyor, akşam 18.30'dan sonra içeriden sarı ışıkla yanıyor. Her pencerede mermer söve, lento ve denizlik; zemin sırasında demir parmaklık. Kasnak ve minare kaidesi pencereleri de camlı.

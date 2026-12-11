@@ -15,6 +15,7 @@ extends RefCounted
 
 const ENABLED: bool = true
 const CP = preload("res://world3d/cami_plan.gd")
+const CMI = preload("res://world3d/ic_sablon/cami_malzeme_ic.gd")
 const GOREVLI_P: Vector2 = Vector2(2.4, 2.0)
 const LAF: Array = ["(fısıltıyla) Bak, kubbede yazı var. — Okuyabiliyor musun? — Hayır ama güzel.",
 	"Telefonu sessize aldın mı? — Aldım. — Titreşimi de kapat, halı titriyor.",
@@ -127,6 +128,8 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 		for k in range(4):
 			t._b(st, ax - 0.85, 0.3 + float(k) * 0.35, 0.22, ax + 0.85, 0.33 + float(k) * 0.35, 0.6, Color(0.3, 0.2, 0.12))
 		t._blk(ax - 0.9, 0.2, ax + 0.9, 0.6)
+	if CMI.ENABLED:
+		CMI.kur(t, w, d, hw, r, clampf(r * 0.32, 1.4, 6.5))   # v403 çini, kesme taş, büyük kemerler (cami_malzeme_ic.gd)
 	_avize(t, st, gl, r if r > 0.0 else minf(w, d) * 0.22, hw if r <= 0.0 else hw + 2.0 + r * 0.9, dc)
 	# ışık (v390): eski 4 uzak lamba 40 m'lik harimi aydınlatamıyordu (gece zemin simsiyah). Şimdi 5.5 m yükseklikte
 	# ~10 m arayla ızgara dolgu (gerçekte avize çemberlerinin ve kandillerin ışığı) + kubbe için yukarı dolgu.
