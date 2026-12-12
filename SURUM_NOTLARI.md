@@ -2,6 +2,15 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v422 — 13.12.2026 (test bekliyor)
+- **Tarihi yarımada gerçek plana göre açıldı (Ali, 12.12).** Topkapı Sarayı artık apartman arasında değil: Sarayburnu'na kadar sur içi bahçe, ortada eksen boyunca saray avluları. Batısında Gülhane Parkı (çınarlı ana yol, havuz meydanı, Sarayburnu'na inen yol).
+- **Sultanahmet:** Ayasofya ile Sultanahmet Camii arasında park ve şadırvan meydanı, caminin kuzeybatısında uzun Hipodrom meydanı; Ayasofya'nın çevresi açık meydan.
+- **Landmark camiler Yeni Camii gibi:** Sultanahmet, Süleymaniye, Ayasofya, Mihrimah Sultan, Nusretiye ve Aksaray Valide çevresinde kıbleye hizalı meydan + ağaçlı bahçe kuşağı. **Süleymaniye** Atatürk Bulvarı'nın üstündeydi; gerçekteki gibi bulvarın doğusuna, Haliç'e bakan sırta taşındı.
+- **Kıyılar:** suya bitişik bina yok; 2 karo sahil yolu + ağaçlı şerit. Kennedy Caddesi'nin deniz tarafı (Sarayburnu–Ahırkapı) baştan sona sahil parkı. Kapalıçarşı'nın çevresinde sokak halkası.
+- M haritası ve minimap aynı düzeni gösteriyor (yeşil Gülhane/Topkapı, Sultanahmet meydanları).
+- **Test:** M haritasında Sultanahmet'e bak (Google haritasıyla karşılaştır). Sonra F7 ile Topkapı Sarayı, Ayasofya, Sultanahmet ve Süleymaniye üstünden uç: camilerin çevresi açık mı, yol-bina-cami kesişmesi kaldı mı? Sirkeci Orient Pansiyon gar yanına taşındı.
+- **Risk / kapatma:** karo değişikliği veri dosyasında (`data/tiles.png`, `data/mapview.png`, araç `tools/sehir_plan.py`); geri almak için `git checkout v421 -- data/tiles.png data/mapview.png data/venues.json`. Saray avlularında şimdilik eski beyaz saray kutusu duruyor (Topkapı modeli sıradaki sürüm).
+
 ## v421 — 13.12.2026 (test bekliyor)
 - **Tarihi bölgede gökdelen kalmadı (Ali, 12.12).** Karaköy-Galata, Aksaray-Laleli ve Çapa'daki cam kuleler kaldırıldı; yerlerine taş apartman ve eski ev geliyor. Semt tablosu dışında kalan Beyoğlu dokusunda da plaza çıkmıyor, Kadıköy'de çok seyrek. Plazalar yalnız Taksim, Beşiktaş, Mecidiyeköy, Zincirlikuyu ve Bahariye'de kaldı.
 - **Kapalıçarşı'nın çevresi alçak han sırası.** Çarşının 6 karo (36 m) çevresindeki binalar 4-5 katlı apartman yerine 1-2 katlı taş han; apartmanlar artık çarşının damına yapışmıyor.

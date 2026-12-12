@@ -3,7 +3,7 @@
 Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alır. Sırayı değiştirmek ya da iş eklemek için bu dosyayı düzenle.
 
 ## ACİL (kullanıcının bildirdiği hatalar — önce bunlar)
-(boş — 09.12: kullanıcı v366'yı test etti, kırmızı hata yok, yalnız sarı uyarılar; durdurma kalktı, otonom oturumlar yeniden açıldı)
+- **Şehir planı (Ali 12.12) kalan:** Topkapı Sarayı gerçek modeli (avlular, Babüsselam kuleleri, Adalet Kulesi, mutfak bacaları; şu an beyaz saray kutusu). Hipodrom dikilitaşları. Diğer bölgelerde (Beşiktaş, Kadıköy, Üsküdar) gerçek park/meydan boşlukları. Araç: `tools/sehir_plan.py` (v422).
 
 ## SIRADAKİ
 

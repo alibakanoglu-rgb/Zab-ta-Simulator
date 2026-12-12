@@ -13,7 +13,7 @@ const ENABLED: bool = true
 const M_PX: float = 8.0               # 1 m = 8 px
 const TILE_PX: float = 48.0           # 1 karo = 6 m
 const BAD: Array = [0, 5, 6, 7, 8]    # su, cadde, ray, köprü, rıhtım: caminin altına gelmesin
-const CLEAR: Array = [1, 3, 11]       # sokak, bina, simge karo → meydan (2)
+const CLEAR: Array = [1, 3, 4, 11]    # sokak, bina, park (v422: cami bahçesi, harimde ağaç çıkmasın), simge karo → meydan (2)
 
 static var _db: Dictionary = {}
 static var _loaded: bool = false

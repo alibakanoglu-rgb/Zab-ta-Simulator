@@ -1,3 +1,4 @@
+- v422 (13.12): İstanbul tarihi yarımada şehir planı (tools/sehir_plan.py): Topkapı sur içi + Gülhane, Sultanahmet parkı + Hipodrom, landmark cami meydanları, kıyı şeridi, Süleymaniye bulvardan taşındı.
 - v421 (13.12): tarihi yarımada/Karaköy/Aksaray/Çapa gökdelenleri kaldırıldı (semtler.json + PLAZA_P), Kapalıçarşı çevresi alçak han (KC.yakin).
 # Biten işler arşivi
 
