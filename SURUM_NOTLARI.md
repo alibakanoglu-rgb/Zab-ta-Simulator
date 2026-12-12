@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v425 — 13.12.2026 (test bekliyor)
+- **Parklar ve meydanlar gerçek boyutta (Ali, 12.12 "her boş alana bina dikme").** Cihangir, Tepebaşı, Fenerbahçe, Esentepe, Yeldeğirmeni parkları ve Yedikule Bostanı artık apartman arasında birkaç karo değil; sokak ızgarasına hizalı yeşil alan, ortada meydancık ve yürüyüş yolları.
+- **Meydanlar açıldı:** Taksim, Galatasaray, Beyazıt, Kumkapı, Karaköy, Sultanahmet, Kadıköy Boğa Heykeli meydanları ve Yenikapı Etkinlik Alanı geniş, kenarları ağaçlı. Beşiktaş, Kadıköy, Üsküdar, Karaköy, Kabataş iskelelerinin önünde iskele meydanı.
+- **Moda Sahili ve Parkı** kıyıdan 770 m içerideydi; Kadıköy'ün güneyindeki kıyıya taşındı.
+- Harita denetimi: hata 13 → 12, uyarı 19 → 17 (parkta yeşil yok uyarıları kalktı).
+- **Test:** M haritasında Kadıköy, Beşiktaş ve Taksim'e bak; Beşiktaş iskelesinden çıkınca önünde meydan olmalı. Cihangir Parkı'nda yürü.
+- **Geri alma:** veri değişikliği (`tools/park_meydan.py`); `git checkout 27bdb83 -- data/tiles.png data/mapview.png data/venues.json`.
+
 ## v424 — 13.12.2026 (test bekliyor)
 - **Hipodrom'un anıtları geldi.** Sultanahmet Camii'nin yanındaki uzun meydanın ortasında, kuzeydoğudan güneybatıya: sekizgen, yeşil sütunlu, bakır kubbeli Alman Çeşmesi; mermer kaideli 20 m'lik pembe granit Dikilitaş (yüzlerinde hiyeroglif şeritleri); çukurda korkuluklu bronz Yılanlı Sütun; 32 m'lik kaba taş Örme Dikilitaş.
 - Kaideler katı, çevreleri demir korkuluklu; gece projektörle aydınlanıyor.

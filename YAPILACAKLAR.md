@@ -3,7 +3,7 @@
 Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alır. Sırayı değiştirmek ya da iş eklemek için bu dosyayı düzenle.
 
 ## ACİL (kullanıcının bildirdiği hatalar — önce bunlar)
-- **Şehir planı (Ali 12.12) kalan:** Diğer bölgelerde (Beşiktaş, Kadıköy, Üsküdar) gerçek park/meydan boşlukları. Araç: `tools/sehir_plan.py` (v422).
+- **Şehir planı (Ali 12.12) kalan:** Gerçekte olup haritada mekânı olmayan parklar (Yoğurtçu, Abbasağa, Barbaros, Saraçhane) ve Ali'nin yeni fotoğraflı geri bildirimi. Araç: `tools/sehir_plan.py` (v422).
 
 ## SIRADAKİ
 
