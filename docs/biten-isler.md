@@ -1,3 +1,4 @@
+- v421 (13.12): tarihi yarımada/Karaköy/Aksaray/Çapa gökdelenleri kaldırıldı (semtler.json + PLAZA_P), Kapalıçarşı çevresi alçak han (KC.yakin).
 # Biten işler arşivi
 
 YAPILACAKLAR.md'den taşındı (09.12, token tasarrufu). En yeni en üstte. Oturumlar bu dosyayı okumaz; yalnız yeni biten işi en üste bir satır ekler (`sed -i` / Python ile, dosyayı baştan okumadan).

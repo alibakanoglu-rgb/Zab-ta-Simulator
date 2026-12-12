@@ -28,6 +28,8 @@ const TAS: Color = Color(0.83, 0.77, 0.65)
 const FONT: FontFile = preload("res://fonts/Inter-Bold.otf")
 const YAGMUR_ON: bool = true                    # v407 tonoz altında yağmur yağmaz, zemin kuru kalır
 const LEVHA_ON: bool = true                     # v407 kapılarda gerçek ad levhası
+const CEVRE_ALCAK: bool = true                  # v421 çevre 6 karo alçak han sırası
+const CEVRE: int = 6
 # v407: kapının çarşı ortasına göre yönü (8 dilim, doğudan saat yönüyle: D, GD, G, GB, B, KB, K, KD) → gerçek kapı adı.
 # Batı Beyazıt, doğu Nuruosmaniye, kuzeydoğu Mahmutpaşa, kuzeybatı Örücüler (Kapalıçarşı'nın 4 ana kapısı ve yakınları).
 const KAPI_AD: Array = ["Nuruosmaniye Kapısı", "Kalcılar Hanı Kapısı", "Çarşıkapı", "Fesçiler Kapısı",
@@ -67,6 +69,18 @@ static func yenile() -> void:
 static func icinde(tx: int, ty: int) -> bool:
 	_hazirla()
 	return _fp.size.x > 0 and _fp.has_point(Vector2i(tx, ty))
+
+
+# v421 (kullanıcı 12.12 "Kapalıçarşı'daki apartmanlar çarşıyla kesişmiş"): ayak izinin 6 karo çevresi alçak taş han
+# sırası olur (buildings3d: STONE, 1-2 üst kat). CEVRE_ALCAK = false → eski apartmanlar.
+static func yakin(tx: int, ty: int) -> bool:
+	if not CEVRE_ALCAK:
+		return false
+	_hazirla()
+	if _fp.size.x == 0:
+		return false
+	var p: Vector2i = Vector2i(tx, ty)
+	return _fp.grow(CEVRE).has_point(p) and not _fp.has_point(p)
 
 
 static func _tt(x: int, y: int) -> int:

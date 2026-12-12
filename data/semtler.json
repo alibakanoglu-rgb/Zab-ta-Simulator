@@ -449,7 +449,7 @@
     5,
     3
    ],
-   "plaza": 0.06,
+   "plaza": 0.0,
    "palet": "beton",
    "tabela": 1.7,
    "carsi": 0.6,
@@ -542,7 +542,7 @@
     4,
     3
    ],
-   "plaza": 0.03,
+   "plaza": 0.0,
    "palet": "beton",
    "tabela": 1.0,
    "not": "Ara sokak apartmanları, hastane çevresi",
@@ -629,16 +629,13 @@
      "apartman",
      0.95
     ],
-    [
-     "plaza",
-     1.0
-    ]
+    ["eski", 1.0]
    ],
    "kat": [
     4,
     2
    ],
-   "plaza": 0.04,
+   "plaza": 0.0,
    "palet": "krem",
    "tabela": 1.3,
    "not": "Banka hanları, taş bina, kafe",
@@ -2047,7 +2044,7 @@
     5,
     3
    ],
-   "plaza": 0.06,
+   "plaza": 0.0,
    "palet": "beton",
    "tabela": 1.7,
    "carsi": 0.6,
@@ -2140,7 +2137,7 @@
     4,
     3
    ],
-   "plaza": 0.03,
+   "plaza": 0.0,
    "palet": "beton",
    "tabela": 1.0,
    "not": "Ara sokak apartmanları, hastane çevresi",
@@ -2227,16 +2224,13 @@
      "apartman",
      0.95
     ],
-    [
-     "plaza",
-     1.0
-    ]
+    ["eski", 1.0]
    ],
    "kat": [
     4,
     2
    ],
-   "plaza": 0.04,
+   "plaza": 0.0,
    "palet": "krem",
    "tabela": 1.3,
    "not": "Banka hanları, taş bina, kafe",

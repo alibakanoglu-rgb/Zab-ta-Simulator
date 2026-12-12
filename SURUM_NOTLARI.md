@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v421 — 13.12.2026 (test bekliyor)
+- **Tarihi bölgede gökdelen kalmadı (Ali, 12.12).** Karaköy-Galata, Aksaray-Laleli ve Çapa'daki cam kuleler kaldırıldı; yerlerine taş apartman ve eski ev geliyor. Semt tablosu dışında kalan Beyoğlu dokusunda da plaza çıkmıyor, Kadıköy'de çok seyrek. Plazalar yalnız Taksim, Beşiktaş, Mecidiyeköy, Zincirlikuyu ve Bahariye'de kaldı.
+- **Kapalıçarşı'nın çevresi alçak han sırası.** Çarşının 6 karo (36 m) çevresindeki binalar 4-5 katlı apartman yerine 1-2 katlı taş han; apartmanlar artık çarşının damına yapışmıyor.
+- **Test:** F7 hayalet modla Galata Kulesi'nin üstüne çık, çevrede gri cam kule görmemelisin. Kapalıçarşı'nın üstünden bak: kurşun kubbeler alçak taş hanlarla çevrili olmalı.
+- **Kapatma:** gökdelen: `data/semtler.json` plaza değerleri ve `world3d/buildings3d.gd` `PLAZA_P`; çarşı çevresi: `world3d/kapalicarsi_dis3d.gd` `CEVRE_ALCAK = false`.
+
 ## v420 — 12.12.2026 (test bekliyor)
 - **İç mekân lambaları gölge atıyor (gerçekçilik işi).** Dükkân, kahvehane, lokanta ya da cami içindeyken gölge kalitesi Yüksek ise sana en yakın tavan lambası, Ultra ise en yakın iki lamba gerçek gölge düşürüyor: masa, sandalye, tezgâh ve insanların gölgesi yere ve duvara vuruyor.
 - İçeride yürüdükçe gölge atan lamba sana yakın olana geçiyor; sınırda pırpır etmesin diye yeni lamba belirgin şekilde yakın olunca değişiyor.

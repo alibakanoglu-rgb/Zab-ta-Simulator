@@ -36,7 +36,7 @@ const MIX: Array = [
 	[[KACAK, 0.5], [APT, 1.0]],                                  # 3 kenar mahalle
 	[[APT, 1.0]],                                                # 4 Ege kasabası
 	[[APT, 0.92], [KACAK, 1.0]]]                                 # 5 güney apartmanları
-const PLAZA_P: Array = [0.0, 0.12, 0.15, 0.08, 0.0, 0.18]        # 3x3 karoluk hücre plaza olur mu
+const PLAZA_P: Array = [0.0, 0.0, 0.03, 0.08, 0.0, 0.18]        # 3x3 karoluk hücre plaza olur mu (v421: tarihi Beyoğlu 0.12 → 0, Kadıköy 0.15 → 0.03)
 const APT_FLOORS: Array = [[3, 3], [4, 4], [4, 4], [2, 3], [0, 2], [4, 5]]   # [taban üst kat, aralık]
 
 const OLD_PAL: Array = [Color(0.80, 0.36, 0.29), Color(0.92, 0.76, 0.38), Color(0.47, 0.62, 0.72),
@@ -116,6 +116,8 @@ func kind_of(tx: int, ty: int) -> int:
 		return APT
 	if KC.icinde(tx, ty):
 		return STONE                            # v393: Kapalıçarşı tek katlı taş dükkân sırası
+	if KC.yakin(tx, ty):
+		return STONE                            # v421: çarşı çevresi alçak taş han sırası
 	var i: int = ty * _w + tx
 	var v: int = _type[i]
 	if v != 255:
@@ -163,6 +165,8 @@ func _road_near(x0: int, y0: int, x1: int, y1: int) -> bool:
 func _floors(k: int, tx: int, ty: int) -> int:
 	if KC.icinde(tx, ty):
 		return 0                                # v393: Kapalıçarşı tek kat
+	if KC.yakin(tx, ty):
+		return 1 + city._g(tx, ty) % 2          # v421: çevredeki hanlar 1-2 üst kat (apartman çarşıya yapışmasın)
 	if PC.ENABLED and k != PLAZA:
 		var a: Vector2i = _pc.anchor(tx, ty)
 		tx = a.x
