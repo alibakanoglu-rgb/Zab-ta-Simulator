@@ -131,7 +131,9 @@ def court(u0, u1, v0, v1):
 
 avlu = court(0, 22, -9, 13) | court(22, 37, -8, 8) | court(37, 47, -9, 7)   # 2. avlu (+ mutfaklar), 3. avlu, 4. avlu
 avlu |= court(-28, 0, -2.5, 2.5)                                           # 1. avlu (Alay Meydanı) ortası yol
-avlu |= court(-31, -27, -4, 4)                                             # Bab-ı Hümayun önü
+avlu |= court(-31, -27, -7, 7)                                             # Bab-ı Hümayun ve sur
+avlu |= court(0, 22, -16, -9)                                              # Harem (v423 topkapi3d)
+avlu |= court(-24, -16, -9, -3)                                            # Aya İrini
 rep['saray_avlu'] = put(avlu & ms, PLAZA, [PARK, BUILD, STREET])
 gul = mask_line([(745, 510), (744, 486), (748, 466), (758, 452)], 2)       # Gülhane ana yolu (çınarlı)
 gul |= mask_line([(744, 486), (764, 496), (776, 507)], 1)                  # Alay Köşkü → saray kapısı

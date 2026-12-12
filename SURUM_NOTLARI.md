@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v423 — 13.12.2026 (test bekliyor)
+- **Topkapı Sarayı gerçek planıyla (Ali, 12.12 "hiç olmamış").** Beyaz saray kutusu gitti. Ayasofya'nın arkasındaki Bab-ı Hümayun'dan girip ağaçlı 1. avludan (Aya İrini kilisesi solda) iki sivri külahlı kuleli Babüsselam'a yürüyorsun.
+- **2. avlu:** servi sıraları, sağda 10 kubbeli ve bacalı uzun saray mutfakları (revaklı), solda Kubbealtı ve sivri külahlı Adalet Kulesi, arkasında kubbeli Harem köşkleri.
+- **3. ve 4. avlu:** geniş saçaklı Babüssaade kapısı, Arz Odası, III. Ahmed Kütüphanesi, iki yanda kubbecikli Enderun revakları, Has Oda ve Hazine; en uçta Bağdat ve Revan köşkleri, yaldızlı İftariye çardağı, Mecidiye Köşkü.
+- Duvarlar ve köşkler katı (içinden geçilmez), kapı geçitleri açık. Kubbeler kurşun, gece projektörle aydınlanıyor. v422 haritası Harem ve Aya İrini altını da meydan yaptı (ağaç binanın içinden çıkmasın).
+- **Test:** M haritasında Topkapı Sarayı'nı işaretle, yürüyerek Bab-ı Hümayun → Babüsselam → Babüssaade sırasıyla geç; F7 ile üstten bak. Kapılardan geçemezsen ya da bir köşk havada/gömük duruyorsa yaz.
+- **Kapatma:** `world3d/topkapi3d.gd` `const ENABLED: bool = true` → false (eski beyaz saray kutusu döner).
+
 ## v422 — 13.12.2026 (test bekliyor)
 - **Tarihi yarımada gerçek plana göre açıldı (Ali, 12.12).** Topkapı Sarayı artık apartman arasında değil: Sarayburnu'na kadar sur içi bahçe, ortada eksen boyunca saray avluları. Batısında Gülhane Parkı (çınarlı ana yol, havuz meydanı, Sarayburnu'na inen yol).
 - **Sultanahmet:** Ayasofya ile Sultanahmet Camii arasında park ve şadırvan meydanı, caminin kuzeybatısında uzun Hipodrom meydanı; Ayasofya'nın çevresi açık meydan.
@@ -9,7 +17,7 @@ En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemed
 - **Kıyılar:** suya bitişik bina yok; 2 karo sahil yolu + ağaçlı şerit. Kennedy Caddesi'nin deniz tarafı (Sarayburnu–Ahırkapı) baştan sona sahil parkı. Kapalıçarşı'nın çevresinde sokak halkası.
 - M haritası ve minimap aynı düzeni gösteriyor (yeşil Gülhane/Topkapı, Sultanahmet meydanları).
 - **Test:** M haritasında Sultanahmet'e bak (Google haritasıyla karşılaştır). Sonra F7 ile Topkapı Sarayı, Ayasofya, Sultanahmet ve Süleymaniye üstünden uç: camilerin çevresi açık mı, yol-bina-cami kesişmesi kaldı mı? Sirkeci Orient Pansiyon gar yanına taşındı.
-- **Risk / kapatma:** karo değişikliği veri dosyasında (`data/tiles.png`, `data/mapview.png`, araç `tools/sehir_plan.py`); geri almak için `git checkout v421 -- data/tiles.png data/mapview.png data/venues.json`. Saray avlularında şimdilik eski beyaz saray kutusu duruyor (Topkapı modeli sıradaki sürüm).
+- **Risk / kapatma:** karo değişikliği veri dosyasında (`data/tiles.png`, `data/mapview.png`, araç `tools/sehir_plan.py`); geri almak için `git checkout ca6e622 -- data/tiles.png data/mapview.png data/venues.json`. Saray avlularında şimdilik eski beyaz saray kutusu duruyor (Topkapı modeli sıradaki sürüm).
 
 ## v421 — 13.12.2026 (test bekliyor)
 - **Tarihi bölgede gökdelen kalmadı (Ali, 12.12).** Karaköy-Galata, Aksaray-Laleli ve Çapa'daki cam kuleler kaldırıldı; yerlerine taş apartman ve eski ev geliyor. Semt tablosu dışında kalan Beyoğlu dokusunda da plaza çıkmıyor, Kadıköy'de çok seyrek. Plazalar yalnız Taksim, Beşiktaş, Mecidiyeköy, Zincirlikuyu ve Bahariye'de kaldı.
