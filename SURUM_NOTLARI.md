@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v424 — 13.12.2026 (test bekliyor)
+- **Hipodrom'un anıtları geldi.** Sultanahmet Camii'nin yanındaki uzun meydanın ortasında, kuzeydoğudan güneybatıya: sekizgen, yeşil sütunlu, bakır kubbeli Alman Çeşmesi; mermer kaideli 20 m'lik pembe granit Dikilitaş (yüzlerinde hiyeroglif şeritleri); çukurda korkuluklu bronz Yılanlı Sütun; 32 m'lik kaba taş Örme Dikilitaş.
+- Kaideler katı, çevreleri demir korkuluklu; gece projektörle aydınlanıyor.
+- **Test:** Sultanahmet Meydanı'ndan Hipodrom'a yürü, dört anıtı sırayla gör; F7 ile üstten bak. Bir anıt yola ya da binaya taşıyorsa yaz.
+- **Kapatma:** `world3d/hipodrom3d.gd` `const ENABLED: bool = true` → false.
+
 ## v423 — 13.12.2026 (test bekliyor)
 - **Topkapı Sarayı gerçek planıyla (Ali, 12.12 "hiç olmamış").** Beyaz saray kutusu gitti. Ayasofya'nın arkasındaki Bab-ı Hümayun'dan girip ağaçlı 1. avludan (Aya İrini kilisesi solda) iki sivri külahlı kuleli Babüsselam'a yürüyorsun.
 - **2. avlu:** servi sıraları, sağda 10 kubbeli ve bacalı uzun saray mutfakları (revaklı), solda Kubbealtı ve sivri külahlı Adalet Kulesi, arkasında kubbeli Harem köşkleri.

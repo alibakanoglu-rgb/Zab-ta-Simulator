@@ -14,6 +14,7 @@ const CP = preload("res://world3d/cami_plan.gd")      # v369 L1 cami planı/öl�
 const C3 = preload("res://world3d/cami3d.gd")         # v369 L1 gerçek ölçülü cami çizimi
 const CM = preload("res://world3d/cami_malzeme.gd")   # v370 cami taş/kurşun malzemesi + gece ışığı
 const TK = preload("res://world3d/topkapi3d.gd")      # v423 Topkapı Sarayı
+const HP = preload("res://world3d/hipodrom3d.gd")     # v424 Hipodrom anıtları
 var hands: Array = []                              # v47: saat kulesi akrep/yelkovan [[akrep, yelkovan], ...]
 var _clock_min: int = -1
 
@@ -58,6 +59,8 @@ func _build_one(v: Dictionary, n: String, tier: int, p: Vector3, gk_caps: Array)
 		LD.galata(self, p)
 	elif LD.ENABLED and n.contains("Saat Kulesi"):
 		LD.clock_tower(self, p, 30.0)
+	elif HP.handles(n):
+		HP.build(self)                                          # v424 Hipodrom anıtları (hipodrom3d.gd ENABLED)
 	elif TK.handles(n):
 		TK.build(self, p)                                       # v423 Topkapı Sarayı avluları (topkapi3d.gd ENABLED)
 	elif LD.ENABLED and n.contains("Sarayı"):
