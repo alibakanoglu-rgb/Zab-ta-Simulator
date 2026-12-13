@@ -47,6 +47,8 @@ const TURLER: Dictionary = {
 	"ptt": preload("res://world3d/ic_sablon/kamu_ici3d.gd"),
 	"market": preload("res://world3d/ic_sablon/market_ici3d.gd"),     # v436 E7 zincir market + bakkal (iki tür tek dosyada)
 	"bakkal": preload("res://world3d/ic_sablon/market_ici3d.gd"),
+	"berber": preload("res://world3d/ic_sablon/berber_ici3d.gd"),     # v437 E7 berber + bayan kuaförü (iki tür tek dosyada)
+	"kuafor": preload("res://world3d/ic_sablon/berber_ici3d.gd"),
 	"kapalicarsi": preload("res://world3d/ic_sablon/kapalicarsi_ici3d.gd"),   # v344 D11+ Kapalıçarşı Kuyumcular Caddesi
 }
 

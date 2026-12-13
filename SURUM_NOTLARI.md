@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v437 — 13.12.2026 (test bekliyor)
+- **Berberlere ve bayan kuaförlerine girilebiliyor (E7).** Siyah-beyaz dama karo, boydan ayna, üç hidrolik koltuk, kolonya şişeleri, mavi dezenfektanlı tarak kavanozu, kanepede gazete, televizyonda maç özeti, köşede çay ocağı, vitrinde berber direği. Kuaförde yıkama lavaboları, kask fön ve ürün rafı.
+- **Haritaya 56 yeni berber/kuaför yayıldı** (İstanbul 32, Tarihi Yarımada 24; semt başına en fazla 2, birbirinden uzak).
+- **Boş koltukta E:** saç, sakal (sıcak havlu + ustura), saç+sakal, ense; kuaförde fön, kesim, iple kaş. Para + süre, enerji +5; haftada bir "Tıraşlı zabıta" Amir +1. Günde bir **fiyat tarifesi ve jilet hijyeni denetimi**. Kanepede sıra bekleyip mahalle dedikodusu dinle, kalfadan bedava çay. Berberler Pazartesi kapalı.
+- **Yeni karakter modelleri:** berber ustası (yelek, bıyık), kalfa, kuaför; marketlerde artık kendi kasiyer ve reyoncu modelleri var.
+- **Test:** M haritasında Hocapaşa Berberi ya da yakındaki bir "Berber" pinine git, kapıda E; boş koltuğun arkasında E ile tıraş ol. Moda Kuaförü'ne de gir. Koltuğa gömülen müşteri ya da duvara giren eşya görürsen yaz.
+- **Kapatma:** `world3d/ic_sablon/berber_ici3d.gd` ENABLED = false (yeni berber pinleri kalır, yalnız içine girilmez).
+
 ## v436 — 13.12.2026 (test bekliyor)
 - **Marketlere ve bakkallara girilebiliyor (E7).** BUM, BAM, A-102, MİGREN, Mikros, ŞOK-EDİCİ şubeleri: kapıda E ile içeri gir. Kapının yanında iki kasa bandı, kolili gondol raflar, arkada süt-peynir dolabı, sağ arkada aktüel paletleri. Zincirin rengi levhada ve lambride.
 - **Salı ve Cuma sabahı (09-12) aktüel günü:** kasada kuyruk uzar, paletin başında kalabalık; zabıta olarak kuyruğu düzenleyebilirsin (Esnaf +1).

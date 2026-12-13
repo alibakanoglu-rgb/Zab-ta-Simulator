@@ -1,3 +1,4 @@
+- v437 (13.12): E7 berber + bayan kuaförü içi (koltuk menüsü, tarife/jilet denetimi, kanepe dedikodusu, Pazartesi kapalı; `world3d/ic_sablon/berber_ici3d.gd`), tools/berber_yay.py ile 56 berber/kuaför (venues "yay": 4), fabrika modelleri berber/berber_kalfa/kuafor/kasiyer/reyoncu.
 - v436 (13.12): E7 zincir market + bakkal iç mekânı (kasa, kolili gondol, soğuk dolap, aktüel paletleri/Salı-Cuma izdihamı, veresiye defteri; alınan yiyecek envantere: envanter.ekle) (`world3d/ic_sablon/market_ici3d.gd`, ic_mekan.json market/bakkal).
 - v435 (13.12): gerçekçilik turu — Topkapı köşk duvarları kireç badana (cami_tas.gdshader desen 3: badana tonu, fırça izi, dip nemi, yağmur izi, kavlama; CM._taban_renk; topkapi3d BADANA).
 - v434 (13.12): E6 envanter — I menüsü (menu_panel), düdükle dağıtma, telsiz, tutanak defteri sayfası, poğaça/su, el konan mallar emanet + amirliğe teslim (Game.flags "env1"; `systems/envanter.gd`).
