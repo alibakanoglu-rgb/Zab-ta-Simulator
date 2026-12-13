@@ -153,22 +153,22 @@ func _find_galata() -> void:
 	m /= float(pts.size())
 	var cx: int = int(m.x)
 	var cy: int = int(m.y)
-	var seed: Vector2i = Vector2i(-1, -1)
+	var seed0: Vector2i = Vector2i(-1, -1)
 	for r in range(0, 61):
 		for dx in range(-r, r + 1):
 			for dy in [-r, r]:
-				if seed.x < 0 and city.t_at(cx + dx, cy + int(dy)) == BRIDGE:
-					seed = Vector2i(cx + dx, cy + int(dy))
+				if seed0.x < 0 and city.t_at(cx + dx, cy + int(dy)) == BRIDGE:
+					seed0 = Vector2i(cx + dx, cy + int(dy))
 		for dy2 in range(-r + 1, r):
 			for dx2 in [-r, r]:
-				if seed.x < 0 and city.t_at(cx + int(dx2), cy + dy2) == BRIDGE:
-					seed = Vector2i(cx + int(dx2), cy + dy2)
-		if seed.x >= 0:
+				if seed0.x < 0 and city.t_at(cx + int(dx2), cy + dy2) == BRIDGE:
+					seed0 = Vector2i(cx + int(dx2), cy + dy2)
+		if seed0.x >= 0:
 			break
-	if seed.x < 0:
+	if seed0.x < 0:
 		return
-	var stack: Array = [seed]
-	_gal[seed] = true
+	var stack: Array = [seed0]
+	_gal[seed0] = true
 	while not stack.is_empty() and _gal.size() < 4000:
 		var p: Vector2i = stack.pop_back()
 		for ox in range(-1, 2):

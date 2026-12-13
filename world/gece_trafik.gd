@@ -65,7 +65,7 @@ func _process(delta: float) -> void:
 		# trafik tablosu 1.0 (zirve) iken kimse park etmez; 0.6 (öğleden önce) ≈ %22, Pazar sabahı daha çok
 		frac = maxf(frac, clampf((1.0 - SR3.carpan("trafik")) * 0.55, 0.0, 0.45))
 	var me: Vector2 = main.player.position
-	var tr = main.traffic
+	var tr0 = main.traffic
 	var lanes: Dictionary = {}                      # yol*2+yön → Array[s] (park etmiş araçlar)
 	for v0 in vs:
 		var d0: Dictionary = v0
@@ -87,7 +87,7 @@ func _process(delta: float) -> void:
 		var want: bool = _roll(i) < frac
 		if is_p:
 			if not want:
-				var pos: Vector2 = tr.pose_of(v)[0]
+				var pos: Vector2 = tr0.pose_of(v)[0]
 				if pos.distance_to(me) > UNPARK_MIN_PX:
 					v.erase("park")
 					_set_lit(i, true)
@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 			continue
 		if not want or not _eligible(v, i):
 			continue
-		var smp: Array = tr._sample(tr.paths[int(v["path"])], float(v["s"]))
+		var smp: Array = tr0._sample(tr0.paths[int(v["path"])], float(v["s"]))
 		var ax: Vector2 = smp[0]
 		if ax.distance_to(me) < PARK_MIN_PX:
 			continue

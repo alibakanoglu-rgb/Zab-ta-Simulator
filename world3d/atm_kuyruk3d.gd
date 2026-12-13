@@ -80,7 +80,9 @@ var _sira_bitti: Dictionary = {}             # v327 banka id → "gün|yarım sa
 # banka_ici3d._atm_menu "t" olarak mekân örneği bekler; yalnız _wd ve _rng alanlarını kullanır.
 class AtmAdaptor:
 	extends RefCounted
+	@warning_ignore("unused_private_class_variable")
 	var _wd = null
+	@warning_ignore("unused_private_class_variable")
 	var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 

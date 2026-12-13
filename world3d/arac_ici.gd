@@ -31,13 +31,13 @@ static func veri(tur: String) -> Dictionary:
 
 
 # Aracın yerel planındaki bir noktanın dünya konumu. wd = world3d, tr = main.traffic, v = araç sözlüğü.
-static func nokta(wd, tr, v: Dictionary, tur: String, local: Vector3) -> Vector3:
+static func nokta(wd, tr0, v: Dictionary, tur: String, local: Vector3) -> Vector3:
 	if tur == "tramvay_t1":
-		return TV3.body_point(wd, tr, v, local)
-	var pose: Array = tr.pose_of(v)
+		return TV3.body_point(wd, tr0, v, local)
+	var pose: Array = tr0.pose_of(v)
 	if tur == "vapur" or tur == "halic_vapur":
 		var w: Vector3 = wd.p3(pose[0], WATER_Y)
-		var xf: Transform3D = HV.ship_xf(tr, v, Transform3D(TR.tilt(w, wd.yaw_of(pose[1]), 2.0), w))
+		var xf: Transform3D = HV.ship_xf(tr0, v, Transform3D(TR.tilt(w, wd.yaw_of(pose[1]), 2.0), w))
 		return xf * local
 	var w2: Vector3 = wd.p3(pose[0], 0.0)
 	return Transform3D(TR.tilt(w2, wd.yaw_of(pose[1]), 2.0), w2) * local

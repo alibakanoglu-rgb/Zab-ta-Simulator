@@ -439,7 +439,6 @@ func _kutu(st: SurfaceTool, r: Dictionary) -> Dictionary:
 	_k(st, f, U0 + 0.2, U1 - 0.2, 0.3, 0.315, 0.96, 1.0, gri)                 # kilit
 	# toplama saati levhası (beyaz, gövdenin altında)
 	_k(st, f, U0 + 0.06, U1 - 0.06, 0.3, 0.304, 0.92, 1.06, Color(0.95, 0.95, 0.93))
-	var on: Vector2 = _yer(tx, ty, s, (U0 + U1) * 0.5, 0.31)
 	var on2: Vector2 = _yer(tx, ty, s, (U0 + U1) * 0.5, 0.322)
 	_yazi("POSTAŞ", on2, tb + 1.25, out, 26, mavi)
 	_yazi("MEKTUP", on2, tb + 1.17, out, 14, koyu)

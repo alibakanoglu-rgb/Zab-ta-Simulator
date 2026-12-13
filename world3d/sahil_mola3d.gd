@@ -673,14 +673,14 @@ func _cayci_denetle(pm: Vector2) -> void:
 			en_L = L
 			en_k = String(k)
 	var bas: Vector3 = (_ler[en_k] as Dictionary)["on"]
-	var tr: Node3D = Node3D.new()
-	add_child(tr)
-	_kutu(tr, Vector3(0.32, 0.015, 0.32), Vector3.ZERO, Color(0.78, 0.62, 0.28))
-	_kutu(tr, Vector3(0.012, 0.32, 0.012), Vector3(0.0, 0.17, 0.0), Color(0.7, 0.56, 0.25))
-	_kutu(tr, Vector3(0.09, 0.012, 0.012), Vector3(0.0, 0.33, 0.0), Color(0.7, 0.56, 0.25))
+	var tr0: Node3D = Node3D.new()
+	add_child(tr0)
+	_kutu(tr0, Vector3(0.32, 0.015, 0.32), Vector3.ZERO, Color(0.78, 0.62, 0.28))
+	_kutu(tr0, Vector3(0.012, 0.32, 0.012), Vector3(0.0, 0.17, 0.0), Color(0.7, 0.56, 0.25))
+	_kutu(tr0, Vector3(0.09, 0.012, 0.012), Vector3(0.0, 0.33, 0.0), Color(0.7, 0.56, 0.25))
 	for k2 in 4:
-		_kutu(tr, Vector3(0.04, 0.075, 0.04), Vector3(-0.1 + float(k2 % 2) * 0.2, 0.045, -0.08 + floor(float(k2) / 2.0) * 0.16), Color(0.62, 0.16, 0.06))
-	_cayci = {"d": d, "n": nd, "tepsi": tr, "p": bas, "hedef": en_k, "bekle": 1.0, "ses_t": _rng.randf_range(4.0, 10.0), "gecti": [en_k]}
+		_kutu(tr0, Vector3(0.04, 0.075, 0.04), Vector3(-0.1 + float(k2 % 2) * 0.2, 0.045, -0.08 + floor(float(k2) / 2.0) * 0.16), Color(0.62, 0.16, 0.06))
+	_cayci = {"d": d, "n": nd, "tepsi": tr0, "p": bas, "hedef": en_k, "bekle": 1.0, "ses_t": _rng.randf_range(4.0, 10.0), "gecti": [en_k]}
 	if TEZGAH_ON:
 		var eb: Dictionary = _ler[en_k]
 		var fc: Vector3 = eb["face"]
@@ -720,8 +720,8 @@ func _cayci_sonraki() -> String:
 func _cayci_adim(delta: float) -> void:
 	var c: Dictionary = _cayci
 	var nd: Node3D = c["n"]
-	var tr: Node3D = c["tepsi"]
-	if not is_instance_valid(nd) or not is_instance_valid(tr):
+	var tr0: Node3D = c["tepsi"]
+	if not is_instance_valid(nd) or not is_instance_valid(tr0):
 		_cayci = {}
 		return
 	var d: Dictionary = c["d"]
@@ -784,8 +784,8 @@ func _cayci_adim(delta: float) -> void:
 	nd.position = p
 	KR.poz(d, "tepsi", _an, 0.7)
 	var yb: Basis = Basis(Vector3.UP, nd.rotation.y)
-	tr.position = p + yb * Vector3(0.16, 1.02, -0.36)
-	tr.rotation.y = nd.rotation.y
+	tr0.position = p + yb * Vector3(0.16, 1.02, -0.36)
+	tr0.rotation.y = nd.rotation.y
 	c["ses_t"] = float(c["ses_t"]) - delta
 	if float(c["ses_t"]) <= 0.0:
 		c["ses_t"] = _rng.randf_range(14.0, 26.0)

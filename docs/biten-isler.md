@@ -1,3 +1,4 @@
+- v441 (13.12): model değişiminde scooter sürücüsü çökmesi (scooter3d._rider yeni player_root'a taşınır) + 171 GDScript uyarısı temizlendi
 - v440 (13.12): E7 Zabıta Amirliği içi (danışma günlük rapor, ihbar defteri, emanet gişesi → envanter._teslim / defter, amir odası, çay; `world3d/ic_sablon/amirlik_ici3d.gd`, ic_mekan.json amirlik).
 - v439 (13.12): Godot 4.7.2 headless + lavapipe ekran görüntüsü testiyle bulunan hatalar: lastik_izi3d shader INSTANCE_CUSTOM fragment'te (varying), cesme3d shadows_disabled → disable_receive_shadows, mekan_ici3d._oda koyu derz tabanı, berber aynası.
 - v438 (13.12): gerçekçilik turu — iç mekân ortak malzemesi (yüz lekesi/pürüz, cilalı döşeme, döşeme teması gölgesi + süpürgelik kiri, koyu tavan; `world3d/ic_malzeme.gd` + `.gdshader`, mekan_ici3d _mat; IM.ayar(_mat, floor_y)).

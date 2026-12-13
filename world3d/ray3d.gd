@@ -46,8 +46,8 @@ func setup(wd) -> void:
 func _process(_d: float) -> void:
 	if _wd == null or _wd.main == null or _wd.main.traffic == null:
 		return
-	var tr = _wd.main.traffic
-	var key: String = "%s|%d" % [Game.region, tr.paths.size()]
+	var tr0 = _wd.main.traffic
+	var key: String = "%s|%d" % [Game.region, tr0.paths.size()]
 	if key == _key:
 		return
 	_key = key
@@ -56,12 +56,12 @@ func _process(_d: float) -> void:
 	_root = Node3D.new()
 	_root.name = "Raylar"
 	add_child(_root)
-	for p in tr.paths:
+	for p in tr0.paths:
 		var pd: Dictionary = p
 		var id: String = String(pd.get("id", ""))
 		if String(pd["kind"]) != "ray" or not LINES.has(id):
 			continue
-		_build_line(tr, pd, LINES[id], float(BED[id]))
+		_build_line(tr0, pd, LINES[id], float(BED[id]))
 
 
 func _h(x: float, z: float) -> float:
@@ -90,14 +90,14 @@ func _strip(st: SurfaceTool, c0: Vector2, n0: Vector2, c1: Vector2, n1: Vector2,
 	_quad(st, _off(c0, n0, s0, y), _off(c0, n0, s1, y), _off(c1, n1, s0, y), _off(c1, n1, s1, y), col)
 
 
-func _build_line(tr, p: Dictionary, axes: Array, bed_half: float) -> void:
+func _build_line(tr0, p: Dictionary, axes: Array, bed_half: float) -> void:
 	var ln: float = float(p["len"])
 	var n: int = int(ln / STEP_PX) + 1
 	var cs: Array = []
 	var ns: Array = []
 	for i in n + 1:
 		var s: float = minf(float(i) * STEP_PX, ln)
-		var smp: Array = tr._sample(p, s)
+		var smp: Array = tr0._sample(p, s)
 		var sd: Vector2 = smp[1]
 		cs.append(smp[0])
 		ns.append(Vector2(sd.y, -sd.x))                 # +lane yönü (pose_of: dir=+sd için sağ)

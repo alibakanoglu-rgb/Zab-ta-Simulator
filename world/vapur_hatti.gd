@@ -102,8 +102,8 @@ func _line_fare() -> int:
 
 
 func _ensure() -> void:
-	var tr = main.traffic
-	var key: String = "%s|%d" % [Game.region, tr.paths.size()]
+	var tr0 = main.traffic
+	var key: String = "%s|%d" % [Game.region, tr0.paths.size()]
 	if key == _key:
 		return
 	_key = key
@@ -115,8 +115,8 @@ func _ensure() -> void:
 	var rmap: Dictionary = {}
 	for r in Game.routes:
 		rmap[String(r["id"])] = r
-	for pi in tr.paths.size():
-		var p: Dictionary = tr.paths[pi]
+	for pi in tr0.paths.size():
+		var p: Dictionary = tr0.paths[pi]
 		if String(p["kind"]) != "vapur":
 			continue
 		var r: Dictionary = rmap.get(String(p["id"]), {})
@@ -178,10 +178,10 @@ func _process(delta: float) -> void:
 	_ensure()
 	if terms.is_empty():
 		return
-	var tr = main.traffic
-	for v in tr.vehicles:
+	var tr0 = main.traffic
+	for v in tr0.vehicles:
 		var pi: int = int(v["path"])
-		var p: Dictionary = tr.paths[pi]
+		var p: Dictionary = tr0.paths[pi]
 		if String(p["kind"]) != "vapur":
 			continue
 		_drive(v, p, pi, delta)
@@ -197,7 +197,7 @@ func _process(delta: float) -> void:
 			_veh["s"] = float(t["s"])                 # takıldıysa: vapur "yanaştı"
 			_dock(_veh, int(t["end"]), t)
 	if riding:
-		var pose: Array = tr.pose_of(_veh)
+		var pose: Array = tr0.pose_of(_veh)
 		var fw: Vector2 = (pose[1] as Vector2).normalized()
 		var rt: Vector2 = Vector2(-fw.y, fw.x)
 		var dd: Vector3 = deck if DECK_WALK else START
@@ -466,10 +466,10 @@ func wait_for(ti: int) -> void:
 		return
 	var t: Dictionary = terms[ti]
 	var pi: int = int(t["pi"])
-	var tr = main.traffic
+	var tr0 = main.traffic
 	var best: Dictionary = {}
 	var bd: float = 1e18
-	for v in tr.vehicles:
+	for v in tr0.vehicles:
 		if int(v["path"]) != pi:
 			continue
 		var d: float = absf(float(v["s"]) - float(t["s"]))
@@ -492,7 +492,7 @@ func wait_for(ti: int) -> void:
 		_veh["hold"] = maxf(float(_veh["hold"]), 5.0)
 		_board()
 		return
-	var p: Dictionary = tr.paths[pi]
+	var p: Dictionary = tr0.paths[pi]
 	var ln: float = float(p["len"])
 	var s0: float = clampf(float(t["s"]) + (APPROACH_PX if e == 0 else -APPROACH_PX), 0.0, ln)
 	_veh["s"] = s0

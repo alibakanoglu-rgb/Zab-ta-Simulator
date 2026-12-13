@@ -733,12 +733,12 @@ func _process(delta: float) -> void:
 		tv3.hide_v = v                                  # dış gövde çizilmesin
 	_root.visible = true
 	_t += delta
-	var tr = _wd.main.traffic
+	var tr0 = _wd.main.traffic
 	for mi in _mods.size():
-		(_mods[mi] as Node3D).global_transform = TV3.module_xf(_wd, tr, v, mi)
+		(_mods[mi] as Node3D).global_transform = TV3.module_xf(_wd, tr0, v, mi)
 	for j in _joints.size():
 		var jz: float = float(TV3.JOINTS[j])
-		(_joints[j] as Node3D).global_transform = TV3.span_xf(_wd, tr, v, jz - 0.6, jz + 0.6)
+		(_joints[j] as Node3D).global_transform = TV3.span_xf(_wd, tr0, v, jz - 0.6, jz + 0.6)
 	var nk: float = float(_wd.night_k)
 	_lamp_mat.emission_energy_multiplier = 0.4 + 1.8 * nk
 	for l in _lights:

@@ -585,7 +585,7 @@ func _replik(e: Dictionary) -> String:
 	return r
 
 
-func _dur_baslat(e: Dictionary, p: Vector2) -> void:
+func _dur_baslat(e: Dictionary, _p: Vector2) -> void:
 	var tip: String = String(e["tip"])
 	match tip:
 		"kosucu":

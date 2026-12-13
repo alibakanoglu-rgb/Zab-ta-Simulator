@@ -113,14 +113,14 @@ func _process(delta: float) -> void:
 
 
 func _baslat(me: Vector2) -> bool:
-	var tr = _tr()
-	if tr == null or not ("paths" in tr):
+	var tr0 = _tr()
+	if tr0 == null or not ("paths" in tr0):
 		return false
 	var bpi: int = -1
 	var bs: float = 0.0
 	var bd: float = 320.0
-	for pi in tr.paths.size():
-		var p: Dictionary = tr.paths[pi]
+	for pi in tr0.paths.size():
+		var p: Dictionary = tr0.paths[pi]
 		if String(p.get("kind", "")) != "yol" or bool(p.get("mb", false)):
 			continue
 		var pts: PackedVector2Array = p["pts"]
@@ -140,7 +140,7 @@ func _baslat(me: Vector2) -> bool:
 				bs = cum[i - 1] + sqrt(L2) * tt
 	if bpi < 0:
 		return false
-	var pp: Dictionary = tr.paths[bpi]
+	var pp: Dictionary = tr0.paths[bpi]
 	var uz: float = float(pp["len"])
 	var yonler: Array = [1.0] if bool(pp.get("tek", false)) else ([1.0, -1.0] if _rng.randf() < 0.5 else [-1.0, 1.0])
 	for yv in yonler:
@@ -150,7 +150,7 @@ func _baslat(me: Vector2) -> bool:
 			continue
 		_v = {"path": bpi, "s": s0, "dir": dir, "speed": HIZ, "src": VEH.CAR_SRC[0], "lane": 14.0, "wait": 0.0,
 			"honk_cd": 9999.0, "renk3d": GOVDE, "tur3d": "kamyonet"}
-		tr.vehicles.append(_v)
+		tr0.vehicles.append(_v)
 		_sus_kur()
 		_bitis_s = bs + dir * 600.0
 		_sure = 0.0
@@ -225,13 +225,13 @@ func _sus_kur() -> void:
 
 
 func _adim(delta: float) -> void:
-	var tr = _tr()
-	if tr == null or not _icinde(tr):
+	var tr0 = _tr()
+	if tr0 == null or not _icinde(tr0):
 		_bitir()
 		return
 	_sure += delta
 	var me: Vector2 = w.main.player.position
-	var pose: Array = tr.pose_of(_v)
+	var pose: Array = tr0.pose_of(_v)
 	var pp: Vector2 = pose[0]
 	var dr: Vector2 = pose[1]
 	if _sus != null and is_instance_valid(_sus):
@@ -268,8 +268,8 @@ func _adim(delta: float) -> void:
 		_bitir()
 
 
-func _icinde(tr) -> bool:
-	for v in tr.vehicles:
+func _icinde(tr0) -> bool:
+	for v in tr0.vehicles:
 		if is_same(v, _v):
 			return true
 	return false
@@ -277,9 +277,9 @@ func _icinde(tr) -> bool:
 
 func _bitir() -> void:
 	_sahne_bitir()
-	var tr = _tr()
-	if tr != null and not _v.is_empty():
-		tr.vehicles.erase(_v)
+	var tr0 = _tr()
+	if tr0 != null and not _v.is_empty():
+		tr0.vehicles.erase(_v)
 	_v = {}
 	if _sus != null and is_instance_valid(_sus):
 		_sus.queue_free()
@@ -476,8 +476,8 @@ func _sahne_bitir() -> void:
 
 # ---------- etkileşim ----------
 func _yakin() -> bool:
-	var tr = _tr()
-	if _v.is_empty() or tr == null or bool(w.main.car.driving):
+	var tr0 = _tr()
+	if _v.is_empty() or tr0 == null or bool(w.main.car.driving):
 		return false
 	var me: Vector2 = w.main.player.position
 	if not _sahne.is_empty():
@@ -486,7 +486,7 @@ func _yakin() -> bool:
 			var cp: Vector3 = (cz["n"] as Node3D).position
 			if Vector2(cp.x, cp.z).distance_to(me / PX) < 5.0:
 				return true
-	return tr.position_of(_v).distance_to(me) < 7.0 * PX
+	return tr0.position_of(_v).distance_to(me) < 7.0 * PX
 
 
 func hud_prompt() -> Dictionary:

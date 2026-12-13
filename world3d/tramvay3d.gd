@@ -54,15 +54,15 @@ func setup(wd) -> void:
 		_mms.append(mmi)
 
 
-static func is_t1(tr, v: Dictionary) -> bool:
+static func is_t1(tr0, v: Dictionary) -> bool:
 	var pi: int = int(v.get("path", -1))
-	return pi >= 0 and pi < tr.paths.size() and String(tr.paths[pi]["id"]) == TV.PATH_ID
+	return pi >= 0 and pi < tr0.paths.size() and String(tr0.paths[pi]["id"]) == TV.PATH_ID
 
 
 # Hat üstünde s noktası (uçlardan taşarsa son doğrultuda uzatılır), aracın şeridine kaydırılmış (vehicles.pose_of gibi).
-static func _pt(tr, p: Dictionary, s: float, vdir: float, lane: float) -> Vector2:
+static func _pt(tr0, p: Dictionary, s: float, vdir: float, lane: float) -> Vector2:
 	var ln: float = float(p["len"])
-	var smp: Array = tr._sample(p, clampf(s, 0.0, ln))
+	var smp: Array = tr0._sample(p, clampf(s, 0.0, ln))
 	var pos: Vector2 = smp[0]
 	var sd: Vector2 = smp[1]
 	if s < 0.0:
@@ -74,22 +74,22 @@ static func _pt(tr, p: Dictionary, s: float, vdir: float, lane: float) -> Vector
 
 
 # Gövde planındaki z aralığını (z0 önde, z1 arkada) rayın üstüne oturtan dönüşüm; kökeni aralığın ortası.
-static func span_xf(wd, tr, v: Dictionary, z0: float, z1: float) -> Transform3D:
+static func span_xf(wd, tr0, v: Dictionary, z0: float, z1: float) -> Transform3D:
 	var zc: float = (z0 + z1) * 0.5
 	if not ENABLED:
-		var pose: Array = tr.pose_of(v)
+		var pose: Array = tr0.pose_of(v)
 		var w0: Vector3 = wd.p3(pose[0], 0.0)
 		var xf0: Transform3D = Transform3D(TR.tilt(w0, wd.yaw_of(pose[1]), 2.0), w0)
 		return xf0 * Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, zc))
-	var p: Dictionary = tr.paths[int(v["path"])]
+	var p: Dictionary = tr0.paths[int(v["path"])]
 	var s: float = float(v["s"])
 	var vd: float = float(v["dir"])
 	var lane: float = float(v["lane"]) + float(v.get("pull", 0.0)) * Veh.PULL_PX
-	var f: Vector2 = _pt(tr, p, s - z0 * PX * vd, vd, lane)
-	var r: Vector2 = _pt(tr, p, s - z1 * PX * vd, vd, lane)
+	var f: Vector2 = _pt(tr0, p, s - z0 * PX * vd, vd, lane)
+	var r: Vector2 = _pt(tr0, p, s - z1 * PX * vd, vd, lane)
 	var fwd: Vector2 = f - r
 	if fwd.length() < 0.01:
-		fwd = tr.pose_of(v)[1]
+		fwd = tr0.pose_of(v)[1]
 	var w: Vector3 = wd.p3((f + r) * 0.5, 0.0)
 	return Transform3D(TR.tilt(w, wd.yaw_of(fwd.normalized()), maxf(1.0, (z1 - z0) * 0.5)), w)
 
@@ -101,33 +101,33 @@ static func module_of(z: float) -> int:
 	return MODS.size() - 1
 
 
-static func module_xf(wd, tr, v: Dictionary, mi: int) -> Transform3D:
+static func module_xf(wd, tr0, v: Dictionary, mi: int) -> Transform3D:
 	var m: Array = MODS[mi]
-	return span_xf(wd, tr, v, float(m[0]), float(m[1]))
+	return span_xf(wd, tr0, v, float(m[0]), float(m[1]))
 
 
 # İç mekân kancası: gövde planındaki bir nokta (x, y, z) dünyada nerede (hangi modülde olduğu otomatik).
-static func body_point(wd, tr, v: Dictionary, local: Vector3) -> Vector3:
+static func body_point(wd, tr0, v: Dictionary, local: Vector3) -> Vector3:
 	var mi: int = module_of(local.z)
 	var m: Array = MODS[mi]
 	var zc: float = (float(m[0]) + float(m[1])) * 0.5
-	return module_xf(wd, tr, v, mi) * Vector3(local.x, local.y, local.z - zc)
+	return module_xf(wd, tr0, v, mi) * Vector3(local.x, local.y, local.z - zc)
 
 
 func _process(_d: float) -> void:
 	if _wd == null or _wd.main == null or _wd.main.traffic == null:
 		return
-	var tr = _wd.main.traffic
+	var tr0 = _wd.main.traffic
 	var me: Vector3 = _wd.p3(_wd.main.player.position, 0.0)
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam != null:
 		me = cam.global_position
 	var list: Array = []
-	for v in tr.vehicles:
+	for v in tr0.vehicles:
 		var vd: Dictionary = v
-		if not is_t1(tr, vd) or (not hide_v.is_empty() and is_same(vd, hide_v)):
+		if not is_t1(tr0, vd) or (not hide_v.is_empty() and is_same(vd, hide_v)):
 			continue
-		var pose: Array = tr.pose_of(vd)
+		var pose: Array = tr0.pose_of(vd)
 		if _wd.p3(pose[0], 0.0).distance_to(me) < CULL_M:
 			list.append(vd)
 	for k in 5:
@@ -139,10 +139,10 @@ func _process(_d: float) -> void:
 		var v2: Dictionary = list[n]
 		for mi in MODS.size():
 			var kind: int = int(MODS[mi][2])
-			(_mms[kind] as MultiMeshInstance3D).multimesh.set_instance_transform(n, module_xf(_wd, tr, v2, mi))
+			(_mms[kind] as MultiMeshInstance3D).multimesh.set_instance_transform(n, module_xf(_wd, tr0, v2, mi))
 		for j in JOINTS.size():
 			var jz: float = float(JOINTS[j])
-			(_mms[4] as MultiMeshInstance3D).multimesh.set_instance_transform(n * 3 + j, span_xf(_wd, tr, v2, jz - 0.6, jz + 0.6))
+			(_mms[4] as MultiMeshInstance3D).multimesh.set_instance_transform(n * 3 + j, span_xf(_wd, tr0, v2, jz - 0.6, jz + 0.6))
 
 
 # ---------- modeller (modülün kendi yerel ekseni: merkez 0, ön −Z) ----------

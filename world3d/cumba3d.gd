@@ -46,7 +46,7 @@ static func plan(b, n: int) -> int:
 
 
 # Cumba gövdesi. od = evin üst kat çıkması (0 ya da 0.6), k = kat sayısı.
-static func cumba(b, st: SurfaceTool, sd: SurfaceTool, s: int, gh: float, fh: float, n: int, h: float, od: float, k: int, wall: Color) -> void:
+static func cumba(b, st: SurfaceTool, sd: SurfaceTool, s: int, gh: float, fh: float, n: int, _h: float, od: float, k: int, wall: Color) -> void:
 	var d0: float = od
 	var dd: float = od + DEPTH
 	var y0: float = gh

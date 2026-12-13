@@ -835,7 +835,7 @@ func _blk(x0: float, z0: float, x1: float, z1: float) -> void:
 
 
 # Oda kabuğu: karo döşeme, duvarlar (kapı boşluğu x −0.8..0.8), lambri, tavan, ön cephede pencereler.
-func _oda(st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool, x0: float, x1: float, d: float, h: float,
+func _oda(st: SurfaceTool, _gl: SurfaceTool, wn: SurfaceTool, x0: float, x1: float, d: float, h: float,
 		zemin: Color, zemin2: Color, duvar: Color, lambri: Color, lambri_h: float, tavan: Color, karo: float = 0.6) -> void:
 	_x0 = x0
 	_x1 = x1
@@ -980,12 +980,12 @@ func _masa(st: SurfaceTool, x: float, z: float, w: float, dd: float, ust: Color,
 				nrm = Vector2(1, 0)
 				kenar = dd
 		var adet: int = 2 if kenar > 1.1 else 1
-		var tan: Vector2 = Vector2(nrm.y, -nrm.x)
+		var tan0: Vector2 = Vector2(nrm.y, -nrm.x)
 		var mesafe: float = (dd if nrm.y != 0.0 else w) * 0.5 + 0.32
 		for k in range(adet):
 			var off: float = 0.0 if adet == 1 else (float(k) - 0.5) * kenar * 0.5
-			var cp: Vector2 = Vector2(x, z) + nrm * mesafe + tan * off
-			var dv: Vector2 = Vector2(x, z) + tan * off - cp
+			var cp: Vector2 = Vector2(x, z) + nrm * mesafe + tan0 * off
+			var dv: Vector2 = Vector2(x, z) + tan0 * off - cp
 			var yaw: float = atan2(-dv.x, -dv.y)
 			var ek: Dictionary = {}
 			if masa != null:
@@ -998,7 +998,7 @@ func _masa(st: SurfaceTool, x: float, z: float, w: float, dd: float, ust: Color,
 			sd.merge(ek)
 			_seats.append(sd)
 			if cay:
-				var tp: Vector2 = Vector2(x, z) + nrm * ((dd if nrm.y != 0.0 else w) * 0.5 - 0.15) + tan * (off + 0.12)
+				var tp: Vector2 = Vector2(x, z) + nrm * ((dd if nrm.y != 0.0 else w) * 0.5 - 0.15) + tan0 * (off + 0.12)
 				_cay(st, tp.x, tp.y)
 	if oyun == "okey":
 		_b(st, x - w * 0.42, 0.75, z - dd * 0.42, x + w * 0.42, 0.76, z + dd * 0.42, Color(0.12, 0.42, 0.22))

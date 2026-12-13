@@ -173,18 +173,15 @@ func _kur(pm: Vector2) -> void:
 	var hm: float = float(HUCRE) * 6.0
 	var c0: Vector2i = Vector2i(int(floor((pm.x - R_PANO) / hm)), int(floor((pm.y - R_PANO) / hm)))
 	var c1: Vector2i = Vector2i(int(floor((pm.x + R_PANO) / hm)), int(floor((pm.y + R_PANO) / hm)))
-	var adet: int = 0
 	for cy in range(c0.y, c1.y + 1):
 		for cx in range(c0.x, c1.x + 1):
 			var a: Dictionary = _pano_aday(cx, cy)
 			if a.is_empty():
 				continue
 			_pano(st, gl, a, caps)
-			adet += 1
 	var am: float = float(AF_HUCRE) * 6.0
 	var a0: Vector2i = Vector2i(int(floor((pm.x - R_AFIS) / am)), int(floor((pm.y - R_AFIS) / am)))
 	var a1: Vector2i = Vector2i(int(floor((pm.x + R_AFIS) / am)), int(floor((pm.y + R_AFIS) / am)))
-	var af_adet: int = 0
 	for cy2 in range(a0.y, a1.y + 1):
 		for cx2 in range(a0.x, a1.x + 1):
 			var b: Dictionary = _afis_aday(cx2, cy2)
@@ -194,7 +191,6 @@ func _kur(pm: Vector2) -> void:
 			if int(Game.flags.get(k, -99)) + 3 > Game.day:
 				continue                       # sökülmüş: 3 gün temiz
 			_afis(af, b, k)
-			af_adet += 1
 	Game.set_solids("reklam", caps)
 	for pair in [[st, _mat, 260.0, true], [gl, _isik, 260.0, false], [af, _mat, 90.0, false]]:
 		var mi: MeshInstance3D = MeshInstance3D.new()

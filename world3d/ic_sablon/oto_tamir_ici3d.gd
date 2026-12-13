@@ -231,7 +231,7 @@ func kapali_hud(_v: Dictionary) -> String:
 
 
 # ---------- sokak: sarı tahta tabela + kaldırıma taşan lastik yığını ----------
-func dis(t, st: SurfaceTool, gl: SurfaceTool, _v: Dictionary, a: Vector2, f: Vector2, r: Vector2) -> Array:
+func dis(t, st: SurfaceTool, _gl: SurfaceTool, _v: Dictionary, a: Vector2, f: Vector2, r: Vector2) -> Array:
 	if not ENABLED:
 		return []
 	var c: Vector2 = a + f * 2.95

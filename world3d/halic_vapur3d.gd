@@ -17,13 +17,13 @@ const BOW: float = 18.8                     # vapur3d.BOW_M: ölçek merkezi pru
 const NAMES: Array = ["HALİÇ", "AYVANSARAY", "FENER", "HASKÖY", "SÜTLÜCE"]
 
 
-static func is_halic(tr, v: Dictionary) -> bool:
-	if not ENABLED or tr == null:
+static func is_halic(tr0, v: Dictionary) -> bool:
+	if not ENABLED or tr0 == null:
 		return false
 	var pi: int = int(v.get("path", -1))
-	if pi < 0 or pi >= tr.paths.size():
+	if pi < 0 or pi >= tr0.paths.size():
 		return false
-	var p: Dictionary = tr.paths[pi]
+	var p: Dictionary = tr0.paths[pi]
 	return String(p["kind"]) == "vapur" and bool(p.get("halic", false)) and not bool(p.get("araba", false))
 
 
@@ -34,15 +34,15 @@ static func xf(base: Transform3D) -> Transform3D:
 	return Transform3D(sb, org)
 
 
-static func ship_xf(tr, v: Dictionary, base: Transform3D) -> Transform3D:
-	if is_halic(tr, v):
+static func ship_xf(tr0, v: Dictionary, base: Transform3D) -> Transform3D:
+	if is_halic(tr0, v):
 		return xf(base)
 	return base
 
 
 # Plan koordinatındaki z'nin gövde merkezine göre gerçek yeri (martılar kıçı izlesin diye).
-static func plan_z(tr, v: Dictionary, z: float) -> float:
-	if is_halic(tr, v):
+static func plan_z(tr0, v: Dictionary, z: float) -> float:
+	if is_halic(tr0, v):
 		return z * KZ - BOW * (1.0 - KZ)
 	return z
 

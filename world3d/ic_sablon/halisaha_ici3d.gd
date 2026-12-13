@@ -237,15 +237,15 @@ func adim(t, delta: float, _lp: Vector2) -> void:
 		_top_v.x = -_top_v.x * 0.7
 	for kc in [[Z0, 1], [Z1, 0]]:
 		var zc: float = float(kc[0])
-		var atan: int = int(kc[1])                     # bu kaleye atan takım
+		var atan0: int = int(kc[1])                     # bu kaleye atan takım
 		var gecti: bool = (_top_p.y < zc + 0.1) if zc == Z0 else (_top_p.y > zc - 0.1)
 		if not gecti:
 			continue
 		if absf(_top_p.x) < KALE_YARI:
-			_skor[atan] = int(_skor[atan]) + 1
+			_skor[atan0] = int(_skor[atan0]) + 1
 			if _tabela != null:
 				_tabela.text = "EV  %d - %d  DEPLASMAN" % [int(_skor[0]), int(_skor[1])]
-			var atan_o: Dictionary = _en_yakin(atan, false)
+			var atan_o: Dictionary = _en_yakin(atan0, false)
 			if not atan_o.is_empty():
 				t._balon(atan_o["e"], ["GOOOOL!", "\"Kim tuttu bunu?!\"", "GOL! \"Ben demiştim, sol ayak!\"", "\"Saydım bunu, saydım!\""][t._rng.randi() % 4])
 			_top_p = Vector2(0.0, (Z0 + Z1) * 0.5)
@@ -360,7 +360,7 @@ func _nisan_cubugu() -> String:
 	return s
 
 
-func hud(t, lp: Vector2) -> Dictionary:
+func hud(_t, lp: Vector2) -> Dictionary:
 	if oyun:
 		return {"prompt": "PENALTI %d/%d  —  Sen %d : %d Rakip" % [mini(_atis + 1, ATIS), ATIS, _gol, _rakip_gol], "prompt_sub": "%s   (kenarlar direğe yakın: riskli)" % _nisan_cubugu(), "prompt_key": "E"}
 	if lp.distance_to(KASA_P) < 1.2:

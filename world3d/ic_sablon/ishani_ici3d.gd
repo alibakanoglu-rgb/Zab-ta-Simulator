@@ -453,7 +453,7 @@ func _avukat_kur(t, st: SurfaceTool, gl: SurfaceTool) -> void:
 			_otur(t, "yaya_esnaf_1" if t._rng.randf() < 0.5 else "yaya_teyze_1", -0.6, 4.9, PI, "")
 
 
-func _dershane_kur(t, st: SurfaceTool, gl: SurfaceTool) -> void:
+func _dershane_kur(t, st: SurfaceTool, _gl: SurfaceTool) -> void:
 	t._b(st, -2.6, 0.85, 7.9, 2.6, 2.25, 8.0, Color(0.97, 0.97, 0.97))
 	t._yazi("TYT DENEME — 3. OTURUM\nMatematik: 40 soru / 45 dk\n\"Kalemler masaya!\"", Vector3(0.0, 1.55, 7.88), PI, 22, Color(0.15, 0.25, 0.6))
 	var gun: int = 187 - int(Game.day % 180)

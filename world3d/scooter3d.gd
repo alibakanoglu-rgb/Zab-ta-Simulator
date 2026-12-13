@@ -198,7 +198,40 @@ func _build() -> void:
 	_f_lab.outline_modulate = Color(0.0, 0.0, 0.0, 0.9)
 	_f_lab.visible = false
 	add_child(_f_lab)
-	# sürülen scooter: oyuncu kökünün çocuğu, eski world3d scooter'ının yerine
+	_kur_surucu()
+	# ikili binen gençler
+	var pmat: ShaderMaterial = ShaderMaterial.new()
+	pmat.shader = preload("res://world3d/people.gdshader")
+	_pair_mm = MultiMesh.new()
+	_pair_mm.transform_format = MultiMesh.TRANSFORM_3D
+	_pair_mm.use_custom_data = true
+	_pair_mm.mesh = PT.build(4)
+	_pair_mm.instance_count = agi.pairs.size() * 2
+	for i in agi.pairs.size() * 2:
+		_pair_mm.set_instance_transform(i, _hide_xf)
+		_pair_mm.set_instance_custom_data(i, Color(float((i * 5) % 9) / 255.0, float((i + 2) % 6) / 255.0, float((i * 7) % 16) / 255.0, 0.1))
+	var pmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	pmi.multimesh = _pair_mm
+	pmi.material_override = pmat
+	pmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pmi.visibility_range_end = 160.0
+	add_child(pmi)
+	for j in agi.pairs.size():
+		var r: Node3D = Node3D.new()
+		add_child(r)
+		var mi: MeshInstance3D = MeshInstance3D.new()
+		mi.mesh = _meshes[j % 2]
+		mi.material_override = _mat
+		mi.visibility_range_end = 160.0
+		r.add_child(mi)
+		r.visible = false
+		_pair_roots.append(r)
+		_pair_mi.append(mi)
+
+
+# Sürülen scooter: oyuncu kökünün çocuğu, eski world3d scooter'ının yerine. Kahraman/model değişince
+# world3d._build_player eski player_root'u siler; _process sürücüyü yeni köke taşır ya da yeniden kurar (v441).
+func _kur_surucu() -> void:
 	_rider = MeshInstance3D.new()
 	_rider.mesh = _meshes[0]
 	_rider.material_override = _mat
@@ -240,34 +273,6 @@ func _build() -> void:
 	_helmet.position = Vector3(0.0, 1.93, 0.01)        # oyuncu başı 1.82 (r 0.18); _rider -0.07'de
 	_helmet.visible = false
 	_rider.add_child(_helmet)
-	# ikili binen gençler
-	var pmat: ShaderMaterial = ShaderMaterial.new()
-	pmat.shader = preload("res://world3d/people.gdshader")
-	_pair_mm = MultiMesh.new()
-	_pair_mm.transform_format = MultiMesh.TRANSFORM_3D
-	_pair_mm.use_custom_data = true
-	_pair_mm.mesh = PT.build(4)
-	_pair_mm.instance_count = agi.pairs.size() * 2
-	for i in agi.pairs.size() * 2:
-		_pair_mm.set_instance_transform(i, _hide_xf)
-		_pair_mm.set_instance_custom_data(i, Color(float((i * 5) % 9) / 255.0, float((i + 2) % 6) / 255.0, float((i * 7) % 16) / 255.0, 0.1))
-	var pmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
-	pmi.multimesh = _pair_mm
-	pmi.material_override = pmat
-	pmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	pmi.visibility_range_end = 160.0
-	add_child(pmi)
-	for j in agi.pairs.size():
-		var r: Node3D = Node3D.new()
-		add_child(r)
-		var mi: MeshInstance3D = MeshInstance3D.new()
-		mi.mesh = _meshes[j % 2]
-		mi.material_override = _mat
-		mi.visibility_range_end = 160.0
-		r.add_child(mi)
-		r.visible = false
-		_pair_roots.append(r)
-		_pair_mi.append(mi)
 
 
 func _ground(p: Vector2, side: bool) -> Vector3:
@@ -367,6 +372,13 @@ func _process(delta: float) -> void:
 		_ring.visible = false
 		_f_lab.visible = false
 	# sürülen scooter
+	var pr: Node3D = agi.main.w3d.player_root
+	if not is_instance_valid(_rider):
+		if pr == null:
+			return
+		_kur_surucu()
+	elif pr != null and _rider.get_parent() != pr:
+		_rider.reparent(pr, false)          # v441: eski kök silinmeden yeni oyuncu köküne taşı (çökme düzeltmesi)
 	var riding: bool = bool(agi.main.on_scooter) and agi.riding()
 	_rider.visible = riding
 	if riding:

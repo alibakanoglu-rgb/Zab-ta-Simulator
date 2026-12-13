@@ -82,9 +82,9 @@ func _process(delta: float) -> void:
 
 
 # Vitrin ışığı lekeleri: shop_signs3d'nin o an gösterdiği cephe tabelaları (ayaklı tabelalar hariç).
-func _update_pools(show: bool) -> void:
+func _update_pools(goster: bool) -> void:
 	var ss = w.shop_signs
-	if not show or ss == null:
+	if not goster or ss == null:
 		_mm.visible_instance_count = 0
 		return
 	var n: int = 0

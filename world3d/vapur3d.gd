@@ -408,17 +408,17 @@ func _process(delta: float) -> void:
 	var nk: float = float(_wd.night_k)
 	_lamp_mat.emission_energy_multiplier = lerpf(0.15, 3.0, nk)
 	_gull_mat.set_shader_parameter("night", nk)
-	var tr = _wd.main.traffic
+	var tr0 = _wd.main.traffic
 	var me: Vector3 = _wd.p3(_wd.main.player.position, 0.0)
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam != null:
 		me = cam.global_position
 	var cands: Array = []
-	for v in tr.vehicles:
-		var p: Dictionary = tr.paths[int(v["path"])]
+	for v in tr0.vehicles:
+		var p: Dictionary = tr0.paths[int(v["path"])]
 		if String(p["kind"]) != "vapur" or bool(p.get("araba", false)):
 			continue                               # v68: araba vapurunda yolcu güvertesi katmanı yok (açık araç güvertesi)
-		var pose: Array = tr.pose_of(v)
+		var pose: Array = tr0.pose_of(v)
 		var w: Vector3 = _wd.p3(pose[0], WATER_Y)
 		var d: float = w.distance_to(me)
 		if d < RANGE_M:
@@ -434,9 +434,9 @@ func _process(delta: float) -> void:
 		var w2: Vector3 = c[1]
 		var v2: Dictionary = c[3]
 		root.visible = true
-		root.transform = HV.ship_xf(tr, v2, Transform3D(TR.tilt(w2, _wd.yaw_of(c[2]), 2.0), w2))
+		root.transform = HV.ship_xf(tr0, v2, Transform3D(TR.tilt(w2, _wd.yaw_of(c[2]), 2.0), w2))
 		var nm: String = NAMES[int(v2["path"]) % NAMES.size()]
-		if HV.is_halic(tr, v2):
+		if HV.is_halic(tr0, v2):
 			nm = String(HV.NAMES[int(v2["path"]) % HV.NAMES.size()])
 		for lab in sl[1]:
 			if (lab as Label3D).text != nm:
@@ -465,8 +465,8 @@ func _update_gulls(cands: Array, delta: float) -> void:
 			if is_same(c[3], vl._veh):
 				c0 = c
 	var w: Vector3 = c0[1]
-	var basis: Basis = Basis(Vector3.UP, _wd.yaw_of(c0[2]))
-	var stern: Vector3 = w + basis * Vector3(0.0, 0.0, HV.plan_z(_wd.main.traffic, c0[3], 22.0))
+	var bas0: Basis = Basis(Vector3.UP, _wd.yaw_of(c0[2]))
+	var stern: Vector3 = w + bas0 * Vector3(0.0, 0.0, HV.plan_z(_wd.main.traffic, c0[3], 22.0))
 	if int(vl.gull_feed) != _feed_seen:
 		_feed_seen = int(vl.gull_feed)
 		_dive_t = 0.0
@@ -483,7 +483,7 @@ func _update_gulls(cands: Array, delta: float) -> void:
 		var tang: Vector3 = Vector3(-sin(a), 0.0, cos(a)) * signf(float(g[2]))
 		if i == 0 and _dive_t >= 0.0:
 			# simit atıldı: martı kıç korkuluğunun üstüne dalar, simidi kapıp yükselir
-			var target: Vector3 = w + basis * Vector3(0.6, DECK_Y + 1.9, 16.8)
+			var target: Vector3 = w + bas0 * Vector3(0.6, DECK_Y + 1.9, 16.8)
 			var k: float = sin(clampf(_dive_t / 2.4, 0.0, 1.0) * PI)
 			var np: Vector3 = pos.lerp(target, k)
 			tang = (target - pos).normalized() if _dive_t < 1.2 else (pos - target).normalized()

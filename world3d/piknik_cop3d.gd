@@ -315,7 +315,7 @@ func _cop(st: SurfaceTool, o: Vector3, ox: Vector3, oz: Vector3, hm: int) -> voi
 				VM.box(st, q + Vector3(0.0, 0.01, 0.0), Vector3(0.3, 0.012, 0.24), Color(0.25, 0.22, 0.18))
 
 
-func _kutu(st: SurfaceTool, p: Vector3, ox: Vector3, oz: Vector3, tasik: bool, hm: int) -> void:
+func _kutu(st: SurfaceTool, p: Vector3, _ox: Vector3, oz: Vector3, tasik: bool, hm: int) -> void:
 	# yeşil belediye çöp kutusu (direkli), taşıyorsa üstü tepeleme + dibinde torbalar
 	VM.box(st, p + Vector3(0.0, 0.5, 0.0), Vector3(0.06, 1.0, 0.06), Color(0.2, 0.22, 0.22))
 	VM.box(st, p + Vector3(0.0, 0.62, 0.0) + oz * 0.12, Vector3(0.46, 0.62, 0.46), Color(0.16, 0.38, 0.22))

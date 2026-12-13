@@ -517,14 +517,14 @@ func _mac_adim(delta: float) -> void:
 		_top_v.x = -_top_v.x * 0.7
 	for kc in [[-hl, 1], [hl, 0]]:
 		var zc: float = float(kc[0])
-		var atan: int = int(kc[1])
+		var atan0: int = int(kc[1])
 		var gecti: bool = (_top_p.y < zc + 0.1) if zc < 0.0 else (_top_p.y > zc - 0.1)
 		if not gecti:
 			continue
 		if absf(_top_p.x) < kale_y:
-			_skor[atan] = int(_skor[atan]) + 1
+			_skor[atan0] = int(_skor[atan0]) + 1
 			_tabela_yaz()
-			var atan_o: Dictionary = _en_yakin(atan, false)
+			var atan_o: Dictionary = _en_yakin(atan0, false)
 			if not atan_o.is_empty() and _balon != null:
 				var bp: Vector2 = _dunya(s, atan_o["p"])
 				_balon.text = String(GOL_BALON[_rng.randi() % GOL_BALON.size()])

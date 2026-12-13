@@ -569,7 +569,7 @@ func _kira(t) -> void:
 	Game.toast.emit(String(l[t._rng.randi() % l.size()]))
 
 
-func _emlak_cay(t) -> void:
+func _emlak_cay(_t) -> void:
 	Game.advance_minutes(6)
 	var k: String = "emlak_cay_%d" % Game.day
 	if Game.flags.has(k):

@@ -192,7 +192,7 @@ func _yazi(ust: Node3D, s: String, poz: Vector3, boy: int, c: Color) -> Label3D:
 
 
 # Yerel: −Z = sokağa (ön yüz), +X sağ.
-func _yap(id: int, p: Vector2, yuz: Vector2) -> Dictionary:
+func _yap(_id: int, p: Vector2, yuz: Vector2) -> Dictionary:
 	var n: Node3D = Node3D.new()
 	n.name = "MamaOtomati"
 	add_child(n)
