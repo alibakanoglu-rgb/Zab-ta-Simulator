@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v442 — 13.12.2026 (test bekliyor)
+- **Tramvay artık yolcusunu engel sanmıyor:** T1'e binince tramvay seni rayın önündeki bir yaya gibi görüp kilitleniyor, vatman durmadan "Zabıta bey, rayın üstündesiniz!" diye zil çalıyordu. Dolmuş ve otobüste bu durum zaten kapalıydı, tramvay, taksi ve metrobüste unutulmuştu.
+- **Peronda beklerken** de tramvay sana zil çalıp yavaşlamıyor, durağa normal yanaşıyor.
+- **Test:** bir T1 peronunda E ile tramvay bekle, bin; tramvay duraktan durağa gitmeli, zil yazısı çıkmamalı. BiTaksim taksisiyle bir yolculuk yap.
+- **Kapatma:** yok (düzeltme; satır `world/dolmus.gd` ignore_focus).
+
 ## v441 — 13.12.2026 (test bekliyor)
 - **Çökme düzeldi:** Esc menüsünde M ile Ahmet'in modeli değiştirilince (ya da bölüm/kahraman değişince) oyun her karede "previously freed" hatası verip kilitleniyordu. Kiralık scooter'ın sürücü parçası eski oyuncu modeliyle birlikte siliniyordu; artık yeni modele taşınıyor.
 - **Hata/uyarı listesi temizlendi:** Godot Debugger'daki 171 sarı uyarı (kullanılmayan değişken, gölgeleme, ternary tip uyumsuzluğu vb.) 0'a indi. Tamsayı bölmesi bilinçli kullanıldığı için o uyarı proje ayarından kapatıldı. Lastik izi shader ve çeşme hatası v439'da zaten düzelmişti.

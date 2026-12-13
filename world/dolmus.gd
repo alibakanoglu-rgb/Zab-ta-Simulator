@@ -83,7 +83,8 @@ func _process(delta: float) -> void:
 			_hail["speed"] = float(_hail["base_speed"])
 			_hail = {}
 			main._on_toast("Dolmuş seni görmedi (ya da gördü, dolu olduğuna karar verdi). Bir sonrakine el kaldır.")
-	main.traffic.ignore_focus = riding or bool(main.otobus.riding) or bool(main.ust_gecit.on)    # v67: otobüsteyken de; v87 üst geçitteyken
+	# v67 otobüs, v87 üst geçit; v442: perondaki ya da binmiş tramvay, taksi, metrobüs yolcusu da kendi aracının önünde "engel" sayılmasın
+	main.traffic.ignore_focus = riding or bool(main.otobus.riding) or bool(main.ust_gecit.on) or bool(main.tram.riding) or bool(main.tram.waiting) or bool(main.taksi.riding) or bool(main.metrobus.riding)
 	if riding:
 		var pose2: Array = main.traffic.pose_of(_veh)
 		main.player.position = pose2[0]

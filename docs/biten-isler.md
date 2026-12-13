@@ -1,3 +1,4 @@
+- v442 (13.12): tramvay/taksi/metrobüs yolcusu ve perondaki oyuncu trafikte engel sayılmıyor (dolmus.gd traffic.ignore_focus)
 - v441 (13.12): model değişiminde scooter sürücüsü çökmesi (scooter3d._rider yeni player_root'a taşınır) + 171 GDScript uyarısı temizlendi
 - v440 (13.12): E7 Zabıta Amirliği içi (danışma günlük rapor, ihbar defteri, emanet gişesi → envanter._teslim / defter, amir odası, çay; `world3d/ic_sablon/amirlik_ici3d.gd`, ic_mekan.json amirlik).
 - v439 (13.12): Godot 4.7.2 headless + lavapipe ekran görüntüsü testiyle bulunan hatalar: lastik_izi3d shader INSTANCE_CUSTOM fragment'te (varying), cesme3d shadows_disabled → disable_receive_shadows, mekan_ici3d._oda koyu derz tabanı, berber aynası.
