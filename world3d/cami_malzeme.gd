@@ -14,11 +14,16 @@ const PIRINC: Color = Color(0.76, 0.6, 0.28)      # v402 kapı tokmağı (taş d
 const CAM_ISIK: Color = Color(1.0, 0.76, 0.42)
 const SH_TAS: Shader = preload("res://world3d/cami_tas.gdshader")
 const SH_KURSUN: Shader = preload("res://world3d/kursun.gdshader")
+# v429 Ayasofya dış sıvası (Fossati bantları, dökük sıvada Bizans tuğlası, yağmur izi, dip nemi).
+# KAPATMA: AYASOFYA_SIVA = false → v370 lekeli düz sıva (cami_tas desen 2).
+const AYASOFYA_SIVA: bool = true
+const SH_SIVA: Shader = preload("res://world3d/ayasofya_siva.gdshader")
 
 static var _desen: Dictionary = {}      # Color → 0 taş, 1 tuğla, 2 sıva
 static var _mats: Dictionary = {}       # Color → ShaderMaterial
 static var _son_ms: int = -100000
 static var _gece: float = -1.0
+static var _taban: float = 0.0         # v429 sıvalı caminin zemin kotu (dip nemi için)
 
 
 # Caminin parçalarındaki taş renklerini kaydet (mermer, koyu pencere, kurşun, servi, gövde dışı renkler hariç).
@@ -26,6 +31,8 @@ static func kaydet(root: Node, renk: String) -> void:
 	if not ENABLED:
 		return
 	var d: int = 1 if renk == "tugla" else (2 if renk == "ayasofya" else 0)
+	if d == 2 and root is Node3D:
+		_taban = (root as Node3D).position.y
 	var stack: Array = [root]
 	while not stack.is_empty():
 		var nd: Node = stack.pop_back()
@@ -73,7 +80,10 @@ static func mat_for(c: Color) -> Material:
 	var sm: ShaderMaterial = ShaderMaterial.new()
 	sm.shader = sh
 	sm.set_shader_parameter("albedo", Color(c.r, c.g, c.b))
-	if sh == SH_TAS:
+	if sh == SH_TAS and d == 2 and AYASOFYA_SIVA:
+		sm.shader = SH_SIVA
+		sm.set_shader_parameter("taban", _taban)
+	elif sh == SH_TAS:
 		sm.set_shader_parameter("desen", float(d))
 	sm.set_shader_parameter("gece", maxf(0.0, _gece))
 	_mats[c] = sm

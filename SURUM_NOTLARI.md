@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v429 — 13.12.2026 (test bekliyor)
+- **Ayasofya'nın dış sıvası gerçekçi (L1-f).** Duvarlar artık tek renk değil: somon-pembe ile sarı okra arasında duvar duvar değişen kireç badanası, yer yer soluk kırmızı-okra yatay bantlar (1840'lardaki Fossati onarımının boyası).
+- **Yıpranma:** saçaklardan inen yağmur izleri, dipte nem ve sıçrama kiri, sıvanın döküldüğü yerlerde altından görünen ince Bizans tuğlası ve kalın harç (yakında kabartmalı).
+- Uzaktan (90 m ötesi) eski düz renge yumuşakça döner; gece projektör ışığı aynı.
+- **Test:** Sultanahmet'e git, Ayasofya'nın dibine yürü; duvara 5-10 m'den bak (bantlar, yağmur izi, dökük sıva), sonra 150 m uzaklaş. Sıva fazla lekeli ya da çok pembe görünürse yaz.
+- **Kapatma:** `world3d/cami_malzeme.gd` `AYASOFYA_SIVA = false` (v370 düz sıvaya döner).
+
 ## v428 — 13.12.2026 (test bekliyor)
 - **Çay bahçesinde otur (E3).** Çay bahçelerindeki katlanır sandalye ve taburelerin yanında E → masaya dönük oturursun; parktaki bank gibi saat hızlı akar, enerji yavaşça dolar, W/A/S/D ya da E ile kalkarsın.
 - **Otobüs durağında otur.** Durak saçağının altındaki bankta da E ile oturulur (otobüs beklerken).
