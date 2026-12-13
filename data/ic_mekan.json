@@ -25,6 +25,22 @@
 			"saat": [6.0, 24.0],
 			"kapali_gun": []
 		},
+		"market": {
+			"ad": "Zincir market (v436 E7)",
+			"anahtar": ["BUM ", "BAM ", "A-102", "MİGREN", "Mikros", "ŞOK-EDİCİ"],
+			"haric": [],
+			"kategori": ["market"],
+			"saat": [9.0, 22.0],
+			"kapali_gun": []
+		},
+		"bakkal": {
+			"ad": "Mahalle bakkalı (v436 E7)",
+			"anahtar": ["Bakkal"],
+			"haric": ["Sokağı"],
+			"kategori": ["market", "esnaf"],
+			"saat": [7.0, 24.0],
+			"kapali_gun": []
+		},
 		"eczane": {
 			"ad": "Eczane",
 			"anahtar": ["Eczanesi", "Eczane"],

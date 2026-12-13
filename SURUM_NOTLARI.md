@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v436 — 13.12.2026 (test bekliyor)
+- **Marketlere ve bakkallara girilebiliyor (E7).** BUM, BAM, A-102, MİGREN, Mikros, ŞOK-EDİCİ şubeleri: kapıda E ile içeri gir. Kapının yanında iki kasa bandı, kolili gondol raflar, arkada süt-peynir dolabı, sağ arkada aktüel paletleri. Zincirin rengi levhada ve lambride.
+- **Salı ve Cuma sabahı (09-12) aktüel günü:** kasada kuyruk uzar, paletin başında kalabalık; zabıta olarak kuyruğu düzenleyebilirsin (Esnaf +1).
+- **Kasada alışveriş:** su, ayran, paketli kek, gofret; aldığın yiyecek envantere girer (I ile ye ya da ver). Günde bir kez "raf etiketi ile kasa fiyatı" denetimi (uyarı ya da ceza çıkabilir).
+- **Bakkal** (Hamdi, Moda, Yeldeğirmeni Bakkalı): tezgâh, ekmek dolabı, içecek dolabı ve okunabilen veresiye defteri.
+- **Test:** M haritasında BUM Eminönü ya da Hamdi Bakkal'a git, kapıda E; kasada bir ayran al, I ile iç. Salı sabahı bir markete gir. Duvara gömülen raf ya da kasiyer görürsen yaz.
+- **Kapatma:** `world3d/ic_sablon/ic_temel3d.gd` TURLER'den "market" ve "bakkal" satırlarını sil.
+
 ## v435 — 13.12.2026 (test bekliyor)
 - **Topkapı Sarayı köşkleri kireç badanalı (gerçekçilik turu).** Beyaz köşk duvarları artık kesme taş bloklu görünmüyor; gerçekteki gibi düz kireç badana: kat kat badana tonu, hafif yatay fırça izi, yağmur izleri.
 - Duvar diplerinde sıçrama kiri ve yeşilimsi nem, yer yer kavlamış badananın altından görünen kirli sıva. Sur, kapı ve bacalar kesme taş kaldı.

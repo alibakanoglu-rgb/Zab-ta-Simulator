@@ -17,7 +17,10 @@ const DUDUK_PX: float = 120.0        # 15 m
 const DEFTER: int = 30
 const YIYECEK: Dictionary = {
 	"Annemin poğaçası": {"en": 10, "max": 3, "ver": "Ellerine sağlık, annene selam söyle!"},
-	"Su şişesi": {"en": 3, "max": 2, "ver": "Sağ ol amirim, bu sıcakta ilaç gibi geldi."},
+	"Su şişesi": {"en": 3, "max": 3, "ver": "Sağ ol amirim, bu sıcakta ilaç gibi geldi."},
+	"Ayran": {"en": 6, "max": 3, "ver": "Ayran mı? Amirim sen adamın dilinden anlıyorsun."},       # v436 marketten
+	"Paketli kek": {"en": 8, "max": 3, "ver": "Kek! Çocuklara götürürüm, sağ ol."},
+	"Gofret": {"en": 5, "max": 4, "ver": "Gofret mi? Bizim zamanımızda bunun kuponu çıkardı!"},
 }
 const TELSIZ: Array = [
 	"Merkez: \"Anlaşıldı. Bölgende sakinlik var, çayını iç, tamam.\"",
@@ -95,6 +98,18 @@ func ac() -> void:
 	else:
 		o.append({"t": "El konan mallar: yok", "cb": _bilgi.bind("Emanette mal yok. İşgalde el koyduğun mallar buraya gelir.")})
 	main.menu.open("Envanter — Cüzdan %s ₺ · Enerji %d/100" % [Game.fmt(Game.money), Game.energy], o)
+
+
+# v436: marketten alınan yiyecek envantere girer; doluysa false.
+func ekle(ad: String, n: int) -> bool:
+	if not ENABLED:
+		return true
+	var y: Dictionary = _d()["yiyecek"]
+	var mx: int = int((YIYECEK.get(ad, {}) as Dictionary).get("max", 5))
+	if int(y.get(ad, 0)) + n > mx:
+		return false
+	y[ad] = int(y.get(ad, 0)) + n
+	return true
 
 
 func _bilgi(t: String) -> void:
