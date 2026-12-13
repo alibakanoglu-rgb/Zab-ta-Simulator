@@ -153,6 +153,8 @@ func kind_of(tx: int, ty: int) -> int:
 			v = APT                             # v441: gerçek verisi alçak olan yere prosedürel kule yok
 		elif sn == 8 or sn == 3:
 			v = STONE                           # v441: dinî ve kamu yapısı kesme taş
+		elif (int(round(_bina_px(tx, ty).b * 255.0)) & 32) != 0:
+			v = STONE                           # v442: tarihî parsel (saray, müze, külliye) içindeki yapı
 		_type[i] = v
 		return v
 	if PC.ENABLED and v != PLAZA:
@@ -203,6 +205,11 @@ func _floors(k: int, tx: int, ty: int) -> int:
 		var kat: int = int(round(_bina_px(tx, ty).r * 255.0))
 		if kat > 0:
 			return clampi(kat - 1, 0, 60)       # v441: gerçek kat (zemin hariç üst kat)
+		var sn2: int = int(round(_bina_px(tx, ty).g * 255.0))
+		if sn2 == 7 or sn2 == 9:
+			return city._g(tx, ty) % 2          # v442: katı bilinmeyen ulaşım (iskele, istasyon) / yardımcı yapı alçak kalır
+		if (int(round(_bina_px(tx, ty).b * 255.0)) & 32) != 0:
+			return 1 + city._g(tx, ty) % 2      # v442: tarihî parselde katı bilinmeyen yapı 2-3 kat (saray kanadı, medrese)
 	if PC.ENABLED and k != PLAZA:
 		var a: Vector2i = _pc.anchor(tx, ty)
 		tx = a.x

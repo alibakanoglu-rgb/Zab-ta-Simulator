@@ -34,6 +34,7 @@
   },
   "maske_kapalicarsi": 1133,
   "maske_landmark_kampus": 559907,
+  "maske_tarihi_parsel": 21729,
   "maske_bina_osm": 1358063,
   "maske_bina_ml": 238333,
   "bina": {
@@ -988,9 +989,9 @@
   "toplam": 569,
   "eski_toplam": 569,
   "konum_durumu": {
-   "turetilmis": 478,
+   "turetilmis": 477,
    "gercek": 57,
-   "elle": 34
+   "elle": 35
   },
   "tasinan": [
    {
@@ -1129,12 +1130,6 @@
     "id": 30,
     "ad": "PTT Sirkeci",
     "yerlesim_m": 24.0,
-    "durum": "turetilmis"
-   },
-   {
-    "id": 35,
-    "ad": "Hipodrom",
-    "yerlesim_m": 6.0,
     "durum": "turetilmis"
    },
    {

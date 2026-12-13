@@ -38,7 +38,7 @@ Ulaşım tamponları (m): otobüs durağı 4, peron 3, otobüs terminali 8, iske
 
 ## Mekânlar (kabul 6)
 
-Toplam 569 (eski 569, düşen yok). Konum: gerçek 57, elle 34, türetilmiş 478. Kontrol noktaları taşınmadı; gerçek konumlu hiçbir mekân 60 m'den fazla oynamadı.
+Toplam 569 (eski 569, düşen yok). Konum: gerçek 57, elle 35, türetilmiş 477. Kontrol noktaları taşınmadı; gerçek konumlu hiçbir mekân 60 m'den fazla oynamadı.
 
 OSM'de karşılığı bulunmayan kampüs: Çapa Tıp Fakültesi, Haseki Hastanesi, Kadıköy Şifa Hastanesi (kurgusal), Aksaray İlkokulu (kurgusal), Beşiktaş Ortaokulu (kurgusal). İskele: Yemiş İskelesi (bugün OSM'de yok).
 

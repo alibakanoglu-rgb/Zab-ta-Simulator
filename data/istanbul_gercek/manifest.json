@@ -57,7 +57,10 @@
   "python3 tools/harita/oyun.py",
   "python3 tools/iskele_yerlestir.py --bolge istanbul_gercek --yaz",
   "python3 tools/vapur_rota.py istanbul_gercek --yaz",
-  "python3 tools/arazi_uret.py istanbul_gercek"
+  "python3 tools/arazi_uret.py istanbul_gercek",
+  "python3 tools/harita/olcum.py",
+  "python3 tools/harita/capraz.py <Ali OSM referans json>",
+  "python3 tools/harita/rapor.py"
  ],
  "kurallar": {
   "kaldirim": "OSM'de genişlik yok: yol sınıfından türetildi (uret.py KALDIRIM)",
@@ -68,9 +71,9 @@
   "ulasim_tampon_m": "uret.py TAMPON"
  },
  "mekan_konum": {
-  "turetilmis": 478,
+  "turetilmis": 477,
   "gercek": 57,
-  "elle": 34
+  "elle": 35
  },
  "cikti": [
   "tiles.png",

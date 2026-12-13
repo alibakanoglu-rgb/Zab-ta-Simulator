@@ -64,7 +64,8 @@ def _norm(s):
 # Parodi/oyun adı ≠ OSM adı: aranacak gerçek OSM adı (konum doğrulaması için; oyun adı değişmez)
 OSM_AD = {'T1 Çapa': 'Çapa Şehremini', 'T1 Karaköy': 'Karaköy', 'Kartaltaş Stadı': 'Tüpraş Stadyumu', 'Atabahçe Stadı': 'Şükrü Saracoğlu',
 	'Hasköy İskelesi': 'Hasköy', 'Köprü balıkçıları': 'Galata Köprüsü', 'Kadıköy İskelesi': 'Kadıköy İskelesi', 'Üsküdar İskelesi': 'Üsküdar İskelesi',
-	'Kadıköy Rıhtım ve Çarşı': '-', 'Topkapı Sarayı': 'Babüsselam'}   # '-': OSM'de tek adlı nesnesi yok (ad eşleşmesi bir banka şubesine düşüyordu) → elle
+	'Kadıköy Rıhtım ve Çarşı': '-', 'Topkapı Sarayı': 'Babüsselam',
+	'Hipodrom': '-'}   # '-': elle. Kadıköy: ad eşleşmesi bir banka şubesine düşüyordu; Hipodrom: OSM'deki dört anıtın ortası
 
 
 # Overture'da adı eşleşmeyen ya da aynı adlı başka nesneye (Kız Kulesi → Salacak'taki tekne durağı) düşen simgeler:
@@ -559,7 +560,8 @@ MAN = {'bolge': 'istanbul_gercek', 'uretim_tarihi': datetime.date.today().isofor
 	'ilceler': {k: v['osm'] for k, v in KAP['ilceler'].items()},
 	'atif': 'Harita verisi © OpenStreetMap katkıcıları (ODbL 1.0), Overture Maps Foundation üzerinden. Bazı bina izleri Microsoft ML Buildings (Overture, OSM dışı; bina.png B bit 4).',
 	'uretim': ['python3 tools/harita/indir.py', 'python3 tools/harita/uret.py', 'python3 tools/harita/oyun.py',
-		'python3 tools/iskele_yerlestir.py --bolge istanbul_gercek --yaz', 'python3 tools/vapur_rota.py istanbul_gercek --yaz', 'python3 tools/arazi_uret.py istanbul_gercek'],
+		'python3 tools/iskele_yerlestir.py --bolge istanbul_gercek --yaz', 'python3 tools/vapur_rota.py istanbul_gercek --yaz', 'python3 tools/arazi_uret.py istanbul_gercek',
+		'python3 tools/harita/olcum.py', 'python3 tools/harita/capraz.py <Ali OSM referans json>', 'python3 tools/harita/rapor.py'],
 	'kurallar': {'kaldirim': 'OSM\'de genişlik yok: yol sınıfından türetildi (uret.py KALDIRIM)', 'yol_genisligi': 'OSM width varsa gerçek, yoksa sınıftan türetilmiş (uret.py ARAC/SOKAK/YAYA)',
 		'kat': 'bina.png R: building:levels (gerçek) ya da height/3 (türetilmiş); 0 = bilinmiyor → 3D semt stiline göre tahmini kat çizer',
 		'prosedurel_bina': 'yok — boş kara yola bakan şerit yaya alanı, ada içi bahçe (türetilmiş, QA sayımında)',

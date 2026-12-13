@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v442 — 13.12.2026 (test bekliyor)
+- **İstanbul artık gerçek ölçekte ve gerçek haritadan.** Fatih, Beyoğlu, Beşiktaş, Şişli, Üsküdar ve Kadıköy'ün tamamı (17,3 × 18,6 km) OpenStreetMap verisinden kuruldu: kıyı çizgisi, yollar (gerçek genişlikte ya da sınıfından), köprüler, tramvay/metro/Marmaray, parklar, meydanlar ve 250 bin binanın gerçek taban izi. Uydurma bina yok; boş kalan yer yaya alanı ya da bahçe oldu. Kadıköy–Karaköy vapuru artık gerçek 5 km.
+- **Kapalıçarşı gerçek sınırında ve gerçek iç sokaklarıyla:** OSM'deki çarşı poligonu kubbe alanını, kapıları ve yapı yasağını belirliyor; içindeki 66 kapalı sokak yürünür, kubbelerin altında apartman yok. Statlar tribün + saha + iki giriş tüneliyle, Hipodrom anıtları ve Topkapı Sarayı ekseni gerçek koordinatta, Kız Kulesi denizdeki gerçek yerinde.
+- **Duraklar ve girişler korunuyor:** otobüs durağı, peron, iskele, metro istasyonu ve 186 metro/tramvay yüzey girişinin çevresine bina dikilmez (tampon metreleri `data/istanbul_gercek/qa/rapor.md`'de).
+- **Mekânlar korunuyor:** 569 mekânın hepsi duruyor, kimlikleri aynı (görevler, ev, devriye bozulmaz). 57'si OSM'deki gerçek yerinde, 34'ü elle girilmiş gerçek koordinatta, kurgusal dükkânlar kendi semtlerinde en yakın cepheye yerleşti.
+- **Eski kayıt:** kayıt yüklenince haritanın değiştiğini görür ve seni evinin önünden başlatır (para, görev, bayraklar aynen). Eski şematik harita `istanbul_eski` adıyla arşivde, silinmedi.
+- **Riskler:** harita büyüdü (Godot'ta bölge yüklemesi ~4-5 sn, bellek ~1 GB). Birkaç eski özellik eski haritaya göre ayarlıydı (sokak satıcıları, cami avlusu açma); tuhaf bir yer görürsen fotoğrafla bildir. Yemiş iskelesi bugün OSM'de yok; Yemiş–Kasımpaşa vapuru iki köprünün arasında kaldığı için seferi yok. **Test:** Yeni oyun aç, M haritasında kıyıya, Kadıköy Rıhtımı, Üsküdar, Sultanahmet-Kapalıçarşı, Beşiktaş-Dolmabahçe, Mecidiyeköy'e bak; Kadıköy'den Karaköy'e vapura bin; Kapalıçarşı'nın içinden yürü; eski kaydını yükle. **Kapatma:** `data/regions.json` içinde "istanbul" girdisinin `dir`'ini `res://data`, `map_size`'ını [1408, 768] yap ve `harita`/`semt` satırlarını sil (eski harita döner).
+
 ## v441 — 13.12.2026 (test bekliyor)
 - **Çökme düzeldi:** Esc menüsünde M ile Ahmet'in modeli değiştirilince (ya da bölüm/kahraman değişince) oyun her karede "previously freed" hatası verip kilitleniyordu. Kiralık scooter'ın sürücü parçası eski oyuncu modeliyle birlikte siliniyordu; artık yeni modele taşınıyor.
 - **Hata/uyarı listesi temizlendi:** Godot Debugger'daki 171 sarı uyarı (kullanılmayan değişken, gölgeleme, ternary tip uyumsuzluğu vb.) 0'a indi. Tamsayı bölmesi bilinçli kullanıldığı için o uyarı proje ayarından kapatıldı. Lastik izi shader ve çeşme hatası v439'da zaten düzelmişti.
