@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v440 — 13.12.2026 (test bekliyor)
+- **Zabıta Amirliği'ne girilebiliyor (E7, görev üssü), 7/24 nöbetçi var.** Danışma bankosu (ALO 153, telsiz şarj ünitesi), bekleme bankında şikâyetçi vatandaşlar, dört çalışma masası, personel dolapları, çay ocağı, camlı amir odası (bayrak, imza dosyası), tel örgülü emanet deposu.
+- **Danışmada E:** günlük raporu yaz (bugünkü denetim/uyarı/ceza/olay; yeterliyse Amir +1), ihbar defterine bak.
+- **Emanet gişesinde E:** el konan malları tutanakla teslim et; mal yoksa yeni tutanak defteri al. **Amir odasında E:** amirle konuş (Amir puanına göre). **Çay ocağı:** günde bir çay (enerji +3).
+- **Test:** M haritasında Tarihi Yarımada Zabıta Amirliği'ne git, kapıda E. Günün sonunda danışmada rapor yaz; envanterde el konan mal varken emanet gişesine git.
+- **Kapatma:** `world3d/ic_sablon/amirlik_ici3d.gd` ENABLED = false.
+
 ## v439 — 13.12.2026 (test bekliyor)
 - **Godot 4.7.2 ile gerçek açılış testi:** oyun artık her sürümden önce bulutta Godot 4.7.2 ile açılıp 297 betik derleniyor, iç mekânlara girilip ekran görüntüsü alınıyor. Bu testte bulunanlar düzeltildi:
 - **Lastik izleri hiç görünmüyordu:** izin shader'ı derlenmiyordu (Godot "INSTANCE_CUSTOM" hatası). Düzeldi; sert fren/drift izleri yola çıkacak.

@@ -1,3 +1,4 @@
+- v440 (13.12): E7 Zabıta Amirliği içi (danışma günlük rapor, ihbar defteri, emanet gişesi → envanter._teslim / defter, amir odası, çay; `world3d/ic_sablon/amirlik_ici3d.gd`, ic_mekan.json amirlik).
 - v439 (13.12): Godot 4.7.2 headless + lavapipe ekran görüntüsü testiyle bulunan hatalar: lastik_izi3d shader INSTANCE_CUSTOM fragment'te (varying), cesme3d shadows_disabled → disable_receive_shadows, mekan_ici3d._oda koyu derz tabanı, berber aynası.
 - v438 (13.12): gerçekçilik turu — iç mekân ortak malzemesi (yüz lekesi/pürüz, cilalı döşeme, döşeme teması gölgesi + süpürgelik kiri, koyu tavan; `world3d/ic_malzeme.gd` + `.gdshader`, mekan_ici3d _mat; IM.ayar(_mat, floor_y)).
 - v437 (13.12): E7 berber + bayan kuaförü içi (koltuk menüsü, tarife/jilet denetimi, kanepe dedikodusu, Pazartesi kapalı; `world3d/ic_sablon/berber_ici3d.gd`), tools/berber_yay.py ile 56 berber/kuaför (venues "yay": 4), fabrika modelleri berber/berber_kalfa/kuafor/kasiyer/reyoncu.

@@ -41,6 +41,14 @@
 			"saat": [7.0, 24.0],
 			"kapali_gun": []
 		},
+		"amirlik": {
+			"ad": "Zabıta Amirliği (v439 E7; 7/24 nöbetçi)",
+			"anahtar": ["Zabıta Amirliği", "Zabıta Ek Amirliği"],
+			"haric": [],
+			"kategori": ["kamu"],
+			"saat": [0.0, 24.0],
+			"kapali_gun": []
+		},
 		"berber": {
 			"ad": "Berber (v437 E7; Pazartesi kapalı)",
 			"anahtar": ["Berber", "Erkek Kuaförü"],
