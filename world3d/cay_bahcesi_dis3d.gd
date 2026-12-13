@@ -17,6 +17,7 @@ const NPC_ON: bool = true
 const TR = preload("res://world3d/terrain3d.gd")
 const EKES = preload("res://world3d/elektrik_kesinti3d.gd")
 const KR = preload("res://world3d/karakter3d.gd")
+const OT = preload("res://systems/oturma.gd")   # v428 E3: sandalye ve tabureler oturulabilir
 const YAKIN_M: float = 140.0
 const UZAK_M: float = 180.0
 const NPC_M: float = 45.0
@@ -252,9 +253,11 @@ func _masa(st: SurfaceTool, q: Vector2, rng: RandomNumberGenerator, ex: Vector2,
 			_kutu(st, Vector3(c.x, cy + 0.41, c.y), Vector3(0.32, 0.03, 0.32), tc)
 			_kutu(st, Vector3(c.x, cy + 0.2, c.y), Vector3(0.26, 0.4, 0.26), tc.darkened(0.35))
 			seats.append([Vector3(c.x, cy + 0.47, c.y), yaw])
+			OT.kaydet(c * 8.0, -dir, "Çay bahçesi taburesi")
 		else:
 			_sandalye(st, c, cy, dir, ahsap.lightened(0.08))
 			seats.append([Vector3(c.x - dir.x * 0.03, cy + 0.52, c.y - dir.y * 0.03), yaw])
+			OT.kaydet((c - dir * 0.03) * 8.0, -dir, "Çay bahçesi sandalyesi")
 
 
 # Katlanır ahşap sandalye: oturak 40x40 cm / 44 cm, arkalık 82 cm (iki yatay çıta), arkalık masanın ters tarafında.

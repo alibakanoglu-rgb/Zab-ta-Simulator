@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v428 — 13.12.2026 (test bekliyor)
+- **Çay bahçesinde otur (E3).** Çay bahçelerindeki katlanır sandalye ve taburelerin yanında E → masaya dönük oturursun; parktaki bank gibi saat hızlı akar, enerji yavaşça dolar, W/A/S/D ya da E ile kalkarsın.
+- **Otobüs durağında otur.** Durak saçağının altındaki bankta da E ile oturulur (otobüs beklerken).
+- Oturak kaydı hücre ızgarasına geçti; çok sayıda sandalye olsa da arama hızlı.
+- **Test:** Bir çay bahçesine git, kapıdan biraz uzak bir masanın sandalyesine yaklaş, E'ye bas. Sonra bir durağın bankında dene. Sandalyeye ters dönük ya da havada oturursan yaz.
+- **Kapatma:** `systems/oturma.gd` `ENABLED = false` (tüm oturma).
+
 ## v427 — 13.12.2026 (test bekliyor)
 - **Hastane, üniversite ve okullar kampüs oldu (L2-a).** İstanbul Üniversitesi, Çapa Tıp, Haseki, Kadıköy Şifa ortada ana bina, çevresinde ağaçlı bahçe ve yollar; 7 okulun çevresinde asfalt okul bahçesi, kenarında ağaç şeridi. Apartmanlar okulun duvarına yapışmıyor.
 - **Kampüs çiti:** sınır boyunca alçak taş duvar, üstünde demir parmaklık, her 6 m'de taş ayak; her kenarın ortasında kapı. Duvar katı, kapıdan girilir.

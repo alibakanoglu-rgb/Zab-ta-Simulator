@@ -11,6 +11,7 @@ const ENABLED: bool = true
 const T_STREET: int = 1
 const T_ROAD: int = 5
 const NB: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+const OT = preload("res://systems/oturma.gd")   # v428 E3: durak bankı oturulabilir
 const KH = preload("res://world3d/kedi_hayat3d.gd")   # v189 D7 kaput kedisi (KH.ENABLED)
 const KINDS: Array = ["konteyner", "direk", "durak", "bufe", "atm", "cay", "bariyer", "arac", "motor", "kedi", "kopek"]
 const CAR_COLS: Array = [Color(0.92, 0.92, 0.9), Color(0.15, 0.15, 0.16), Color(0.55, 0.57, 0.6), Color(0.62, 0.1, 0.1),
@@ -290,6 +291,7 @@ func _stop(st: SurfaceTool, sd: SurfaceTool) -> void:
 	_solid(0.12, 0.22, 1.0, 4.6)
 	_solid(0.25, 1.2, 4.42, 4.6)
 	_solid(1.24, 1.34, 0.43, 0.53)
+	OT.kaydet(_w(0.55, 2.45) * 8.0, _w(1.0, 2.45) - _w(0.0, 2.45), "Durak bankı")   # v428 E3
 	if _reg:
 		var sp: Vector2 = _w(0.95, 2.45)
 		var o3: Vector3 = _out()

@@ -3,7 +3,7 @@ extends Node
 # yanında E → otur: karakter bankın ortasına, sırtı arkalığa dönük oturur (karakter3d "bank" kipi, kalça 48 cm).
 # Otururken: oyun saati 3 kat hızlı akar, enerji yavaşça dolar (dakikada +0.15), ara sıra yoldan geçenden/martıdan
 # bir laf; W/A/S/D, E ya da F ile kalkılır (kalkınca bankın önüne çıkar). İç mekân, araç ve toplu taşımada çalışmaz.
-# Çay bahçesi/durak oturakları sonra aynı kayda eklenir (kaydet()).
+# v428: çay bahçesi sandalye/tabureleri (cay_bahcesi_dis3d) ve otobüs durağı bankları (street_furniture3d) da kayıtlı.
 # Bağlantı: main._interact başında + _physics yürüme dalında + world3d._update_player (kip + yükseklik).
 # KAPATMA: ENABLED = false.
 
@@ -20,6 +20,8 @@ const LAF: Array = [
 ]
 
 static var kayit: Array = []          # [bolge, konum px, bakış yönü (px birim), etiket]
+static var _izgara: Dictionary = {}   # v428: Vector2i(64 px hücre) → kayit kayıtları (çay bahçesi/durak çok sayıda)
+const HUCRE: float = 64.0
 
 var main = null
 var oturuyor: bool = false
@@ -34,10 +36,15 @@ static func kaydet(p: Vector2, yon: Vector2, etiket: String) -> void:
 	if not ENABLED:
 		return
 	var b: String = String(Game.region)
-	for k in kayit:
+	var h: Vector2i = Vector2i(int(floorf(p.x / HUCRE)), int(floorf(p.y / HUCRE)))
+	var lst: Array = _izgara.get(h, [])
+	for k in lst:
 		if String(k[0]) == b and (k[1] as Vector2).distance_to(p) < 4.0:
 			return
-	kayit.append([b, p, yon.normalized(), etiket])
+	var e: Array = [b, p, yon.normalized(), etiket]
+	kayit.append(e)
+	lst.append(e)
+	_izgara[h] = lst
 
 
 func setup(m) -> void:
@@ -49,13 +56,16 @@ func yakin(at: Vector2) -> Dictionary:
 	var en: float = ARA
 	var out: Dictionary = {}
 	var b: String = String(Game.region)
-	for k in kayit:
-		if String(k[0]) != b:
-			continue
-		var d: float = (k[1] as Vector2).distance_to(at)
-		if d < en:
-			en = d
-			out = {"p": k[1], "yon": k[2], "ad": k[3]}
+	var h0: Vector2i = Vector2i(int(floorf(at.x / HUCRE)), int(floorf(at.y / HUCRE)))
+	for hy in [-1, 0, 1]:
+		for hx in [-1, 0, 1]:
+			for k in _izgara.get(h0 + Vector2i(int(hx), int(hy)), []):
+				if String(k[0]) != b:
+					continue
+				var d: float = (k[1] as Vector2).distance_to(at)
+				if d < en:
+					en = d
+					out = {"p": k[1], "yon": k[2], "ad": k[3]}
 	var city = main.w3d.city if main.w3d != null else null
 	if city != null:
 		var tx: int = int(floorf(at.x / 48.0))

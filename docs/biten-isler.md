@@ -1,3 +1,4 @@
+- v428 (13.12): E3 çay bahçesi sandalye/tabure ve durak bankında oturma (OT.kaydet, oturma.gd ızgara).
 - v427 (13.12): L2-a kampüsler: 11 hastane/üniversite/okul bahçeli kampüs + taş duvarlı demir çit (tools/kampus.py, data/kampus.json, world3d/kampus_cit3d.gd).
 - v426 (13.12): yeni gerçek parklar Saraçhane, Gezi, Abbasağa, Yoğurtçu + Barbaros Meydanı (tools/park_ekle.py, id 478-482).
 - v425 (13.12): İstanbul park/meydan mekânları gerçek boyutta + iskele meydanları, Moda Sahili kıyıya (tools/park_meydan.py); denetim 12/17.
