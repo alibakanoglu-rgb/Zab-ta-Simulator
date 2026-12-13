@@ -2,6 +2,11 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v445 — 13.12.2026 (test bekliyor)
+- **Debugger'daki binlerce kırmızı hata bitti:** arazi yüksekliği kapalıyken (düz harita) her şehir parçası kurulurken balkon çamaşırı ve cephe tekstili için `facade_life3d.gd _salin(): ARRAY_FORMAT_TEX_UV2` hatası basılıyordu (bulutta 400 karede 20.275 hata). Şehir parçası mesh'i artık bu bilgiyi her zaman taşıyor; hata 0, çamaşırlar rüzgârda yine sallanıyor.
+- **Test:** oyunu aç, haritada biraz gez; Debugger → Errors sekmesinde `_salin` ya da `TEX_UV2` satırı çıkmamalı. Balkon çamaşırları sallanmalı.
+- **Kapatma:** yok (düzeltme; `world3d/city3d.gd` _build_chunk set_uv2 satırları).
+
 ## v444 — 13.12.2026 (test bekliyor)
 - **Harita artık "sular altında" açılmıyor.** Zemin, sıradan binalar ve yükseklik, harita resimlerinden (karo, bina, yükseklik) okunuyor. Bu resimler Godot'un içe aktarma (Import) adımından geçmemişse ya da sıkıştırılarak içe aktarılmışsa oyun karo verisini okuyamıyor, her karoyu su sayıyordu: geriye yalnız mekân listesinden kurulan simge yapılar (Kapalıçarşı kubbeleri, camiler) denizin üstünde kalıyordu. Artık bu resimler editörde doğrudan PNG dosyasından okunuyor; Import ayarı ne olursa olsun harita aynı çıkıyor.
 - **M haritası ve küçük harita** da aynı yoldan okunuyor; içe aktarılmamış haritada küçük harita her karede hata basmıyor.

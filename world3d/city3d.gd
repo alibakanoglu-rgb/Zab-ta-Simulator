@@ -346,10 +346,11 @@ func _build_chunk(k: Vector2i) -> void:
 		sdet = SurfaceTool.new()
 		sdet.begin(Mesh.PRIMITIVE_TRIANGLES)
 		sd = sdet
-	if KD.on():
-		st.set_uv2(Vector2.ZERO)                     # v60: UV2 biçimi ilk köşeden önce açılsın (kaide3d)
-		if sdet != null:
-			sdet.set_uv2(Vector2.ZERO)
+	# v60: UV2 biçimi ilk köşeden önce açılsın (kaide3d). v444: arazi/kaide kapalıyken de açık; salınan çamaşır ve
+	# tekstil (facade_life3d/carsi3d _salin) UV2 yazar, biçim yoksa her karo binlerce SurfaceTool hatası veriyordu.
+	st.set_uv2(Vector2.ZERO)
+	if sdet != null:
+		sdet.set_uv2(Vector2.ZERO)
 	var nb: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
 	if Bld.ENABLED:
 		_bld.ads_begin()
