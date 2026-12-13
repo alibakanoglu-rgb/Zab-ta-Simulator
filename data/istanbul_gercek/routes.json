@@ -11997,5 +11997,569 @@
   ],
   "d": "Gerçek güzergâh (OSM).",
   "dash": false
+ },
+ {
+  "id": "vapur1",
+  "n": "Vapur: Karaköy–Kadıköy",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    828.5,
+    972.5
+   ],
+   [
+    834.5,
+    972.5
+   ],
+   [
+    1019.5,
+    1077.5
+   ],
+   [
+    1334.5,
+    1475.5
+   ],
+   [
+    1466.5,
+    1512.5
+   ],
+   [
+    1467.5,
+    1506.5
+   ]
+  ],
+  "d": "Simit, çay, martı. Kent Hatları'nın en kalabalık yaka değişimi.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   123,
+   220
+  ],
+  "uc_ad": [
+   "Karaköy",
+   "Kadıköy"
+  ],
+  "inis": [
+   [
+    824.5,
+    972.5
+   ],
+   [
+    1468.5,
+    1502.5
+   ]
+  ]
+ },
+ {
+  "id": "vapur2",
+  "n": "Vapur: Karaköy–Kadıköy",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    829.5,
+    976.5
+   ],
+   [
+    835.5,
+    976.5
+   ],
+   [
+    1016.5,
+    1074.5
+   ],
+   [
+    1457.5,
+    1780.5
+   ],
+   [
+    1490.5,
+    1763.5
+   ],
+   [
+    1489.5,
+    1752.5
+   ],
+   [
+    1494.5,
+    1749.5
+   ]
+  ],
+  "d": "Simit, çay, martı. Kent Hatları'nın en kalabalık yaka değişimi.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   123,
+   -1
+  ],
+  "uc_ad": [
+   "Karaköy",
+   "Moda"
+  ],
+  "inis": [
+   [
+    825.5,
+    976.5
+   ],
+   [
+    1498.5,
+    1747.5
+   ]
+  ]
+ },
+ {
+  "id": "vapur3",
+  "n": "Vapur: Karaköy–Kadıköy",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    1066.5,
+    735.5
+   ],
+   [
+    1072.5,
+    735.5
+   ],
+   [
+    1205.5,
+    1369.5
+   ],
+   [
+    1416.5,
+    1499.5
+   ],
+   [
+    1460.5,
+    1509.5
+   ],
+   [
+    1463.5,
+    1504.5
+   ]
+  ],
+  "d": "Simit, çay, martı. Kent Hatları'nın en kalabalık yaka değişimi.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   178,
+   220
+  ],
+  "uc_ad": [
+   "Kabataş",
+   "Kadıköy"
+  ],
+  "inis": [
+   [
+    1062.5,
+    735.5
+   ],
+   [
+    1465.5,
+    1500.5
+   ]
+  ]
+ },
+ {
+  "id": "vapur4",
+  "n": "Vapur: Beşiktaş–Üsküdar",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    1257.5,
+    608.5
+   ],
+   [
+    1262.5,
+    608.5
+   ],
+   [
+    1344.5,
+    858.5
+   ],
+   [
+    1345.5,
+    864.5
+   ]
+  ],
+  "d": "Boğaz'ın iki yakası arasında en kısa çay molası.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   209,
+   351
+  ],
+  "uc_ad": [
+   "Beşiktaş",
+   "Üsküdar"
+  ],
+  "inis": [
+   [
+    1253.5,
+    608.5
+   ],
+   [
+    1346.5,
+    868.5
+   ]
+  ]
+ },
+ {
+  "id": "vapur5",
+  "n": "Vapur: Üsküdar–Karaköy",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    1348.5,
+    860.5
+   ],
+   [
+    1342.5,
+    859.5
+   ],
+   [
+    818.5,
+    983.5
+   ],
+   [
+    810.5,
+    974.5
+   ],
+   [
+    816.5,
+    974.5
+   ]
+  ],
+  "d": "Kız Kulesi'nin önünden geçen hat. Martılar bu hatta daha cesur.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   351,
+   123
+  ],
+  "uc_ad": [
+   "Üsküdar",
+   "Karaköy"
+  ],
+  "inis": [
+   [
+    1352.5,
+    861.5
+   ],
+   [
+    820.5,
+    974.5
+   ]
+  ]
+ },
+ {
+  "id": "vapur6",
+  "n": "Araba Vapuru: Harem–Sirkeci",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    1287.5,
+    1233.5
+   ],
+   [
+    1287.5,
+    1229.5
+   ],
+   [
+    917.5,
+    1019.5
+   ],
+   [
+    851.5,
+    1047.5
+   ],
+   [
+    853.5,
+    1053.5
+   ]
+  ],
+  "d": "Arabanla karşıya geç: güvertede park, cama gelen çay, kornasız yarım saat.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   -1,
+   -1
+  ],
+  "uc_ad": [
+   "Harem",
+   "Sirkeci"
+  ],
+  "inis": [
+   [
+    1287.5,
+    1237.5
+   ],
+   [
+    855.5,
+    1059.5
+   ]
+  ]
+ },
+ {
+  "id": "vapur7",
+  "n": "Vapur: Eminönü–Kadıköy",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    790.5,
+    1034.5
+   ],
+   [
+    791.5,
+    1028.5
+   ],
+   [
+    977.5,
+    1040.5
+   ],
+   [
+    1337.5,
+    1475.5
+   ],
+   [
+    1461.5,
+    1507.5
+   ],
+   [
+    1466.5,
+    1510.5
+   ]
+  ],
+  "d": "Mısır Çarşısı kokusundan Moda rüzgârına: Tarihi Yarımada'nın klasik hattı.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   20,
+   220
+  ],
+  "uc_ad": [
+   "Eminönü",
+   "Kadıköy"
+  ],
+  "inis": [
+   [
+    789.5,
+    1038.5
+   ],
+   [
+    1470.5,
+    1512.5
+   ]
+  ]
+ },
+ {
+  "id": "vapur8",
+  "n": "Vapur: Eminönü–Üsküdar",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    786.5,
+    1031.5
+   ],
+   [
+    787.5,
+    1025.5
+   ],
+   [
+    1338.5,
+    861.5
+   ],
+   [
+    1341.5,
+    866.5
+   ]
+  ],
+  "d": "Galata Köprüsü'nün altından çıkıp Kız Kulesi'ne selam veren kısa sefer.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   20,
+   351
+  ],
+  "uc_ad": [
+   "Eminönü",
+   "Üsküdar"
+  ],
+  "inis": [
+   [
+    785.5,
+    1035.5
+   ],
+   [
+    1343.5,
+    870.5
+   ]
+  ]
+ },
+ {
+  "id": "vapur10",
+  "n": "Haliç Hattı: Kasımpaşa–Balat",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    642.55,
+    789.75
+   ],
+   [
+    636.5,
+    790.5
+   ],
+   [
+    466.5,
+    783.5
+   ],
+   [
+    460.5,
+    783.75
+   ]
+  ],
+  "d": "Haliç'i çaprazlama geçen kısa sefer. Renkli evler pencereden el sallar.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   357,
+   358
+  ],
+  "uc_ad": [
+   "Kasımpaşa",
+   "Balat"
+  ],
+  "inis": [
+   [
+    648.5,
+    788.5
+   ],
+   [
+    454.5,
+    783.5
+   ]
+  ],
+  "halic": true
+ },
+ {
+  "id": "vapur11",
+  "n": "Haliç Hattı: Balat–Hasköy",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    460.5,
+    782.08
+   ],
+   [
+    466.5,
+    781.5
+   ],
+   [
+    432.5,
+    634.5
+   ],
+   [
+    438.75,
+    634.5
+   ]
+  ],
+  "d": "Balat'ın fotoğrafçılarını Hasköy'ün müzelerine taşıyan sakin bacak.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   358,
+   359
+  ],
+  "uc_ad": [
+   "Balat",
+   "Hasköy"
+  ],
+  "inis": [
+   [
+    454.5,
+    783.5
+   ],
+   [
+    445.5,
+    634.5
+   ]
+  ],
+  "halic": true
+ },
+ {
+  "id": "vapur12",
+  "n": "Haliç Hattı: Hasköy–Ayvansaray",
+  "k": "vapur",
+  "c": "#3ac0ff",
+  "w": 3,
+  "pts": [
+   [
+    438.75,
+    636.16
+   ],
+   [
+    432.5,
+    638.5
+   ],
+   [
+    414.5,
+    681.5
+   ],
+   [
+    408.25,
+    681.75
+   ]
+  ],
+  "d": "Hattın son bacağı: surların dibinde oltacılar, çay ocağı, sabırlı kaptan.",
+  "dash": true,
+  "lbl": null,
+  "kurp": true,
+  "uc": [
+   359,
+   360
+  ],
+  "uc_ad": [
+   "Hasköy",
+   "Ayvansaray"
+  ],
+  "inis": [
+   [
+    445.5,
+    634.5
+   ],
+   [
+    401.5,
+    681.5
+   ]
+  ],
+  "halic": true
  }
 ]

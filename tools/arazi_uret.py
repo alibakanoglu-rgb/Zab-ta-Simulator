@@ -76,6 +76,19 @@ YARIMADA_LL = [
 	(41.0256, 28.9741, 38, 150), (41.0285, 28.9735, 54, 200), (41.0318, 28.9830, 58, 220),
 	(41.0340, 28.9775, 60, 260), (41.0330, 28.9660, 6, 260),
 ]
+# v441 gerçek ölçekli İstanbul: yarımada tepeleri + Beyoğlu/Şişli sırtı, Beşiktaş vadisi, Üsküdar ve Kadıköy (yaklaşık rakım)
+GERCEK_EK_LL = [
+	(41.0369, 28.9851, 75, 380), (41.0450, 28.9870, 95, 500), (41.0560, 28.9880, 110, 600), (41.0660, 28.9950, 120, 650),
+	(41.0700, 29.0100, 115, 500), (41.0490, 29.0120, 80, 380), (41.0430, 29.0040, 6, 220), (41.0400, 28.9950, 25, 250),
+	(41.0390, 28.9700, 50, 350), (41.0450, 28.9600, 45, 450), (41.0400, 28.9530, 10, 250),
+	(41.0230, 29.0300, 70, 450), (41.0300, 29.0400, 85, 500), (41.0130, 29.0280, 55, 450), (41.0020, 29.0350, 40, 450),
+	(40.9900, 29.0330, 4, 260), (40.9930, 29.0420, 25, 350), (40.9810, 29.0270, 22, 220), (40.9720, 29.0400, 12, 300),
+]
+if REGION == 'istanbul_gercek':
+	import math as _m
+	_KX = 111320.0 * _m.cos(_m.radians((40.965 + 41.074) / 2)) / 6.0
+	_KY = 110950.0 / 6.0
+	HILLS['istanbul_gercek'] = [((lo - 28.918) * _KX, (41.074 - la) * _KY, hp, r / 6.0) for (la, lo, hp, r) in YARIMADA_LL + GERCEK_EK_LL]
 if REGION == 'yarimada':
 	import math as _m
 	_KX = 111320.0 * _m.cos(_m.radians((40.995 + 41.036) / 2)) / 6.0
@@ -88,8 +101,8 @@ if REGION == 'yarimada':
 CLIFF = {
 	'antalya': {'x0': 272, 'x1': 540, 'hx': 422, 'hy': 291, 'hr': 24, 'top': 32.0},
 }.get(REGION)
-BASE = {'istanbul': 22.0, 'yarimada': 24.0, 'bodrum': 30.0, 'antalya': 28.0, 'adana': 4.0}.get(REGION, 12.0)   # kontrol noktası olmayan kara
-NOISE_M = {'adana': 1.2, 'bodrum': 6.0, 'yarimada': 3.0}.get(REGION, 4.0)
+BASE = {'istanbul': 22.0, 'yarimada': 24.0, 'istanbul_gercek': 24.0, 'bodrum': 30.0, 'antalya': 28.0, 'adana': 4.0}.get(REGION, 12.0)   # kontrol noktası olmayan kara
+NOISE_M = {'adana': 1.2, 'bodrum': 6.0, 'yarimada': 3.0, 'istanbul_gercek': 3.0}.get(REGION, 4.0)
 
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 num = np.full((H, W), BASE * 0.15, np.float32)
@@ -155,7 +168,7 @@ for v in json.load(open(RDIR + '/venues.json')):
 	if 'İskele' in v['n']:
 		cx = v['x'] / 100.0 * W
 		cy = v['y'] / 100.0 * H
-		if REGION == 'yarimada' and dist[min(H - 1, int(cy)), min(W - 1, int(cx))] > 10:
+		if REGION in ('yarimada', 'istanbul_gercek') and dist[min(H - 1, int(cy)), min(W - 1, int(cx))] > 10:
 			continue                          # v174: kıyıdan içeri taşınmış iskele mekânı (Balat, Kasımpaşa) krater açmasın
 		pin0 |= (xx0 - cx) ** 2 + (yy0 - cy) ** 2 <= 7.0 ** 2
 h[pin0] = 0.0
@@ -264,7 +277,7 @@ for flat in order[:20000]:
 	n = max(1e-6, (dx * dx + dy * dy) ** 0.5)
 	picks.append((x0, y0, round(dx / n, 3), round(dy / n, 3)))
 seyir = [{'x': int(px), 'y': int(py), 'dir': [fx, fy], 'h': round(float(h[py, px]), 1), 'semt': semt_ad(px, py)} for (px, py, fx, fy) in picks]
-if REGION == 'yarimada':
+if REGION in ('yarimada', 'istanbul_gercek'):
 	# v174: yarımadanın seyir noktaları osm_bolge.py'de elle seçildi (Pierre Loti yok, Süleymaniye, Sarayburnu...); yalnız yükseklik güncellenir
 	seyir = json.load(open(RDIR + '/seyir.json'))
 	for s_ in seyir:

@@ -1,0 +1,7 @@
+{
+ "ad": "İstanbul (gerçek ölçek)",
+ "venues": "data/istanbul_gercek/venues.json",
+ "routes": "data/istanbul_gercek/routes.json",
+ "out": "data/istanbul_gercek",
+ "_not": "v441: yalnız vapur_rota.py kullanır; harita üreticisi tools/istanbul_gercek.py"
+}

@@ -55,7 +55,11 @@ static func _hazirla() -> void:
 		if String(v["n"]) == AD and String(v.get("c", "")) == "landmark":
 			var p: Vector2 = Vector2(float(v.get("_kc_x", v["x"])), float(v.get("_kc_y", v["y"]))) / 100.0 * Game.world_size
 			var c: Vector2i = Vector2i(int(p.x / 48.0), int(p.y / 48.0))
-			_fp = Rect2i(c - YARI, YARI * 2 + Vector2i.ONE)
+			var yari: Vector2i = YARI
+			var ky: Array = Game.regions.get(Game.region, {}).get("kc_yari", [])
+			if ky.size() == 2:
+				yari = Vector2i(int(ky[0]), int(ky[1]))       # v441 gerçek ölçekli harita: parsel tools/istanbul_gercek.py ile aynı
+			_fp = Rect2i(c - yari, yari * 2 + Vector2i.ONE)
 			_kapi_tasi(v)
 			return
 

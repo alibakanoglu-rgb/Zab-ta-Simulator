@@ -25,3 +25,14 @@ Bu belge kullanıcının kesin kuralıdır. Harita işi bitene kadar oynanış v
 4. Ulaşım merkezleri (metro girişleri, otobüs terminalleri, durak cepleri, iskeleler)
 5. Landmarklar ve özel parseller (Kapalıçarşı vb.)
 6. Standart prosedürel binalar (yalnız 1-5'ten geriye kalan imar parsellerinde)
+
+## 5. Kaynak ve veri kuralları (Ali'nin kaynak notu, 13.12)
+- Altı ilçe odağı: Fatih, Beyoğlu, Beşiktaş, Şişli, Üsküdar, Kadıköy. Kapsam genişlerse her ek ilçe aynı yöntemle; ilçe sınırı OSM `boundary=administrative`'den.
+- Koordinatlar WGS84 (EPSG:4326) saklanır; oyun projeksiyonuna dönüşüm tek noktada. Mesafe/alan metrik projeksiyonla hesaplanır, derece ile değil.
+- OSM etiketleri korunur: highway (sınıf, yön, köprü/tünel, genişlik), yaya ağı (footway/pedestrian/path/steps), railway + route + istasyon/giriş, public_transport, amenity=bus_station/ferry_terminal, leisure/landuse, historic/tourism/place_of_worship, building + building:levels/height. Bilgi yoksa kat sayısı veya kullanım uydurulmaz.
+- Her öğede OSM kimliği, kaynak, indirme tarihi ve durum (gerçek / çıkarım / elle doğrulanmış) saklanır. Türetilen değerler (ör. yol sınıfından kaldırım genişliği) "türetilmiş" diye işaretlenir.
+- Overpass yalnız prototip/referans içindir; üretim verisi sabitlenmiş, tekrarlanabilir bir indirmeden (ör. Geofabrik Türkiye PBF) gelir, veri tarihi sabitlenir. ODbL atfı eklenir.
+- Ham OSM sınırsız basılmaz: geometri sadeleştirilir, performans için ilçe/mahalle parçalarına bölünür. Gerçek veri ile yaklaşık/rezerv oyun alanları açıkça ayrılır.
+- Landmark noktası tek başına parsel değildir; gerçek bina/alan poligonu doğrulanır. Kapalıçarşı tek POI değil, tüm çatı dokusunu kapsayan doğrulanmış poligonla alınır.
+- İlçe sınırları fiziksel duvar değildir; yol, ray ve kıyı bağlantıları sınırdan devam eder.
+- Durum (13.12 14:30 TR): Ali uygulama promptunu gönderene kadar harita yeniden inşası beklemede; main'e harita kodu/verisi push edilmez. Yarım iş `claude/project-thread-wjscwn` dalında.
