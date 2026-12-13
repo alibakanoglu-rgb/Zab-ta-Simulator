@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v432 — 13.12.2026 (test bekliyor)
+- **İnsanlar daha gerçekçi görünüyor (gerçekçilik turu).** Yakındaki yayaların, esnafın ve sokak tiplerinin malzemesi ayrıldı: ten hafif yarı saydam (güneşe karşı kulak ve el kenarı kızarır), kumaş mat ve kenarında yumuşak parlama, saç ve deri ayakkabı yarı parlak.
+- Ayak dibine doğru hafif gölgelenme: insanlar zemine daha iyi oturuyor, "yapıştırılmış" durmuyor.
+- **Yüksek ve Ultra gölge kalitesinde insanlar artık güneş gölgesi atıyor** (yakındaki ~40 kişi). Düşük/Orta'da eskisi gibi yalnız ayak altı gölgesi.
+- **Test:** Ayarlar'da gölge kalitesini Yüksek yap, öğlen kalabalık bir sokakta yayalara yaklaş: yerde gövde gölgeleri olmalı; güneşe karşı bakınca kulak/el kenarında hafif kızıllık. FPS belirgin düşerse yaz.
+- **Kapatma:** `world3d/karakter_malzeme.gd` `ENABLED = false` (hepsi); yalnız gölgeyi kapatmak için `GOLGE_MIN = 9`.
+
 ## v431 — 13.12.2026 (test bekliyor)
 - **Yayalar sana tepki veriyor (E4).** Yürürken birine çarparsan durur, sana döner ve söylenir ("Hop! Önüne baksana amirim!"); koşarken çarparsan "Yangın mı var?" der.
 - **Koşarak (Shift) yanından geçersen** yaya irkilip durur, arkandan bakar, bazen laf atar.

@@ -11,6 +11,7 @@ extends RefCounted
 const ENABLED: bool = true
 const KLASOR: String = "res://art/models/karakterler/"
 const AG = preload("res://world3d/ayak_golge3d.gd")   # v215: temas gölgesi kaydı
+const KM = preload("res://world3d/karakter_malzeme.gd")   # v432 karakter malzemesi + gölge (KM.ENABLED)
 const KEMIKLER: Array = ["hips", "spine", "chest", "neck", "head", "upperarm_L", "forearm_L", "hand_L",
 	"upperarm_R", "forearm_R", "hand_R", "thigh_L", "shin_L", "foot_L", "thigh_R", "shin_R", "foot_R"]
 
@@ -56,8 +57,12 @@ static func _boya(n: Node) -> void:
 		_mat.roughness = 0.9
 	if n is MeshInstance3D:
 		var mi: MeshInstance3D = n as MeshInstance3D
-		mi.material_override = _mat
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if KM.ENABLED:
+			mi.material_override = KM.malzeme()
+			KM.kaydet(mi)
+		else:
+			mi.material_override = _mat
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.visibility_range_end = 60.0
 	for c in n.get_children():
 		_boya(c)

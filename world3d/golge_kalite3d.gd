@@ -56,6 +56,7 @@ static func ad(s: int) -> String:
 
 func _uygula_kalite(q: int) -> void:
 	_q = q
+	preload("res://world3d/karakter_malzeme.gd").kalite(q)   # v432 karakter gölgesi
 	var sun: DirectionalLight3D = w.sun
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if q >= 1 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	var b: Array = BOLME[q]
