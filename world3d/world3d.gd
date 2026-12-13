@@ -978,9 +978,10 @@ func _update_player(delta: float) -> void:
 	player_root.position.y += float(main.metrobus.plat_y())    # v80: metrobüs peronu zeminden 35 cm yüksek
 	player_root.position.y += float(main.ust_gecit.lift())     # v87: üst geçit merdiveni / döşemesi
 	player_root.position.y += float(main.oturma.y_fark())      # v419 E3: bankta oturunca kalça oturağa iner
+	player_root.position.y = float(main.hareket.kot(player_root.position.y, delta))   # v433 E5: zıplama / düşme
 	if player_body:
 		# iskelet gelene kadar basit yürüme hissi: öne eğilme + yana salınım
-		var lean: float = (0.1 if running else 0.03) if moving else 0.0
+		var lean: float = ((0.1 if running else 0.03) if moving else 0.0) + float(main.hareket.egim())   # v433 sendeleme
 		player_body.rotation.x = lerpf(player_body.rotation.x, lean, clampf(delta * 8.0, 0.0, 1.0))
 		# adım: faz ilerler, salınım genliği yürürken 0.45, koşarken 0.75 rad; durunca yavaşça sıfırlanır
 		if moving:

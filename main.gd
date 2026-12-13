@@ -18,6 +18,7 @@ var patrol = preload("res://world/patrol.gd").new()
 var npcs = preload("res://world/npc_layer.gd").new()
 var missions = preload("res://systems/missions.gd").new()
 var yan_gorev = preload("res://systems/yan_gorev.gd").new()   # v150 G1a: mekândan alınan yan görevler (ENABLED)
+var hareket = preload("res://systems/hareket.gd").new()   # v433 E5: Space zıplama, düşme, ivme (ENABLED)
 var yaya_tepki = preload("res://systems/yaya_tepki.gd").new()   # v431 E4: yayalar çarpma/koşma/bakmaya tepki verir (ENABLED)
 var diyalog_secim = preload("res://systems/diyalog_secim.gd").new()   # v418 E2: işgalde konuşma seçenekleri (ENABLED)
 var oturma = preload("res://systems/oturma.gd").new()   # v419 E3: bankta oturma (ENABLED)
@@ -122,6 +123,8 @@ func _ready() -> void:
 	arac_devriye.setup(self)
 	diyalog_secim.setup(self)
 	yaya_tepki.setup(self)
+	hareket.setup(self)
+	add_child(hareket)
 	add_child(yaya_tepki)
 	oturma.setup(self)
 	add_child(oturma)
@@ -1301,6 +1304,8 @@ func _move(delta: float) -> void:
 			_run_tired = 0.0
 			Game.energy = maxi(0, Game.energy - 1)
 	spd *= preload("res://world3d/terrain3d.gd").walk_factor(player.position, dir)   # v59: yokuş yukarı yavaş
+	if not on_scooter:
+		spd *= hareket.hiz_carpani()          # v433 E5: hızlanma + iniş sendelemesi
 	var step: Vector2 = dir.normalized() * spd * tired * delta
 	# Eksen eksen dene: duvara çarpınca kayarak ilerler.
 	var p: Vector2 = player.position

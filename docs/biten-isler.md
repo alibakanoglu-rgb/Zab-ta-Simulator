@@ -1,3 +1,4 @@
+- v433 (13.12): E5 hareket — Space zıplama (V0 3.3 m/s), zemin alçalınca yerçekimiyle düşme, 2.5 m üstü sendeleme, duruştan ivmelenme (`systems/hareket.gd`).
 - v432 (13.12): gerçekçilik turu — karakter malzemesi (ten geçirgenliği, kumaş sheen, koyu deri/saç, ayak dibi AO; `world3d/karakter.gdshader`) + Yüksek/Ultra gölgede karakter güneş gölgesi (`world3d/karakter_malzeme.gd`).
 - v431 (13.12): E4 yaya tepkileri — çarpma, koşarak geçince irkilme, dik dik bakma ("Ne bakıyon?"), diyalogda meraklı kalabalık; world3d yaya çiziminde ped["dk"] duruş kipi (`systems/yaya_tepki.gd`, `data/yaya_tepki.json`).
 - v430 (13.12): E2 esnaf hafızası — dükkân başına son seçim/sayı/gün Game.flags "e2h_<spot>", geçmişe göre açılış, ikram olasılığı, tekrar seçeneği (`systems/esnaf_hafiza.gd`).

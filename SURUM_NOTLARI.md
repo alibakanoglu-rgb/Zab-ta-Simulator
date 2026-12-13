@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v433 — 13.12.2026 (test bekliyor)
+- **Zıplama (E5): Space.** Yürürken ya da dururken Space ile ~55 cm zıplarsın, havadayken yön verebilirsin. Araçta, scooterda, oturmuşken ve konuşma açıkken zıplanmaz.
+- **Düşme:** zemin bir anda alçalınca (üst geçit kenarı, peron, yokuş) karakter yere ışınlanmıyor, yerçekimiyle düşüyor. 2,5 m üstünden inersen sendeleyip bir an yavaşlarsın; 4 m üstü enerji -3.
+- **Daha yumuşak hızlanma:** duruştan yürümeye ya da koşmaya anında değil, kısa bir hızlanmayla geçersin (yaklaşık 0,2 sn).
+- **Test:** Sokakta Space'e bas (durarak ve koşarak); bir üst geçidin merdiveninden in; araçta Space'in hâlâ el freni olduğunu kontrol et. Zıplama çok alçak/yüksek ya da hızlanma ağır gelirse yaz.
+- **Kapatma:** `systems/hareket.gd` `ENABLED = false`.
+
 ## v432 — 13.12.2026 (test bekliyor)
 - **İnsanlar daha gerçekçi görünüyor (gerçekçilik turu).** Yakındaki yayaların, esnafın ve sokak tiplerinin malzemesi ayrıldı: ten hafif yarı saydam (güneşe karşı kulak ve el kenarı kızarır), kumaş mat ve kenarında yumuşak parlama, saç ve deri ayakkabı yarı parlak.
 - Ayak dibine doğru hafif gölgelenme: insanlar zemine daha iyi oturuyor, "yapıştırılmış" durmuyor.
