@@ -1,0 +1,3413 @@
+{
+ "uyari": [],
+ "sayim": {
+  "maske_kara": 6371300,
+  "kara_poligon": 19,
+  "maske_yol_tasit": 596255,
+  "maske_yol_sokak": 1039152,
+  "maske_yol_yaya": 188220,
+  "maske_kaldirim_turetilmis": 141450,
+  "maske_kopru": 24771,
+  "maske_meydan": 17674,
+  "tunel_ya_da_yeralti_yol_segmenti": 1429,
+  "maske_ray_yuzey": 29680,
+  "maske_ray_yukseltilmis": 180,
+  "ray_segment": {
+   "yuzey": 154,
+   "yeralti": 150,
+   "yukseltilmis": 5
+  },
+  "maske_yesil": 1329721,
+  "maske_saha": 30813,
+  "maske_ulasim_rezerv": 26062,
+  "maske_iskele": 1913,
+  "ulasim_nesne": {
+   "bus_station": 41,
+   "bus_stop": 3478,
+   "ferry_terminal": 109,
+   "pier": 86,
+   "platform": 318,
+   "railway_station": 28,
+   "subway_station": 56
+  },
+  "maske_kapalicarsi": 1133,
+  "maske_landmark_kampus": 559907,
+  "maske_bina_osm": 1358063,
+  "maske_bina_ml": 238333,
+  "bina": {
+   "osm": 202915,
+   "ml": 47267,
+   "kat_gercek": 9902,
+   "kat_yukseklikten": 535,
+   "kat_yok": 239745,
+   "yeralti": 261
+  },
+  "bos_karo_yaya_turetilmis": 593593,
+  "bos_karo_bahce_turetilmis": 1341638,
+  "park_ici_gercek_bina_karo": 15145,
+  "prosedurel_bina_karo": 0,
+  "cakisma_bina_su": 0,
+  "cakisma_bina_yol": 0,
+  "cakisma_bina_ray": 0,
+  "cakisma_bina_ulasim": 0,
+  "karo": {
+   "su": 2570095,
+   "sokak": 1814855,
+   "meydan": 22939,
+   "bina": 1394601,
+   "park": 2472926,
+   "yol": 590323,
+   "ray": 22435,
+   "kopru": 3853,
+   "rihtim": 1137,
+   "kilitli": 24015,
+   "saha": 29206
+  },
+  "landmark_model_alti_bina_meydan": 811
+ },
+ "kaynak_disi": {},
+ "atlanan": [
+  {
+   "id": "038f4a38-ae97-47e6-8a99-c7aa53f5db8a",
+   "osm": "w951483328@8",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "0aa353b9-80bf-4d5e-9649-92828c33e575",
+   "osm": "w951483327@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "0bfc8a6e-76bb-4379-8548-5795bfdc1d52",
+   "osm": "w1346070763@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "0c9355b9-8130-43da-a0c1-782686cbee20",
+   "osm": "w1124082312@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "0dacf7fd-2ef5-441b-9f84-6627380a89b7",
+   "osm": "w809589799@32",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M13 Yenidoğan - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "0e59d7b6-527a-4ee9-acd9-7916731d106a",
+   "osm": "w1289167656@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "İstanbul Kuzey Demiryolu Geçişi (INRAIL)"
+  },
+  {
+   "id": "0f59dd24-2ef2-4218-97b9-bd72626d1a47",
+   "osm": "w1346058130@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "10b323ef-a0d0-4f8b-8bb5-a6e6d6647373",
+   "osm": "w1346058136@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "1576d0ea-ee4e-46f1-b007-eaba16b5a082",
+   "osm": "w1382591181@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "16eb0eeb-5690-4025-90e6-a2b6aaf4b14a",
+   "osm": "w1218841090@17",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Haydarpaşa Tren Feribotu Yolu"
+  },
+  {
+   "id": "17e28d56-2153-47ef-8c9a-97d628061656",
+   "osm": "w1276782985@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M20 TÜYAP-İncirli Metro Hattı"
+  },
+  {
+   "id": "191f6e2a-2690-4c72-b6eb-afc8b9ab2283",
+   "osm": "w958808442@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "19e284e1-ed09-467b-8fd1-e3d401231777",
+   "osm": "w1346070767@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "1b752ceb-7d5b-47f5-a126-a70157a2633e",
+   "osm": "w1217317875@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "F Yıldız - Ortaköy Füniküler Hattı"
+  },
+  {
+   "id": "1b9a00ae-616f-4cf9-9fed-a3752d5f372d",
+   "osm": "w1218377361@16",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Hayrdarpaşa Garı Manevra Hattı"
+  },
+  {
+   "id": "1c88a64a-577e-41b2-8459-7ffb7c610dff",
+   "osm": "w1548980503@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "1d63d0f7-2233-47a7-be68-a706d949c60b",
+   "osm": "w1276782984@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 İncirli-Yenikapı Uzatması"
+  },
+  {
+   "id": "1db98e35-955e-4342-82fb-720e13272bdc",
+   "osm": "w968845397@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "2129dcd7-c035-4b8e-9d39-effaa7de9d6c",
+   "osm": "w969298761@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "22a6229a-31b3-4aa2-ac9a-9dbd41814a90",
+   "osm": "w1482298940@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "23a67f3f-abab-4b9f-862a-87879d4ac351",
+   "osm": "w1482298938@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "244151f1-7d41-46ae-b8f6-d72b518d7705",
+   "osm": "w1218377349@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "248092b2-ea7a-4dc2-8f52-4dd7e9a47238",
+   "osm": "w1278781277@12",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "İstanbul-Ankara Demiryolu"
+  },
+  {
+   "id": "27c8fdb4-b78d-48be-8f70-33bf5774da93",
+   "osm": "w1558381397@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "29cc0f14-510a-49bd-a36c-31bca81d9dee",
+   "osm": "w1319880885@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M Vezneciler - Fenertepe Metro Hattı"
+  },
+  {
+   "id": "29d25620-0001-4f2a-9032-e359e017f8c3",
+   "osm": "r18946818@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İncirli - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "2bd5420c-28c5-41a8-90fb-ea02b187d537",
+   "osm": "w1482298937@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "2c3b721b-24f3-41de-8b20-97b93ebbfd60",
+   "osm": "w1218377340@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "2e7f9b0c-9c03-456b-ad49-c4025b66d3e7",
+   "osm": "w1312208486@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "32904cad-69ed-43fc-ad61-681202bcc2ae",
+   "osm": "w1346070765@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "33348db9-1c0a-4d45-9f74-20bbb96a551a",
+   "osm": "w830322310@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "334ee799-aafb-4807-8343-72ad9f1b68af",
+   "osm": "w43942872@27",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "İstanbul-Ankara demiryolu"
+  },
+  {
+   "id": "3403d51c-903e-48d3-8dc2-89d9e47abc44",
+   "osm": "w969298763@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "38346466-f38d-46f1-82db-ac1c6ee60149",
+   "osm": "w830322311@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "3971d20b-b546-4688-8460-975f49b7b3ba",
+   "osm": "w1558381398@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "3a6f3b37-b7ed-462b-a0fd-408d28442e85",
+   "osm": "w1217274774@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İTÜ - Kağıthane Metro Hattı"
+  },
+  {
+   "id": "3ae605f7-0c09-4291-a154-09410130a9f0",
+   "osm": "w864151255@13",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M7 Mahmutbey - Kabataş Metro Hattı"
+  },
+  {
+   "id": "3c434b86-790c-4804-a883-235ed2a735dd",
+   "osm": "w1482298942@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "3c4ccdcf-9749-4535-84dc-f88134821948",
+   "osm": "w951483323@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "3ee8c8fd-7d1d-4d8b-96b3-42423e32056e",
+   "osm": "w1314732600@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "43c81c11-d732-4b53-9528-3e8c5b9bbc7e",
+   "osm": "w968845393@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "43f844c7-45f1-4a2e-9830-2dff7c1b59c9",
+   "osm": "w1312211332@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "471c9e41-53b2-4bd7-a234-bcc3f2dc426e",
+   "osm": "w1346058134@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "47739ccd-146f-41cf-9469-ef79b38cdafc",
+   "osm": "w1358230946@10",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Adapazarı-Kurtköy (Sabiha Gökçen Havalimanı) Arası YHT Hattı"
+  },
+  {
+   "id": "480b2d8f-93e7-4b4f-863b-a170cd6a09e1",
+   "osm": "w1346058131@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "4dad5433-2840-4136-a4c5-24b9643d3e6a",
+   "osm": "w968813044@13",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M11 Gayrettepe - İstanbul Havalimanı Metro Hattı"
+  },
+  {
+   "id": "4e8f9a72-1962-44af-a4b2-43ebd822a55c",
+   "osm": "w1346070768@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "4ed87f6a-53e4-4abd-8b80-87955cc2278f",
+   "osm": "w1564703562@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "4f249e87-3a72-4d29-ab2e-6179b805c48d",
+   "osm": "w1236894712@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7"
+  },
+  {
+   "id": "505bf9ee-aa83-4748-9e6c-66daa4f65fe6",
+   "osm": "w1346058127@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "513d27e4-aac0-4355-92ad-d30b4c7ff607",
+   "osm": "w1382591177@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "532d227e-c47d-4dc4-84ba-6dadbff7fdbd",
+   "osm": "w951483322@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "54e25090-4ba5-43a7-bc60-b588c89d082b",
+   "osm": "w1218377352@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "554df396-ddd2-4ddb-8dd3-813b71ccf819",
+   "osm": "w1382591179@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "5597e438-4617-4eab-9b1a-83842ea769bf",
+   "osm": "w1312208487@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "590db37e-8847-4159-ad56-79ba3ddbcf13",
+   "osm": "w1108299769@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İncirli - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "5928fc9e-4bda-4711-833b-c2bafac5ab2a",
+   "osm": "w968845392@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "59fee308-03c2-4abf-b6d2-8ef10e75abb4",
+   "osm": "w1382591174@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "5a1bd0b6-faf2-43d5-af73-41c1309b0134",
+   "osm": "w1246920249@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "5a84f3c5-734d-42d4-b6dd-27f090291361",
+   "osm": "w1382591190@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "5c2c9278-ead2-4daf-9461-a6158dccc9ca",
+   "osm": "w1319880888@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M Vezneciler - Fenertepe Metro Hattı"
+  },
+  {
+   "id": "5dd9b2f3-546f-401e-a763-d7e8c2888391",
+   "osm": "w1346058135@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "63c98cd7-c9af-4b9d-9d93-affce7c384b9",
+   "osm": "w1217274773@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İTÜ - Kağıthane Metro Hattı"
+  },
+  {
+   "id": "6650827b-f5d0-494d-96de-2ba55cc6532c",
+   "osm": "w1246920251@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "66bcceec-8c09-4e2f-a169-3c87b521d3ad",
+   "osm": "w1108299777@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İncirli - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "66c6cb03-a114-4c01-a4fc-7af4d56f4002",
+   "osm": "w951483331@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "673fa25a-9c3b-449f-9891-8e0368ece8f5",
+   "osm": "w1215335166@10",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T Üsküdar - Cevizli Tramvay Hattı"
+  },
+  {
+   "id": "687c4256-1f99-444d-880c-40be993c47d2",
+   "osm": "w1382591195@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "69221a8d-daa2-4c12-b840-9486fe0f2509",
+   "osm": "w951483333@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "6e859a59-a85e-4a6c-ac84-90a1855274a0",
+   "osm": "w1235547248@9",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T Üsküdar - Cevizli Tramvay Hattı"
+  },
+  {
+   "id": "703bff0d-e74e-4262-ab6e-5ddd704279c1",
+   "osm": "w1246920250@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "71233ff0-449d-4294-90ad-e29708456eda",
+   "osm": "w591821161@19",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "TCDD HAYDARPAŞA DEPO"
+  },
+  {
+   "id": "7419f1bc-ae75-4cae-9a37-478525113bef",
+   "osm": "w1218377350@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "75923753-121c-4a67-8753-7230966fa8c8",
+   "osm": "w1278781278@13",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "İstanbul-Ankara Demiryolu"
+  },
+  {
+   "id": "792c6cfd-de00-4b07-8e3c-dd9068f5a7e4",
+   "osm": "w951483332@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "7afe5ee5-d34e-4dfb-8b9d-76445877fdd3",
+   "osm": "w1346058133@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "7da95099-de16-4c35-8fec-eddc369aa4aa",
+   "osm": "w1382591178@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "7ead903e-2423-47a0-86fb-3edfc79e060e",
+   "osm": "w1216345840@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M Taksim - Okmeydanı Metro Hattı"
+  },
+  {
+   "id": "7f2be73a-88e7-4a02-8ab6-dd9eeae0ec31",
+   "osm": "w1346070773@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "803c0d8c-a96f-46f5-9661-af8aa658704e",
+   "osm": "w1218377347@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "84a2bb37-9aad-495c-96e2-fad9c1f75220",
+   "osm": "w968845401@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "856509ad-ba49-472a-be0f-1a55f18a8245",
+   "osm": "w968845395@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "86257271-260f-4918-a9fe-66acd335b4e6",
+   "osm": "w1207500732@19",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "89080bd7-a903-4b70-87cc-873fddd33f78",
+   "osm": "w1218377337@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "896e6eb4-70dd-43fd-aebf-2e96f5370090",
+   "osm": "w1312206970@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "8a4f6b7c-e45a-44c9-a1d4-30be949289d4",
+   "osm": "w969298764@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "8dc4617c-9787-47e8-9746-143acf210bc2",
+   "osm": "w803439071@21",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M7 Kabataş - Mahmutbey Metro Hattı"
+  },
+  {
+   "id": "8e0ce05c-f58d-4dd6-b501-d0483101cc4f",
+   "osm": "w951483334@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "8e13b196-5f2a-46e0-930c-096e0b61f821",
+   "osm": "w1314730485@13",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Haydarpaşa Tren Feribotu Yolu"
+  },
+  {
+   "id": "8f3ff015-4ce0-44f2-90c6-4943dbfb955c",
+   "osm": "w968845391@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "8f5faff9-c92b-4d8b-9f7e-bc8775301bdf",
+   "osm": "w951483335@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "91630875-588a-48bb-b3bd-751b2df32589",
+   "osm": "w1317847593@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "9181e5b3-8591-401e-acd5-e37629e999c5",
+   "osm": "w958808442@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "9230aef5-4cf5-464d-8212-1b9d9a39af51",
+   "osm": "w1245610428@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "962528a6-eace-4c51-b81c-79208ccb9d1e",
+   "osm": "w1235471748@15",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Hızray"
+  },
+  {
+   "id": "96690ea3-c70b-41a0-8c95-f245c6e3d34b",
+   "osm": "w1482298939@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "970669fb-eecf-467b-a748-33ac22040196",
+   "osm": "w473022929@16",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "99094360-9881-4cfa-a9f5-6ece936273e8",
+   "osm": "w1382591175@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "9d645cfe-fa87-46d1-bd73-873c95677c14",
+   "osm": "w1346070766@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "a0b5185a-94f0-4bcf-a7bf-ab8e95137d9b",
+   "osm": "r18946818@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İncirli - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "a19d7982-7f02-40e9-99c4-1557ebc4b436",
+   "osm": "w1246920253@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "a1ab1911-df73-4506-9e9d-dfd4e62ad9e3",
+   "osm": "w1218377351@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "a342c159-580d-4411-8cd0-d2f3b3dafcdf",
+   "osm": "w1216344464@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "a4122120-8f56-4cb2-89aa-4345100146be",
+   "osm": "w968845398@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "a5da6eee-38e7-45c1-a1ac-50175d62e32d",
+   "osm": "w968845394@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "adc5ada7-0795-4156-85b5-e315f3c10b51",
+   "osm": "w1482298941@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "afa50dd9-c1eb-4266-bd0c-34f65375461d",
+   "osm": "w1346199028@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "b0d2376e-72be-45d6-a2a8-b9c18ffa6690",
+   "osm": "w1246920252@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "b2635d03-48cf-4157-92fc-d6814aa0d6ad",
+   "osm": "w1226885655@8",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "b3ffff22-dc30-48e2-ac13-a1c3a34b8462",
+   "osm": "w857330567@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "b55b1a9c-9276-4409-ab15-dd8da23f8e25",
+   "osm": "w1217310502@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "F Altunizade - Beylerbeyi Füniküler Hattı"
+  },
+  {
+   "id": "bab6897f-85e1-4364-b62e-e52be9880ea0",
+   "osm": "w1567401335@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M13 Yenidoğan - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "bb4db378-e622-4902-aabf-943132234fd8",
+   "osm": "w951483330@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "c2979d59-f0e8-4479-82f5-70dfac200036",
+   "osm": "w1382591176@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "c386d064-92b5-4ec0-b801-c4ae79031822",
+   "osm": "w951483324@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "c41542e9-4aab-48c5-9f1c-9ecc4b5c966e",
+   "osm": "w1512276710@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M Ümraniye - Ortaçeşme Metro Hattı"
+  },
+  {
+   "id": "c5eea80c-9586-4d01-a495-e6fec1a08648",
+   "osm": "w1314730488@11",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "TCDD HAYDARPAŞA DEPO"
+  },
+  {
+   "id": "c6726766-54cd-4cf5-bb85-09c505a450b9",
+   "osm": "w1236134812@12",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "c872629e-c000-4250-b395-051c330e91a5",
+   "osm": "w1346070772@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "c97fc127-4aff-498a-9d03-899cbab8be86",
+   "osm": "w1346058128@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "cba9c822-76bc-4db0-a8fd-7d80f4068c6c",
+   "osm": "w1448388384@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "İstanbul Kuzey Demiryolu Geçişi (INRAIL)"
+  },
+  {
+   "id": "ce2e7751-c014-404c-8a0e-21584e7493e3",
+   "osm": "w1346070764@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "cee25c4e-05d1-41fe-abe1-d3a70e3c5719",
+   "osm": "w1548980502@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "ceff9f0e-e3b1-4d9c-8c72-f8ad4227f6fd",
+   "osm": "w1218377348@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "d06e1778-2e03-4bb5-a652-992d842b143e",
+   "osm": "w1382591180@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade -Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "d1ba27e5-49a9-45ff-8e97-2961490f2d2e",
+   "osm": "w749040455@11",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Kağıthane-Silahtarağa Nostaljik Tren Hattı"
+  },
+  {
+   "id": "d29e5cea-5169-4a07-b48c-6f52741dba01",
+   "osm": "w1207500727@10",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "d987ecbe-3eb6-4753-b8d5-64ba7e059e6a",
+   "osm": "w1346058132@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "d9e8b14e-5b9a-41b0-a931-5f05679066b6",
+   "osm": "w1536622927@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "dc0a65ce-22d7-4cca-bd59-4dd70007ea6f",
+   "osm": "w1382591194@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "dcbbfc60-b01d-4028-8336-4b771ec2445d",
+   "osm": "w969298762@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "de24d270-4d63-4c9f-9800-5bfb35c4bbf0",
+   "osm": "w1482298958@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Hızray"
+  },
+  {
+   "id": "df05fd57-6ac7-44a5-9775-e9913cc5ed58",
+   "osm": "w1346199029@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "e154db6a-e10e-4625-b81d-5c362d589a25",
+   "osm": "w1314730486@10",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "e2bfbb49-18e5-497b-b98e-b4e607a7b6e8",
+   "osm": "w1346070770@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "e34b87c8-a0f1-4f39-85bc-796ac04ab165",
+   "osm": "w1235547276@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T Üsküdar - Cevizli Tramvay Hattı"
+  },
+  {
+   "id": "e4dce664-b1be-4df9-b9c9-39399dcadbcc",
+   "osm": "w1235547267@12",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T Üsküdar - Cevizli Tramvay Hattı"
+  },
+  {
+   "id": "e61c13e6-71cb-4ff1-b2c5-c223053eedf1",
+   "osm": "w951483329@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "e7ef87ba-1579-4ff4-88e8-4e0e7ff25167",
+   "osm": "w1288998737@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Adapazarı-Kurtköy (Sabiha Gökçen Havalimanı) Arası YHT Hattı"
+  },
+  {
+   "id": "ebea1728-06a8-4c04-8838-2645ad3efd34",
+   "osm": "w1346058129@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "ef63fee7-efaf-4e2b-aedb-1f23dc485cde",
+   "osm": "w1346070769@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "f0527eba-3fe4-47c7-ad76-96c96df272cb",
+   "osm": "w1382591182@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "f268846a-9882-473d-84c3-b81ab209884c",
+   "osm": "w1246920248@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "f358a2bc-cfad-4f07-8f52-78da21552a32",
+   "osm": "w1346070771@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "f57846f4-be43-4b49-9336-8860bfdc8b8c",
+   "osm": "w857330566@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "fbb6943f-5a9b-42bd-af61-b0fc687c77e8",
+   "osm": "w968845396@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "fc7dce15-1c33-46af-94c5-25ee5e103bc5",
+   "osm": "w1553329765@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "fd388df0-8c63-4c54-84f4-a5579034279a",
+   "osm": "w968845400@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "fe3c4484-7758-499d-ad1e-2c3e5c0fe2a5",
+   "osm": "w1218377335@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  }
+ ],
+ "iskele_osm_yok": [
+  "Yemiş İskelesi"
+ ],
+ "mekan": {
+  "toplam": 569,
+  "eski_toplam": 569,
+  "konum_durumu": {
+   "turetilmis": 481,
+   "gercek": 57,
+   "elle": 31
+  },
+  "tasinan": [
+   {
+    "id": 1,
+    "ad": "Köfteci Yavuz'un Yeri",
+    "yerlesim_m": 50.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 2,
+    "ad": "Doyuran Ekmek Arası (DEA)",
+    "yerlesim_m": 37.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 3,
+    "ad": "Sallantı Balık-Ekmek Teknesi",
+    "yerlesim_m": 30.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 4,
+    "ad": "Pilavcı Kardeşler (Tavuksuz)",
+    "yerlesim_m": 35.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 5,
+    "ad": "Güvercin Çay Bahçesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 6,
+    "ad": "Tahtakale Okey & Gıybet Salonu",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7,
+    "ad": "Hasırcılar Kıraathanesi",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 8,
+    "ad": "Eminönü Han AVM",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 9,
+    "ad": "BUM Eminönü",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 11,
+    "ad": "Baharatçı Kemal & Oğulları",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 12,
+    "ad": "Lokumcu Hacı Sabri'nin Kuzeni",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 14,
+    "ad": "Güvercin yemi tezgâhı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 15,
+    "ad": "“3 lira 5 lira” tezgâhı",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 16,
+    "ad": "Çorapçı tezgâhı",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 17,
+    "ad": "Götür Mikro Depo",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 18,
+    "ad": "Hiç Bankası Eminönü Şubesi",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 19,
+    "ad": "Tarihi Yarımada Zabıta Amirliği (kurgusal)",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 22,
+    "ad": "Eminönü Bahis Büfesi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 24,
+    "ad": "T1 Sirkeci durağı",
+    "yerlesim_m": 24.0,
+    "durum": "gercek"
+   },
+   {
+    "id": 25,
+    "ad": "Marmaray Sirkeci",
+    "yerlesim_m": 42.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 27,
+    "ad": "Sirkeci Orient Pansiyon",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 28,
+    "ad": "Hocapaşa Berberi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 30,
+    "ad": "PTT Sirkeci",
+    "yerlesim_m": 24.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 35,
+    "ad": "Hipodrom",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 36,
+    "ad": "T1 Sultanahmet durağı",
+    "yerlesim_m": 24.7,
+    "durum": "gercek"
+   },
+   {
+    "id": 37,
+    "ad": "Kaçak rehber tuzağı",
+    "yerlesim_m": 332.2,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 38,
+    "ad": "Meşhur Kuru Köfte Ocağı",
+    "yerlesim_m": 134.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 39,
+    "ad": "Turistik Çatı Restoran",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 40,
+    "ad": "Hediyelik eşya dükkânı",
+    "yerlesim_m": 152.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 41,
+    "ad": "Sokak sanatçısı noktası",
+    "yerlesim_m": 135.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 44,
+    "ad": "Sahaflar Çarşısı",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 45,
+    "ad": "T1 Beyazıt durağı",
+    "yerlesim_m": 33.9,
+    "durum": "gercek"
+   },
+   {
+    "id": 46,
+    "ad": "İstanbul Üniversitesi kampüsü",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 47,
+    "ad": "Sahaflar Kıraathanesi",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 48,
+    "ad": "Kafein & Duman",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 49,
+    "ad": "Öğrenci Menü Evi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 52,
+    "ad": "Fotokopici ve kırtasiye",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 55,
+    "ad": "Eski Boza Evi",
+    "yerlesim_m": 81.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 56,
+    "ad": "Dershane Kıraathanesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 57,
+    "ad": "Vefa Manavı",
+    "yerlesim_m": 96.2,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 58,
+    "ad": "Vefa Emlak",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 59,
+    "ad": "Öğrenci apartı (arkadaş evi)",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 61,
+    "ad": "T1 Aksaray durağı",
+    "yerlesim_m": 18.0,
+    "durum": "gercek"
+   },
+   {
+    "id": 62,
+    "ad": "T1 Laleli durağı",
+    "yerlesim_m": 54.0,
+    "durum": "gercek"
+   },
+   {
+    "id": 63,
+    "ad": "Aksaray Pasaj Plaza AVM",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 64,
+    "ad": "Laleli Çarşı Merkezi",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 65,
+    "ad": "LC Kıyafet (Aksaray)",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 66,
+    "ad": "Laleli Toptancılar Sokağı",
+    "yerlesim_m": 30.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 69,
+    "ad": "Laleli Oteli",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 70,
+    "ad": "Hızlı Döner",
+    "yerlesim_m": 24.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 71,
+    "ad": "Toptancı kargo tıkanıklığı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 74,
+    "ad": "Pasaj Kahvehanesi (Sarı-Lacivert taraftar)",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 75,
+    "ad": "Davetçili Meyhane",
+    "yerlesim_m": 25.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 76,
+    "ad": "Kumkapı Meyhane Sokağı",
+    "yerlesim_m": 81.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 77,
+    "ad": "Yenikapı Aktarma Merkezi",
+    "yerlesim_m": 12.0,
+    "durum": "gercek"
+   },
+   {
+    "id": 78,
+    "ad": "Yenikapı İskelesi",
+    "yerlesim_m": 18.0,
+    "durum": "gercek"
+   },
+   {
+    "id": 79,
+    "ad": "Kumkapı Kıraathanesi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 84,
+    "ad": "Kumkapı Balıkçı tezgâhı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 85,
+    "ad": "Kumkapı Han AVM",
+    "yerlesim_m": 360.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 87,
+    "ad": "Balat Kahvecisi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 88,
+    "ad": "Balat Antikacısı",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 89,
+    "ad": "“Taşacak Bu Deniz” dizi seti (kurgusal)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 90,
+    "ad": "Balat Kebapçısı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 91,
+    "ad": "Teyze evi (Balat)",
+    "yerlesim_m": 21.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 92,
+    "ad": "Çapa Tıp Fakültesi",
+    "yerlesim_m": 64.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 93,
+    "ad": "Haseki Hastanesi",
+    "yerlesim_m": 46.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 94,
+    "ad": "Hastane Eczanesi",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 95,
+    "ad": "T1 Çapa durağı",
+    "yerlesim_m": 6.0,
+    "durum": "gercek"
+   },
+   {
+    "id": 96,
+    "ad": "Hastane Önü Lokantası",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 99,
+    "ad": "A-102 Çapa",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 101,
+    "ad": "Yedikule Hisarı ve Surlar",
+    "yerlesim_m": 12.0,
+    "durum": "gercek"
+   },
+   {
+    "id": 102,
+    "ad": "Yedikule Bostanı",
+    "yerlesim_m": 12.0,
+    "durum": "gercek"
+   },
+   {
+    "id": 103,
+    "ad": "Samatya Balıkçısı",
+    "yerlesim_m": 56.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 105,
+    "ad": "Samatya Halı Saha",
+    "yerlesim_m": 6.0,
+    "durum": "elle"
+   },
+   {
+    "id": 106,
+    "ad": "Samatya Cuma Pazarı",
+    "yerlesim_m": 33.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 107,
+    "ad": "Kuzen evi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 108,
+    "ad": "Samatya otobüs durağı",
+    "yerlesim_m": 6.0,
+    "durum": "elle"
+   },
+   {
+    "id": 109,
+    "ad": "Kariye ve Edirnekapı Surları",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 110,
+    "ad": "Karagümrük Mahalle Stadı (kurgusal takım)",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 111,
+    "ad": "Karagümrük Kırmızı-Siyah Kahvesi",
+    "yerlesim_m": 32.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 112,
+    "ad": "Karagümrük Pazarı",
+    "yerlesim_m": 48.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 113,
+    "ad": "Karagümrük Terzisi",
+    "yerlesim_m": 87.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 114,
+    "ad": "Gül Düğün Salonu",
+    "yerlesim_m": 124.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 115,
+    "ad": "Karagümrük Dershanesi",
+    "yerlesim_m": 78.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 116,
+    "ad": "Sultanahmet Karakolu",
+    "yerlesim_m": 122.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 117,
+    "ad": "Tarihi Yarımada Belediyesi (kurgusal)",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 118,
+    "ad": "Vergi Dairesi (Cağaloğlu)",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 120,
+    "ad": "Karaköy Meydanı ve Galata Köprüsü",
+    "yerlesim_m": 6.0,
+    "durum": "elle"
+   },
+   {
+    "id": 122,
+    "ad": "Bankalar Caddesi",
+    "yerlesim_m": 6.0,
+    "durum": "elle"
+   },
+   {
+    "id": 125,
+    "ad": "T1 Karaköy durağı",
+    "yerlesim_m": 8.5,
+    "durum": "gercek"
+   },
+   {
+    "id": 126,
+    "ad": "Rıhtım Usta Balık Lokantası",
+    "yerlesim_m": 30.0,
+    "durum": "elle"
+   },
+   {
+    "id": 128,
+    "ad": "Starkahve Karaköy",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 129,
+    "ad": "Galata Çatı Kafe",
+    "yerlesim_m": 48.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 130,
+    "ad": "Galataport AVM (lüks)",
+    "yerlesim_m": 80.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 131,
+    "ad": "Manisas ve Naykı Mağazası",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 132,
+    "ad": "Elmafon Mağazası",
+    "yerlesim_m": 42.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 133,
+    "ad": "Karaköy Hırdavatçısı",
+    "yerlesim_m": 26.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 135,
+    "ad": "Bug: Uçan bisiklet rampası",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 136,
+    "ad": "Galata Meyhanesi",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 137,
+    "ad": "BAM Karaköy",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 141,
+    "ad": "Balık Pazarı",
+    "yerlesim_m": 40.2,
+    "durum": "elle"
+   },
+   {
+    "id": 143,
+    "ad": "Aya Triada ve Sent Antuan çevresi",
+    "yerlesim_m": 12.0,
+    "durum": "elle"
+   },
+   {
+    "id": 146,
+    "ad": "Kokoreççi Geceyarısı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 147,
+    "ad": "Dönerci Hızır",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 149,
+    "ad": "Asmalımescit Meyhane Sokağı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 150,
+    "ad": "Boğaz'da Bir Yer (lüks)",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 152,
+    "ad": "Emekliler Meclisi Kıraathanesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 153,
+    "ad": "Taksim Pasajı AVM",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 154,
+    "ad": "Tünel Plaza AVM",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 155,
+    "ad": "MİGREN Express",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 156,
+    "ad": "Telefoncu: Elmafon ve Samsun Galaxy servisi",
+    "yerlesim_m": 30.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 157,
+    "ad": "İstiklal seyyar ve sokak sanatçısı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 158,
+    "ad": "Kaldırımda kafa atma",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 161,
+    "ad": "Bar Sokağı",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 164,
+    "ad": "Taksim metro (M2) ve F1 Füniküler",
+    "yerlesim_m": 19.0,
+    "durum": "elle"
+   },
+   {
+    "id": 168,
+    "ad": "Taksim Oteli",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 170,
+    "ad": "Taksim Pasaj Kafe",
+    "yerlesim_m": 21.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 171,
+    "ad": "A-102 Taksim",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 172,
+    "ad": "Beyoğlu Zabıta Amirliği (kurgusal)",
+    "yerlesim_m": 87.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 173,
+    "ad": "Taksim Karakolu",
+    "yerlesim_m": 36.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 176,
+    "ad": "Tophane Nargile Çarşısı",
+    "yerlesim_m": 6.0,
+    "durum": "elle"
+   },
+   {
+    "id": 180,
+    "ad": "Cihangir Laptop Kolonisi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 182,
+    "ad": "Cihangir Kahvaltıcısı",
+    "yerlesim_m": 277.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 183,
+    "ad": "Tophane Kumpircisi",
+    "yerlesim_m": 423.1,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 184,
+    "ad": "Emre'nin evi (Cihangir, çatı katı)",
+    "yerlesim_m": 451.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 185,
+    "ad": "BUM Cihangir",
+    "yerlesim_m": 42.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 188,
+    "ad": "Cihangir Berberi",
+    "yerlesim_m": 33.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 189,
+    "ad": "Cihangir Eczanesi",
+    "yerlesim_m": 85.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 190,
+    "ad": "Cihangir Pansiyon",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 193,
+    "ad": "Ev Yemekleri Lokantası",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 194,
+    "ad": "Dolapdere Mor-Beyaz Kahvehanesi",
+    "yerlesim_m": 24.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 195,
+    "ad": "Dolapdere Sanayi Çarşısı",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 196,
+    "ad": "Doktordan Temiz Oto Galeri",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 197,
+    "ad": "Oto Sanayi Tamircisi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 199,
+    "ad": "Tarlabaşı Ortaokulu (kurgusal)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 202,
+    "ad": "Kasımpaşa Kahvesi",
+    "yerlesim_m": 54.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 203,
+    "ad": "Kasımpaşa Pazarı",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 205,
+    "ad": "Kasımpaşa Lisesi (kurgusal)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 206,
+    "ad": "Tepebaşı Tiyatrosu (kurgusal)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 207,
+    "ad": "Kasımpaşa Karakolu",
+    "yerlesim_m": 46.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 211,
+    "ad": "Kartaltaş Taraftar Kahvesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 212,
+    "ad": "Beşiktaş Balık Ekmek",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 214,
+    "ad": "Akar Plaza AVM (kurgusal)",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 215,
+    "ad": "Maç günü taraftar kalabalığı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 216,
+    "ad": "Beşiktaş Bar Sokağı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 217,
+    "ad": "Atkı ve forma tezgâhı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 219,
+    "ad": "Kadıköy Rıhtım ve Çarşı",
+    "yerlesim_m": 13.4,
+    "durum": "gercek"
+   },
+   {
+    "id": 220,
+    "ad": "Kadıköy İskelesi",
+    "yerlesim_m": 8.5,
+    "durum": "gercek"
+   },
+   {
+    "id": 223,
+    "ad": "Balıkçılar Çarşısı Lokantaları",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 224,
+    "ad": "Anadolu Sofrası",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 225,
+    "ad": "Kadıköy Kokoreççisi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 227,
+    "ad": "Starkahve Kadıköy",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 229,
+    "ad": "Kadıköy Salı Pazarı",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 230,
+    "ad": "MİGREN Kadıköy",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 231,
+    "ad": "Sahaf Dükkânı",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 233,
+    "ad": "Vapur iskelesi kalabalığı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 234,
+    "ad": "Kadıköy Zabıta Amirliği (kurgusal)",
+    "yerlesim_m": 114.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 235,
+    "ad": "Anadolu Yakası Belediyesi (kurgusal)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 236,
+    "ad": "PTT Kadıköy",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 238,
+    "ad": "Moda Çay Bahçesi",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 240,
+    "ad": "Moda Dondurmacısı",
+    "yerlesim_m": 115.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 242,
+    "ad": "Moda Halı Saha",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 243,
+    "ad": "Teyze evi (Anadolu yakası)",
+    "yerlesim_m": 97.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 245,
+    "ad": "Moda Kuaförü",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 246,
+    "ad": "Moda gençleri gürültü şikâyeti",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 247,
+    "ad": "Bug: Çay bardağında duran NPC",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 248,
+    "ad": "Moda Lisesi (kurgusal)",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 249,
+    "ad": "Kadıköy Pasaj Plaza AVM",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 250,
+    "ad": "Bahariye Çarşı AVM",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 253,
+    "ad": "T3 Nostaljik Tramvay durağı",
+    "yerlesim_m": 6.0,
+    "durum": "elle"
+   },
+   {
+    "id": 254,
+    "ad": "Starkahve Bahariye",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 255,
+    "ad": "Bahariye Dönerci",
+    "yerlesim_m": 25.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 257,
+    "ad": "Kadıköy Barlar Sokağı",
+    "yerlesim_m": 33.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 259,
+    "ad": "Mikros Bahariye",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 260,
+    "ad": "Bahariye Terzisi",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 261,
+    "ad": "Kadıköy Şifa Hastanesi (kurgusal)",
+    "yerlesim_m": 40.2,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 262,
+    "ad": "Arkadaş evi (Bahariye)",
+    "yerlesim_m": 59.1,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 263,
+    "ad": "Yıldız Düğün Salonu",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 266,
+    "ad": "Atabahçe Taraftar Kahvesi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 267,
+    "ad": "Stat Önü Tostçusu",
+    "yerlesim_m": 63.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 270,
+    "ad": "Atkı ve forma tezgâhı",
+    "yerlesim_m": 30.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 271,
+    "ad": "Yeldeğirmeni Lokantası",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 272,
+    "ad": "Yeldeğirmeni Tamircisi",
+    "yerlesim_m": 30.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 273,
+    "ad": "Yeldeğirmeni Okey Kahvesi",
+    "yerlesim_m": 26.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 274,
+    "ad": "Yeldeğirmeni Bakkalı",
+    "yerlesim_m": 36.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 277,
+    "ad": "Yeldeğirmeni İlkokulu (kurgusal)",
+    "yerlesim_m": 86.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 278,
+    "ad": "Oyuncunun ikinci ev (kurgusal kiralık)",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 279,
+    "ad": "Atakan Fast Food (Eminönü iskele şubesi)",
+    "yerlesim_m": 43.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 280,
+    "ad": "Atakan Fast Food (Beyazıt şubesi)",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 281,
+    "ad": "Atakan Fast Food (Taksim şubesi)",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 282,
+    "ad": "Atakan Fast Food (Beşiktaş şubesi)",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 285,
+    "ad": "BUM Samatya",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 286,
+    "ad": "Mikros Dolapdere",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 287,
+    "ad": "ŞOK-EDİCİ Kasımpaşa",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 288,
+    "ad": "Mikros Moda",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 292,
+    "ad": "Unkapanı Kıraathanesi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 293,
+    "ad": "Gülhane Çay Bahçesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 295,
+    "ad": "Yenikapı Sarı-Kırmızı Kahvesi",
+    "yerlesim_m": 121.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 296,
+    "ad": "Kumkapı Çay Ocağı",
+    "yerlesim_m": 132.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 297,
+    "ad": "Çapa Öğrenci Kıraathanesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 298,
+    "ad": "Aksaray Kebapçısı",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 299,
+    "ad": "Samatya Pidecisi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 300,
+    "ad": "Galata Kıraathanesi",
+    "yerlesim_m": 120.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 301,
+    "ad": "Çukurcuma Kahvesi",
+    "yerlesim_m": 187.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 302,
+    "ad": "Kasımpaşa Kıraathanesi",
+    "yerlesim_m": 36.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 303,
+    "ad": "Tarlabaşı Çay Ocağı",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 304,
+    "ad": "Cihangir Çay Bahçesi",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 305,
+    "ad": "Taksim Kıraathanesi",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 306,
+    "ad": "Tünel Lokantası",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 307,
+    "ad": "Kabataş Balıkçısı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 308,
+    "ad": "Dolapdere Kebapçısı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 309,
+    "ad": "Moda Kıraathanesi",
+    "yerlesim_m": 322.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 310,
+    "ad": "Kadıköy Çay Bahçesi",
+    "yerlesim_m": 33.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 311,
+    "ad": "Yeldeğirmeni Kıraathanesi",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 312,
+    "ad": "Caddebostan Kahvesi",
+    "yerlesim_m": 38.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 313,
+    "ad": "Kadıköy Pidecisi",
+    "yerlesim_m": 118.2,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 314,
+    "ad": "Fenerbahçe Balıkçısı",
+    "yerlesim_m": 144.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 315,
+    "ad": "Beşiktaş Kıraathanesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 316,
+    "ad": "Beşiktaş Çay Bahçesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 317,
+    "ad": "Çarşamba Pazarı (pazar simülatörü)",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 318,
+    "ad": "Eminönü Esnaf Çarşısı (pazar simülatörü)",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 319,
+    "ad": "Cihangir Cumartesi Pazarı (pazar simülatörü)",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 320,
+    "ad": "Maç sonrası taraftar kavgası (Kartaltaş)",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 321,
+    "ad": "Maç sonrası taraftar kavgası (Atabahçe)",
+    "yerlesim_m": 180.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 322,
+    "ad": "Devriye: sokağa taşan sandalye ve masa",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 323,
+    "ad": "Devriye: kafe sandalyesi toplama",
+    "yerlesim_m": 67.1,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 328,
+    "ad": "Oyuncunun evi (Cankurtaran, kiralık daire)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 329,
+    "ad": "Ev sahibi kapı kilidi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 333,
+    "ad": "BinBen İstasyonu #4",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 340,
+    "ad": "Martaş İstasyonu #11",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 348,
+    "ad": "BinBen İstasyonu #19",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 349,
+    "ad": "Martaş İstasyonu #20",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 350,
+    "ad": "BinBen İstasyonu #21",
+    "yerlesim_m": 48.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 355,
+    "ad": "Mısır Çarşısı",
+    "yerlesim_m": 13.4,
+    "durum": "gercek"
+   },
+   {
+    "id": 359,
+    "ad": "Hasköy İskelesi",
+    "yerlesim_m": 6.0,
+    "durum": "gercek"
+   },
+   {
+    "id": 361,
+    "ad": "Cevahirli AVM (kurgusal)",
+    "yerlesim_m": 166.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 362,
+    "ad": "Mecidiyeköy Kokoreççisi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 364,
+    "ad": "Köprü altı kılıf tezgâhı",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 366,
+    "ad": "Kestane kebap tezgâhı",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 367,
+    "ad": "Şişli Zabıta Ek Amirliği (kurgusal)",
+    "yerlesim_m": 49.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 368,
+    "ad": "Safir Kulesi",
+    "yerlesim_m": 6.0,
+    "durum": "elle"
+   },
+   {
+    "id": 369,
+    "ad": "Büyükdere İkiz Kulesi",
+    "yerlesim_m": 21.6,
+    "durum": "elle"
+   },
+   {
+    "id": 371,
+    "ad": "Detoks Salata Bar",
+    "yerlesim_m": 21.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 372,
+    "ad": "Üçüncü Dalga Kahvecisi",
+    "yerlesim_m": 30.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 373,
+    "ad": "Plaza girişi broşür standı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 374,
+    "ad": "Seyyar saat-gözlük tezgâhı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 375,
+    "ad": "Esnaf Bankası Aksaray Şubesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 376,
+    "ad": "Halkın Bankası Beyazıt Şubesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 377,
+    "ad": "Boğaziçi Katılım Sirkeci Şubesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 378,
+    "ad": "Lale Bank Karaköy Şubesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 379,
+    "ad": "Kumbara Bankası İstiklal Şubesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 380,
+    "ad": "Martı Bank Taksim Şubesi",
+    "yerlesim_m": 61.2,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 381,
+    "ad": "Esnaf Bankası Kadıköy Şubesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 382,
+    "ad": "Halkın Bankası Beşiktaş Şubesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 383,
+    "ad": "Çınar Katılım Mecidiyeköy Şubesi",
+    "yerlesim_m": 108.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 384,
+    "ad": "Kumbara Bankası Bahariye Şubesi",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 385,
+    "ad": "Halkın Bankası Üsküdar Şubesi",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 386,
+    "ad": "Lale Bank Çapa Şubesi",
+    "yerlesim_m": 32.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 387,
+    "ad": "Esnaf Bankası Fatih Şubesi",
+    "yerlesim_m": 138.1,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 388,
+    "ad": "Martı Bank Kumkapı Şubesi",
+    "yerlesim_m": 48.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 389,
+    "ad": "Boğaziçi Katılım Zincirlikuyu Şubesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 390,
+    "ad": "Süleymaniye İlkokulu (kurgusal)",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 391,
+    "ad": "Balat Ortaokulu (kurgusal)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 393,
+    "ad": "Kumkapı Lisesi (kurgusal)",
+    "yerlesim_m": 43.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 394,
+    "ad": "Beyazıt Ortaokulu (kurgusal)",
+    "yerlesim_m": 24.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 395,
+    "ad": "Aksaray İlkokulu (kurgusal)",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 397,
+    "ad": "Kadıköy Lisesi (kurgusal)",
+    "yerlesim_m": 24.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 398,
+    "ad": "Demir Fitness",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 399,
+    "ad": "FormAl Spor Merkezi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 401,
+    "ad": "Bahariye Fitness",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 403,
+    "ad": "Vefa Gym",
+    "yerlesim_m": 25.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 404,
+    "ad": "Şehremini Spor Salonu",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 405,
+    "ad": "Taksim Fitness Club",
+    "yerlesim_m": 61.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 407,
+    "ad": "Şifa Eczanesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 408,
+    "ad": "Laleli Eczanesi",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 409,
+    "ad": "Beyazıt Eczanesi",
+    "yerlesim_m": 42.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 410,
+    "ad": "Vefa Eczanesi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 411,
+    "ad": "Balat Eczanesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 412,
+    "ad": "Kumkapı Eczanesi",
+    "yerlesim_m": 38.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 413,
+    "ad": "Samatya Eczanesi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 415,
+    "ad": "Kadıköy Merkez Eczanesi",
+    "yerlesim_m": 43.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 416,
+    "ad": "Beşiktaş Eczanesi",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 417,
+    "ad": "Taksim Eczanesi",
+    "yerlesim_m": 96.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 418,
+    "ad": "Mahmutpaşa İş Hanı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 419,
+    "ad": "Aksaray Ticaret Merkezi",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 421,
+    "ad": "Beyazıt İş Merkezi",
+    "yerlesim_m": 33.9,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 423,
+    "ad": "Çapa Tıp İş Merkezi",
+    "yerlesim_m": 21.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 424,
+    "ad": "Kumkapı Çarşı Hanı",
+    "yerlesim_m": 30.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 425,
+    "ad": "Kadıköy Söğütlü İş Merkezi",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 426,
+    "ad": "Beşiktaş Çarşı İş Merkezi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 427,
+    "ad": "Mecidiyeköy Kule İş Merkezi",
+    "yerlesim_m": 83.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 428,
+    "ad": "Taksim Sıraselviler İş Hanı",
+    "yerlesim_m": 72.2,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 429,
+    "ad": "Mollafenari Mahallesi Muhtarlığı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 430,
+    "ad": "Mimar Kemalettin Mahallesi Muhtarlığı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 431,
+    "ad": "Balat Mahallesi Muhtarlığı",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 432,
+    "ad": "Kumkapı Mahallesi Muhtarlığı",
+    "yerlesim_m": 61.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 433,
+    "ad": "Süleymaniye Mahallesi Muhtarlığı",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 434,
+    "ad": "Kemankeş Mahallesi Muhtarlığı",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 437,
+    "ad": "Çapa Kırtasiye",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 438,
+    "ad": "Kumkapı Terzisi",
+    "yerlesim_m": 42.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 440,
+    "ad": "Beyazıt Kundura Tamir",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 442,
+    "ad": "Eminönü Çilingir ve Anahtar",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 443,
+    "ad": "Balat Çilingir",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 444,
+    "ad": "Tahtakale Nalbur ve Hırdavat",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 445,
+    "ad": "Aksaray Nalburiye",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 447,
+    "ad": "Beyazıt Kuru Temizleme",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 448,
+    "ad": "Vefa Çamaşırhane",
+    "yerlesim_m": 21.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 450,
+    "ad": "Aksaray Emlak",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 453,
+    "ad": "Kapalıçarşı Döviz ve Altın",
+    "yerlesim_m": 30.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 454,
+    "ad": "Laleli Döviz",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 455,
+    "ad": "Nuruosmaniye Kuyumcusu",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 456,
+    "ad": "Mahmutpaşa Kuyumculuk",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 457,
+    "ad": "Aksaray Kuyumcu",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 458,
+    "ad": "Samatya Kuyumcusu",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 459,
+    "ad": "Vefa Çifte Hamamı",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 460,
+    "ad": "Kubbeli Hamam",
+    "yerlesim_m": 21.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 462,
+    "ad": "Yeldeğirmeni Eski Hamam",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 463,
+    "ad": "Kasımpaşa Kurna Hamamı",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 464,
+    "ad": "Opat Benzin İstasyonu (Aksaray)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 465,
+    "ad": "Şel Benzin İstasyonu (Barbaros)",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 467,
+    "ad": "Kumkapı Oto Elektrik",
+    "yerlesim_m": 63.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 468,
+    "ad": "Karagümrük Oto Tamir",
+    "yerlesim_m": 66.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 469,
+    "ad": "Çapa İnternet Kafe",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 470,
+    "ad": "Samatya PS Salonu",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 471,
+    "ad": "Süleymaniye Mahalle Kütüphanesi",
+    "yerlesim_m": 21.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 472,
+    "ad": "Beyazıt Öğrenci Kütüphanesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 474,
+    "ad": "Samatya Kapalı Halı Saha",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 475,
+    "ad": "Kumkapı Kapalı Halı Saha",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 476,
+    "ad": "Karagümrük Kapalı Halı Saha",
+    "yerlesim_m": 126.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7001,
+    "ad": "Kahve Durağı Kafe",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7002,
+    "ad": "Dostlar Okey Salonu",
+    "yerlesim_m": 30.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7003,
+    "ad": "Dürümcü Döner",
+    "yerlesim_m": 55.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7004,
+    "ad": "Mecidiyeköy Kafe",
+    "yerlesim_m": 25.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7005,
+    "ad": "Taş Fırın Pide",
+    "yerlesim_m": 470.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7006,
+    "ad": "Aksaray Kıraathanesi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7007,
+    "ad": "Sabah Fırını",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7008,
+    "ad": "Usta Balıkçı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7009,
+    "ad": "Sultanahmet Kebapçısı",
+    "yerlesim_m": 72.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7010,
+    "ad": "Tencere Yemek Sofrası",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7011,
+    "ad": "Hacı Usta Lokanta",
+    "yerlesim_m": 45.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7012,
+    "ad": "Karaköy Meyhanesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7013,
+    "ad": "İstiklal Börekçisi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7014,
+    "ad": "Emekliler Kahvehanesi",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7015,
+    "ad": "Köşe Pide Salonu",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7016,
+    "ad": "Zincirlikuyu Börekçisi",
+    "yerlesim_m": 54.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7018,
+    "ad": "Kasımpaşa Esnaf Lokantası",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7019,
+    "ad": "Köz Ocakbaşı Kebap",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7020,
+    "ad": "Mahalle Meyhanesi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7021,
+    "ad": "Taksim Meyhanesi",
+    "yerlesim_m": 24.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7022,
+    "ad": "Fincan Kafe",
+    "yerlesim_m": 550.7,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7023,
+    "ad": "Eminönü Esnaf Lokantası",
+    "yerlesim_m": 38.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7025,
+    "ad": "Eski Dostlar Meyhane",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7026,
+    "ad": "Izgara Köfte Evi",
+    "yerlesim_m": 24.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7027,
+    "ad": "Usta Balıkçı Karaköy",
+    "yerlesim_m": 38.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7028,
+    "ad": "Köşebaşı Kahvesi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7029,
+    "ad": "Arka Sokak Kafe",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7030,
+    "ad": "Beyazıt Kebapçısı",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7031,
+    "ad": "Gece Kokoreç",
+    "yerlesim_m": 36.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7032,
+    "ad": "Beyazıt Kıraathanesi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7034,
+    "ad": "Mahalle Kahvesi",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7035,
+    "ad": "İstiklal Kafe",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7036,
+    "ad": "Dostlar Okey Salonu Taksim",
+    "yerlesim_m": 35.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7037,
+    "ad": "Köz Ocakbaşı Kebap Aksaray",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7038,
+    "ad": "Cihangir Kıraathanesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7039,
+    "ad": "Süleymaniye Meyhanesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7040,
+    "ad": "İstiklal Kıraathanesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7041,
+    "ad": "Süleymaniye Börekçisi",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7042,
+    "ad": "Emekliler Kahvehanesi Taksim",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7043,
+    "ad": "Hacı Usta Lokanta Eminönü",
+    "yerlesim_m": 38.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7044,
+    "ad": "Beşiktaş Esnaf Lokantası",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7045,
+    "ad": "Çapa Meyhanesi",
+    "yerlesim_m": 72.2,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7047,
+    "ad": "Beşiktaş Meyhanesi",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7048,
+    "ad": "Köşebaşı Kahvesi Cihangir",
+    "yerlesim_m": 99.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7049,
+    "ad": "Eminönü Kıraathanesi",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7050,
+    "ad": "Çapa Kebapçısı",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7051,
+    "ad": "Sirkeci Esnaf Lokantası",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7053,
+    "ad": "Çapa Kıraathanesi",
+    "yerlesim_m": 21.6,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7054,
+    "ad": "Bisküvi Pastane",
+    "yerlesim_m": 63.8,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7055,
+    "ad": "Mahalle Kahvesi Kasımpaşa",
+    "yerlesim_m": 186.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7101,
+    "ad": "Mahalle Berberi (Beşiktaş)",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7105,
+    "ad": "Mahalle Berberi (Süleymaniye)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7106,
+    "ad": "Bukle Bayan Kuaförü",
+    "yerlesim_m": 8.5,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7107,
+    "ad": "Fön & Fırça Kuaför",
+    "yerlesim_m": 35.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7108,
+    "ad": "Aksaray Berberi",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7109,
+    "ad": "Kral Makas Erkek Kuaförü",
+    "yerlesim_m": 431.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7110,
+    "ad": "Bıyık Usta Berber",
+    "yerlesim_m": 40.2,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7111,
+    "ad": "Işıltı Bayan Kuaförü",
+    "yerlesim_m": 619.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7112,
+    "ad": "Beşiktaş Berberi",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7114,
+    "ad": "Jilet Berber Salonu",
+    "yerlesim_m": 199.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7116,
+    "ad": "Mahalle Berberi (Beyazıt)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7117,
+    "ad": "Mecidiyeköy Berberi",
+    "yerlesim_m": 114.2,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7118,
+    "ad": "Saç Tasarım Kuaför",
+    "yerlesim_m": 110.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7119,
+    "ad": "Gelin Başı Kuaför (Eminönü)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7120,
+    "ad": "Mahalle Berberi (Mecidiyeköy)",
+    "yerlesim_m": 13.4,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7121,
+    "ad": "Mahalle Berberi (Kasımpaşa)",
+    "yerlesim_m": 51.3,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7122,
+    "ad": "Gelin Başı Kuaför (Karaköy)",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7123,
+    "ad": "İstiklal Berberi",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7124,
+    "ad": "Mahalle Berberi (Taksim)",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7125,
+    "ad": "Mahalle Berberi (Karaköy)",
+    "yerlesim_m": 6.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7126,
+    "ad": "Çapa Berberi",
+    "yerlesim_m": 17.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7128,
+    "ad": "Kral Makas Erkek Kuaförü Kasımpaşa",
+    "yerlesim_m": 12.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7129,
+    "ad": "Gelin Başı Kuaför (Tarlabaşı)",
+    "yerlesim_m": 18.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7130,
+    "ad": "Gelin Başı Kuaför (Cihangir)",
+    "yerlesim_m": 19.0,
+    "durum": "turetilmis"
+   },
+   {
+    "id": 7132,
+    "ad": "Gelin Başı Kuaför (Yamaçtepe)",
+    "yerlesim_m": 25.5,
+    "durum": "turetilmis"
+   }
+  ]
+ },
+ "hat": {
+  "eksik": [
+   "dis1",
+   "dis2",
+   "dis3",
+   "dis4"
+  ],
+  "toplam": 196
+ },
+ "hata": []
+}

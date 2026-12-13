@@ -159,15 +159,15 @@ LINES = {
     'antalya': {
         'a_vapur1': ([422, 304], [612, 318], ['Kaleiçi Yat Limanı', 'Düden açıkları']),
     },
-    # v441 gerçek ölçekli İstanbul: eski İstanbul hatları, uçlar aynı mekân kimlikleri; Moda/Harem/Sirkeci gerçek iskele noktası.
+    # v441 gerçek ölçekli İstanbul: eski İstanbul hatları, uçlar aynı mekân kimlikleri; Moda/Harem/Sirkeci: OSM ferry_terminal karo konumu (tools/harita/proj.py ızgarası).
     # Haliç'te vapur köprü altından geçemediği için yalnız Atatürk Köprüsü batısındaki bacaklar.
     'istanbul_gercek': {
         'vapur1': (123, 220, ['Karaköy', 'Kadıköy'], 'Vapur: Karaköy–Kadıköy', 'Simit, çay, martı. Kent Hatları\'nın en kalabalık yaka değişimi.'),
-        'vapur2': (123, [1473, 1698], ['Karaköy', 'Moda']),
+        'vapur2': (123, [1577, 2465], ['Karaköy', 'Moda']),
         'vapur3': (178, 220, ['Kabataş', 'Kadıköy']),
         'vapur4': (209, 351, ['Beşiktaş', 'Üsküdar'], 'Vapur: Beşiktaş–Üsküdar', 'Boğaz\'ın iki yakası arasında en kısa çay molası.'),
         'vapur5': (351, 123, ['Üsküdar', 'Karaköy'], 'Vapur: Üsküdar–Karaköy', 'Kız Kulesi\'nin önünden geçen hat. Martılar bu hatta daha cesur.'),
-        'vapur6': ([1361, 1208], [854, 1050], ['Harem', 'Sirkeci'], 'Araba Vapuru: Harem–Sirkeci', 'Arabanla karşıya geç: güvertede park, cama gelen çay, kornasız yarım saat.'),
+        'vapur6': ([1363, 1875], [895, 1764], ['Harem', 'Sirkeci'], 'Araba Vapuru: Harem–Sirkeci', 'Arabanla karşıya geç: güvertede park, cama gelen çay, kornasız yarım saat.'),
         'vapur7': (20, 220, ['Eminönü', 'Kadıköy'], 'Vapur: Eminönü–Kadıköy', 'Mısır Çarşısı kokusundan Moda rüzgârına: Tarihi Yarımada\'nın klasik hattı.'),
         'vapur8': (20, 351, ['Eminönü', 'Üsküdar'], 'Vapur: Eminönü–Üsküdar', 'Galata Köprüsü\'nün altından çıkıp Kız Kulesi\'ne selam veren kısa sefer.'),
         'vapur10': (357, 358, ['Kasımpaşa', 'Balat'], 'Haliç Hattı: Kasımpaşa–Balat', 'Haliç\'i çaprazlama geçen kısa sefer. Renkli evler pencereden el sallar.'),

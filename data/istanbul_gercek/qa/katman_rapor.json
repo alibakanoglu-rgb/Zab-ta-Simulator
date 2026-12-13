@@ -1,0 +1,964 @@
+{
+ "uyari": [],
+ "sayim": {
+  "maske_kara": 6371300,
+  "kara_poligon": 19,
+  "maske_yol_tasit": 596255,
+  "maske_yol_sokak": 1039152,
+  "maske_yol_yaya": 188220,
+  "maske_kaldirim_turetilmis": 141450,
+  "maske_kopru": 24771,
+  "maske_meydan": 17674,
+  "tunel_ya_da_yeralti_yol_segmenti": 1429,
+  "maske_ray_yuzey": 29680,
+  "maske_ray_yukseltilmis": 180,
+  "ray_segment": {
+   "yuzey": 154,
+   "yeralti": 150,
+   "yukseltilmis": 5
+  },
+  "maske_yesil": 1329721,
+  "maske_saha": 30813,
+  "maske_ulasim_rezerv": 26062,
+  "maske_iskele": 1913,
+  "ulasim_nesne": {
+   "bus_station": 41,
+   "bus_stop": 3478,
+   "ferry_terminal": 109,
+   "pier": 86,
+   "platform": 318,
+   "railway_station": 28,
+   "subway_station": 56
+  },
+  "maske_kapalicarsi": 1133,
+  "maske_landmark_kampus": 559907,
+  "maske_bina_osm": 1358063,
+  "maske_bina_ml": 238333,
+  "bina": {
+   "osm": 202915,
+   "ml": 47267,
+   "kat_gercek": 9902,
+   "kat_yukseklikten": 535,
+   "kat_yok": 239745,
+   "yeralti": 261
+  },
+  "bos_karo_yaya_turetilmis": 593593,
+  "bos_karo_bahce_turetilmis": 1341638,
+  "park_ici_gercek_bina_karo": 15145,
+  "prosedurel_bina_karo": 0,
+  "cakisma_bina_su": 0,
+  "cakisma_bina_yol": 0,
+  "cakisma_bina_ray": 0,
+  "cakisma_bina_ulasim": 0,
+  "karo": {
+   "su": 2570095,
+   "sokak": 1814855,
+   "meydan": 22939,
+   "bina": 1394601,
+   "park": 2472926,
+   "yol": 590323,
+   "ray": 22435,
+   "kopru": 3853,
+   "rihtim": 1137,
+   "kilitli": 24015,
+   "saha": 29206
+  }
+ },
+ "kaynak_disi": {},
+ "atlanan": [
+  {
+   "id": "038f4a38-ae97-47e6-8a99-c7aa53f5db8a",
+   "osm": "w951483328@8",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "0aa353b9-80bf-4d5e-9649-92828c33e575",
+   "osm": "w951483327@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "0bfc8a6e-76bb-4379-8548-5795bfdc1d52",
+   "osm": "w1346070763@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "0c9355b9-8130-43da-a0c1-782686cbee20",
+   "osm": "w1124082312@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "0dacf7fd-2ef5-441b-9f84-6627380a89b7",
+   "osm": "w809589799@32",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M13 Yenidoğan - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "0e59d7b6-527a-4ee9-acd9-7916731d106a",
+   "osm": "w1289167656@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "İstanbul Kuzey Demiryolu Geçişi (INRAIL)"
+  },
+  {
+   "id": "0f59dd24-2ef2-4218-97b9-bd72626d1a47",
+   "osm": "w1346058130@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "10b323ef-a0d0-4f8b-8bb5-a6e6d6647373",
+   "osm": "w1346058136@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "1576d0ea-ee4e-46f1-b007-eaba16b5a082",
+   "osm": "w1382591181@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "16eb0eeb-5690-4025-90e6-a2b6aaf4b14a",
+   "osm": "w1218841090@17",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Haydarpaşa Tren Feribotu Yolu"
+  },
+  {
+   "id": "17e28d56-2153-47ef-8c9a-97d628061656",
+   "osm": "w1276782985@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M20 TÜYAP-İncirli Metro Hattı"
+  },
+  {
+   "id": "191f6e2a-2690-4c72-b6eb-afc8b9ab2283",
+   "osm": "w958808442@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "19e284e1-ed09-467b-8fd1-e3d401231777",
+   "osm": "w1346070767@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "1b752ceb-7d5b-47f5-a126-a70157a2633e",
+   "osm": "w1217317875@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "F Yıldız - Ortaköy Füniküler Hattı"
+  },
+  {
+   "id": "1b9a00ae-616f-4cf9-9fed-a3752d5f372d",
+   "osm": "w1218377361@16",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Hayrdarpaşa Garı Manevra Hattı"
+  },
+  {
+   "id": "1c88a64a-577e-41b2-8459-7ffb7c610dff",
+   "osm": "w1548980503@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "1d63d0f7-2233-47a7-be68-a706d949c60b",
+   "osm": "w1276782984@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 İncirli-Yenikapı Uzatması"
+  },
+  {
+   "id": "1db98e35-955e-4342-82fb-720e13272bdc",
+   "osm": "w968845397@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "2129dcd7-c035-4b8e-9d39-effaa7de9d6c",
+   "osm": "w969298761@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "22a6229a-31b3-4aa2-ac9a-9dbd41814a90",
+   "osm": "w1482298940@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "23a67f3f-abab-4b9f-862a-87879d4ac351",
+   "osm": "w1482298938@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "244151f1-7d41-46ae-b8f6-d72b518d7705",
+   "osm": "w1218377349@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "248092b2-ea7a-4dc2-8f52-4dd7e9a47238",
+   "osm": "w1278781277@12",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "İstanbul-Ankara Demiryolu"
+  },
+  {
+   "id": "27c8fdb4-b78d-48be-8f70-33bf5774da93",
+   "osm": "w1558381397@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "29cc0f14-510a-49bd-a36c-31bca81d9dee",
+   "osm": "w1319880885@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M Vezneciler - Fenertepe Metro Hattı"
+  },
+  {
+   "id": "29d25620-0001-4f2a-9032-e359e017f8c3",
+   "osm": "r18946818@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İncirli - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "2bd5420c-28c5-41a8-90fb-ea02b187d537",
+   "osm": "w1482298937@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "2c3b721b-24f3-41de-8b20-97b93ebbfd60",
+   "osm": "w1218377340@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "2e7f9b0c-9c03-456b-ad49-c4025b66d3e7",
+   "osm": "w1312208486@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "32904cad-69ed-43fc-ad61-681202bcc2ae",
+   "osm": "w1346070765@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "33348db9-1c0a-4d45-9f74-20bbb96a551a",
+   "osm": "w830322310@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "334ee799-aafb-4807-8343-72ad9f1b68af",
+   "osm": "w43942872@27",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "İstanbul-Ankara demiryolu"
+  },
+  {
+   "id": "3403d51c-903e-48d3-8dc2-89d9e47abc44",
+   "osm": "w969298763@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "38346466-f38d-46f1-82db-ac1c6ee60149",
+   "osm": "w830322311@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "3971d20b-b546-4688-8460-975f49b7b3ba",
+   "osm": "w1558381398@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "3a6f3b37-b7ed-462b-a0fd-408d28442e85",
+   "osm": "w1217274774@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İTÜ - Kağıthane Metro Hattı"
+  },
+  {
+   "id": "3ae605f7-0c09-4291-a154-09410130a9f0",
+   "osm": "w864151255@13",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M7 Mahmutbey - Kabataş Metro Hattı"
+  },
+  {
+   "id": "3c434b86-790c-4804-a883-235ed2a735dd",
+   "osm": "w1482298942@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "3c4ccdcf-9749-4535-84dc-f88134821948",
+   "osm": "w951483323@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "3ee8c8fd-7d1d-4d8b-96b3-42423e32056e",
+   "osm": "w1314732600@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "43c81c11-d732-4b53-9528-3e8c5b9bbc7e",
+   "osm": "w968845393@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "43f844c7-45f1-4a2e-9830-2dff7c1b59c9",
+   "osm": "w1312211332@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "471c9e41-53b2-4bd7-a234-bcc3f2dc426e",
+   "osm": "w1346058134@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "47739ccd-146f-41cf-9469-ef79b38cdafc",
+   "osm": "w1358230946@10",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Adapazarı-Kurtköy (Sabiha Gökçen Havalimanı) Arası YHT Hattı"
+  },
+  {
+   "id": "480b2d8f-93e7-4b4f-863b-a170cd6a09e1",
+   "osm": "w1346058131@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "4dad5433-2840-4136-a4c5-24b9643d3e6a",
+   "osm": "w968813044@13",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M11 Gayrettepe - İstanbul Havalimanı Metro Hattı"
+  },
+  {
+   "id": "4e8f9a72-1962-44af-a4b2-43ebd822a55c",
+   "osm": "w1346070768@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "4ed87f6a-53e4-4abd-8b80-87955cc2278f",
+   "osm": "w1564703562@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "4f249e87-3a72-4d29-ab2e-6179b805c48d",
+   "osm": "w1236894712@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7"
+  },
+  {
+   "id": "505bf9ee-aa83-4748-9e6c-66daa4f65fe6",
+   "osm": "w1346058127@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "513d27e4-aac0-4355-92ad-d30b4c7ff607",
+   "osm": "w1382591177@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "532d227e-c47d-4dc4-84ba-6dadbff7fdbd",
+   "osm": "w951483322@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "54e25090-4ba5-43a7-bc60-b588c89d082b",
+   "osm": "w1218377352@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "554df396-ddd2-4ddb-8dd3-813b71ccf819",
+   "osm": "w1382591179@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "5597e438-4617-4eab-9b1a-83842ea769bf",
+   "osm": "w1312208487@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "590db37e-8847-4159-ad56-79ba3ddbcf13",
+   "osm": "w1108299769@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İncirli - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "5928fc9e-4bda-4711-833b-c2bafac5ab2a",
+   "osm": "w968845392@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "59fee308-03c2-4abf-b6d2-8ef10e75abb4",
+   "osm": "w1382591174@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "5a1bd0b6-faf2-43d5-af73-41c1309b0134",
+   "osm": "w1246920249@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "5a84f3c5-734d-42d4-b6dd-27f090291361",
+   "osm": "w1382591190@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "5c2c9278-ead2-4daf-9461-a6158dccc9ca",
+   "osm": "w1319880888@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M Vezneciler - Fenertepe Metro Hattı"
+  },
+  {
+   "id": "5dd9b2f3-546f-401e-a763-d7e8c2888391",
+   "osm": "w1346058135@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "63c98cd7-c9af-4b9d-9d93-affce7c384b9",
+   "osm": "w1217274773@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İTÜ - Kağıthane Metro Hattı"
+  },
+  {
+   "id": "6650827b-f5d0-494d-96de-2ba55cc6532c",
+   "osm": "w1246920251@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "66bcceec-8c09-4e2f-a169-3c87b521d3ad",
+   "osm": "w1108299777@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İncirli - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "66c6cb03-a114-4c01-a4fc-7af4d56f4002",
+   "osm": "w951483331@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "673fa25a-9c3b-449f-9891-8e0368ece8f5",
+   "osm": "w1215335166@10",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T Üsküdar - Cevizli Tramvay Hattı"
+  },
+  {
+   "id": "687c4256-1f99-444d-880c-40be993c47d2",
+   "osm": "w1382591195@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "69221a8d-daa2-4c12-b840-9486fe0f2509",
+   "osm": "w951483333@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "6e859a59-a85e-4a6c-ac84-90a1855274a0",
+   "osm": "w1235547248@9",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T Üsküdar - Cevizli Tramvay Hattı"
+  },
+  {
+   "id": "703bff0d-e74e-4262-ab6e-5ddd704279c1",
+   "osm": "w1246920250@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "71233ff0-449d-4294-90ad-e29708456eda",
+   "osm": "w591821161@19",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "TCDD HAYDARPAŞA DEPO"
+  },
+  {
+   "id": "7419f1bc-ae75-4cae-9a37-478525113bef",
+   "osm": "w1218377350@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "75923753-121c-4a67-8753-7230966fa8c8",
+   "osm": "w1278781278@13",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "İstanbul-Ankara Demiryolu"
+  },
+  {
+   "id": "792c6cfd-de00-4b07-8e3c-dd9068f5a7e4",
+   "osm": "w951483332@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "7afe5ee5-d34e-4dfb-8b9d-76445877fdd3",
+   "osm": "w1346058133@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "7da95099-de16-4c35-8fec-eddc369aa4aa",
+   "osm": "w1382591178@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "7ead903e-2423-47a0-86fb-3edfc79e060e",
+   "osm": "w1216345840@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M Taksim - Okmeydanı Metro Hattı"
+  },
+  {
+   "id": "7f2be73a-88e7-4a02-8ab6-dd9eeae0ec31",
+   "osm": "w1346070773@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "803c0d8c-a96f-46f5-9661-af8aa658704e",
+   "osm": "w1218377347@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "84a2bb37-9aad-495c-96e2-fad9c1f75220",
+   "osm": "w968845401@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "856509ad-ba49-472a-be0f-1a55f18a8245",
+   "osm": "w968845395@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "86257271-260f-4918-a9fe-66acd335b4e6",
+   "osm": "w1207500732@19",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "89080bd7-a903-4b70-87cc-873fddd33f78",
+   "osm": "w1218377337@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "896e6eb4-70dd-43fd-aebf-2e96f5370090",
+   "osm": "w1312206970@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "8a4f6b7c-e45a-44c9-a1d4-30be949289d4",
+   "osm": "w969298764@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "8dc4617c-9787-47e8-9746-143acf210bc2",
+   "osm": "w803439071@21",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M7 Kabataş - Mahmutbey Metro Hattı"
+  },
+  {
+   "id": "8e0ce05c-f58d-4dd6-b501-d0483101cc4f",
+   "osm": "w951483334@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "8e13b196-5f2a-46e0-930c-096e0b61f821",
+   "osm": "w1314730485@13",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Haydarpaşa Tren Feribotu Yolu"
+  },
+  {
+   "id": "8f3ff015-4ce0-44f2-90c6-4943dbfb955c",
+   "osm": "w968845391@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "8f5faff9-c92b-4d8b-9f7e-bc8775301bdf",
+   "osm": "w951483335@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "91630875-588a-48bb-b3bd-751b2df32589",
+   "osm": "w1317847593@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "9181e5b3-8591-401e-acd5-e37629e999c5",
+   "osm": "w958808442@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "9230aef5-4cf5-464d-8212-1b9d9a39af51",
+   "osm": "w1245610428@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "962528a6-eace-4c51-b81c-79208ccb9d1e",
+   "osm": "w1235471748@15",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Hızray"
+  },
+  {
+   "id": "96690ea3-c70b-41a0-8c95-f245c6e3d34b",
+   "osm": "w1482298939@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "970669fb-eecf-467b-a748-33ac22040196",
+   "osm": "w473022929@16",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "99094360-9881-4cfa-a9f5-6ece936273e8",
+   "osm": "w1382591175@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "9d645cfe-fa87-46d1-bd73-873c95677c14",
+   "osm": "w1346070766@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "a0b5185a-94f0-4bcf-a7bf-ab8e95137d9b",
+   "osm": "r18946818@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M İncirli - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "a19d7982-7f02-40e9-99c4-1557ebc4b436",
+   "osm": "w1246920253@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "a1ab1911-df73-4506-9e9d-dfd4e62ad9e3",
+   "osm": "w1218377351@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "a342c159-580d-4411-8cd0-d2f3b3dafcdf",
+   "osm": "w1216344464@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "a4122120-8f56-4cb2-89aa-4345100146be",
+   "osm": "w968845398@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "a5da6eee-38e7-45c1-a1ac-50175d62e32d",
+   "osm": "w968845394@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "adc5ada7-0795-4156-85b5-e315f3c10b51",
+   "osm": "w1482298941@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M34"
+  },
+  {
+   "id": "afa50dd9-c1eb-4266-bd0c-34f65375461d",
+   "osm": "w1346199028@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "b0d2376e-72be-45d6-a2a8-b9c18ffa6690",
+   "osm": "w1246920252@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "b2635d03-48cf-4157-92fc-d6814aa0d6ad",
+   "osm": "w1226885655@8",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "b3ffff22-dc30-48e2-ac13-a1c3a34b8462",
+   "osm": "w857330567@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "b55b1a9c-9276-4409-ab15-dd8da23f8e25",
+   "osm": "w1217310502@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "F Altunizade - Beylerbeyi Füniküler Hattı"
+  },
+  {
+   "id": "bab6897f-85e1-4364-b62e-e52be9880ea0",
+   "osm": "w1567401335@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M13 Yenidoğan - Söğütlüçeşme Metro Hattı"
+  },
+  {
+   "id": "bb4db378-e622-4902-aabf-943132234fd8",
+   "osm": "w951483330@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "c2979d59-f0e8-4479-82f5-70dfac200036",
+   "osm": "w1382591176@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "c386d064-92b5-4ec0-b801-c4ae79031822",
+   "osm": "w951483324@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "c41542e9-4aab-48c5-9f1c-9ecc4b5c966e",
+   "osm": "w1512276710@6",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M Ümraniye - Ortaçeşme Metro Hattı"
+  },
+  {
+   "id": "c5eea80c-9586-4d01-a495-e6fec1a08648",
+   "osm": "w1314730488@11",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "TCDD HAYDARPAŞA DEPO"
+  },
+  {
+   "id": "c6726766-54cd-4cf5-bb85-09c505a450b9",
+   "osm": "w1236134812@12",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "c872629e-c000-4250-b395-051c330e91a5",
+   "osm": "w1346070772@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "c97fc127-4aff-498a-9d03-899cbab8be86",
+   "osm": "w1346058128@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "cba9c822-76bc-4db0-a8fd-7d80f4068c6c",
+   "osm": "w1448388384@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "İstanbul Kuzey Demiryolu Geçişi (INRAIL)"
+  },
+  {
+   "id": "ce2e7751-c014-404c-8a0e-21584e7493e3",
+   "osm": "w1346070764@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "cee25c4e-05d1-41fe-abe1-d3a70e3c5719",
+   "osm": "w1548980502@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "ceff9f0e-e3b1-4d9c-8c72-f8ad4227f6fd",
+   "osm": "w1218377348@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "d06e1778-2e03-4bb5-a652-992d842b143e",
+   "osm": "w1382591180@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade -Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "d1ba27e5-49a9-45ff-8e97-2961490f2d2e",
+   "osm": "w749040455@11",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Kağıthane-Silahtarağa Nostaljik Tren Hattı"
+  },
+  {
+   "id": "d29e5cea-5169-4a07-b48c-6f52741dba01",
+   "osm": "w1207500727@10",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "d987ecbe-3eb6-4753-b8d5-64ba7e059e6a",
+   "osm": "w1346058132@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "d9e8b14e-5b9a-41b0-a931-5f05679066b6",
+   "osm": "w1536622927@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "dc0a65ce-22d7-4cca-bd59-4dd70007ea6f",
+   "osm": "w1382591194@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "dcbbfc60-b01d-4028-8336-4b771ec2445d",
+   "osm": "w969298762@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "de24d270-4d63-4c9f-9800-5bfb35c4bbf0",
+   "osm": "w1482298958@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Hızray"
+  },
+  {
+   "id": "df05fd57-6ac7-44a5-9775-e9913cc5ed58",
+   "osm": "w1346199029@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "e154db6a-e10e-4625-b81d-5c362d589a25",
+   "osm": "w1314730486@10",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "e2bfbb49-18e5-497b-b98e-b4e607a7b6e8",
+   "osm": "w1346070770@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "e34b87c8-a0f1-4f39-85bc-796ac04ab165",
+   "osm": "w1235547276@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T Üsküdar - Cevizli Tramvay Hattı"
+  },
+  {
+   "id": "e4dce664-b1be-4df9-b9c9-39399dcadbcc",
+   "osm": "w1235547267@12",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T Üsküdar - Cevizli Tramvay Hattı"
+  },
+  {
+   "id": "e61c13e6-71cb-4ff1-b2c5-c223053eedf1",
+   "osm": "w951483329@7",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M2 Seyrantepe - Çırçır Metro Hattı"
+  },
+  {
+   "id": "e7ef87ba-1579-4ff4-88e8-4e0e7ff25167",
+   "osm": "w1288998737@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "Adapazarı-Kurtköy (Sabiha Gökçen Havalimanı) Arası YHT Hattı"
+  },
+  {
+   "id": "ebea1728-06a8-4c04-8838-2645ad3efd34",
+   "osm": "w1346058129@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "ef63fee7-efaf-4e2b-aedb-1f23dc485cde",
+   "osm": "w1346070769@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "f0527eba-3fe4-47c7-ad76-96c96df272cb",
+   "osm": "w1382591182@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "M14 - Altunizade - Ümraniye Spor Köyü Metro Hattı"
+  },
+  {
+   "id": "f268846a-9882-473d-84c3-b81ab209884c",
+   "osm": "w1246920248@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "f358a2bc-cfad-4f07-8f52-78da21552a32",
+   "osm": "w1346070771@1",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T"
+  },
+  {
+   "id": "f57846f4-be43-4b49-9336-8860bfdc8b8c",
+   "osm": "w857330566@3",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "fbb6943f-5a9b-42bd-af61-b0fc687c77e8",
+   "osm": "w968845396@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "fc7dce15-1c33-46af-94c5-25ee5e103bc5",
+   "osm": "w1553329765@2",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": "T7 Eminönü - Bayrampaşa Tramvay Hattı"
+  },
+  {
+   "id": "fd388df0-8c63-4c54-84f4-a5579034279a",
+   "osm": "w968845400@5",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  },
+  {
+   "id": "fe3c4484-7758-499d-ad1e-2c3e5c0fe2a5",
+   "osm": "w1218377335@4",
+   "neden": "ray: yapım aşamasında/proje (Overture class unknown)",
+   "ad": null
+  }
+ ]
+}

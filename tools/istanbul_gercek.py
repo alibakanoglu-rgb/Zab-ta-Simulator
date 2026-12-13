@@ -287,6 +287,7 @@ GERCEK = {
 	'T3 Nostaljik Tramvay durağı': (40.9888, 29.0303), 'Atabahçe Stadı': (40.9877, 29.0369), 'Fenerbahçe Parkı': (40.9690, 29.0388),
 	'Yoğurtçu Parkı': (40.9858, 29.0298), 'Üsküdar İskelesi': (41.0272, 29.0142), 'Mihrimah Sultan Camii': (41.0265, 29.0158),
 	'Kız Kulesi': (41.0211, 29.0041), 'Hasköy İskelesi': (41.0393, 28.9488), 'Ayvansaray İskelesi': (41.0358, 28.9427),
+	'Saraçhane Parkı': (41.0136, 28.9554), 'Köprü balıkçıları': (41.0195, 28.9733),
 	'Safir Kulesi': (41.0675, 29.0085), 'Büyükdere İkiz Kulesi': (41.0695, 29.0108), 'Esentepe Parkı': (41.0705, 29.0062),
 }
 GER_ON = ['Karaköy Meydanı', 'Yenikapı Aktarma', 'Yenikapı İskelesi', 'Kabataş İskelesi']

@@ -59,15 +59,11 @@
   "ad": "İstanbul (gerçek ölçek, yapım aşamasında)",
   "dir": "res://data/istanbul_gercek",
   "map_size": [
-   1778,
-   2016
+   2885,
+   3101
   ],
   "hub": 23,
   "hub_ad": "Sirkeci Garı",
-  "kc_yari": [
-   26,
-   18
-  ],
   "gelis": "Gerçek ölçekli İstanbul: kıyı, sokaklar, parklar ve simge yapılar gerçek haritadan. Harita verisi © OpenStreetMap katkıcıları (ODbL), Overture Maps Foundation."
  },
  "_baglantilar": {

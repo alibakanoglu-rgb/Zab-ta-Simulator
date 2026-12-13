@@ -1,0 +1,89 @@
+{
+ "bolge": "istanbul_gercek",
+ "uretim_tarihi": "2026-12-13",
+ "kaynak": {
+  "kaynak": "Overture Maps Foundation — OpenStreetMap verisinin dağıtımı",
+  "surum": "2026-11-18.0",
+  "kova": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com",
+  "indirme_tarihi": "2026-12-13",
+  "lisans": {
+   "OpenStreetMap": "ODbL 1.0 — © OpenStreetMap katkıcıları (openstreetmap.org/copyright)",
+   "Overture": "Overture Maps Foundation; tema lisansları kaydın sources.license alanında (OSM türevleri ODbL)"
+  },
+  "tablolar": {
+   "base/land": 5383,
+   "base/water": 1492,
+   "base/land_use": 10660,
+   "base/land_cover": 370,
+   "base/infrastructure": 23370,
+   "transportation/segment": 89367,
+   "transportation/connector": 90162,
+   "buildings/building": 250729,
+   "buildings/building_part": 558
+  },
+  "bbox_wgs84": [
+   28.912562298129743,
+   40.94453548296288,
+   29.118652093936163,
+   41.112075723996
+  ]
+ },
+ "kapsam": {
+  "proj": "+proj=tmerc +lat_0=41.03 +lon_0=29.015 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "karo_m": 6,
+  "e0": -8604,
+  "n0": 9120,
+  "w": 2885,
+  "h": 3101,
+  "bbox_wgs84": [
+   28.912562,
+   40.944535,
+   29.118652,
+   41.112076
+  ]
+ },
+ "ilceler": {
+  "Fatih": "r1766104@40",
+  "Üsküdar": "r1276889@95",
+  "Şişli": "r1765896@46",
+  "Beşiktaş": "r1765893@44",
+  "Beyoğlu": "r1765892@33",
+  "Kadıköy": "r1276548@78"
+ },
+ "atif": "Harita verisi © OpenStreetMap katkıcıları (ODbL 1.0), Overture Maps Foundation üzerinden. Bazı bina izleri Microsoft ML Buildings (Overture, OSM dışı; bina.png B bit 4).",
+ "uretim": [
+  "python3 tools/harita/indir.py",
+  "python3 tools/harita/uret.py",
+  "python3 tools/harita/oyun.py",
+  "python3 tools/iskele_yerlestir.py --bolge istanbul_gercek --yaz",
+  "python3 tools/vapur_rota.py istanbul_gercek --yaz",
+  "python3 tools/arazi_uret.py istanbul_gercek"
+ ],
+ "kurallar": {
+  "kaldirim": "OSM'de genişlik yok: yol sınıfından türetildi (uret.py KALDIRIM)",
+  "yol_genisligi": "OSM width varsa gerçek, yoksa sınıftan türetilmiş (uret.py ARAC/SOKAK/YAYA)",
+  "kat": "bina.png R: building:levels (gerçek) ya da height/3 (türetilmiş); 0 = bilinmiyor → 3D semt stiline göre tahmini kat çizer",
+  "prosedurel_bina": "yok — boş kara yola bakan şerit yaya alanı, ada içi bahçe (türetilmiş, QA sayımında)",
+  "hassas_ayak_izi": ".harita_ham/<surum>/islenmis/binalar (depoda değil, aynı komutla üretilir); 3D şimdilik 6 m karo yaklaşımı kullanır",
+  "ulasim_tampon_m": "uret.py TAMPON"
+ },
+ "mekan_konum": {
+  "turetilmis": 481,
+  "gercek": 57,
+  "elle": 31
+ },
+ "cikti": [
+  "tiles.png",
+  "bina.png",
+  "mapview.png",
+  "height.png",
+  "venues.json",
+  "routes.json",
+  "transit.json",
+  "devriye.json",
+  "seyir.json",
+  "kapalicarsi.json",
+  "rezerv.json",
+  "qa/"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "kaynak": "Overture Maps Foundation — OpenStreetMap verisinin dağıtımı",
+ "surum": "2026-11-18.0",
+ "kova": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com",
+ "indirme_tarihi": "2026-12-13",
+ "lisans": {
+  "OpenStreetMap": "ODbL 1.0 — © OpenStreetMap katkıcıları (openstreetmap.org/copyright)",
+  "Overture": "Overture Maps Foundation; tema lisansları kaydın sources.license alanında (OSM türevleri ODbL)"
+ },
+ "tablolar": {
+  "base/land": 5383,
+  "base/water": 1492,
+  "base/land_use": 10660,
+  "base/land_cover": 370,
+  "base/infrastructure": 23370,
+  "transportation/segment": 89367,
+  "transportation/connector": 90162,
+  "buildings/building": 250729,
+  "buildings/building_part": 558
+ },
+ "bbox_wgs84": [
+  28.912562298129743,
+  40.94453548296288,
+  29.118652093936163,
+  41.112075723996
+ ]
+}

@@ -85,10 +85,10 @@ GERCEK_EK_LL = [
 	(40.9900, 29.0330, 4, 260), (40.9930, 29.0420, 25, 350), (40.9810, 29.0270, 22, 220), (40.9720, 29.0400, 12, 300),
 ]
 if REGION == 'istanbul_gercek':
-	import math as _m
-	_KX = 111320.0 * _m.cos(_m.radians((40.965 + 41.074) / 2)) / 6.0
-	_KY = 110950.0 / 6.0
-	HILLS['istanbul_gercek'] = [((lo - 28.918) * _KX, (41.074 - la) * _KY, hp, r / 6.0) for (la, lo, hp, r) in YARIMADA_LL + GERCEK_EK_LL]
+	sys.path.insert(0, 'tools/harita')
+	import proj as _proj                    # tek dönüşüm (tools/harita/proj.py)
+	_IZ = _proj.Izgara()
+	HILLS['istanbul_gercek'] = [_IZ.karo(lo, la) + (hp, r / 6.0) for (la, lo, hp, r) in YARIMADA_LL + GERCEK_EK_LL]
 if REGION == 'yarimada':
 	import math as _m
 	_KX = 111320.0 * _m.cos(_m.radians((40.995 + 41.036) / 2)) / 6.0
