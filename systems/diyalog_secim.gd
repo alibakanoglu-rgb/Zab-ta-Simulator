@@ -9,12 +9,14 @@ extends Node
 # Bağlantı: main._patrol_act içinde tek satır. KAPATMA: ENABLED = false → Q eskisi gibi anında uyarır.
 
 const ENABLED: bool = true
+const EH = preload("res://systems/esnaf_hafiza.gd")   # v430 esnaf seni hatırlar (EH.ENABLED)
 
 var main = null
 var _d: Dictionary = {}
 var _bekleyen: int = -1
 var _pos: Vector2 = Vector2.ZERO
 var _secenek: Array = []
+var _spot: int = 0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -38,15 +40,23 @@ func ac(at: Vector2) -> bool:
 	if int(it["state"]) != 0:
 		return false
 	var adlar: Array = _d.get("esnaf_ad", ["Esnaf"])
-	var ad: String = String(adlar[(int(it["spot"]) * 7 + i) % adlar.size()])
-	var ikram: bool = _rng.randf() < float(_d.get("ikram_olasilik", 0.3))
+	var spot: int = int(it["spot"])
+	var h: Dictionary = EH.oku(spot)
+	var ad_i: int = posmod(spot * 7, adlar.size()) if EH.ENABLED else posmod(spot * 7 + i, adlar.size())   # v430: aynı dükkân aynı esnaf
+	var ad: String = String(adlar[ad_i])
+	var ikram: bool = _rng.randf() < EH.ikram_olasilik(h, float(_d.get("ikram_olasilik", 0.3)))
 	var acilis: String = ""
 	if ikram:
 		acilis = _sec(_d.get("ikram", []))
 	else:
 		var kl: Array = it.get("lines", [])
 		acilis = _sec(kl) if not kl.is_empty() and _rng.randf() < 0.6 else _sec(_d.get("acilis", []))
+	var hl: String = EH.acilis(h, _d, _rng)
+	if hl != "":
+		acilis = hl + " " + acilis if ikram else hl
 	_secenek = (_d.get("ikram_secenek", []) if ikram else _d.get("secenek", [])).duplicate(true)
+	if not ikram and EH.tekrar_var(h) and _d.has("tekrar_secenek"):
+		_secenek.append((_d["tekrar_secenek"] as Dictionary).duplicate(true))
 	var ch: Array = []
 	for k in _secenek.size():
 		var s: Dictionary = _secenek[k]
@@ -54,6 +64,7 @@ func ac(at: Vector2) -> bool:
 		ch.append({"t": _etiket(String(s.get("tur", ""))) + String(s["t"]), "id": "e2_%d" % k, "fx": s.get("fx", {}),
 			"r": _sec(cv) if not cv.is_empty() else "..."})
 	_bekleyen = i
+	_spot = spot
 	_pos = it["pos"]
 	Sfx.play("duduk", -10.0, 1.2)
 	main.dialogue.play([
@@ -97,6 +108,7 @@ func _bitti(secim: String) -> void:
 	if i >= its.size() or (its[i]["pos"] as Vector2) != _pos:
 		return
 	var sonuc: String = String((_secenek[k] as Dictionary).get("sonuc", "uyar"))
+	EH.yaz(_spot, EH.anahtar(String((_secenek[k] as Dictionary).get("tur", "")), sonuc))
 	match sonuc:
 		"topla":
 			main.patrol.act(_pos, true)

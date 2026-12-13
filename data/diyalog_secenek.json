@@ -31,5 +31,17 @@
 			"r": ["Ben toplarım amirim, ben! Hemen.", "Tamam, anlaşıldı. Bir şey demedik farz et.", "Kusura bakma amirim, adet yerini bulsun demiştim."]},
 		{"t": "(ikramı al) Peki, bugünlük göz yumuyorum.", "tur": "rusvet", "fx": {"esnaf": 2, "vicdan": -3, "amir": -1}, "sonuc": "birak",
 			"r": ["İşte bu! Afiyet olsun amirim.", "Sen adamsın amirim, adam! Yarın da beklerim.", "Bak gördün mü, anlaşıyoruz."]}
-	]
+	],
+	"_not_hafiza": "v430 esnaf hafızası (systems/esnaf_hafiza.gd): aynı dükkâna tekrar gelince geçen seferki seçime göre açılış (anahtar: kibar/sert/saka/kural/rusvet/topla). hafiza_ayni_gun: aynı gün tekrar gelince, {n} = kaçıncı geliş. tekrar_secenek: üçüncü gelişten itibaren eklenen seçenek.",
+	"hafiza": {
+		"kibar": ["Ooo amirim, geçen sefer güzel konuşmuştun, ben de toplamıştım. Yine mi taştık?", "Hoş geldin amirim! Geçen sefer tatlı dille söyledin, unutmadım. Ama işte... yine biraz dışarı çıktı.", "Amirim sen o kibar olan zabıtasın değil mi? Hanım bile sordu, kimdi o efendi adam diye."],
+		"sert": ["Yine mi sen amirim? Geçen sefer az kalsın tutanak yiyordum, tansiyonum çıktı.", "Amirim bu sefer bağırmadan konuşsak? Geçen sefer bütün çarşı duydu.", "Geçen seferki gibi tutanakla başlama n'olur, bak kahvem bile soğumadı."],
+		"saka": ["Amirim tapu meselesini hâlâ anlatıyorum herkese, çok güldük! Ama tapu yine yok.", "Ooo şakacı zabıta geldi! Bu sefer ne diyeceksin, merak ediyorum.", "Geçen seferki espriden sonra tezgâhı içeri almıştım, bak üç gün dayandım!"],
+		"kural": ["Amirim çay söylemeyeyim değil mi? Geçen sefer almamıştın, biliyorum.", "Prensip adamı geldi! Merak etme, bu sefer ikram falan yok.", "Amirim sen rüşvete kapalısın, öğrendik. Peki, ne yapalım?"],
+		"rusvet": ["Amirim hoş geldin! Çayın demlendi, her zamanki gibi değil mi?", "Ooo bizim amir! Geçen seferki gibi anlaşırız herhalde?", "Amirim geçen sefer anlaşmıştık ya, tezgâh o yüzden orada. Bir sorun yok, değil mi?"],
+		"topla": ["Amirim yine mi el koyacaksın? Geçen seferki malları hâlâ depodan alamadım!", "Gelme amirim gelme, geçen sefer bütün tezgâhı götürdün. Bak bu sefer az koydum.", "Sen o malları götüren zabıtasın! Çocuğum o tişörtleri bekliyordu, biliyor musun?"]
+	},
+	"hafiza_ayni_gun": ["Amirim bugün {n}. gelişin, artık kira mı ödeyeyim sana?", "Yine mi? Sabahtan beri {n}. kez geliyorsun amirim, çay ocağına seni de yazdım.", "Amirim bu kadar sık uğrarsan müşteri seni dükkân sahibi sanacak. {n}. geliş!"],
+	"tekrar_secenek": {"t": "Kaçıncı geliyorum artık sayısını unuttum. Bu sefer tutanak, mallar da depoya.", "tur": "sert", "fx": {"amir": 2, "esnaf": -1}, "sonuc": "topla",
+		"r": ["Tamam amirim, haklısın, yüzüm yok bir şey demeye...", "Valla bu sefer hak ettim, al götür.", "Amirim son kez desem? ... Peki, peki, al."]}
 }

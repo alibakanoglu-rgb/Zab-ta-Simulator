@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v430 — 13.12.2026 (test bekliyor)
+- **Esnaf seni hatırlıyor (E2).** Bir dükkânın işgaline Q ile konuştuktan sonra aynı dükkâna tekrar gelince esnaf aynı adla karşılar ve geçen seferi anar: kibarsan "geçen sefer güzel konuşmuştun", el koyduysan "yine mi götüreceksin?", göz yumduysan "çayın demlendi, her zamanki gibi?".
+- **Geçmiş ikramı değiştirir:** göz yumduğun esnaf çoğunlukla ikramla karşılar, el koyduğun hiç ikram etmez, rüşvete kapalı olduğunu bilen nadiren dener.
+- Aynı gün tekrar gelirsen "bugün 3. gelişin, kira mı ödeyeyim?" gibi laflar; üçüncü gelişten sonra yeni seçenek: "Kaçıncı geliyorum, bu sefer tutanak!" (el koyar, amir itibarı artar).
+- Hafıza oyun kaydıyla birlikte saklanır.
+- **Test:** Yürürken bir işgale Q bas, bir seçenek seç. Başka işgallere bakıp aynı dükkânın önündeki bir sonraki işgale (aynı esnaf adı) yine Q bas; açılış lafı geçen seçimini ansın. Üçüncüde "Kaçıncı geliyorum" seçeneğini ara.
+- **Kapatma:** `systems/esnaf_hafiza.gd` `ENABLED = false` (her konuşma ilk tanışma olur).
+
 ## v429 — 13.12.2026 (test bekliyor)
 - **Ayasofya'nın dış sıvası gerçekçi (L1-f).** Duvarlar artık tek renk değil: somon-pembe ile sarı okra arasında duvar duvar değişen kireç badanası, yer yer soluk kırmızı-okra yatay bantlar (1840'lardaki Fossati onarımının boyası).
 - **Yıpranma:** saçaklardan inen yağmur izleri, dipte nem ve sıçrama kiri, sıvanın döküldüğü yerlerde altından görünen ince Bizans tuğlası ve kalın harç (yakında kabartmalı).

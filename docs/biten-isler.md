@@ -1,3 +1,4 @@
+- v430 (13.12): E2 esnaf hafızası — dükkân başına son seçim/sayı/gün Game.flags "e2h_<spot>", geçmişe göre açılış, ikram olasılığı, tekrar seçeneği (`systems/esnaf_hafiza.gd`).
 - v429 (13.12): Ayasofya dış sıvası — Fossati bantları, ton farkı, yağmur izi, dip nemi, dökük sıvada Bizans tuğlası (`world3d/ayasofya_siva.gdshader`).
 - v428 (13.12): E3 çay bahçesi sandalye/tabure ve durak bankında oturma (OT.kaydet, oturma.gd ızgara).
 - v427 (13.12): L2-a kampüsler: 11 hastane/üniversite/okul bahçeli kampüs + taş duvarlı demir çit (tools/kampus.py, data/kampus.json, world3d/kampus_cit3d.gd).
