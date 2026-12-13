@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v439 — 13.12.2026 (test bekliyor)
+- **Godot 4.7.2 ile gerçek açılış testi:** oyun artık her sürümden önce bulutta Godot 4.7.2 ile açılıp 297 betik derleniyor, iç mekânlara girilip ekran görüntüsü alınıyor. Bu testte bulunanlar düzeltildi:
+- **Lastik izleri hiç görünmüyordu:** izin shader'ı derlenmiyordu (Godot "INSTANCE_CUSTOM" hatası). Düzeldi; sert fren/drift izleri yola çıkacak.
+- **İç mekân döşemelerinde karo aralarında beyaz çizgiler** vardı: karoların altına koyu derz tabanı kondu.
+- **Berber aynası beyaz pano gibiydi:** koyu, parlamalı ayna oldu. Çeşme suyundaki eski Godot 3 ayarı (sarı uyarı) da düzeltildi.
+- **Test:** araçla hızlı gidip sert fren yap → asfaltta iz; bir berbere gir → ayna ve döşeme.
+- **Kapatma:** yok (düzeltme).
+
 ## v438 — 13.12.2026 (test bekliyor)
 - **Gerçekçilik turu: bütün iç mekânların malzemesi yenilendi.** Kahvehaneden markete, bankadan berbere her içeride duvar ve eşyalar artık düz boya değil: hafif lekeli, ince pürüzlü yüzey.
 - **Cilalı döşeme:** karo ve parke lambaların altında yer yer parlıyor, yürüme yolunda hafif kir izi var. Halı/kilim mat kalıyor.

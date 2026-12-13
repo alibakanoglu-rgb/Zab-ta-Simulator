@@ -74,7 +74,7 @@ func setup(world) -> void:
 	_su_mat.roughness = 0.05
 	_su_mat.metallic_specular = 0.9
 	_su_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_su_mat.shadows_disabled = true
+	_su_mat.disable_receive_shadows = true   # v439: Godot 3 adı (shadows_disabled) yerine
 	_rng.seed = 1453
 
 

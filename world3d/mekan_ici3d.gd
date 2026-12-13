@@ -847,6 +847,9 @@ func _oda(st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool, x0: float, x1: floa
 		for iz in range(nz):
 			var c: Color = zemin if (ix + iz) % 2 == 0 else zemin2
 			_b(st, x0 + ix * karo, -0.05, iz * karo, minf(x1, x0 + (ix + 1) * karo), 0.0, minf(d, (iz + 1) * karo), c)
+	# v439: karoların altında tek parça koyu derz tabanı — karo kenarlarındaki ince yarıklardan boşluğun beyaz sisi
+	# görünüyordu (Godot 4.7.2 ekran görüntüsünde beyaz ızgara çizgileri); artık derz koyu ve gerçekçi.
+	_b(st, x0, -0.12, 0.0, x1, -0.004, d, zemin2.darkened(0.55))
 	var w: float = 0.2
 	_b(st, x0 - w, 0.0, -w, x0, h, d + w, duvar)
 	if _cati:

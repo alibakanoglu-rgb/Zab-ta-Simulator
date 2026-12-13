@@ -75,7 +75,9 @@ func kur(t, st: SurfaceTool, gl: SurfaceTool, wn: SurfaceTool) -> void:
 	# ayna duvarı + konsol (sağ duvar)
 	t._b(st, 3.05, 0.0, 1.0, 3.5, 0.85, 5.2, Color(0.95, 0.95, 0.94) if k else Color(0.3, 0.2, 0.13))
 	t._b(st, 3.0, 0.85, 1.0, 3.5, 0.88, 5.2, Color(0.85, 0.85, 0.86))
-	t._b(gl, 3.46, 0.95, 1.0, 3.48, 2.35, 5.2, Color(0.62, 0.7, 0.74))                 # ayna (soğuk parıltı)
+	t._b(gl, 3.46, 0.95, 1.0, 3.48, 2.35, 5.2, Color(0.22, 0.27, 0.3))                 # ayna: koyu, soğuk (v439: beyaz pano gibi duruyordu)
+	for ay in [1.3, 2.6, 3.9]:
+		t._b(gl, 3.455, 1.1, float(ay), 3.46, 2.2, float(ay) + 0.35, Color(0.42, 0.48, 0.52))   # ayna parlaması (çapraz şerit yerine açık bant)
 	t._b(st, 3.4, 2.35, 1.0, 3.5, 2.45, 5.2, Color(0.2, 0.2, 0.21))
 	t._b(gl, 3.38, 2.42, 1.05, 3.42, 2.46, 5.15, Color(1.0, 0.97, 0.9))              # ayna üstü ışık şeridi
 	t._blk(3.0, 1.0, 3.5, 5.2)

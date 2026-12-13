@@ -34,12 +34,14 @@ render_mode unshaded, depth_draw_never, cull_disabled, shadows_disabled;
 uniform float simdi = 0.0;
 uniform float omur = 90.0;
 varying float yas;
+varying float koyu;   // v439: INSTANCE_CUSTOM fragment'te okunamaz (shader derlenmiyordu, iz hiç görünmüyordu)
 void vertex() {
 	yas = simdi - INSTANCE_CUSTOM.r;
+	koyu = INSTANCE_CUSTOM.g;
 }
 void fragment() {
 	float kenar = 1.0 - smoothstep(0.35, 0.5, abs(UV.x - 0.5));
-	float a = 0.55 * kenar * (1.0 - smoothstep(omur * 0.4, omur, yas)) * INSTANCE_CUSTOM.g;
+	float a = 0.55 * kenar * (1.0 - smoothstep(omur * 0.4, omur, yas)) * koyu;
 	ALBEDO = vec3(0.04, 0.04, 0.045);
 	ALPHA = a;
 }
