@@ -281,6 +281,7 @@ func _kur(v: Dictionary, t: String) -> void:
 		_kiyi(uz, pen)
 	else:
 		_park_manzara(uz, pen)
+	IM.ayar(_mat, -1000.0)                       # v438: açık havada döşeme teması gölgesi yok
 	for pair in [[st, _mat, true], [gl, _glow, false], [pen, _pen_mat, false], [isk, _isik_mat, false], [uz, _uz_mat, false]]:
 		var mi: MeshInstance3D = MeshInstance3D.new()
 		mi.mesh = (pair[0] as SurfaceTool).commit()

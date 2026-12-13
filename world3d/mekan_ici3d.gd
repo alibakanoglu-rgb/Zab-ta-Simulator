@@ -20,6 +20,7 @@ const MY = preload("res://world3d/mekan_yasam.gd")   # v148 İ3: el kaldıran m�
 const GY = preload("res://world3d/garson_yol.gd")    # v164 G3c: garson masaların arasından dolaşır (GY.ENABLED)
 const EK = preload("res://world3d/mekan_ici_ek.gd")   # v372 E7a-1 kafe + meyhane/balıkçı (EK.ENABLED)
 const CATI = preload("res://world3d/cati_manzara.gd")   # v378 çatı kafe / restoran camlı teras
+const IM = preload("res://world3d/ic_malzeme.gd")    # v438 iç mekân malzemesi (IM.ENABLED)
 const MM = preload("res://world3d/mekan_masa.gd")    # v149 İ3b: oturma, masaya servis, kapanışta sandalye çevirme (MM.ENABLED)
 const PX: float = 8.0
 const DERIN: float = -80.0                  # oda döşemesi (dünya y, m)
@@ -79,7 +80,7 @@ var _d: float = 7.0
 var _h: float = 3.2
 var _blocks: Array = []                     # yürünmez Rect2 (yerel x-z)
 var _root: Node3D = null
-var _mat: StandardMaterial3D
+var _mat: Material                           # v438: ic_malzeme.gd (shader ya da eski StandardMaterial3D)
 var _glow: StandardMaterial3D
 var _win: StandardMaterial3D
 var _cati: bool = false                     # v378 çatı kafe: sağ duvar camlı + panorama (cati_manzara.gd)
@@ -105,9 +106,7 @@ func setup(wd) -> void:
 	if not ENABLED:
 		set_process(false)
 		return
-	_mat = StandardMaterial3D.new()
-	_mat.vertex_color_use_as_albedo = true
-	_mat.roughness = 0.85
+	_mat = IM.yap()                             # v438 iç mekân malzemesi (IM.ENABLED)
 	_glow = StandardMaterial3D.new()
 	_glow.vertex_color_use_as_albedo = true
 	_glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -723,6 +722,7 @@ func _kur(v: Dictionary, t: String) -> void:
 	if _cati and CATI.ENABLED:
 		_pano_mat = CATI.kur(self)              # v378 çatı kafe panoraması
 	_cati = false                               # v382: ic_temel türleri _oda'yı bu bayrak eskimiş hâlde çağırmasın
+	IM.ayar(_mat, floor_y)                      # v438 döşeme teması gölgesi bu kota göre
 	for pair in [[st, _mat], [gl, _glow], [wn, _win]]:
 		var mi: MeshInstance3D = MeshInstance3D.new()
 		mi.mesh = (pair[0] as SurfaceTool).commit()

@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v438 — 13.12.2026 (test bekliyor)
+- **Gerçekçilik turu: bütün iç mekânların malzemesi yenilendi.** Kahvehaneden markete, bankadan berbere her içeride duvar ve eşyalar artık düz boya değil: hafif lekeli, ince pürüzlü yüzey.
+- **Cilalı döşeme:** karo ve parke lambaların altında yer yer parlıyor, yürüme yolunda hafif kir izi var. Halı/kilim mat kalıyor.
+- **Temas gölgesi:** duvar dipleri, tezgâhlar, koltuklar ve dolaplar döşemeye değdiği yerde koyulaşıyor (süpürgelik kiri dahil); eşyalar artık havada duruyormuş gibi görünmüyor. Tavan bir ton koyu.
+- **Test:** bir kahvehaneye, bir markete ve bir berbere gir; döşemedeki parlaklığa ve duvar diplerine bak. Fazla karanlık ya da "kirli" görünen yer olursa yaz.
+- **Kapatma:** `world3d/ic_malzeme.gd` ENABLED = false (eski düz malzeme).
+
 ## v437 — 13.12.2026 (test bekliyor)
 - **Berberlere ve bayan kuaförlerine girilebiliyor (E7).** Siyah-beyaz dama karo, boydan ayna, üç hidrolik koltuk, kolonya şişeleri, mavi dezenfektanlı tarak kavanozu, kanepede gazete, televizyonda maç özeti, köşede çay ocağı, vitrinde berber direği. Kuaförde yıkama lavaboları, kask fön ve ürün rafı.
 - **Haritaya 56 yeni berber/kuaför yayıldı** (İstanbul 32, Tarihi Yarımada 24; semt başına en fazla 2, birbirinden uzak).

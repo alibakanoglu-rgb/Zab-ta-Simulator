@@ -191,6 +191,7 @@ func _kur(v: Dictionary, t: String) -> void:
 	wn.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_ic = TURLER[t].new()
 	_ic.kur(self, st, gl, wn)
+	IM.ayar(_mat, floor_y)                       # v438 iç mekân malzemesi: döşeme kotu
 	for pair in [[st, _mat], [gl, _glow], [wn, _win]]:
 		var mi: MeshInstance3D = MeshInstance3D.new()
 		mi.mesh = (pair[0] as SurfaceTool).commit()
