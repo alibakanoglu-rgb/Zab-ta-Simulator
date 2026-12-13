@@ -3,6 +3,7 @@
 Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alır. Sırayı değiştirmek ya da iş eklemek için bu dosyayı düzenle.
 
 ## ACİL (kullanıcının bildirdiği hatalar — önce bunlar)
+- **GERÇEK ÖLÇEKLİ YENİ İSTANBUL (Ali 13.12, TEK ÖNCELİK; araya başka iş girmez):** şartname `docs/harita-sartnamesi.md` (katman sırası, ulaşım tampon alanları, Kapalıçarşı, landmark kampüsleri) — her turda önce onu oku. Üretici `tools/istanbul_gercek.py` → `data/istanbul_gercek/`. Kalan: katmanlı üretim, alt araçlar (iskele/vapur/arazi), GD tarafı (Kapalıçarşı ayak izi bölgeye göre, sabit karo koordinatlı modüller), bölgeyi varsayılan yapma, Godot'ta M haritası testi.
 - **Şehir planı (Ali 12.12) kalan:** Ali'nin v421-v426 sonrası fotoğraflı geri bildirimi bekleniyor (gelince buraya). Araç: `tools/sehir_plan.py` (v422).
 
 ## SIRADAKİ

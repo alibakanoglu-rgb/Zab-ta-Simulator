@@ -55,6 +55,21 @@
   "acik": true,
   "gelis": "Gerçek ölçekli Tarihi Yarımada denemesi: sokaklar, kıyı, parklar ve camiler gerçek haritadan. Harita verisi © OpenStreetMap katkıcıları (ODbL)."
  },
+ "istanbul_gercek": {
+  "ad": "İstanbul (gerçek ölçek, yapım aşamasında)",
+  "dir": "res://data/istanbul_gercek",
+  "map_size": [
+   1778,
+   2016
+  ],
+  "hub": 23,
+  "hub_ad": "Sirkeci Garı",
+  "kc_yari": [
+   26,
+   18
+  ],
+  "gelis": "Gerçek ölçekli İstanbul: kıyı, sokaklar, parklar ve simge yapılar gerçek haritadan. Harita verisi © OpenStreetMap katkıcıları (ODbL), Overture Maps Foundation."
+ },
  "_baglantilar": {
   "istanbul>bodrum": {
    "arac": "Gece otobüsü",
