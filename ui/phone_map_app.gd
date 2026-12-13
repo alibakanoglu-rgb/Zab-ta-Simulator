@@ -37,7 +37,7 @@ static func _dot(parent: Control, at: Vector2, r: float, col: Color) -> void:
 
 # Telefon içeriğine harita kartı + liste ekler. waypoint: Vector2 ya da null.
 static func render(content: VBoxContainer, player_pos: Vector2, waypoint, row_fn: Callable) -> void:
-	var tex: Texture2D = load(Game.rpath("mapview.png"))
+	var tex: Texture2D = Game.veri_doku("mapview.png")
 	var holder: Control = Control.new()
 	holder.custom_minimum_size = MAP_SIZE
 	holder.clip_contents = true

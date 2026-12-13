@@ -31,12 +31,9 @@ static func load_region() -> void:
 	if not ENABLED:
 		return
 	var p: String = String(Game.region_dir) + "/height.png"
-	if not ResourceLoader.exists(p):
+	if not ResourceLoader.exists(p) and not FileAccess.file_exists(p):
 		return
-	var t: Texture2D = load(p) as Texture2D
-	if t == null:
-		return
-	var img: Image = t.get_image()
+	var img: Image = Game.veri_resmi("height.png")   # v444: içe aktarma ayarından bağımsız ham okuma
 	if img == null:
 		return
 	if img.is_compressed():

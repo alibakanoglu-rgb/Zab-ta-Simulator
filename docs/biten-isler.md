@@ -1,3 +1,4 @@
+- v444 (13.12): Ali "harita sular altında": bölge resimleri (tiles/bina/height/mapview) içe aktarma ayarından bağımsız ham PNG'den okunuyor (Game.veri_resmi / veri_doku).
 - v443 (13.12): Gerçek ölçekli İstanbul varsayılan oldu (OSM/Overture 2026-11-18.0, 6 ilçe, tools/harita/, QA data/istanbul_gercek/qa/rapor.md); eski harita istanbul_eski arşivde.
 - v442 (13.12): tramvay/taksi/metrobüs yolcusu ve perondaki oyuncu trafikte engel sayılmıyor (dolmus.gd traffic.ignore_focus)
 - v441 (13.12): model değişiminde scooter sürücüsü çökmesi (scooter3d._rider yeni player_root'a taşınır) + 171 GDScript uyarısı temizlendi

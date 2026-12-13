@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v444 — 13.12.2026 (test bekliyor)
+- **Harita artık "sular altında" açılmıyor.** Zemin, sıradan binalar ve yükseklik, harita resimlerinden (karo, bina, yükseklik) okunuyor. Bu resimler Godot'un içe aktarma (Import) adımından geçmemişse ya da sıkıştırılarak içe aktarılmışsa oyun karo verisini okuyamıyor, her karoyu su sayıyordu: geriye yalnız mekân listesinden kurulan simge yapılar (Kapalıçarşı kubbeleri, camiler) denizin üstünde kalıyordu. Artık bu resimler editörde doğrudan PNG dosyasından okunuyor; Import ayarı ne olursa olsun harita aynı çıkıyor.
+- **M haritası ve küçük harita** da aynı yoldan okunuyor; içe aktarılmamış haritada küçük harita her karede hata basmıyor.
+- Bir resim sıkıştırılmış gelirse Output'a "Bölge resmi sıkıştırılarak içe aktarılmış" diye açıklamalı hata yazılır ve resim açılarak kullanılır.
+- **Test:** Godot'ta projeyi aç, Pull et, oyunu başlat; F7 hayalet moduyla Kapalıçarşı üstüne çık (Space ile yüksel): zemin, sokaklar, binalar görünmeli. M haritası dolu olmalı. **Kapatma:** yok (yalnız okuma yolu değişti; geri almak için `systems/game_state.gd` `veri_resmi` yerine eski `load(...).get_image()` satırı).
+
 ## v443 — 13.12.2026 (test bekliyor)
 - **İstanbul artık gerçek ölçekte ve gerçek haritadan.** Fatih, Beyoğlu, Beşiktaş, Şişli, Üsküdar ve Kadıköy'ün tamamı (17,3 × 18,6 km) OpenStreetMap verisinden kuruldu: kıyı çizgisi, yollar (gerçek genişlikte ya da sınıfından), köprüler, tramvay/metro/Marmaray, parklar, meydanlar ve 250 bin binanın gerçek taban izi. Uydurma bina yok; boş kalan yer yaya alanı ya da bahçe oldu. Kadıköy–Karaköy vapuru artık gerçek 5 km.
 - **Kapalıçarşı gerçek sınırında ve gerçek iç sokaklarıyla:** OSM'deki çarşı poligonu kubbe alanını, kapıları ve yapı yasağını belirliyor; içindeki 66 kapalı sokak yürünür, kubbelerin altında apartman yok. Statlar tribün + saha + iki giriş tüneliyle, Hipodrom anıtları ve Topkapı Sarayı ekseni gerçek koordinatta, Kız Kulesi denizdeki gerçek yerinde.

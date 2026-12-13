@@ -24,7 +24,7 @@ func _ready() -> void:
 
 
 func reload() -> void:
-	tex = load(Game.rpath("mapview.png"))
+	tex = Game.veri_doku("mapview.png")
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 

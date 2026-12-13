@@ -119,12 +119,10 @@ func reset(w: int, h: int) -> void:
 	_bina = null
 	if BINA_ON:
 		var bp: String = Game.rpath("bina.png")
-		if ResourceLoader.exists(bp):
-			var tx_: Texture2D = load(bp)
-			if tx_ != null:
-				_bina = tx_.get_image()
-				if _bina != null and (_bina.get_width() != w or _bina.get_height() != h or _bina.is_compressed()):
-					_bina = null
+		if FileAccess.file_exists(bp) or ResourceLoader.exists(bp):
+			_bina = Game.veri_resmi("bina.png")       # v444: içe aktarma ayarından bağımsız (game_state.veri_resmi)
+			if _bina != null and (_bina.get_width() != w or _bina.get_height() != h):
+				_bina = null
 	_type.resize(w * h)
 	_type.fill(255)
 	_pc.reset(w, h)

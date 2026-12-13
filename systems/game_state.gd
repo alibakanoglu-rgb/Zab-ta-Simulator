@@ -77,6 +77,46 @@ const BOLGE_OZEL: Array = ["venues.json", "routes.json", "tiles.png", "mapview.p
 	"blok_ac.json", "kampus.json", "height.png", "seyir.json", "bina.png", "kapalicarsi.json"]
 
 
+# v444: bölge veri resimleri (tiles/bina/height) karo kimliği taşır, bir bit bile değişmemeli. Editörde ham PNG
+# doğrudan okunur (Import sekmesindeki sıkıştırma/küçültme ayarından bağımsız); dışa aktarılmış oyunda içe aktarılmış
+# doku okunur, sıkıştırılmışsa açılır ve hata yazılır (Ali 13.12: harita sular altında — zemin hiç çizilmiyordu).
+func veri_resmi(file: String) -> Image:
+	var p: String = rpath(file)
+	var img: Image = null
+	if FileAccess.file_exists(p):
+		img = Image.load_from_file(p)
+	if img == null and ResourceLoader.exists(p):
+		var t: Texture2D = load(p) as Texture2D
+		if t != null:
+			img = t.get_image()
+	if img == null:
+		return null
+	if img.is_compressed():
+		push_error("Bölge resmi sıkıştırılarak içe aktarılmış (veri bozulur): " + p + " — Import sekmesinde Compress Mode: Lossless yapıp Reimport et.")
+		img.decompress()
+	if img.get_format() != Image.FORMAT_RGB8 and img.get_format() != Image.FORMAT_RGBA8:
+		img.convert(Image.FORMAT_RGBA8)
+	return img
+
+
+# Görüntü dokusu (mapview.png): içe aktarılmamışsa ham PNG'den kurulur; bölge başına önbellekte.
+var _doku_onbellek: Dictionary = {}
+func veri_doku(file: String) -> Texture2D:
+	var p: String = rpath(file)
+	if _doku_onbellek.has(p):
+		return _doku_onbellek[p]
+	var t: Texture2D = null
+	if ResourceLoader.exists(p):
+		t = load(p) as Texture2D
+	if t == null:
+		var img: Image = veri_resmi(file)
+		if img != null:
+			t = ImageTexture.create_from_image(img)
+	if t != null:
+		_doku_onbellek[p] = t
+	return t
+
+
 func rpath(file: String) -> String:
 	var p = region_dir + "/" + file
 	if FileAccess.file_exists(p) or ResourceLoader.exists(p):
@@ -104,7 +144,9 @@ func load_region(r: String) -> void:
 	by_id.clear()
 	for v in venues:
 		by_id[int(v["id"])] = v
-	land = (load(rpath("tiles.png")) as Texture2D).get_image()
+	land = veri_resmi("tiles.png")
+	if land == null or land.get_width() != int(map_size.x) or land.get_height() != int(map_size.y):
+		push_error("Bölge karo verisi okunamadı ya da boyu tutmuyor: %s (%s)" % [rpath("tiles.png"), str(map_size)])
 	if CAMI.ENABLED:
 		CAMI.clear(land, venues, world_size)   # v369 L1: cami harim/avlu altı meydan, mekân noktası avluya
 	BLOK.apply(land, rpath("blok_ac.json"))   # v371 L2: koca blokların içine ara sokak + han avlusu (buyuk_blok.gd ENABLED)

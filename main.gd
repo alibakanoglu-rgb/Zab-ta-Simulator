@@ -297,7 +297,7 @@ func _build_ui() -> void:
 	add_child(map_layer)
 	map_bg.color = Color(0.03, 0.05, 0.06, 0.97)
 	map_layer.add_child(map_bg)
-	map_tex.texture = load(Game.rpath("mapview.png"))
+	map_tex.texture = Game.veri_doku("mapview.png")
 	map_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	map_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	map_tex.stretch_mode = TextureRect.STRETCH_SCALE
@@ -781,7 +781,7 @@ func _apply_region(_r: String) -> void:
 	npcs.respawn()
 	traffic.rebuild()
 	minimap.reload()
-	map_tex.texture = load(Game.rpath("mapview.png"))
+	map_tex.texture = Game.veri_doku("mapview.png")
 	map_pins.venues = Game.venues
 	map_pins.routes = Game.routes
 	transit = Game.load_dict(Game.rpath("transit.json"))
