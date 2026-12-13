@@ -189,10 +189,10 @@ func yan_nokta(mk) -> Vector2:
 	var sp: Vector2 = Vector2(hp.x, hp.z)
 	var dv: Vector2 = (s["m"] as Vector2) - sp
 	var dir: Vector2 = dv.normalized() if dv.length() > 0.01 else Vector2(0, 1)
-	var tan: Vector2 = Vector2(dir.y, -dir.x)
-	var q: Vector2 = sp + tan * 0.55 - dir * 0.1
+	var tan0: Vector2 = Vector2(dir.y, -dir.x)
+	var q: Vector2 = sp + tan0 * 0.55 - dir * 0.1
 	if q.x < mk._x0 + 0.3 or q.x > mk._x1 - 0.3:
-		q = sp - tan * 0.55 - dir * 0.1
+		q = sp - tan0 * 0.55 - dir * 0.1
 	return q
 
 
@@ -296,7 +296,7 @@ func esya_ekle(mk, si: int, tur: String) -> void:
 	if dv.length() < 0.01:
 		return
 	var dir: Vector2 = dv.normalized()
-	var tan: Vector2 = Vector2(dir.y, -dir.x)
+	var tan0: Vector2 = Vector2(dir.y, -dir.x)
 	var ust: float = float(s.get("ust", 0.75))
 	var bar: bool = ust > 0.9
 	# aynı koltuktaki önceki eşyalar: yana kaydır; 3'ten fazlaysa en eskisi kalkar
@@ -310,7 +310,7 @@ func esya_ekle(mk, si: int, tur: String) -> void:
 	if _esya.size() >= EN_COK_ESYA:
 		_sil(_esya[0])
 	var kay: float = -0.12 + 0.13 * float(ayni.size())
-	var q: Vector2 = sp + dir * (0.6 if bar else 0.44) + tan * kay
+	var q: Vector2 = sp + dir * (0.6 if bar else 0.44) + tan0 * kay
 	var mi: MeshInstance3D = MeshInstance3D.new()
 	mi.mesh = _esya_mesh(tur)
 	mi.material_override = mk._mat

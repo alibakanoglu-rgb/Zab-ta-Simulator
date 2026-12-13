@@ -492,23 +492,23 @@ func _siva_adim(delta: float) -> void:
 			pn.position.y = float(_siva["y"]) - 0.12
 			pn.rotation = Vector3(0.0, pn.rotation.y, 0.0)
 			pn.scale = Vector3(1.4, 0.6, 1.3)
-			var toz: MeshInstance3D = MeshInstance3D.new()
+			var toz0: MeshInstance3D = MeshInstance3D.new()
 			var sm: SphereMesh = SphereMesh.new()
 			sm.radius = 0.5
 			sm.height = 0.6
 			sm.radial_segments = 10
 			sm.rings = 5
-			toz.mesh = sm
+			toz0.mesh = sm
 			var tm: StandardMaterial3D = StandardMaterial3D.new()
 			tm.albedo_color = Color(0.85, 0.82, 0.74, 0.55)
 			tm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			tm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			toz.material_override = tm
-			toz.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(toz)
+			toz0.material_override = tm
+			toz0.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(toz0)
 			var hp: Vector2 = _siva["p"]
-			toz.position = Vector3(hp.x, float(_siva["y"]) + 0.1, hp.y)
-			_siva["toz"] = toz
+			toz0.position = Vector3(hp.x, float(_siva["y"]) + 0.1, hp.y)
+			_siva["toz"] = toz0
 			_siva["toz_t"] = 1.4
 			var pm: Vector2 = w.main.player.position / PX
 			if pm.distance_to(hp) < 0.8 and not bool(w.main.car.driving):

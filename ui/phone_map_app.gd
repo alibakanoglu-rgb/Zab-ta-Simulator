@@ -55,13 +55,13 @@ static func render(content: VBoxContainer, player_pos: Vector2, waypoint, row_fn
 		var at: AtlasTexture = AtlasTexture.new()
 		at.atlas = tex
 		at.region = Rect2(origin * tk, SPAN_TILES * tk)
-		var tr: TextureRect = TextureRect.new()
-		tr.texture = at
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_SCALE
-		tr.size = MAP_SIZE
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		holder.add_child(tr)
+		var tr0: TextureRect = TextureRect.new()
+		tr0.texture = at
+		tr0.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr0.stretch_mode = TextureRect.STRETCH_SCALE
+		tr0.size = MAP_SIZE
+		tr0.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.add_child(tr0)
 	var near: Array = nearest(player_pos, 9)
 	for i in near.size():
 		var v: Dictionary = near[i][1]

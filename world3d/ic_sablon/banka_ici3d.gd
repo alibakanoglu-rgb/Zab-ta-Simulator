@@ -379,7 +379,7 @@ func _ekran_yaz(v: int) -> void:
 		_ekran.text = "A%03d  →  %d" % [sira, v + 1]
 
 
-func adim(t, delta: float, lp: Vector2) -> void:
+func adim(t, delta: float, _lp: Vector2) -> void:
 	var rng: RandomNumberGenerator = t._rng
 	_adv_t -= delta
 	if _adv_t <= 0.0:
@@ -399,7 +399,7 @@ func adim(t, delta: float, lp: Vector2) -> void:
 		_yuruyen.erase(w)
 
 
-func _ilerle(t, rng: RandomNumberGenerator) -> void:
+func _ilerle(_t, rng: RandomNumberGenerator) -> void:
 	var bos: Array = []
 	for vv in _acik:
 		if not _mesgul.has(int(vv)):

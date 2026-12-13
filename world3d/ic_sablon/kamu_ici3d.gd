@@ -449,7 +449,7 @@ func _bitir() -> void:
 	_adv_t = 3.0
 
 
-func _ode(t, fiyat: int, msg: String) -> void:
+func _ode(_t, fiyat: int, msg: String) -> void:
 	if Game.money < fiyat:
 		Game.toast.emit("Cüzdan %s ₺, yetmiyor. Memur: \"Kredi kartı geçmez, nakit ya da banka kartı.\" Sıranı yaktın." % Game.fmt(Game.money))
 		_bitir()
@@ -494,7 +494,7 @@ func _soru(t) -> void:
 	Game.toast.emit(String(l[t._rng.randi() % l.size()]))
 
 
-func _resmi(t) -> void:
+func _resmi(_t) -> void:
 	Game.flags["kamu_resmi_" + _tur] = Game.day
 	Game.advance_minutes(6)
 	Game.amir += 1

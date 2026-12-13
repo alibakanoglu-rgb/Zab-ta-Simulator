@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v441 — 13.12.2026 (test bekliyor)
+- **Çökme düzeldi:** Esc menüsünde M ile Ahmet'in modeli değiştirilince (ya da bölüm/kahraman değişince) oyun her karede "previously freed" hatası verip kilitleniyordu. Kiralık scooter'ın sürücü parçası eski oyuncu modeliyle birlikte siliniyordu; artık yeni modele taşınıyor.
+- **Hata/uyarı listesi temizlendi:** Godot Debugger'daki 171 sarı uyarı (kullanılmayan değişken, gölgeleme, ternary tip uyumsuzluğu vb.) 0'a indi. Tamsayı bölmesi bilinçli kullanıldığı için o uyarı proje ayarından kapatıldı. Lastik izi shader ve çeşme hatası v439'da zaten düzelmişti.
+- **Test:** Esc → M ile modeli birkaç kez değiştir, Esc ile devam et; oyun akmalı. Kiralık scooter'a bin, gece farına bak. Araçtan in, J ile aracı çağır (M haritadır). Debugger → Errors sekmesi boş olmalı.
+- **Kapatma:** yok (düzeltme).
+
 ## v440 — 13.12.2026 (test bekliyor)
 - **Zabıta Amirliği'ne girilebiliyor (E7, görev üssü), 7/24 nöbetçi var.** Danışma bankosu (ALO 153, telsiz şarj ünitesi), bekleme bankında şikâyetçi vatandaşlar, dört çalışma masası, personel dolapları, çay ocağı, camlı amir odası (bayrak, imza dosyası), tel örgülü emanet deposu.
 - **Danışmada E:** günlük raporu yaz (bugünkü denetim/uyarı/ceza/olay; yeterliyse Amir +1), ihbar defterine bak.

@@ -521,7 +521,6 @@ func _sokak(st: SurfaceTool, pen: SurfaceTool) -> void:
 		_b(st, bx0 + 0.2, 0.0, -7.05, bx1 - 0.2, 2.8, -6.98, Color(0.35, 0.33, 0.3))   # dükkân zemini
 		_b(st, bx0 + 0.6, 0.3, -6.98, bx1 - 0.6, 2.5, -6.96, Color(0.55, 0.56, 0.58))  # kepenk
 		_b(st, bx0 + 0.4, 2.8, -7.0, bx1 - 0.4, 2.9, -6.0, Color(0.75, 0.18, 0.15) if i % 2 == 0 else Color(0.15, 0.35, 0.6))   # tente
-		var kat: int = 0
 		var y: float = 3.6
 		while y + 1.5 < hh:
 			var u: float = bx0 + 1.4
@@ -531,7 +530,6 @@ func _sokak(st: SurfaceTool, pen: SurfaceTool) -> void:
 			_b(st, bx0 + 2.0, y - 0.3, -7.0, bx1 - 2.0, y - 0.22, -6.1, c.darkened(0.3))  # balkon döşemesi
 			_b(st, bx0 + 2.0, y - 0.22, -6.15, bx1 - 2.0, y + 0.7, -6.1, Color(0.2, 0.2, 0.22))   # korkuluk
 			y += 3.0
-			kat += 1
 
 
 # Çınar: benekli kabuk (yan yüzler ayrı renk), iki dal kolu, katmanlı basık taç; dibinde taş halka.

@@ -228,7 +228,7 @@ func _process(delta: float) -> void:
 		for sl0 in _slots:
 			(sl0[0] as Node3D).visible = false
 		return
-	var tr = _wd.main.traffic
+	var tr0 = _wd.main.traffic
 	var me: Vector3 = _wd.p3(_wd.main.player.position, 0.0)
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam != null:
@@ -237,12 +237,12 @@ func _process(delta: float) -> void:
 	var cands: Array = []
 	var riding_v: Dictionary = oh._veh if bool(oh.riding) else {}
 	var inside_v: Dictionary = _wd.otobus_ici.hidden_vehicle() if _wd.otobus_ici != null else {}
-	for v in tr.vehicles:
+	for v in tr0.vehicles:
 		if Rect2(v["src"]) != Veh.BUS_SRC:
 			continue
 		if not inside_v.is_empty() and is_same(v, inside_v):
 			continue                              # v95: içeriden bakılan otobüste siluet/kapı katmanı çizilmez
-		var pose: Array = tr.pose_of(v)
+		var pose: Array = tr0.pose_of(v)
 		var w: Vector3 = _wd.p3(pose[0], 0.0)
 		var d: float = w.distance_to(me)
 		if d > RANGE_M:

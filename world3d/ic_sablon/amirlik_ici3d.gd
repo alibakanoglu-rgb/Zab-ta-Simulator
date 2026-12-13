@@ -28,7 +28,6 @@ const SOHBET: Array = ["\"Zabıta bey, ben şikâyete geldim. Neyi? Unuttum, ama
 	"\"Bu emanet deposunda otuz yıllık mal var. Bir şemsiye var, kimse almaya gelmedi; artık bizim şemsiyemiz.\"",
 	"\"Nöbet gecesi en çok gelen ihbar: 'Komşu gece yarısı halı çırpıyor.' Saat üçte, evet.\""]
 
-var _bayrak_dalga: float = 0.0
 
 
 static func acik_ozel(_v: Dictionary) -> bool:

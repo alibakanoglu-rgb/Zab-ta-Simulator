@@ -99,7 +99,7 @@ static func _kayit(w, key: String, tur: String, p: Vector3, face: Vector3, tip: 
 	w.kspots[key] = {"tur": tur, "p": p, "yaw": atan2(-face.x, -face.z), "tip": tip, "h": h, "el": el}
 
 
-static func _yon(w, a: Vector3, b: Vector3) -> Vector3:
+static func _yon(_w, a: Vector3, b: Vector3) -> Vector3:
 	var d: Vector3 = b - a
 	d.y = 0.0
 	return d.normalized() if d.length() > 0.001 else Vector3(0.0, 0.0, -1.0)

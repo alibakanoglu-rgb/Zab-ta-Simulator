@@ -79,7 +79,12 @@ func _process(delta: float) -> void:
 		var ay: int = _capa(gy.get("steps", []), iy)
 		if ay >= 0:
 			s = (gy["steps"] as Array)[ay]
-			hp = yg.target_pos() if ay == iy else (Game.pos_of(int(s["id"])) if s.has("id") else null)
+			if ay == iy:
+				hp = yg.target_pos()
+			elif s.has("id"):
+				hp = Game.pos_of(int(s["id"]))
+			else:
+				hp = null
 			if hp != null:
 				key = "%s_%d" % [String(Game.flags.get("yan_aktif", "")), ay]
 	var ms = m.get("missions")

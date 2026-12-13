@@ -56,8 +56,8 @@ func _line() -> Dictionary:
 
 # Bölge ya da hat sayısı değişince durakları rayın üstüne izdüşür, peronları kur.
 func _ensure() -> void:
-	var tr = main.traffic
-	var key: String = "%s|%d" % [Game.region, tr.paths.size()]
+	var tr0 = main.traffic
+	var key: String = "%s|%d" % [Game.region, tr0.paths.size()]
 	if key == _key:
 		return
 	_key = key
@@ -69,14 +69,14 @@ func _ensure() -> void:
 	if _root != null:
 		_root.queue_free()
 		_root = null
-	for i in tr.paths.size():
-		if String(tr.paths[i]["id"]) == PATH_ID:
+	for i in tr0.paths.size():
+		if String(tr0.paths[i]["id"]) == PATH_ID:
 			_pi = i
 	var line: Dictionary = _line()
 	if _pi < 0 or line.is_empty():
 		return
 	_fare = int(line.get("ucret", 27))
-	var p: Dictionary = tr.paths[_pi]
+	var p: Dictionary = tr0.paths[_pi]
 	var pts: PackedVector2Array = p["pts"]
 	var cum: PackedFloat32Array = p["cum"]
 	for sid in line["stops"]:
@@ -106,7 +106,7 @@ func _ensure() -> void:
 				dup = true                                # aynı ray noktasına düşen ikinci durak: peron üst üste binmesin
 		if dup:
 			continue
-		var smp: Array = tr._sample(p, best_s)
+		var smp: Array = tr0._sample(p, best_s)
 		_stations.append([best_s, id, String(Game.by_id[id]["n"]), smp[0], smp[1]])
 	_stations.sort_custom(func(x, y): return float(x[0]) < float(y[0]))
 	_build_platforms()

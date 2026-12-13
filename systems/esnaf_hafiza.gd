@@ -25,12 +25,12 @@ static func oku(spot: int) -> Dictionary:
 
 
 # anahtar: kibar / sert / saka / kural / rusvet / topla
-static func yaz(spot: int, anahtar: String) -> void:
-	if not ENABLED or anahtar == "":
+static func yaz(spot: int, anahtar0: String) -> void:
+	if not ENABLED or anahtar0 == "":
 		return
 	var h: Dictionary = oku(spot)
 	var n: int = int(h.get("n", 0)) + 1
-	Game.flags[ON_EK + str(spot)] = "%s|%d|%d" % [anahtar, n, int(Game.day)]
+	Game.flags[ON_EK + str(spot)] = "%s|%d|%d" % [anahtar0, n, int(Game.day)]
 
 
 static func anahtar(tur: String, sonuc: String) -> String:

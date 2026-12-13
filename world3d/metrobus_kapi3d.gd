@@ -243,7 +243,7 @@ func _process(delta: float) -> void:
 		return
 	if String(mb._key) != _key:
 		_rebuild(mb)
-	var tr = _wd.main.traffic
+	var tr0 = _wd.main.traffic
 	var me: Vector3 = _wd.p3(_wd.main.player.position, 0.0)
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam != null:
@@ -252,10 +252,10 @@ func _process(delta: float) -> void:
 	var cands: Array = []
 	var now: Dictionary = {}
 	var inside_v: Dictionary = _wd.metrobus_ici.hidden_vehicle() if _wd.metrobus_ici != null else {}   # v106
-	for v in tr.vehicles:
+	for v in tr0.vehicles:
 		if int(v["path"]) != int(mb._pi):
 			continue
-		var pose: Array = tr.pose_of(v)
+		var pose: Array = tr0.pose_of(v)
 		var w: Vector3 = _wd.p3(pose[0], 0.0)
 		var bxf: Transform3D = Transform3D(TR.tilt(w, _wd.yaw_of(pose[1]), 2.0), w)
 		var hold: float = float(v.get("hold", 0.0))
@@ -373,8 +373,8 @@ func _station_xf(e: Dictionary) -> Transform3D:
 	var x3: Vector3 = Vector3.UP.cross(z3).normalized()
 	var c3: Vector3 = Vector3(c2.x / 8.0, TR.at(c2.x / 8.0, c2.y / 8.0), c2.y / 8.0)
 	var slope: float = atan2(TR.at(c3.x + z3.x * 15.0, c3.z + z3.z * 15.0) - TR.at(c3.x - z3.x * 15.0, c3.z - z3.z * 15.0), 30.0)
-	var basis: Basis = Basis(x3, Vector3.UP, z3).rotated(x3, -slope)
-	return Transform3D(basis, c3)
+	var bas0: Basis = Basis(x3, Vector3.UP, z3).rotated(x3, -slope)
+	return Transform3D(bas0, c3)
 
 
 # Peron kenarında (sarı çizginin gerisi) bekleme yeri; saçak direklerinin dibine düşmez.

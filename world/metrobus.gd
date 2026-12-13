@@ -129,8 +129,8 @@ static func in_corridor(tx: int, ty: int) -> bool:
 
 
 func _ensure() -> void:
-	var tr = main.traffic
-	var key: String = "%s|%d|%s" % [Game.region, tr.paths.size(), path_id]   # v125: hat adı da anahtarda (metrobus_kapi3d yeniden kurar)
+	var tr0 = main.traffic
+	var key: String = "%s|%d|%s" % [Game.region, tr0.paths.size(), path_id]   # v125: hat adı da anahtarda (metrobus_kapi3d yeniden kurar)
 	if key == _key:
 		return
 	_key = key
@@ -144,8 +144,8 @@ func _ensure() -> void:
 		_root.queue_free()
 		_root = null
 	Game.set_solids(_solid_key(), [])
-	for i in tr.paths.size():
-		if String(tr.paths[i]["id"]) == path_id and String(tr.paths[i]["kind"]) == "metrobus":
+	for i in tr0.paths.size():
+		if String(tr0.paths[i]["id"]) == path_id and String(tr0.paths[i]["kind"]) == "metrobus":
 			_pi = i
 	if _pi < 0:
 		return
@@ -153,7 +153,7 @@ func _ensure() -> void:
 	for r in Game.routes:
 		if String(r.get("id", "")) == path_id:
 			route = r
-	var p: Dictionary = tr.paths[_pi]
+	var p: Dictionary = tr0.paths[_pi]
 	var ln: float = float(p["len"])
 	for d in route.get("duraklar", []):
 		var da: Array = d

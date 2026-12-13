@@ -64,7 +64,6 @@ var _hamal: Dictionary = {}
 var _rehber: Dictionary = {}
 var _takip: Array = []               # rehberin arkasındaki turistler {e, o: Vector2}
 var _hamal_t: float = 0.0
-var _rehber_t: float = 0.0
 
 
 static func tip_at(s: int, i: int) -> String:
@@ -347,7 +346,7 @@ func _seramik(t, st: SurfaceTool, sf: float, z0: float, z1: float, zc: float, rn
 			y2 += 0.09
 
 
-func _antika(t, st: SurfaceTool, gl: SurfaceTool, sf: float, z0: float, z1: float, zc: float, rng: RandomNumberGenerator) -> void:
+func _antika(t, st: SurfaceTool, gl: SurfaceTool, sf: float, z0: float, _z1: float, zc: float, rng: RandomNumberGenerator) -> void:
 	# duvar saatleri, bakır cezveler, gramofon
 	for k in range(6):
 		var z: float = z0 + 0.5 + float(k) * 0.55
@@ -643,7 +642,7 @@ func _pazarlik(t, ad: String) -> void:
 		{"t": "300 ₺ (\"turist değilim\")", "cb": _teklif.bind(t, ad, 300)}])
 
 
-func _teklif(t, ad: String, fiyat: int) -> void:
+func _teklif(t, _ad: String, fiyat: int) -> void:
 	var p: float = {600: 1.0, 500: 0.8, 400: 0.4, 300: 0.05}.get(fiyat, 0.5)
 	if t._rng.randf() < p:
 		if fiyat == 600:
@@ -688,7 +687,7 @@ func _kuy_denetim(t, ad: String, k: String) -> void:
 	Game.toast.emit("%s: \"22 ayar\" diye satılan zincirde 14 ayar damgası. Usta kızardı: \"Karışmış abi.\" Karışmış zincirleri ayırttın, tutanak tuttun. Yan dükkândan biri \"Çarşının adını kötüye çıkarmayın\" dedi; kime dediği belli değildi. (Amir +2, Esnaf −1)" % ad)
 
 
-func _hali_cay(t, ad: String, anah: String) -> void:
+func _hali_cay(_t, ad: String, anah: String) -> void:
 	Game.advance_minutes(25)
 	if Game.flags.has(anah + "_cay"):
 		Game.toast.emit("%s seni görünce gülümsedi: \"Yine mi zabıta bey? Halılar aynı, çay taze.\" İkinci çay geldi; bu sefer halı açılmadı." % ad)

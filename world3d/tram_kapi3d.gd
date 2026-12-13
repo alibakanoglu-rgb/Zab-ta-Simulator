@@ -172,19 +172,19 @@ func _inside(seed_i: int, za: float, zb: float) -> ArrayMesh:
 func _process(_d: float) -> void:
 	if _wd == null or _wd.main == null or _wd.main.traffic == null:
 		return
-	var tr = _wd.main.traffic
+	var tr0 = _wd.main.traffic
 	var me: Vector3 = _wd.p3(_wd.main.player.position, 0.0)
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam != null:
 		me = cam.global_position                     # tramvaydayken oyuncu gizli: kameraya göre
 	var cands: Array = []
-	for v in tr.vehicles:
-		var p: Dictionary = tr.paths[int(v["path"])]
+	for v in tr0.vehicles:
+		var p: Dictionary = tr0.paths[int(v["path"])]
 		if String(p["id"]) != TV.PATH_ID:
 			continue
 		if _wd.tram3d != null and not _wd.tram3d.hide_v.is_empty() and is_same(v, _wd.tram3d.hide_v):
 			continue                                 # v140: içinden bakılan tramvayın siluet/kanatları tramvay_ici3d'de
-		var pose: Array = tr.pose_of(v)
+		var pose: Array = tr0.pose_of(v)
 		var w: Vector3 = _wd.p3(pose[0], 0.0)
 		var d: float = w.distance_to(me)
 		if d < RANGE_M:
@@ -206,7 +206,7 @@ func _process(_d: float) -> void:
 		var mods: Array = sl[1]
 		for mi in mods.size():
 			var md: Array = mods[mi]
-			(md[0] as Node3D).transform = TV3.module_xf(_wd, tr, v2, mi)   # v107: modül kendi kurp konumunda
+			(md[0] as Node3D).transform = TV3.module_xf(_wd, tr0, v2, mi)   # v107: modül kendi kurp konumunda
 			(md[1] as MeshInstance3D).visible = op > 0.0
 			for lf in md[2]:
 				var m: MeshInstance3D = lf

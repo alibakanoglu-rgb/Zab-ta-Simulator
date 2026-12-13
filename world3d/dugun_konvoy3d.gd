@@ -81,14 +81,14 @@ func _process(delta: float) -> void:
 
 # ---------- kurulum ----------
 func _baslat(me: Vector2) -> bool:
-	var tr = _tr()
-	if tr == null or not ("paths" in tr):
+	var tr0 = _tr()
+	if tr0 == null or not ("paths" in tr0):
 		return false
 	var bpi: int = -1
 	var bs: float = 0.0
 	var bd: float = 320.0                     # en çok 40 m uzaktaki cadde
-	for pi in tr.paths.size():
-		var p: Dictionary = tr.paths[pi]
+	for pi in tr0.paths.size():
+		var p: Dictionary = tr0.paths[pi]
 		if String(p.get("kind", "")) != "yol" or bool(p.get("mb", false)):
 			continue
 		var pts: PackedVector2Array = p["pts"]
@@ -108,7 +108,7 @@ func _baslat(me: Vector2) -> bool:
 				bs = cum[i - 1] + sqrt(L2) * tt
 	if bpi < 0:
 		return false
-	var pp: Dictionary = tr.paths[bpi]
+	var pp: Dictionary = tr0.paths[bpi]
 	var uz: float = float(pp["len"])
 	var yonler: Array = [1.0] if bool(pp.get("tek", false)) else ([1.0, -1.0] if _rng.randf() < 0.5 else [-1.0, 1.0])
 	for yv in yonler:
@@ -126,7 +126,7 @@ func _baslat(me: Vector2) -> bool:
 			var rk: Color = RENK[0] if k2 == 0 else RENK[1 + _rng.randi() % (RENK.size() - 1)]
 			var v: Dictionary = {"path": bpi, "s": s0 - dir * ARA * float(k2), "dir": dir, "speed": HIZ, "src": VEH.CAR_SRC[0],
 				"lane": 14.0, "wait": 0.0, "honk_cd": 9999.0, "renk3d": rk, "konvoy": k2}
-			tr.vehicles.append(v)
+			tr0.vehicles.append(v)
 			_arac.append(v)
 			_sus_kur(k2)
 		_bitis_s = bs + dir * 640.0
@@ -207,8 +207,8 @@ func _sus_kur(k: int) -> void:
 
 # ---------- her kare ----------
 func _adim(delta: float) -> void:
-	var tr = _tr()
-	if tr == null or not _icinde(tr):
+	var tr0 = _tr()
+	if tr0 == null or not _icinde(tr0):
 		_bitir()                                  # bölge değişti / trafik yeniden kuruldu
 		return
 	_sure += delta
@@ -217,7 +217,7 @@ func _adim(delta: float) -> void:
 	var yanik: bool = fmod(_an, 0.8) < 0.45
 	for i in _arac.size():
 		var v: Dictionary = _arac[i]
-		var pose: Array = tr.pose_of(v)
+		var pose: Array = tr0.pose_of(v)
 		var pp: Vector2 = pose[0]
 		var dr: Vector2 = pose[1]
 		en_yakin = minf(en_yakin, pp.distance_to(me))
@@ -229,7 +229,7 @@ func _adim(delta: float) -> void:
 		(_dort[i] as Node3D).visible = yanik
 	# korna dizisi ve balonlar (yakındayken)
 	var lider: Dictionary = _arac[0]
-	var lp: Vector2 = tr.position_of(lider)
+	var lp: Vector2 = tr0.position_of(lider)
 	var dl: float = lp.distance_to(me)
 	_korna_t -= delta
 	if _korna_t <= 0.0:
@@ -245,7 +245,7 @@ func _adim(delta: float) -> void:
 		_balon_t = _rng.randf_range(6.0, 10.0)
 		if dl < 400.0 and w.main.get("bubbles") != null:
 			var bi: int = _rng.randi() % _arac.size()
-			w.main.bubbles.say(tr.position_of(_arac[bi]), String(BALON[_rng.randi() % BALON.size()]))
+			w.main.bubbles.say(tr0.position_of(_arac[bi]), String(BALON[_rng.randi() % BALON.size()]))
 	# bitiş: lider oyuncuyu geçip ~80 m uzaklaştı ya da 4 dk doldu (oyuncu uzaktayken çıkar)
 	var ls: float = float(lider["s"])
 	var dir: float = float(lider["dir"])
@@ -254,19 +254,19 @@ func _adim(delta: float) -> void:
 		_bitir()
 
 
-func _icinde(tr) -> bool:
+func _icinde(tr0) -> bool:
 	var v0: Dictionary = _arac[0]
-	for v in tr.vehicles:
+	for v in tr0.vehicles:
 		if is_same(v, v0):
 			return true
 	return false
 
 
 func _bitir() -> void:
-	var tr = _tr()
-	if tr != null:
+	var tr0 = _tr()
+	if tr0 != null:
 		for v in _arac:
-			tr.vehicles.erase(v)
+			tr0.vehicles.erase(v)
 	_arac.clear()
 	for n in _sus:
 		if is_instance_valid(n):
@@ -277,10 +277,10 @@ func _bitir() -> void:
 
 # ---------- etkileşim ----------
 func _yakin() -> bool:
-	var tr = _tr()
-	if _arac.is_empty() or tr == null or bool(w.main.car.driving):
+	var tr0 = _tr()
+	if _arac.is_empty() or tr0 == null or bool(w.main.car.driving):
 		return false
-	return tr.position_of(_arac[0]).distance_to(w.main.player.position) < 7.0 * PX
+	return tr0.position_of(_arac[0]).distance_to(w.main.player.position) < 7.0 * PX
 
 
 func hud_prompt() -> Dictionary:

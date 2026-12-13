@@ -258,7 +258,6 @@ func _guncelle(t, bildir: bool) -> void:
 	var rng: RandomNumberGenerator = t._rng
 	if not _ogretmen.is_empty():
 		(_ogretmen["n"] as Node3D).visible = durum == "ders"
-	var bos: int = 0
 	for i in range(_ogrenci.size()):
 		var o: Dictionary = _ogrenci[i]
 		var e: Dictionary = o["e"]
@@ -277,7 +276,6 @@ func _guncelle(t, bildir: bool) -> void:
 				e.erase("ayakta")
 			"cikis":
 				n.visible = false
-				bos += 1
 			_:
 				var gor: bool = durum != "erken" or i < 6
 				n.visible = gor
@@ -489,7 +487,7 @@ func kapali_hud(_v: Dictionary) -> String:
 
 
 # ---------- sokak: okul tabelası ----------
-func dis(t, st: SurfaceTool, gl: SurfaceTool, v: Dictionary, a: Vector2, f: Vector2, r: Vector2) -> Array:
+func dis(t, st: SurfaceTool, _gl: SurfaceTool, v: Dictionary, a: Vector2, f: Vector2, r: Vector2) -> Array:
 	var c: Vector2 = a + f * 2.55 - r * 2.4
 	var y0: float = float(t.zemin_y(c.x, c.y))
 	var parca: Array = [[-0.95, -0.89, -0.03, 0.03, 0.0, 2.4, Color(0.55, 0.57, 0.6), false],

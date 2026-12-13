@@ -2,9 +2,13 @@
 config_version=5
 
 [application]
-config/name="Zabita Simulatoru 3D v440"
+config/name="Zabita Simulatoru 3D v441"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7")
+
+[debug]
+
+gdscript/warnings/integer_division=0
 
 [display]
 window/size/viewport_width=1280

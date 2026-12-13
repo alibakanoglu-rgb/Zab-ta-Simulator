@@ -253,7 +253,7 @@ func _giris_var(t) -> bool:
 	return Game.flags.has("spor_giris_%d_%d" % [id, Game.day]) or Game.flags.has("spor_uye_%d_%d" % [id, Game.month()])
 
 
-func _baslat(t, ad: String) -> void:
+func _baslat(_t, ad: String) -> void:
 	if Game.energy < 15:
 		Game.toast.emit("Enerjin %d. Antrenör: \"Önce bir şey ye, sonra kaldır. Aç karnına ağırlık, tok karnına pişmanlık.\"" % Game.energy)
 		return

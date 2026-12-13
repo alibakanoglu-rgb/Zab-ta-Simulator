@@ -280,11 +280,11 @@ func hud_prompt() -> Dictionary:
 
 
 # metrobus._build_station'dan: döşemede seyyar satıcının battaniyesi ve kendisi (ayrıntı katmanı).
-static func deck_props(mb, sd: SurfaceTool, si: int) -> void:
+static func deck_props(mb, sd: SurfaceTool, si0: int) -> void:
 	if not ENABLED:
 		return
 	var y: float = DECK_TOP
-	var z: float = -0.95 if si % 2 == 0 else 0.95
+	var z: float = -0.95 if si0 % 2 == 0 else 0.95
 	var x: float = VENDOR_X
 	mb._box(sd, Vector3(x, y + 0.01, z), Vector3(1.6, 0.02, 0.9), Color(0.55, 0.12, 0.16))           # battaniye
 	for k in 6:

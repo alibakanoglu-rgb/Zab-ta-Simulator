@@ -121,13 +121,13 @@ func check(v: Dictionary, path_i: int, other: bool) -> bool:
 				if String(wg) != g and clock - float(wt[wg]) <= 1.0:
 					busy = true                        # adalet: uzun süredir tutuyorsun, sıra bekleyende
 					break
-		var tr: Array = _turn[j]
-		if not busy and String(tr[0]) != "" and String(tr[0]) != g and clock - float(tr[1]) <= 1.0:
+		var tr01: Array = _turn[j]
+		if not busy and String(tr01[0]) != "" and String(tr01[0]) != g and clock - float(tr01[1]) <= 1.0:
 			busy = true                                # boşaldı ama sıra bekleyen öbür caddede
 		if busy:
 			(_wait[j] as Dictionary)[g] = clock
-			if String(tr[0]) == "" or String(tr[0]) == g or clock - float(tr[1]) > 1.0:
-				tr[0] = g
-				tr[1] = clock
+			if String(tr01[0]) == "" or String(tr01[0]) == g or clock - float(tr01[1]) > 1.0:
+				tr01[0] = g
+				tr01[1] = clock
 			wait = true
 	return wait

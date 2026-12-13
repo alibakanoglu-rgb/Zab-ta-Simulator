@@ -305,7 +305,7 @@ func wall(st: SurfaceTool, s: int, y1: float, col: Color, gh: float) -> void:
 
 # v40: köşegen yüze cephe bandı (korniş, silme). Yan cephelerdeki aynı banda gönye gibi bağlanır:
 # üst yüz altıgen (pa, pa+n1·d, pa+dn·d, pb+dn·d, pb+n2·d, pb), önde üç dik yüz.
-func diag_band(st: SurfaceTool, y0: float, y1: float, d: float, top: Color, side: Color, bottom: bool) -> void:
+func diag_band(st: SurfaceTool, y0: float, y1: float, d: float, ust: Color, side: Color, bottom: bool) -> void:
 	if not on:
 		return
 	var n1: Vector3 = NRM[cs]
@@ -318,7 +318,7 @@ func diag_band(st: SurfaceTool, y0: float, y1: float, d: float, top: Color, side
 	for i in range(1, 5):
 		var va: Vector3 = pts[i]
 		var vb: Vector3 = pts[i + 1]
-		b._tri(st, p0 + up, va + up, vb + up, Vector3.UP, top)
+		b._tri(st, p0 + up, va + up, vb + up, Vector3.UP, ust)
 		if bottom:
 			b._tri(st, p0 + lw, va + lw, vb + lw, Vector3.DOWN, b._dk(side, 0.7))
 	var nf: Array = [(n1 + dn).normalized(), dn, (n2 + dn).normalized()]

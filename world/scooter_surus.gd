@@ -86,8 +86,8 @@ func move(delta: float, wish: Vector2) -> void:
 			if speed < 6.0:
 				hdg = w                                      # dururken gidonu çevirip yerinde dön
 			else:
-				var tr: float = lerpf(TURN_LO, TURN_HI, clampf(speed / MAX_SPEED, 0.0, 1.0))
-				var rot: float = clampf(ang, -tr * delta, tr * delta)
+				var tr0: float = lerpf(TURN_LO, TURN_HI, clampf(speed / MAX_SPEED, 0.0, 1.0))
+				var rot: float = clampf(ang, -tr0 * delta, tr0 * delta)
 				hdg = hdg.rotated(rot).normalized()
 				omega = rot / maxf(delta, 0.0001)
 				if absf(ang) > 1.2:

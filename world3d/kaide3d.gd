@@ -143,7 +143,10 @@ static func tile_end(st: SurfaceTool, sd: SurfaceTool, ads: Array, from: int, b:
 		var pos: Vector3 = a[0]
 		a[0] = Vector3(pos.x, pos.y + b, pos.z)
 		while a.size() < 7:
-			a.append(260.0 if a.size() == 5 else true)
+			if a.size() == 5:
+				a.append(260.0)
+			else:
+				a.append(true)
 		a.append(true)                                   # [7] = taban eklendi
 
 

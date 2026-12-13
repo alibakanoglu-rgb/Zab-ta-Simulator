@@ -76,8 +76,6 @@ var events: Dictionary = {}
 var tv: Dictionary = {}
 var npc_lines: Dictionary = {}
 
-var _toasts: Array = []
-var _toast_time := 0.0
 var map_layer := CanvasLayer.new()
 var map_bg := ColorRect.new()
 var map_tex := TextureRect.new()
@@ -1076,7 +1074,7 @@ func _visit_menu(vname: String) -> void:
 	menu.open("Misafirlik: %s" % vname, opts)
 
 
-func _visit(vname: String, kind: String) -> void:
+func _visit(_vname: String, kind: String) -> void:
 	match kind:
 		"cay":
 			Game.advance_minutes(20)
@@ -1283,7 +1281,10 @@ func _physics_process(delta: float) -> void:
 	phone.player_pos = player.position
 	var mt = nav_target()
 	minimap.target = mt
-	minimap.ihbar = Game.pos_of(int(Game.ihbar["id"])) if not Game.ihbar.is_empty() else null
+	if Game.ihbar.is_empty():
+		minimap.ihbar = null
+	else:
+		minimap.ihbar = Game.pos_of(int(Game.ihbar["id"]))
 	_update_hud()
 
 

@@ -115,15 +115,15 @@ func _basla() -> void:
 # Yakındaki araçları ve yayaları her 0.4 sn'de bir yeniden "beklet": yeni doğanlar da durur, bitince en geç 1 sn'de çözülür.
 func _dondur() -> void:
 	var me: Vector2 = w.main.player.position
-	var tr = w.main.get("traffic")
-	if tr != null and "vehicles" in tr and "paths" in tr:
-		for v in tr.vehicles:
+	var tr0 = w.main.get("traffic")
+	if tr0 != null and "vehicles" in tr0 and "paths" in tr0:
+		for v in tr0.vehicles:
 			if bool(v.get("acil", false)):
 				continue
 			var pi: int = int(v.get("path", -1))
-			if pi < 0 or pi >= tr.paths.size():
+			if pi < 0 or pi >= tr0.paths.size():
 				continue
-			if not DURAN_TUR.has(String(tr.paths[pi].get("kind", ""))):
+			if not DURAN_TUR.has(String(tr0.paths[pi].get("kind", ""))):
 				continue
 			v["hold"] = maxf(float(v.get("hold", 0.0)), 1.0)
 	var np = w.main.get("npcs")

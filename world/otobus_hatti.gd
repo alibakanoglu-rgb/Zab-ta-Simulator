@@ -59,8 +59,8 @@ func _is_bus(v: Dictionary) -> bool:
 
 
 func _ensure() -> void:
-	var tr = main.traffic
-	var key: String = "%s|%d" % [Game.region, tr.paths.size()]
+	var tr0 = main.traffic
+	var key: String = "%s|%d" % [Game.region, tr0.paths.size()]
 	if key == _key:
 		return
 	_key = key
@@ -69,8 +69,8 @@ func _ensure() -> void:
 	_veh = {}
 	stops = []
 	by_path = {}
-	for pi in tr.paths.size():
-		var p: Dictionary = tr.paths[pi]
+	for pi in tr0.paths.size():
+		var p: Dictionary = tr0.paths[pi]
 		if String(p["kind"]) != "yol" or bool(p.get("mb", false)):
 			continue                                # v80: D-100 araç şeritlerinde cadde durağı yok
 		var ln: float = float(p["len"])
@@ -84,7 +84,7 @@ func _ensure() -> void:
 			for dsign in [1.0, -1.0]:
 				# iki yönün durağı karşılıklı değil, biraz kaydırılmış (gerçek caddeler gibi)
 				var s: float = clampf(s0 + (0.0 if dsign > 0.0 else STOP_GAP * 0.18), END_PAD, ln - END_PAD)
-				var smp: Array = tr._sample(p, s)
+				var smp: Array = tr0._sample(p, s)
 				var dir: Vector2 = (smp[1] as Vector2) * float(dsign)
 				var curb: Vector2 = Vector2(dir.y, -dir.x)           # pose_of şerit kaydırması tarafı: kaldırım
 				var c: Vector2 = smp[0]
@@ -259,8 +259,8 @@ func _process(delta: float) -> void:
 		return
 	if _lamp_mat != null:
 		_lamp_mat.emission_energy_multiplier = lerpf(0.2, 3.5, float(main.w3d.night_k))
-	var tr = main.traffic
-	for v in tr.vehicles:
+	var tr0 = main.traffic
+	for v in tr0.vehicles:
 		if not _is_bus(v):
 			continue
 		if not v.has("base_speed"):
@@ -300,7 +300,7 @@ func _process(delta: float) -> void:
 		if _veh.is_empty():
 			riding = false
 			return
-		var pose: Array = tr.pose_of(_veh)
+		var pose: Array = tr0.pose_of(_veh)
 		main.player.position = pose[0]
 		main.heading = pose[1]
 		main.last_move = Vector2.ZERO
@@ -342,10 +342,10 @@ func _summon(si: int) -> Dictionary:
 	var sd: Dictionary = stops[si]
 	var pi: int = int(sd["pi"])
 	var dv: float = float(sd["dir"])
-	var tr = main.traffic
+	var tr0 = main.traffic
 	var best: Dictionary = {}
 	var bd: float = 1e18
-	for v in tr.vehicles:
+	for v in tr0.vehicles:
 		if int(v["path"]) != pi or not _is_bus(v):
 			continue
 		var behind: float = (float(sd["s"]) - float(v["s"])) * dv
@@ -358,8 +358,8 @@ func _summon(si: int) -> Dictionary:
 			best = v
 	if best.is_empty():
 		# bu hatta otobüs kalmadı: görünmeyen bir arabayı otobüs yap (garajdan çıktı)
-		for v2 in tr.vehicles:
-			if int(v2["path"]) == pi and Rect2(v2["src"]) != Veh.DOLMUS_SRC and tr.position_of(v2).distance_to(main.player.position) > 900.0:
+		for v2 in tr0.vehicles:
+			if int(v2["path"]) == pi and Rect2(v2["src"]) != Veh.DOLMUS_SRC and tr0.position_of(v2).distance_to(main.player.position) > 900.0:
 				v2["src"] = Veh.BUS_SRC
 				if main.w3d != null:
 					main.w3d._veh_kind.clear()             # 3D araç türü önbelleği yenilensin (araba → otobüs)
@@ -368,9 +368,9 @@ func _summon(si: int) -> Dictionary:
 				break
 	if best.is_empty():
 		return {}
-	var far: bool = tr.position_of(best).distance_to(main.player.position) > 800.0
+	var far: bool = tr0.position_of(best).distance_to(main.player.position) > 800.0
 	if far and bd > APPROACH_PX:
-		var ln: float = float(tr.paths[pi]["len"])
+		var ln: float = float(tr0.paths[pi]["len"])
 		best["s"] = clampf(float(sd["s"]) - dv * APPROACH_PX, 0.0, ln)
 		best["dir"] = dv
 		best["hold"] = 0.0

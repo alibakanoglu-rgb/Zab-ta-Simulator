@@ -82,8 +82,8 @@ static func corner(b, sd: SurfaceTool, gh: float, fh: float, n: int, slab: Color
 	var dn: Vector3 = pc._dn()
 	for i in n:
 		var yb: float = gh + float(i) * fh
-		var wrap: bool = i < 2
-		var d: float = 0.85 if wrap else 0.6
+		var sar: bool = i < 2
+		var d: float = 0.85 if sar else 0.6
 		var y0: float = yb - 0.06
 		var y1: float = yb + 0.12
 		pc.diag_band(sd, y0, y1, d, slab, b._dk(slab, 0.85), true)
@@ -94,7 +94,7 @@ static func corner(b, sd: SurfaceTool, gh: float, fh: float, n: int, slab: Color
 		var rc: Vector3 = pb + dn * (d - 0.03)
 		var rd: Vector3 = pb + n2 * (d - 0.03)
 		var top: float = y1 + 0.96
-		if wrap:
+		if sar:
 			# iki yan cepheye taşan kısım: döşeme + ön korkuluk + uç korkuluk
 			for s in [pc.cs, pc.cz]:
 				var si: int = s
