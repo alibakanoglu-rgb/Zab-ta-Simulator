@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v434 — 13.12.2026 (test bekliyor)
+- **Envanter (E6): I tuşu.** Yürürken I'ya bas, 1-9 ile seç: düdük, telsiz, tutanak defteri, yiyecek ve el konan mallar.
+- **Düdük:** öttürünce 15 m içindeki kalabalık dağılır, biri laf atar. **Telsiz:** merkez açık ihbarı ya da günün lafını söyler. **Tutanak defteri:** bugünkü uyarı, ceza, el koyma sayın; her cezada bir sayfa azalır.
+- **Yiyecek:** her sabah annen çantana poğaça koyar, su şişesi dolar; ye (enerji) ya da yanındaki kişiye ver (vicdan +1).
+- **El konan mallar** artık kaybolmuyor, emanete giriyor. Zabıta Amirliği ya da Belediye binasının 40 m yakınında "Teslim et" (her 3 parçaya amir +1, defter yenilenir); ya da ihtiyaç sahibine ver / çöpe at (itibar etkili).
+- **Test:** I'ya bas, düdüğü çal; bir işgalde E ile el koy, I → El konan mallar; Tarihi Yarımada Zabıta Amirliği'ne yürüyüp teslim et. Poğaçayı ye.
+- **Kapatma:** `systems/envanter.gd` `ENABLED = false`.
+
 ## v433 — 13.12.2026 (test bekliyor)
 - **Zıplama (E5): Space.** Yürürken ya da dururken Space ile ~55 cm zıplarsın, havadayken yön verebilirsin. Araçta, scooterda, oturmuşken ve konuşma açıkken zıplanmaz.
 - **Düşme:** zemin bir anda alçalınca (üst geçit kenarı, peron, yokuş) karakter yere ışınlanmıyor, yerçekimiyle düşüyor. 2,5 m üstünden inersen sendeleyip bir an yavaşlarsın; 4 m üstü enerji -3.

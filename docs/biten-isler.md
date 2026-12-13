@@ -1,3 +1,4 @@
+- v434 (13.12): E6 envanter — I menüsü (menu_panel), düdükle dağıtma, telsiz, tutanak defteri sayfası, poğaça/su, el konan mallar emanet + amirliğe teslim (Game.flags "env1"; `systems/envanter.gd`).
 - v433 (13.12): E5 hareket — Space zıplama (V0 3.3 m/s), zemin alçalınca yerçekimiyle düşme, 2.5 m üstü sendeleme, duruştan ivmelenme (`systems/hareket.gd`).
 - v432 (13.12): gerçekçilik turu — karakter malzemesi (ten geçirgenliği, kumaş sheen, koyu deri/saç, ayak dibi AO; `world3d/karakter.gdshader`) + Yüksek/Ultra gölgede karakter güneş gölgesi (`world3d/karakter_malzeme.gd`).
 - v431 (13.12): E4 yaya tepkileri — çarpma, koşarak geçince irkilme, dik dik bakma ("Ne bakıyon?"), diyalogda meraklı kalabalık; world3d yaya çiziminde ped["dk"] duruş kipi (`systems/yaya_tepki.gd`, `data/yaya_tepki.json`).
