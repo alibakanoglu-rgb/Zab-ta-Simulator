@@ -18,6 +18,7 @@ var patrol = preload("res://world/patrol.gd").new()
 var npcs = preload("res://world/npc_layer.gd").new()
 var missions = preload("res://systems/missions.gd").new()
 var yan_gorev = preload("res://systems/yan_gorev.gd").new()   # v150 G1a: mekândan alınan yan görevler (ENABLED)
+var envanter = preload("res://systems/envanter.gd").new()   # v434 E6: I ile envanter (ENABLED)
 var hareket = preload("res://systems/hareket.gd").new()   # v433 E5: Space zıplama, düşme, ivme (ENABLED)
 var yaya_tepki = preload("res://systems/yaya_tepki.gd").new()   # v431 E4: yayalar çarpma/koşma/bakmaya tepki verir (ENABLED)
 var diyalog_secim = preload("res://systems/diyalog_secim.gd").new()   # v418 E2: işgalde konuşma seçenekleri (ENABLED)
@@ -124,6 +125,8 @@ func _ready() -> void:
 	diyalog_secim.setup(self)
 	yaya_tepki.setup(self)
 	hareket.setup(self)
+	envanter.setup(self)
+	add_child(envanter)
 	add_child(hareket)
 	add_child(yaya_tepki)
 	oturma.setup(self)
@@ -481,6 +484,9 @@ func _on_key(k: int) -> void:
 			title.open_pause()
 		KEY_M, KEY_TAB:
 			_toggle_map()
+		KEY_I:
+			if not car.driving and not _icerde():
+				envanter.ac()                      # v434 E6
 		KEY_J:
 			if car.driving:
 				arac_devriye.telsiz()              # v401 A1-b: araçta telsizden devriye hattı
