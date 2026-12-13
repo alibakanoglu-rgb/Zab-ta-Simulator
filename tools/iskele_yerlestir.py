@@ -47,7 +47,7 @@ def ok(rx, rz, yaw, yemis):
         return rx + lx * c + lz * sn, rz - lx * sn + lz * c
     for (lx, lz) in WATER_PTS + (STALL_PTS if yemis else []):
         t = tt(*w(lx, lz))
-        if t != 0 and not (lz < 3.0 and t == 8):
+        if t != 0 and not (lz < 3.0 and t in KOK):
             return False
     for (lx, lz) in LAND_PTS:
         if tt(*w(lx, lz)) not in WALK:
@@ -55,6 +55,7 @@ def ok(rx, rz, yaw, yemis):
     return True
 
 
+KOK = (8,)
 changed = 0
 for vid, nm in IDS.items():
     v = byid[vid]
@@ -62,18 +63,23 @@ for vid, nm in IDS.items():
     v.pop('pier', None)                      # yeniden hesapla
     tx, tz = v['x'] / 100 * W * 6, v['y'] / 100 * H * 6
     best = None
-    for gz in np.arange(tz - 45, tz + 45, 1.5):
-        for gx in np.arange(tx - 45, tx + 45, 1.5):
-            if tt(gx, gz) != 8:
-                continue
-            d = math.hypot(gx - tx, gz - tz)
-            if best is not None and d >= best[0]:
-                continue
-            for k in range(48):
-                yaw = k / 48 * 2 * math.pi
-                if ok(gx, gz, yaw, nm == 'Yemiş'):
-                    best = (d, gx, gz, yaw)
-                    break
+    # v441: gerçek haritada (OSM) her iskelenin altında rıhtım karosu yok; rıhtımda yer yoksa ikinci geçişte
+    # suya bakan yürünür kıyı karosu kök sayılır (eski haritalarda ilk geçiş bulduğu için sonuç değişmez).
+    for KOK in ((8,), WALK):
+        for gz in np.arange(tz - 45, tz + 45, 1.5):
+            for gx in np.arange(tx - 45, tx + 45, 1.5):
+                if tt(gx, gz) not in KOK:
+                    continue
+                d = math.hypot(gx - tx, gz - tz)
+                if best is not None and d >= best[0]:
+                    continue
+                for k in range(48):
+                    yaw = k / 48 * 2 * math.pi
+                    if ok(gx, gz, yaw, nm == 'Yemiş'):
+                        best = (d, gx, gz, yaw)
+                        break
+        if best is not None:
+            break
     if best is None:
         print(nm, 'YER BULUNAMADI')
         continue

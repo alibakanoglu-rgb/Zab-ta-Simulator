@@ -68,9 +68,9 @@
   "ulasim_tampon_m": "uret.py TAMPON"
  },
  "mekan_konum": {
-  "turetilmis": 481,
+  "turetilmis": 478,
   "gercek": 57,
-  "elle": 31
+  "elle": 34
  },
  "cikti": [
   "tiles.png",

@@ -1,0 +1,68 @@
+[
+ {
+  "n": "İstanbul Üniversitesi kampüsü",
+  "id": 46,
+  "rect": [
+   699,
+   1796,
+   747,
+   1876
+  ],
+  "osm": "w928868044@7"
+ },
+ {
+  "n": "Çapa Lisesi (kurgusal)",
+  "id": 100,
+  "rect": [
+   292,
+   1829,
+   307,
+   1842
+  ],
+  "osm": "r19843210@2"
+ },
+ {
+  "n": "Tarlabaşı Ortaokulu (kurgusal)",
+  "id": 199,
+  "rect": [
+   976,
+   1392,
+   983,
+   1397
+  ],
+  "osm": "w497758571@2"
+ },
+ {
+  "n": "Kasımpaşa Lisesi (kurgusal)",
+  "id": 205,
+  "rect": [
+   725,
+   1333,
+   736,
+   1349
+  ],
+  "osm": "w1382280090@5"
+ },
+ {
+  "n": "Moda Lisesi (kurgusal)",
+  "id": 248,
+  "rect": [
+   1665,
+   2367,
+   1669,
+   2377
+  ],
+  "osm": "w235271677@9"
+ },
+ {
+  "n": "Yeldeğirmeni İlkokulu (kurgusal)",
+  "id": 277,
+  "rect": [
+   1595,
+   2147,
+   1600,
+   2154
+  ],
+  "osm": "w183497371@5"
+ }
+]

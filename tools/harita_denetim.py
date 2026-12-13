@@ -116,7 +116,14 @@ def denetle(bolge, ayrinti, duzelt=False):
 		# H3 erişim: mekânın kendisi ya da 1 karo çevresi ana ağda olmalı
 		r = 5 if t == LANDMARK else 1                       # simge karosu: çevresindeki meydan halkası
 		y0, y1, x0, x1 = max(0, y - r), min(H, y + r + 1), max(0, x - r), min(W, x + r + 1)
-		if not ana[y0:y1, x0:x1].any():
+		erisim = bool(ana[y0:y1, x0:x1].any())
+		if not erisim and t == PITCH:
+			# v441: stat sahası tribünle çevrili; saha parçası tribün tüneli (meydan) üzerinden ana ağa değiyor mu
+			sy0, sx0 = max(0, y - 60), max(0, x - 60)
+			sl, _ = ndimage.label(T[sy0:y + 61, sx0:x + 61] == PITCH)
+			parca = sl == sl[y - sy0, x - sx0]
+			erisim = bool((ndimage.binary_dilation(parca) & ana[sy0:y + 61, sx0:x + 61]).any())
+		if not erisim:
 			ekle(hata, "H3 mekâna ulaşılamıyor", f"{etiket} ({x},{y})")
 		# H4 kıyı
 		if any(k in ad for k in KIYI_AD) and su.any() and su_uz[y, x] > 12:

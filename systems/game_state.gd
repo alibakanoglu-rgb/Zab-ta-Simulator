@@ -71,9 +71,19 @@ func _ready() -> void:
 
 
 # Bölgeye özel dosya yolu; bölgede yoksa ortak data/ klasörüne düşer.
+# v441: bölgeye özgü dosyalar ortak data/ klasörüne SESSİZCE düşmez (gerçek ölçekli haritada eski şematik haritanın
+# kampüs/blok/devriye verisi yanlış yerde kullanılıyordu). Eksikse uyarı yazılır ve bölge yolu döner (çağıran boş veri alır).
+const BOLGE_OZEL: Array = ["venues.json", "routes.json", "tiles.png", "mapview.png", "transit.json", "devriye.json",
+	"blok_ac.json", "kampus.json", "height.png", "seyir.json", "bina.png", "kapalicarsi.json"]
+
+
 func rpath(file: String) -> String:
 	var p = region_dir + "/" + file
 	if FileAccess.file_exists(p) or ResourceLoader.exists(p):
+		return p
+	if region_dir != "res://data" and BOLGE_OZEL.has(file):
+		if file != "blok_ac.json" and file != "bina.png" and file != "kapalicarsi.json":
+			push_warning("Bölge dosyası yok (ortak data/ kullanılmadı): " + p)
 		return p
 	return "res://data/" + file
 

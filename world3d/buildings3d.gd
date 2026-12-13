@@ -100,9 +100,31 @@ func _init(c, facade: Array, pal: Array) -> void:
 	_pal = pal
 
 
+# v441 gerçek ölçekli İstanbul: <bölge>/bina.png (tools/harita/uret.py) — R kat (OSM building:levels ya da height/3; 0 bilinmiyor),
+# G sınıf (5 gökdelen, 6 yüksek, 8 dini, 3 kamu ...), B bayrak (16 Kapalıçarşı). Kat bilinmeyen yapı semt stiline göre tahmini çizilir.
+# KAPATMA: BINA_ON = false → eski tamamen prosedürel kat/tipoloji.
+const BINA_ON: bool = true
+var _bina: Image = null
+
+
+func _bina_px(tx: int, ty: int) -> Color:
+	if _bina == null or tx < 0 or ty < 0 or tx >= _bina.get_width() or ty >= _bina.get_height():
+		return Color(0, 0, 0)
+	return _bina.get_pixel(tx, ty)
+
+
 func reset(w: int, h: int) -> void:
 	_w = w
 	_h = h
+	_bina = null
+	if BINA_ON:
+		var bp: String = Game.rpath("bina.png")
+		if ResourceLoader.exists(bp):
+			var tx_: Texture2D = load(bp)
+			if tx_ != null:
+				_bina = tx_.get_image()
+				if _bina != null and (_bina.get_width() != w or _bina.get_height() != h or _bina.is_compressed()):
+					_bina = null
 	_type.resize(w * h)
 	_type.fill(255)
 	_pc.reset(w, h)
@@ -123,6 +145,16 @@ func kind_of(tx: int, ty: int) -> int:
 	if v != 255:
 		return v
 	v = _pick(tx, ty)
+	if _bina != null:
+		var sn: int = int(round(_bina_px(tx, ty).g * 255.0))
+		if sn == 5 or sn == 6:
+			v = PLAZA                           # v441: OSM'de 9+ kat / 27+ m: cam-beton yüksek yapı
+		elif v == PLAZA:
+			v = APT                             # v441: gerçek verisi alçak olan yere prosedürel kule yok
+		elif sn == 8 or sn == 3:
+			v = STONE                           # v441: dinî ve kamu yapısı kesme taş
+		_type[i] = v
+		return v
 	if PC.ENABLED and v != PLAZA:
 		var a: Vector2i = _pc.anchor(tx, ty)
 		if a.x != tx or a.y != ty:
@@ -167,6 +199,10 @@ func _floors(k: int, tx: int, ty: int) -> int:
 		return 0                                # v393: Kapalıçarşı tek kat
 	if KC.yakin(tx, ty):
 		return 1 + city._g(tx, ty) % 2          # v421: çevredeki hanlar 1-2 üst kat (apartman çarşıya yapışmasın)
+	if _bina != null:
+		var kat: int = int(round(_bina_px(tx, ty).r * 255.0))
+		if kat > 0:
+			return clampi(kat - 1, 0, 60)       # v441: gerçek kat (zemin hariç üst kat)
 	if PC.ENABLED and k != PLAZA:
 		var a: Vector2i = _pc.anchor(tx, ty)
 		tx = a.x

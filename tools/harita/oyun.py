@@ -63,7 +63,8 @@ def _norm(s):
 
 # Parodi/oyun adı ≠ OSM adı: aranacak gerçek OSM adı (konum doğrulaması için; oyun adı değişmez)
 OSM_AD = {'T1 Çapa': 'Çapa Şehremini', 'T1 Karaköy': 'Karaköy', 'Kartaltaş Stadı': 'Tüpraş Stadyumu', 'Atabahçe Stadı': 'Şükrü Saracoğlu',
-	'Hasköy İskelesi': 'Hasköy', 'Köprü balıkçıları': 'Galata Köprüsü', 'Kadıköy İskelesi': 'Kadıköy İskelesi', 'Üsküdar İskelesi': 'Üsküdar İskelesi'}
+	'Hasköy İskelesi': 'Hasköy', 'Köprü balıkçıları': 'Galata Köprüsü', 'Kadıköy İskelesi': 'Kadıköy İskelesi', 'Üsküdar İskelesi': 'Üsküdar İskelesi',
+	'Kadıköy Rıhtım ve Çarşı': '-'}   # '-': OSM'de tek adlı nesnesi yok (ad eşleşmesi bir banka şubesine düşüyordu) → elle
 
 
 def osm_dogrula(ad, lon, lat):
@@ -180,6 +181,44 @@ for v in V:
 				temiz += 1
 QA['sayim']['landmark_model_alti_bina_meydan'] = temiz
 
+# statlar: OSM stat binası (BUILD) → tribün (STAND) halkası + saha (PITCH), iki giriş tüneli (PLAZA).
+# Konum gerçek (kontrol noktası), biçim gerçek bina izinden; tribün derinliği 30 m türetilmiş.
+for v in V:
+	if not v['n'].endswith('Stadı') or not v.get('_sabit'):
+		continue
+	x, y = int(v['_x']), int(v['_y'])
+	y0, x0 = max(0, y - 40), max(0, x - 40)
+	sub = T[y0:y + 41, x0:x + 41]
+	bl, _n = ndimage.label(sub == BUILD)
+	cy, cx = y - y0, x - x0
+	k = int(bl[cy, cx])
+	if k == 0:
+		dd, (iy, ix) = ndimage.distance_transform_edt(bl == 0, return_indices=True)
+		if dd[cy, cx] > 10:
+			QA.setdefault('stat_bina_yok', []).append(v['n'])
+			continue
+		k = int(bl[iy[cy, cx], ix[cy, cx]])
+	alan = ndimage.binary_fill_holes(bl == k)
+	ic = ndimage.distance_transform_edt(alan) > 5
+	sub[alan] = STAND
+	sub[ic] = PITCH
+	yollar = []
+	for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+		px, py, yol_ = cx, cy, []
+		while 0 <= px < sub.shape[1] and 0 <= py < sub.shape[0] and alan[py, px]:
+			yol_.append((px, py))
+			px += dx
+			py += dy
+		yollar.append((len(yol_), dx, dy, yol_))
+	yollar.sort(key=lambda a: a[0])
+	for _l, dx, dy, yol_ in yollar[:2]:
+		for (px, py) in yol_:
+			for e in (0, 1):
+				qx, qy = px + e * abs(dy), py + e * abs(dx)
+				if 0 <= qx < sub.shape[1] and 0 <= qy < sub.shape[0] and sub[qy, qx] == STAND:
+					sub[qy, qx] = PLAZA
+	QA['sayim']['stat_' + v['n']] = {'tribun': int((sub == STAND).sum()), 'saha': int(ic.sum())}
+
 # erişim: yürünebilir büyük bileşen
 walk = np.isin(T, WALK)
 lab, n = ndimage.label(walk)
@@ -188,6 +227,8 @@ good = np.isin(lab, [i + 1 for i, s in enumerate(sz) if s >= 3000])
 on_bina = good & ndimage.binary_dilation(T == BUILD, iterations=1) & np.isin(T, [STREET, PLAZA, ROAD, QUAY])
 _, (jy, jx) = ndimage.distance_transform_edt(~on_bina, return_indices=True)
 _, (gy, gx) = ndimage.distance_transform_edt(~good, return_indices=True)
+_kiyi = on_bina & (ndimage.distance_transform_edt(T != WATER) <= 10)
+_, (kjy, kjx) = ndimage.distance_transform_edt(~_kiyi, return_indices=True)
 TASINAN = []
 _ray = (T == RAIL) & good
 ray_ok, (ry_, rx_) = ndimage.distance_transform_edt(~_ray, return_indices=True)
@@ -204,6 +245,8 @@ for v in V:
 			nx, ny = (x, y) if good[y, x] else (int(gx[y, x]), int(gy[y, x]))
 	elif v['c'] in ('park', 'ulasim', 'olay', 'scooter'):
 		nx, ny = (x, y) if good[y, x] else (int(gx[y, x]), int(gy[y, x]))
+	elif not v['_sabit'] and any(k in v['n'] for k in ('İskele', 'Sahil', 'Rıhtım', 'Plaj')):
+		nx, ny = int(kjx[y, x]), int(kjy[y, x])     # kurgusal kıyı mekânı: suya en çok 60 m cephe karosu
 	else:
 		nx, ny = int(jx[y, x]), int(jy[y, x])
 	d = math.hypot(nx - x, ny - y) * M
@@ -407,6 +450,18 @@ _st = _st[:_k].rstrip().rstrip(',') + ',\n "istanbul_gercek": %s\n}\n' % json.du
 json.loads(_st)
 open('data/semtler.json', 'w', encoding='utf-8').write(_st)
 
+# son konumla (harita_denetim H1 ile aynı formül) model ayak izi altındaki bina karoları meydan olur: ulaşım yapıları dahil
+temiz2 = 0
+for v in V:
+	if v['n'] == 'Kapalıçarşı' or 'pier' in v or 'Camii' in v['n'] or v['n'].startswith('Ayasofya'):
+		continue
+	iz, _ = ayak_izi(v['n'], int(v.get('t', 2)))
+	for parca in iz or []:
+		for (kx, ky) in karolar(parca, v['x'] / 100.0 * W * M, v['y'] / 100.0 * H * M):
+			if 0 <= kx < W and 0 <= ky < H and T[ky, kx] == BUILD:
+				T[ky, kx] = PLAZA
+				temiz2 += 1
+QA['sayim']['model_alti_bina_meydan_son'] = temiz2
 # tiles.png
 Image.fromarray(np.dstack([T, G, B]).astype(np.uint8), 'RGB').save(OUT + '/tiles.png', optimize=True)
 # mapview.png (1 piksel = 1 karo; minimap ölçeği tex/map_size'dan okunur)
@@ -420,6 +475,35 @@ for k, c in base.items():
 pa = np.array(PAL, np.uint8)
 col[T == BUILD] = pa[G[T == BUILD] % 5]
 Image.fromarray(col).save(OUT + '/mapview.png', optimize=True)
+
+# kampüs çitleri (world3d/kampus_cit3d.gd): eski kampüs mekânlarının gerçek OSM kampüs poligonu (rezerv.json) dikdörtgeni
+REZ = json.load(open(OUT + '/rezerv.json', encoding='utf-8'))['landmark']
+KMP = []
+for k in json.load(open('data/kampus.json', encoding='utf-8')):
+	v = next((x for x in V if x['id'] == k['id']), None)
+	if v is None:
+		continue
+	px, py = v['x'] / 100 * W, v['y'] / 100 * H
+	tur = ('hospital',) if 'Hastane' in k['n'] else (('university', 'college', 'hospital') if ('Üniversite' in k['n'] or 'Fakülte' in k['n']) else ('school',))
+	aday = [r for r in REZ if r['tur'] in tur and r['karo_kutu'][0] - 3 <= px <= r['karo_kutu'][2] + 3 and r['karo_kutu'][1] - 3 <= py <= r['karo_kutu'][3] + 3]
+	if not aday and v['konum']['durum'] == 'turetilmis':
+		# kurgusal okul/hastane: türetilmiş yerine 400 m içindeki en yakın gerçek OSM kampüsü (kapısına yerleşir)
+		yak = [r for r in REZ if r['tur'] in tur and math.hypot((r['karo_kutu'][0] + r['karo_kutu'][2]) / 2 - px, (r['karo_kutu'][1] + r['karo_kutu'][3]) / 2 - py) * M < 400]
+		if yak:
+			r = min(yak, key=lambda r: math.hypot((r['karo_kutu'][0] + r['karo_kutu'][2]) / 2 - px, (r['karo_kutu'][1] + r['karo_kutu'][3]) / 2 - py))
+			cx, cy = int((r['karo_kutu'][0] + r['karo_kutu'][2]) / 2), int((r['karo_kutu'][1] + r['karo_kutu'][3]) / 2)
+			gx2, gy2 = int(jx[cy, cx]), int(jy[cy, cx])
+			v['x'], v['y'] = round((gx2 + 0.5) / W * 100, 4), round((gy2 + 0.5) / H * 100, 4)
+			v['konum']['kaynak'] += '; kampüsü gerçek OSM okul/hastane alanı (%s)' % r['osm']
+			aday = [r]
+	if not aday:
+		QA.setdefault('kampus_osm_yok', []).append(k['n'])
+		continue
+	r = min(aday, key=lambda r: (r['karo_kutu'][2] - r['karo_kutu'][0]) * (r['karo_kutu'][3] - r['karo_kutu'][1]))
+	b = r['karo_kutu']
+	KMP.append({'n': k['n'], 'id': k['id'], 'rect': [int(b[0]), int(b[1]), int(math.ceil(b[2])), int(math.ceil(b[3]))], 'osm': r['osm']})
+json.dump(KMP, open(OUT + '/kampus.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(V, open(OUT + '/venues.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # manifest + QA
 n_dur = {}

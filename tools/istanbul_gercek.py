@@ -282,11 +282,12 @@ GERCEK = {
 	'Cihangir Parkı': (41.0321, 28.9838), 'Tepebaşı Parkı': (41.0314, 28.9733),
 	'Kartaltaş Stadı': (41.0394, 28.9946), 'Beşiktaş İskelesi': (41.0420, 29.0071), 'Dolmabahçe Sarayı': (41.0392, 29.0002),
 	'Abbasağa Parkı': (41.0453, 29.0035), 'Barbaros Meydanı': (41.0426, 29.0062),
-	'Boğa Heykeli Meydanı': (40.9904, 29.0292), 'Kadıköy Rıhtım ve Çarşı': (40.9912, 29.0245), 'Kadıköy İskelesi': (40.9925, 29.0228),
+	'Boğa Heykeli Meydanı': (40.9904, 29.0292), 'Kadıköy Rıhtım ve Çarşı': (40.9922, 29.0236), 'Kadıköy İskelesi': (40.9925, 29.0228),
 	'Kadıköy metro (M4)': (40.9907, 29.0254), 'Moda Sahili ve Parkı': (40.9808, 29.0245), 'Bahariye Caddesi': (40.9877, 29.0318),
 	'T3 Nostaljik Tramvay durağı': (40.9888, 29.0303), 'Atabahçe Stadı': (40.9877, 29.0369), 'Fenerbahçe Parkı': (40.9690, 29.0388),
 	'Yoğurtçu Parkı': (40.9858, 29.0298), 'Üsküdar İskelesi': (41.0272, 29.0142), 'Mihrimah Sultan Camii': (41.0265, 29.0158),
 	'Kız Kulesi': (41.0211, 29.0041), 'Hasköy İskelesi': (41.0393, 28.9488), 'Ayvansaray İskelesi': (41.0358, 28.9427),
+	'İstanbul Üniversitesi kampüsü': (41.0118, 28.9638), 'Çapa Tıp Fakültesi': (41.0137, 28.9395), 'Haseki Hastanesi': (41.0099, 28.9367),
 	'Saraçhane Parkı': (41.0136, 28.9554), 'Köprü balıkçıları': (41.0195, 28.9733),
 	'Safir Kulesi': (41.0675, 29.0085), 'Büyükdere İkiz Kulesi': (41.0695, 29.0108), 'Esentepe Parkı': (41.0705, 29.0062),
 }

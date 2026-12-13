@@ -1,0 +1,2430 @@
+{
+"_not": "Ali’nin 13.12 OSM ana API çekiminden (istanbul_osm_referans.json) süzülmüş yüzey metro/tramvay girişleri ve otobüs terminalleri. Overture altyapı temasında giriş (subway_entrance) olmadığı için uret.py bunları ulaşım koruma maskesine ekler. Ham dosya depoda değil.",
+"kaynak": "OpenStreetMap (api.openstreetmap.org/api/0.6: map, way/full, relation/full, */relations çağrıları)",
+"lisans": "© OpenStreetMap katkıcıları, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+"cekim_utc": {
+"baslangic": "2026-12-13T16:42:53Z",
+"bitis": "2026-12-13T16:57:15Z"
+},
+"koordinat": "WGS84 [enlem, boylam]",
+"kayit": [
+{
+"osm": "node/5473882154",
+"surum": 3,
+"son_duzenleme": "2026-08-18T16:07:52Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0057133,
+28.9515099
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/5473882153",
+"surum": 3,
+"son_duzenleme": "2026-08-18T16:07:53Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0056728,
+28.9513068
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/5473882151",
+"surum": 3,
+"son_duzenleme": "2026-08-18T16:07:53Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0055085,
+28.9513839
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/5473882152",
+"surum": 3,
+"son_duzenleme": "2026-08-18T16:07:51Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0055475,
+28.9515714
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/11040345471",
+"surum": 2,
+"son_duzenleme": "2026-08-18T16:08:19Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0060313,
+28.9508936
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7646458806",
+"surum": 15,
+"son_duzenleme": "2026-11-24T19:55:49Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Üsküdar",
+"ll": [
+40.9978533,
+29.0611625
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2698204667",
+"surum": 11,
+"son_duzenleme": "2026-11-24T20:17:20Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Üsküdar",
+"ll": [
+40.9996173,
+29.056525
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2698204655",
+"surum": 10,
+"son_duzenleme": "2026-11-24T19:55:49Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 4",
+"ilce": "Kadıköy",
+"ll": [
+40.997359,
+29.0596364
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7646458874",
+"surum": 7,
+"son_duzenleme": "2026-11-24T20:17:20Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Üsküdar",
+"ll": [
+41.0004004,
+29.0545748
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6469485851",
+"surum": 11,
+"son_duzenleme": "2026-11-24T20:17:20Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 5",
+"ilce": "Üsküdar",
+"ll": [
+40.9990611,
+29.0576954
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2332312547",
+"surum": 6,
+"son_duzenleme": "2022-10-13T16:46:02Z",
+"tur": "yuzey_girisi",
+"ad": "Taksim",
+"ilce": "Beyoğlu",
+"ll": [
+41.0369368,
+28.985797
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7112413408",
+"surum": 3,
+"son_duzenleme": "2022-10-05T07:26:49Z",
+"tur": "yuzey_girisi",
+"ad": "Taksim",
+"ilce": "Beyoğlu",
+"ll": [
+41.0399106,
+28.9864077
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7112413399",
+"surum": 4,
+"son_duzenleme": "2026-08-24T15:40:39Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Beyoğlu",
+"ll": [
+41.0376008,
+28.9857001
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7820218141",
+"surum": 1,
+"son_duzenleme": "2020-08-17T12:52:47Z",
+"tur": "yuzey_girisi",
+"ad": "Taksim",
+"ilce": "Beyoğlu",
+"ll": [
+41.0369898,
+28.9858132
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2696305716",
+"surum": 7,
+"son_duzenleme": "2026-11-05T20:16:46Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Kadıköy",
+"ll": [
+40.9754227,
+29.0984055
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2696305687",
+"surum": 8,
+"son_duzenleme": "2026-11-05T20:16:46Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Kadıköy",
+"ll": [
+40.9746079,
+29.1000521
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2696305709",
+"surum": 8,
+"son_duzenleme": "2026-11-05T20:16:46Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Kadıköy",
+"ll": [
+40.9755852,
+29.0995613
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2696305699",
+"surum": 9,
+"son_duzenleme": "2026-11-05T20:16:46Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 4",
+"ilce": "Kadıköy",
+"ll": [
+40.9755891,
+29.1003214
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4778412528",
+"surum": 6,
+"son_duzenleme": "2026-08-24T15:31:56Z",
+"tur": "yuzey_girisi",
+"ad": "M2, Şişhane Metro İstasyon Girişi",
+"ilce": "Beyoğlu",
+"ll": [
+41.0284879,
+28.9730564
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/3453804158",
+"surum": 7,
+"son_duzenleme": "2026-08-24T15:31:52Z",
+"tur": "yuzey_girisi",
+"ad": "M2, Şişhane Metro İstasyon Girişi",
+"ilce": "Beyoğlu",
+"ll": [
+41.0287232,
+28.9750043
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/3661832936",
+"surum": 4,
+"son_duzenleme": "2026-08-24T15:37:08Z",
+"tur": "yuzey_girisi",
+"ad": "M2, Şişhane Metro İstasyon Girişi",
+"ilce": "Beyoğlu",
+"ll": [
+41.0278201,
+28.9725655
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7112399753",
+"surum": 4,
+"son_duzenleme": "2026-08-24T15:37:10Z",
+"tur": "yuzey_girisi",
+"ad": "M2, Şişhane Metro İstasyon Girişi",
+"ilce": "Beyoğlu",
+"ll": [
+41.0280886,
+28.9717708
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7112399757",
+"surum": 4,
+"son_duzenleme": "2026-08-24T15:37:10Z",
+"tur": "yuzey_girisi",
+"ad": "M2, Şişhane Metro İstasyon Girişi",
+"ilce": "Beyoğlu",
+"ll": [
+41.0285573,
+28.971058
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4053774755",
+"surum": 6,
+"son_duzenleme": "2026-11-24T18:40:23Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Beşiktaş",
+"ll": [
+41.0758745,
+29.0149753
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4573326656",
+"surum": 7,
+"son_duzenleme": "2026-11-24T18:40:23Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 4",
+"ilce": "Şişli",
+"ll": [
+41.0759852,
+29.0142494
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2531803919",
+"surum": 5,
+"son_duzenleme": "2026-11-24T18:40:23Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Beşiktaş",
+"ll": [
+41.0782115,
+29.0136416
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/3245289761",
+"surum": 5,
+"son_duzenleme": "2026-08-18T16:03:40Z",
+"tur": "yuzey_girisi",
+"ad": "Aksaray",
+"ilce": "Fatih",
+"ll": [
+41.0115099,
+28.9489172
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2366981659",
+"surum": 5,
+"son_duzenleme": "2026-08-18T16:03:35Z",
+"tur": "yuzey_girisi",
+"ad": "Aksaray",
+"ilce": "Fatih",
+"ll": [
+41.0125273,
+28.947316
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/3937514083",
+"surum": 5,
+"son_duzenleme": "2026-08-27T16:41:16Z",
+"tur": "yuzey_girisi",
+"ad": "Boğaziçi Üniversitesi",
+"ilce": "Beşiktaş",
+"ll": [
+41.0850858,
+29.0455614
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4882392594",
+"surum": 9,
+"son_duzenleme": "2026-11-24T19:38:55Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Kadıköy",
+"ll": [
+41.0004139,
+29.0300203
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4882392602",
+"surum": 9,
+"son_duzenleme": "2026-11-24T19:38:55Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Kadıköy",
+"ll": [
+40.9998202,
+29.0303822
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/10942798042",
+"surum": 6,
+"son_duzenleme": "2026-11-24T19:38:55Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Kadıköy",
+"ll": [
+41.000372,
+29.0305868
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/11046283829",
+"surum": 2,
+"son_duzenleme": "2026-08-18T16:07:16Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0050633,
+28.9520699
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/374190402",
+"surum": 7,
+"son_duzenleme": "2025-12-10T12:20:57Z",
+"tur": "yuzey_girisi",
+"ad": "4. Levent",
+"ilce": "Şişli",
+"ll": [
+41.0850491,
+29.0075248
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2531803920",
+"surum": 4,
+"son_duzenleme": "2026-08-25T15:59:58Z",
+"tur": "yuzey_girisi",
+"ad": "4. Levent",
+"ilce": "Beşiktaş",
+"ll": [
+41.0870376,
+29.0071845
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2777293148",
+"surum": 4,
+"son_duzenleme": "2026-08-25T15:43:27Z",
+"tur": "yuzey_girisi",
+"ad": "4. Levent",
+"ilce": "Beşiktaş",
+"ll": [
+41.0855928,
+29.0077918
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2766607530",
+"surum": 7,
+"son_duzenleme": "2026-08-27T15:32:31Z",
+"tur": "yuzey_girisi",
+"ad": "4. Levent",
+"ilce": "Şişli",
+"ll": [
+41.0868133,
+29.0064103
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342561",
+"surum": 4,
+"son_duzenleme": "2026-08-25T15:43:34Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0848023,
+29.0070776
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6966349319",
+"surum": 3,
+"son_duzenleme": "2026-08-27T15:39:45Z",
+"tur": "yuzey_girisi",
+"ad": "Etiler",
+"ilce": "Beşiktaş",
+"ll": [
+41.0823298,
+29.0378431
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/3937514078",
+"surum": 4,
+"son_duzenleme": "2026-08-27T15:38:53Z",
+"tur": "yuzey_girisi",
+"ad": "Nispetiye",
+"ilce": "Beşiktaş",
+"ll": [
+41.0774646,
+29.0237071
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2451186858",
+"surum": 13,
+"son_duzenleme": "2026-11-24T19:38:55Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Kadıköy",
+"ll": [
+40.9911659,
+29.0209097
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2451186856",
+"surum": 12,
+"son_duzenleme": "2026-11-24T19:38:55Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Kadıköy",
+"ll": [
+40.990031,
+29.0215606
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2445328007",
+"surum": 19,
+"son_duzenleme": "2026-11-24T19:38:55Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Kadıköy",
+"ll": [
+40.9908047,
+29.0231011
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2449461112",
+"surum": 14,
+"son_duzenleme": "2026-11-24T19:38:55Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 4",
+"ilce": "Kadıköy",
+"ll": [
+40.9914308,
+29.0220912
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7810707006",
+"surum": 2,
+"son_duzenleme": "2026-08-18T15:57:44Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0239391,
+28.9295906
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7810707015",
+"surum": 2,
+"son_duzenleme": "2026-08-18T15:57:31Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0243824,
+28.9302543
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2698204832",
+"surum": 9,
+"son_duzenleme": "2026-11-25T19:23:33Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Kadıköy",
+"ll": [
+40.9645818,
+29.1047745
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4612351777",
+"surum": 10,
+"son_duzenleme": "2026-11-25T19:23:33Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Kadıköy",
+"ll": [
+40.9664445,
+29.1060177
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2364628402",
+"surum": 13,
+"son_duzenleme": "2026-11-25T19:23:33Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 5",
+"ilce": "Kadıköy",
+"ll": [
+40.9647381,
+29.1067304
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7685174797",
+"surum": 8,
+"son_duzenleme": "2026-11-25T19:23:33Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 4",
+"ilce": "Kadıköy",
+"ll": [
+40.9631268,
+29.1061364
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7685174796",
+"surum": 10,
+"son_duzenleme": "2026-11-25T19:23:33Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Kadıköy",
+"ll": [
+40.9646414,
+29.1028397
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2698204774",
+"surum": 12,
+"son_duzenleme": "2026-11-25T19:01:03Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Kadıköy",
+"ll": [
+40.9849344,
+29.0901604
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2698204796",
+"surum": 10,
+"son_duzenleme": "2026-11-25T19:01:03Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Kadıköy",
+"ll": [
+40.9841688,
+29.0912677
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7685174795",
+"surum": 8,
+"son_duzenleme": "2026-11-25T19:01:03Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Kadıköy",
+"ll": [
+40.9845841,
+29.0899672
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2698204735",
+"surum": 12,
+"son_duzenleme": "2026-11-25T19:01:03Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Üsküdar",
+"ll": [
+40.993796,
+29.0710963
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2698204717",
+"surum": 11,
+"son_duzenleme": "2026-11-25T19:01:03Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Kadıköy",
+"ll": [
+40.9931231,
+29.0703989
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7685174794",
+"surum": 10,
+"son_duzenleme": "2026-11-25T19:01:03Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Üsküdar",
+"ll": [
+40.9941524,
+29.0702193
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7706861112",
+"surum": 9,
+"son_duzenleme": "2026-11-24T19:38:55Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Kadıköy",
+"ll": [
+41.0024991,
+29.0434047
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6233349306",
+"surum": 11,
+"son_duzenleme": "2026-11-24T19:38:55Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Kadıköy",
+"ll": [
+41.0021229,
+29.0454361
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7706861097",
+"surum": 6,
+"son_duzenleme": "2026-12-03T19:53:36Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+41.0022244,
+29.0448605
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/10982395024",
+"surum": 7,
+"son_duzenleme": "2026-11-24T19:38:55Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Kadıköy",
+"ll": [
+41.0015999,
+29.0456291
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2696305681",
+"surum": 11,
+"son_duzenleme": "2026-12-03T19:53:36Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+41.001697,
+29.0453487
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4424126342",
+"surum": 6,
+"son_duzenleme": "2026-07-19T17:12:41Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Üsküdar",
+"ll": [
+41.0263342,
+29.0147969
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4424126343",
+"surum": 5,
+"son_duzenleme": "2026-07-19T17:12:41Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Üsküdar",
+"ll": [
+41.0255416,
+29.0150486
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7680400121",
+"surum": 4,
+"son_duzenleme": "2026-07-19T17:12:41Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Üsküdar",
+"ll": [
+41.0258084,
+29.0136629
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7680400120",
+"surum": 4,
+"son_duzenleme": "2026-07-19T17:12:41Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Üsküdar",
+"ll": [
+41.0257827,
+29.0134996
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7680400110",
+"surum": 4,
+"son_duzenleme": "2026-07-19T17:12:41Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 4",
+"ilce": "Üsküdar",
+"ll": [
+41.0257067,
+29.0129252
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4031703660",
+"surum": 5,
+"son_duzenleme": "2026-08-29T07:46:01Z",
+"tur": "yuzey_girisi",
+"ad": "Sirkeci",
+"ilce": "Fatih",
+"ll": [
+41.0133917,
+28.9758834
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7703025814",
+"surum": 3,
+"son_duzenleme": "2026-08-29T07:45:53Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0129533,
+28.9753575
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7703025794",
+"surum": 3,
+"son_duzenleme": "2026-08-29T07:45:13Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0147873,
+28.9772687
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7703025827",
+"surum": 4,
+"son_duzenleme": "2026-08-29T07:46:13Z",
+"tur": "yuzey_girisi",
+"ad": "Sirkeci",
+"ilce": "Fatih",
+"ll": [
+41.0136432,
+28.9779742
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6929927792",
+"surum": 3,
+"son_duzenleme": "2020-08-07T13:31:13Z",
+"tur": "yuzey_girisi",
+"ad": "Osmanbey",
+"ilce": "Şişli",
+"ll": [
+41.0539196,
+28.9873848
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6929927791",
+"surum": 4,
+"son_duzenleme": "2026-08-24T16:01:21Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0543983,
+28.9870374
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6929927788",
+"surum": 4,
+"son_duzenleme": "2026-08-24T16:01:20Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0544084,
+28.9873131
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6929927793",
+"surum": 4,
+"son_duzenleme": "2026-08-24T15:47:34Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0538948,
+28.9871112
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635347586",
+"surum": 4,
+"son_duzenleme": "2026-08-24T15:45:40Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0515121,
+28.9877107
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635347585",
+"surum": 3,
+"son_duzenleme": "2026-08-24T15:45:16Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0514857,
+28.9873181
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/1302508963",
+"surum": 4,
+"son_duzenleme": "2026-08-18T15:58:12Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0178356,
+28.9385867
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/1302508958",
+"surum": 4,
+"son_duzenleme": "2026-08-18T15:58:34Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0182274,
+28.9389641
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7726541732",
+"surum": 5,
+"son_duzenleme": "2022-11-19T09:33:48Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0309979,
+28.9344439
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7726541700",
+"surum": 4,
+"son_duzenleme": "2022-11-19T09:33:48Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0309121,
+28.9342504
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/8854166401",
+"surum": 4,
+"son_duzenleme": "2026-11-24T18:40:23Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Şişli",
+"ll": [
+41.0776982,
+29.0132308
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4842152980",
+"surum": 9,
+"son_duzenleme": "2026-11-08T13:16:40Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Üsküdar",
+"ll": [
+41.0161882,
+29.0761834
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6784745030",
+"surum": 4,
+"son_duzenleme": "2026-07-19T17:12:41Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Üsküdar",
+"ll": [
+41.0166697,
+29.0754888
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6782905210",
+"surum": 7,
+"son_duzenleme": "2026-11-14T17:31:04Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Üsküdar",
+"ll": [
+41.0221589,
+29.062698
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7562886359",
+"surum": 6,
+"son_duzenleme": "2026-11-14T14:27:31Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Üsküdar",
+"ll": [
+41.0235365,
+29.0480711
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7562886354",
+"surum": 9,
+"son_duzenleme": "2026-11-14T14:27:31Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Üsküdar",
+"ll": [
+41.0225649,
+29.0503896
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7562886351",
+"surum": 6,
+"son_duzenleme": "2026-11-14T14:27:31Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Üsküdar",
+"ll": [
+41.0223372,
+29.0489799
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7562874673",
+"surum": 6,
+"son_duzenleme": "2026-11-14T14:27:31Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 4",
+"ilce": "Üsküdar",
+"ll": [
+41.0220495,
+29.047547
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7562874677",
+"surum": 7,
+"son_duzenleme": "2026-11-14T14:27:31Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 6",
+"ilce": "Üsküdar",
+"ll": [
+41.0227892,
+29.0452449
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7562874675",
+"surum": 7,
+"son_duzenleme": "2026-11-14T14:27:31Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 5",
+"ilce": "Üsküdar",
+"ll": [
+41.0222022,
+29.0455377
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7562886383",
+"surum": 6,
+"son_duzenleme": "2026-11-14T14:27:31Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 7",
+"ilce": "Üsküdar",
+"ll": [
+41.0194448,
+29.0451093
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6190252159",
+"surum": 8,
+"son_duzenleme": "2026-11-14T17:21:29Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Üsküdar",
+"ll": [
+41.0215071,
+29.0388785
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6190252133",
+"surum": 9,
+"son_duzenleme": "2026-11-14T17:21:29Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 4",
+"ilce": "Üsküdar",
+"ll": [
+41.0212817,
+29.0351727
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6195421158",
+"surum": 11,
+"son_duzenleme": "2026-11-14T17:21:29Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 5",
+"ilce": "Üsküdar",
+"ll": [
+41.0216939,
+29.0354088
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7563077508",
+"surum": 6,
+"son_duzenleme": "2026-11-14T17:21:29Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Üsküdar",
+"ll": [
+41.0210727,
+29.035442
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7563077518",
+"surum": 6,
+"son_duzenleme": "2026-11-14T17:21:29Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Üsküdar",
+"ll": [
+41.0211249,
+29.0384242
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6874241386",
+"surum": 7,
+"son_duzenleme": "2026-11-14T14:38:17Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Üsküdar",
+"ll": [
+41.0281675,
+29.0286914
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6795273112",
+"surum": 7,
+"son_duzenleme": "2026-11-14T11:36:20Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 4",
+"ilce": "Üsküdar",
+"ll": [
+41.0251613,
+29.0115522
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6795273113",
+"surum": 7,
+"son_duzenleme": "2026-11-15T13:18:39Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Üsküdar",
+"ll": [
+41.0253171,
+29.0125869
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/6795273114",
+"surum": 8,
+"son_duzenleme": "2026-11-15T13:18:39Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Üsküdar",
+"ll": [
+41.0253501,
+29.0127916
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4424126346",
+"surum": 9,
+"son_duzenleme": "2026-11-14T11:36:20Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Üsküdar",
+"ll": [
+41.0256046,
+29.0139872
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/8486271681",
+"surum": 4,
+"son_duzenleme": "2026-06-09T16:44:06Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9907502,
+29.0381152
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/8486271706",
+"surum": 5,
+"son_duzenleme": "2026-06-09T16:44:06Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9905504,
+29.0377178
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4169858217",
+"surum": 2,
+"son_duzenleme": "2020-08-14T08:23:01Z",
+"tur": "yuzey_girisi",
+"ad": "Kabataş",
+"ilce": "Beyoğlu",
+"ll": [
+41.034027,
+28.9920186
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4169858216",
+"surum": 5,
+"son_duzenleme": "2026-08-29T07:43:14Z",
+"tur": "yuzey_girisi",
+"ad": "1",
+"ilce": "Beyoğlu",
+"ll": [
+41.0336182,
+28.9924106
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4169858214",
+"surum": 4,
+"son_duzenleme": "2026-08-29T07:43:13Z",
+"tur": "yuzey_girisi",
+"ad": "2",
+"ilce": "Beyoğlu",
+"ll": [
+41.0339767,
+28.9927338
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7812056946",
+"surum": 3,
+"son_duzenleme": "2026-08-29T07:43:18Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Beyoğlu",
+"ll": [
+41.0342435,
+28.992494
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342579",
+"surum": 3,
+"son_duzenleme": "2024-06-16T08:49:07Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0640142,
+28.9925032
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342577",
+"surum": 4,
+"son_duzenleme": "2026-08-15T06:35:20Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0639811,
+28.9917008
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342578",
+"surum": 5,
+"son_duzenleme": "2026-08-15T06:35:20Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0637855,
+28.9913884
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7580271840",
+"surum": 5,
+"son_duzenleme": "2026-08-20T17:43:22Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 4",
+"ilce": "Şişli",
+"ll": [
+41.0651094,
+28.9938351
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/8853999139",
+"surum": 2,
+"son_duzenleme": "2026-08-25T05:26:21Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0638688,
+28.9923356
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7658471735",
+"surum": 6,
+"son_duzenleme": "2026-06-08T13:59:13Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9794041,
+29.0625835
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7658471744",
+"surum": 5,
+"son_duzenleme": "2026-06-08T13:59:13Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9790809,
+29.0628935
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7658471737",
+"surum": 7,
+"son_duzenleme": "2026-06-08T13:59:13Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9792775,
+29.0624291
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7721147943",
+"surum": 3,
+"son_duzenleme": "2026-08-18T16:07:49Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0055059,
+28.9524314
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/4491752364",
+"surum": 3,
+"son_duzenleme": "2026-08-24T05:22:37Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0050945,
+28.9505564
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/13123448698",
+"surum": 3,
+"son_duzenleme": "2026-08-21T10:35:19Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0049565,
+28.9514546
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7658471826",
+"surum": 2,
+"son_duzenleme": "2026-06-08T21:08:42Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.978881,
+29.0488905
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7658471828",
+"surum": 4,
+"son_duzenleme": "2026-06-08T21:08:42Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9786906,
+29.048734
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7658471782",
+"surum": 4,
+"son_duzenleme": "2025-06-07T09:00:54Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9718762,
+29.0765733
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7658471793",
+"surum": 4,
+"son_duzenleme": "2025-06-07T09:01:26Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9714049,
+29.0762255
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7658471790",
+"surum": 4,
+"son_duzenleme": "2025-06-07T09:00:36Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9717971,
+29.0760619
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/13873707405",
+"surum": 2,
+"son_duzenleme": "2026-10-05T05:35:08Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9605943,
+29.0844391
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/8503470371",
+"surum": 4,
+"son_duzenleme": "2026-06-07T21:27:09Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9603722,
+29.0843882
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/8503516652",
+"surum": 4,
+"son_duzenleme": "2026-06-14T21:26:23Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9543615,
+29.0939249
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/8503516665",
+"surum": 2,
+"son_duzenleme": "2026-06-14T21:26:23Z",
+"tur": "yuzey_girisi",
+"ad": "YHT V.I.P. Giriş, Engelli Asansörü",
+"ilce": "Kadıköy",
+"ll": [
+40.9539414,
+29.0942961
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2469870269",
+"surum": 5,
+"son_duzenleme": "2026-10-05T05:39:50Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9538186,
+29.0958142
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/8503516678",
+"surum": 4,
+"son_duzenleme": "2026-10-05T05:39:50Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9533817,
+29.0955697
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635347598",
+"surum": 5,
+"son_duzenleme": "2026-08-24T19:05:31Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.012513,
+28.9595529
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635347599",
+"surum": 3,
+"son_duzenleme": "2026-08-24T05:24:52Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0119041,
+28.959409
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635347596",
+"surum": 4,
+"son_duzenleme": "2022-12-30T16:00:55Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0204692,
+28.9642721
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635347597",
+"surum": 4,
+"son_duzenleme": "2022-12-30T16:00:55Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0202631,
+28.964564
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635347594",
+"surum": 4,
+"son_duzenleme": "2022-12-30T15:54:34Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Beyoğlu",
+"ll": [
+41.0245077,
+28.9686808
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635347595",
+"surum": 4,
+"son_duzenleme": "2022-12-30T15:54:45Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Beyoğlu",
+"ll": [
+41.0246697,
+28.9683436
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342568",
+"surum": 3,
+"son_duzenleme": "2026-08-25T05:28:37Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.069146,
+29.0109245
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342567",
+"surum": 4,
+"son_duzenleme": "2025-06-14T12:07:41Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0691448,
+29.0118103
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342558",
+"surum": 4,
+"son_duzenleme": "2026-10-22T15:13:59Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0935799,
+29.0048477
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342559",
+"surum": 5,
+"son_duzenleme": "2026-10-22T15:13:59Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Beşiktaş",
+"ll": [
+41.0948662,
+29.0052526
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7710654615",
+"surum": 6,
+"son_duzenleme": "2026-08-20T17:43:01Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 5",
+"ilce": "Şişli",
+"ll": [
+41.0656074,
+28.9966374
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7710654616",
+"surum": 5,
+"son_duzenleme": "2026-08-20T17:42:54Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 6",
+"ilce": "Şişli",
+"ll": [
+41.0648966,
+28.9972083
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7580271844",
+"surum": 8,
+"son_duzenleme": "2026-08-21T05:22:23Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Şişli",
+"ll": [
+41.0660518,
+28.9955221
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7710654618",
+"surum": 6,
+"son_duzenleme": "2026-08-21T05:22:54Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Şişli",
+"ll": [
+41.0712118,
+28.9792709
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7710654619",
+"surum": 6,
+"son_duzenleme": "2026-08-21T05:22:54Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Şişli",
+"ll": [
+41.0710416,
+28.9801611
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7710654620",
+"surum": 6,
+"son_duzenleme": "2026-07-30T20:29:03Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Şişli",
+"ll": [
+41.0694632,
+28.9825864
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342574",
+"surum": 3,
+"son_duzenleme": "2026-09-07T15:33:40Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Beşiktaş",
+"ll": [
+41.0655938,
+29.0131032
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342570",
+"surum": 4,
+"son_duzenleme": "2026-08-25T05:30:07Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0661102,
+29.0123101
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342569",
+"surum": 4,
+"son_duzenleme": "2026-08-25T05:30:04Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0667308,
+29.0126423
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342575",
+"surum": 3,
+"son_duzenleme": "2026-08-25T05:30:04Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0667112,
+29.0130436
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7635342571",
+"surum": 3,
+"son_duzenleme": "2025-04-28T15:19:21Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Beşiktaş",
+"ll": [
+41.0669531,
+29.0137222
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/2470464528",
+"surum": 4,
+"son_duzenleme": "2026-08-25T05:30:44Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Beşiktaş",
+"ll": [
+41.0665482,
+29.0135501
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/8408227934",
+"surum": 3,
+"son_duzenleme": "2026-09-07T15:31:06Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Beşiktaş",
+"ll": [
+41.0673866,
+29.0143661
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/13389777229",
+"surum": 2,
+"son_duzenleme": "2026-08-25T05:30:34Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Beşiktaş",
+"ll": [
+41.0663211,
+29.0134989
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/10286508943",
+"surum": 4,
+"son_duzenleme": "2026-07-30T20:29:03Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Beşiktaş",
+"ll": [
+41.0625306,
+29.0068381
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/10286508942",
+"surum": 5,
+"son_duzenleme": "2026-08-20T17:42:09Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Beşiktaş",
+"ll": [
+41.0618931,
+29.0070784
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/10279873800",
+"surum": 5,
+"son_duzenleme": "2026-07-30T20:29:03Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Beşiktaş",
+"ll": [
+41.0551662,
+29.0097462
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/10279873799",
+"surum": 5,
+"son_duzenleme": "2026-07-30T20:29:03Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Beşiktaş",
+"ll": [
+41.0523992,
+29.008306
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/12660716185",
+"surum": 2,
+"son_duzenleme": "2025-09-06T14:03:47Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0048006,
+28.9531529
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/12660716175",
+"surum": 2,
+"son_duzenleme": "2026-08-24T05:22:48Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0046971,
+28.951642
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/11565407549",
+"surum": 2,
+"son_duzenleme": "2026-09-07T15:31:01Z",
+"tur": "yuzey_girisi",
+"ad": "2",
+"ilce": "Şişli",
+"ll": [
+41.0664794,
+29.0103441
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/11565406964",
+"surum": 2,
+"son_duzenleme": "2026-08-25T05:31:27Z",
+"tur": "yuzey_girisi",
+"ad": "1",
+"ilce": "Şişli",
+"ll": [
+41.0662731,
+29.0116807
+],
+"tampon_m": 5.0
+},
+{
+"osm": "way/1088320811",
+"surum": 7,
+"son_duzenleme": "2026-08-29T08:54:23Z",
+"tur": "terminal",
+"ad": "Söğütlüçeşme (Metrobüs)",
+"ilce": "Kadıköy",
+"ll": [
+40.9919824,
+29.0375751
+],
+"tampon_m": 8.0
+},
+{
+"osm": "node/9610677829",
+"surum": 4,
+"son_duzenleme": "2025-05-06T20:48:42Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Kadıköy",
+"ll": [
+40.9922211,
+29.0376714
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7580271792",
+"surum": 5,
+"son_duzenleme": "2026-08-21T05:22:50Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0665708,
+28.9924777
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7580271786",
+"surum": 4,
+"son_duzenleme": "2026-08-21T05:22:52Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0662025,
+28.9924892
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7580271789",
+"surum": 4,
+"son_duzenleme": "2026-08-21T05:22:52Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0662404,
+28.9930362
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7580243679",
+"surum": 4,
+"son_duzenleme": "2025-08-13T18:51:47Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Şişli",
+"ll": [
+41.0672544,
+28.9924569
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/7580271825",
+"surum": 7,
+"son_duzenleme": "2026-08-20T17:43:05Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Şişli",
+"ll": [
+41.0661818,
+28.9946389
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/12660716168",
+"surum": 1,
+"son_duzenleme": "2025-03-13T19:27:48Z",
+"tur": "yuzey_girisi",
+"ad": "yok",
+"ilce": "Fatih",
+"ll": [
+41.0033175,
+28.9634459
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/14353113277",
+"surum": 1,
+"son_duzenleme": "2026-11-05T20:16:46Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 5",
+"ilce": "Kadıköy",
+"ll": [
+40.9759228,
+29.0996834
+],
+"tampon_m": 5.0
+},
+{
+"osm": "way/544529612",
+"surum": 7,
+"son_duzenleme": "2023-03-27T12:58:45Z",
+"tur": "terminal",
+"ad": "İETT Kadıköy Peronları",
+"ilce": "Kadıköy",
+"ll": [
+40.9947407,
+29.0242135
+],
+"tampon_m": 8.0
+},
+{
+"osm": "way/689335654",
+"surum": 9,
+"son_duzenleme": "2026-07-11T17:04:03Z",
+"tur": "terminal",
+"ad": "Üsküdar",
+"ilce": "Üsküdar",
+"ll": [
+41.0248772,
+29.0120834
+],
+"tampon_m": 8.0
+},
+{
+"osm": "way/745420396",
+"surum": 6,
+"son_duzenleme": "2026-08-15T06:35:19Z",
+"tur": "terminal",
+"ad": "İETT Mecidiyeköy Metrobüs Peronları",
+"ilce": "Şişli",
+"ll": [
+41.0664759,
+28.9920501
+],
+"tampon_m": 8.0
+},
+{
+"osm": "way/237850719",
+"surum": 5,
+"son_duzenleme": "2026-10-27T19:24:24Z",
+"tur": "terminal",
+"ad": "İETT Harem Peronları",
+"ilce": "Üsküdar",
+"ll": [
+41.0075758,
+29.0124354
+],
+"tampon_m": 8.0
+},
+{
+"osm": "node/4796455023",
+"surum": 4,
+"son_duzenleme": "2026-08-17T13:08:26Z",
+"tur": "terminal",
+"ad": "Gayrettepe",
+"ilce": "Şişli",
+"ll": [
+41.0693343,
+29.0109283
+],
+"tampon_m": 8.0
+},
+{
+"osm": "way/1075178583",
+"surum": 11,
+"son_duzenleme": "2026-09-07T05:26:43Z",
+"tur": "terminal",
+"ad": "İETT Eminönü Peronları",
+"ilce": "Fatih",
+"ll": [
+41.0195523,
+28.9657276
+],
+"tampon_m": 8.0
+},
+{
+"osm": "node/4068064209",
+"surum": 11,
+"son_duzenleme": "2025-08-16T16:48:35Z",
+"tur": "terminal",
+"ad": "Üstbostancı",
+"ilce": "Kadıköy",
+"ll": [
+40.955765,
+29.0943711
+],
+"tampon_m": 8.0
+},
+{
+"osm": "node/10279893938",
+"surum": 5,
+"son_duzenleme": "2026-10-25T13:31:23Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 2",
+"ilce": "Kadıköy",
+"ll": [
+40.951533,
+29.0965865
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/11781404272",
+"surum": 4,
+"son_duzenleme": "2026-10-25T13:31:23Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 1",
+"ilce": "Kadıköy",
+"ll": [
+40.9527501,
+29.0961177
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/12723896223",
+"surum": 4,
+"son_duzenleme": "2026-10-25T13:31:23Z",
+"tur": "yuzey_girisi",
+"ad": "Giriş 3",
+"ilce": "Kadıköy",
+"ll": [
+40.951863,
+29.0978086
+],
+"tampon_m": 5.0
+},
+{
+"osm": "node/10081600517",
+"surum": 2,
+"son_duzenleme": "2022-10-08T19:32:41Z",
+"tur": "terminal",
+"ad": "yok",
+"ilce": "Beyoğlu",
+"ll": [
+41.0405615,
+28.9853914
+],
+"tampon_m": 8.0
+},
+{
+"osm": "node/6191487942",
+"surum": 13,
+"son_duzenleme": "2026-08-17T19:00:33Z",
+"tur": "terminal",
+"ad": "Kadıköy",
+"ilce": "Kadıköy",
+"ll": [
+40.9944058,
+29.0241994
+],
+"tampon_m": 8.0
+},
+{
+"osm": "node/14101557167",
+"surum": 1,
+"son_duzenleme": "2026-08-17T19:00:33Z",
+"tur": "terminal",
+"ad": "Kadıköy",
+"ilce": "Kadıköy",
+"ll": [
+40.9936718,
+29.0246113
+],
+"tampon_m": 8.0
+},
+{
+"osm": "way/236994818",
+"surum": 10,
+"son_duzenleme": "2024-01-02T18:24:26Z",
+"tur": "terminal",
+"ad": "Dolmuş Durakları",
+"ilce": "Kadıköy",
+"ll": [
+40.9908306,
+29.0207555
+],
+"tampon_m": 8.0
+},
+{
+"osm": "way/661348432",
+"surum": 7,
+"son_duzenleme": "2024-01-19T21:27:23Z",
+"tur": "terminal",
+"ad": "İETT Kadıköy Peronları",
+"ilce": "Kadıköy",
+"ll": [
+40.9927099,
+29.0241694
+],
+"tampon_m": 8.0
+}
+]
+}

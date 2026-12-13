@@ -37,6 +37,7 @@ const KAPI_AD: Array = ["Nuruosmaniye Kapısı", "Kalcılar Hanı Kapısı", "Ç
 
 static var _bolge: String = "-"
 static var _fp: Rect2i = Rect2i()
+static var _poly: PackedVector2Array = PackedVector2Array()   # v441: gerçek OSM poligonu (karo), varsa tek kaynak
 
 var w = null
 var _kok: Node3D = null
@@ -49,17 +50,33 @@ static func _hazirla() -> void:
 		return
 	_bolge = Game.region
 	_fp = Rect2i()
+	_poly = PackedVector2Array()
 	if not ENABLED:
 		return
+	# v441 (Ali 13.12): gerçek ölçekli haritada ayak izi <bölge>/kapalicarsi.json'daki OSM poligonu (w303807317).
+	# Aynı poligon tools/harita/uret.py'de apartman bastırma ve rezerv için de kullanılır (tek kaynak).
+	var kp: String = Game.rpath("kapalicarsi.json")
+	if FileAccess.file_exists(kp):
+		var d: Dictionary = Game.load_dict(kp)
+		var pts: Array = d.get("karo", [])
+		if pts.size() >= 3:
+			var lo: Vector2 = Vector2(1e9, 1e9)
+			var hi: Vector2 = Vector2(-1e9, -1e9)
+			for q in pts:
+				var v2: Vector2 = Vector2(float(q[0]), float(q[1]))
+				_poly.append(v2)
+				lo = lo.min(v2)
+				hi = hi.max(v2)
+			_fp = Rect2i(Vector2i(int(floor(lo.x)), int(floor(lo.y))), Vector2i(int(ceil(hi.x - floor(lo.x))) + 1, int(ceil(hi.y - floor(lo.y))) + 1))
+			for v in Game.venues:
+				if String(v["n"]) == AD and String(v.get("c", "")) == "landmark":
+					_kapi_tasi(v)
+			return
 	for v in Game.venues:
 		if String(v["n"]) == AD and String(v.get("c", "")) == "landmark":
 			var p: Vector2 = Vector2(float(v.get("_kc_x", v["x"])), float(v.get("_kc_y", v["y"]))) / 100.0 * Game.world_size
 			var c: Vector2i = Vector2i(int(p.x / 48.0), int(p.y / 48.0))
-			var yari: Vector2i = YARI
-			var ky: Array = Game.regions.get(Game.region, {}).get("kc_yari", [])
-			if ky.size() == 2:
-				yari = Vector2i(int(ky[0]), int(ky[1]))       # v441 gerçek ölçekli harita: parsel tools/istanbul_gercek.py ile aynı
-			_fp = Rect2i(c - yari, yari * 2 + Vector2i.ONE)
+			_fp = Rect2i(c - YARI, YARI * 2 + Vector2i.ONE)
 			_kapi_tasi(v)
 			return
 
@@ -72,7 +89,16 @@ static func yenile() -> void:
 
 static func icinde(tx: int, ty: int) -> bool:
 	_hazirla()
-	return _fp.size.x > 0 and _fp.has_point(Vector2i(tx, ty))
+	return _ic(Vector2i(tx, ty))
+
+
+# ayak izi içinde mi (poligon varsa poligon, yoksa dikdörtgen)
+static func _ic(p: Vector2i) -> bool:
+	if _fp.size.x == 0 or not _fp.has_point(p):
+		return false
+	if _poly.size() >= 3:
+		return Geometry2D.is_point_in_polygon(Vector2(p) + Vector2(0.5, 0.5), _poly)
+	return true
 
 
 # v421 (kullanıcı 12.12 "Kapalıçarşı'daki apartmanlar çarşıyla kesişmiş"): ayak izinin 6 karo çevresi alçak taş han
@@ -84,7 +110,7 @@ static func yakin(tx: int, ty: int) -> bool:
 	if _fp.size.x == 0:
 		return false
 	var p: Vector2i = Vector2i(tx, ty)
-	return _fp.grow(CEVRE).has_point(p) and not _fp.has_point(p)
+	return _fp.grow(CEVRE).has_point(p) and not _ic(p)
 
 
 static func _tt(x: int, y: int) -> int:
@@ -106,11 +132,11 @@ static func kapilar() -> Array:
 		return out
 	for y in range(_fp.position.y, _fp.end.y):
 		for x in range(_fp.position.x, _fp.end.x):
-			if not _sokak(x, y):
+			if not _ic(Vector2i(x, y)) or not _sokak(x, y):
 				continue
 			for d in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
 				var n: Vector2i = Vector2i(x, y) + (d as Vector2i)
-				if not _fp.has_point(n) and Game.WALKABLE.has(_tt(n.x, n.y)):
+				if not _ic(n) and Game.WALKABLE.has(_tt(n.x, n.y)):
 					out.append([Vector2i(x, y), d])
 	return out
 
@@ -198,6 +224,8 @@ func _kur() -> void:
 	var orta: Vector2 = Vector2(_fp.get_center())
 	for ty in range(_fp.position.y, _fp.end.y):
 		for tx in range(_fp.position.x, _fp.end.x):
+			if not _ic(Vector2i(tx, ty)):
+				continue
 			var t: int = _tt(tx, ty)
 			var x0: float = float(tx) * 6.0
 			var z0: float = float(ty) * 6.0
@@ -457,7 +485,7 @@ func cam_fix(pos: Vector3, target: Vector3) -> Vector3:
 		return pos
 	var tx: int = int(floor(target.x / 6.0))
 	var ty: int = int(floor(target.z / 6.0))
-	if not _fp.has_point(Vector2i(tx, ty)) or not _sokak(tx, ty):
+	if not _ic(Vector2i(tx, ty)) or not _sokak(tx, ty):
 		return pos
 	var tavan: float = _y(target.x, target.z) + TONOZ_Y + R_IC - 0.6
 	if pos.y > tavan:

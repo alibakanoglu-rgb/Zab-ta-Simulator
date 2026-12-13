@@ -218,7 +218,13 @@ for r in SEG:
 	tun = bayrak(r, 'is_tunnel')
 	kop = bayrak(r, 'is_bridge')
 	lv = seviye(r)
-	if tun is True or lv < 0 or (bayrak(r, 'is_indoor') is True and not karo_geom(r['geometry']).intersects(KC_ON)):
+	# Kapalıçarşı'nın kubbeli iç sokakları OSM'de tunnel/covered: çarşı poligonundaki yaya sokakları yüzeyde kalır
+	kc_sokak = lv >= 0 and c in ('pedestrian', 'footway', 'living_street', 'residential', 'unclassified', 'service') and karo_geom(r['geometry']).intersects(KC_ON)
+	if kc_sokak and tun is True:
+		tun = False
+		QAR.setdefault('sayim', {})
+		QAR['sayim']['kc_kapali_sokak'] = QAR['sayim'].get('kc_kapali_sokak', 0) + 1
+	if tun is True or lv < 0 or (bayrak(r, 'is_indoor') is True and not kc_sokak):
 		tunel_say += 1
 		continue                                 # yer altı: yüzeyde iz bırakmaz
 	if bayrak(r, 'is_under_construction') is True:
@@ -358,6 +364,18 @@ for r in INF:
 		ulas_t.cizgi(g, 4.0 + 2 * TAMPON[c])
 	else:
 		ulas_t.alan(g.buffer(TAMPON[c] / 6.0) if TAMPON[c] else g)
+# OSM ana API'den (Ali 13.12) yüzey metro/tramvay girişleri + otobüs terminalleri: Overture'da giriş sınıfı yok
+_gp = os.path.join(KOK, 'tools/harita/kaynak/osm_api_girisler.json')
+_gs = 0
+if os.path.exists(_gp):
+	for _r in json.load(open(_gp, encoding='utf-8'))['kayit']:
+		_x, _y = IZ.karo(_r['ll'][1], _r['ll'][0])
+		if 0 <= _x < IZ.w and 0 <= _y < IZ.h:
+			ulas_t.nokta(_x, _y, _r['tampon_m'])
+			ULAS.append({'id': _r['osm'], 'osm': _r['osm'], 'sinif': 'osm_api_' + _r['tur'], 'ad': _r['ad'], 'tampon_m': _r['tampon_m'],
+				'yeralti': False, 'g': shapely.Point(_x, _y), 'durum': 'gercek'})
+			_gs += 1
+QAR['sayim']['osm_api_giris_terminal'] = _gs
 ulasim = ulas_t.kaplama() >= 0.35
 iskele = iskele_t.kaplama() >= 0.35
 maske_kaydet('ulasim_rezerv', ulasim)
