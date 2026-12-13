@@ -411,7 +411,9 @@ tarihi_t = Tuval()                              # v442: tarihî/turistik parsel 
 for r in LU:
 	t = tags(r)
 	k = (r['subtype'], r['class'])
-	tarihi = 'historic' in t or t.get('tourism') in ('attraction', 'museum') or 'heritage' in t
+	_ad = (r.get('names') or {}).get('primary') or ''
+	tarihi = 'historic' in t or t.get('tourism') in ('attraction', 'museum') or 'heritage' in t or \
+		any(w in _ad for w in ('Sarayı', 'Kasrı', 'Köşkü', 'Külliyesi', 'Hisarı'))   # v442: saray bahçesi OSM'de park (Dolmabahçe)
 	if k in KAMPUS_LU or tarihi:
 		g = karo_geom(r['geometry'])
 		if g.area * 36 < 300:
