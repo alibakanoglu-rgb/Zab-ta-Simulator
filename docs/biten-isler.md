@@ -1,3 +1,4 @@
+- v426 (13.12): yeni gerçek parklar Saraçhane, Gezi, Abbasağa, Yoğurtçu + Barbaros Meydanı (tools/park_ekle.py, id 478-482).
 - v425 (13.12): İstanbul park/meydan mekânları gerçek boyutta + iskele meydanları, Moda Sahili kıyıya (tools/park_meydan.py); denetim 12/17.
 - v424 (13.12): Hipodrom anıtları (world3d/hipodrom3d.gd): Alman Çeşmesi, Theodosius Dikilitaşı, Yılanlı Sütun, Örme Dikilitaş.
 - v423 (13.12): Topkapı Sarayı avlular dizisi modeli (world3d/topkapi3d.gd): Bab-ı Hümayun, Aya İrini, Babüsselam, mutfaklar, Adalet Kulesi, Harem, Babüssaade, Arz Odası, Enderun, köşkler.

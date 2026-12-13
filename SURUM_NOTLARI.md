@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v426 — 13.12.2026 (test bekliyor)
+- **Haritada olmayan gerçek parklar eklendi.** Saraçhane Parkı (Atatürk Bulvarı'nın batısı), Gezi Parkı (Taksim Meydanı'nın kuzeyi), Abbasağa Parkı (Beşiktaş), Yoğurtçu Parkı (Kadıköy güneyi): yeşil alan, ortada meydancık, çapraz yollar, bankta oturulabilir.
+- **Barbaros Meydanı:** Beşiktaş iskelesinin yanında ağaçlı kenarlı açık meydan.
+- Beşi de M haritasında ve mekân listesinde görünüyor (yeni mekân id 478-482).
+- **Test:** M haritasında Gezi Parkı'nı işaretle, Taksim'den yürü; Kadıköy'de Yoğurtçu Parkı'na git.
+- **Geri alma:** `git checkout ed9a525 -- data/tiles.png data/mapview.png data/venues.json` (araç `tools/park_ekle.py`).
+
 ## v425 — 13.12.2026 (test bekliyor)
 - **Parklar ve meydanlar gerçek boyutta (Ali, 12.12 "her boş alana bina dikme").** Cihangir, Tepebaşı, Fenerbahçe, Esentepe, Yeldeğirmeni parkları ve Yedikule Bostanı artık apartman arasında birkaç karo değil; sokak ızgarasına hizalı yeşil alan, ortada meydancık ve yürüyüş yolları.
 - **Meydanlar açıldı:** Taksim, Galatasaray, Beyazıt, Kumkapı, Karaköy, Sultanahmet, Kadıköy Boğa Heykeli meydanları ve Yenikapı Etkinlik Alanı geniş, kenarları ağaçlı. Beşiktaş, Kadıköy, Üsküdar, Karaköy, Kabataş iskelelerinin önünde iskele meydanı.
