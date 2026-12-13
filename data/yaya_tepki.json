@@ -1,0 +1,9 @@
+{
+	"_not": "v431 E4 yaya tepkileri (systems/yaya_tepki.gd). carp: yürürken çarpınca; kos_carp: koşarken çarpınca; irkil: koşarak yanından geçince; bak1: 3 sn dik dik bakınca; bak2: bakmaya devam edince (sonra uzaklaşır); merak: oyuncu esnafla konuşurken etrafta toplanan meraklılar. Sekmeli girinti; JSON'u bozma.",
+	"carp": ["Hop! Önüne baksana amirim!", "Pardon... aa zabıta bey, siz miydiniz?", "Kardeşim yol geniş, illa bana mı çarpacaksın?", "Ayağıma bastın ya! Yeni ayakkabı bu!", "Dikkat be! Az kalsın simidim düşüyordu.", "Amirim telefona bakıyordum, kusura bakma. Ama sen de bakmıyordun!"],
+	"kos_carp": ["Ooo! Yangın mı var amirim?!", "Dur be adam, beni de mi kovalıyorsun?", "Hırsız mı kaçıyor? Ben değilim valla!", "Aman Allah'ım, devirdin beni!"],
+	"irkil": ["Ay! Ödüm koptu!", "Yavaş be! Yangından mal mı kaçırıyorsun?", "Ne oluyor, deprem mi?", "Koşuyor bak, kesin seyyar kaçtı."],
+	"bak1": ["Ne bakıyon?", "Hayırdır amirim, bir şey mi var?", "Yüzümde bir şey mi var?", "Abi tanışıyor muyuz?", "Bakma öyle, çekiniyorum.", "Ceza mı yazacaksın, ne bakıyorsun öyle?"],
+	"bak2": ["Tamam ya, gidiyorum, gidiyorum.", "Valla bir şey yapmadım! Ben kaçar.", "Garip adam vallahi... Neyse.", "Ruhsatım yok ama tezgâhım da yok, hoşça kal!"],
+	"merak": ["Ne oluyor orada?", "Zabıta yine birini yakaladı.", "Çekin çekin, videoya alın!", "Vay vay vay... Ben demiştim bu tezgâh başına iş açacak.", "Amirim haklısın, kaldırımdan geçilmiyordu!", "Bırak adamı ya, ekmeğinin peşinde."]
+}

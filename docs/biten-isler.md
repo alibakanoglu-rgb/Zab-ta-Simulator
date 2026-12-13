@@ -1,3 +1,4 @@
+- v431 (13.12): E4 yaya tepkileri — çarpma, koşarak geçince irkilme, dik dik bakma ("Ne bakıyon?"), diyalogda meraklı kalabalık; world3d yaya çiziminde ped["dk"] duruş kipi (`systems/yaya_tepki.gd`, `data/yaya_tepki.json`).
 - v430 (13.12): E2 esnaf hafızası — dükkân başına son seçim/sayı/gün Game.flags "e2h_<spot>", geçmişe göre açılış, ikram olasılığı, tekrar seçeneği (`systems/esnaf_hafiza.gd`).
 - v429 (13.12): Ayasofya dış sıvası — Fossati bantları, ton farkı, yağmur izi, dip nemi, dökük sıvada Bizans tuğlası (`world3d/ayasofya_siva.gdshader`).
 - v428 (13.12): E3 çay bahçesi sandalye/tabure ve durak bankında oturma (OT.kaydet, oturma.gd ızgara).

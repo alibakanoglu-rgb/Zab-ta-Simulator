@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v431 — 13.12.2026 (test bekliyor)
+- **Yayalar sana tepki veriyor (E4).** Yürürken birine çarparsan durur, sana döner ve söylenir ("Hop! Önüne baksana amirim!"); koşarken çarparsan "Yangın mı var?" der.
+- **Koşarak (Shift) yanından geçersen** yaya irkilip durur, arkandan bakar, bazen laf atar.
+- **Dik dik bakma:** kamerayı 8 m içindeki bir yayaya 3 saniye sabit tutarsan "Ne bakıyon?"; bakmaya devam edersen "Tamam ya, gidiyorum" deyip uzaklaşır.
+- **Meraklı kalabalık:** bir esnafla konuşurken çevredeki birkaç kişi durup izler, biri yorum yapar ("Zabıta yine birini yakaladı."). Konuşma bitince dağılırlar.
+- **Test:** Kalabalık bir sokakta yayanın içine yürü; sonra Shift ile koşarak yanlarından geç; bir yayaya kamerayla 3 sn bak; bir işgalde Q ile konuşma açıp çevreye bak. Tepkiler çok sık ya da çok seyrekse yaz.
+- **Kapatma:** `systems/yaya_tepki.gd` `ENABLED = false`.
+
 ## v430 — 13.12.2026 (test bekliyor)
 - **Esnaf seni hatırlıyor (E2).** Bir dükkânın işgaline Q ile konuştuktan sonra aynı dükkâna tekrar gelince esnaf aynı adla karşılar ve geçen seferi anar: kibarsan "geçen sefer güzel konuşmuştun", el koyduysan "yine mi götüreceksin?", göz yumduysan "çayın demlendi, her zamanki gibi?".
 - **Geçmiş ikramı değiştirir:** göz yumduğun esnaf çoğunlukla ikramla karşılar, el koyduğun hiç ikram etmez, rüşvete kapalı olduğunu bilen nadiren dener.

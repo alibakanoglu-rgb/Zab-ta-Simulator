@@ -1211,7 +1211,7 @@ func _update_npcs() -> void:
 		var walking: bool = v.length() > 0.1
 		var yw: float = yaw_of(v) if walking else float(peds[i].get("yaw", float(i)))
 		var b: Basis = Basis(Vector3.UP, yw)   # v42: durakta yola dönük
-		if yaya_model != null and yaya_model.ciz(i, int(_ped_var[i]), w, yw, v, w.distance_to(me)):
+		if yaya_model != null and yaya_model.ciz(i, int(_ped_var[i]), w, yw, v, w.distance_to(me), "yuru", String(peds[i].get("dk", "dur"))):   # v431 dk: yaya_tepki duruş kipi
 			mm.set_instance_transform(slot, _hidden())
 			continue
 		var sc: float = PT.scale_of(_ped_var[i])
