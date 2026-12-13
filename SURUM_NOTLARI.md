@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v427 — 13.12.2026 (test bekliyor)
+- **Hastane, üniversite ve okullar kampüs oldu (L2-a).** İstanbul Üniversitesi, Çapa Tıp, Haseki, Kadıköy Şifa ortada ana bina, çevresinde ağaçlı bahçe ve yollar; 7 okulun çevresinde asfalt okul bahçesi, kenarında ağaç şeridi. Apartmanlar okulun duvarına yapışmıyor.
+- **Kampüs çiti:** sınır boyunca alçak taş duvar, üstünde demir parmaklık, her 6 m'de taş ayak; her kenarın ortasında kapı. Duvar katı, kapıdan girilir.
+- Sıkışık yerdeki 6 okul/kurum (çevresinde çok dükkân olan) kampüse çevrilmedi.
+- **Test:** M haritasında Çapa Tıp Fakültesi ya da Kadıköy Lisesi'ne git; bahçe, çit ve kapıyı gör, kapıdan içeri yürü. Kapı bulamazsan ya da içeride kalırsan yaz.
+- **Kapatma:** çit `world3d/kampus_cit3d.gd` `ENABLED = false`; bahçe karoları: `git checkout c41d34d -- data/tiles.png data/mapview.png` (araç `tools/kampus.py`).
+
 ## v426 — 13.12.2026 (test bekliyor)
 - **Haritada olmayan gerçek parklar eklendi.** Saraçhane Parkı (Atatürk Bulvarı'nın batısı), Gezi Parkı (Taksim Meydanı'nın kuzeyi), Abbasağa Parkı (Beşiktaş), Yoğurtçu Parkı (Kadıköy güneyi): yeşil alan, ortada meydancık, çapraz yollar, bankta oturulabilir.
 - **Barbaros Meydanı:** Beşiktaş iskelesinin yanında ağaçlı kenarlı açık meydan.

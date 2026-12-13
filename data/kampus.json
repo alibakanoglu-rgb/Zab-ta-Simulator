@@ -1,0 +1,112 @@
+[
+ {
+  "n": "İstanbul Üniversitesi kampüsü",
+  "id": 46,
+  "rect": [
+   440,
+   425,
+   461,
+   442
+  ]
+ },
+ {
+  "n": "Çapa Tıp Fakültesi",
+  "id": 92,
+  "rect": [
+   242,
+   395,
+   263,
+   412
+  ]
+ },
+ {
+  "n": "Haseki Hastanesi",
+  "id": 93,
+  "rect": [
+   225,
+   446,
+   246,
+   463
+  ]
+ },
+ {
+  "n": "Çapa Lisesi (kurgusal)",
+  "id": 100,
+  "rect": [
+   278,
+   479,
+   289,
+   488
+  ]
+ },
+ {
+  "n": "Tarlabaşı Ortaokulu (kurgusal)",
+  "id": 199,
+  "rect": [
+   785,
+   155,
+   796,
+   164
+  ]
+ },
+ {
+  "n": "Kasımpaşa Lisesi (kurgusal)",
+  "id": 205,
+  "rect": [
+   672,
+   181,
+   683,
+   190
+  ]
+ },
+ {
+  "n": "Moda Lisesi (kurgusal)",
+  "id": 248,
+  "rect": [
+   1283,
+   299,
+   1294,
+   308
+  ]
+ },
+ {
+  "n": "Kadıköy Şifa Hastanesi (kurgusal)",
+  "id": 261,
+  "rect": [
+   1261,
+   424,
+   1282,
+   441
+  ]
+ },
+ {
+  "n": "Yeldeğirmeni İlkokulu (kurgusal)",
+  "id": 277,
+  "rect": [
+   1150,
+   471,
+   1161,
+   480
+  ]
+ },
+ {
+  "n": "Aksaray İlkokulu (kurgusal)",
+  "id": 395,
+  "rect": [
+   351,
+   477,
+   362,
+   486
+  ]
+ },
+ {
+  "n": "Beşiktaş Ortaokulu (kurgusal)",
+  "id": 396,
+  "rect": [
+   1049,
+   178,
+   1060,
+   187
+  ]
+ }
+]
