@@ -2,10 +2,13 @@ shader_type spatial;
 // v370 cami taş malzemesi (world3d/cami_malzeme.gd). Dünya koordinatında kesme taş sıraları: 52 cm sıra,
 // şaşırtmalı 1.15 m blok, blok başına ton, koyu derz, yağmur izi ve kir. desen 1: Bizans almaşık tuğla
 // (tuğla sıraları + taş hatıl, kalın açık harç); desen 2: sıva (blok yok, lekeli). 90-220 m arasında düz renge söner.
+// v435 desen 3: Osmanlı köşk duvarı kireç badanası (blok yok; kat kat badana tonu, yatay fırça izi, dipte sıçrama ve
+// yeşilimsi nem, yağmur izi, yer yer kavlamış badananın altından kirli sıva).
 // v377: yakında derz/yüz kabartması (normal + AO). gece > 0: projektör aydınlatması (sıcak beyaz, aşağıdan yukarı hafif azalan).
 uniform vec3 albedo : source_color = vec3(0.84, 0.8, 0.72);
 uniform float desen = 0.0;
 uniform float gece = 0.0;
+uniform float taban = 0.0;     // v435 desen 3 (kireç badana): zemin kotu, dip nemi buradan
 varying vec3 wp;
 varying vec3 wn;
 
@@ -74,6 +77,18 @@ void fragment() {
 	c *= 1.0 - siva * 0.1 * vn(uv * 1.3);
 	vec3 harc = mix(albedo * 0.62, vec3(0.8, 0.76, 0.68), tug);
 	c = mix(c, harc, joint);
+	if (desen > 2.5) {
+		float yk = wp.y - taban;
+		vec3 b = albedo * (0.95 + 0.07 * vn(uv * 0.12 + vec2(4.0, 1.0)));
+		b *= 0.985 + 0.03 * vn(vec2(uv.x * 0.9, uv.y * 7.0));
+		float dip = 1.0 - smoothstep(0.1, 1.6 + 0.5 * vn(vec2(uv.x * 0.6, 2.0)), yk);
+		b = mix(b, b * vec3(0.76, 0.79, 0.72), dip * 0.6);
+		float iz = smoothstep(0.6, 0.9, vn(vec2(uv.x * 1.4, wp.y * 0.05))) * (0.5 + 0.5 * vn(vec2(uv.x * 5.0, wp.y * 0.3)));
+		b = mix(b, b * vec3(0.8, 0.8, 0.78), iz * 0.4);
+		float kav = smoothstep(0.78, 0.82, vn(uv * 0.5 + vec2(9.0, 3.0)) * 0.7 + vn(uv * 2.1) * 0.3);
+		b = mix(b, albedo * vec3(0.8, 0.76, 0.68), kav * 0.75);
+		c = b;
+	}
 	float fade = smoothstep(90.0, 220.0, length(VERTEX));
 	c = mix(c, albedo * (0.96 + 0.06 * dirt), fade);
 	ALBEDO = c;

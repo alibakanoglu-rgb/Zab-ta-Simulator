@@ -19,10 +19,11 @@ const SH_KURSUN: Shader = preload("res://world3d/kursun.gdshader")
 const AYASOFYA_SIVA: bool = true
 const SH_SIVA: Shader = preload("res://world3d/ayasofya_siva.gdshader")
 
-static var _desen: Dictionary = {}      # Color → 0 taş, 1 tuğla, 2 sıva
+static var _desen: Dictionary = {}      # Color → 0 taş, 1 tuğla, 2 sıva, 3 kireç badana (v435)
 static var _mats: Dictionary = {}       # Color → ShaderMaterial
 static var _son_ms: int = -100000
 static var _gece: float = -1.0
+static var _taban_renk: Dictionary = {}   # v435 Color → zemin kotu (desen 3 badana)
 static var _taban: float = 0.0         # v429 sıvalı caminin zemin kotu (dip nemi için)
 
 
@@ -85,6 +86,8 @@ static func mat_for(c: Color) -> Material:
 		sm.set_shader_parameter("taban", _taban)
 	elif sh == SH_TAS:
 		sm.set_shader_parameter("desen", float(d))
+		if d == 3:
+			sm.set_shader_parameter("taban", float(_taban_renk.get(c, 0.0)))
 	sm.set_shader_parameter("gece", maxf(0.0, _gece))
 	_mats[c] = sm
 	return sm

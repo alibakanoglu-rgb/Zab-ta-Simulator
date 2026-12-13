@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v435 — 13.12.2026 (test bekliyor)
+- **Topkapı Sarayı köşkleri kireç badanalı (gerçekçilik turu).** Beyaz köşk duvarları artık kesme taş bloklu görünmüyor; gerçekteki gibi düz kireç badana: kat kat badana tonu, hafif yatay fırça izi, yağmur izleri.
+- Duvar diplerinde sıçrama kiri ve yeşilimsi nem, yer yer kavlamış badananın altından görünen kirli sıva. Sur, kapı ve bacalar kesme taş kaldı.
+- **Test:** Topkapı Sarayı'nın ikinci avlusuna gir (Babüsselam'dan), köşk duvarlarına 5-10 m'den bak; dipteki nem ve kavlak yerleri gör.
+- **Kapatma:** `world3d/topkapi3d.gd` `BADANA = false` (v423 taş desenine döner).
+
 ## v434 — 13.12.2026 (test bekliyor)
 - **Envanter (E6): I tuşu.** Yürürken I'ya bas, 1-9 ile seç: düdük, telsiz, tutanak defteri, yiyecek ve el konan mallar.
 - **Düdük:** öttürünce 15 m içindeki kalabalık dağılır, biri laf atar. **Telsiz:** merkez açık ihbarı ya da günün lafını söyler. **Tutanak defteri:** bugünkü uyarı, ceza, el koyma sayın; her cezada bir sayfa azalır.

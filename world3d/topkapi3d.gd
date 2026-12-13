@@ -11,6 +11,7 @@ extends RefCounted
 # KAPATMA: ENABLED = false → eski beyaz saray kutusu (landmark_detail3d.palace).
 
 const ENABLED: bool = true
+const BADANA: bool = true    # v435 köşk duvarları kesme taş deseni yerine kireç badana (false: v423 taş deseni)
 const AD: String = "Topkapı Sarayı"
 const YAW: float = 0.6055                     # 34.7° (atan2(45, 65)): yerel +X → harita (0.822, -0.569)
 const TR = preload("res://world3d/terrain3d.gd")
@@ -51,6 +52,9 @@ static func build(L, p: Vector3) -> void:
 	if CM.ENABLED:
 		CM.kaydet(_root, "tas")
 		CM._desen[TUGLA] = 1                                                   # Aya İrini tuğla deseni
+		if BADANA:
+			CM._desen[SIVA] = 3                                                # v435 köşk duvarı kireç badana
+			CM._taban_renk[SIVA] = p.y
 	_root = null
 	_L = null
 
