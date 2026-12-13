@@ -49,7 +49,7 @@ KC_APT = int(((T == 3) & _m & ((B[:, :, 2] & 16) == 0)).sum())
 KC_SOK = int((np.isin(T, [1, 2, 5]) & _m).sum())
 den = subprocess.run([sys.executable, 'tools/harita_denetim.py', '--bolge', 'istanbul_gercek'], capture_output=True, text=True, cwd=proj.KOK).stdout
 s = R['sayim']
-L = ['# Gerçek ölçekli İstanbul — QA raporu (v441)', '',
+L = ['# Gerçek ölçekli İstanbul — QA raporu (v443)', '',
 	'Kaynak: %s, sürüm %s, indirme %s. Lisans: OpenStreetMap ODbL 1.0 (© OpenStreetMap katkıcıları).' % (KY['kaynak'], KY['surum'], KY['indirme_tarihi']),
 	'Projeksiyon: `%s`, 1 karo = 6 m, harita %d × %d karo (%.1f × %.1f km).' % (proj.PROJ, W, H, W * 0.006, H * 0.006), '',
 	'## Projeksiyon ölçümü (kabul 2)', '',

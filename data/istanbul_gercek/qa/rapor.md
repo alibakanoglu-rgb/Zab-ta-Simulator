@@ -1,4 +1,4 @@
-# Gerçek ölçekli İstanbul — QA raporu (v441)
+# Gerçek ölçekli İstanbul — QA raporu (v443)
 
 Kaynak: Overture Maps Foundation — OpenStreetMap verisinin dağıtımı, sürüm 2026-11-18.0, indirme 2026-12-13. Lisans: OpenStreetMap ODbL 1.0 (© OpenStreetMap katkıcıları).
 Projeksiyon: `+proj=tmerc +lat_0=41.03 +lon_0=29.015 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs`, 1 karo = 6 m, harita 2885 × 3101 karo (17.3 × 18.6 km).

@@ -3,7 +3,7 @@
 Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alır. Sırayı değiştirmek ya da iş eklemek için bu dosyayı düzenle.
 
 ## ACİL (kullanıcının bildirdiği hatalar — önce bunlar)
-- **GERÇEK ÖLÇEKLİ İSTANBUL devamı (v442'de varsayılan oldu; Ali'nin test geri bildirimi bekleniyor):** üretim zinciri `data/istanbul_gercek/manifest.json` "uretim" (tools/harita/), QA `data/istanbul_gercek/qa/rapor.md`. Kalan: Ali'nin fotoğraflı geri bildirimi; şehir dışı bağlantı hatları dis1-4 (havalimanı/otogar kapsam dışında); Yemiş–Kasımpaşa vapuru (vapur9) iki köprü arasında kaldı; eski haritaya ayarlı modüllerin (cami_plan avlu açma, blok_ac, sokak_tipleri, pazar tezgâhları) gerçek veride Godot'ta tek tek gözden geçirilmesi; OSM'de katı olmayan binalarda kat tahmini (bina.png R=0) semt kuralıyla — Ali'ye göre ayar.
+- **GERÇEK ÖLÇEKLİ İSTANBUL devamı (v443'te varsayılan oldu; Ali'nin test geri bildirimi bekleniyor):** üretim zinciri `data/istanbul_gercek/manifest.json` "uretim" (tools/harita/), QA `data/istanbul_gercek/qa/rapor.md`. Kalan: Ali'nin fotoğraflı geri bildirimi; şehir dışı bağlantı hatları dis1-4 (havalimanı/otogar kapsam dışında); Yemiş–Kasımpaşa vapuru (vapur9) iki köprü arasında kaldı; eski haritaya ayarlı modüllerin (cami_plan avlu açma, blok_ac, sokak_tipleri, pazar tezgâhları) gerçek veride Godot'ta tek tek gözden geçirilmesi; OSM'de katı olmayan binalarda kat tahmini (bina.png R=0) semt kuralıyla — Ali'ye göre ayar.
 - **Şehir planı (Ali 12.12) kalan:** Ali'nin v421-v426 sonrası fotoğraflı geri bildirimi bekleniyor (gelince buraya). Araç: `tools/sehir_plan.py` (v422).
 
 ## SIRADAKİ

@@ -8,11 +8,11 @@
 #         data/semtler.json "istanbul_gercek" girdisi, tools/istanbul_gercek_onizleme.png
 # Mekân kimlikleri eski İstanbul ile AYNI (görev, devriye, toplu taşıma, kayıt bayrakları bozulmasın).
 # Harita verisi © OpenStreetMap katkıcıları (ODbL), Overture Maps Foundation.
-# v442: ESKİ ÜRETİCİ. Harita artık tools/harita/ (indir.py → uret.py → oyun.py) ile üretilir; bu dosya yalnız
+# v443: ESKİ ÜRETİCİ. Harita artık tools/harita/ (indir.py → uret.py → oyun.py) ile üretilir; bu dosya yalnız
 # oyun.py'nin ast ile okuduğu SEMT / GERCEK / GER_ON tabloları için duruyor. Çalıştırılırsa yeni haritayı ezerdi.
 import sys
 if __name__ == '__main__':
-	raise SystemExit('v442: bu eski üretici. Haritayı tools/harita/indir.py, uret.py, oyun.py ile üret (manifest.json "uretim").')
+	raise SystemExit('v443: bu eski üretici. Haritayı tools/harita/indir.py, uret.py, oyun.py ile üret (manifest.json "uretim").')
 import json, gzip, math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw

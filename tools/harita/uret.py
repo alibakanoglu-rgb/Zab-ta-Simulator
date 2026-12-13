@@ -407,13 +407,13 @@ KAMPUS_LU = {('religious', 'religious'), ('education', 'university'), ('educatio
 	('medical', 'hospital'), ('military', 'military'), ('recreation', 'stadium')}
 REZ = []
 kamp_t = Tuval()
-tarihi_t = Tuval()                              # v442: tarihî/turistik parsel (saray, müze, külliye): katı bilinmeyen yapı alçak taş
+tarihi_t = Tuval()                              # v443: tarihî/turistik parsel (saray, müze, külliye): katı bilinmeyen yapı alçak taş
 for r in LU:
 	t = tags(r)
 	k = (r['subtype'], r['class'])
 	_ad = (r.get('names') or {}).get('primary') or ''
 	tarihi = 'historic' in t or t.get('tourism') in ('attraction', 'museum') or 'heritage' in t or \
-		any(w in _ad for w in ('Sarayı', 'Kasrı', 'Köşkü', 'Külliyesi', 'Hisarı'))   # v442: saray bahçesi OSM'de park (Dolmabahçe)
+		any(w in _ad for w in ('Sarayı', 'Kasrı', 'Köşkü', 'Külliyesi', 'Hisarı'))   # v443: saray bahçesi OSM'de park (Dolmabahçe)
 	if k in KAMPUS_LU or tarihi:
 		g = karo_geom(r['geometry'])
 		if g.area * 36 < 300:
@@ -591,7 +591,7 @@ sinif[T != BUILD] = 0
 bay[T != BUILD] = 0
 bay[kc_ic & (T == BUILD)] |= 16                   # Kapalıçarşı çarşı dokusu (apartman değil)
 bay[kampus & (T == BUILD)] |= 8                   # landmark/kampüs parseli içinde
-bay[tarihi_m & (T == BUILD)] |= 32                # v442: tarihî/dinî parsel (saray, müze, külliye): 3D alçak taş yapı
+bay[tarihi_m & (T == BUILD)] |= 32                # v443: tarihî/dinî parsel (saray, müze, külliye): 3D alçak taş yapı
 np.save(os.path.join(HAM, 'T.npy'), T)
 np.save(os.path.join(HAM, 'G.npy'), G)
 Image.fromarray(np.dstack([kat, sinif, bay]), 'RGB').save(os.path.join(OUT, 'bina.png'), optimize=True)
