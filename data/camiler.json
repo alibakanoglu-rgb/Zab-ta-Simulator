@@ -1,5 +1,70 @@
 {
  "_not": "v369 L1: camilerin gerçek ölçüleri (m). w/d: harim eni (kıbleye dik) / derinliği; D/H: ana kubbe çapı / tepe yüksekliği; yon: kıble yönü (kuzeyden saat yönü, derece); avlu: [en, derinlik]; sc: son cemaat revakı derinliği; minare: [yer, boy, şerefe] (yer: kose=harim köşeleri, birlesim=harim-avlu birleşimi, avlu_uc=avlunun uzak köşeleri, bati=giriş solu); yarim: yok/iki/dort/kose; kaide: yükseltilmiş teras (m); merkez: harim|toplam (mekân noktası neyin ortası). Kaynak: Kültür Portalı, Fatih Belediyesi, Archnet, MWNF; OSM bina izi (© OpenStreetMap katkıcıları, ODbL) yon/en/derinlik için.",
+ "Fatih Camii": {
+  "_kaynak": "v448: 1771 yapısı; kubbe 26 m (Kültür Portalı), dört yarım kubbe, iki minare ikişer şerefeli, avlu harimle eşit (Archnet). Harim ölçüsü OSM izinden (~65 m), kubbe tepesi ve minare boyu tahmini.",
+  "w": 65,
+  "d": 62,
+  "D": 26,
+  "H": 50,
+  "yon": 137,
+  "yarim": "dort",
+  "avlu": [
+   65,
+   58
+  ],
+  "minare": [
+   [
+    "birlesim",
+    60,
+    2
+   ]
+  ],
+  "hazire": true,
+  "pencere": 24
+ },
+ "Şehzade Camii": {
+  "_kaynak": "v448: harim 38x38 m, kubbe 19 m, tepe 37 m, dört yarım kubbe, avlu caminin eşi (iki eş kare), iki minare 55 m ikişer şerefeli (Wikipedia, istanbul.net.tr, Fatih Belediyesi).",
+  "w": 38,
+  "d": 38,
+  "D": 19,
+  "H": 37,
+  "yon": 137,
+  "yarim": "dort",
+  "avlu": [
+   38,
+   38
+  ],
+  "minare": [
+   [
+    "birlesim",
+    55,
+    2
+   ]
+  ],
+  "hazire": true,
+  "pencere": 24
+ },
+ "Nuruosmaniye Camii": {
+  "_kaynak": "v448: kubbe 25.75 m, yerden 43.5 m, tek kubbe (yarım kubbe yok), iki minare ikişer şerefeli son cemaat uçlarında, avlu at nalı (burada dikdörtgen yaklaşık) (UNESCO, MWNF). Harim OSM izinden (~42 m), minare boyu tahmini.",
+  "w": 42,
+  "d": 42,
+  "D": 25.75,
+  "H": 43.5,
+  "yon": 137,
+  "yarim": "yok",
+  "avlu": [
+   42,
+   36
+  ],
+  "minare": [
+   [
+    "birlesim",
+    50,
+    2
+   ]
+  ],
+  "pencere": 28
+ },
  "Beyazıt Camii": {
   "_kaynak": "v447: harim ~37x37 m iç (40x40 dış), kubbe iç çapı 16.78 m, dış tepe 44 m, kıble ekseninde iki yarım kubbe, avlu harimle yaklaşık eşit, minareler tabhane kanatlarının dış ucunda ve aralarında 79 m (TDV İslâm Ansiklopedisi, Archnet, Wikipedia). Minare boyu tahmini.",
   "w": 40,

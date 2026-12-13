@@ -1,3 +1,4 @@
+- v448 (14.12): Fatih (7134), Şehzade (7135), Nuruosmaniye (7136) camileri venues + camiler.json + GERCEK; konum bina.png dinî bileşen merkezi; harita_denetim cami noktası H3/U5 muafiyeti (cami_plan.clear açar).
 - v447 (14.12): dinî yapıda yükseklikten kat türetilmiyor (uret.py + tools/harita/dini_duzelt.py; Sultanahmet cam kuleleri, Beyazıt ortası); cami_plan IZ_TEMIZLE bitişik dinî karoları açar; Beyazıt Camii venue 7133 + camiler.json (minare "tabhane"); tools/qa/ Godot tur/derleme sahneleri.
 - v446 (13.12): hayalet kamera yokuşta zeminin altına inmiyor (yerden yükseklik); bölge PNG'leri bayt olarak okunuyor (export uyarısı yok).
 - v445 (13.12): city3d._build_chunk UV2 biçimini koşulsuz açıyor (KD.on() false iken _salin/_bez SurfaceTool TEX_UV2 hatası)

@@ -127,6 +127,8 @@ def denetle(bolge, ayrinti, duzelt=False):
 		if not erisim and v.get("c") == "landmark" and (t == WATER or su_uz[y, x] <= 6):
 			ekle(uyari, "U6 suda simge yapı (adacık modeli kendi çizer, tekneyle)", f"{etiket} ({x},{y})")
 			erisim = True
+		if not erisim and cami_ and t == BUILD:
+			erisim = True             # v448: harim oyunda cami_plan.clear ile meydana açılır, nokta avluya taşınır (Godot'ta 6-9 adımda sokağa varıyor)
 		if not erisim:
 			ekle(hata, "H3 mekâna ulaşılamıyor", f"{etiket} ({x},{y})")
 		# H4 kıyı

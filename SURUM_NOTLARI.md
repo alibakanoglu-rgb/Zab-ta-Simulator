@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v448 — 14.12.2026 (test bekliyor)
+- **Fatih, Şehzade ve Nuruosmaniye camileri artık gerçek cami.** Yeni haritada bu üç büyük selatin camii kubbesiz taş blok olarak duruyordu; şimdi OSM'deki yerlerinde, gerçek ölçüleriyle kubbe, yarım kubbe, minare ve avluyla kuruluyor.
+- Fatih Camii: 26 m kubbe, dört yarım kubbe, iki minare ikişer şerefeli, avlu ve arkada hazire. Şehzade Camii: 38 x 38 m harim, 19 m kubbe, dört yarım kubbe, eş büyüklükte avlu, 55 m iki minare. Nuruosmaniye: 25,75 m tek kubbe (yerden 43,5 m), iki şerefeli iki minare; Kapalıçarşı kapısının yanında.
+- Üçü de haritada simge yapı olarak görünür, avlusundan E ile etkileşilir; Godot'ta yürüyerek sokaktan avluya ulaşılabildiği denetlendi.
+- **Test:** F7 → M haritasından Fatih'e (Fevzi Paşa Caddesi), Şehzadebaşı'na (Vezneciler) ve Çemberlitaş'a (Kapalıçarşı Nuruosmaniye kapısı) uç; her birinde kubbeli cami ve önünde avlu görmelisin.
+- **Kapatma:** `data/camiler.json` içinde ilgili caminin girdisini silmek modeli genel mahalle camisi ölçüsüne döndürür; mekânı tamamen kaldırmak için iki venues.json'dan 7134-7136.
+
 ## v447 — 14.12.2026 (test bekliyor)
 - **Sultanahmet Camii'nin iki yanındaki gökdelen gibi cam kuleler kalktı.** Harita verisinde caminin yüksekliği (minare tepesi 64 m) kat sayısına çevrilip 22 katlık "gökdelen" sanılıyordu; cami modelinin kenarında iki cam blok çıkıyordu. Dinî yapıda yükseklikten kat türetilmiyor, caminin harita izi modelin çevresinde de meydana açılıyor.
 - **Beyazıt Camii artık gerçek bir cami.** Önceden ortasında 15 katlık cam blok olan taş apartman kümesiydi. Yeni model gerçek ölçüde: 40 x 40 m harim, 16,8 m kubbe (dışta 44 m), kıble ekseninde iki yarım kubbe, harim kadar avlu, iki yanda tabhane kanatları ve kanatların ucunda aralarında 79 m olan iki minare, arkada hazire.
