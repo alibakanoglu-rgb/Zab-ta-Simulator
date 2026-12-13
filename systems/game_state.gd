@@ -83,8 +83,12 @@ const BOLGE_OZEL: Array = ["venues.json", "routes.json", "tiles.png", "mapview.p
 func veri_resmi(file: String) -> Image:
 	var p: String = rpath(file)
 	var img: Image = null
-	if FileAccess.file_exists(p):
-		img = Image.load_from_file(p)
+	if FileAccess.file_exists(p) and p.get_extension().to_lower() == "png":
+		var bayt: PackedByteArray = FileAccess.get_file_as_bytes(p)   # load_from_file res:// için "export'ta çalışmaz" uyarısı basar
+		if bayt.size() > 0:
+			img = Image.new()
+			if img.load_png_from_buffer(bayt) != OK:
+				img = null
 	if img == null and ResourceLoader.exists(p):
 		var t: Texture2D = load(p) as Texture2D
 		if t != null:

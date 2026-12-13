@@ -1,3 +1,4 @@
+- v446 (13.12): hayalet kamera yokuşta zeminin altına inmiyor (yerden yükseklik); bölge PNG'leri bayt olarak okunuyor (export uyarısı yok).
 - v445 (13.12): city3d._build_chunk UV2 biçimini koşulsuz açıyor (KD.on() false iken _salin/_bez SurfaceTool TEX_UV2 hatası)
 - v444 (13.12): Ali "harita sular altında": bölge resimleri (tiles/bina/height/mapview) içe aktarma ayarından bağımsız ham PNG'den okunuyor (Game.veri_resmi / veri_doku).
 - v443 (13.12): Gerçek ölçekli İstanbul varsayılan oldu (OSM/Overture 2026-11-18.0, 6 ilçe, tools/harita/, QA data/istanbul_gercek/qa/rapor.md); eski harita istanbul_eski arşivde.

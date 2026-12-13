@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v446 — 13.12.2026 (test bekliyor)
+- **Hayalet kamera (F7) artık yokuşlarda zeminin altına inmiyor.** Gerçek haritada arazi yüksek (Taksim, Cihangir, Süleymaniye tepesi 40-80 m); yükseklik deniz seviyesinden sayıldığı için kamera tepelerin içine girip alttan yalnız denizi gösterebiliyordu ("harita sular altında" görüntüsü). Kamera artık en az zeminin 0,6 m üstünde durur, alttaki yazı "yerden N m" gösterir; M haritasından uçunca yerden en az 40 m'de kalır.
+- Harita resimleri (v444) artık Godot'un "Loaded resource as image file, this will not work on export" uyarısını basmıyor; dışa aktarılmış oyunda da aynı yoldan okunur.
+- Yeni haritada Süleymaniye, Yeni Camii, Taksim, Kadıköy Rıhtımı ve Beşiktaş iskelesi havadan Godot'ta gözden geçirildi; bozuk yer görülmedi.
+- **Test:** F7 ile hayalet moduna geç, Taksim'e uç (M haritasından tıkla), Ctrl ile alçal: kamera zemine değince durmalı, denizi alttan görmemelisin. **Kapatma:** `world3d/hayalet3d.gd` içindeki `var zemin` satırında `HTR.active()` yerine `false` yaz.
+
 ## v445 — 13.12.2026 (test bekliyor)
 - **Debugger'daki binlerce kırmızı hata bitti:** arazi yüksekliği kapalıyken (düz harita) her şehir parçası kurulurken balkon çamaşırı ve cephe tekstili için `facade_life3d.gd _salin(): ARRAY_FORMAT_TEX_UV2` hatası basılıyordu (bulutta 400 karede 20.275 hata). Şehir parçası mesh'i artık bu bilgiyi her zaman taşıyor; hata 0, çamaşırlar rüzgârda yine sallanıyor.
 - **Test:** oyunu aç, haritada biraz gez; Debugger → Errors sekmesinde `_salin` ya da `TEX_UV2` satırı çıkmamalı. Balkon çamaşırları sallanmalı.

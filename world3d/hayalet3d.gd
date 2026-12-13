@@ -1,4 +1,5 @@
 extends Node
+const HTR = preload("res://world3d/terrain3d.gd")
 # v168 P6: Hayalet / gezgin modu. F7 ile serbest uçuş kamerası: haritayı hızlıca gezmek, semt semt bozulma taraması
 # (P7) ve yol/bina karşılaştırması (P2) için. Oyun duraklamaz (trafik, saat, yayalar akar); oyuncu olduğu yerde
 # bekler, görev/itibar/kayıt etkilenmez. Kamera duvar ve binalardan geçer.
@@ -158,7 +159,7 @@ func uc(px: Vector2) -> void:
 		return
 	pos.x = px.x / PX
 	pos.z = px.y / PX
-	pos.y = maxf(pos.y, 40.0)
+	pos.y = maxf(pos.y, (HTR.at(pos.x, pos.z) if HTR.active() else 0.0) + 40.0)
 
 
 # world3d._update_camera her karede çağırır (hayalet açıkken).
@@ -184,12 +185,13 @@ func camera(cam: Camera3D, delta: float) -> void:
 	var ws: Vector2 = Game.world_size / PX
 	pos.x = clampf(pos.x, -200.0, ws.x + 200.0)
 	pos.z = clampf(pos.z, -200.0, ws.y + 200.0)
-	pos.y = clampf(pos.y, 0.6, 700.0)
+	var zemin: float = HTR.at(pos.x, pos.z) if HTR.active() else 0.0   # v446: yokuşta zeminin altına inilmesin (alttan deniz görünüyordu)
+	pos.y = clampf(pos.y, zemin + 0.6, zemin + 700.0)
 	cam.fov = lerpf(cam.fov, 70.0, clampf(delta * 3.0, 0.0, 1.0))
 	cam.global_position = pos
 	cam.look_at(pos + look, Vector3.UP)
-	_lbl.text = "HAYALET  %d m/sn%s  ·  yükseklik %d m  ·  WASD uç · Space/Ctrl yüksel/alçal · Shift hızlı · tekerlek hız · M harita · T buraya in · F7 çık (aşağı in)" % [
-		int(round(spd)), " (hızlı)" if spd > hiz else "", int(round(pos.y))]
+	_lbl.text = "HAYALET  %d m/sn%s  ·  yerden %d m  ·  WASD uç · Space/Ctrl yüksel/alçal · Shift hızlı · tekerlek hız · M harita · T buraya in · F7 çık (aşağı in)" % [
+		int(round(spd)), " (hızlı)" if spd > hiz else "", int(round(pos.y - zemin))]
 
 
 # v169 P6b: F6 — ekran görüntüsünü user://tarama/ altına kaydet. Döner: bilgi metni.
