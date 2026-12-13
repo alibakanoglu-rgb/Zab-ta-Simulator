@@ -14,6 +14,10 @@ const M_PX: float = 8.0               # 1 m = 8 px
 const TILE_PX: float = 48.0           # 1 karo = 6 m
 const BAD: Array = [0, 5, 6, 7, 8]    # su, cadde, ray, köprü, rıhtım: caminin altına gelmesin
 const CLEAR: Array = [1, 3, 4, 11]    # sokak, bina, park (v422: cami bahçesi, harimde ağaç çıkmasın), simge karo → meydan (2)
+# v447: OSM'deki cami ayak izi plandan geniş/döndürülmüş olunca harimin kenarında bina şeridi kalıyordu (Sultanahmet'te
+# iki cam kule). Açılan alana bitişik dinî karolar (bina.png G = 8) da meydana çevrilir. KAPATMA: IZ_TEMIZLE = false.
+const IZ_TEMIZLE: bool = true
+const IZ_DERIN: int = 10              # açılan alandan en çok 10 karo (60 m) dışarı yayılır
 
 static var _db: Dictionary = {}
 static var _loaded: bool = false
@@ -95,6 +99,10 @@ static func rects(s: Dictionary) -> Array:
 		out.append([0.0, z0 - sc * 0.5, float(kwd[0]) * 0.5, float(kwd[1]) * 0.5])   # harim + son cemaat bloğunun ortası
 	if bool(s["hazire"]):
 		out.append([0.0, z0 + d * 0.5 + 10.0, w * 0.4, 8.0])
+	for m0 in s["minare"]:
+		var m: Array = m0
+		if String(m[0]) == "tabhane" and m.size() > 3:
+			out.append([0.0, z0 - d * 0.5 + 8.0, float(m[3]) * 0.5 + 3.0, 10.0])   # v447 tabhane kanatları + minareler
 	return out
 
 
@@ -191,11 +199,17 @@ static func entrance(s: Dictionary) -> Vector2:
 static func clear(land: Image, venues: Array, ws: Vector2) -> void:
 	if not ENABLED or land == null or land.is_empty() or land.is_compressed():
 		return
+	var bina: Image = null
+	if IZ_TEMIZLE and FileAccess.file_exists(Game.rpath("bina.png")):
+		bina = Game.veri_resmi("bina.png")
+		if bina != null and (bina.get_width() != land.get_width() or bina.get_height() != land.get_height()):
+			bina = null
 	for v0 in venues:
 		var v: Dictionary = v0
 		if not is_cami(String(v["n"])):
 			continue
 		var pl: Dictionary = plan(v, land, ws)
+		var acik: Array = []
 		for r0 in pl["rs"]:
 			var r: Array = r0
 			var x: float = float(r[0]) - float(r[2])
@@ -210,9 +224,40 @@ static func clear(land: Image, venues: Array, ws: Vector2) -> void:
 						if CLEAR.has(c.r8):
 							c.r8 = 2
 							land.set_pixel(tx, ty, c)
+							if bina != null:
+								acik.append(Vector2i(tx, ty))
 					z += 2.0
 				x += 2.0
+		if bina != null:
+			_iz_temizle(land, bina, acik)
 		var en: Vector2 = entrance(pl["s"])
 		var ep: Vector2 = to_px(pl, en.x, en.y)
 		v["x"] = ep.x / ws.x * 100.0
 		v["y"] = ep.y / ws.y * 100.0
+
+
+# v447: açılan karolardan başlayıp bitişik dinî bina karolarını (aynı caminin OSM izi) meydana çevirir.
+static func _iz_temizle(land: Image, bina: Image, acik: Array) -> void:
+	var gor: Dictionary = {}
+	var kuyruk: Array = []
+	for q in acik:
+		gor[q] = 0
+		kuyruk.append(q)
+	var i: int = 0
+	while i < kuyruk.size():
+		var p: Vector2i = kuyruk[i]
+		i += 1
+		var d: int = int(gor[p])
+		if d >= IZ_DERIN:
+			continue
+		for o in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = p + o
+			if gor.has(n) or n.x < 0 or n.y < 0 or n.x >= land.get_width() or n.y >= land.get_height():
+				continue
+			gor[n] = d + 1
+			var c: Color = land.get_pixel(n.x, n.y)
+			if c.r8 != 3 or bina.get_pixel(n.x, n.y).g8 != 8:
+				continue                          # yalnız bina karosu ve dinî sınıf (G 8)
+			c.r8 = 2
+			land.set_pixel(n.x, n.y, c)
+			kuyruk.append(n)

@@ -111,7 +111,8 @@ def denetle(bolge, ayrinti, duzelt=False):
 			if v.get("c") == "landmark" and min(x, y, W - 1 - x, H - 1 - y) < 12:
 				ekle(uyari, "U4 harita kenarında simge yapı", f"{etiket} ({x},{y})")
 		# H2 mekân karosu (simge karosu kendi yapısıdır)
-		if t in (BUILD, WATER, LOCKED) and not (t == WATER and v.get("c") == "ulasim"):
+		cami_ = "Camii" in ad or ad.startswith("Ayasofya")   # v447: cami noktası oyunda cami_plan.clear ile avluya taşınır
+		if t in (BUILD, WATER, LOCKED) and not (t == WATER and v.get("c") == "ulasim") and not (t == BUILD and cami_):
 			ekle(uyari, "U5 mekân noktası bina/su karosunda (H3 yoksa yanından erişilir)", f"{etiket}: karo {t} ({x},{y})")
 		# H3 erişim: mekânın kendisi ya da 1 karo çevresi ana ağda olmalı
 		r = 5 if t == LANDMARK else 1                       # simge karosu: çevresindeki meydan halkası

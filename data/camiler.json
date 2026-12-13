@@ -1,5 +1,28 @@
 {
  "_not": "v369 L1: camilerin gerçek ölçüleri (m). w/d: harim eni (kıbleye dik) / derinliği; D/H: ana kubbe çapı / tepe yüksekliği; yon: kıble yönü (kuzeyden saat yönü, derece); avlu: [en, derinlik]; sc: son cemaat revakı derinliği; minare: [yer, boy, şerefe] (yer: kose=harim köşeleri, birlesim=harim-avlu birleşimi, avlu_uc=avlunun uzak köşeleri, bati=giriş solu); yarim: yok/iki/dort/kose; kaide: yükseltilmiş teras (m); merkez: harim|toplam (mekân noktası neyin ortası). Kaynak: Kültür Portalı, Fatih Belediyesi, Archnet, MWNF; OSM bina izi (© OpenStreetMap katkıcıları, ODbL) yon/en/derinlik için.",
+ "Beyazıt Camii": {
+  "_kaynak": "v447: harim ~37x37 m iç (40x40 dış), kubbe iç çapı 16.78 m, dış tepe 44 m, kıble ekseninde iki yarım kubbe, avlu harimle yaklaşık eşit, minareler tabhane kanatlarının dış ucunda ve aralarında 79 m (TDV İslâm Ansiklopedisi, Archnet, Wikipedia). Minare boyu tahmini.",
+  "w": 40,
+  "d": 40,
+  "D": 16.8,
+  "H": 44,
+  "yon": 137,
+  "yarim": "iki",
+  "avlu": [
+   40,
+   38
+  ],
+  "minare": [
+   [
+    "tabhane",
+    52,
+    1,
+    79
+   ]
+  ],
+  "hazire": true,
+  "pencere": 20
+ },
  "Süleymaniye Camii": {
   "w": 63,
   "d": 59,

@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v447 — 14.12.2026 (test bekliyor)
+- **Sultanahmet Camii'nin iki yanındaki gökdelen gibi cam kuleler kalktı.** Harita verisinde caminin yüksekliği (minare tepesi 64 m) kat sayısına çevrilip 22 katlık "gökdelen" sanılıyordu; cami modelinin kenarında iki cam blok çıkıyordu. Dinî yapıda yükseklikten kat türetilmiyor, caminin harita izi modelin çevresinde de meydana açılıyor.
+- **Beyazıt Camii artık gerçek bir cami.** Önceden ortasında 15 katlık cam blok olan taş apartman kümesiydi. Yeni model gerçek ölçüde: 40 x 40 m harim, 16,8 m kubbe (dışta 44 m), kıble ekseninde iki yarım kubbe, harim kadar avlu, iki yanda tabhane kanatları ve kanatların ucunda aralarında 79 m olan iki minare, arkada hazire.
+- "Sular altında" kontrolü: Eminönü, Sultanahmet, Kadıköy, Galata ve Beyazıt havadan Godot'ta gözden geçirildi; zemin, kıyı ve binalar yerinde.
+- **Test:** F7 hayalet modu → M haritasından Sultanahmet'e tıkla: caminin yanında cam kule olmamalı. Sonra Beyazıt Meydanı'na uç: meydanın güneydoğusunda kubbeli, iki minareli cami, önünde avlu görmelisin.
+- **Kapatma:** `world3d/cami_plan.gd` `IZ_TEMIZLE = false` (iz açma); Beyazıt modeli için `data/camiler.json` "Beyazıt Camii" girdisini sil. Veri düzeltmesi `tools/harita/dini_duzelt.py` (bina.png).
+
 ## v446 — 13.12.2026 (test bekliyor)
 - **Hayalet kamera (F7) artık yokuşlarda zeminin altına inmiyor.** Gerçek haritada arazi yüksek (Taksim, Cihangir, Süleymaniye tepesi 40-80 m); yükseklik deniz seviyesinden sayıldığı için kamera tepelerin içine girip alttan yalnız denizi gösterebiliyordu ("harita sular altında" görüntüsü). Kamera artık en az zeminin 0,6 m üstünde durur, alttaki yazı "yerden N m" gösterir; M haritasından uçunca yerden en az 40 m'de kalır.
 - Harita resimleri (v444) artık Godot'un "Loaded resource as image file, this will not work on export" uyarısını basmıyor; dışa aktarılmış oyunda da aynı yoldan okunur.

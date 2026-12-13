@@ -503,6 +503,20 @@ static func _minareler(L, s: Dictionary, col: Color) -> void:
 				pts = [Vector2(aw * 0.5, z0 - d * 0.5 - sc - ad), Vector2(-aw * 0.5, z0 - d * 0.5 - sc - ad)]
 			"on2":
 				pts = [Vector2(w * 0.5 + mr * 1.2, z0 - d * 0.5 + 2.0), Vector2(-w * 0.5 - mr * 1.2, z0 - d * 0.5 + 2.0)]
+			"tabhane":
+				# v447 Beyazıt: harimin avlu tarafındaki iki yanında tabhane kanatları; minareler kanatların dış ucunda
+				# (iki minare arası 79 m). m[3] = minareler arası (m); kanat 16 m derin, 11 m yüksek, ikişer küçük kubbe.
+				var ara: float = float(m[3]) if m.size() > 3 else w + 30.0
+				var tw: float = maxf(6.0, ara * 0.5 - w * 0.5)
+				var zk: float = z0 - d * 0.5 + 8.0
+				for sx in [-1.0, 1.0]:
+					var kx: float = float(sx) * (w * 0.5 + tw * 0.5)
+					_b(L, Vector3(kx, K + 5.5, zk), Vector3(tw, 11.0, 16.0), col.darkened(0.03))
+					for j in 2:
+						var dz: float = zk + (float(j) - 0.5) * 8.0
+						L._add(L._cyl(3.2, 3.3, 1.2, 12), Vector3(kx, K + 11.6, dz), col)
+						L._add(L._dome(3.1), Vector3(kx, K + 12.2, dz), LEAD)
+				pts = [Vector2(ara * 0.5, z0 - d * 0.5 + mr), Vector2(-ara * 0.5, z0 - d * 0.5 + mr)]
 			"kare":
 				var kp: Vector3 = Vector3(-w * 0.5 - 2.6, K, z0 - d * 0.5 + 2.6)
 				_b(L, kp + Vector3(0, h * 0.5, 0), Vector3(5.0, h, 5.0), col.darkened(0.05))

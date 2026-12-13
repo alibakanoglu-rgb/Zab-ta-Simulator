@@ -55,6 +55,7 @@
   "python3 tools/harita/indir.py",
   "python3 tools/harita/uret.py",
   "python3 tools/harita/oyun.py",
+  "python3 tools/harita/dini_duzelt.py istanbul_gercek --yaz",
   "python3 tools/iskele_yerlestir.py --bolge istanbul_gercek --yaz",
   "python3 tools/vapur_rota.py istanbul_gercek --yaz",
   "python3 tools/arazi_uret.py istanbul_gercek",
@@ -65,7 +66,7 @@
  "kurallar": {
   "kaldirim": "OSM'de genişlik yok: yol sınıfından türetildi (uret.py KALDIRIM)",
   "yol_genisligi": "OSM width varsa gerçek, yoksa sınıftan türetilmiş (uret.py ARAC/SOKAK/YAYA)",
-  "kat": "bina.png R: building:levels (gerçek) ya da height/3 (türetilmiş); 0 = bilinmiyor → 3D semt stiline göre tahmini kat çizer",
+  "kat": "bina.png R: building:levels (gerçek) ya da height/3 (türetilmiş; dinî yapıda türetilmez, v447 dini_duzelt.py); 0 = bilinmiyor → 3D semt stiline göre tahmini kat çizer",
   "prosedurel_bina": "yok — boş kara yola bakan şerit yaya alanı, ada içi bahçe (türetilmiş, QA sayımında)",
   "hassas_ayak_izi": ".harita_ham/<surum>/islenmis/binalar (depoda değil, aynı komutla üretilir); 3D şimdilik 6 m karo yaklaşımı kullanır",
   "ulasim_tampon_m": "uret.py TAMPON"

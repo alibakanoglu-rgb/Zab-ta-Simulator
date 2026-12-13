@@ -453,22 +453,23 @@ for r in BLD:
 	if not g.intersects(KUTU):
 		continue
 	kat, bay = 0, 0
+	c, st = (r.get('class') or ''), (r.get('subtype') or '')
+	dini_ = c in ('mosque', 'church', 'synagogue', 'chapel', 'cathedral', 'religious') or st == 'religious'
 	if r.get('num_floors'):
 		kat, bay = int(r['num_floors']), 1                      # gerçek: building:levels
 		sayim['kat_gercek'] += 1
-	elif r.get('height'):
+	elif r.get('height') and not dini_:                          # v447: caminin height'ı kubbe/minare tepesi, kat değil
 		kat, bay = max(1, int(round(float(r['height']) / 3.0))), 2   # türetilmiş: gerçek yükseklik / 3 m
 		sayim['kat_yukseklikten'] += 1
 	else:
 		sayim['kat_yok'] += 1
-	c, st = (r.get('class') or ''), (r.get('subtype') or '')
 	h = float(r.get('height') or 0)
-	if h >= 60 or kat >= 20:
+	if dini_:
+		sn = 'dini'                                             # v447: dinî önce (yüksekliği gökdelen saydırmaz)
+	elif h >= 60 or kat >= 20:
 		sn = 'gokdelen'
 	elif kat >= 9 or h >= 27:
 		sn = 'yuksek'
-	elif c in ('mosque', 'church', 'synagogue') or st == 'religious':
-		sn = 'dini'
 	elif c == 'train_station' or st == 'transportation':
 		sn = 'ulasim'
 	elif c in KAMU or st in KAMU:

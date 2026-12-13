@@ -256,7 +256,7 @@ open('data/semtler.json', 'w', encoding='utf-8').write(_st)
 # Bilinen yapılar gerçek koordinatla; camiler OSM'deki aynı adlı yapıya oturur.
 GERCEK = {
 	'Ayasofya': (41.0086, 28.9802), 'Sultanahmet Meydanı': (41.0058, 28.9752), 'Hipodrom': (41.00598, 28.97542), 'Sultanahmet Camii': (41.0054, 28.9768),
-	'Topkapı Sarayı': (41.0115, 28.9834), 'Süleymaniye Camii': (41.0162, 28.9639), 'Yeni Camii': (41.0170, 28.9714),
+	'Topkapı Sarayı': (41.0115, 28.9834), 'Süleymaniye Camii': (41.0162, 28.9639), 'Beyazıt Camii': (41.01028, 28.96528), 'Yeni Camii': (41.0170, 28.9714),
 	'Mısır Çarşısı': (41.0165, 28.9706), 'Kapalıçarşı': (41.0107, 28.9681), 'Beyazıt Meydanı': (41.0103, 28.9640),
 	'Sirkeci Garı': (41.0150, 28.9773), 'Eminönü İskelesi': (41.0177, 28.9740), 'Galata Kulesi': (41.0256, 28.9741),
 	'Karaköy İskelesi': (41.0213, 28.9768), 'Karaköy Meydanı': (41.0222, 28.9757), 'Yenikapı Aktarma': (41.0047, 28.9513),
