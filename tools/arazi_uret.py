@@ -11,6 +11,8 @@ from scipy import ndimage
 
 REGION = sys.argv[1] if len(sys.argv) > 1 else 'istanbul'
 REGS = json.load(open('data/regions.json'))
+if REGION == 'istanbul':
+	raise SystemExit("v441: oyundaki 'istanbul' gerçek haritayı açar; onu 'istanbul_gercek' ile üret. Eski şematik harita arşivdir, yeniden üretme.")
 RDIR = REGS[REGION]['dir'].replace('res://', '')
 MAX_GRADE = 0.11            # 11 % (karo başına 0.66 m)
 STAIR_GRADE = 0.085         # yaya sokağında bu eğimin üstü merdivenli sokak olur

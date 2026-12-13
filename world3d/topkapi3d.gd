@@ -15,6 +15,7 @@ const BADANA: bool = true    # v435 köşk duvarları kesme taş deseni yerine k
 const AD: String = "Topkapı Sarayı"
 const YAW: float = 0.6055                     # 34.7° (atan2(45, 65)): yerel +X → harita (0.822, -0.569)
 const TR = preload("res://world3d/terrain3d.gd")
+const BS = preload("res://world3d/bolge_sabit.gd")
 const CM = preload("res://world3d/cami_malzeme.gd")
 const LEAD: Color = Color(0.52, 0.58, 0.63)    # landmarks.LEAD ile aynı (kurşun shader)
 const SIVA: Color = Color(0.93, 0.9, 0.83)     # beyaz badanalı köşk duvarı
@@ -29,6 +30,7 @@ const ALTIN: Color = Color(0.76, 0.6, 0.28)    # cami_malzeme.PIRINC ile aynı (
 static var _L = null
 static var _root: Node3D = null
 static var _p: Vector3 = Vector3.ZERO
+static var _yaw: float = YAW            # v441: gerçek haritada sabit.json (Bab-ı Hümayun → Arz Odası ekseni)
 
 
 static func handles(n: String) -> bool:
@@ -38,9 +40,10 @@ static func handles(n: String) -> bool:
 static func build(L, p: Vector3) -> void:
 	_L = L
 	_p = p
+	_yaw = BS.al("topkapi", "yaw", YAW)
 	_root = Node3D.new()
 	_root.position = p
-	_root.rotation.y = YAW
+	_root.rotation.y = _yaw
 	L.add_child(_root)
 	_bab_i_humayun()
 	_aya_irini()
@@ -62,8 +65,8 @@ static func build(L, p: Vector3) -> void:
 # --- yardımcılar ---
 # Yerel noktanın zemin farkı (tepe eğimi): parçalar kendi yerindeki zemine oturur.
 static func _g(x: float, z: float) -> float:
-	var c: float = cos(YAW)
-	var s: float = sin(YAW)
+	var c: float = cos(_yaw)
+	var s: float = sin(_yaw)
 	var wx: float = _p.x + x * c + z * s
 	var wz: float = _p.z - x * s + z * c
 	return TR.at(wx, wz) - _p.y

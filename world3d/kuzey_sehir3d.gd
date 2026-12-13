@@ -13,6 +13,7 @@ extends Node3D
 # KAPATMA: ENABLED = false (kuzey kenarın ötesi eskisi gibi deniz düzlemi).
 
 const ENABLED: bool = true
+const BS = preload("res://world3d/bolge_sabit.gd")
 const TILE_M: float = 6.0
 const DEPTH_M: float = 1300.0
 const NEAR_CELL: float = 36.0            # kenara yakın (ilk 600 m) hücre
@@ -119,7 +120,7 @@ func _build_slice(si: int) -> void:
 	var width_m: float = float(city._w) * TILE_M
 	var x0: float = float(si) * SLICE_M
 	var x1: float = minf(width_m, x0 + SLICE_M)
-	var lev_x: float = LEVENT_X_TILE * TILE_M
+	var lev_x: float = float(BS.al("kuzey", "levent_x", LEVENT_X_TILE)) * TILE_M
 	var z: float = 0.0
 	while z > -DEPTH_M:
 		var cz: float = NEAR_CELL if z > -600.0 else FAR_CELL

@@ -1,0 +1,25 @@
+{
+ "_not": "v441 gerçek ölçek: simge modüllerinin konum/eksenleri OSM koordinatlarından (tools/harita/oyun.py). Karo = 6 m.",
+ "topkapi": {
+  "yaw": 1.0609,
+  "kaynak": "OSM: Bâb-ı Hümâyûn → Arz Odası ekseni"
+ },
+ "hipodrom": {
+  "merkez": [
+   879.02,
+   1964.39
+  ],
+  "eksen": 2.2517,
+  "u": [
+   -164.0,
+   21.0,
+   52.2,
+   90.8
+  ],
+  "kaynak": "OSM: Alman Çeşmesi, Yılanlı Sütun, Örme Dikilitaş; Theodosius Dikilitaşı elle"
+ },
+ "kuzey": {
+  "levent_x": 1469.0,
+  "kaynak": "elle: Büyükdere Cd. Maslak ucu"
+ }
+}

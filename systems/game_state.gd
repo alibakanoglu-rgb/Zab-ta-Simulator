@@ -323,7 +323,7 @@ func travel_options() -> Array:
 	var out: Array = []
 	var links: Dictionary = regions.get("_baglantilar", {})
 	for r in regions:
-		if String(r).begins_with("_") or r == region or not (flags.has("bolge_" + String(r)) or bool(regions[r].get("acik", false))):
+		if String(r).begins_with("_") or r == region or bool(regions[r].get("_arac", false)) or not (flags.has("bolge_" + String(r)) or bool(regions[r].get("acik", false))):
 			continue
 		var link: Dictionary = links.get("%s>%s" % [region, r], {"arac": "Otobüs", "ucret": 1000, "sure": 600, "an": ""})
 		out.append({"bolge": String(r), "ad": String(regions[r]["ad"]), "link": link})
@@ -535,7 +535,7 @@ func save_game() -> void:
 		"amir": amir, "esnaf": esnaf, "energy": energy, "rent_due": rent_due,
 		"rent": rent, "chapter": chapter, "region": region, "orders": orders, "totals": totals, "hero": hero, "hero_sprite": hero_sprite, "home_id": home_id, "vicdan": vicdan, "flags": flags,
 		"mission_index": mission_index, "mission_step": mission_step,
-		"px": player_pos.x, "py": player_pos.y,
+		"px": player_pos.x, "py": player_pos.y, "harita": String(regions.get(region, {}).get("harita", "")),
 	}
 	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
@@ -573,6 +573,11 @@ func load_game() -> bool:
 	mission_index = int(d.get("mission_index", 0))
 	mission_step = int(d.get("mission_step", 0))
 	player_pos = Vector2(float(d.get("px", 0)), float(d.get("py", 0)))
+	# v441: harita değiştiyse (eski şematik İstanbul kaydı, gerçek ölçekli haritada) eski piksel konumu başka bir yere
+	# düşer: oyuncu evinin kapısından başlar. Görev, para, bayraklar ve mekân kimlikleri aynen kalır.
+	if String(d.get("harita", "")) != String(regions.get(region, {}).get("harita", "")):
+		player_pos = Vector2.ZERO
+		toast.emit("Harita yenilendi: evinin önünden devam ediyorsun.")
 	stats_changed.emit()
 	toast.emit("Kayıt yüklendi.")
 	return true

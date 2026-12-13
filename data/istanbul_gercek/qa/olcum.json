@@ -1,0 +1,145 @@
+{
+ "proj": "+proj=tmerc +lat_0=41.03 +lon_0=29.015 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+ "karo_m": 6.0,
+ "capa": {
+  "Kapalıçarşı (poligon iç noktası)": {
+   "enlem": 41.0107,
+   "boylam": 28.968,
+   "kaynak": "w303807317",
+   "karo": [
+    775.048,
+    1877.047
+   ],
+   "ileri_geri_hata_m": 2.99e-10,
+   "olcek": 1.0000002,
+   "kuzey_aci_derece": 0.0308
+  },
+  "Galata Kulesi": {
+   "enlem": 41.025652,
+   "boylam": 28.974163,
+   "kaynak": "w32791932",
+   "karo": [
+    861.584,
+    1600.344
+   ],
+   "ileri_geri_hata_m": 0.0,
+   "olcek": 1.0000001,
+   "kuzey_aci_derece": 0.0268
+  },
+  "Kız Kulesi": {
+   "enlem": 41.021123,
+   "boylam": 29.004105,
+   "kaynak": "w23395349",
+   "karo": [
+    1281.273,
+    1684.295
+   ],
+   "ileri_geri_hata_m": 0.0,
+   "olcek": 1.0,
+   "kuzey_aci_derece": 0.0072
+  },
+  "Bâb-ı Hümâyûn": {
+   "enlem": 41.008613,
+   "boylam": 28.981464,
+   "kaynak": "bina",
+   "karo": [
+    963.802,
+    1915.763
+   ],
+   "ileri_geri_hata_m": 0.0,
+   "olcek": 1.0000001,
+   "kuzey_aci_derece": 0.022
+  },
+  "Arz Odası": {
+   "enlem": 41.012774,
+   "boylam": 28.984533,
+   "kaynak": "bina",
+   "karo": [
+    1006.858,
+    1838.762
+   ],
+   "ileri_geri_hata_m": 2.99e-10,
+   "olcek": 1.0000001,
+   "kuzey_aci_derece": 0.02
+  },
+  "Alman Çeşmesi": {
+   "enlem": 41.007113,
+   "boylam": 28.976676,
+   "kaynak": "bina",
+   "karo": [
+    896.658,
+    1943.499
+   ],
+   "ileri_geri_hata_m": 1.06e-09,
+   "olcek": 1.0000001,
+   "kuzey_aci_derece": 0.0251
+  },
+  "Örme Dikilitaş": {
+   "enlem": 41.00533,
+   "boylam": 28.974771,
+   "kaynak": "nokta",
+   "karo": [
+    869.933,
+    1976.488
+   ],
+   "ileri_geri_hata_m": 1.06e-09,
+   "olcek": 1.0000001,
+   "kuzey_aci_derece": 0.0264
+  },
+  "Kapsam KB köşesi": {
+   "enlem": 41.112076,
+   "boylam": 28.912562,
+   "kaynak": "kapsam",
+   "karo": [
+    -0.004,
+    -0.005
+   ],
+   "ileri_geri_hata_m": 1.1e-09,
+   "olcek": 1.0000009,
+   "kuzey_aci_derece": 0.0674
+  },
+  "Kapsam GD köşesi": {
+   "enlem": 40.944535,
+   "boylam": 29.118652,
+   "kaynak": "kapsam",
+   "karo": [
+    2888.681,
+    3101.005
+   ],
+   "ileri_geri_hata_m": 0.0,
+   "olcek": 1.0000009,
+   "kuzey_aci_derece": -0.0679
+  }
+ },
+ "mesafe": {
+  "Galata Kulesi – Kız Kulesi": {
+   "jeodezik_m": 2568.02,
+   "oyun_m": 2568.02,
+   "fark_m": 0.0,
+   "oran_hata": 6.47e-08
+  },
+  "Bâb-ı Hümâyûn – Arz Odası": {
+   "jeodezik_m": 529.32,
+   "oyun_m": 529.32,
+   "fark_m": 0.0,
+   "oran_hata": 8.92e-08
+  },
+  "Alman Çeşmesi – Örme Dikilitaş": {
+   "jeodezik_m": 254.74,
+   "oyun_m": 254.74,
+   "fark_m": 0.0,
+   "oran_hata": 1.34e-07
+  },
+  "Kapsam KB köşesi – Kapsam GD köşesi": {
+   "jeodezik_m": 25428.08,
+   "oyun_m": 25428.09,
+   "fark_m": 0.008,
+   "oran_hata": 3.08e-07
+  }
+ },
+ "ozet": {
+  "en_kotu_ileri_geri_m": 1.1e-09,
+  "en_kotu_mesafe_oran_hata": 3.08e-07,
+  "gecti": true
+ }
+}

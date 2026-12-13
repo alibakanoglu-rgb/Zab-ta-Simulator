@@ -65,7 +65,7 @@
    "kilitli": 24015,
    "saha": 29206
   },
-  "landmark_model_alti_bina_meydan": 811,
+  "landmark_model_alti_bina_meydan": 819,
   "stat_Kartaltaş Stadı": {
    "tribun": 421,
    "saha": 395
@@ -74,7 +74,8 @@
    "tribun": 527,
    "saha": 508
   },
-  "model_alti_bina_meydan_son": 25
+  "model_alti_bina_meydan_son": 24,
+  "kc_kenar_bina_carsi_yapildi": 0
  },
  "kaynak_disi": {},
  "atlanan": [

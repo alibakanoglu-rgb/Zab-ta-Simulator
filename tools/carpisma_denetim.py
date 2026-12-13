@@ -185,7 +185,7 @@ def main() -> None:
 	if "--bolge" in sys.argv:
 		bolge = sys.argv[sys.argv.index("--bolge") + 1]
 	regions = json.loads((KOK / "data/regions.json").read_text(encoding="utf-8"))
-	liste = [k for k in regions if not k.startswith("_")] if bolge == "hepsi" else [bolge]
+	liste = [k for k in regions if not k.startswith("_") and not regions[k].get("_arac")] if bolge == "hepsi" else [bolge]
 	acik = 0
 	for b in liste:
 		acik += denetle(b, ayrinti)

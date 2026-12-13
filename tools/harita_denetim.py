@@ -123,6 +123,9 @@ def denetle(bolge, ayrinti, duzelt=False):
 			sl, _ = ndimage.label(T[sy0:y + 61, sx0:x + 61] == PITCH)
 			parca = sl == sl[y - sy0, x - sx0]
 			erisim = bool((ndimage.binary_dilation(parca) & ana[sy0:y + 61, sx0:x + 61]).any())
+		if not erisim and v.get("c") == "landmark" and (t == WATER or su_uz[y, x] <= 6):
+			ekle(uyari, "U6 suda simge yapı (adacık modeli kendi çizer, tekneyle)", f"{etiket} ({x},{y})")
+			erisim = True
 		if not erisim:
 			ekle(hata, "H3 mekâna ulaşılamıyor", f"{etiket} ({x},{y})")
 		# H4 kıyı
@@ -194,7 +197,7 @@ def main():
 	ayrinti = "-v" in sys.argv
 	duzelt = "--duzelt" in sys.argv          # yalnız H1: simge yapı altındaki bina karoları → meydan
 	regions = json.loads((KOK / "data/regions.json").read_text(encoding="utf-8"))
-	liste = [k for k in regions if not k.startswith("_")] if bolge == "hepsi" else [bolge]
+	liste = [k for k in regions if not k.startswith("_") and not regions[k].get("_arac")] if bolge == "hepsi" else [bolge]
 	th = tu = 0
 	for b in liste:
 		h, u = denetle(b, ayrinti, duzelt)

@@ -1,14 +1,29 @@
 {
  "istanbul": {
   "ad": "İstanbul",
+  "dir": "res://data/istanbul_gercek",
+  "map_size": [
+   2885,
+   3101
+  ],
+  "harita": "gercek-v441",
+  "semt": "istanbul_gercek",
+  "hub": 23,
+  "hub_ad": "Sirkeci Garı / Kuzey Havalimanı",
+  "gelis": "Sirkeci'ye indin. Martılar seni hatırladı. Harita verisi © OpenStreetMap katkıcıları (ODbL), Overture Maps Foundation."
+ },
+ "istanbul_eski": {
+  "_not": "v441 arşiv: eski şematik İstanbul (1408x768). Oyunda açılmaz (acik yok); veriler data/ kökünde duruyor.",
+  "ad": "İstanbul (eski şematik harita)",
   "dir": "res://data",
   "map_size": [
    1408,
    768
   ],
+  "semt": "istanbul",
   "hub": 23,
-  "hub_ad": "Sirkeci Garı / Kuzey Havalimanı",
-  "gelis": "Sirkeci'ye indin. Martılar seni hatırladı."
+  "hub_ad": "Sirkeci Garı",
+  "gelis": "Eski şematik İstanbul (arşiv)."
  },
  "bodrum": {
   "ad": "Bodrum",
@@ -56,7 +71,9 @@
   "gelis": "Gerçek ölçekli Tarihi Yarımada denemesi: sokaklar, kıyı, parklar ve camiler gerçek haritadan. Harita verisi © OpenStreetMap katkıcıları (ODbL)."
  },
  "istanbul_gercek": {
-  "ad": "İstanbul (gerçek ölçek, yapım aşamasında)",
+  "_not": "v441: araç takma adı (tools/harita, harita_denetim, arazi_uret). Oyunda 'istanbul' bu veriyi açar; bu anahtar oyunda kullanılmaz.",
+  "_arac": true,
+  "ad": "İstanbul (gerçek ölçek)",
   "dir": "res://data/istanbul_gercek",
   "map_size": [
    2885,

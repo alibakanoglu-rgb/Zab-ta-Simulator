@@ -25,7 +25,7 @@ static func _load() -> void:
 		var d = JSON.parse_string(f.get_as_text())
 		if d is Dictionary:
 			_all = d
-	var reg = _all.get(Game.region, null)
+	var reg = _all.get(String(Game.regions.get(Game.region, {}).get("semt", Game.region)), null)   # v441: bölge semt anahtarı (istanbul → istanbul_gercek)
 	if not (reg is Dictionary):
 		return
 	var pals: Dictionary = _all.get("paletler", {})

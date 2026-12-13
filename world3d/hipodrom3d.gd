@@ -14,6 +14,7 @@ const AD: String = "Hipodrom"
 const MERKEZ: Vector2 = Vector2(670.5, 536.5)       # karo (sehir_plan.py mask_orect merkezi)
 const EKSEN: float = 2.0943951                       # 120° (harita: x sağ, y aşağı) → güneybatı yönü
 const TR = preload("res://world3d/terrain3d.gd")
+const BS = preload("res://world3d/bolge_sabit.gd")
 const GRANIT: Color = Color(0.7, 0.5, 0.47)
 const MERMER: Color = Color(0.9, 0.88, 0.84)
 const MERMER_K: Color = Color(0.8, 0.77, 0.72)
@@ -26,6 +27,8 @@ const DEMIR: Color = Color(0.1, 0.1, 0.11)
 const ZEMIN_K: Color = Color(0.5, 0.47, 0.42)
 
 static var _L = null
+static var _m: Vector2 = MERKEZ          # v441: gerçek haritada sabit.json'dan (OSM anıt noktaları)
+static var _e: float = EKSEN
 
 
 static func handles(n: String) -> bool:
@@ -34,17 +37,20 @@ static func handles(n: String) -> bool:
 
 static func build(L) -> void:
 	_L = L
-	_alman_cesmesi(_nokta(-85.0))
-	_dikilitas(_nokta(-10.0))
-	_yilanli(_nokta(22.0))
-	_orme(_nokta(78.0))
+	_m = BS.al("hipodrom", "merkez", MERKEZ)
+	_e = BS.al("hipodrom", "eksen", EKSEN)
+	var u: Array = BS.al("hipodrom", "u", [-85.0, -10.0, 22.0, 78.0])
+	_alman_cesmesi(_nokta(float(u[0])))
+	_dikilitas(_nokta(float(u[1])))
+	_yilanli(_nokta(float(u[2])))
+	_orme(_nokta(float(u[3])))
 	_L = null
 
 
 # Eksen üstünde u metre (+ güneybatı) → dünya noktası (y = zemin).
 static func _nokta(u: float) -> Vector3:
-	var x: float = MERKEZ.x * 6.0 + cos(EKSEN) * u
-	var z: float = MERKEZ.y * 6.0 + sin(EKSEN) * u
+	var x: float = _m.x * 6.0 + cos(_e) * u
+	var z: float = _m.y * 6.0 + sin(_e) * u
 	return Vector3(x, TR.at(x, z), z)
 
 

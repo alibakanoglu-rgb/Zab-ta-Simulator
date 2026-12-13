@@ -64,7 +64,12 @@ def _norm(s):
 # Parodi/oyun adı ≠ OSM adı: aranacak gerçek OSM adı (konum doğrulaması için; oyun adı değişmez)
 OSM_AD = {'T1 Çapa': 'Çapa Şehremini', 'T1 Karaköy': 'Karaköy', 'Kartaltaş Stadı': 'Tüpraş Stadyumu', 'Atabahçe Stadı': 'Şükrü Saracoğlu',
 	'Hasköy İskelesi': 'Hasköy', 'Köprü balıkçıları': 'Galata Köprüsü', 'Kadıköy İskelesi': 'Kadıköy İskelesi', 'Üsküdar İskelesi': 'Üsküdar İskelesi',
-	'Kadıköy Rıhtım ve Çarşı': '-'}   # '-': OSM'de tek adlı nesnesi yok (ad eşleşmesi bir banka şubesine düşüyordu) → elle
+	'Kadıköy Rıhtım ve Çarşı': '-', 'Topkapı Sarayı': 'Babüsselam'}   # '-': OSM'de tek adlı nesnesi yok (ad eşleşmesi bir banka şubesine düşüyordu) → elle
+
+
+# Overture'da adı eşleşmeyen ya da aynı adlı başka nesneye (Kız Kulesi → Salacak'taki tekne durağı) düşen simgeler:
+# Ali'nin OSM ana API referansındaki (13.12) poligon merkezi. (boylam, enlem, osm, kaynak türü)
+OSM_REF = {'Kız Kulesi': (29.004064, 41.021111, 'r4429796@19 (OSM ana API, Ali referansı 13.12)', 'osm_api')}
 
 
 def osm_dogrula(ad, lon, lat):
@@ -76,6 +81,7 @@ def osm_dogrula(ad, lon, lat):
 	en, eb = None, 1e9
 	e0, n0 = proj.metre(lon, lat)
 	for n, x, y, osm, f in ADLI:
+		n = n.replace('â', 'a').replace('û', 'u').replace('î', 'i')
 		if all(a[:5] in n for a in anah):
 			e, nn = proj.metre(x, y)
 			d = math.hypot(e - e0, nn - n0)
@@ -112,6 +118,8 @@ for v in V0:
 	e['kaynak'] = v['id']
 	if g is not None:
 		dg = osm_dogrula(kay, g[1], g[0])
+		if kay in OSM_REF:
+			dg = OSM_REF[kay]
 		if dg:
 			e['_x'], e['_y'] = karo(dg[0], dg[1])
 			e['konum'] = {'durum': 'gercek', 'kaynak': 'OpenStreetMap', 'osm': dg[2]}
@@ -272,6 +280,28 @@ if len(V) != len(V0):
 json.dump(V, open(OUT + '/venues.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 vid = {v['kaynak']: v['id'] for v in V}
 print('mekân %d, taşınan %d (en çok %.0f m)' % (len(V), len(TASINAN), max([t['yerlesim_m'] for t in TASINAN] or [0])), flush=True)
+
+
+# ---------- sabit.json: simge modüllerinin eksen/merkezleri (world3d/bolge_sabit.gd okur) ----------
+# Noktalar OSM'den (Overture 2026-11-18.0 üzerinden; osm kimliği yanında), Theodosius Dikilitaşı OSM'de adlı değil → elle.
+def _kp(lat, lon):
+	x, y = karo(lon, lat)
+	return np.array([x, y], float)
+_bh, _arz = _kp(41.008613, 28.981464), _kp(41.012774, 28.984533)          # Bâb-ı Hümâyûn, Arz Odası (OSM bina)
+_d = _arz - _bh
+_hp = {'alman': _kp(41.007113, 28.976676), 'dikilitas': _kp(41.005861, 28.975222),   # Alman Çeşmesi (OSM), Dikilitaş (elle)
+	'yilanli': _kp(41.005632, 28.975007), 'orme': _kp(41.00533, 28.974771)}           # Yılanlı Sütun, Örme Dikilitaş (OSM nokta)
+_ex = _hp['orme'] - _hp['alman']
+_ex = _ex / np.linalg.norm(_ex)
+_hm = sum(_hp.values()) / 4.0
+SABIT = {'_not': 'v441 gerçek ölçek: simge modüllerinin konum/eksenleri OSM koordinatlarından (tools/harita/oyun.py). Karo = 6 m.',
+	'topkapi': {'yaw': round(math.atan2(-_d[1], _d[0]), 4), 'kaynak': 'OSM: Bâb-ı Hümâyûn → Arz Odası ekseni'},
+	'hipodrom': {'merkez': [round(float(_hm[0]), 2), round(float(_hm[1]), 2)], 'eksen': round(math.atan2(_ex[1], _ex[0]), 4),
+		'u': [round(float(np.dot(_hp[k] - _hm, _ex)) * M, 1) for k in ('alman', 'dikilitas', 'yilanli', 'orme')],
+		'kaynak': 'OSM: Alman Çeşmesi, Yılanlı Sütun, Örme Dikilitaş; Theodosius Dikilitaşı elle'},
+	'kuzey': {'levent_x': round(float(_kp(41.110, 29.0175)[0]), 1), 'kaynak': 'elle: Büyükdere Cd. Maslak ucu'}}
+json.dump(SABIT, open(OUT + '/sabit.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('sabit', json.dumps(SABIT, ensure_ascii=False))
 
 
 # ---------- hatlar ----------
@@ -462,6 +492,21 @@ for v in V:
 				T[ky, kx] = PLAZA
 				temiz2 += 1
 QA['sayim']['model_alti_bina_meydan_son'] = temiz2
+# Kapalıçarşı: 3D'nin kullandığı ölçüyle (karo merkezi poligon içinde, kapalicarsi_dis3d._ic) içerideki her bina karosu
+# çarşı dokusu (bina.png B bit 16, kat 0): uret.py'nin örtü maskesiyle kenarda kalan farkı kapatır → poligonda apartman 0.
+_kc = json.load(open(OUT + '/kapalicarsi.json', encoding='utf-8'))
+_kp = shapely.Polygon(_kc['karo'])
+_bimg = np.array(Image.open(OUT + '/bina.png'))
+_x0, _y0, _x1, _y1 = [int(v) for v in _kp.bounds]
+_kcn = 0
+for _ty in range(max(0, _y0 - 1), min(H, _y1 + 2)):
+	for _tx in range(max(0, _x0 - 1), min(W, _x1 + 2)):
+		if T[_ty, _tx] == BUILD and _kp.contains(shapely.Point(_tx + 0.5, _ty + 0.5)) and not (_bimg[_ty, _tx, 2] & 16):
+			_bimg[_ty, _tx, 2] |= 16
+			_bimg[_ty, _tx, 0] = 0
+			_kcn += 1
+Image.fromarray(_bimg).save(OUT + '/bina.png', optimize=True)
+QA['sayim']['kc_kenar_bina_carsi_yapildi'] = _kcn
 # tiles.png
 Image.fromarray(np.dstack([T, G, B]).astype(np.uint8), 'RGB').save(OUT + '/tiles.png', optimize=True)
 # mapview.png (1 piksel = 1 karo; minimap ölçeği tex/map_size'dan okunur)

@@ -170,6 +170,7 @@ LINES = {
         'vapur6': ([1363, 1875], [895, 1764], ['Harem', 'Sirkeci'], 'Araba Vapuru: Harem–Sirkeci', 'Arabanla karşıya geç: güvertede park, cama gelen çay, kornasız yarım saat.'),
         'vapur7': (20, 220, ['Eminönü', 'Kadıköy'], 'Vapur: Eminönü–Kadıköy', 'Mısır Çarşısı kokusundan Moda rüzgârına: Tarihi Yarımada\'nın klasik hattı.'),
         'vapur8': (20, 351, ['Eminönü', 'Üsküdar'], 'Vapur: Eminönü–Üsküdar', 'Galata Köprüsü\'nün altından çıkıp Kız Kulesi\'ne selam veren kısa sefer.'),
+        'vapur9': (356, 357, ['Yemiş', 'Kasımpaşa'], 'Haliç Hattı: Yemiş–Kasımpaşa', 'Kuruyemiş kokusundan tersane duvarına: Haliç\'in iki yakası arası beş dakika.'),
         'vapur10': (357, 358, ['Kasımpaşa', 'Balat'], 'Haliç Hattı: Kasımpaşa–Balat', 'Haliç\'i çaprazlama geçen kısa sefer. Renkli evler pencereden el sallar.'),
         'vapur11': (358, 359, ['Balat', 'Hasköy'], 'Haliç Hattı: Balat–Hasköy', 'Balat\'ın fotoğrafçılarını Hasköy\'ün müzelerine taşıyan sakin bacak.'),
         'vapur12': (359, 360, ['Hasköy', 'Ayvansaray'], 'Haliç Hattı: Hasköy–Ayvansaray', 'Hattın son bacağı: surların dibinde oltacılar, çay ocağı, sabırlı kaptan.'),

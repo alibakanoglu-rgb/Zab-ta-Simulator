@@ -1,0 +1,127 @@
+{
+ "Fatih": {
+  "osm": "r1766104@40",
+  "karo": 452796,
+  "alan_km2": 16.3,
+  "katman_karo": {
+   "su": 755,
+   "sokak/yaya": 140263,
+   "meydan": 5268,
+   "bina": 137137,
+   "park/bahçe": 114611,
+   "taşıt yolu": 46211,
+   "ray": 6847,
+   "köprü": 19,
+   "rıhtım": 13,
+   "saha": 1672
+  },
+  "bina_kat_gercek_oran": 0.017,
+  "bina_kat_turetilmis_oran": 0.001,
+  "bina_katsiz_oran": 0.982,
+  "bina_osm_disi_ml_oran": 0.028
+ },
+ "Üsküdar": {
+  "osm": "r1276889@95",
+  "karo": 984330,
+  "alan_km2": 35.44,
+  "katman_karo": {
+   "su": 1162,
+   "sokak/yaya": 289360,
+   "meydan": 3376,
+   "bina": 220498,
+   "park/bahçe": 382162,
+   "taşıt yolu": 81874,
+   "ray": 1372,
+   "köprü": 153,
+   "rıhtım": 2,
+   "saha": 4371
+  },
+  "bina_kat_gercek_oran": 0.043,
+  "bina_kat_turetilmis_oran": 0.002,
+  "bina_katsiz_oran": 0.955,
+  "bina_osm_disi_ml_oran": 0.239
+ },
+ "Şişli": {
+  "osm": "r1765896@46",
+  "karo": 297145,
+  "alan_km2": 10.7,
+  "katman_karo": {
+   "su": 30,
+   "sokak/yaya": 91574,
+   "meydan": 1390,
+   "bina": 75923,
+   "park/bahçe": 85904,
+   "taşıt yolu": 40250,
+   "ray": 1431,
+   "köprü": 1,
+   "saha": 642
+  },
+  "bina_kat_gercek_oran": 0.147,
+  "bina_kat_turetilmis_oran": 0.005,
+  "bina_katsiz_oran": 0.848,
+  "bina_osm_disi_ml_oran": 0.163
+ },
+ "Beşiktaş": {
+  "osm": "r1765893@44",
+  "karo": 503394,
+  "alan_km2": 18.12,
+  "katman_karo": {
+   "su": 529,
+   "sokak/yaya": 153672,
+   "meydan": 1207,
+   "bina": 92138,
+   "park/bahçe": 209045,
+   "taşıt yolu": 42944,
+   "köprü": 50,
+   "tribün": 421,
+   "saha": 3388
+  },
+  "bina_kat_gercek_oran": 0.041,
+  "bina_kat_turetilmis_oran": 0.0,
+  "bina_katsiz_oran": 0.959,
+  "bina_osm_disi_ml_oran": 0.273
+ },
+ "Beyoğlu": {
+  "osm": "r1765892@33",
+  "karo": 248854,
+  "alan_km2": 8.96,
+  "katman_karo": {
+   "su": 456,
+   "sokak/yaya": 90761,
+   "meydan": 1637,
+   "bina": 68375,
+   "park/bahçe": 60850,
+   "taşıt yolu": 24070,
+   "ray": 1240,
+   "köprü": 32,
+   "rıhtım": 4,
+   "saha": 1429
+  },
+  "bina_kat_gercek_oran": 0.038,
+  "bina_kat_turetilmis_oran": 0.005,
+  "bina_katsiz_oran": 0.957,
+  "bina_osm_disi_ml_oran": 0.103
+ },
+ "Kadıköy": {
+  "osm": "r1276548@78",
+  "karo": 699721,
+  "alan_km2": 25.19,
+  "katman_karo": {
+   "su": 2110,
+   "sokak/yaya": 199179,
+   "meydan": 3909,
+   "bina": 169682,
+   "park/bahçe": 252433,
+   "taşıt yolu": 62519,
+   "ray": 4892,
+   "köprü": 86,
+   "rıhtım": 73,
+   "tribün": 527,
+   "saha": 4311
+  },
+  "bina_kat_gercek_oran": 0.267,
+  "bina_kat_turetilmis_oran": 0.004,
+  "bina_katsiz_oran": 0.729,
+  "bina_osm_disi_ml_oran": 0.063
+ }
+}

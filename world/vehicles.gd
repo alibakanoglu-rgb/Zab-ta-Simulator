@@ -59,6 +59,8 @@ func rebuild() -> void:
 		var id = String(r["id"])
 		if k == "dis" or (k == "ray" and not (id in ["ray1", "ray6", "ray7"])):
 			continue   # şehir dışı bağlantılar ve yer altı/füniküler hatlar çizilmez
+		if (r.get("pts", []) as Array).size() < 2:
+			continue   # v441: noktasız hat (gerçek haritada verisi olmayan bağlantı) araç taşımaz
 		var pts = PackedVector2Array()
 		for q in r["pts"]:
 			pts.append(Vector2(float(q[0]), float(q[1])) * Game.WORLD_SCALE)
