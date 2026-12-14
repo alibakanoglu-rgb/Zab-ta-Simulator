@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v463 — 14.12.2026 (test bekliyor)
+- Şehir parçaları artık karelere bölünerek kuruluyor: yürürken, araçla ya da hayalet modda hızlı giderken yeni sokak yüklenince oyun takılmıyor (eskiden yoğun bir semt parçası tek karede ~28 ms yiyordu).
+- Ekran kartı yükü azaldı: haritadaki bütün camiler ve simge yapılar tek bir 4 milyon üçgenlik parçaydı (biri görününce hepsi çiziliyor, gölgede tekrar işleniyordu); artık 256 m'lik bölgelere ayrılmış, yalnız görünenler çiziliyor. Görünmeyen ~4.400 trafik aracı da artık hiç çizilmiyor.
+- Pus azaldı: kuru havada uzak manzara daha net (sis 0.0026 → 0.0017, öğlen hacimsel sis yarıya indi); alçak güneşte ışık huzmeleri duruyor.
+- Denizdeki açık/koyu kareler (dama deseni) gitti: kıyıya yakın su rengi yumuşak geçiyor.
+- Ultra düzeltmesi: gölgedeki cepheler kararmıyor, sis süt beyazı olmuyor; otomatik pozlama şimdilik kapalı.
+- Kapatma: `world3d/city3d.gd` DILIM_ON, `world3d/landmarks.gd` MERGE_HUCRE = 0, `world3d/world3d.gd` SIKISTIR, `world3d/ultra3d.gd` SDFGI_ON.
+
 ## v462 — 14.12.2026 (test bekliyor)
 - Yeni grafik kademesi **Ultra** (Esc → G: Düşük / Orta / Yüksek / Ultra), güçlü ekran kartları için: güneş ve gök ışığı duvardan duvara seker (SDFGI), cam ve cilalı taş kuru havada da yansıtır, gölgeler 8192 atlasla yumuşak, kapalı yerden aydınlığa çıkınca göz kısa süre kamaşır (otomatik pozlama), 24 sokak lambası ışığı.
 - Ultra'da kenar yumuşatma "otomatik"te FSR 2 doğal çözünürlükte: ince çizgiler, korkuluklar ve pencere kenarları kıpırdamaz. Esc → O satırı "otomatik" oldu (eski "kapalı"); elle TAA/FSR seçimi aynı.

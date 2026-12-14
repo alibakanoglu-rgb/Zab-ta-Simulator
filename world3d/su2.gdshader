@@ -48,6 +48,18 @@ float isw(vec2 tp) {
 	return texture(land_tex, (floor(tp) + 0.5) / sz).r < 0.002 ? 1.0 : 0.0;
 }
 
+// v463: karo kenarında yumuşak su oranı (4 komşu karonun çift doğrusal karışımı). Kapalı su hesabında
+//  en yakın karo örneği 30 m'lik açık/koyu kareler (dama deseni) bırakıyordu.
+float isw_b(vec2 tp) {
+	vec2 b = floor(tp - 0.5);
+	vec2 f = tp - 0.5 - b;
+	float a = isw(b + vec2(0.5, 0.5));
+	float c = isw(b + vec2(1.5, 0.5));
+	float d = isw(b + vec2(0.5, 1.5));
+	float e = isw(b + vec2(1.5, 1.5));
+	return mix(mix(a, c, f.x), mix(d, e, f.x), f.y);
+}
+
 void fragment() {
 	vec2 p = wpos.xz;
 	float dist = length(wpos - CAMERA_POSITION_WORLD);
@@ -148,9 +160,9 @@ void fragment() {
 	if (kalite > 0.5) {
 		for (int j = 0; j < 6; j++) {
 			float a = float(j) * 1.0472 + 0.3;
-			kapali += 1.0 - isw(tp + vec2(cos(a), sin(a)) * 5.0);
+			kapali += 1.0 - isw_b(tp + vec2(cos(a), sin(a)) * 5.0);   // v463 yumuşak
 		}
-		kapali = smoothstep(0.25, 0.75, kapali / 6.0);
+		kapali = smoothstep(0.2, 0.8, kapali / 6.0);
 	}
 	vec3 su = mix(deep, kapali_renk, kapali * 0.7);
 	vec3 col = mix(su, mix(shallow, kapali_renk * 1.25, kapali * 0.6), clamp(land * 2.2, 0.0, 1.0));

@@ -5,8 +5,8 @@ extends RefCounted
 #     sarı cephe yere sıcak ışık yansıtır). 6 kademe, en yakın hücre 25 cm, ~500 m'ye kadar. İç mekânda kapanır.
 #   * SSR yansımaları kuru havada da açık (cam, cilalı taş, su birikintisi), pürüzlü yansıma kalitesi yüksek.
 #   * SSAO "ultra", SSIL "yüksek" tam çözünürlükte; hacimsel sis 128x128 ızgara (daha keskin güneş huzmesi).
-#   * Otomatik pozlama (göz uyumu): kapalı çarşıdan, tünelden aydınlığa çıkınca göz kısa süre kamaşır. Dar aralıkta
-#     (yaklaşık ±0,7 EV) tutulur; gün içi parlaklık ayarını bozmaz.
+#   * Otomatik pozlama (göz uyumu, POZLAMA_ON): kapalı yerden aydınlığa çıkınca göz kısa süre kamaşır (±0,7 EV).
+#     v463: ilk denemede görüntüyü soldurduğu için şimdilik kapalı.
 #   * Kenar yumuşatma "otomatik"te FSR 2 doğal çözünürlükte (%100): en net ve kıpırtısız kenarlar (olcekleme3d.gd).
 #   * Gölge "otomatik"te Ultra (8192 atlas, yumuşak yarı gölge; golge_kalite3d.gd), 24 sokak lambası ışığı.
 #  Her kademede: zemin/cephe dokularında anizotropik süzme (Düşük 2x, Orta 4x, Yüksek 8x, Ultra 16x): yere yatık
@@ -15,6 +15,8 @@ extends RefCounted
 #  Yüksek gibi davranır, anizotropi Godot varsayılanı.
 
 const ENABLED: bool = true
+const POZLAMA_ON: bool = false      # v463: otomatik pozlama ilk denemede görüntüyü soldurdu; ayarlanana kadar kapalı
+const SDFGI_ON: bool = true         # false → Ultra SDFGI'sız (yalnız SSR, AA, gölge, doku)
 const ANISO: Array = [Viewport.ANISOTROPY_2X, Viewport.ANISOTROPY_4X, Viewport.ANISOTROPY_8X, Viewport.ANISOTROPY_16X]
 
 static var _ultra: bool = false
@@ -50,10 +52,11 @@ static func uygula(w, vp: Viewport, q: int) -> void:
 	env.sdfgi_cascades = 6
 	env.sdfgi_min_cell_size = 0.25
 	env.sdfgi_y_scale = Environment.SDFGI_Y_SCALE_75_PERCENT
-	env.sdfgi_energy = 0.9
+	env.sdfgi_energy = 1.5                    # v463: 0.9 gölgedeki cepheleri lacivert-siyaha düşürüyordu
 	env.sdfgi_bounce_feedback = 0.45
 	env.sdfgi_normal_bias = 1.1
 	env.sdfgi_probe_bias = 1.1
+	env.volumetric_fog_gi_inject = 0.0 if q >= 3 else 1.0   # v463: SDFGI ışığı hacimsel sise basılınca her yer süt beyazı oluyordu
 	_ic = false
 	_gi_ayarla(w)
 	_pozlama(w)
@@ -79,7 +82,7 @@ static func guncelle(w) -> void:
 
 
 static func _gi_ayarla(w) -> void:
-	w.env.sdfgi_enabled = _ultra and not _ic
+	w.env.sdfgi_enabled = SDFGI_ON and _ultra and not _ic
 	if _ultra and not _ic:
 		w.env.ssr_enabled = true
 		w.env.ssr_max_steps = 64
@@ -91,7 +94,7 @@ static func _gi_ayarla(w) -> void:
 static func _pozlama(w) -> void:
 	if w.get("cam") == null or w.cam == null:
 		return
-	if not _ultra:
+	if not _ultra or not POZLAMA_ON:
 		if w.cam.attributes == _attr and _attr != null:
 			w.cam.attributes = null
 		return

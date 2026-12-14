@@ -2,6 +2,7 @@ extends Node
 # v461 performans ölçümü (gerçek ekran kartında). Kullanım (Windows, konsol sürümü):
 #   Godot_v4.7.2-stable_win64_console.exe --path <proje> --fullscreen res://tools/qa/olcum.tscn -- kalite=2 olcek=0
 # Ayar dosyasına yazmaz. V-Sync kapatılır (gerçek kare süresi). Çıktı: "OLCUM ..." satırları + user://olcum_k<kalite>.txt
+#  0) Yükleme bitene kadar bekler (yükleme süresi yazılır)
 #  1) Galatasaray'da yerden 1,8 m, 8 sn durgun: kare süresi (medyan/p95/p99/en kötü), GPU/CPU çizim ms, çizim çağrısı, üçgen, VRAM
 #  2) Galatasaray → Taksim 40 m/sn uçuş, 12 sn: parça yükleme takılmaları (33 ms üstü kare sayısı)
 #  3) Dört görüntü (İstiklal, Ayasofya, Karaköy havadan, Kadıköy): user://olcum_k<kalite>_<ad>.png (1280x720)
@@ -25,6 +26,12 @@ var _dugum: Array = []
 var _top: Dictionary = {}
 var _pk: int = 0
 var _fi: int = 0
+var _proc: Array = []
+var _fiz: Array = []
+var _yuk_t: float = 0.0
+var _son_parca: int = -1
+var _sabit_t: float = 0.0
+var _far = null
 # görüntüler: [ad, x %, y %, yerden m, ileri yön, eğim]
 const FOTO: Array = [
 	["istiklal", 31.35, 47.07, 1.8, Vector2(0.81, -0.59), 0.02],
@@ -78,6 +85,9 @@ func _istatistik(ad: String) -> void:
 			agir += 1
 	_yaz("%s kare=%d ort=%.2f ms (%.0f FPS) medyan=%.2f p95=%.2f p99=%.2f enkotu=%.1f ms 33ms_ustu=%d" % [ad, n, top / n, 1000.0 / (top / n), k[n / 2], k[int(n * 0.95)], k[mini(n - 1, int(n * 0.99))], k[n - 1], agir])
 	_yaz("%s gpu_ort=%.2f ms cpu_cizim_ort=%.2f ms cagri_ort=%d ucgen_ort=%d vram=%d MB" % [ad, _ort(_gpu), _ort(_cpu), int(_ort(_cagri)), int(_ort(_ucgen)), int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0)])
+	_yaz("%s islem_ort=%.2f ms fizik_ort=%.2f ms (Godot ölçümü: tüm _process / _physics_process)" % [ad, _ort(_proc), _ort(_fiz)])
+	_proc.clear()
+	_fiz.clear()
 	_kare.clear()
 	_gpu.clear()
 	_cpu.clear()
@@ -103,6 +113,8 @@ func _topla() -> void:
 	_gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
 	_cpu.append(RenderingServer.viewport_get_measured_render_time_cpu(rid))
 	_cagri.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	_proc.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
+	_fiz.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
 	_ucgen.append(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
 
 
@@ -137,7 +149,21 @@ func _process(delta: float) -> void:
 	_faz_t += delta
 	match _faz:
 		"otur":
-			if _faz_t > 6.0:
+			# v463: yükleme bitene kadar bekle (parça sayısı 1,5 sn sabit + uzak siluet kuyruğu boş), en çok 90 sn
+			_yuk_t += delta
+			if _far == null:
+				for ch in m.w3d.get_children():
+					if ch.get_script() != null and String(ch.get_script().resource_path).ends_with("far_city3d.gd"):
+						_far = ch
+			var np: int = (m.w3d.city._chunks as Dictionary).size()
+			if np != _son_parca:
+				_son_parca = np
+				_sabit_t = 0.0
+			else:
+				_sabit_t += delta
+			var fk: int = (_far._queue as Array).size() if _far != null else 0
+			if (_sabit_t > 1.5 and fk == 0) or _yuk_t > 90.0:
+				_yaz("yukleme %.1f sn parca=%d uzak_kuyruk=%d" % [_yuk_t, np, fk])
 				_faz = "durgun"
 				_faz_t = 0.0
 				_son = 0

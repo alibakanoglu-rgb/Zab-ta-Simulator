@@ -15,6 +15,7 @@ const C3 = preload("res://world3d/cami3d.gd")         # v369 L1 gerçek ölçül
 const CM = preload("res://world3d/cami_malzeme.gd")   # v370 cami taş/kurşun malzemesi + gece ışığı
 const TK = preload("res://world3d/topkapi3d.gd")      # v423 Topkapı Sarayı
 const HP = preload("res://world3d/hipodrom3d.gd")     # v424 Hipodrom anıtları
+const MERGE_HUCRE: float = 256.0                      # v463 GPU: birleştirme hücresi (m); 0 → eski tek parça (bütün harita)
 var hands: Array = []                              # v47: saat kulesi akrep/yelkovan [[akrep, yelkovan], ...]
 var _clock_min: int = -1
 
@@ -114,21 +115,33 @@ func _merge() -> void:
 		var m: StandardMaterial3D = mi.material_override as StandardMaterial3D
 		if m == null:
 			continue
-		var key: Color = m.albedo_color
+		var col: Color = m.albedo_color
+		# v463: renk + 256 m hücre başına ayrı mesh. Eskiden bütün haritanın simge yapıları renk başına TEK mesh'ti
+		#  (taş rengi 4 milyon üçgen): biri görünse hepsi çiziliyor, gölge kademelerinde tekrar tekrar işleniyordu.
+		var gp: Vector3 = mi.global_position
+		var hk: Vector2i = Vector2i(int(floor(gp.x / MERGE_HUCRE)), int(floor(gp.z / MERGE_HUCRE))) if MERGE_HUCRE > 0.0 else Vector2i.ZERO
+		var key: String = "%s|%d|%d" % [col.to_html(), hk.x, hk.y]
 		if not groups.has(key):
 			var st0: SurfaceTool = SurfaceTool.new()
 			st0.begin(Mesh.PRIMITIVE_TRIANGLES)
-			groups[key] = st0
-		var st: SurfaceTool = groups[key]
+			groups[key] = [st0, col]
+		var st: SurfaceTool = (groups[key] as Array)[0]
 		st.append_from(mi.mesh, 0, inv * mi.global_transform)
 		done.append(mi)
 	for mi2 in done:
 		(mi2 as Node).queue_free()
+	var dmat: Dictionary = {}
 	for key2 in groups:
+		var gr: Array = groups[key2]
+		var c2: Color = gr[1]
 		var out: MeshInstance3D = MeshInstance3D.new()
-		out.mesh = (groups[key2] as SurfaceTool).commit()
-		var sm: Material = CM.mat_for(key2) if CM.ENABLED else null   # v370 taş/kurşun shader (cami_malzeme.gd ENABLED)
-		out.material_override = sm if sm != null else _mat(key2)
+		out.mesh = (gr[0] as SurfaceTool).commit()
+		var sm: Material = CM.mat_for(c2) if CM.ENABLED else null   # v370 taş/kurşun shader (cami_malzeme.gd ENABLED)
+		if sm == null:
+			if not dmat.has(c2):
+				dmat[c2] = _mat(c2)                  # v463: hücreler aynı rengi paylaşsın
+			sm = dmat[c2]
+		out.material_override = sm
 		add_child(out)
 
 

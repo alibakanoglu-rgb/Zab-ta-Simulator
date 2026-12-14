@@ -78,6 +78,7 @@ var _veh_kind: Array = []          # araç indeksi → [tür, gövde rengi]
 var _veh_slots: Dictionary = {}    # tür → [araç indeksleri]
 var _veh_gizli: Dictionary = {}    # v461: tür → PackedByteArray (1 = gizli dönüşüm zaten yazıldı)
 const TLOD = preload("res://world/trafik_lod.gd")   # v461 trafik LOD (TLOD.ENABLED)
+const SIKISTIR: bool = true          # v463 GPU: görünen araçlar MultiMesh başına sıkışık + visible_instance_count (false → v462)
 var item_mms: Array = []           # devriye eşyası ikon sırasıyla
 var _item_slots: Array = []        # ikon → [eşya indeksleri]
 var _item_count: int = -1
@@ -1305,32 +1306,42 @@ func _update_vehicles() -> void:
 		if gz.size() != slots2.size():
 			gz.resize(slots2.size())
 			gz.fill(0)
+		var c: int = 0                                # v463: görünen araçlar 0..c-1 yuvalarına sıkışık yazılır
 		for n in slots2.size():
 			var vv: Dictionary = vs[slots2[n]]
 			if TLOD.ENABLED and TLOD.uzak(vv, city.focus_px):
-				if gz[n] == 0:
+				if gz[n] == 0 and not SIKISTIR:
 					gz[n] = 1
 					mm2.set_instance_transform(n, _hidden())   # v461: uzak araç bir kez gizlenir
 				continue
 			var pose: Array = main.traffic.pose_of(vv)
 			var w: Vector3 = p3(pose[0], y)
 			if w.distance_to(me) > CULL_M * 1.5:
-				if gz[n] == 0:
+				if gz[n] == 0 and not SIKISTIR:
 					gz[n] = 1
 					mm2.set_instance_transform(n, _hidden())
 				continue
 			gz[n] = 0
 			if not hide_v.is_empty() and is_same(vs[slots2[n]], hide_v):
-				gz[n] = 1
-				mm2.set_instance_transform(n, _hidden())
+				if not SIKISTIR:
+					gz[n] = 1
+					mm2.set_instance_transform(n, _hidden())
 				continue
 			var vxf: Transform3D = Transform3D(TR.tilt(w, yaw_of(pose[1]), 2.0), w)   # v56: yokuşa yatık
 			if k == "halic_vapur":
 				vxf = HV.xf(vxf)                      # v92: pruva ucu sabit, kısa ve dar gövde
 			if y == WATER_Y and DLG.ENABLED and not (main.vapur.riding and w.distance_to(me) < 60.0):
 				vxf = DLG.gemi(vxf, 32.0 if k != "halic_vapur" else 22.0, 9.0, 1.0)   # v277 dalgayla iner-kalkar, baş vurur
-			mm2.set_instance_transform(n, vxf)
+			if SIKISTIR:
+				var bc: Color = (_veh_kind[slots2[n]] as Array)[1]
+				mm2.set_instance_transform(c, vxf)
+				mm2.set_instance_custom_data(c, Color(bc.r, bc.g, bc.b, float(vv.get("_isik_a", 1.0))))
+				c += 1
+			else:
+				mm2.set_instance_transform(n, vxf)
 		_veh_gizli[k] = gz
+		if SIKISTIR:
+			mm2.visible_instance_count = c            # v463: gizli araçlar hiç çizilmez (eskiden 4.400 araç sıfır boyutla çiziliyordu)
 
 
 func _update_items() -> void:

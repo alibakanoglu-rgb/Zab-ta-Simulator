@@ -182,6 +182,8 @@ func _spot_ok(v: Dictionary, smp: Array) -> bool:
 # Farları yak / söndür: world3d araç MultiMesh'inde aracın yuvasının özel verisi (renk aynı, alfa ışık durumu).
 func _set_lit(i: int, on: bool) -> void:
 	var w = main.w3d
+	if i >= 0 and i < main.traffic.vehicles.size():
+		(main.traffic.vehicles[i] as Dictionary)["_isik_a"] = 1.0 if on else LIT_OFF   # v463: sıkıştırılmış çizim bu alfayı okur
 	if w._veh_kind.size() != main.traffic.vehicles.size() or i >= w._veh_kind.size():
 		return
 	var kc: Array = w._veh_kind[i]

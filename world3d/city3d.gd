@@ -9,6 +9,12 @@ const VIEW: int = 5                 # oyuncu çevresinde kaç parça yarıçapı
 var view: int = VIEW                # ayarlardan değişir (3-6)
 const LOD_ENABLED: bool = true      # v22 performans: küçük ayrıntılar ayrı mesh, LOD_DETAIL_M ötesinde çizilmez
 const LOD_DETAIL_M: float = 150.0
+const DILIM_ON: bool = true         # v463 akıcılık: parça kurulumu karelere bölünür (false → v462: bir parça tek karede)
+const DILIM_US: int = 4000          # oyun sırasında kare başına parça kurulum bütçesi (µs)
+const DILIM_YAKIN_US: int = 10000   # oyuncunun hemen yanındaki parça eksikse daha cömert
+const DILIM_YUKLE_US: int = 60000   # başlık ekranı / duraklatma: hızlı yükle
+var _kuruluyor: bool = false        # v463: bir parça kuruluyor (aynı anda tek parça)
+var _gen: int = 0                   # v463: bölge değişince artar; yarım kalan kurulum iptal olur
 const WATER_Y: float = -0.7
 const WALK_Y: float = 0.0
 
@@ -97,6 +103,8 @@ func _ready() -> void:
 
 # Bölge değişince her şeyi baştan kur.
 func rebuild() -> void:
+	_gen += 1                                  # v463: yarımdaki parça kurulumu bırakılsın
+	_kuruluyor = false
 	for k in _chunks:
 		var mi: MeshInstance3D = _chunks[k]
 		mi.queue_free()
@@ -215,8 +223,8 @@ func _process(_d: float) -> void:
 			if d < best_d:
 				best_d = d
 				best = k2
-	if best.x >= 0:
-		_build_chunk(best)
+	if best.x >= 0 and not _kuruluyor:
+		_build_chunk(best, DILIM_ON, best_d <= 2)
 
 
 func _ground_color(t: int, x: int, y: int, st: int) -> Color:
@@ -336,7 +344,13 @@ func _is_build(t: int) -> bool:
 	return t == BUILD or t == LOCKED or t == STAND
 
 
-func _build_chunk(k: Vector2i) -> void:
+# v463: dilim = true ise kurulum kare bütçesini aşınca bir sonraki kareye bırakır (await); yakin: oyuncunun dibindeki parça.
+func _build_chunk(k: Vector2i, dilim: bool = false, yakin: bool = false) -> void:
+	var gen: int = _gen
+	var butce: int = DILIM_YAKIN_US if yakin else DILIM_US
+	var t0: int = Time.get_ticks_usec()
+	if dilim:
+		_kuruluyor = true
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# küçük ayrıntılar (çatı kutusu, kaldırım taşı, şerit, zebra, bank, ray) ayrı mesh'e: uzakta çizilmez
@@ -356,6 +370,14 @@ func _build_chunk(k: Vector2i) -> void:
 		_bld.ads_begin()
 	for ty in range(k.y * CHUNK, mini((k.y + 1) * CHUNK, _h)):
 		for tx in range(k.x * CHUNK, mini((k.x + 1) * CHUNK, _w)):
+			if dilim and Time.get_ticks_usec() - t0 > (DILIM_YUKLE_US if Game.paused else butce):
+				await get_tree().process_frame          # v463: kalan karolar sonraki karede
+				if gen != _gen:
+					return                             # bölge değişti: yarım parça atılır (bayrağı yeni kurulum tutar)
+				if not is_inside_tree():
+					_kuruluyor = false
+					return
+				t0 = Time.get_ticks_usec()
 			var t: int = t_at(tx, ty)
 			var sty: int = _st(tx, ty)
 			var x0: float = tx * TILE_M
@@ -526,6 +548,8 @@ func _build_chunk(k: Vector2i) -> void:
 	mi2.material_override = material
 	add_child(mi2)
 	_chunks[k] = mi2
+	if dilim:
+		_kuruluyor = false                        # v463: sıradaki parça başlayabilir
 	if _br != null:
 		_br.flush(mi2)                            # v52 köprü lokanta tabelaları
 	if Bld.ENABLED:

@@ -12,7 +12,7 @@ const ENABLED: bool = true
 const CELL: int = 6                         # karo (36 m)
 const BLOCK: int = 24                       # hücre (blok = 144 karo = 864 m; karede bir blok, takılma olmasın)
 const TILE_M: float = 6.0
-const FOG_DENSITY: float = 0.0026           # v44: 0.0035 — uzak siluet biraz daha seçilsin
+const FOG_DENSITY: float = 0.0017           # v463: 0.0026 → 0.0017 (500 m'de %57 yerine %43 pus; "aşırı beyaz sis"). rain_look3d de bunu kullanır
 const ARAZI: bool = true                    # v452: zemin ve kütleler tepe yüksekliğine oturur (false → eski düz deniz seviyesi)
 const HTR = preload("res://world3d/terrain3d.gd")
 

@@ -1,3 +1,4 @@
+- v463 (14.12): parça kurulumu karelere bölündü (city3d DILIM_*, await), landmarks._merge renk+256 m hücre, araç MultiMesh sıkıştırma (visible_instance_count), sis 0.0017, su2 kapalı su çift doğrusal, Ultra SDFGI enerji 1.5 + gi_inject 0, pozlama kapalı. QA: ucgen.tscn, parca.tscn, olcum.tscn yükleme bekler.
 - v462 (14.12): Ultra grafik kademesi (world3d/ultra3d.gd: SDFGI, sürekli SSR, otomatik pozlama, FSR 2 %100 AA, gölge Ultra, 24 lamba); her kademede anizotropik süzme (city.gdshader *_anisotropic); olcum.tscn 4 görüntü alır.
 - v461 (14.12): trafik LOD (world/trafik_lod.gd): 375 m ötesi araçlar 8 karede bir basit ilerler; yakın araç listesi (traffic.yakin), toplu taşıma kısa listesi (ozel); 3D uzak araç bir kez gizlenir. QA: tools/qa/olcum.tscn (gerçek GPU), profil.tscn.
 - v460 (14.12): kiliseler Kuzguncuk Surp Krikor (7173), Arnavutköy Taksiarhis (7174), Üsküdar Surp Haç (7175); ölçüler tahmini.

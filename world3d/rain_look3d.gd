@@ -108,7 +108,7 @@ func _apply_sky() -> void:
 	w.env.ambient_light_energy *= 1.0 - 0.15 * wet
 	# v383: eski 0.0035 + 0.005*wet sağanakta 100 m'de manzaranın yarısını siliyordu (kullanıcı: "aşırı beyaz sis").
 	# Şimdi kuru havada far_city ile aynı 0.0026, sağanakta 0.0046 → 100 m'de %37, 200 m'de %60 sis.
-	w.env.fog_density = 0.0026 + 0.002 * wet
+	w.env.fog_density = preload("res://world3d/far_city3d.gd").FOG_DENSITY + 0.0026 * wet   # v463: kuru hava far_city ile aynı
 
 
 func _update_umbrellas(raining: bool) -> void:
