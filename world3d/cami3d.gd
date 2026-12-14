@@ -292,7 +292,10 @@ static func _body(L, s: Dictionary) -> void:
 					_b(L, hc + Vector3(float(xs) * (w * 0.5 + 3.0), (K + H * 0.5) * 0.5, zb), Vector3(6.0, K + H * 0.5, 7.0), col.darkened(0.06))
 	# --- son cemaat revakı (avlusuz)
 	var av: Array = s["avlu"]
-	if sc > 0.0 and av.is_empty():
+	var ks: Array = s.get("kasir", [])
+	if ks.size() == 3:
+		_kasir(L, Vector3(0, K, z0 - d * 0.5 - sc * 0.5), float(ks[0]), sc, float(ks[2]), col)
+	elif sc > 0.0 and av.is_empty():
 		_revak_sira(L, Vector3(0, K, z0 - d * 0.5 - sc * 0.5), w, sc, minf(hw * 0.6, 8.0), true)
 	# --- avlu
 	if av.size() == 2:
@@ -302,6 +305,40 @@ static func _body(L, s: Dictionary) -> void:
 		_hazire(L, Vector3(0, 0, z0 + d * 0.5 + 10.0), w * 0.8, 14.0, col)
 	# --- minareler
 	_minareler(L, s, col)
+
+
+# v456 Hünkâr kasrı: harimin giriş önünde iki katlı "U" kütle; iki kanat öne çıkar, ortada merdivenli giriş
+# (Ortaköy, Dolmabahçe, Üsküdar Selimiye). c: kasrın merkezi (yerel, zemin), kw en, kd derinlik, kh yükseklik.
+static func _kasir(L, c: Vector3, kw: float, kd: float, kh: float, col: Color) -> void:
+	var kn: float = clampf(kw * 0.28, 5.0, 10.0)            # kanat eni
+	var od: float = kd * 0.62                                # orta kütle derinliği (harime yaslı)
+	var oc: Vector3 = c + Vector3(0, 0, (kd - od) * 0.5)
+	_b(L, oc + Vector3(0, kh * 0.5, 0), Vector3(kw - kn * 2.0, kh, od), col)
+	for sx in [-1.0, 1.0]:
+		var kc: Vector3 = c + Vector3(float(sx) * (kw * 0.5 - kn * 0.5), 0, 0)
+		_b(L, kc + Vector3(0, kh * 0.5, 0), Vector3(kn, kh, kd), col)
+		_b(L, kc + Vector3(0, kh + 0.2, 0), Vector3(kn + 0.5, 0.4, kd + 0.5), col.darkened(0.12))
+		L._add(_kirma(kn + 0.4, kd + 0.4, kn * 0.22), kc + Vector3(0, kh + 0.4, 0), LEAD)
+		for ry in [kh * 0.3, kh * 0.72]:
+			for j in 2:
+				var zz: float = -kd * 0.25 + kd * 0.5 * float(j)
+				_pencere(L, kc + Vector3(float(sx) * (kn * 0.5 + 0.03), float(ry), zz), PI * 0.5 * float(sx), float(ry) < kh * 0.5)
+			_pencere(L, kc + Vector3(0, float(ry), -kd * 0.5 - 0.03), PI, float(ry) < kh * 0.5)
+	_b(L, oc + Vector3(0, kh + 0.2, 0), Vector3(kw - kn * 2.0 + 0.5, 0.4, od + 0.5), col.darkened(0.12))
+	L._add(_kirma(kw - kn * 2.0, od, od * 0.2), oc + Vector3(0, kh + 0.4, 0), LEAD)
+	# orta cephe: üç açıklıklı giriş + üst kat pencereleri + iki yandan merdiven
+	var fz: float = oc.z - od * 0.5
+	var ow: float = kw - kn * 2.0
+	for i in 3:
+		var x: float = -ow * 0.3 + ow * 0.3 * float(i)
+		if KAPI_PENCERE and i == 1:
+			_kapi(L, Vector3(x, c.y + 2.2, fz - 0.05), 2.4, 4.0)
+		else:
+			_pencere(L, Vector3(x, c.y + kh * 0.3, fz - 0.03), PI, true)
+		_pencere(L, Vector3(x, c.y + kh * 0.72, fz - 0.03), PI, false)
+	for i in 4:
+		var sh: float = 0.3 * float(i + 1)
+		_b(L, Vector3(0, c.y + sh * 0.5, fz - 0.6 - float(3 - i) * 0.45), Vector3(minf(ow * 0.6, 8.0), sh, 0.45), MARBLE.darkened(0.1))
 
 
 # Tek kubbe (kasnak + pencere + kurşun kubbe + alem) — çok kubbeli/eksenli camiler için.
@@ -512,6 +549,11 @@ static func _minareler(L, s: Dictionary, col: Color) -> void:
 				pts = [Vector2(aw * 0.5, z0 - d * 0.5 - sc - ad), Vector2(-aw * 0.5, z0 - d * 0.5 - sc - ad)]
 			"giris_orta":
 				pts = [Vector2(0.0, z0 - d * 0.5 - mr * 1.2)]      # v449 Piyale Paşa: minare giriş duvarının ortasında
+			"kasir":
+				# v456: 19. yy selâtin camileri (Ortaköy, Dolmabahçe, Selimiye) — minareler hünkâr kasrının iki ucunda
+				var ks2: Array = s.get("kasir", [])
+				var kx2: float = float(ks2[0]) * 0.5 - mr * 1.4 if ks2.size() == 3 else w * 0.5
+				pts = [Vector2(kx2, z0 - d * 0.5 - sc * 0.5), Vector2(-kx2, z0 - d * 0.5 - sc * 0.5)]
 			"on2":
 				pts = [Vector2(w * 0.5 + mr * 1.2, z0 - d * 0.5 + 2.0), Vector2(-w * 0.5 - mr * 1.2, z0 - d * 0.5 + 2.0)]
 			"tabhane":

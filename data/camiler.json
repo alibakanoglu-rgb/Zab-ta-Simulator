@@ -170,6 +170,71 @@
   "minare": [],
   "pencere": 0
  },
+ "Ortaköy Camii": {
+  "_kaynak": "v456: Büyük Mecidiye; harim 12.25x12.25 m iç kare, kubbe 13.85 m çap, iç yükseklik 25.6 m, kasnak sağır; kuzeyde iki katlı U planlı hünkâr kasrı, doğu-batı cephede harimle eşit derinlik; iki ince minare tek şerefeli, kasrın kanatlarında (TDV İslâm Ansiklopedisi, Ersen-Koçak 2014 restorasyon raporu, Akyıldız-Alper 2019). Dış ölçü, kasır eni ve minare boyu tahmini; yön OSM izinden.",
+  "w": 15,
+  "d": 15,
+  "D": 13.85,
+  "H": 28,
+  "yon": 136,
+  "kasir": [
+   27,
+   15,
+   11
+  ],
+  "merkez": "toplam",
+  "renk": "beyaz",
+  "minare": [
+   [
+    "kasir",
+    32,
+    1
+   ]
+  ],
+  "pencere": 0
+ },
+ "Dolmabahçe Camii": {
+  "_kaynak": "v456: Garabet Balyan 1855; kare harim, kubbe dört büyük kemerle doğrudan duvarlara oturur, köşelerde yüksek ağırlık kuleleri, kemer alınlıklarında yelpaze pencereler; önde L kanatlı iki katlı hünkâr kasrı, iki minare kasrın köşelerinde, 40.25 m, tek şerefeli (TDV İslâm Ansiklopedisi, Wikipedia). Kubbe çapı ve harim eni kaynakta yok, OSM izinden (48x42 m) tahmini.",
+  "w": 20,
+  "d": 20,
+  "D": 16,
+  "H": 32,
+  "yon": 135,
+  "kasir": [
+   34,
+   16,
+   12
+  ],
+  "merkez": "toplam",
+  "renk": "beyaz",
+  "minare": [
+   [
+    "kasir",
+    40.25,
+    1
+   ]
+  ],
+  "pencere": 0
+ },
+ "Sinan Paşa Camii": {
+  "_kaynak": "v456: Mimar Sinan 1555-56; enine dikdörtgen harim, 12.60 m kubbe altıgen ayaklara oturur, yanlarda ikişer kubbe ve köşe kubbecikleri, kasnakta 12 pencere; 1749'da harime katılan beş bölmeli son cemaat; tek şerefeli tek minare; almaşık taş-tuğla duvar; toplam alan 1475 m², iç alan 575 m² (TDV İslâm Ansiklopedisi, İBB Kültürel Miras, Beşiktaş Müftülüğü). Harim eni/derinliği alanlardan, minare boyu tahmini.",
+  "w": 30,
+  "d": 21,
+  "D": 12.6,
+  "H": 24,
+  "yon": 135,
+  "yarim": "kose",
+  "sc": 8,
+  "merkez": "toplam",
+  "minare": [
+   [
+    "bati",
+    36,
+    1
+   ]
+  ],
+  "pencere": 12
+ },
  "Eyüp Sultan Camii": {
   "_kaynak": "v450: 1800 yapısı; kubbe 17.5 m, aynı çapta iki yarım kubbe, iki minare ikişer şerefeli (turanakinci.com, ancient-history-sites). Harim eni 26 m kaynakta; derinlik kubbe + iki yarım kubbeden türetildi; iç avlu ölçüsü bilinmediği için son cemaat revakı; minare boyu tahmini.",
   "w": 26,

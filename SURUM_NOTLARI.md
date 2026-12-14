@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v456 — 14.12.2026 (test bekliyor)
+- Ortaköy Camii (Büyük Mecidiye) Boğaz Köprüsü dibindeki burunda gerçek ölçüsüyle: 12 m kare harim, 13,85 m kubbe, köşelerde ağırlık kuleleri, önde iki katlı hünkâr kasrı, kasrın iki ucunda ince minareler.
+- Dolmabahçe Camii Kabataş kıyısında: yüksek kare harim, iki köşesinde 40 m minare olan L kanatlı hünkâr kasrı.
+- Beşiktaş Sinan Paşa Camii (Mimar Sinan, 1555) iskele meydanının üstünde: enine harim, 12,6 m kubbe, kasnakta 12 pencere, son cemaat revakı, tek minare.
+- Camilere yeni yapı parçası: 19. yüzyıl camilerinin "hünkâr kasrı" (U planlı iki katlı giriş binası, ortada merdivenli giriş).
+- Test: F7 hayalet modu → Ortaköy iskelesi, Kabataş (Dolmabahçe Sarayı'nın güneyi) ve Beşiktaş iskelesine uç; kasrı, minarelerin yerini ve kubbe ölçüsünü çevredeki binalarla karşılaştır.
+- Kapatma: tek cami için `data/camiler.json` kaydını sil (mekânlar 7153-7155); kasır için kayıttaki "kasir" alanını silmek yeter.
+
 ## v455 — 14.12.2026 (test bekliyor)
 - Haritaya kilise yapı türü geldi: bazilika gövdesi, kiremit ya da kurşun çatı, çokgen apsis, kemerli pencere sıraları, batı kapısı ve gül pencere, gerekirse çan kulesi, kubbe ve revaklı atrium.
 - Aya İrini (Topkapı Sarayı birinci avlusu) gerçek ölçüsüyle: tuğla ve taş bantlı 57 x 32 m gövde, 15 m çaplı yüksek kasnaklı kubbe (20 pencere), batıda basık ikinci kubbe ve 43 m'lik atrium.

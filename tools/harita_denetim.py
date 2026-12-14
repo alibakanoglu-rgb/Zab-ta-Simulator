@@ -127,11 +127,11 @@ def denetle(bolge, ayrinti, duzelt=False):
 			sl, _ = ndimage.label(T[sy0:y + 61, sx0:x + 61] == PITCH)
 			parca = sl == sl[y - sy0, x - sx0]
 			erisim = bool((ndimage.binary_dilation(parca) & ana[sy0:y + 61, sx0:x + 61]).any())
+		if not erisim and cami_ and t == BUILD:
+			erisim = True             # v448: harim oyunda cami_plan.clear ile meydana açılır, nokta avluya taşınır (v456: kıyıdaki camiler de; Godot'ta 6-9 adımda sokağa varıyor)
 		if not erisim and v.get("c") == "landmark" and (t == WATER or su_uz[y, x] <= 6):
 			ekle(uyari, "U6 suda simge yapı (adacık modeli kendi çizer, tekneyle)", f"{etiket} ({x},{y})")
 			erisim = True
-		if not erisim and cami_ and t == BUILD:
-			erisim = True             # v448: harim oyunda cami_plan.clear ile meydana açılır, nokta avluya taşınır (Godot'ta 6-9 adımda sokağa varıyor)
 		if not erisim:
 			ekle(hata, "H3 mekâna ulaşılamıyor", f"{etiket} ({x},{y})")
 		# H4 kıyı

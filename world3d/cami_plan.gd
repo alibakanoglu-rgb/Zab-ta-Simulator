@@ -56,6 +56,9 @@ static func spec(n: String, tier: int) -> Dictionary:
 	var osm: Array = e.get("osm", [])
 	var avlu: Array = e.get("avlu", [])
 	var sc: float = float(e.get("sc", 0.0))
+	var kasir: Array = e.get("kasir", [])     # v456: hünkâr kasrı [en, derinlik, yükseklik] — harimin giriş önünde, son cemaat onun içinde
+	if kasir.size() == 3:
+		sc = float(kasir[1])
 	var cati: bool = bool(e.get("cati", false))
 	var w: float = 0.0
 	var d: float = 0.0
@@ -91,7 +94,7 @@ static func spec(n: String, tier: int) -> Dictionary:
 		"payanda": bool(e.get("payanda", false)), "hazire": bool(e.get("hazire", false)),
 		"pencere": int(e.get("pencere", clampi(int(dd * 1.15), 12, 40))), "z0": z0,
 		"tur": String(e.get("tur", "cami")), "can": float(e.get("can", 0.0)), "duvar": float(e.get("duvar", 0.0)),
-		"hac": bool(e.get("hac", true)), "ikinci": bool(e.get("ikinci", false)), "cati_renk": String(e.get("cati_renk", "kiremit"))}
+		"hac": bool(e.get("hac", true)), "ikinci": bool(e.get("ikinci", false)), "cati_renk": String(e.get("cati_renk", "kiremit")), "kasir": kasir}
 
 
 # Yerel dikdörtgenler [cx, cz, yarı_x, yarı_z] (yerel +Z = kıble). İlk öğe harim.
@@ -101,8 +104,10 @@ static func rects(s: Dictionary) -> Array:
 	var sc: float = float(s["sc"])
 	var z0: float = float(s["z0"])
 	var out: Array = [[0.0, z0, w * 0.5 + 2.0, d * 0.5 + 2.0]]
+	var ks: Array = s.get("kasir", [])
 	if sc > 0.0:
-		out.append([0.0, z0 - d * 0.5 - sc * 0.5, w * 0.5 + 1.0, sc * 0.5 + 1.0])
+		var sx: float = float(ks[0]) * 0.5 if ks.size() == 3 else w * 0.5
+		out.append([0.0, z0 - d * 0.5 - sc * 0.5, maxf(sx, w * 0.5) + 1.0, sc * 0.5 + 1.0])
 	var av: Array = s["avlu"]
 	if av.size() == 2:
 		out.append([0.0, z0 - d * 0.5 - sc - float(av[1]) * 0.5, float(av[0]) * 0.5 + 3.0, float(av[1]) * 0.5 + 3.0])
