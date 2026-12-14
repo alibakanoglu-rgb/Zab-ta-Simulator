@@ -13,6 +13,8 @@ const DILIM_ON: bool = true         # v463 akıcılık: parça kurulumu karelere
 const DILIM_US: int = 4000          # oyun sırasında kare başına parça kurulum bütçesi (µs)
 const DILIM_YAKIN_US: int = 10000   # oyuncunun hemen yanındaki parça eksikse daha cömert
 const DILIM_YUKLE_US: int = 60000   # başlık ekranı / duraklatma: hızlı yükle
+var iz_dilim_us: int = 0      # v465 QA (tools/qa/olcum.gd): en uzun parça dilimi / bitiriş (µs)
+var iz_bitir_us: int = 0
 var _kuruluyor: bool = false        # v463: bir parça kuruluyor (aynı anda tek parça)
 var _gen: int = 0                   # v463: bölge değişince artar; yarım kalan kurulum iptal olur
 const WATER_Y: float = -0.7
@@ -371,6 +373,7 @@ func _build_chunk(k: Vector2i, dilim: bool = false, yakin: bool = false) -> void
 	for ty in range(k.y * CHUNK, mini((k.y + 1) * CHUNK, _h)):
 		for tx in range(k.x * CHUNK, mini((k.x + 1) * CHUNK, _w)):
 			if dilim and Time.get_ticks_usec() - t0 > (DILIM_YUKLE_US if Game.paused else butce):
+				iz_dilim_us = maxi(iz_dilim_us, Time.get_ticks_usec() - t0)
 				await get_tree().process_frame          # v463: kalan karolar sonraki karede
 				if gen != _gen:
 					return                             # bölge değişti: yarım parça atılır (bayrağı yeni kurulum tutar)
@@ -542,6 +545,7 @@ func _build_chunk(k: Vector2i, dilim: bool = false, yakin: bool = false) -> void
 				else:
 					_box(sd, x0 + 2.2, z0, x0 + 2.4, z1, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
 					_box(sd, x0 + 3.6, z0, x0 + 3.8, z1, 0.0, 0.12, Color(0.7, 0.7, 0.72), Color(0.6, 0.6, 0.62))
+	var tb: int = Time.get_ticks_usec()
 	var mesh: ArrayMesh = st.commit()
 	var mi2: MeshInstance3D = MeshInstance3D.new()
 	mi2.mesh = mesh
@@ -558,6 +562,8 @@ func _build_chunk(k: Vector2i, dilim: bool = false, yakin: bool = false) -> void
 	TR.lift_children(mi2)                         # v56: yazılar yokuşta zemine otursun
 	if Bld.ENABLED:
 		_bld.flush_tente_zemin(mi2)               # v308 kaldırıma yarı saydam tente gölgesi (balkon_golge3d ZEMIN_ON)
+	iz_bitir_us = maxi(iz_bitir_us, Time.get_ticks_usec() - tb)
+	iz_dilim_us = maxi(iz_dilim_us, Time.get_ticks_usec() - t0)
 	if sdet != null:
 		var arr: Array = sdet.commit_to_arrays()
 		var verts = arr[Mesh.ARRAY_VERTEX]

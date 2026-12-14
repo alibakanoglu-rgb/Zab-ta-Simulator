@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v465 — 14.12.2026 (test bekliyor)
+- Yürürken, araçla giderken ya da hayalet modda uçarken yaşanan yarım saniyelik donmalar gitti. Sebep: reklam panosu, çeşme, şantiye, kaldırım, LED ekran gibi süsleme sistemleri her 50-70 metrede bir kendini yeniden kuruyor ve her biri çarpışma ızgarasını bütün şehir için (24.000 engel) baştan hesaplıyordu. Artık yalnız değişen hücreler güncelleniyor.
+- Ölçüm (bulut, uçuş testi): en kötü kare 865 → 164 ms, ortalama 86 → 47 ms. Senin kartında yaklaşık 2,5 kat daha hızlı.
+- Sokak satıcıları kırmızıda bekleyen arabayı ararken artık yalnız yakındaki araçlara bakıyor (yarım saniyede bir 35 ms'lik takılma gitti); cadde tabelaları/ağaçları kurulurken bütün haritanın caddeleri gezilmiyor.
+- Çarpışma doğrulaması: yeni ızgara 400 rastgele noktada eskisiyle birebir aynı sonucu veriyor.
+- Kapatma yok (hata düzeltmesi); sorun çıkarsa geri alınacak dosyalar: `systems/game_state.gd` set_solids, `world3d/sokak_kimlik3d.gd`, `world/street_life.gd`.
+
 ## v464 — 14.12.2026 (test bekliyor)
 - Trafik daha da hafifledi: her karede yalnız yakındaki (350 m) araçlar tam hesaplanıyor ve çiziliyor; uzaktaki ~4.000 araç yarım saniyede bir yeniden sınıflanıyor, aradaki karelerde hiç gezilmiyor.
 - Ölçüm (bulut işlemcisi): trafik betiği 13 → 5 ms, araç çizimi 4 → 0,7 ms. Hayalet modda araçlar artık kameranın çevresinde görünüyor.

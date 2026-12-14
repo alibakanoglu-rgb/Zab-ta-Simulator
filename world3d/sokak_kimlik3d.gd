@@ -136,7 +136,10 @@ func _yollari_yukle() -> void:
 		if pts.size() < 2:
 			continue
 		var yi: int = _yol.size()
-		_yol.append({"ad": ad, "kisa": _kisalt(ad), "pts": pts, "cum": cum})
+		var kutu: Rect2 = Rect2(pts[0], Vector2.ZERO)
+		for q2 in pts:
+			kutu = kutu.expand(q2)
+		_yol.append({"ad": ad, "kisa": _kisalt(ad), "pts": pts, "cum": cum, "kutu": kutu})   # v465: kutu = hızlı eleme
 		for i in range(1, pts.size()):
 			_seg.append([pts[i - 1], pts[i], yi])
 
@@ -267,8 +270,11 @@ func _kur(pm: Vector2) -> void:
 	var n_cam: int = 0
 	var dolu: Dictionary = {}
 	var city = w.city
+	var ara: Rect2 = Rect2(pm - Vector2(R_KUR, R_KUR), Vector2(R_KUR, R_KUR) * 2.0)
 	for yi in _yol.size():
 		var y: Dictionary = _yol[yi]
+		if y.has("kutu") and not (y["kutu"] as Rect2).grow(1.0).intersects(ara):
+			continue                           # v465 akıcılık: yarıçapa hiç girmeyen cadde (eskiden bütün haritanın caddeleri adım adım geziliyordu)
 		var pts: Array = y["pts"]
 		var cum: Array = y["cum"]
 		var toplam: float = float(cum[cum.size() - 1])

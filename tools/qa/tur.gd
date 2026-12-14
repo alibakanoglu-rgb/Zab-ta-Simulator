@@ -22,6 +22,10 @@ func _process(_d: float) -> void:
 		m.title.close()
 		m.weather.raining = false
 		Game.minute = 13 * 60
+		for a in OS.get_cmdline_user_args():
+			if String(a).begins_with("kalite="):
+				m.settings.quality = int(String(a).substr(7))   # v465: kalite seçimi (kaydetmez)
+				m.settings.apply()
 		print("QA toggle: ", m.w3d.hayalet.toggle())
 		_i = 0
 		_kur()
@@ -51,3 +55,15 @@ func _kur() -> void:
 	m.w3d.pitch = float(n.get("pitch", 0.6))
 	m.player.position = px
 	_bekle = int(n.get("kare", 25))
+	# v465: v463'ten beri parçalar karelere bölünerek kuruluyor; lavapipe'ta (~1 kare/sn) bekleme yetmez → eşzamanlı kur
+	var c = m.w3d.city
+	c.focus_px = px
+	var ch: int = int(c.CHUNK)
+	var cx: int = int(floor(px.x / 48.0)) / ch
+	var cy: int = int(floor(px.y / 48.0)) / ch
+	for dy in range(-int(c.view), int(c.view) + 1):
+		for dx in range(-int(c.view), int(c.view) + 1):
+			var k2: Vector2i = Vector2i(cx + dx, cy + dy)
+			if k2.x < 0 or k2.y < 0 or k2.x * ch >= int(c._w) or k2.y * ch >= int(c._h) or (c._chunks as Dictionary).has(k2):
+				continue
+			c._build_chunk(k2)

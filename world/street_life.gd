@@ -267,18 +267,19 @@ func _process(delta: float) -> void:
 func _stopped_vehicle_near(home: Vector2) -> int:
 	if main.traffic == null:
 		return -1
-	var vs: Array = main.traffic.vehicles
+	# v465 akıcılık: her satıcı yarım saniyede bir bütün araçları (4.400) geziyordu (karede ~35 ms); artık yakın liste
+	var vs: Array = preload("res://world/trafik_lod.gd").liste(main.traffic)
 	var best: float = WINDOW_RANGE
 	var idx: int = -1
-	for vi in vs.size():
-		var v: Dictionary = vs[vi]
+	for j in vs.size():
+		var v: Dictionary = vs[j]
 		if not bool(v.get("stopped", false)) or bool(v.get("park", false)):
 			continue                           # v91: park etmiş (boş) araca satıcı gitmez
 		var vp: Vector2 = main.traffic.position_of(v)
 		var d: float = vp.distance_to(home)
 		if d < best:
 			best = d
-			idx = vi
+			idx = int(v.get("_i", j))
 	return idx
 
 

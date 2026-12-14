@@ -27,6 +27,8 @@ var blocked_rects: Array = []            # set_blockers() ile
 var blocked_bounds: Rect2 = Rect2()
 var solid_sets: Dictionary = {}          # v41: ince katı engeller, anahtar → [[a: Vector2, b: Vector2, r: float], ...] (set_solids)
 var _solid_grid: Dictionary = {}         # Vector2i(64 px hücre) → kapsül listesi
+var _kg: Dictionary = {}                 # v465: anahtar → {hücre → o anahtarın kapsülleri}
+var _hucre_k: Dictionary = {}            # v465: hücre → {anahtar: true}
 const SOLID_CELL: float = 64.0
 var map_size := Vector2(1408, 768)        # karo sayısı (bölgeye göre)
 var world_size := map_size * WORLD_SCALE
@@ -229,15 +231,45 @@ func set_blockers(rects: Array) -> void:
 # (dünya pikseli). Yalnız oyuncunun yürüme/sürüş denetimi kullanır (main._fits, player_car._fits_at);
 # is_land'e girmez, yani yaya/araç doğma ve rota hesapları değişmez. Boş liste o anahtarı siler.
 func set_solids(key: String, caps: Array) -> void:
+	# v465 akıcılık: eskiden her çağrı BÜTÜN kümelerden ızgarayı baştan kuruyordu (süsleme sistemleri 50-70 m'de bir
+	# çağırınca karede ~100 ms); artık yalnız bu anahtarın eski + yeni hücreleri yeniden birleştirilir.
+	var eski: Dictionary = _kg.get(key, {})
+	var yeni: Dictionary = {}
+	for e in caps:
+		_grid_put_to(yeni, e)
 	if caps.is_empty():
 		solid_sets.erase(key)
+		_kg.erase(key)
 	else:
 		solid_sets[key] = caps
-	_solid_grid = {}
-	for k in solid_sets:
-		var arr: Array = solid_sets[k]
-		for e in arr:
-			_grid_put(e)
+		_kg[key] = yeni
+	var hucreler: Dictionary = {}
+	for gk in eski:
+		hucreler[gk] = true
+		var ks: Dictionary = _hucre_k.get(gk, {})
+		ks.erase(key)
+	for gk2 in yeni:
+		hucreler[gk2] = true
+		if not _hucre_k.has(gk2):
+			_hucre_k[gk2] = {}
+		(_hucre_k[gk2] as Dictionary)[key] = true
+	for gk3 in hucreler:
+		_hucre_birlestir(gk3)
+
+
+# v465: bir hücrenin birleşik listesi (_solid_grid) o hücreye kaydı olan anahtarlardan yeniden kurulur
+func _hucre_birlestir(gk: Vector2i) -> void:
+	var ks: Dictionary = _hucre_k.get(gk, {})
+	if ks.is_empty():
+		_hucre_k.erase(gk)
+		_solid_grid.erase(gk)
+		return
+	var lst: Array = []
+	for k in ks:
+		var kd: Dictionary = _kg.get(k, {})
+		if kd.has(gk):
+			lst.append_array(kd[gk])
+	_solid_grid[gk] = lst
 
 
 # v42: var olan kümeye kapsül ekle (ızgarayı baştan kurmadan; sokak eşyası parça parça kurulur).
@@ -247,11 +279,21 @@ func add_solids(key: String, caps: Array) -> void:
 	var arr: Array = solid_sets.get(key, [])
 	arr.append_array(caps)
 	solid_sets[key] = arr
+	if not _kg.has(key):
+		_kg[key] = {}
+	var kd: Dictionary = _kg[key]
 	for e in caps:
-		_grid_put(e)
+		for gk in _grid_put_to(kd, e):
+			if not _hucre_k.has(gk):
+				_hucre_k[gk] = {}
+			(_hucre_k[gk] as Dictionary)[key] = true
+			if not _solid_grid.has(gk):
+				_solid_grid[gk] = []
+			(_solid_grid[gk] as Array).append(e)
 
 
-func _grid_put(e) -> void:
+# Kapsülü hedef sözlüğün hücrelerine koyar; koyduğu hücreleri döndürür.
+func _grid_put_to(hedef: Dictionary, e) -> Array:
 	var c: Array = e
 	var a: Vector2 = c[0]
 	var b: Vector2 = c[1]
@@ -260,15 +302,17 @@ func _grid_put(e) -> void:
 	var gx1: int = int(floor((maxf(a.x, b.x) + r) / SOLID_CELL))
 	var gy0: int = int(floor((minf(a.y, b.y) - r) / SOLID_CELL))
 	var gy1: int = int(floor((maxf(a.y, b.y) + r) / SOLID_CELL))
+	var out: Array = []
 	if (gx1 - gx0 + 1) * (gy1 - gy0 + 1) > 400:
-		return                                   # bozuk/aşırı uzun kayıt: ızgarayı şişirmesin
+		return out                               # bozuk/aşırı uzun kayıt: ızgarayı şişirmesin
 	for gy in range(gy0, gy1 + 1):
 		for gx in range(gx0, gx1 + 1):
 			var gk: Vector2i = Vector2i(gx, gy)
-			if not _solid_grid.has(gk):
-				_solid_grid[gk] = []
-			var lst: Array = _solid_grid[gk]
-			lst.append(c)
+			if not hedef.has(gk):
+				hedef[gk] = []
+			(hedef[gk] as Array).append(c)
+			out.append(gk)
+	return out
 
 
 # p noktası (pad yarıçaplı daire) bir engel kapsülüne değiyor mu?
