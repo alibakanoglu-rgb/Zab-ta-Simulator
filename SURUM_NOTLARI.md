@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v460 — 14.12.2026 (test bekliyor)
+- Üç kilise daha yerinde: Kuzguncuk Surp Krikor Lusavoriç (ana caddede, çan kulesiyle), Arnavutköy Taksiarhis (Rum Ortodoks, taş), Üsküdar Selamsız Surp Haç.
+- Konumlar Overture ibadet yeri noktası ve OSM bina iziyle doğrulandı; biçim ve ölçüler kaynakta olmadığı için Ermeni/Rum kiliselerinin ortak düzeninden tahmini (tek nef, beşik çatı, çan kulesi).
+- Test: F7 hayalet modu → Kuzguncuk çarşısı, Arnavutköy iskelesinin arkası, Üsküdar Selamsız.
+- Kapatma: `data/camiler.json` ilgili kaydı sil (mekânlar 7173-7175) ya da `world3d/kilise3d.gd` ENABLED = false.
+
 ## v459 — 14.12.2026 (test bekliyor)
 - Yavuz Sultan Selim Camii beşinci tepede, Haliç'e bakan yerinde gerçek ölçüsüyle: 24,5 m kare harim, 24,5 m basık kubbe (32,5 m), iki yanda kubbeli tabhane kanatları, kanat köşelerinde iki 38 m minare, revaklı avlu, kıble yönünde türbe bahçesi.
 - Haritadaki taş blok kalktı; çevresi cami meydanı olarak açıldı.

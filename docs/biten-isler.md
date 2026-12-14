@@ -1,3 +1,4 @@
+- v460 (14.12): kiliseler Kuzguncuk Surp Krikor (7173), Arnavutköy Taksiarhis (7174), Üsküdar Surp Haç (7175); ölçüler tahmini.
 - v459 (14.12): Yavuz Sultan Selim Camii (7172; iz (541,1583) gerçek konumla örtüşüyor, önceki 150 m kayma notu yanlış koordinattandı); tabhane minare yeri ile.
 - v458 (14.12): camiler.json'da kaydı olup gerçek haritada mekânı olmayan 13 cami eklendi (7159-7171; konum art/referans/osm/yarimada_ek.json.gz izinden). "Murat Paşa Camii" camiler.json'da yarımadanın "Muratpasa Camii" kaydının kopyası. Arşiv data/venues.json yer tutucuları istanbul_eski'de karo 4 şeridinde (x 52.2-57.0, y 61.32).
 - v457 (14.12): Üsküdar Yeni Valide (7156), Atik Valide (7157), Selimiye (7158) camileri; konumlar Wikipedia/Overture ile doğrulandı.
