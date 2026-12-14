@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v452 — 14.12.2026 (test bekliyor)
+- Yüksekten bakınca (tepe, köprü, hayalet modu) ~500 m ötesi deniz gibi görünüyordu: uzak şehir silueti deniz seviyesine kurulduğu için gerçek haritanın 40-260 m'lik tepelerinin altında kalıyordu. Artık uzak zemin ve bina kütleleri arazi yüksekliğine oturuyor.
+- Uzak bloklar artık kameranın o anki yerine en yakın olandan başlayarak kuruluyor; hayalet modda uçunca önce bakılan yer dolar.
+- Test: F7 hayalet modu → Çamlıca Tepesi'ne ya da Galata Kulesi üstüne çık, 100-150 m yükselip çevrene bak; ufka kadar sisin içinde şehir görünmeli, yakınla uzak arasında kopukluk ya da gömülü/havada blok olmamalı.
+- Kapatma: `world3d/far_city3d.gd` ARAZI = false (eski düz siluet), ENABLED = false (uzak şehir tamamen kapanır).
+
 ## v451 — 14.12.2026 (test bekliyor)
 - Büyük Çamlıca Camii artık gerçek haliyle tepede: 34 m çaplı, 72 m yüksekliğinde ana kubbe, dört yarım kubbe, 107 m'lik dört ve 90 m'lik iki minare, geniş avlu.
 - Düzeltme: harita verisinde bu cami 10 katlı bir blok ve minarelerin yerinde 30-36 katlık cam kuleler olarak duruyordu (OSM yüksekliği kat sayısına çevrilmişti). İz artık dinî yapı olarak işaretli, çevresi meydan olarak açılıyor.

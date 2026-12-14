@@ -6,13 +6,15 @@ extends Node3D
 # uzaktaki apartman yığınları ve plazalar sis içinde siluet olarak görünür. Gece pencereler saate göre yanar
 # (akşam çoğu, gece 2'de azı). Ayrıntılı parçaların kapladığı alan shader'da atılır (üst üste binmez).
 # Harita parça parça (karede bir blok) kurulur; bölge değişince baştan.
-# KAPATMA: ENABLED = false → v44 görünümü (uzak şehir yok).
+# KAPATMA: ENABLED = false → v44 görünümü (uzak şehir yok). v452 ARAZI = false → zemin düz (tepeler yok sayılır).
 
 const ENABLED: bool = true
 const CELL: int = 6                         # karo (36 m)
 const BLOCK: int = 24                       # hücre (blok = 144 karo = 864 m; karede bir blok, takılma olmasın)
 const TILE_M: float = 6.0
 const FOG_DENSITY: float = 0.0026           # v44: 0.0035 — uzak siluet biraz daha seçilsin
+const ARAZI: bool = true                    # v452: zemin ve kütleler tepe yüksekliğine oturur (false → eski düz deniz seviyesi)
+const HTR = preload("res://world3d/terrain3d.gd")
 
 var city
 var w3d
@@ -43,8 +45,7 @@ func _process(_d: float) -> void:
 		_region = rk
 		_restart()
 	if not _queue.is_empty():
-		var k: Vector2i = _queue.pop_front()
-		_build_block(k)
+		_build_block(_queue.pop_at(_yakin_sira()))
 	# ayrıntılı parçaların kapladığı kare (city3d._process ile aynı hesap)
 	var cx: int = int(floor(city.focus_px.x / 48.0)) / city.CHUNK
 	var cy: int = int(floor(city.focus_px.y / 48.0)) / city.CHUNK
@@ -86,6 +87,27 @@ func _restart() -> void:
 	all.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
 		return (Vector2(a) + Vector2(0.5, 0.5)).distance_squared_to(pc) < (Vector2(b) + Vector2(0.5, 0.5)).distance_squared_to(pc))
 	_queue = all
+
+
+# v452: kuyrukta odağa en yakın blok (bölge açılınca sıralanmıştı; hayalet modda uçunca uzak blok önce kurulmasın).
+func _yakin_sira() -> int:
+	var pc: Vector2 = city.focus_px / 48.0 / float(CELL * BLOCK)
+	var bi: int = 0
+	var bd: float = 1.0e18
+	for i in _queue.size():
+		var k: Vector2i = _queue[i]
+		var d: float = (Vector2(k) + Vector2(0.5, 0.5)).distance_squared_to(pc)
+		if d < bd:
+			bd = d
+			bi = i
+	return bi
+
+
+# v452: zemin yüksekliği (gerçek haritada tepeler 40-260 m; düz kurulunca uzak şehir tepelerin altında kalıyordu).
+func _z(x: float, z: float) -> float:
+	if ARAZI and HTR.active():
+		return HTR.at(x, z)
+	return 0.0
 
 
 func _is_build(t: int) -> bool:
@@ -155,7 +177,13 @@ func _cell(tx: int, ty: int, vs: PackedVector3Array, ns: PackedVector3Array, cs:
 			gb = int(gcount[t2])
 			gt = int(t2)
 	var gc: Color = city._ground_color(gt, tx, ty, city._st(tx, ty))
-	_quad_up(vs, ns, cs, ix, x0, z0, x0 + sz, z0 + sz, 0.02, gc)
+	if ARAZI and HTR.active():
+		var x1: float = x0 + sz
+		var z1: float = z0 + sz
+		_quad(vs, ns, cs, ix, Vector3(x0, _z(x0, z0) + 0.02, z0), Vector3(x1, _z(x1, z0) + 0.02, z0),
+			Vector3(x1, _z(x1, z1) + 0.02, z1), Vector3(x0, _z(x0, z1) + 0.02, z1), Vector3.UP, gc)
+	else:
+		_quad_up(vs, ns, cs, ix, x0, z0, x0 + sz, z0 + sz, 0.02, gc)
 	if nb < 2 or bt.x < 0:
 		return
 	var st: int = city._st(bt.x, bt.y)
@@ -208,11 +236,20 @@ func _quad_up(vs: PackedVector3Array, ns: PackedVector3Array, cs: PackedColorArr
 
 
 func _box(vs: PackedVector3Array, ns: PackedVector3Array, cs: PackedColorArray, ix: PackedInt32Array,
-		x0: float, z0: float, x1: float, z1: float, h: float, roof: Color, wall: Color) -> void:
+		x0: float, z0: float, x1: float, z1: float, h0: float, roof: Color, wall: Color) -> void:
+	var y0: float = 0.0
+	var h: float = h0
+	if ARAZI and HTR.active():
+		var a: float = _z(x0, z0)
+		var b: float = _z(x1, z0)
+		var c: float = _z(x0, z1)
+		var d: float = _z(x1, z1)
+		y0 = minf(minf(a, b), minf(c, d)) - 0.5
+		h = maxf(maxf(a, b), maxf(c, d)) + h0
 	_quad_up(vs, ns, cs, ix, x0, z0, x1, z1, h, roof)
 	var wd: Color = wall.darkened(0.08)
 	# kuzey (-z), güney (+z), batı (-x), doğu (+x)
-	_quad(vs, ns, cs, ix, Vector3(x1, 0.0, z0), Vector3(x0, 0.0, z0), Vector3(x0, h, z0), Vector3(x1, h, z0), Vector3(0, 0, -1), wd)
-	_quad(vs, ns, cs, ix, Vector3(x0, 0.0, z1), Vector3(x1, 0.0, z1), Vector3(x1, h, z1), Vector3(x0, h, z1), Vector3(0, 0, 1), wall)
-	_quad(vs, ns, cs, ix, Vector3(x0, 0.0, z0), Vector3(x0, 0.0, z1), Vector3(x0, h, z1), Vector3(x0, h, z0), Vector3(-1, 0, 0), wall.darkened(0.15))
-	_quad(vs, ns, cs, ix, Vector3(x1, 0.0, z1), Vector3(x1, 0.0, z0), Vector3(x1, h, z0), Vector3(x1, h, z1), Vector3(1, 0, 0), wall.darkened(0.04))
+	_quad(vs, ns, cs, ix, Vector3(x1, y0, z0), Vector3(x0, y0, z0), Vector3(x0, h, z0), Vector3(x1, h, z0), Vector3(0, 0, -1), wd)
+	_quad(vs, ns, cs, ix, Vector3(x0, y0, z1), Vector3(x1, y0, z1), Vector3(x1, h, z1), Vector3(x0, h, z1), Vector3(0, 0, 1), wall)
+	_quad(vs, ns, cs, ix, Vector3(x0, y0, z0), Vector3(x0, y0, z1), Vector3(x0, h, z1), Vector3(x0, h, z0), Vector3(-1, 0, 0), wall.darkened(0.15))
+	_quad(vs, ns, cs, ix, Vector3(x1, y0, z1), Vector3(x1, y0, z0), Vector3(x1, h, z0), Vector3(x1, h, z1), Vector3(1, 0, 0), wall.darkened(0.04))

@@ -1,3 +1,4 @@
+- v452 (14.12): far_city3d uzak siluet terrain3d.at ile araziye oturdu (zemin köşe başına, kutu tabanı en alçak köşe-0,5 m), kuyruk odağa en yakın bloktan kurulur (_yakin_sira).
 - v451 (14.12): Büyük Çamlıca Camii (7143) gerçek ölçüyle; bina.png izi gökdelen/yüksek (R10, minareler R30-36) idi, dini_duzelt.py ile dinîye çevrildi. Overture places taraması: türetilmiş yüksek ize düşen başka ibadet yeri yok.
 - v450 (14.12): Eyüp Sultan (7140), Şakirin (7141), Levent (7142) camileri gerçek ölçüyle (camiler.json + iki venues.json + GERCEK); konum Overture places/OSM bileşen merkezi.
 - v449 (14.12): Mihrimah Sultan Edirnekapı (7137), Taksim (7138), Piyale Paşa (7139) camileri; cami3d coklu+sira (çok sıra kubbe), minare "giris_orta"; adlar Overture places ibadet yeri eşlemesiyle (tools/harita/indir.py oku("places")); tools/qa/tur.gd "yer" (zeminden yükseklik).
