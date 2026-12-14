@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v467 — 14.12.2026 (test bekliyor)
+- İki Ermeni kilisesi daha yerinde: Üsküdar Surp Garabed ve Beşiktaş çarşısının yanındaki Surp Asdvadzadzin (çan kuleli, beşik çatılı).
+- Konumlar Overture ibadet yeri noktası ve OSM bina iziyle doğrulandı; ölçüler kaynakta olmadığı için tahmini.
+- Test: F7 hayalet modu → Üsküdar Doğancılar tarafı ve Beşiktaş çarşı içi.
+- Kapatma: `data/camiler.json` ilgili kaydı sil (mekânlar 7176-7177).
+
 ## v466 — 14.12.2026 (test bekliyor)
 - Ağaçlar artık "piksel piksel" değil: park ve refüj ağaçlarının kutu taçları yuvarlak, düzensiz taçlara döndü. Kışın yaprak dökümü eskiden tacı 43 cm'lik küplerle deliyordu; artık doğal boşluklar. Yapraklarda açık-koyu kümeler, yakından kabartma var, güneş yapraktan süzülüyor.
 - Berrak hava: 180 m'ye kadar hiç sis yok, şehrin kenarı (1,1 km) gökyüzüne yavaşça eriyor. Öğlen hacimsel pus yarıya indi. Yağmurda sis yine yaklaşıyor.
