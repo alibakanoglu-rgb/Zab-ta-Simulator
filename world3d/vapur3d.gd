@@ -414,7 +414,7 @@ func _process(delta: float) -> void:
 	if cam != null:
 		me = cam.global_position
 	var cands: Array = []
-	for v in tr0.vehicles:
+	for v in preload("res://world/trafik_lod.gd").ozel(tr0):   # v461 kısa liste
 		var p: Dictionary = tr0.paths[int(v["path"])]
 		if String(p["kind"]) != "vapur" or bool(p.get("araba", false)):
 			continue                               # v68: araba vapurunda yolcu güvertesi katmanı yok (açık araç güvertesi)

@@ -76,6 +76,8 @@ var veh_mat: ShaderMaterial
 var car_mat: ShaderMaterial = null      # v400 oyuncu aracı malzemesi (hasar)
 var _veh_kind: Array = []          # araç indeksi → [tür, gövde rengi]
 var _veh_slots: Dictionary = {}    # tür → [araç indeksleri]
+var _veh_gizli: Dictionary = {}    # v461: tür → PackedByteArray (1 = gizli dönüşüm zaten yazıldı)
+const TLOD = preload("res://world/trafik_lod.gd")   # v461 trafik LOD (TLOD.ENABLED)
 var item_mms: Array = []           # devriye eşyası ikon sırasıyla
 var _item_slots: Array = []        # ikon → [eşya indeksleri]
 var _item_count: int = -1
@@ -911,6 +913,7 @@ func _process(delta: float) -> void:
 	city.focus_px = ppx
 	if hayalet != null and hayalet.on:
 		city.focus_px = hayalet.focus_px()       # v168: şehir parçaları hayalet kameranın çevresinde yüklenir
+	main.traffic.lod_fp = city.focus_px          # v461 trafik LOD odağı
 	if Game.hero_sprite != _hero:
 		_build_player()
 	_update_daylight()
@@ -1265,6 +1268,7 @@ func _update_vehicles() -> void:
 	if _veh_kind.size() != vs.size():
 		_veh_kind.clear()
 		_veh_slots.clear()
+		_veh_gizli.clear()
 		for k in VEH_KINDS:
 			_veh_slots[k] = []
 		for i in vs.size():
@@ -1297,13 +1301,27 @@ func _update_vehicles() -> void:
 			mm2.visible_instance_count = 0      # v107: T1 eklemli gövdeyle çizilir (world3d/tramvay3d.gd)
 			continue
 		var y: float = WATER_Y if k == "vapur" or k == "araba_vapur" or k == "halic_vapur" else 0.0
+		var gz: PackedByteArray = _veh_gizli.get(k, PackedByteArray())
+		if gz.size() != slots2.size():
+			gz.resize(slots2.size())
+			gz.fill(0)
 		for n in slots2.size():
-			var pose: Array = main.traffic.pose_of(vs[slots2[n]])
+			var vv: Dictionary = vs[slots2[n]]
+			if TLOD.ENABLED and TLOD.uzak(vv, city.focus_px):
+				if gz[n] == 0:
+					gz[n] = 1
+					mm2.set_instance_transform(n, _hidden())   # v461: uzak araç bir kez gizlenir
+				continue
+			var pose: Array = main.traffic.pose_of(vv)
 			var w: Vector3 = p3(pose[0], y)
 			if w.distance_to(me) > CULL_M * 1.5:
-				mm2.set_instance_transform(n, _hidden())
+				if gz[n] == 0:
+					gz[n] = 1
+					mm2.set_instance_transform(n, _hidden())
 				continue
+			gz[n] = 0
 			if not hide_v.is_empty() and is_same(vs[slots2[n]], hide_v):
+				gz[n] = 1
 				mm2.set_instance_transform(n, _hidden())
 				continue
 			var vxf: Transform3D = Transform3D(TR.tilt(w, yaw_of(pose[1]), 2.0), w)   # v56: yokuşa yatık
@@ -1312,6 +1330,7 @@ func _update_vehicles() -> void:
 			if y == WATER_Y and DLG.ENABLED and not (main.vapur.riding and w.distance_to(me) < 60.0):
 				vxf = DLG.gemi(vxf, 32.0 if k != "halic_vapur" else 22.0, 9.0, 1.0)   # v277 dalgayla iner-kalkar, baş vurur
 			mm2.set_instance_transform(n, vxf)
+		_veh_gizli[k] = gz
 
 
 func _update_items() -> void:

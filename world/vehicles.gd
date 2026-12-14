@@ -19,6 +19,10 @@ var ek_engel: Dictionary = {}   # v265: anahtar → [px noktaları]; yolu kapata
 var obstacles: Array = []   # v44: duran otobüs gibi geçici engeller (px noktaları); öndeki araç durur (world/durak_otobusu.gd yazar)
 var paths: Array = []      # {pts: PackedVector2Array, cum: PackedFloat32Array, len, kind}
 var vehicles: Array = []   # {path, s, dir, speed, src: Rect2, lane, wait, honk_cd}
+const LOD = preload("res://world/trafik_lod.gd")   # v461 akıcılık: uzak araçlar seyrek + basit (LOD.ENABLED)
+var yakin: Array = []      # v461: odağa YAKIN_PX içindeki araçlar (her kare yenilenir; taksi/dolmuş taramaları kullanır)
+var _kare: int = 0
+var lod_fp = null            # v461: LOD odağı (world3d yazar: oyuncu ya da hayalet kamera); yoksa focus
 var _rng := RandomNumberGenerator.new()
 
 # vehicles.png atlas bölgeleri (hepsi yukarı bakar)
@@ -133,7 +137,13 @@ func _process(delta: float) -> void:
 	var fp = focus.position if focus else Vector2.ZERO
 	# aynı yolda aynı yöne giden araçlar: öndekine çarpmadan arkasında dursun (trafik sıkışması!)
 	var by_path: Dictionary = {}
+	var lod_on: bool = LOD.ENABLED and focus != null
+	var lfp: Vector2 = lod_fp if lod_fp != null else fp
+	_kare += 1
+	yakin.clear()
 	for v0 in vehicles:
+		if lod_on and LOD.uzak(v0, lfp):
+			continue                       # v461: uzak araç kuyruk hesabına girmez
 		var key: int = int(v0["path"]) * 2 + (1 if float(v0["dir"]) > 0.0 else 0)
 		if not by_path.has(key):
 			by_path[key] = []
@@ -142,10 +152,20 @@ func _process(delta: float) -> void:
 	for v1 in vehicles:
 		if bool(v1.get("acil", false)):
 			acil.append(v1)
+	var vi: int = -1
 	for v in vehicles:
+		vi += 1
+		v["_i"] = vi                       # v461: yakın listeden gelen tarama araç sırasını bilsin
 		var p: Dictionary = paths[int(v["path"])]
+		if lod_on and LOD.uzak(v, lfp) and not bool(v.get("acil", false)):
+			if (vi + _kare) % LOD.ADIM == 0:
+				LOD.ilerlet(self, v, p, delta * float(LOD.ADIM))   # v461: uzakta yalnız yol boyunca kayar
+			continue
 		var smp = _sample(p, float(v["s"]))
 		var pos: Vector2 = smp[0]
+		v["_p"] = pos
+		if LOD.ENABLED and focus != null and pos.distance_squared_to(lfp) < LOD.YAKIN_PX * LOD.YAKIN_PX:
+			yakin.append(v)
 		var sd: Vector2 = smp[1]
 		var dir: Vector2 = sd * float(v["dir"])
 		var is_acil: bool = bool(v.get("acil", false))
@@ -226,7 +246,7 @@ func _process(delta: float) -> void:
 			var my_s: float = float(v["s"])
 			var my_dir: float = float(v["dir"])
 			var gap_need: float = 168.0 if mbk else 52.0   # v80: körüklü metrobüs 18.5 m
-			for o in by_path[int(v["path"]) * 2 + (1 if my_dir > 0.0 else 0)]:
+			for o in by_path.get(int(v["path"]) * 2 + (1 if my_dir > 0.0 else 0), []):
 				if is_same(o, v) or bool(o.get("park", false)):
 					continue                   # v91: park etmiş araç kaldırım kenarında, şeridi kapatmaz
 				if is_acil and not bool(o.get("acil", false)):

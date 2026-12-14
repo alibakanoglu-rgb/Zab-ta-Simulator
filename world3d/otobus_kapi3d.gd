@@ -237,7 +237,7 @@ func _process(delta: float) -> void:
 	var cands: Array = []
 	var riding_v: Dictionary = oh._veh if bool(oh.riding) else {}
 	var inside_v: Dictionary = _wd.otobus_ici.hidden_vehicle() if _wd.otobus_ici != null else {}
-	for v in tr0.vehicles:
+	for v in preload("res://world/trafik_lod.gd").ozel(tr0):   # v461 kısa liste
 		if Rect2(v["src"]) != Veh.BUS_SRC:
 			continue
 		if not inside_v.is_empty() and is_same(v, inside_v):

@@ -123,7 +123,7 @@ func _process(_d: float) -> void:
 	if cam != null:
 		me = cam.global_position
 	var list: Array = []
-	for v in tr0.vehicles:
+	for v in preload("res://world/trafik_lod.gd").ozel(tr0):   # v461 kısa liste
 		var vd: Dictionary = v
 		if not is_t1(tr0, vd) or (not hide_v.is_empty() and is_same(vd, hide_v)):
 			continue

@@ -260,7 +260,7 @@ func _process(delta: float) -> void:
 	if _lamp_mat != null:
 		_lamp_mat.emission_energy_multiplier = lerpf(0.2, 3.5, float(main.w3d.night_k))
 	var tr0 = main.traffic
-	for v in tr0.vehicles:
+	for v in preload("res://world/trafik_lod.gd").ozel(tr0):   # v461 kısa liste
 		if not _is_bus(v):
 			continue
 		if not v.has("base_speed"):
@@ -332,7 +332,7 @@ func _stop_near() -> int:
 
 
 func _held_at(si: int) -> Dictionary:
-	for v in main.traffic.vehicles:
+	for v in preload("res://world/trafik_lod.gd").ozel(main.traffic):   # v461
 		if _is_bus(v) and float(v.get("hold", 0.0)) > 0.6 and int(v.get("bus_at", -1)) == si:
 			return v
 	return {}

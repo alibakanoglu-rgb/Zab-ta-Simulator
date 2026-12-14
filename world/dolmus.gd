@@ -46,7 +46,7 @@ func _approaching() -> Array:
 	var pp: Vector2 = main.player.position
 	var best: Array = []
 	var bd: float = HAIL_PX
-	for v in main.traffic.vehicles:
+	for v in preload("res://world/trafik_lod.gd").liste(main.traffic):   # v461 yalnız yakın araçlar
 		if not _is_dolmus(v):
 			continue
 		var pose: Array = main.traffic.pose_of(v)

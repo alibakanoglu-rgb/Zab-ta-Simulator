@@ -179,7 +179,7 @@ func _process(delta: float) -> void:
 	if terms.is_empty():
 		return
 	var tr0 = main.traffic
-	for v in tr0.vehicles:
+	for v in preload("res://world/trafik_lod.gd").ozel(tr0):   # v461 kısa liste
 		var pi: int = int(v["path"])
 		var p: Dictionary = tr0.paths[pi]
 		if String(p["kind"]) != "vapur":

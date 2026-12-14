@@ -252,7 +252,7 @@ func _process(delta: float) -> void:
 	var cands: Array = []
 	var now: Dictionary = {}
 	var inside_v: Dictionary = _wd.metrobus_ici.hidden_vehicle() if _wd.metrobus_ici != null else {}   # v106
-	for v in tr0.vehicles:
+	for v in preload("res://world/trafik_lod.gd").ozel(tr0):   # v461 kısa liste
 		if int(v["path"]) != int(mb._pi):
 			continue
 		var pose: Array = tr0.pose_of(v)

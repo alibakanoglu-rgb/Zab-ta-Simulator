@@ -117,7 +117,7 @@ func _sync(oh) -> void:
 
 # Durakta duran trafik otobüslerini izler; her durak için bir kez bekleyenleri bindirir.
 func _watch(oh) -> void:
-	for v in main.traffic.vehicles:
+	for v in preload("res://world/trafik_lod.gd").ozel(main.traffic):   # v461 kısa liste (otobüsler)
 		var vd: Dictionary = v
 		if not vd.has("bus_at"):
 			continue

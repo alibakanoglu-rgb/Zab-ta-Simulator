@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v461 — 14.12.2026 (test bekliyor)
+- Oyun daha akıcı: gerçek ölçekli İstanbul'da ~4.400 trafik aracı var ve her karede hepsi tam hesaplanıyordu. Artık oyuncudan (ya da hayalet kameradan) 375 m'den uzak araçlar sekiz karede bir, yalnız yolları boyunca ilerliyor; yaklaşınca ışıkta durma, kuyruk, kavşak gibi tam davranışa dönüyor.
+- 3D'de uzak araçlar her karede yeniden konumlanmıyor, bir kez gizleniyor. Taksi/dolmuş "geliyor" yazısı ve otobüs, tramvay, metrobüs, vapur kapı katmanları yalnız yakındaki ya da toplu taşıma araçlarını tarıyor.
+- Ölçüm (bulut işlemcisinde, kare başına): HUD güncellemesi 34 → 5 ms, araç çizimi 30 → 4 ms. Yeni ölçüm araçları: `tools/qa/olcum.tscn` (gerçek ekran kartında FPS/GPU), `tools/qa/profil.tscn` (betik profili).
+- Test: F3 ile FPS sayacını aç; İstiklal/Taksim'de yürü, araçla geniş caddede hızlı sür. Işıkta araçlar durmalı, taksiye el kaldırma (E) ve dolmuş çalışmalı.
+- Risk: uzaktan gelen araç yaklaşırken bir an öndekine çok yakın görünebilir (kuyruk mesafesi uzakta hesaplanmıyor).
+- Kapatma: `world/trafik_lod.gd` ENABLED = false.
+
 ## v460 — 14.12.2026 (test bekliyor)
 - Üç kilise daha yerinde: Kuzguncuk Surp Krikor Lusavoriç (ana caddede, çan kulesiyle), Arnavutköy Taksiarhis (Rum Ortodoks, taş), Üsküdar Selamsız Surp Haç.
 - Konumlar Overture ibadet yeri noktası ve OSM bina iziyle doğrulandı; biçim ve ölçüler kaynakta olmadığı için Ermeni/Rum kiliselerinin ortak düzeninden tahmini (tek nef, beşik çatı, çan kulesi).

@@ -56,9 +56,10 @@ func _approaching() -> Array:
 	var pp: Vector2 = m.player.position
 	var best: Array = []
 	var bd: float = HAIL_PX
-	var vs: Array = m.traffic.vehicles
-	for i in vs.size():
-		var v: Dictionary = vs[i]
+	var vs: Array = preload("res://world/trafik_lod.gd").liste(m.traffic)   # v461 yalnız yakın araçlar
+	for j in vs.size():
+		var v: Dictionary = vs[j]
+		var i: int = int(v.get("_i", j))
 		var pose: Array = m.traffic.pose_of(v)
 		var pos: Vector2 = pose[0]
 		var dir: Vector2 = pose[1]

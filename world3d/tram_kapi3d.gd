@@ -178,7 +178,7 @@ func _process(_d: float) -> void:
 	if cam != null:
 		me = cam.global_position                     # tramvaydayken oyuncu gizli: kameraya göre
 	var cands: Array = []
-	for v in tr0.vehicles:
+	for v in preload("res://world/trafik_lod.gd").ozel(tr0):   # v461 kısa liste
 		var p: Dictionary = tr0.paths[int(v["path"])]
 		if String(p["id"]) != TV.PATH_ID:
 			continue
