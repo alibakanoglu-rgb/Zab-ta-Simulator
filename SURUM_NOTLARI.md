@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v458 — 14.12.2026 (test bekliyor)
+- Gerçek haritada 13 tarihî cami eksikti, yerlerinde taş blok vardı; artık modelleriyle duruyorlar: Rüstem Paşa (Tahtakale'de dükkânların üstündeki teras), Kılıç Ali Paşa (Tophane), Arap Camii (Karaköy, kare kuleli eski Ceneviz kilisesi), Küçük Ayasofya (Kadırga, tuğla).
+- Ayrıca Zeyrek Molla, Mahmut Paşa, Murat Paşa, Hırka-i Şerif, Gazi Atik Ali Paşa, Mesih Ali Paşa, Davutpaşa, Cerrahpaşa ve Hafız Ahmet Paşa camileri.
+- Ölçüler eski Tarihi Yarımada haritasındaki OSM tabanlı kayıtlardan; konumlar OSM bina izinin merkezinde. Her birinin M haritasında adı ve kısa tanıtımı var.
+- Test: F7 hayalet modu → Eminönü Tahtakale (Rüstem Paşa), Tophane meydanı (Kılıç Ali Paşa), Karaköy Perşembe Pazarı (Arap Camii), Kadırga sahil (Küçük Ayasofya) üzerinden uç.
+- Kapatma: tek cami için `data/istanbul_gercek/venues.json` mekânını sil (7159-7171).
+
 ## v457 — 14.12.2026 (test bekliyor)
 - Üsküdar iskele meydanında Yeni Valide Camii: dört yarım kubbeli kare harim, kasnakta 24 pencere, iki şerefeli iki minare, revaklı avlu.
 - Toptaşı sırtında Atik Valide Camii (Mimar Sinan): 12,7 m kubbe, yanlara genişletilmiş harim, çift son cemaat revakı, kubbeli avlu, iki minare.

@@ -304,6 +304,19 @@
   ],
   "pencere": 0
  },
+ "Murat Paşa Camii": {
+  "D": 11,
+  "H": 20,
+  "eksen2": true,
+  "avlu_yok": true,
+  "yon": 141.7,
+  "osm": [
+   30.9,
+   36.4
+  ],
+  "merkez": "toplam",
+  "_kaynak": "v458: gerçek haritadaki ad; ölçüler yarımada kaydı \"Muratpasa Camii\" ile aynı (OSM izi)."
+ },
  "Eyüp Sultan Camii": {
   "_kaynak": "v450: 1800 yapısı; kubbe 17.5 m, aynı çapta iki yarım kubbe, iki minare ikişer şerefeli (turanakinci.com, ancient-history-sites). Harim eni 26 m kaynakta; derinlik kubbe + iki yarım kubbeden türetildi; iç avlu ölçüsü bilinmediği için son cemaat revakı; minare boyu tahmini.",
   "w": 26,
