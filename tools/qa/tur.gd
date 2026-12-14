@@ -1,7 +1,8 @@
 extends Node
+const HTR = preload("res://world3d/terrain3d.gd")
 # QA aracı (v447): main sahnesini açıp hayalet kamerayla /tmp/qa/noktalar.json noktalarından ekran görüntüsü alır.
 # Kullanım: xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --resolution 1280x720 res://tools/qa/tur.tscn
-# noktalar.json: [{"ad","x","y" (yüzde, venues gibi),"h" (mutlak m),"yaw","pitch","kare"}]; çıktı /tmp/qa/<ad>.png
+# noktalar.json: [{"ad","x","y" (yüzde, venues gibi),"h" (mutlak m) ya da "yer" (zeminden m),"yaw","pitch","kare"}]; çıktı /tmp/qa/<ad>.png
 # QA turu: main sahnesini açar, hayalet kamerayla verilen noktalardan ekran görüntüsü alır (/tmp/qa).
 var m
 var _t: int = 0
@@ -44,7 +45,8 @@ func _kur() -> void:
 	var px: Vector2 = Vector2(float(n["x"]) / 100.0 * Game.world_size.x, float(n["y"]) / 100.0 * Game.world_size.y)
 	var h = m.w3d.hayalet
 	h.pos = Vector3(px.x / 8.0, float(n.get("h", 120.0)), px.y / 8.0)
-	h.pos.y = maxf(h.pos.y, 0.0)
+	if n.has("yer"):
+		h.pos.y = (HTR.at(h.pos.x, h.pos.z) if HTR.active() else 0.0) + float(n["yer"])   # zeminden yükseklik
 	m.w3d.yaw = float(n.get("yaw", 0.0))
 	m.w3d.pitch = float(n.get("pitch", 0.6))
 	m.player.position = px

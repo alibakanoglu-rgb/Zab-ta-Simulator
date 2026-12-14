@@ -77,7 +77,7 @@ static func spec(n: String, tier: int) -> Dictionary:
 		kwd = [maxf(float(osm[0]), w + 4.0), maxf(float(osm[1]), d + sc + 4.0)]
 	return {"w": w, "d": d, "D": dd, "H": hh, "yon": float(e.get("yon", 137.0)), "yarim": String(e.get("yarim", "yok")),
 		"avlu": avlu, "sc": sc, "minare": mn, "kaide": kaide, "kwd": kwd, "renk": String(e.get("renk", "tas")),
-		"cati": cati, "coklu": int(e.get("coklu", 1)), "eksen2": bool(e.get("eksen2", false)),
+		"cati": cati, "coklu": int(e.get("coklu", 1)), "sira": int(e.get("sira", 1)), "eksen2": bool(e.get("eksen2", false)),
 		"payanda": bool(e.get("payanda", false)), "hazire": bool(e.get("hazire", false)),
 		"pencere": int(e.get("pencere", clampi(int(dd * 1.15), 12, 40))), "z0": z0}
 

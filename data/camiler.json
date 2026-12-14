@@ -1,5 +1,61 @@
 {
  "_not": "v369 L1: camilerin gerçek ölçüleri (m). w/d: harim eni (kıbleye dik) / derinliği; D/H: ana kubbe çapı / tepe yüksekliği; yon: kıble yönü (kuzeyden saat yönü, derece); avlu: [en, derinlik]; sc: son cemaat revakı derinliği; minare: [yer, boy, şerefe] (yer: kose=harim köşeleri, birlesim=harim-avlu birleşimi, avlu_uc=avlunun uzak köşeleri, bati=giriş solu); yarim: yok/iki/dort/kose; kaide: yükseltilmiş teras (m); merkez: harim|toplam (mekân noktası neyin ortası). Kaynak: Kültür Portalı, Fatih Belediyesi, Archnet, MWNF; OSM bina izi (© OpenStreetMap katkıcıları, ODbL) yon/en/derinlik için.",
+ "Mihrimah Sultan Camii (Edirnekapı)": {
+  "_kaynak": "v449: kubbe 20 m, yerden 37 m, yarım kubbe yok (dört büyük kemer), yanlarda üçer küçük kubbeli kanat, tek şerefeli tek minare; avlu 57 x 21.5 m (TDV İA, Archnet, Wikipedia). Harim eni/derinliği kubbe + yan kanattan türetildi, minare boyu tahmini.",
+  "w": 34,
+  "d": 24,
+  "D": 20,
+  "H": 37,
+  "yon": 137,
+  "yarim": "yok",
+  "avlu": [
+   57,
+   21.5
+  ],
+  "minare": [
+   [
+    "bati",
+    48,
+    1
+   ]
+  ],
+  "pencere": 24
+ },
+ "Taksim Camii": {
+  "_kaynak": "v449: kubbe 24.5 m, yükseklik 33 m, iki minare 64.8 m ikişer şerefeli, arsa 2482 m² (taksimcamii.com.tr). Harim eni OSM izinden tahmini; avlu yok (meydana açık).",
+  "w": 40,
+  "d": 38,
+  "D": 24.5,
+  "H": 33,
+  "yon": 137,
+  "yarim": "yok",
+  "minare": [
+   [
+    "birlesim",
+    64.8,
+    2
+   ]
+  ],
+  "pencere": 24
+ },
+ "Piyale Paşa Camii": {
+  "_kaynak": "v449: harim 30.5 x 19.5 m, iki sıra üçer 9.1 m kubbe, dışta 22.2 m, tek minare giriş duvarının ortasında (Wikipedia, Archnet, Structurae). Minare boyu tahmini.",
+  "w": 30.5,
+  "d": 19.5,
+  "D": 9.1,
+  "H": 22.2,
+  "yon": 137,
+  "coklu": 3,
+  "sira": 2,
+  "minare": [
+   [
+    "giris_orta",
+    38,
+    1
+   ]
+  ],
+  "pencere": 12
+ },
  "Fatih Camii": {
   "_kaynak": "v448: 1771 yapısı; kubbe 26 m (Kültür Portalı), dört yarım kubbe, iki minare ikişer şerefeli, avlu harimle eşit (Archnet). Harim ölçüsü OSM izinden (~65 m), kubbe tepesi ve minare boyu tahmini.",
   "w": 65,

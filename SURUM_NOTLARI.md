@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v449 — 14.12.2026 (test bekliyor)
+- **Üç cami daha gerçek ölçüsüyle yerinde:** Edirnekapı Mihrimah Sultan Camii (20 m kubbe, 37 m, tek minare, 57 x 21,5 m uzun avlu), Taksim Camii (24,5 m kubbe, 64,8 m iki şerefeli iki minare, meydana açık) ve Kasımpaşa'daki Piyale Paşa Camii (Sinan'ın altı kubbeli camii: iki sıra üçer 9 m kubbe, minare giriş duvarının ortasında).
+- Bu yapılar önceden harita verisinde kubbesiz taş blok olarak duruyordu; adları ve konumları OSM tabanlı ibadet yeri kayıtlarıyla eşlendi.
+- Çok kubbeli camiler artık birden fazla sıra kubbe alabiliyor; minare giriş duvarının ortasına da konabiliyor.
+- **Test:** F7 → M haritasından Edirnekapı (surların dibi), Taksim Meydanı ve Kasımpaşa'ya uç; her birinde caminin kubbesi ve minaresi görünmeli, Taksim Camii'nin iki uzun minaresi meydandan seçilmeli.
+- **Kapatma:** ilgili caminin `data/camiler.json` girdisini silmek modeli genel mahalle camisi ölçüsüne döndürür; mekânı kaldırmak için iki venues.json'dan 7137-7139.
+
 ## v448 — 14.12.2026 (test bekliyor)
 - **Fatih, Şehzade ve Nuruosmaniye camileri artık gerçek cami.** Yeni haritada bu üç büyük selatin camii kubbesiz taş blok olarak duruyordu; şimdi OSM'deki yerlerinde, gerçek ölçüleriyle kubbe, yarım kubbe, minare ve avluyla kuruluyor.
 - Fatih Camii: 26 m kubbe, dört yarım kubbe, iki minare ikişer şerefeli, avlu ve arkada hazire. Şehzade Camii: 38 x 38 m harim, 19 m kubbe, dört yarım kubbe, eş büyüklükte avlu, 55 m iki minare. Nuruosmaniye: 25,75 m tek kubbe (yerden 43,5 m), iki şerefeli iki minare; Kapalıçarşı kapısının yanında.

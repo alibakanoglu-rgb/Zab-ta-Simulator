@@ -270,9 +270,12 @@ static func _body(L, s: Dictionary) -> void:
 			_kubbe(L, hc + Vector3(0, 0, float(zs) * d * 0.25), r, K + hw, drum, col, int(float(s["pencere"]) * 0.5), dD * 0.7)
 	elif int(s["coklu"]) > 1:
 		var nc: int = int(s["coklu"])
-		for i in nc:
-			var cx: float = -w * 0.5 + w * (float(i) + 0.5) / float(nc)
-			_kubbe(L, hc + Vector3(cx, 0, 0), r, K + hw, drum, col, 12, dD * 0.7)
+		var ns: int = maxi(1, int(s.get("sira", 1)))          # v449: Piyale Paşa iki sıra x üç kubbe
+		for j in ns:
+			var cz: float = 0.0 if ns == 1 else -d * 0.5 + d * (float(j) + 0.5) / float(ns)
+			for i in nc:
+				var cx: float = -w * 0.5 + w * (float(i) + 0.5) / float(nc)
+				_kubbe(L, hc + Vector3(cx, 0, cz), r, K + hw, drum, col, 12, dD * 0.7)
 	else:
 		_ust(L, s, hc, K, hw, yb, drum, col)
 	if bool(s["payanda"]):
@@ -501,6 +504,8 @@ static func _minareler(L, s: Dictionary, col: Color) -> void:
 				pts = [Vector2(aw * 0.5, z0 - d * 0.5 - sc), Vector2(-aw * 0.5, z0 - d * 0.5 - sc)]
 			"avlu_uc":
 				pts = [Vector2(aw * 0.5, z0 - d * 0.5 - sc - ad), Vector2(-aw * 0.5, z0 - d * 0.5 - sc - ad)]
+			"giris_orta":
+				pts = [Vector2(0.0, z0 - d * 0.5 - mr * 1.2)]      # v449 Piyale Paşa: minare giriş duvarının ortasında
 			"on2":
 				pts = [Vector2(w * 0.5 + mr * 1.2, z0 - d * 0.5 + 2.0), Vector2(-w * 0.5 - mr * 1.2, z0 - d * 0.5 + 2.0)]
 			"tabhane":
