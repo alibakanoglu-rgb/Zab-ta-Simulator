@@ -235,6 +235,75 @@
   ],
   "pencere": 12
  },
+ "Yeni Valide Camii": {
+  "_kaynak": "v457: 1708-1710; kare harim, basık ana kubbe ve dört yarım kubbe, kasnakta 24 pencere, iki minare ikişer şerefeli, revaklı avlu (Üsküdar Belediyesi). Kubbe çapı, harim eni, minare boyu ve avlu derinliği OSM izinden (42x34 m) tahmini.",
+  "w": 28,
+  "d": 28,
+  "D": 14,
+  "H": 28,
+  "yon": 135,
+  "yarim": "dort",
+  "sc": 6,
+  "avlu": [
+   28,
+   18
+  ],
+  "merkez": "toplam",
+  "minare": [
+   [
+    "birlesim",
+    42,
+    2
+   ]
+  ],
+  "pencere": 24
+ },
+ "Atik Valide Camii": {
+  "_kaynak": "v457: Mimar Sinan 1570-1586; 12.7 m merkezî kubbe altıgen kemerlere oturur, beş yarım kubbe, harim 1583-86'da ikişer kubbeli yan sahınlarla genişletildi, kasnakta 20 pencere, iki tek şerefeli minare harimin kuzey köşelerinde, çift son cemaat revakı, iki çınarlı avlu (TDV İslâm Ansiklopedisi, Wikipedia, Üsküdar Belediyesi). Harim eni/derinliği, avlu ve minare boyu OSM izinden (55x37 m) tahmini.",
+  "w": 37,
+  "d": 26,
+  "D": 12.7,
+  "H": 26,
+  "yon": 127,
+  "yarim": "iki",
+  "sc": 10,
+  "avlu": [
+   40,
+   30
+  ],
+  "merkez": "toplam",
+  "minare": [
+   [
+    "birlesim",
+    40,
+    1
+   ]
+  ],
+  "pencere": 20
+ },
+ "Selimiye Camii (Üsküdar)": {
+  "_kaynak": "v457: III. Selim 1801-1805; 15x15 m kare tek kubbeli harim, dört büyük kemer, köşelerde ağırlık kuleleri, iki yanda revaklı galeriler, kuzeyde hünkâr mahfili, iki minare kuzeyin iki köşesinde yüksek kaidelerde (TDV İslâm Ansiklopedisi). Dış ölçü, mahfil kütlesi ve minare boyu OSM izinden (59x38 m) tahmini.",
+  "w": 18,
+  "d": 18,
+  "D": 15,
+  "H": 30,
+  "yon": 135,
+  "kasir": [
+   32,
+   12,
+   10
+  ],
+  "merkez": "toplam",
+  "renk": "beyaz",
+  "minare": [
+   [
+    "kasir",
+    38,
+    1
+   ]
+  ],
+  "pencere": 0
+ },
  "Eyüp Sultan Camii": {
   "_kaynak": "v450: 1800 yapısı; kubbe 17.5 m, aynı çapta iki yarım kubbe, iki minare ikişer şerefeli (turanakinci.com, ancient-history-sites). Harim eni 26 m kaynakta; derinlik kubbe + iki yarım kubbeden türetildi; iç avlu ölçüsü bilinmediği için son cemaat revakı; minare boyu tahmini.",
   "w": 26,

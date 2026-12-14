@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v457 — 14.12.2026 (test bekliyor)
+- Üsküdar iskele meydanında Yeni Valide Camii: dört yarım kubbeli kare harim, kasnakta 24 pencere, iki şerefeli iki minare, revaklı avlu.
+- Toptaşı sırtında Atik Valide Camii (Mimar Sinan): 12,7 m kubbe, yanlara genişletilmiş harim, çift son cemaat revakı, kubbeli avlu, iki minare.
+- Harem'de, kışlanın yanında Selimiye Camii (III. Selim, 1805): 15 m kare harim, ağırlık kuleleri, kuzeyde hünkâr mahfili, iki köşesinde minareler.
+- Üç caminin yeri Overture ve ansiklopedi koordinatıyla doğrulandı (sapma 30 m altında); kubbe dışındaki bazı ölçüler izden tahmini, kaynak notu camiler.json'da.
+- Test: F7 hayalet modu → Üsküdar iskelesi (Yeni Valide hemen karşısında), oradan 700 m doğuya yokuş yukarı (Atik Valide), sonra güneyde Harem otogarının kuzeyi (Selimiye).
+- Kapatma: tek cami için `data/camiler.json` kaydını sil (mekânlar 7156-7158).
+
 ## v456 — 14.12.2026 (test bekliyor)
 - Ortaköy Camii (Büyük Mecidiye) Boğaz Köprüsü dibindeki burunda gerçek ölçüsüyle: 12 m kare harim, 13,85 m kubbe, köşelerde ağırlık kuleleri, önde iki katlı hünkâr kasrı, kasrın iki ucunda ince minareler.
 - Dolmabahçe Camii Kabataş kıyısında: yüksek kare harim, iki köşesinde 40 m minare olan L kanatlı hünkâr kasrı.
