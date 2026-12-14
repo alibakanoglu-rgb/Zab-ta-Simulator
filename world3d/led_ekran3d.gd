@@ -32,7 +32,7 @@ const DUYURU: Array = ["ÇÖPLERİNİZİ 19.00-23.00 ARASI ÇIKARINIZ", "KALDIRI
 	"KÜLTÜR MERKEZİNDE BU AKŞAM: KARAGÖZ İLE HACİVAT", "YAĞIŞLI HAVALARDA SÜRÜCÜLERİMİZİN DİKKATİNE"]
 
 var w = null
-var _t: float = 0.0
+var _t: float = 0.12   # v467: denetim evresi dağıtıldı (12 sistem aynı karede yeniden kurulmasın)
 var _kay_t: float = 0.0
 var _ofs: int = 0
 var _merkez: Vector2 = Vector2(1e9, 1e9)

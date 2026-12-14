@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v468 — 14.12.2026 (test bekliyor)
+- Yürürken kalan kısa takılmalar azaldı: yaya geçidi sistemi yarım saniyede bir haritadaki 4.400 aracın hepsini tarıyordu (senin kartında ~27 ms); artık yalnız yakındakileri.
+- Reklam, çeşme, şantiye, kaldırım gibi 12 süsleme sistemi her saniye aynı karede yoklanıyordu; birkaçı aynı anda yeniden kurulunca kare uzuyordu. Artık her biri saniyenin farklı anında bakıyor.
+- Kırmızı ışıkta bekleyen her araç haritadaki bütün kavşakları (338) geziyordu; artık yalnız çevresindekileri (trafik betiği bulutta 4,8 → 4,0 ms, sıkışık trafikte fark daha büyük).
+- Kapatma yok (hata düzeltmesi); geri alınacak dosyalar: `world/crosswalks.gd`, `world/traffic_lights.gd`.
+
 ## v467 — 14.12.2026 (test bekliyor)
 - İki Ermeni kilisesi daha yerinde: Üsküdar Surp Garabed ve Beşiktaş çarşısının yanındaki Surp Asdvadzadzin (çan kuleli, beşik çatılı).
 - Konumlar Overture ibadet yeri noktası ve OSM bina iziyle doğrulandı; ölçüler kaynakta olmadığı için tahmini.

@@ -33,6 +33,10 @@ static func sonuk_direk(q: Vector2) -> bool:
 
 
 var junctions: Array = []            # {p: Vector2, poles: Array[Vector2]}
+var _jgrid: Dictionary = {}          # v467: Vector2i(256 px hücre) → kavşak sıraları (must_stop yalnız yakın hücreler)
+var _jgrid_n: int = -1
+var _jgrid_rev: int = -1
+const JG: float = 256.0
 var revision: int = 0
 var clock: float = 0.0
 var _region: String = ""
@@ -68,17 +72,37 @@ func must_stop(pos: Vector2, dir: Vector2) -> bool:
 	if state(axis_of(dir)) == GREEN:
 		return false
 	var side_v: Vector2 = Vector2(-dir.y, dir.x)
-	for j in junctions:
-		var jp: Vector2 = j["p"]
-		var rel: Vector2 = jp - pos
-		if absf(rel.x) > 220.0 or absf(rel.y) > 220.0:
-			continue
-		var ahead: float = rel.dot(dir)
-		if ahead > STOP_R and ahead < STOP_R + STOP_WIN and absf(rel.dot(side_v)) < 90.0:
-			if sonuk(jp):
+	# v467 akıcılık: eskiden her kırmızıdaki araç bütün kavşakları (gerçek haritada 338) geziyordu
+	if _jgrid_n != junctions.size() or _jgrid_rev != revision:
+		_jgrid_kur()
+	for gy in range(int(floor((pos.y - 220.0) / JG)), int(floor((pos.y + 220.0) / JG)) + 1):
+		for gx in range(int(floor((pos.x - 220.0) / JG)), int(floor((pos.x + 220.0) / JG)) + 1):
+			var lst = _jgrid.get(Vector2i(gx, gy))
+			if lst == null:
 				continue
-			return true
+			for ji in lst:
+				var jp: Vector2 = junctions[int(ji)]["p"]
+				var rel: Vector2 = jp - pos
+				if absf(rel.x) > 220.0 or absf(rel.y) > 220.0:
+					continue
+				var ahead: float = rel.dot(dir)
+				if ahead > STOP_R and ahead < STOP_R + STOP_WIN and absf(rel.dot(side_v)) < 90.0:
+					if sonuk(jp):
+						continue
+					return true
 	return false
+
+
+func _jgrid_kur() -> void:
+	_jgrid.clear()
+	_jgrid_n = junctions.size()
+	_jgrid_rev = revision
+	for i in junctions.size():
+		var p: Vector2 = junctions[i]["p"]
+		var k: Vector2i = Vector2i(int(floor(p.x / JG)), int(floor(p.y / JG)))
+		if not _jgrid.has(k):
+			_jgrid[k] = []
+		(_jgrid[k] as Array).append(i)
 
 
 static func _seg_hit(p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2) -> Variant:

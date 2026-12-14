@@ -47,7 +47,7 @@ var _mat: StandardMaterial3D
 var _root: Node3D = null
 var _merkez: Vector2 = Vector2(1e9, 1e9)
 var _bolge: String = ""
-var _t: float = 0.0
+var _t: float = 0.71   # v467: denetim evresi dağıtıldı (12 sistem aynı karede yeniden kurulmasın)
 var _anim: float = 0.0
 var _hucre: Dictionary = {}                  # Vector2i → Dictionary (hücre adayları)
 var _nokta: Array = []                       # {"p": Vector2 m, "tur": "rogar"/"kiralik"/"degnek", "k": String, "i": int}

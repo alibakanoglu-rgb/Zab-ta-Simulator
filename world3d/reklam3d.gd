@@ -45,7 +45,7 @@ var _isik: StandardMaterial3D
 var _root: Node3D = null
 var _merkez: Vector2 = Vector2(1e9, 1e9)     # son kurulum merkezi (m)
 var _bolge: String = ""
-var _t: float = 0.0
+var _t: float = 0.04   # v467: denetim evresi dağıtıldı (12 sistem aynı karede yeniden kurulmasın)
 var _hucre: Dictionary = {}                  # Vector2i → aday Dictionary (boş = yok)
 var _afh: Dictionary = {}                    # afiş hücreleri
 var _reklam: Array = []

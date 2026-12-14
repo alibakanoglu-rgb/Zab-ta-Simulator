@@ -4,6 +4,7 @@ extends Node
 # geçitte yaya varken araçlar (world/vehicles.gd) geçidin önünde durur. Çizim: world3d/crosswalks3d.gd.
 # Sorun çıkarsa: ENABLED = false → geçit yok, yayalar ve araçlar eskisi gibi.
 
+const LOD = preload("res://world/trafik_lod.gd")
 const ENABLED: bool = true
 const ROAD: int = 5
 const BRIDGE: int = 7
@@ -162,7 +163,7 @@ func _start_some() -> void:
 			continue
 		# bir araç geçidin tam üstündeyse bekle
 		var car_on: bool = false
-		for v in traffic.vehicles:
+		for v in LOD.liste(traffic):           # v467 akıcılık: eskiden 4.400 aracın hepsi (yarım saniyede bir ~27 ms)
 			var vp: Vector2 = traffic.position_of(v)
 			if vp.distance_to(cc) < float(c["half"]) + 20.0 and absf((vp - cc).dot(Vector2(c["n"]))) < 40.0:
 				car_on = true
