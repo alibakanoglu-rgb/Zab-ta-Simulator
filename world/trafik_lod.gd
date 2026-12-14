@@ -13,6 +13,7 @@ const ENABLED: bool = true
 const UZAK_PX: float = 3000.0       # 375 m: 3D'de araçlar zaten 255 m (CULL_M x 1,5) ötede çizilmiyor
 const YAKIN_PX: float = 2800.0      # 350 m: taksi/dolmuş/durak taramaları için yeter (en büyüğü HAIL ~ 60 m)
 const ADIM: int = 8                 # uzak araç kaç karede bir ilerler
+const SINIF_S: float = 0.5          # v464: yakın/uzak sınıflaması kaç saniyede bir yenilenir
 
 
 # Son bilinen konuma göre araç uzak mı? (_p yoksa henüz bilinmiyor: tam benzetilsin)

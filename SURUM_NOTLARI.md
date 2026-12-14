@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v464 — 14.12.2026 (test bekliyor)
+- Trafik daha da hafifledi: her karede yalnız yakındaki (350 m) araçlar tam hesaplanıyor ve çiziliyor; uzaktaki ~4.000 araç yarım saniyede bir yeniden sınıflanıyor, aradaki karelerde hiç gezilmiyor.
+- Ölçüm (bulut işlemcisi): trafik betiği 13 → 5 ms, araç çizimi 4 → 0,7 ms. Hayalet modda araçlar artık kameranın çevresinde görünüyor.
+- Risk: uzaktan yaklaşan bir araç en geç 0,5 sn içinde tam benzetime geçer; sınırda bir an duraksayabilir.
+- Kapatma: `world/trafik_lod.gd` ENABLED (v461 ile birlikte kapanır) ya da `world3d/world3d.gd` SIKISTIR (yalnız çizim).
+
 ## v463 — 14.12.2026 (test bekliyor)
 - Şehir parçaları artık karelere bölünerek kuruluyor: yürürken, araçla ya da hayalet modda hızlı giderken yeni sokak yüklenince oyun takılmıyor (eskiden yoğun bir semt parçası tek karede ~28 ms yiyordu).
 - Ekran kartı yükü azaldı: haritadaki bütün camiler ve simge yapılar tek bir 4 milyon üçgenlik parçaydı (biri görününce hepsi çiziliyor, gölgede tekrar işleniyordu); artık 256 m'lik bölgelere ayrılmış, yalnız görünenler çiziliyor. Görünmeyen ~4.400 trafik aracı da artık hiç çizilmiyor.

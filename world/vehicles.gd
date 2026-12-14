@@ -23,6 +23,10 @@ const LOD = preload("res://world/trafik_lod.gd")   # v461 akıcılık: uzak ara�
 var yakin: Array = []      # v461: odağa YAKIN_PX içindeki araçlar (her kare yenilenir; taksi/dolmuş taramaları kullanır)
 var _kare: int = 0
 var lod_fp = null            # v461: LOD odağı (world3d yazar: oyuncu ya da hayalet kamera); yoksa focus
+var tam: Array = []        # v464: tam benzetilen (yakın + acil) araçlar; world3d bunları çizer
+var seyrek: Array = []     # v464: uzak araçlar (LOD.ilerlet)
+var _sinif_t: float = 0.0
+var _sinif_n: int = -1
 var _rng := RandomNumberGenerator.new()
 
 # vehicles.png atlas bölgeleri (hepsi yukarı bakar)
@@ -118,6 +122,21 @@ func _add(path_i: int, src: Rect2, speed: float, lane: float) -> void:
 		"speed": speed, "src": src, "lane": lane, "wait": 0.0, "honk_cd": 0.0})
 
 
+# v464: araçları yakın (tam benzetim) / uzak (seyrek) diye ayırır; sıra numarası (_i) burada yazılır.
+func _sinifla(lfp: Vector2) -> void:
+	_sinif_t = LOD.SINIF_S
+	_sinif_n = vehicles.size()
+	tam.clear()
+	seyrek.clear()
+	for i in vehicles.size():
+		var v: Dictionary = vehicles[i]
+		v["_i"] = i
+		if LOD.uzak(v, lfp) and not bool(v.get("acil", false)):
+			seyrek.append(v)
+		else:
+			tam.append(v)
+
+
 # Yol üzerinde s uzaklığındaki nokta ve yön
 func _sample(p: Dictionary, s: float) -> Array:
 	var pts: PackedVector2Array = p["pts"]
@@ -141,26 +160,33 @@ func _process(delta: float) -> void:
 	var lfp: Vector2 = lod_fp if lod_fp != null else fp
 	_kare += 1
 	yakin.clear()
-	for v0 in vehicles:
-		if lod_on and LOD.uzak(v0, lfp):
-			continue                       # v461: uzak araç kuyruk hesabına girmez
+	var liste: Array = vehicles
+	if lod_on:
+		# v464: yakın/uzak sınıflaması 0,5 sn'de bir (her kare 4.400 aracı gezmek yerine); uzaklar her kare 1/ADIM'i kayar
+		_sinif_t -= delta
+		if _sinif_t <= 0.0 or vehicles.size() != _sinif_n:
+			_sinifla(lfp)
+		liste = tam
+		var n_u: int = seyrek.size()
+		var j: int = _kare % LOD.ADIM
+		while j < n_u:
+			var vu: Dictionary = seyrek[j]
+			LOD.ilerlet(self, vu, paths[int(vu["path"])], delta * float(LOD.ADIM))   # v461: uzakta yalnız yol boyunca kayar
+			j += LOD.ADIM
+	else:
+		for i0 in vehicles.size():
+			(vehicles[i0] as Dictionary)["_i"] = i0
+	for v0 in liste:
 		var key: int = int(v0["path"]) * 2 + (1 if float(v0["dir"]) > 0.0 else 0)
 		if not by_path.has(key):
 			by_path[key] = []
 		(by_path[key] as Array).append(v0)
 	var acil: Array = []
-	for v1 in vehicles:
+	for v1 in liste:
 		if bool(v1.get("acil", false)):
 			acil.append(v1)
-	var vi: int = -1
-	for v in vehicles:
-		vi += 1
-		v["_i"] = vi                       # v461: yakın listeden gelen tarama araç sırasını bilsin
+	for v in liste:
 		var p: Dictionary = paths[int(v["path"])]
-		if lod_on and LOD.uzak(v, lfp) and not bool(v.get("acil", false)):
-			if (vi + _kare) % LOD.ADIM == 0:
-				LOD.ilerlet(self, v, p, delta * float(LOD.ADIM))   # v461: uzakta yalnız yol boyunca kayar
-			continue
 		var smp = _sample(p, float(v["s"]))
 		var pos: Vector2 = smp[0]
 		v["_p"] = pos

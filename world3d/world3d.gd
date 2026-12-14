@@ -1295,6 +1295,9 @@ func _update_vehicles() -> void:
 		hide_v = metrobus_ici.hidden_vehicle()  # v106: metrobüste içeriden bakarken
 	if hide_v.is_empty():
 		hide_v = main.taksi.hidden_vehicle()    # v108: sokakta durdurulan taksi yolculuk boyunca kalkışta bekler, gizli
+	if SIKISTIR and TLOD.ENABLED and main.traffic.get("tam") != null and main.traffic.focus != null:
+		_araclari_ciz_yakin(p3(city.focus_px, 0.0), hide_v)   # v464: yalnız yakın araçlar gezilir
+		return
 	for k in VEH_KINDS:
 		var mm2: MultiMesh = (veh_mms[k] as MultiMeshInstance3D).multimesh
 		var slots2: Array = _veh_slots[k]
@@ -1342,6 +1345,43 @@ func _update_vehicles() -> void:
 		_veh_gizli[k] = gz
 		if SIKISTIR:
 			mm2.visible_instance_count = c            # v463: gizli araçlar hiç çizilmez (eskiden 4.400 araç sıfır boyutla çiziliyordu)
+
+
+# v464: yalnız tam benzetilen (yakın) araçlar gezilir (her kare 4.400 araç yerine birkaç yüz); her tür MultiMesh'ine
+#  sıkışık yazılır, visible_instance_count = görünen sayısı. me: oyuncu ya da hayalet kamera odağı.
+func _araclari_ciz_yakin(me: Vector3, hide_v: Dictionary) -> void:
+	var say: Dictionary = {}
+	for v in main.traffic.tam:
+		var vv: Dictionary = v
+		var i: int = int(vv.get("_i", -1))
+		if i < 0 or i >= _veh_kind.size():
+			continue
+		var kc: Array = _veh_kind[i]
+		var k: String = String(kc[0])
+		if k == "tram" and TV3.ENABLED:
+			continue                                  # v107: T1 eklemli gövdeyle çizilir (tramvay3d.gd)
+		if not hide_v.is_empty() and is_same(vv, hide_v):
+			continue
+		var y: float = WATER_Y if k == "vapur" or k == "araba_vapur" or k == "halic_vapur" else 0.0
+		var pose: Array = main.traffic.pose_of(vv)
+		var w: Vector3 = p3(pose[0], y)
+		if w.distance_to(me) > CULL_M * 1.5:
+			continue
+		var vxf: Transform3D = Transform3D(TR.tilt(w, yaw_of(pose[1]), 2.0), w)   # v56: yokuşa yatık
+		if k == "halic_vapur":
+			vxf = HV.xf(vxf)                          # v92
+		if y == WATER_Y and DLG.ENABLED and not (main.vapur.riding and w.distance_to(me) < 60.0):
+			vxf = DLG.gemi(vxf, 32.0 if k != "halic_vapur" else 22.0, 9.0, 1.0)   # v277
+		var mm: MultiMesh = (veh_mms[k] as MultiMeshInstance3D).multimesh
+		var c: int = int(say.get(k, 0))
+		if c >= mm.instance_count:
+			continue
+		var bc: Color = kc[1]
+		mm.set_instance_transform(c, vxf)
+		mm.set_instance_custom_data(c, Color(bc.r, bc.g, bc.b, float(vv.get("_isik_a", 1.0))))
+		say[k] = c + 1
+	for k2 in VEH_KINDS:
+		(veh_mms[k2] as MultiMeshInstance3D).multimesh.visible_instance_count = int(say.get(k2, 0))
 
 
 func _update_items() -> void:
