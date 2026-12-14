@@ -12,9 +12,10 @@ const EKES = preload("res://world3d/elektrik_kesinti3d.gd")   # v245
 const T_STREET: int = 1
 const T_ROAD: int = 5
 const NB: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
-const POOL: Array = [0, 8, 16]               # kaliteye göre lamba ışığı sayısı
-const SHADOW_M: Array = [80.0, 140.0, 220.0]
-const QNAME: Array = ["Düşük", "Orta", "Yüksek"]
+const POOL: Array = [0, 8, 16, 24]           # kaliteye göre lamba ışığı sayısı (v462: Ultra 24)
+const SHADOW_M: Array = [80.0, 140.0, 220.0, 220.0]   # v462 Ultra: golge_kalite3d ×1,35 uygular
+const QNAME: Array = ["Düşük", "Orta", "Yüksek", "Ultra"]
+const ULTRA = preload("res://world3d/ultra3d.gd")   # v462 Ultra kademesi + anizotropi (ULTRA.ENABLED)
 const LAMP_COL: Color = Color(1.0, 0.82, 0.58)
 const MED_LIGHTS: bool = true                # v46 H8b: refüj direklerine de ışık (false: yalnız sokak lambaları)
 
@@ -31,8 +32,8 @@ func setup(w3d) -> void:
 		return
 	var st = w.main.settings if w.main != null else null
 	if st != null and st.get("quality") != null:
-		quality = clampi(int(st.get("quality")), 0, 2)
-	for i in POOL[2]:
+		quality = clampi(int(st.get("quality")), 0, 3)
+	for i in POOL[3]:
 		var l: OmniLight3D = OmniLight3D.new()
 		# v394 (kullanıcı 10.12 "ışıklandırma bir garip"): eski 10 m / 1.4 sönüm lambanın dibini beyaza patlatıp 5 m ötede
 		# karanlığa düşüyordu (beyaz masa, araç tavanı yanıp hale saçıyordu). Şimdi daha geniş, daha yumuşak, daha az parlak.
@@ -48,7 +49,7 @@ func setup(w3d) -> void:
 
 
 func set_quality(q: int) -> void:
-	quality = clampi(q, 0, 2)
+	quality = clampi(q, 0, 3)
 	if not ENABLED or w == null or w.env == null:
 		return
 	var env: Environment = w.env
@@ -71,17 +72,18 @@ func set_quality(q: int) -> void:
 	var vp: Viewport = get_viewport()
 	if vp != null:
 		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if quality >= 1 else Viewport.SCREEN_SPACE_AA_DISABLED
-		vp.msaa_3d = Viewport.MSAA_2X if quality >= 2 else Viewport.MSAA_DISABLED
+		vp.msaa_3d = Viewport.MSAA_2X if quality == 2 or (quality >= 3 and not ULTRA.ENABLED) else Viewport.MSAA_DISABLED   # v462 Ultra: FSR 2 doğal AA
 	for i in _lights.size():
 		var l: OmniLight3D = _lights[i]
 		if i >= POOL[quality]:
 			l.visible = false
 	if w.get("gfx") != null:
 		w.gfx.uygula(quality)                 # v171: ek görüntü katmanı kaliteyi izler
+	ULTRA.uygula(w, vp, quality)              # v462: Ultra (SDFGI, SSR, pozlama) + her kademede anizotropi
 
 
 static func quality_name(q: int) -> String:
-	return String(QNAME[clampi(q, 0, 2)])
+	return String(QNAME[clampi(q, 0, 3)])
 
 
 # h saat, elev güneş yüksekliği (-1..1), day 0..1 (world3d._update_daylight).
@@ -101,6 +103,7 @@ func update(h: float, elev: float, day: float) -> void:
 	w.env.ambient_light_color = Color(0.62, 0.68, 0.86).lerp(Color(1.0, 0.92, 0.84), day)
 	w.env.tonemap_exposure = lerpf(1.25, 1.05, day)     # gece biraz açık: karanlıkta da şehir okunsun
 	w.env.adjustment_saturation = 1.08 + low * 0.12 - _night * 0.12
+	ULTRA.guncelle(w)                         # v462: iç mekânda SDFGI kapalı, Ultra'da SSR açık
 	_update_lamps()
 
 

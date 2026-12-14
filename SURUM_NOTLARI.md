@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v462 — 14.12.2026 (test bekliyor)
+- Yeni grafik kademesi **Ultra** (Esc → G: Düşük / Orta / Yüksek / Ultra), güçlü ekran kartları için: güneş ve gök ışığı duvardan duvara seker (SDFGI), cam ve cilalı taş kuru havada da yansıtır, gölgeler 8192 atlasla yumuşak, kapalı yerden aydınlığa çıkınca göz kısa süre kamaşır (otomatik pozlama), 24 sokak lambası ışığı.
+- Ultra'da kenar yumuşatma "otomatik"te FSR 2 doğal çözünürlükte: ince çizgiler, korkuluklar ve pencere kenarları kıpırdamaz. Esc → O satırı "otomatik" oldu (eski "kapalı"); elle TAA/FSR seçimi aynı.
+- Her kademede zemin dokuları net: asfalt, kaldırım taşı ve sıva yere yatık bakışta bulanıklaşmaz (anizotropik süzme Düşük 2x … Ultra 16x). Ekran kenarındaki renk kayması azaldı, Ultra'da film greni hafif.
+- Test: Esc → G ile Ultra seç, F3 ile FPS'e bak. Gündüz dar sokakta gölgedeki duvarlar sıcak yansıma almalı; Kapalıçarşı'dan çıkarken görüntü bir an parlamalı; iç mekâna girince ışık bozulmamalı.
+- Risk: SDFGI ilk saniyelerde ve hızlı uçarken ışığı geç toparlayabilir; Ultra genel parlaklığı biraz değiştirebilir (göz uyumu ±0,7 EV ile sınırlı).
+- Kapatma: `world3d/ultra3d.gd` ENABLED = false (Ultra seçili kalsa da Yüksek gibi çizer).
+
 ## v461 — 14.12.2026 (test bekliyor)
 - Oyun daha akıcı: gerçek ölçekli İstanbul'da ~4.400 trafik aracı var ve her karede hepsi tam hesaplanıyordu. Artık oyuncudan (ya da hayalet kameradan) 375 m'den uzak araçlar sekiz karede bir, yalnız yolları boyunca ilerliyor; yaklaşınca ışıkta durma, kuyruk, kavşak gibi tam davranışa dönüyor.
 - 3D'de uzak araçlar her karede yeniden konumlanmıyor, bir kez gizleniyor. Taksi/dolmuş "geliyor" yazısı ve otobüs, tramvay, metrobüs, vapur kapı katmanları yalnız yakındaki ya da toplu taşıma araçlarını tarıyor.

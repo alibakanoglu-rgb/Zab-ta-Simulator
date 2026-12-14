@@ -11,7 +11,8 @@ extends RefCounted
 #  (viewport doğal çözünürlükte, TAA kapalı).
 
 const ENABLED: bool = true
-const AD: Array = ["kapalı", "TAA", "FSR 1 (%77)", "FSR 2 (%67)"]
+const AD: Array = ["otomatik", "TAA", "FSR 1 (%77)", "FSR 2 (%67)"]   # v462: 0 = kaliteye göre (Ultra'da FSR 2 %100)
+const ULTRA = preload("res://world3d/ultra3d.gd")
 
 
 static func ad(mod: int) -> String:
@@ -41,6 +42,13 @@ static func uygula(vp: Viewport, mod: int, kalite: int) -> void:
 			vp.use_taa = false
 			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
 		_:
+			if kalite >= 3 and ULTRA.ENABLED:
+				vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2   # v462 Ultra: doğal çözünürlükte FSR 2 = en iyi kenar yumuşatma
+				vp.scaling_3d_scale = 1.0
+				vp.fsr_sharpness = 0.2
+				vp.use_taa = false
+				vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+				return
 			vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 			vp.scaling_3d_scale = 1.0
 			vp.use_taa = false

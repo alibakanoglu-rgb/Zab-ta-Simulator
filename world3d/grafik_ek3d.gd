@@ -69,8 +69,9 @@ func update(h: float, elev: float, day: float) -> void:
 	var yagmur: bool = w.main != null and w.main.weather != null and bool(w.main.weather.raining)
 	var gece: float = 1.0 - day
 	_mat.set_shader_parameter("vinyet", 0.26 + gece * 0.16 + (0.05 if yagmur else 0.0))
-	_mat.set_shader_parameter("gren", 0.016 + gece * 0.012)
-	_mat.set_shader_parameter("sapma", 0.0009 if _q == 1 else 0.0014)
+	var ultra: bool = preload("res://world3d/ultra3d.gd").ultra()
+	_mat.set_shader_parameter("gren", (0.006 + gece * 0.006) if ultra else (0.016 + gece * 0.012))   # v462 Ultra: daha temiz görüntü
+	_mat.set_shader_parameter("sapma", 0.0005 if ultra else 0.0009)   # v462: Yüksek'te 0.0014 kenarları bulandırıyordu
 	RD.uygula(_mat, h, yagmur)                 # v181: saate göre renk derecelendirme (RD.ENABLED)
 	if _q >= 2 and AGIR and w.env != null:
 		var low: float = clampf(1.0 - elev / 0.38, 0.0, 1.0) * clampf(day * 1.6, 0.0, 1.0)

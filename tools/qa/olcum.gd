@@ -4,7 +4,8 @@ extends Node
 # Ayar dosyasına yazmaz. V-Sync kapatılır (gerçek kare süresi). Çıktı: "OLCUM ..." satırları + user://olcum_k<kalite>.txt
 #  1) Galatasaray'da yerden 1,8 m, 8 sn durgun: kare süresi (medyan/p95/p99/en kötü), GPU/CPU çizim ms, çizim çağrısı, üçgen, VRAM
 #  2) Galatasaray → Taksim 40 m/sn uçuş, 12 sn: parça yükleme takılmaları (33 ms üstü kare sayısı)
-#  3) Betik profili 120 kare: en pahalı 15 betik (ms/kare)
+#  3) Dört görüntü (İstiklal, Ayasofya, Karaköy havadan, Kadıköy): user://olcum_k<kalite>_<ad>.png (1280x720)
+#  4) Betik profili 120 kare: en pahalı 15 betik (ms/kare)
 var m
 var _t: int = 0
 var _faz: String = "yukle"
@@ -23,6 +24,13 @@ var _b: Vector2 = Vector2.ZERO
 var _dugum: Array = []
 var _top: Dictionary = {}
 var _pk: int = 0
+var _fi: int = 0
+# görüntüler: [ad, x %, y %, yerden m, ileri yön, eğim]
+const FOTO: Array = [
+	["istiklal", 31.35, 47.07, 1.8, Vector2(0.81, -0.59), 0.02],
+	["ayasofya", 32.70, 62.45, 1.8, Vector2(0.0, -1.0), -0.12],
+	["karakoy_hava", 30.59, 55.2, 70.0, Vector2(-0.3, -1.0), 0.35],
+	["kadikoy", 53.88, 71.57, 1.8, Vector2(-1.0, 0.0), 0.02]]
 
 
 func _ready() -> void:
@@ -46,12 +54,12 @@ func _yuzde(p: Vector2) -> Vector2:
 	return Vector2(p.x / 100.0 * Game.world_size.x, p.y / 100.0 * Game.world_size.y)
 
 
-func _yerlestir(px: Vector2, yer: float, ileri: Vector2) -> void:
+func _yerlestir(px: Vector2, yer: float, ileri: Vector2, egim: float = 0.04) -> void:
 	var h = m.w3d.hayalet
 	var HTR = preload("res://world3d/terrain3d.gd")
 	h.pos = Vector3(px.x / 8.0, (HTR.at(px.x / 8.0, px.y / 8.0) if HTR.active() else 0.0) + yer, px.y / 8.0)
 	m.w3d.yaw = atan2(-ileri.x, -ileri.y)
-	m.w3d.pitch = 0.04
+	m.w3d.pitch = egim
 	m.player.position = px
 
 
@@ -146,16 +154,32 @@ func _process(delta: float) -> void:
 			_yerlestir(_a + yon * minf(_faz_t * 40.0 * 8.0, _a.distance_to(_b)), 3.0, yon)
 			if _faz_t > 12.0:
 				_istatistik("ucus")
-				_faz = "betik"
+				_faz = "foto"
 				_faz_t = 0.0
+				_fi = 0
+				_foto_kur()
+		"foto":
+			if _faz_t > 5.0:
+				var img: Image = get_viewport().get_texture().get_image()
+				img.resize(1280, 720, Image.INTERPOLATE_LANCZOS)
+				var yol: String = "user://olcum_k%d_%s.png" % [int(m.settings.quality), String(FOTO[_fi][0])]
+				img.save_png(yol)
+				_yaz("foto " + ProjectSettings.globalize_path(yol))
+				_fi += 1
+				_faz_t = 0.0
+				if _fi < FOTO.size():
+					_foto_kur()
+				else:
+					_faz = "betik"
+		"betik":
+			if _dugum.is_empty():
 				var st: Array = [m]
 				while not st.is_empty():
-					var n: Node = st.pop_back()
-					for c in n.get_children():
+					var nd: Node = st.pop_back()
+					for c in nd.get_children():
 						st.append(c)
-					if n.get_script() != null and (n.is_processing() or n.is_physics_processing()):
-						_dugum.append(n)
-		"betik":
+					if nd.get_script() != null and (nd.is_processing() or nd.is_physics_processing()):
+						_dugum.append(nd)
 			_pk += 1
 			for n in _dugum:
 				if not is_instance_valid(n):
@@ -181,3 +205,8 @@ func _process(delta: float) -> void:
 				if f != null:
 					f.store_string("\n".join(_sonuc))
 				get_tree().quit()
+
+
+func _foto_kur() -> void:
+	var f: Array = FOTO[_fi]
+	_yerlestir(_yuzde(Vector2(float(f[1]), float(f[2]))), float(f[3]), (f[4] as Vector2).normalized(), float(f[5]))

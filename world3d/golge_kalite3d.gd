@@ -42,7 +42,7 @@ func _kalite() -> int:
 		return clampi(SECIM, 0, 3)
 	if w == null or w.atmo == null:
 		return 1
-	return clampi(int(w.atmo.quality), 0, 2)
+	return clampi(int(w.atmo.quality), 0, 3)   # v462: grafik Ultra → gölge Ultra
 
 
 # v362: ayar ekranındaki yazı

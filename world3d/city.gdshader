@@ -7,10 +7,10 @@ uniform float night = 0.0;
 uniform float wet = 0.0;                 // yağmur: 0 kuru, 1 sırılsıklam (rain_look3d.gd)
 uniform vec4 kuru_alan = vec4(0.0);      // v407: x0,z0,x1,z1 (m) üstü örtülü alan: zemin ıslanmaz (Kapalıçarşı tonozu, kapalicarsi_dis3d.gd)
 uniform float doku = 0.0;                // v33 H3: 1 ise sıva/taş/asfalt/grafiti dokuları (doku3d.gd)
-uniform sampler2D siva_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D tas_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D asfalt_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D grafiti_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D siva_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tas_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D asfalt_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D grafiti_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // v462 anizotropik (ultra3d.gd)
 uniform sampler2D arazi_tex : filter_linear, repeat_disable;   // v56 H6b tepe yükseklikleri (terrain3d.gd)
 uniform float arazi_on = 0.0;
 uniform vec2 arazi_boyut = vec2(1.0, 1.0);
