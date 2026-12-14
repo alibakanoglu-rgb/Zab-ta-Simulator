@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v455 — 14.12.2026 (test bekliyor)
+- Haritaya kilise yapı türü geldi: bazilika gövdesi, kiremit ya da kurşun çatı, çokgen apsis, kemerli pencere sıraları, batı kapısı ve gül pencere, gerekirse çan kulesi, kubbe ve revaklı atrium.
+- Aya İrini (Topkapı Sarayı birinci avlusu) gerçek ölçüsüyle: tuğla ve taş bantlı 57 x 32 m gövde, 15 m çaplı yüksek kasnaklı kubbe (20 pencere), batıda basık ikinci kubbe ve 43 m'lik atrium.
+- Kumkapı Meryem Ana (Ermeni Patrikhanesi) kilisesi batı girişindeki çan kulesiyle, Ortaköy Surp Krikor Lusavoriç kilisesi yamaçta yerinde (ikisinin ölçüsü kaynakta yok, izden tahmini).
+- Kiliseler de camiler gibi çevresi açılmış avluda durur, M haritasında mekân olarak görünür, içlerine henüz girilemez.
+- Test: F7 hayalet modu → Topkapı Sarayı girişinin yanına (Ayasofya'nın kuzeydoğusu), Kumkapı'ya ve Ortaköy'e uç; çatıya, kubbeye, çan kulesine ve apsise bak.
+- Kapatma: `world3d/kilise3d.gd` ENABLED = false (kiliseler eski taş bloğa döner); tek kilise için `data/camiler.json` kaydını sil (mekânlar 7150-7152).
+
 ## v454 — 14.12.2026 (test bekliyor)
 - Altunizade'deki Marmara İlahiyat Camii gerçek ölçüsüyle: 35 m çaplı ve 35 m yüksekliğinde beyaz kubbe, kıble tarafında 57,8 m'lik iki minare, önünde avlu.
 - Ümraniye Atakent Alparslan Camii ve Şişli Kuştepe Merkez Camii mahalle camisi olarak yerinde (adlar harita kayıtlarıyla doğrulandı; ölçüleri bulunamadığı için gövde izden tahmini).

@@ -24,6 +24,9 @@ import json
 import math
 import sys
 from pathlib import Path
+# v455: camiler.json'da "tur": "kilise" kayıtları cami gibi yerleşir (cami_plan.clear)
+import json as _js
+KILISE = {k for k, v in _js.load(open(Path(__file__).resolve().parent.parent / 'data' / 'camiler.json', encoding='utf-8')).items() if isinstance(v, dict) and v.get('tur') == 'kilise'}
 
 import numpy as np
 from PIL import Image
@@ -89,7 +92,7 @@ def denetle(bolge, ayrinti, duzelt=False):
 		iz, _ = ayak_izi(ad, int(v.get("t", 2)))
 		if "pier" in v:
 			iz = None                 # Haliç iskelesi: köşk suda, yeri iskele_yerlestir.py denetler
-		if "Camii" in ad or ad.startswith("Ayasofya"):
+		if "Camii" in ad or ad.startswith("Ayasofya") or ad in KILISE:
 			iz = None                 # v405: cami ayak izi gerçek ölçüde; altındaki bina karoları oyunda cami_plan.clear ile açılır
 		if iz:
 			cx = v["x"] / 100.0 * ms[0] * TILE_M
@@ -111,7 +114,7 @@ def denetle(bolge, ayrinti, duzelt=False):
 			if v.get("c") == "landmark" and min(x, y, W - 1 - x, H - 1 - y) < 12:
 				ekle(uyari, "U4 harita kenarında simge yapı", f"{etiket} ({x},{y})")
 		# H2 mekân karosu (simge karosu kendi yapısıdır)
-		cami_ = "Camii" in ad or ad.startswith("Ayasofya")   # v447: cami noktası oyunda cami_plan.clear ile avluya taşınır
+		cami_ = "Camii" in ad or ad.startswith("Ayasofya") or ad in KILISE   # v455 kiliseler de cami_plan ile açılır   # v447: cami noktası oyunda cami_plan.clear ile avluya taşınır
 		if t in (BUILD, WATER, LOCKED) and not (t == WATER and v.get("c") == "ulasim") and not (t == BUILD and cami_):
 			ekle(uyari, "U5 mekân noktası bina/su karosunda (H3 yoksa yanından erişilir)", f"{etiket}: karo {t} ({x},{y})")
 		# H3 erişim: mekânın kendisi ya da 1 karo çevresi ana ağda olmalı

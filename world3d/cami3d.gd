@@ -13,6 +13,7 @@ const LD = preload("res://world3d/landmark_detail3d.gd")
 const TR = preload("res://world3d/terrain3d.gd")
 const CM = preload("res://world3d/cami_malzeme.gd")
 const AZ = preload("res://world3d/avlu_zemin3d.gd")     # v411 avlu taş döşemesi (AZ.ENABLED)
+const KL = preload("res://world3d/kilise3d.gd")      # v455 kilise gövdesi
 const CK = preload("res://world3d/cami_kandil3d.gd")    # v410 şerefe kandilleri + Ramazan mahyası (CK.ENABLED)
 const LEAD: Color = Color(0.52, 0.58, 0.63)
 const DARK: Color = Color(0.12, 0.13, 0.15)
@@ -39,9 +40,12 @@ static func build(L, v: Dictionary) -> void:
 	var org: Vector2 = CP.to_px(pl, 0.0, 0.0) / CP.M_PX
 	var gy: float = TR.at(org.x, org.y)
 	var before: int = L.get_child_count()
-	CK.basla()
-	_body(L, s)
-	CK.mahya(L, String(v.get("n", "")))
+	if String(s["tur"]) == "kilise":
+		KL.govde(L, s)                     # v455 kilise (kilise3d.gd ENABLED)
+	else:
+		CK.basla()
+		_body(L, s)
+		CK.mahya(L, String(v.get("n", "")))
 	var pivot: Node3D = Node3D.new()
 	pivot.position = Vector3(org.x, gy, org.y)
 	pivot.rotation.y = float(pl["yaw"])

@@ -4,7 +4,7 @@ Otonom oturumlar her seferinde **SIRADAKİ** listesinin en üstündeki işi alı
 
 ## ACİL (kullanıcının bildirdiği hatalar — önce bunlar)
 - **GERÇEK ÖLÇEKLİ İSTANBUL devamı (v443'te varsayılan oldu; Ali'nin test geri bildirimi bekleniyor):** üretim zinciri `data/istanbul_gercek/manifest.json` "uretim" (tools/harita/), QA `data/istanbul_gercek/qa/rapor.md`. Kalan: Ali'nin fotoğraflı geri bildirimi; şehir dışı bağlantı hatları dis1-4 (havalimanı/otogar kapsam dışında); Yemiş–Kasımpaşa vapuru (vapur9) iki köprü arasında kaldı; eski haritaya ayarlı modüllerin (cami_plan avlu açma, blok_ac, sokak_tipleri, pazar tezgâhları) gerçek veride Godot'ta tek tek gözden geçirilmesi; OSM'de katı olmayan binalarda kat tahmini (bina.png R=0) semt kuralıyla — Ali'ye göre ayar.
-- **Gerçek haritada modelsiz büyük dinî yapılar:** camiler bitti (v447-v454, 17 cami). Kalan kiliseler ayrı yapı türü ister (bazilika/çan kulesi; `world3d/` altında ayrı modül + `ENABLED`): Aya İrini (956,1892), Kumkapı Meryem Ana/Surp Vortvots (683,1992), Surp Krikor (1567,1108). Ad eşleme: Overture places ibadet yeri noktası (`christian_place_of_worship`); konum bina.png G=8 bileşen merkezi; mekân iki venues.json + `tools/istanbul_gercek.py` GERCEK (örnek v453-v454).
+- **Kiliseler devamı (v455 `world3d/kilise3d.gd`, kayıt `data/camiler.json` "tur": "kilise"):** kalan: haritadaki küçük kilise izleri (Kumkapı Panayia Elpida, Kuzguncuk Surp Krikor Lusavoriç ~41.0367,29.0303, Beyoğlu kiliseleri) için Overture `christian_place_of_worship` taraması; kilise içi (ic_sablon); Aya İrini apsis/atrium ölçüsü Ali görünce ayar.
 - **Şehir planı (Ali 12.12) kalan:** Ali'nin v421-v426 sonrası fotoğraflı geri bildirimi bekleniyor (gelince buraya). Araç: `tools/sehir_plan.py` (v422).
 
 ## SIRADAKİ

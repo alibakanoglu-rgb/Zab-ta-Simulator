@@ -10,6 +10,7 @@ extends RefCounted
 # KAPATMA: ENABLED = false → v368 cami biçimleri ve karolar (landmark_detail3d.mosque).
 
 const ENABLED: bool = true
+const KL = preload("res://world3d/kilise3d.gd")
 const M_PX: float = 8.0               # 1 m = 8 px
 const TILE_PX: float = 48.0           # 1 karo = 6 m
 const BAD: Array = [0, 5, 6, 7, 8]    # su, cadde, ray, köprü, rıhtım: caminin altına gelmesin
@@ -24,7 +25,16 @@ static var _loaded: bool = false
 
 
 static func is_cami(n: String) -> bool:
-	return n.contains("Camii") or n.begins_with("Ayasofya")
+	return n.contains("Camii") or n.begins_with("Ayasofya") or is_kilise(n)
+
+
+# v455: camiler.json'da "tur": "kilise" olan kayıtlar aynı yerleşimi (karo açma, kapı, çarpışma) kullanır; çizim kilise3d.gd.
+static func is_kilise(n: String) -> bool:
+	if not KL.ENABLED:
+		return false
+	_load()
+	var e: Variant = _db.get(n, null)
+	return e is Dictionary and String((e as Dictionary).get("tur", "")) == "kilise"
 
 
 static func _load() -> void:
@@ -79,7 +89,9 @@ static func spec(n: String, tier: int) -> Dictionary:
 		"avlu": avlu, "sc": sc, "minare": mn, "kaide": kaide, "kwd": kwd, "renk": String(e.get("renk", "tas")),
 		"cati": cati, "coklu": int(e.get("coklu", 1)), "sira": int(e.get("sira", 1)), "eksen2": bool(e.get("eksen2", false)),
 		"payanda": bool(e.get("payanda", false)), "hazire": bool(e.get("hazire", false)),
-		"pencere": int(e.get("pencere", clampi(int(dd * 1.15), 12, 40))), "z0": z0}
+		"pencere": int(e.get("pencere", clampi(int(dd * 1.15), 12, 40))), "z0": z0,
+		"tur": String(e.get("tur", "cami")), "can": float(e.get("can", 0.0)), "duvar": float(e.get("duvar", 0.0)),
+		"hac": bool(e.get("hac", true)), "ikinci": bool(e.get("ikinci", false)), "cati_renk": String(e.get("cati_renk", "kiremit"))}
 
 
 # Yerel dikdörtgenler [cx, cz, yarı_x, yarı_z] (yerel +Z = kıble). İlk öğe harim.
