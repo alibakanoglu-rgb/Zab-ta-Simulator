@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v470 — 14.12.2026 (test bekliyor)
+- Taksim'deki Aya Triada Kilisesi gerçek yerinde: yüksek kasnaklı kubbe (12 pencere), giriş cephesinin iki yanında çinko kubbeli iki çan kulesi, kesme taş.
+- İstiklal'deki Sent Antuan Kilisesi: kırmızı tuğla, taş bantlı, 50 m'lik nef ve batıda yüksek çan kulesi; caddeden apartmanların arasından görünür.
+- Kumkapı Panayia Elpida Kilisesi: kubbeli, iki çan kuleli taş kilise, meyhanelerin hemen arkasında.
+- Kilise modeline iki kule ve kubbeli kule seçeneği eklendi; önceki kiliseler değişmedi.
+- Riskler: ölçüler (Sent Antuan dışında) kaynakta yok, bina izinden tahmini; Ataşehir'deki iki adsız iz ve Beşiktaş Panayia, Overture'da adı çelişkili olduğu için bu sürümde yok.
+- Kapatma: `world3d/kilise3d.gd` ENABLED = false (bütün kiliseler eski taş bloğa döner).
+
 ## v469 — 14.12.2026 (test bekliyor)
 - Denizdeki dama deseni gitti: beş düzgün dalganın girişimi havadan bakınca 20-30 m'lik açık/koyu kareler yapıyordu; dalga cepheleri artık düzensiz, dalga yüksekliğinin renge etkisi yarıya indi.
 - Ultra'da gölgede kalan cepheler simsiyah çıkıyordu (senin kartındaki v466 görüntüsünde Yüksek daha iyi görünüyordu). Sebep SDFGI; Ultra'da kapatıldı. Ultra'nın keskin gölge, tam çözünürlüklü SSAO/SSIL, sürekli yansıma ve FSR 2 kenar yumuşatması duruyor, ekran kartı yükü de azaldı.

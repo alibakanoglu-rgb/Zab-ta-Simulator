@@ -5,7 +5,7 @@ extends RefCounted
 # Gövde: üç nefli bazilika kutusu, kırma/beşik çatı (PrismMesh), çokgen apsis + yarım kubbe, yan duvarlarda
 # iki sıra kemerli pencere (galeri katı), batı cephesinde çift kanatlı kapı ve gül pencere; "D" > 0 ise
 # yüksek kasnaklı kubbe (Aya İrini: 20 pencereli kasnak, haç kollarında beşik çatılar, batıda basık ikinci kubbe);
-# "can" > 0 ise batı köşesinde açık çan katlı kule; "avlu" varsa revaklı atrium (tek eğimli revak çatısı).
+# "can" > 0 ise batı köşesinde açık çan katlı kule ("can_cift": iki köşede, "can_kubbe": piramit yerine çinko kubbe, v470); "avlu" varsa revaklı atrium (tek eğimli revak çatısı).
 # KAPATMA: ENABLED = false → kilise kayıtları cami sayılmaz, yerlerinde eski taş blok kalır.
 
 const ENABLED: bool = true
@@ -130,23 +130,31 @@ static func govde(L, s: Dictionary) -> void:
 	gul.rotation.x = PI * 0.5
 	# çan kulesi: batı köşesinde kare gövde, açık çan katı, piramit külah, haç
 	var can: float = float(s.get("can", 0.0))
+	var yanlar: Array = [1.0, -1.0] if bool(s.get("can_cift", false)) else [1.0]
 	if can > 0.0:
-		var ke: float = clampf(can * 0.17, 3.6, 5.5)
-		var kx: float = w * 0.5 - ke * 0.5
-		var kc: Vector3 = Vector3(kx, 0, bati - ke * 0.5 + 0.4)
-		var govde_h: float = can * 0.68
-		_b(L, kc + Vector3(0, govde_h * 0.5, 0), Vector3(ke, govde_h, ke), col)
-		_b(L, kc + Vector3(0, govde_h + 0.2, 0), Vector3(ke + 0.5, 0.4, ke + 0.5), col.darkened(0.12))
-		var ckh: float = can * 0.17
-		for cx in [-1.0, 1.0]:
-			for cz in [-1.0, 1.0]:
-				_b(L, kc + Vector3(float(cx) * (ke * 0.5 - 0.35), govde_h + 0.4 + ckh * 0.5, float(cz) * (ke * 0.5 - 0.35)), Vector3(0.7, ckh, 0.7), col)
-		L._add(L._cyl(ke * 0.18, ke * 0.2, ke * 0.3, 10), kc + Vector3(0, govde_h + 0.4 + ckh * 0.55, 0), ALTIN.darkened(0.3))   # çan
-		_b(L, kc + Vector3(0, govde_h + 0.6 + ckh, 0), Vector3(ke + 0.4, 0.4, ke + 0.4), col.darkened(0.12))
-		var kulah_h: float = can - govde_h - ckh - 0.8
-		var kul: MeshInstance3D = L._add(L._cyl(0.05, ke * 0.72, kulah_h, 4), kc + Vector3(0, govde_h + 0.8 + ckh + kulah_h * 0.5, 0), cati_col)
-		kul.rotation.y = PI * 0.25
-		_hac(L, kc + Vector3(0, can, 0), 1.6, DEMIR)
+		for yn in yanlar:
+			var ke: float = clampf(can * 0.17, 3.6, 5.5)
+			var kx: float = float(yn) * (w * 0.5 - ke * 0.5)
+			var kc: Vector3 = Vector3(kx, 0, bati - ke * 0.5 + 0.4)
+			var govde_h: float = can * 0.68
+			_b(L, kc + Vector3(0, govde_h * 0.5, 0), Vector3(ke, govde_h, ke), col)
+			_b(L, kc + Vector3(0, govde_h + 0.2, 0), Vector3(ke + 0.5, 0.4, ke + 0.5), col.darkened(0.12))
+			var ckh: float = can * 0.17
+			for cx in [-1.0, 1.0]:
+				for cz in [-1.0, 1.0]:
+					_b(L, kc + Vector3(float(cx) * (ke * 0.5 - 0.35), govde_h + 0.4 + ckh * 0.5, float(cz) * (ke * 0.5 - 0.35)), Vector3(0.7, ckh, 0.7), col)
+			L._add(L._cyl(ke * 0.18, ke * 0.2, ke * 0.3, 10), kc + Vector3(0, govde_h + 0.4 + ckh * 0.55, 0), ALTIN.darkened(0.3))   # çan
+			_b(L, kc + Vector3(0, govde_h + 0.6 + ckh, 0), Vector3(ke + 0.4, 0.4, ke + 0.4), col.darkened(0.12))
+			var kulah_h: float = can - govde_h - ckh - 0.8
+			if bool(s.get("can_kubbe", false)):                  # neoklasik kule: kasnak + çinko kubbe
+				var kr: float = ke * 0.42
+				L._add(L._cyl(kr, kr, 1.2, 12), kc + Vector3(0, govde_h + 1.4 + ckh, 0), col)
+				L._add(L._dome(kr), kc + Vector3(0, govde_h + 2.0 + ckh, 0), KURSUN)
+				_hac(L, kc + Vector3(0, govde_h + 2.0 + ckh + kr, 0), 1.4, DEMIR)
+			else:
+				var kul: MeshInstance3D = L._add(L._cyl(0.05, ke * 0.72, kulah_h, 4), kc + Vector3(0, govde_h + 0.8 + ckh + kulah_h * 0.5, 0), cati_col)
+				kul.rotation.y = PI * 0.25
+				_hac(L, kc + Vector3(0, can, 0), 1.6, DEMIR)
 	# atrium: üç yanı revaklı, tek eğimli revak çatısı; ön duvarda kapı aralığı
 	var av: Array = s["avlu"]
 	if av.size() == 2:
