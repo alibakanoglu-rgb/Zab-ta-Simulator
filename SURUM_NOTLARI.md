@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v471 — 15.12.2026 (test bekliyor)
+- Dolapdere'deki Panayia Evangelistria Kilisesi gerçek ölçüsüyle (29,5 x 17 m): yüksek kasnaklı kubbe, batı köşelerinde iki sivri külahlı çan kulesi, taş cephe.
+- Kalyoncukulluğu'ndaki Aya Konstantin ve Eleni Kilisesi: kubbeli, iki çan kuleli, yüksek duvarlı avlu içinde.
+- Galatasaray Balık Pazarı'nın arkasındaki Panayia İsodion Kilisesi: kubbesiz uzun bazilika, tek çan kulesi.
+- Riskler: Evangelistria dışındaki ölçüler kaynakta yok, bina izinden tahmini; kule ve kubbe yükseklikleri tahmini.
+- Kapatma: `world3d/kilise3d.gd` ENABLED = false.
+
 ## v470 — 14.12.2026 (test bekliyor)
 - Taksim'deki Aya Triada Kilisesi gerçek yerinde: yüksek kasnaklı kubbe (12 pencere), giriş cephesinin iki yanında çinko kubbeli iki çan kulesi, kesme taş.
 - İstiklal'deki Sent Antuan Kilisesi: kırmızı tuğla, taş bantlı, 50 m'lik nef ve batıda yüksek çan kulesi; caddeden apartmanların arasından görünür.

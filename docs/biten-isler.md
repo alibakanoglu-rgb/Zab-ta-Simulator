@@ -1,3 +1,4 @@
+- v471 (15.12): Beyoğlu Rum kiliseleri Panayia İsodion (7181), Aya Konstantin ve Eleni (7182), Panayia Evangelistria (7183; 29.52x17.03 m).
 - v470 (14.12): Aya Triada (Taksim), Sent Antuan (İstiklal), Kumkapı Panayia Elpida kiliseleri; kilise3d can_cift/can_kubbe; mekân 7178-7180.
 - v469 (14.12): su2 uzun dalga alanı vn2 ile bükülür (pw; dama girişimi), h renk etkisi 0.95+0.25h; ultra3d SDFGI_ON=false (v466 Ali kartında gölge cepheler siyah).
 - v468 (14.12): crosswalks._start_some LOD.liste (yakın araçlar); 12 YENILE_M sisteminin _t başlangıç evresi dağıtıldı; traffic_lights.must_stop kavşak ızgarası (_jgrid, 256 px, revision ile yenilenir). QA: arac.tscn (trafik maliyet kırılımı). Ali kartı v466: Yüksek sabit medyan 62 FPS (ort 35), uçuş en kötü 143 ms (v463: 533), GPU Yüksek 3,4 / Ultra 8,2 ms.
