@@ -42,6 +42,14 @@ float rnd(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
+// v469: yumuşak değer gürültüsü (uzun dalgaların alanını büker)
+float vn2(vec2 q) {
+	vec2 i = floor(q);
+	vec2 f = fract(q);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(rnd(i), rnd(i + vec2(1.0, 0.0)), f.x), mix(rnd(i + vec2(0.0, 1.0)), rnd(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
 float isw(vec2 tp) {
 	vec2 sz = vec2(textureSize(land_tex, 0));
 	if (tp.x < 0.0 || tp.y < 0.0 || tp.x >= sz.x || tp.y >= sz.y) {
@@ -72,8 +80,12 @@ void fragment() {
 	vec2 dirs[5] = vec2[](vec2(0.8, 0.6), vec2(-0.5, 0.86), vec2(0.97, -0.24), vec2(-0.3, -0.95), vec2(0.2, 0.98));
 	float ks[5] = float[](0.21, 0.37, 0.63, 1.1, 1.9);
 	float amps[5] = float[](0.10, 0.06, 0.035, 0.02, 0.01);
+	// v469: beş düzgün dalga havadan bakınca 20-30 m'lik dama deseni (girişim kafesi) yapıyordu; alan 70 m ölçekli
+	//  gürültüyle bükülür, dalga cepheleri düzensizleşir
+	vec2 pw = p + (vec2(vn2(p * 0.014), vn2(p * 0.014 + vec2(17.3, 5.1))) - 0.5) * 26.0
+		+ (vec2(vn2(p * 0.05 + vec2(3.7, 9.2)), vn2(p * 0.05 + vec2(11.1, 2.9))) - 0.5) * 5.0;
 	for (int i = 0; i < 5; i++) {
-		float ph = dot(dirs[i], p) * ks[i] + TIME * sqrt(9.8 * ks[i]);
+		float ph = dot(dirs[i], pw) * ks[i] + TIME * sqrt(9.8 * ks[i]);
 		g += dirs[i] * ks[i] * amps[i] * cos(ph);
 		h += amps[i] * sin(ph);
 	}
@@ -173,7 +185,7 @@ void fragment() {
 	}
 	vec3 su = mix(deep, kapali_renk, kapali * 0.7);
 	vec3 col = mix(su, mix(shallow, kapali_renk * 1.25, kapali * 0.6), clamp(land * 2.2, 0.0, 1.0));
-	col *= 0.92 + 0.12 * h * 4.0;
+	col *= 0.95 + 0.25 * h;                         // v469: dalga yüksekliğinin renge etkisi yarıya (dama deseni)
 	// dalga sırtında ışık geçişi (turkuaz)
 	col += vec3(0.03, 0.10, 0.09) * clamp(h * 8.0, 0.0, 1.0) * gun;
 	// köpük 1: kıyıya çok yakın yerde kırık kırık beyaz şerit

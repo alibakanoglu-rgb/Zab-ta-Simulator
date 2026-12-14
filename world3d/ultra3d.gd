@@ -16,7 +16,7 @@ extends RefCounted
 
 const ENABLED: bool = true
 const POZLAMA_ON: bool = false      # v463: otomatik pozlama ilk denemede görüntüyü soldurdu; ayarlanana kadar kapalı
-const SDFGI_ON: bool = true         # false → Ultra SDFGI'sız (yalnız SSR, AA, gölge, doku)
+const SDFGI_ON: bool = false   # v469: Ali'nin kartında (v466) gölgedeki cepheler simsiyah çıktı; Yüksek daha iyi görünüyordu. SSAO/SSIL/SSR/gölge Ultra kalır
 const ANISO: Array = [Viewport.ANISOTROPY_2X, Viewport.ANISOTROPY_4X, Viewport.ANISOTROPY_8X, Viewport.ANISOTROPY_16X]
 
 static var _ultra: bool = false

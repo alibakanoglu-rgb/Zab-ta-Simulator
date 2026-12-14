@@ -2,6 +2,11 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v469 — 14.12.2026 (test bekliyor)
+- Denizdeki dama deseni gitti: beş düzgün dalganın girişimi havadan bakınca 20-30 m'lik açık/koyu kareler yapıyordu; dalga cepheleri artık düzensiz, dalga yüksekliğinin renge etkisi yarıya indi.
+- Ultra'da gölgede kalan cepheler simsiyah çıkıyordu (senin kartındaki v466 görüntüsünde Yüksek daha iyi görünüyordu). Sebep SDFGI; Ultra'da kapatıldı. Ultra'nın keskin gölge, tam çözünürlüklü SSAO/SSIL, sürekli yansıma ve FSR 2 kenar yumuşatması duruyor, ekran kartı yükü de azaldı.
+- Kapatma: `world3d/ultra3d.gd` SDFGI_ON = true (eskiye döner); su için `world3d/su2.gdshader` içinde `pw` yerine `p`.
+
 ## v468 — 14.12.2026 (test bekliyor)
 - Yürürken kalan kısa takılmalar azaldı: yaya geçidi sistemi yarım saniyede bir haritadaki 4.400 aracın hepsini tarıyordu (senin kartında ~27 ms); artık yalnız yakındakileri.
 - Reklam, çeşme, şantiye, kaldırım gibi 12 süsleme sistemi her saniye aynı karede yoklanıyordu; birkaçı aynı anda yeniden kurulunca kare uzuyordu. Artık her biri saniyenin farklı anında bakıyor.
