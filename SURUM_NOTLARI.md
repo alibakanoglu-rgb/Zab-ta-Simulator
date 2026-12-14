@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v450 — 14.12.2026 (test bekliyor)
+- Eyüp Sultan Camii gerçek ölçüsüyle (26x34 m gövde, 17,5 m kubbe, iki minare, hazire) Eyüp'te yerinde.
+- Şakirin Camii (Karacaahmet girişi) çağdaş tek kubbe, bol pencereli cephe ve tek ince minareyle kuruldu.
+- Levent Camii (Büyükdere Cd.) dört minareli büyük kütle ve avlusuyla gökdelenlerin arasında yerini aldı.
+- Üçü de M haritasında mekân olarak görünür; çevredeki OSM izi meydan olarak açılır, sokaktan yürüyerek ulaşılır.
+- Test: F7 hayalet modu → Eyüp iskelesinin kuzeyi, Üsküdar Karacaahmet, Levent metro çevresine uç; kubbe/minare ve avluya bak.
+- Kapatma: `data/camiler.json` içindeki ilgili kayıt silinirse model kurulmaz (mekânlar 7140-7142); iz açma `world3d/cami_plan.gd` IZ_TEMIZLE.
+
 ## v449 — 14.12.2026 (test bekliyor)
 - **Üç cami daha gerçek ölçüsüyle yerinde:** Edirnekapı Mihrimah Sultan Camii (20 m kubbe, 37 m, tek minare, 57 x 21,5 m uzun avlu), Taksim Camii (24,5 m kubbe, 64,8 m iki şerefeli iki minare, meydana açık) ve Kasımpaşa'daki Piyale Paşa Camii (Sinan'ın altı kubbeli camii: iki sıra üçer 9 m kubbe, minare giriş duvarının ortasında).
 - Bu yapılar önceden harita verisinde kubbesiz taş blok olarak duruyordu; adları ve konumları OSM tabanlı ibadet yeri kayıtlarıyla eşlendi.

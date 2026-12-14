@@ -1,3 +1,4 @@
+- v450 (14.12): Eyüp Sultan (7140), Şakirin (7141), Levent (7142) camileri gerçek ölçüyle (camiler.json + iki venues.json + GERCEK); konum Overture places/OSM bileşen merkezi.
 - v449 (14.12): Mihrimah Sultan Edirnekapı (7137), Taksim (7138), Piyale Paşa (7139) camileri; cami3d coklu+sira (çok sıra kubbe), minare "giris_orta"; adlar Overture places ibadet yeri eşlemesiyle (tools/harita/indir.py oku("places")); tools/qa/tur.gd "yer" (zeminden yükseklik).
 - v448 (14.12): Fatih (7134), Şehzade (7135), Nuruosmaniye (7136) camileri venues + camiler.json + GERCEK; konum bina.png dinî bileşen merkezi; harita_denetim cami noktası H3/U5 muafiyeti (cami_plan.clear açar).
 - v447 (14.12): dinî yapıda yükseklikten kat türetilmiyor (uret.py + tools/harita/dini_duzelt.py; Sultanahmet cam kuleleri, Beyazıt ortası); cami_plan IZ_TEMIZLE bitişik dinî karoları açar; Beyazıt Camii venue 7133 + camiler.json (minare "tabhane"); tools/qa/ Godot tur/derleme sahneleri.

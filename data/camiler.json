@@ -1,5 +1,69 @@
 {
  "_not": "v369 L1: camilerin gerçek ölçüleri (m). w/d: harim eni (kıbleye dik) / derinliği; D/H: ana kubbe çapı / tepe yüksekliği; yon: kıble yönü (kuzeyden saat yönü, derece); avlu: [en, derinlik]; sc: son cemaat revakı derinliği; minare: [yer, boy, şerefe] (yer: kose=harim köşeleri, birlesim=harim-avlu birleşimi, avlu_uc=avlunun uzak köşeleri, bati=giriş solu); yarim: yok/iki/dort/kose; kaide: yükseltilmiş teras (m); merkez: harim|toplam (mekân noktası neyin ortası). Kaynak: Kültür Portalı, Fatih Belediyesi, Archnet, MWNF; OSM bina izi (© OpenStreetMap katkıcıları, ODbL) yon/en/derinlik için.",
+ "Eyüp Sultan Camii": {
+  "_kaynak": "v450: 1800 yapısı; kubbe 17.5 m, aynı çapta iki yarım kubbe, iki minare ikişer şerefeli (turanakinci.com, ancient-history-sites). Harim eni 26 m kaynakta; derinlik kubbe + iki yarım kubbeden türetildi; iç avlu ölçüsü bilinmediği için son cemaat revakı; minare boyu tahmini.",
+  "w": 26,
+  "d": 34,
+  "D": 17.5,
+  "yon": 137,
+  "yarim": "iki",
+  "minare": [
+   [
+    "birlesim",
+    45,
+    2
+   ]
+  ],
+  "hazire": true,
+  "pencere": 20
+ },
+ "Şakirin Camii": {
+  "_kaynak": "v450: tek kubbe kare taşıyıcı üstünde, iki minare 35 m, 3000 m² zemin, U biçimli revaklı giriş avlusu (Wikipedia, Enerji İstanbul, yabangee). Harim ve avlu ölçüsü OSM izinden tahmini.",
+  "w": 32,
+  "d": 32,
+  "D": 20,
+  "H": 28,
+  "yon": 137,
+  "yarim": "yok",
+  "avlu": [
+   32,
+   20
+  ],
+  "minare": [
+   [
+    "birlesim",
+    35,
+    1
+   ]
+  ],
+  "pencere": 28
+ },
+ "Levent Camii": {
+  "_kaynak": "v450: Süleymaniye'den esinli; kubbe 23 m, tepe 44 m, dört minare (ikisi 77 m, ikisi 66 m), 5500 m² avlu (Anadolu Ajansı 2020). Harim ölçüsü OSM izinden ve şerefe sayısı Süleymaniye düzeninden tahmini.",
+  "w": 60,
+  "d": 56,
+  "D": 23,
+  "H": 44,
+  "yon": 137,
+  "yarim": "iki",
+  "avlu": [
+   60,
+   52
+  ],
+  "minare": [
+   [
+    "birlesim",
+    77,
+    3
+   ],
+   [
+    "avlu_uc",
+    66,
+    2
+   ]
+  ],
+  "pencere": 28
+ },
  "Mihrimah Sultan Camii (Edirnekapı)": {
   "_kaynak": "v449: kubbe 20 m, yerden 37 m, yarım kubbe yok (dört büyük kemer), yanlarda üçer küçük kubbeli kanat, tek şerefeli tek minare; avlu 57 x 21.5 m (TDV İA, Archnet, Wikipedia). Harim eni/derinliği kubbe + yan kanattan türetildi, minare boyu tahmini.",
   "w": 34,
