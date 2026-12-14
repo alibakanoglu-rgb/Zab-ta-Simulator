@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v451 — 14.12.2026 (test bekliyor)
+- Büyük Çamlıca Camii artık gerçek haliyle tepede: 34 m çaplı, 72 m yüksekliğinde ana kubbe, dört yarım kubbe, 107 m'lik dört ve 90 m'lik iki minare, geniş avlu.
+- Düzeltme: harita verisinde bu cami 10 katlı bir blok ve minarelerin yerinde 30-36 katlık cam kuleler olarak duruyordu (OSM yüksekliği kat sayısına çevrilmişti). İz artık dinî yapı olarak işaretli, çevresi meydan olarak açılıyor.
+- M haritasında mekân olarak görünür, sokaktan yürüyerek avluya çıkılır.
+- Test: F7 hayalet modu → M haritasından Üsküdar'ın doğusundaki Çamlıca Tepesi'ne uç; altı minare ve kubbeye, yakına inince avluya bak.
+- Kapatma: `data/camiler.json` "Büyük Çamlıca Camii" kaydını silmek modeli kaldırır (mekân 7143); iz açma `world3d/cami_plan.gd` IZ_TEMIZLE.
+
 ## v450 — 14.12.2026 (test bekliyor)
 - Eyüp Sultan Camii gerçek ölçüsüyle (26x34 m gövde, 17,5 m kubbe, iki minare, hazire) Eyüp'te yerinde.
 - Şakirin Camii (Karacaahmet girişi) çağdaş tek kubbe, bol pencereli cephe ve tek ince minareyle kuruldu.

@@ -38,6 +38,19 @@
   ],
   "pencere": 28
  },
+ "Büyük Çamlıca Camii": {
+  "_kaynak": "v451: kubbe çapı 34 m, kubbe tepesi 72 m, dört yarım kubbe; dört minare 107,1 m üç şerefeli (kubbe çevresinde), iki minare 90 m iki şerefeli (avlu uçlarında) — Diyanet 2019, Vikipedi. Harim+avlu ölçüsü Overture bina izinden (175x103 m, eksen 152°).",
+  "w": 92,
+  "d": 90,
+  "D": 34,
+  "H": 72,
+  "yon": 152,
+  "yarim": "dort",
+  "avlu": [103, 75],
+  "merkez": "toplam",
+  "minare": [["kose", 107.1, 3], ["avlu_uc", 90, 2]],
+  "pencere": 36
+ },
  "Levent Camii": {
   "_kaynak": "v450: Süleymaniye'den esinli; kubbe 23 m, tepe 44 m, dört minare (ikisi 77 m, ikisi 66 m), 5500 m² avlu (Anadolu Ajansı 2020). Harim ölçüsü OSM izinden ve şerefe sayısı Süleymaniye düzeninden tahmini.",
   "w": 60,
