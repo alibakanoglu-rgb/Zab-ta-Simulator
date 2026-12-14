@@ -11,6 +11,7 @@ extends Node3D
 # sürerken refüjden (ve üstündeki ağaç/direkten) geçemez. Trafik ve yayalar etkilenmez (zaten geçmezler / geçitten geçerler).
 # KAPATMA: ENABLED = false → refüj ve rampa yok (v35 görünümü). SOLID = false → refüj yalnız görsel (v40).
 
+const TAC = preload("res://world3d/agac_tac.gd")   # v465 yuvarlak ağaç tacı
 const AR = preload("res://world3d/agac_ruzgar3d.gd")       # v242 refüj ağacı tacı salınımı (AR.ENABLED)
 const ENABLED: bool = true
 const SOLID: bool = true              # v41: refüj oyuncuya engel
@@ -365,8 +366,13 @@ func _tree(st: SurfaceTool, c: Vector3, f: Vector3, r: Vector3, idx: int) -> voi
 	var rr: float = 1.05 + 0.25 * hv
 	if AR.ENABLED:
 		st.set_uv2(Vector2(-9999.0, -4.0))         # v242: taç rüzgârda salınır + mevsim (agac_ruzgar3d)
-	_obox(st, c, f, r, rr, rr, 3.5, 5.3 + hv * 0.6, leaf, leaf.darkened(0.12))
-	_obox(st, c + f * 0.2, f, r, rr * 0.65, rr * 0.65, 5.3 + hv * 0.6, 6.3 + hv * 0.8, leaf.lightened(0.06), leaf.darkened(0.08))
+	if TAC.ENABLED:
+		# v465: yuvarlak düzensiz taç (agac_tac.gd)
+		TAC.topak(st, Vector3(c.x, 4.55 + hv * 0.3, c.z), rr * 1.15, 1.3 + hv * 0.3, leaf, idx * 7 + 3)
+		TAC.topak(st, Vector3(c.x, 0.0, c.z) + f * 0.25 + Vector3(0.0, 5.75 + hv * 0.7, 0.0), rr * 0.7, 0.75, leaf.lightened(0.06), idx * 11 + 1)
+	else:
+		_obox(st, c, f, r, rr, rr, 3.5, 5.3 + hv * 0.6, leaf, leaf.darkened(0.12))
+		_obox(st, c + f * 0.2, f, r, rr * 0.65, rr * 0.65, 5.3 + hv * 0.6, 6.3 + hv * 0.8, leaf.lightened(0.06), leaf.darkened(0.08))
 	if AR.ENABLED:
 		st.set_uv2(Vector2.ZERO)
 

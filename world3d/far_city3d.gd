@@ -32,7 +32,7 @@ func setup(w) -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = preload("res://world3d/far_city.gdshader")
 	if w.env != null:
-		w.env.fog_density = FOG_DENSITY
+		preload("res://world3d/berrak_hava3d.gd").sis(w.env, 0.0)   # v465 derinlik sisi (kapalıysa FOG_DENSITY)
 
 
 func _process(_d: float) -> void:

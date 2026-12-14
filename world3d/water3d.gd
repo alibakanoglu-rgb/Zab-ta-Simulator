@@ -96,6 +96,12 @@ func reset() -> void:
 	if img.get_format() != Image.FORMAT_RGB8:
 		img.convert(Image.FORMAT_RGB8)
 	material.set_shader_parameter("land_tex", ImageTexture.create_from_image(img))
+	# v465: kapalı su (Haliç, koy) oranı için bulanık kara maskesi: kara (r > 0) → 1, su → 0, 8 karoda bir örnek (su2.gdshader)
+	var kb: Image = img.duplicate() as Image
+	kb.adjust_bcs(255.0, 1.0, 1.0)
+	kb.resize(maxi(1, kb.get_width() / 8), maxi(1, kb.get_height() / 8), Image.INTERPOLATE_LANCZOS)
+	material.set_shader_parameter("kapali_tex", ImageTexture.create_from_image(kb))
+	material.set_shader_parameter("kapali_hazir", 1.0)
 
 
 # --- geometri ---

@@ -61,6 +61,19 @@ float vn(vec2 p) {
 	return mix(mix(rnd(i), rnd(i + vec2(1.0, 0.0)), f.x), mix(rnd(i + vec2(0.0, 1.0)), rnd(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
+// v465: 3B değer gürültüsü (ağaç taçları: yaprak kümeleri, kışın organik seyrelme)
+float vn3(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float n = dot(i, vec3(1.0, 57.0, 113.0));
+	vec4 a = fract(sin(vec4(n, n + 1.0, n + 57.0, n + 58.0)) * 43758.5453);
+	vec4 b = fract(sin(vec4(n + 113.0, n + 114.0, n + 170.0, n + 171.0)) * 43758.5453);
+	vec4 m = mix(a, b, f.z);
+	vec2 my = mix(m.xz, m.yw, f.x);
+	return mix(my.x, my.y, f.y);
+}
+
 // v99 Tarlabaşı: dökülmüş sıvanın altından tuğla, kırık kenar gölgesi, su izi, dipte kir.
 vec3 worn_wall(vec3 c, float along, float y) {
 	vec2 q = vec2(along, y);
@@ -128,6 +141,7 @@ float win(float fx, float fy, vec4 b, float fr) {
 }
 
 void fragment() {
+	float agac_isik = 0.0;                                     // v465: tacın ışık geçirgenliği (BACKLIGHT)
 	vec3 c = COLOR.rgb;
 	float a = COLOR.a;
 	float em = 0.0;
@@ -616,14 +630,25 @@ void fragment() {
 		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(egim, 0.0)).xyz);
 	}
 	// v242: ağaç tacı mevsimi (agac_ruzgar3d.gd): ton + kışın seyrelme (yaprağı dökülmüş dal)
+	// v465: seyrelme eskiden 43 cm'lik küplerle (floor(wpos * 2.3)) deliniyordu: taçlar "piksel piksel" görünüyordu.
+	//  Artık iki katlı yumuşak 3B gürültü: organik yaprak kümeleri, kümelerin arası boşluk; yakında yaprak kabartması.
 	if (agac_m > 0.5) {
 		float al = dot(c, vec3(0.3, 0.59, 0.11));
 		c = mix(c, agac_ton * (al * 2.4), agac_ton_k);
+		float yk = vn3(wpos * 1.7) * 0.6 + vn3(wpos * 4.3 + vec3(7.1, 3.7, 1.3)) * 0.4;
+		c *= 0.72 + 0.5 * yk;                                   // açık/koyu yaprak kümeleri
+		c *= mix(0.62, 1.0, smoothstep(-0.2, 0.6, wnrm.y));      // tacın altı ve içi daha gölgeli
+		if (cam_d < 70.0) {
+			vec3 g = vec3(vn3(wpos * 3.1), vn3(wpos * 3.1 + vec3(11.3, 0.0, 5.0)), vn3(wpos * 3.1 + vec3(0.0, 23.7, 9.0))) - 0.5;
+			g *= 1.1 * (1.0 - smoothstep(40.0, 70.0, cam_d));
+			NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(g, 0.0)).xyz);
+		}
+		agac_isik = 1.0;
 		if (agac_seyrek > 0.001) {
-			float an = fract(sin(dot(floor(wpos * 2.3), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+			float an = clamp((yk - 0.5) * 2.4 + 0.5, 0.0, 1.0);
 			if (an < agac_seyrek) {
-				if (an > agac_seyrek - 0.1 && an > 0.02) {
-					c = vec3(0.21, 0.16, 0.12);
+				if (an > agac_seyrek - 0.08 && an > 0.02) {
+					c = vec3(0.21, 0.16, 0.12);                     // küme kenarında dal
 				} else {
 					discard;
 				}
@@ -631,6 +656,7 @@ void fragment() {
 		}
 	}
 	ALBEDO = c;
+	BACKLIGHT = c * 0.32 * agac_isik;                          // v465: güneş yapraktan süzülür
 	ROUGHNESS = rough;
 	SPECULAR = spec;
 	if (kesinti_r > 0.0 && em > 0.0) {

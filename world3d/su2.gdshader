@@ -13,6 +13,8 @@ render_mode cull_disabled, specular_schlick_ggx;
 uniform float night = 0.0;
 uniform float wet = 0.0;
 uniform sampler2D land_tex : filter_nearest, repeat_disable;
+uniform sampler2D kapali_tex : filter_linear, repeat_disable;   // v465: kara oranı, 48 m'ye bulanık (water3d.gd)
+uniform float kapali_hazir = 0.0;
 uniform vec3 deep = vec3(0.06, 0.20, 0.29);
 uniform vec3 shallow = vec3(0.13, 0.36, 0.38);
 uniform vec3 kapali_renk = vec3(0.12, 0.24, 0.20);
@@ -157,7 +159,12 @@ void fragment() {
 	land /= 16.0;
 	// kapalı su: 5 karo yarıçapında kara oranı (Haliç, dar koylar)
 	float kapali = 0.0;
-	if (kalite > 0.5) {
+	if (kapali_hazir > 0.5) {
+		// v465: önceden bulanıklaştırılmış kara oranı: yumuşak geçiş, karo ızgarası lekesi yok (eski 6 örnekli halka
+		//  havadan bakınca 30 m'lik açık/koyu kareler bırakıyordu)
+		vec2 ksz = vec2(textureSize(land_tex, 0));
+		kapali = smoothstep(0.22, 0.75, texture(kapali_tex, tp / ksz).r);
+	} else if (kalite > 0.5) {
 		for (int j = 0; j < 6; j++) {
 			float a = float(j) * 1.0472 + 0.3;
 			kapali += 1.0 - isw_b(tp + vec2(cos(a), sin(a)) * 5.0);   // v463 yumuşak

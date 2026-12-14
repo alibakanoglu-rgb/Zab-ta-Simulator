@@ -7,6 +7,7 @@ extends Node
 # Kalite Esc → G ile değişir (ui/settings.gd → atmosphere3d.set_quality → uygula()).
 # KAPATMA: ENABLED = false → bu dosyanın hiçbir etkisi kalmaz. Yalnız Yüksek'teki ağır efektler: AGIR = false.
 
+const BH = preload("res://world3d/berrak_hava3d.gd")
 const ENABLED: bool = true
 const AGIR: bool = true                      # SSIL + hacimsel sis (yalnız kalite 2)
 const RD = preload("res://world3d/renk_derece3d.gd")
@@ -47,7 +48,7 @@ func uygula(q: int) -> void:
 	if _rect != null:
 		_rect.visible = _q >= 1
 	var env: Environment = w.env
-	env.fog_aerial_perspective = 0.35 if _q >= 1 else 0.0
+	env.fog_aerial_perspective = (0.6 if BH.acik() else 0.35) if _q >= 1 else 0.0   # v465: uzak kenar gök rengine erir
 	env.fog_sky_affect = 0.6
 	var agir: bool = AGIR and _q >= 2
 	env.ssil_enabled = agir
@@ -76,7 +77,7 @@ func update(h: float, elev: float, day: float) -> void:
 	if _q >= 2 and AGIR and w.env != null:
 		var low: float = clampf(1.0 - elev / 0.38, 0.0, 1.0) * clampf(day * 1.6, 0.0, 1.0)
 		# alçak güneşte ışın demetleri belirgin, öğlen ve gece hafif
-		w.env.volumetric_fog_density = 0.0014 + low * 0.006 + (0.001 if yagmur else 0.0)   # v463: öğlen 0.003 → 0.0014 (süt beyazı pus azaldı), alçak güneşte huzme kalır
+		w.env.volumetric_fog_density = (0.0007 if BH.acik() else 0.0014) + low * 0.005 + (0.0015 if yagmur else 0.0)   # v465: öğlen pus yarıya   # v463: öğlen 0.003 → 0.0014 (süt beyazı pus azaldı), alçak güneşte huzme kalır
 		w.sun.light_volumetric_fog_energy = 0.6 + low * 1.6
 
 

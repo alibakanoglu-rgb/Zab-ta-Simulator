@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v466 — 14.12.2026 (test bekliyor)
+- Ağaçlar artık "piksel piksel" değil: park ve refüj ağaçlarının kutu taçları yuvarlak, düzensiz taçlara döndü. Kışın yaprak dökümü eskiden tacı 43 cm'lik küplerle deliyordu; artık doğal boşluklar. Yapraklarda açık-koyu kümeler, yakından kabartma var, güneş yapraktan süzülüyor.
+- Berrak hava: 180 m'ye kadar hiç sis yok, şehrin kenarı (1,1 km) gökyüzüne yavaşça eriyor. Öğlen hacimsel pus yarıya indi. Yağmurda sis yine yaklaşıyor.
+- Meydanlar, rıhtımlar ve taş döşemeler güneşte bembeyaz parlamıyor, gerçek taş tonunda.
+- Denizde havadan görünen kare kare açık/koyu lekeler gitti: Haliç ve koylardaki su rengi artık yumuşak geçiyor.
+- Kapatma: `world3d/agac_tac.gd` ENABLED (eski kutu taçlar), `world3d/berrak_hava3d.gd` ENABLED (eski sis), `world3d/water3d.gd` içindeki `kapali_hazir` satırı (eski su).
+
 ## v465 — 14.12.2026 (test bekliyor)
 - Yürürken, araçla giderken ya da hayalet modda uçarken yaşanan yarım saniyelik donmalar gitti. Sebep: reklam panosu, çeşme, şantiye, kaldırım, LED ekran gibi süsleme sistemleri her 50-70 metrede bir kendini yeniden kuruyor ve her biri çarpışma ızgarasını bütün şehir için (24.000 engel) baştan hesaplıyordu. Artık yalnız değişen hücreler güncelleniyor.
 - Ölçüm (bulut, uçuş testi): en kötü kare 865 → 164 ms, ortalama 86 → 47 ms. Senin kartında yaklaşık 2,5 kat daha hızlı.

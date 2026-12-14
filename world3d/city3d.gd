@@ -9,6 +9,7 @@ const VIEW: int = 5                 # oyuncu çevresinde kaç parça yarıçapı
 var view: int = VIEW                # ayarlardan değişir (3-6)
 const LOD_ENABLED: bool = true      # v22 performans: küçük ayrıntılar ayrı mesh, LOD_DETAIL_M ötesinde çizilmez
 const LOD_DETAIL_M: float = 150.0
+const TAC = preload("res://world3d/agac_tac.gd")   # v465 yuvarlak ağaç tacı
 const DILIM_ON: bool = true         # v463 akıcılık: parça kurulumu karelere bölünür (false → v462: bir parça tek karede)
 const DILIM_US: int = 4000          # oyun sırasında kare başına parça kurulum bütçesi (µs)
 const DILIM_YAKIN_US: int = 10000   # oyuncunun hemen yanındaki parça eksikse daha cömert
@@ -238,12 +239,12 @@ func _ground_color(t: int, x: int, y: int, st: int) -> Color:
 			if st == 0:
 				return Color(0.42, 0.40, 0.38) * n          # Arnavut kaldırımı tonu
 			if st == 4:
-				return Color(0.68, 0.65, 0.60) * n          # Ege taş döşeme
+				return Color(0.56, 0.54, 0.50) * n          # Ege taş döşeme (v465: 0.68 → 0.56, güneşte bembeyaz parlıyordu)
 			return Color(0.33, 0.34, 0.37) * n
 		ROAD:
 			return Color(0.24, 0.25, 0.28) * n
 		PLAZA, LANDMARK:
-			return Color(0.74, 0.70, 0.63) * n
+			return Color(0.58, 0.55, 0.50) * n          # v465: 0.74 → 0.58 (meydanlar güneşte bembeyazdı; gerçek taş ~0,5)
 		PARK:
 			return Color(0.30, 0.50, 0.24) * n
 		RAIL:
@@ -251,7 +252,7 @@ func _ground_color(t: int, x: int, y: int, st: int) -> Color:
 		BRIDGE:
 			return Color(0.36, 0.36, 0.38)
 		QUAY:
-			return Color(0.70, 0.68, 0.63) * n
+			return Color(0.56, 0.55, 0.52) * n          # v465: 0.70 → 0.56
 		SAND:
 			return Color(0.88, 0.80, 0.58) * n
 		PITCH:
@@ -523,8 +524,14 @@ func _build_chunk(k: Vector2i, dilim: bool = false, yakin: bool = false) -> void
 				var tac_isaret: bool = AR.ENABLED and KD.on()
 				if tac_isaret:
 					st.set_uv2(Vector2(-9999.0, -4.0))     # v242: taç rüzgârda salınır + mevsim (agac_ruzgar3d)
-				_box(st, px - cr, pz - cr, px + cr, pz + cr, th, th + 2.0, leaf, _dim(leaf, 0.85))
-				_box(st, px - cr * 0.65, pz - cr * 0.65, px + cr * 0.65, pz + cr * 0.65, th + 2.0, th + 3.0, _dim(leaf, 1.08), _dim(leaf, 0.9))
+				if TAC.ENABLED:
+					# v465: yuvarlak düzensiz taç (kutu taçlar "piksel piksel" görünüyordu)
+					TAC.topak(st, Vector3(px, th + 1.25, pz), cr * 1.12, 1.35, leaf, tx * 31 + ty * 17)
+					if _hash(tx + 4, ty + 2) > 0.45:
+						TAC.topak(st, Vector3(px + 0.35, th + 2.35, pz - 0.25), cr * 0.72, 0.85, _dim(leaf, 1.08), tx * 13 + ty * 7 + 5)
+				else:
+					_box(st, px - cr, pz - cr, px + cr, pz + cr, th, th + 2.0, leaf, _dim(leaf, 0.85))
+					_box(st, px - cr * 0.65, pz - cr * 0.65, px + cr * 0.65, pz + cr * 0.65, th + 2.0, th + 3.0, _dim(leaf, 1.08), _dim(leaf, 0.9))
 				if tac_isaret:
 					st.set_uv2(Vector2.ZERO)
 				if _hash(tx + 2, ty + 2) > 0.6:
