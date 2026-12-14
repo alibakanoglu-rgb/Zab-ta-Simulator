@@ -317,6 +317,29 @@
   "merkez": "toplam",
   "_kaynak": "v458: gerçek haritadaki ad; ölçüler yarımada kaydı \"Muratpasa Camii\" ile aynı (OSM izi)."
  },
+ "Yavuz Sultan Selim Camii": {
+  "_kaynak": "v459: 1520-1528 (Acem Ali); 24.5 m kare harim, 24.5 m basık kubbe, 32.5 m yükseklik; iki yanda dokuzar kubbeli tabhane kanatları, iki tek şerefeli minare kanatların avluyla birleştiği köşelerde, 38 m; 22 kubbeli revaklı avlu; kıble yönünde türbe bahçesi (Wikipedia, istanbul.net.tr, Alba İnşaat restorasyon notu). Dış ölçü, kanat eni ve avlu OSM izinden (71x56 m, eksen 71°) tahmini.",
+  "w": 28,
+  "d": 28,
+  "D": 24.5,
+  "H": 32.5,
+  "yon": 161,
+  "avlu": [
+   42,
+   36
+  ],
+  "merkez": "toplam",
+  "minare": [
+   [
+    "tabhane",
+    38,
+    1,
+    62
+   ]
+  ],
+  "hazire": true,
+  "pencere": 24
+ },
  "Eyüp Sultan Camii": {
   "_kaynak": "v450: 1800 yapısı; kubbe 17.5 m, aynı çapta iki yarım kubbe, iki minare ikişer şerefeli (turanakinci.com, ancient-history-sites). Harim eni 26 m kaynakta; derinlik kubbe + iki yarım kubbeden türetildi; iç avlu ölçüsü bilinmediği için son cemaat revakı; minare boyu tahmini.",
   "w": 26,

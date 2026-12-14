@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v459 — 14.12.2026 (test bekliyor)
+- Yavuz Sultan Selim Camii beşinci tepede, Haliç'e bakan yerinde gerçek ölçüsüyle: 24,5 m kare harim, 24,5 m basık kubbe (32,5 m), iki yanda kubbeli tabhane kanatları, kanat köşelerinde iki 38 m minare, revaklı avlu, kıble yönünde türbe bahçesi.
+- Haritadaki taş blok kalktı; çevresi cami meydanı olarak açıldı.
+- Test: F7 hayalet modu → Fener-Balat'ın yukarısındaki tepe (Çarşamba); Haliç'ten bakınca kubbe siluette görünmeli.
+- Kapatma: `data/camiler.json` "Yavuz Sultan Selim Camii" kaydını sil (mekân 7172).
+
 ## v458 — 14.12.2026 (test bekliyor)
 - Gerçek haritada 13 tarihî cami eksikti, yerlerinde taş blok vardı; artık modelleriyle duruyorlar: Rüstem Paşa (Tahtakale'de dükkânların üstündeki teras), Kılıç Ali Paşa (Tophane), Arap Camii (Karaköy, kare kuleli eski Ceneviz kilisesi), Küçük Ayasofya (Kadırga, tuğla).
 - Ayrıca Zeyrek Molla, Mahmut Paşa, Murat Paşa, Hırka-i Şerif, Gazi Atik Ali Paşa, Mesih Ali Paşa, Davutpaşa, Cerrahpaşa ve Hafız Ahmet Paşa camileri.
