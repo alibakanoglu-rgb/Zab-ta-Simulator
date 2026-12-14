@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v454 — 14.12.2026 (test bekliyor)
+- Altunizade'deki Marmara İlahiyat Camii gerçek ölçüsüyle: 35 m çaplı ve 35 m yüksekliğinde beyaz kubbe, kıble tarafında 57,8 m'lik iki minare, önünde avlu.
+- Ümraniye Atakent Alparslan Camii ve Şişli Kuştepe Merkez Camii mahalle camisi olarak yerinde (adlar harita kayıtlarıyla doğrulandı; ölçüleri bulunamadığı için gövde izden tahmini).
+- Böylece gerçek haritadaki büyük cami izlerinin hepsi modelli; kubbesiz taş blok cami kalmadı (sırada kiliseler var).
+- Test: F7 hayalet modu → M haritasından Altunizade (Bağlarbaşı, Marmara İlahiyat Fakültesi), Ümraniye Atakent ve Mecidiyeköy arkasındaki Kuştepe'ye uç; kubbe ve minarelere bak, Marmara'da iki minarenin kubbenin kıble tarafında durduğunu gör.
+- Kapatma: `data/camiler.json` içindeki ilgili kayıt silinirse model kurulmaz (mekânlar 7147-7149); yeni minare yerleşimi `world3d/cami3d.gd` "kible2".
+
 ## v453 — 14.12.2026 (test bekliyor)
 - Ataşehir Mimar Sinan Camii gerçek ölçüsüyle yerinde: 27 m çaplı, 42 m yüksekliğinde kubbe, yarım kubbeler, 72 m'lik üçer şerefeli dört minare ve avlu.
 - Büyük Ümraniye Camii (belediyenin karşısı, 29 Mayıs Üniversitesi yanı) tek büyük kubbe ve köşelerde dört minareyle kuruldu.

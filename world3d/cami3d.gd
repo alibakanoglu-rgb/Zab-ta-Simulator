@@ -498,6 +498,8 @@ static func _minareler(L, s: Dictionary, col: Color) -> void:
 		match yer:
 			"kose":
 				pts = [Vector2(w * 0.5, z0 + d * 0.5), Vector2(-w * 0.5, z0 + d * 0.5), Vector2(w * 0.5, z0 - d * 0.5), Vector2(-w * 0.5, z0 - d * 0.5)]
+			"kible2":
+				pts = [Vector2(w * 0.5 + mr, z0 + d * 0.5 + mr), Vector2(-w * 0.5 - mr, z0 + d * 0.5 + mr)]   # v454 Marmara İlahiyat: iki minare kıble duvarı köşelerinin dışında
 			"kose4":
 				pts = [Vector2(w * 0.5 + 4.0, z0 + d * 0.5 + 3.0), Vector2(-w * 0.5 - 4.0, z0 + d * 0.5 + 3.0), Vector2(w * 0.5 + 4.0, z0 - d * 0.5 - sc), Vector2(-w * 0.5 - 4.0, z0 - d * 0.5 - sc)]
 			"birlesim":
