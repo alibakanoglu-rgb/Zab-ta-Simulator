@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v453 — 14.12.2026 (test bekliyor)
+- Ataşehir Mimar Sinan Camii gerçek ölçüsüyle yerinde: 27 m çaplı, 42 m yüksekliğinde kubbe, yarım kubbeler, 72 m'lik üçer şerefeli dört minare ve avlu.
+- Büyük Ümraniye Camii (belediyenin karşısı, 29 Mayıs Üniversitesi yanı) tek büyük kubbe ve köşelerde dört minareyle kuruldu.
+- Çamlıca Nurbaba Camii Küçük Çamlıca yamacında mahalle camii olarak yerini aldı (adı harita kayıtlarıyla doğrulandı; ölçüsü bulunamadığı için gövde izden tahmini).
+- Üçü de M haritasında mekân olarak görünür; önceden kubbesiz taş blok duran izleri meydan olarak açılır.
+- Test: F7 hayalet modu → M haritasından Ataşehir (çevre yolu kavşağı yanı), Ümraniye merkezi ve Çamlıca yamacına uç; kubbe ve minarelere, yakına inince avluya bak.
+- Kapatma: `data/camiler.json` içindeki ilgili kayıt silinirse model kurulmaz (mekânlar 7144-7146); iz açma `world3d/cami_plan.gd` IZ_TEMIZLE.
+
 ## v452 — 14.12.2026 (test bekliyor)
 - Yüksekten bakınca (tepe, köprü, hayalet modu) ~500 m ötesi deniz gibi görünüyordu: uzak şehir silueti deniz seviyesine kurulduğu için gerçek haritanın 40-260 m'lik tepelerinin altında kalıyordu. Artık uzak zemin ve bina kütleleri arazi yüksekliğine oturuyor.
 - Uzak bloklar artık kameranın o anki yerine en yakın olandan başlayarak kuruluyor; hayalet modda uçunca önce bakılan yer dolar.

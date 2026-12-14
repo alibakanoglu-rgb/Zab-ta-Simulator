@@ -1,5 +1,66 @@
 {
  "_not": "v369 L1: camilerin gerçek ölçüleri (m). w/d: harim eni (kıbleye dik) / derinliği; D/H: ana kubbe çapı / tepe yüksekliği; yon: kıble yönü (kuzeyden saat yönü, derece); avlu: [en, derinlik]; sc: son cemaat revakı derinliği; minare: [yer, boy, şerefe] (yer: kose=harim köşeleri, birlesim=harim-avlu birleşimi, avlu_uc=avlunun uzak köşeleri, bati=giriş solu); yarim: yok/iki/dort/kose; kaide: yükseltilmiş teras (m); merkez: harim|toplam (mekân noktası neyin ortası). Kaynak: Kültür Portalı, Fatih Belediyesi, Archnet, MWNF; OSM bina izi (© OpenStreetMap katkıcıları, ODbL) yon/en/derinlik için.",
+ "Mimar Sinan Camii (Ataşehir)": {
+  "_kaynak": "v453: Hilmi Şenalp 2012; ana kubbe 27 m çap, 42 m yükseklik; altıgen şemada altı yarım kubbe (oyunda dört yarım kubbe ile yaklaşıldı); dört minare 72 m üç şerefeli; ibadethane 2808 m², avlu 2383 m² (Yeni Şafak 2012, camilerveturbeler, Vikipedi). Harim/avlu oranı bu alanlardan, eksen Overture/OSM izinden (102x71 m, 149°); minare yerleşimi tahmini.",
+  "w": 53,
+  "d": 53,
+  "D": 27,
+  "H": 42,
+  "yon": 151,
+  "yarim": "dort",
+  "avlu": [
+   53,
+   45
+  ],
+  "merkez": "toplam",
+  "minare": [
+   [
+    "kose",
+    72,
+    3
+   ]
+  ],
+  "pencere": 32
+ },
+ "Büyük Ümraniye Camii": {
+  "_kaynak": "v453: 2018'de temeli atıldı, kaba inşaat; Selimiye'ye benzetilen tek büyük kubbe, köşelerde dört minare; cami 2350 m², revaklı avlu 1328 m² (Diyanet 2018, SPO faaliyet raporu, İLKHA 2026). Kubbe çapı, yüksekliği ve minare boyu kaynakta yok, harim ölçüsünden tahmini. Eksen OSM izinden (83x60 m, 152°).",
+  "w": 48,
+  "d": 48,
+  "D": 26,
+  "H": 40,
+  "yon": 152,
+  "yarim": "kose",
+  "avlu": [
+   48,
+   28
+  ],
+  "merkez": "toplam",
+  "minare": [
+   [
+    "kose",
+    62,
+    3
+   ]
+  ],
+  "pencere": 28
+ },
+ "Çamlıca Nurbaba Camii": {
+  "_kaynak": "v453: ad ve konum Overture places (OSM tabanlı) ibadet yeri noktası; ölçü kaynağı bulunamadı, gövde ve kubbe OSM izinden (75x57 m, 3240 m², izin bir kısmı ek bina) tahmini, kıble yönü 151°.",
+  "w": 30,
+  "d": 30,
+  "D": 17,
+  "H": 27,
+  "yon": 151,
+  "yarim": "yok",
+  "minare": [
+   [
+    "birlesim",
+    42,
+    2
+   ]
+  ],
+  "pencere": 20
+ },
  "Eyüp Sultan Camii": {
   "_kaynak": "v450: 1800 yapısı; kubbe 17.5 m, aynı çapta iki yarım kubbe, iki minare ikişer şerefeli (turanakinci.com, ancient-history-sites). Harim eni 26 m kaynakta; derinlik kubbe + iki yarım kubbeden türetildi; iç avlu ölçüsü bilinmediği için son cemaat revakı; minare boyu tahmini.",
   "w": 26,
