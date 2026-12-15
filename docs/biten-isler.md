@@ -1,3 +1,4 @@
+- v476 (15.12): E7 berber direği sokak cephesinde (berber_ici3d.dis + berber_direk.gdshader TIME sarmal şerit; DIREK).
 - v475 (15.12): E3 otururken Q çay söyle (oturma.cay_tus/_cay_geldi; çay bahçesi garson 20 ₺, bankta seyyar çaycı 15 ₺ %60).
 - v474 (15.12): gerçekçilik turu — cami_tas desen 4 alaturka kiremit (eğime hizalı uv + kabartma), sıvalı kiliseler desen 3 badana, kilise başına sıva tonu (kilise3d hash), cami_malzeme KILISE_MALZEME.
 - v473 (15.12): E4 yaya_tepki.cevre(at, tur): diyalog seçimi sonrası çevre tepkisi (homur/gul/takdir/fisilti, data/yaya_tepki.json).

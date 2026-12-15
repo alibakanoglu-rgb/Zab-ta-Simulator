@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v476 — 15.12.2026 (test bekliyor)
+- Erkek berberlerinin sokak cephesinde, kapının yanında duvara kollu, dönen kırmızı-beyaz-mavi berber direği var (kuaförlerde yok).
+- Direk cam kılıflı gibi parlar, hafif içten aydınlıktır; akşam sokağın ucundan seçilir. 80 m ötede çizilmez.
+- Riskler: direğin konumu kapı yönüne göre hesaplanıyor; bazı köşe dükkânlarda kapının öbür yanına düşebilir.
+- Kapatma: `world3d/ic_sablon/berber_ici3d.gd` DIREK = false.
+
 ## v475 — 15.12.2026 (test bekliyor)
 - Otururken Q ile çay söyleyebilirsin. Çay bahçesinde garson 12-20 saniyede getirir (20 ₺, enerji +3).
 - Park, cami ya da durak bankındaysan seyyar çaycıya seslenirsin: gündüz çoğu zaman duyar (15 ₺); gece ya da şanssızsan bir güvercin bakar sadece.

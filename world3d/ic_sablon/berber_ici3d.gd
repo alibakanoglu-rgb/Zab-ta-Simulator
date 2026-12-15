@@ -9,6 +9,7 @@ extends RefCounted
 #  * E: boş koltuk → saç / sakal / ense (para + süre; enerji +5; haftada bir "Tıraşlı zabıta" amirin gözüne girer, Amir +1),
 #    denetim (fiyat tarifesi + tek kullanımlık jilet / sterilizatör; günde bir); kanepe → sıra bekle (mahalle dedikodusu),
 #    kalfadan bedava çay. Berberler Pazartesi kapalı (eski esnaf geleneği).
+#  * v476: sokak cephesinde kapının yanında dönen berber direği (dis, DIREK).
 # KAPATMA: ENABLED = false (ya da ic_temel3d.gd TURLER'den "berber" ve "kuafor" satırlarını sil) → eskisi gibi girilmez.
 
 const ENABLED: bool = true
@@ -343,5 +344,37 @@ func kapali_hud(_v: Dictionary) -> String:
 	return ""
 
 
-func dis(_t, _st: SurfaceTool, _gl: SurfaceTool, _v: Dictionary, _a: Vector2, _f: Vector2, _r: Vector2) -> Array:
+# v476 E7: sokak cephesinde dönen berber direği (yalnız erkek berberi; kapının sağında, duvara kollu).
+# KAPATMA: DIREK = false.
+const DIREK: bool = true
+const SH_DIREK: Shader = preload("res://world3d/ic_sablon/berber_direk.gdshader")
+
+
+func dis(t, st: SurfaceTool, _gl: SurfaceTool, v: Dictionary, a: Vector2, f: Vector2, r: Vector2) -> Array:
+	if not ENABLED or not DIREK or String(t.ic_tur_of(v)) != "berber":
+		return []
+	var c: Vector2 = a + f * 2.65 + r * 1.5
+	var y0: float = float(t.zemin_y(c.x, c.y))
+	var krom: Color = Color(0.78, 0.8, 0.82)
+	var dy: float = y0 + 2.2                                   # direk merkezi (alt ucu ~1.8 m)
+	var w0: Vector2 = c + f * 0.12
+	var w1: Vector2 = c + f * 0.32
+	t._b(st, minf(w0.x, w1.x) - 0.03, dy - 0.03, minf(w0.y, w1.y) - 0.03, maxf(w0.x, w1.x) + 0.03, dy + 0.03, maxf(w0.y, w1.y) + 0.03, krom)   # duvar kolu
+	for yy in [dy - 0.42, dy + 0.38]:
+		t._b(st, c.x - 0.12, float(yy), c.y - 0.12, c.x + 0.12, float(yy) + 0.06, c.y + 0.12, krom)              # alt/üst başlık
+	var cm: CylinderMesh = CylinderMesh.new()
+	cm.top_radius = 0.09
+	cm.bottom_radius = 0.09
+	cm.height = 0.74
+	cm.radial_segments = 16
+	cm.rings = 1
+	var sm: ShaderMaterial = ShaderMaterial.new()
+	sm.shader = SH_DIREK
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = cm
+	mi.material_override = sm
+	mi.position = Vector3(c.x, dy - 0.01, c.y)
+	mi.visibility_range_end = 80.0
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	t._dis_root.add_child(mi)
 	return []
