@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v475 — 15.12.2026 (test bekliyor)
+- Otururken Q ile çay söyleyebilirsin. Çay bahçesinde garson 12-20 saniyede getirir (20 ₺, enerji +3).
+- Park, cami ya da durak bankındaysan seyyar çaycıya seslenirsin: gündüz çoğu zaman duyar (15 ₺); gece ya da şanssızsan bir güvercin bakar sadece.
+- Çay gelince parası yetmezse çaycı veresiye bırakır, vicdan -1. Üçüncü çaydan sonra garson "demlik ayıralım mı?" der.
+- Kapatma: `systems/oturma.gd` CAY = false (yalnız çay), ENABLED = false (oturmanın tamamı).
+
 ## v474 — 15.12.2026 (test bekliyor)
 - Kiliselerin kiremit çatıları artık düz turuncu değil: sıra sıra alaturka kiremit, kiremit başına farklı ton, bindirme gölgesi, oluklarda kir, yer yer yosun.
 - Sıvalı kiliseler (Kumkapı Meryem Ana, Panayia İsodion, Ermeni kiliseleri...) kesme taş gibi görünmüyor; kireç badana: dipte nem, yağmur izi, yer yer kavlamış sıva. Her kilisenin sıva tonu biraz farklı.

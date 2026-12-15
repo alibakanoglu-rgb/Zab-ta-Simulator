@@ -467,6 +467,8 @@ func _on_key(k: int) -> void:
 			return
 		if k != KEY_ESCAPE and k != KEY_F3 and k != KEY_M and k != KEY_TAB:
 			return
+	if oturma.oturuyor and oturma.cay_tus(k):
+		return                                     # v475 E3: otururken Q = çay söyle
 	match k:
 		KEY_F6:
 			if w3d != null and w3d.hayalet != null:
@@ -1467,7 +1469,7 @@ func _update_hud() -> void:
 		st["prompt_sub"] = "E ile topla  ·  Q ile sözlü uyar"
 	elif oturma.oturuyor:
 		st["prompt"] = "Bankta oturuyorsun"            # v419 E3
-		st["prompt_sub"] = "Saat hızlı akar, enerji dolar  ·  E ya da W/A/S/D ile kalk"
+		st["prompt_sub"] = "Saat hızlı akar, enerji dolar  ·  Q çay söyle  ·  E ya da W/A/S/D ile kalk"
 		st["prompt_key"] = "E"
 	elif oturma.otur_mumkun():
 		st["prompt"] = "Bank"

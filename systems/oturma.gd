@@ -5,11 +5,14 @@ extends Node
 # bir laf; W/A/S/D, E ya da F ile kalkılır (kalkınca bankın önüne çıkar). İç mekân, araç ve toplu taşımada çalışmaz.
 # v428: çay bahçesi sandalye/tabureleri (cay_bahcesi_dis3d) ve otobüs durağı bankları (street_furniture3d) da kayıtlı.
 # Bağlantı: main._interact başında + _physics yürüme dalında + world3d._update_player (kip + yükseklik).
+# v475 E3: otururken Q = çay söyle. Çay bahçesinde garson 12-20 sn'de getirir (20 ₺, enerji +3); park/cami/durak
+# bankında seyyar çaycıya seslenirsin (gündüz, %60 duyar, 15 ₺). Üçüncü çaydan sonra laf değişir. CAY = false kapatır.
 # KAPATMA: ENABLED = false.
 
 const ENABLED: bool = true
 const ARA: float = 16.0               # 2 m: E ile oturma menzili (px)
 const OTURAK_Y: float = 0.5           # kalça yüksekliği (m)
+const CAY: bool = true               # v475 Q ile çay söyleme
 const LAF: Array = [
 	"Banka oturdun. Bir martı yanına kondu, simit yok diye anlayınca küsüp gitti.",
 	"Yan banktaki amca: \"Zabıta bey, siz de mi mola? Hak ettiniz valla.\"",
@@ -30,6 +33,9 @@ var _yon: Vector2 = Vector2.UP
 var _laf_t: float = 0.0
 var _dk: float = 0.0
 var _en: float = 0.0
+var _ad: String = ""
+var _cay_t: float = -1.0        # v475: söylenen çayın gelmesine kalan süre (sn); < 0 sipariş yok
+var _cay_n: int = 0             # bu oturuşta içilen çay
 
 
 static func kaydet(p: Vector2, yon: Vector2, etiket: String) -> void:
@@ -100,6 +106,9 @@ func otur() -> bool:
 		return false
 	var o: Dictionary = yakin(main.player.position)
 	_yer = o["p"]
+	_ad = String(o["ad"])
+	_cay_t = -1.0
+	_cay_n = 0
 	_yon = o["yon"]
 	oturuyor = true
 	_dk = 0.0
@@ -142,11 +151,61 @@ func adim(delta: float) -> bool:
 		if _en >= 1.0:
 			_en -= 1.0
 			Game.energy = mini(100, Game.energy + 1)
+	if _cay_t >= 0.0:
+		_cay_t -= delta
+		if _cay_t < 0.0:
+			_cay_geldi()
 	_laf_t -= delta
 	if _laf_t <= 0.0:
 		_laf_t = 40.0
 		main._on_toast(String(LAF[randi() % LAF.size()]))
 	return true
+
+
+func cay_bahcesi() -> bool:
+	return _ad.begins_with("Çay bahçesi")
+
+
+# v475: otururken Q. true = tuş kullanıldı.
+func cay_tus(k: int) -> bool:
+	if not ENABLED or not CAY or not oturuyor or k != KEY_Q:
+		return false
+	if _cay_t >= 0.0:
+		main._on_toast("Çay yolda. Garson \"Geliyooor!\" diye bağırdı; bu üçüncü \"geliyor\".")
+		return true
+	var fiyat: int = 20 if cay_bahcesi() else 15
+	if Game.money < fiyat:
+		main._on_toast("Cüzdanda %d ₺ bile yok. Çayı gözünle içtin." % fiyat)
+		return true
+	if cay_bahcesi():
+		_cay_t = randf_range(12.0, 20.0)
+		main._on_toast("\"Bir çay, açık olsun!\" Garson başını salladı; tepsiyi görünce umutlandın.")
+		return true
+	var h: float = Game.hour()
+	if h < 7.0 or h > 22.0 or randf() > 0.6:
+		main._on_toast("\"Çaycıııı!\" diye seslendin. Kimse duymadı, bir güvercin dönüp baktı.")
+		return true
+	_cay_t = randf_range(15.0, 25.0)
+	main._on_toast("Uzaktan askılı tepsiyle seyyar çaycı el etti: \"Geliyorum amirim!\"")
+	return true
+
+
+func _cay_geldi() -> void:
+	var fiyat: int = 20 if cay_bahcesi() else 15
+	if Game.money < fiyat:
+		main._on_toast("Çay geldi ama para yetmedi. Çaycı: \"Sonra verirsin amirim.\" Vicdanın biraz sızladı.")
+		Game.apply_fx({"vicdan": -1})
+		return
+	Game.money -= fiyat
+	Game.stat("harcama", fiyat)
+	Game.energy = mini(100, Game.energy + 3)
+	_cay_n += 1
+	var laf: Array = ["İnce belli bardakta tavşan kanı çay geldi. İki şeker attın, kaşığı şıngırdattın.",
+		"Çay geldi. Bardak o kadar sıcak ki kulpsuz tutmanın sanatını yeniden öğrendin.",
+		"Çay geldi, yanında bir de kesme şeker fazladan. Garson göz kırptı: \"Zabıtaya özel.\""]
+	if _cay_n >= 3:
+		laf = ["Bu %d. çay. Garson: \"Amirim sizin için demlik ayıralım mı?\"" % _cay_n]
+	main._on_toast("%s (-%d ₺, enerji +3)" % [String(laf[randi() % laf.size()]), fiyat])
 
 
 # world3d: oturan karakterin kökü ne kadar inmeli (m, negatif).
