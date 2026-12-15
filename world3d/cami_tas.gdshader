@@ -4,6 +4,8 @@ shader_type spatial;
 // (tuğla sıraları + taş hatıl, kalın açık harç); desen 2: sıva (blok yok, lekeli). 90-220 m arasında düz renge söner.
 // v435 desen 3: Osmanlı köşk duvarı kireç badanası (blok yok; kat kat badana tonu, yatay fırça izi, dipte sıçrama ve
 // yeşilimsi nem, yağmur izi, yer yer kavlamış badananın altından kirli sıva).
+// v474 desen 4: alaturka kiremit çatı. uv eğim yönüne hizalı (x: oluk boyunca yan yana, y: aşağı); 20 cm'lik oluk-kapak
+// sırası, 33 cm'de bir bindirme gölgesi, kiremit başına ton, oluk diplerinde kir, alt sıralarda yer yer yosun.
 // v377: yakında derz/yüz kabartması (normal + AO). gece > 0: projektör aydınlatması (sıcak beyaz, aşağıdan yukarı hafif azalan).
 uniform vec3 albedo : source_color = vec3(0.84, 0.8, 0.72);
 uniform float desen = 0.0;
@@ -31,6 +33,11 @@ float vn(vec2 p) {
 // v377: kabartma yüksekliği (metre): derz 1.5 cm (tuğlada 1 cm) içeride, taş yüzü kenarda hafif yuvarlanır
 // (yastık), yüzeyde 2-3 mm keski/aşınma pürüzü. Sıvada yalnız pürüz.
 float yuk(vec2 uv, float tug, float siva) {
+	if (desen > 3.5) {
+		float ok = 0.5 + 0.5 * cos(uv.x / 0.2 * 3.14159);
+		float bind = fract(uv.y / 0.33);
+		return ok * 0.025 + (1.0 - bind) * 0.006 + vn(uv * 14.0) * 0.0015;
+	}
 	float ch = mix(0.52, 0.3, tug);
 	float bl = mix(1.15, 0.62, tug);
 	float row = floor(uv.y / ch);
@@ -53,6 +60,12 @@ void fragment() {
 	} else {
 		vec2 t = normalize(vec2(-n.z, n.x) + vec2(0.0001, 0.0));
 		uv = vec2(dot(wp.xz, t), wp.y);
+	}
+	vec2 egim = n.xz;
+	bool kir = desen > 3.5;
+	if (kir) {
+		egim = length(egim) < 0.05 ? vec2(0.0, 1.0) : normalize(egim);
+		uv = vec2(dot(wp.xz, vec2(-egim.y, egim.x)), dot(wp.xz, egim));
 	}
 	float tug = step(0.5, desen) * (1.0 - step(1.5, desen));
 	float siva = step(1.5, desen);
@@ -77,7 +90,20 @@ void fragment() {
 	c *= 1.0 - siva * 0.1 * vn(uv * 1.3);
 	vec3 harc = mix(albedo * 0.62, vec3(0.8, 0.76, 0.68), tug);
 	c = mix(c, harc, joint);
-	if (desen > 2.5) {
+	if (kir) {
+		float ki = floor(uv.x / 0.2);
+		float kr = floor(uv.y / 0.33);
+		float ok = 0.5 + 0.5 * cos(uv.x / 0.2 * 3.14159);       // 1: kapak sırtı, 0: oluk dibi
+		float th = h21(vec2(ki, kr));
+		vec3 k = albedo * (0.86 + 0.24 * th) * vec3(1.0, 0.97 + 0.06 * h21(vec2(kr, ki)), 0.95);
+		k *= 0.78 + 0.22 * ok;                                    // oluk dibi koyu
+		k = mix(k, k * vec3(0.55, 0.5, 0.45), (1.0 - smoothstep(0.0, 0.05, fract(uv.y / 0.33))) * 0.7);   // bindirme gölgesi
+		float kirr = (1.0 - ok) * vn(vec2(uv.x * 0.5, uv.y * 0.15));
+		k = mix(k, vec3(0.28, 0.25, 0.22), kirr * 0.35);
+		float yosun = smoothstep(0.66, 0.8, vn(uv * 0.9 + vec2(3.0, 7.0))) * (1.0 - ok * 0.6);
+		k = mix(k, vec3(0.3, 0.34, 0.2), yosun * 0.45);
+		c = k;
+	} else if (desen > 2.5) {
 		float yk = wp.y - taban;
 		vec3 b = albedo * (0.95 + 0.07 * vn(uv * 0.12 + vec2(4.0, 1.0)));
 		b *= 0.985 + 0.03 * vn(vec2(uv.x * 0.9, uv.y * 7.0));
@@ -102,7 +128,10 @@ void fragment() {
 		float gv = (yuk(uv + vec2(0.0, e), tug, siva) - h0) / e;
 		vec3 T;
 		vec3 B;
-		if (abs(n.y) > 0.7) {
+		if (kir) {
+			T = vec3(-egim.y, 0.0, egim.x);
+			B = vec3(egim.x, 0.0, egim.y);
+		} else if (abs(n.y) > 0.7) {
 			T = vec3(1.0, 0.0, 0.0);
 			B = vec3(0.0, 0.0, 1.0);
 		} else {

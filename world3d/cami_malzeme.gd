@@ -11,6 +11,11 @@ const ENABLED: bool = true
 const LEAD: Color = Color(0.52, 0.58, 0.63)
 const CAM: Color = Color(0.2, 0.26, 0.3)         # v402: cami pencere camı (cami3d.CAM ile aynı) — yansır, gece içerden sarı yanar
 const PIRINC: Color = Color(0.76, 0.6, 0.28)      # v402 kapı tokmağı (taş desenine girmesin)
+# v474 kilise malzemesi: sıvalı/beyaz kiliseler kireç badana (desen 3, kilise başına zemin kotu), kiremit çatılar alaturka
+# kiremit (desen 4: oluk-kapak sıraları, bindirme gölgesi, kiremit başına ton, oluklarda kir ve yosun).
+# KAPATMA: KILISE_MALZEME = false → v455 görünümü (sıva da kesme taş deseni, kiremit düz renk).
+const KILISE_MALZEME: bool = true
+const KIREMIT: Color = Color(0.6, 0.32, 0.23)    # kilise3d.KIREMIT ile aynı
 const CAM_ISIK: Color = Color(1.0, 0.76, 0.42)
 const SH_TAS: Shader = preload("res://world3d/cami_tas.gdshader")
 const SH_KURSUN: Shader = preload("res://world3d/kursun.gdshader")
@@ -19,7 +24,7 @@ const SH_KURSUN: Shader = preload("res://world3d/kursun.gdshader")
 const AYASOFYA_SIVA: bool = true
 const SH_SIVA: Shader = preload("res://world3d/ayasofya_siva.gdshader")
 
-static var _desen: Dictionary = {}      # Color → 0 taş, 1 tuğla, 2 sıva, 3 kireç badana (v435)
+static var _desen: Dictionary = {}      # Color → 0 taş, 1 tuğla, 2 sıva, 3 kireç badana (v435), 4 kiremit (v474)
 static var _mats: Dictionary = {}       # Color → ShaderMaterial
 static var _son_ms: int = -100000
 static var _gece: float = -1.0
@@ -32,6 +37,8 @@ static func kaydet(root: Node, renk: String) -> void:
 	if not ENABLED:
 		return
 	var d: int = 1 if renk == "tugla" else (2 if renk == "ayasofya" else 0)
+	if KILISE_MALZEME and (renk == "siva" or renk == "beyaz"):
+		d = 3
 	if d == 2 and root is Node3D:
 		_taban = (root as Node3D).position.y
 	var stack: Array = [root]
@@ -50,7 +57,12 @@ static func kaydet(root: Node, renk: String) -> void:
 		var mn: float = minf(c.r, minf(c.g, c.b))
 		if c.is_equal_approx(LEAD) or c.is_equal_approx(PIRINC) or mx - mn < 0.045 or c.g > c.r or (c.r + c.g + c.b) / 3.0 < 0.35:
 			continue
+		if KILISE_MALZEME and c.is_equal_approx(KIREMIT):
+			_desen[c] = 4
+			continue
 		_desen[c] = d
+		if d == 3 and KILISE_MALZEME and root is Node3D:
+			_taban_renk[c] = (root as Node3D).position.y
 
 
 # Birleşik mesh için malzeme; bu modülün işi değilse null.

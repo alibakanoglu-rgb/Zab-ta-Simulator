@@ -57,6 +57,9 @@ static func govde(L, s: Dictionary) -> void:
 	var dD: float = float(s["D"])
 	var H: float = float(s["H"])
 	var col: Color = RENK.get(String(s["renk"]), RENK["tas"])
+	if String(s["renk"]) == "siva" or String(s["renk"]) == "beyaz":   # v474: her kiliseye kendi sıva tonu (ayrı malzeme, ayrı dip nemi kotu)
+		var hs: int = absi(hash(str(s.get("_kaynak", "")) + str(s["w"]) + str(s["d"])))
+		col = Color(col.r + float(hs % 7 - 3) * 0.006, col.g + float((hs / 7) % 7 - 3) * 0.005, col.b + float((hs / 49) % 7 - 3) * 0.006)
 	var cati_col: Color = KURSUN if String(s.get("cati_renk", "kiremit")) == "kursun" else KIREMIT
 	var duvar: float = float(s.get("duvar", 0.0))
 	if duvar <= 0.0:

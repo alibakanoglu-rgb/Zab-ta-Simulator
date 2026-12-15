@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v474 — 15.12.2026 (test bekliyor)
+- Kiliselerin kiremit çatıları artık düz turuncu değil: sıra sıra alaturka kiremit, kiremit başına farklı ton, bindirme gölgesi, oluklarda kir, yer yer yosun.
+- Sıvalı kiliseler (Kumkapı Meryem Ana, Panayia İsodion, Ermeni kiliseleri...) kesme taş gibi görünmüyor; kireç badana: dipte nem, yağmur izi, yer yer kavlamış sıva. Her kilisenin sıva tonu biraz farklı.
+- Yakından bakınca kiremit oluklarında kabartma var (ışık oluklara göre düşer).
+- Kapatma: `world3d/cami_malzeme.gd` KILISE_MALZEME = false (v455 görünümü).
+
 ## v473 — 15.12.2026 (test bekliyor)
 - Esnafla konuşmanın (Q) sonucu artık mahallede duyuluyor: 15 m içindeki en çok 3 yaya dönüp bakar, biri yorum yapar.
 - Sert konuşursan ya da el koyarsan homurdanırlar ("Bu kadar bağırmaya gerek var mıydı?"), şaka yaparsan gülerler, kibar ya da rüşvete kapalı konuşursan takdir ederler.
