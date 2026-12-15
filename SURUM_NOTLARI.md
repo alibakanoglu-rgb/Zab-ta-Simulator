@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v477 — 15.12.2026 (test bekliyor)
+- Kiliselerin yan pencereleri ve batı cephesindeki gül pencere artık vitray: kurşun çubuklarla ayrılmış yakut, kobalt, kehribar, zümrüt cam parçaları.
+- Gündüz dışarıdan koyu ve parlak görünür (gerçekte de öyledir); akşam 18.30'dan sonra içerideki ışıkla renkli yanar, sabah söner.
+- Uzaktan bakınca desen tek renge yumuşar (titreşme olmasın diye).
+- Kapatma: `world3d/kilise3d.gd` VITRAY_ON = false (düz koyu cam).
+
 ## v476 — 15.12.2026 (test bekliyor)
 - Erkek berberlerinin sokak cephesinde, kapının yanında duvara kollu, dönen kırmızı-beyaz-mavi berber direği var (kuaförlerde yok).
 - Direk cam kılıflı gibi parlar, hafif içten aydınlıktır; akşam sokağın ucundan seçilir. 80 m ötede çizilmez.

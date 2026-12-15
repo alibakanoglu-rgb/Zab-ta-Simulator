@@ -15,6 +15,10 @@ const RENK: Dictionary = {"tas": Color(0.84, 0.8, 0.72), "tugla": Color(0.66, 0.
 const KIREMIT: Color = Color(0.6, 0.32, 0.23)
 const KURSUN: Color = Color(0.52, 0.58, 0.63)
 const CAM: Color = Color(0.2, 0.26, 0.3)
+# v477 vitray: yan pencereler ve gül pencere renkli kurşunlu cam (cami_malzeme.gd → world3d/vitray.gdshader).
+# KAPATMA: VITRAY_ON = false → düz koyu cam (v455).
+const VITRAY_ON: bool = true
+const VITRAY: Color = Color(0.21, 0.25, 0.31)
 const TAS_BANT: Color = Color(0.82, 0.78, 0.7)
 const AHSAP: Color = Color(0.3, 0.18, 0.1)
 const ALTIN: Color = Color(0.78, 0.64, 0.3)
@@ -41,10 +45,11 @@ static func _hac(L, c: Vector3, h: float, col: Color) -> void:
 # Kemerli pencere: c = dış yüz merkezi, ry = yüzün bakış yönü (0: +Z).
 static func _pencere(L, c: Vector3, ry: float, gen: float, yuk: float, kemer: Color) -> void:
 	var dis: Vector3 = Vector3(sin(ry), 0.0, cos(ry))
-	var w0: MeshInstance3D = _b(L, c, Vector3(gen, yuk, 0.14), CAM)
+	var cc: Color = VITRAY if VITRAY_ON else CAM
+	var w0: MeshInstance3D = _b(L, c, Vector3(gen, yuk, 0.14), cc)
 	w0.rotation.y = ry
 	var cy: CylinderMesh = L._cyl(gen * 0.5, gen * 0.5, 0.14, 10)
-	var k: MeshInstance3D = L._add(cy, c + Vector3(0, yuk * 0.5, 0) + dis * 0.01, CAM)
+	var k: MeshInstance3D = L._add(cy, c + Vector3(0, yuk * 0.5, 0) + dis * 0.01, cc)
 	k.rotation = Vector3(PI * 0.5, ry, 0.0)
 	var t: MeshInstance3D = _b(L, c + Vector3(0, yuk * 0.5 + gen * 0.5 + 0.12, 0) + dis * 0.05, Vector3(gen + 0.5, 0.24, 0.16), kemer)
 	t.rotation.y = ry
@@ -129,7 +134,7 @@ static func govde(L, s: Dictionary) -> void:
 	_b(L, Vector3(0, ky * 0.5, bati - 0.12), Vector3(kg + 1.0, ky + 0.8, 0.3), col.darkened(0.18))
 	for xs2 in [-1.0, 1.0]:
 		_b(L, Vector3(float(xs2) * kg * 0.25, ky * 0.5 - 0.2, bati - 0.3), Vector3(kg * 0.48, ky - 0.4, 0.12), AHSAP)
-	var gul: MeshInstance3D = L._add(L._cyl(ky * 0.38, ky * 0.38, 0.18, 16), Vector3(0, ky + 2.4, bati - 0.12), CAM)
+	var gul: MeshInstance3D = L._add(L._cyl(ky * 0.38, ky * 0.38, 0.18, 16), Vector3(0, ky + 2.4, bati - 0.12), VITRAY if VITRAY_ON else CAM)
 	gul.rotation.x = PI * 0.5
 	# çan kulesi: batı köşesinde kare gövde, açık çan katı, piramit külah, haç
 	var can: float = float(s.get("can", 0.0))

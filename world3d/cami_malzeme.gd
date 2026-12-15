@@ -16,6 +16,8 @@ const PIRINC: Color = Color(0.76, 0.6, 0.28)      # v402 kapı tokmağı (taş d
 # KAPATMA: KILISE_MALZEME = false → v455 görünümü (sıva da kesme taş deseni, kiremit düz renk).
 const KILISE_MALZEME: bool = true
 const KIREMIT: Color = Color(0.6, 0.32, 0.23)    # kilise3d.KIREMIT ile aynı
+const VITRAY: Color = Color(0.21, 0.25, 0.31)    # v477 kilise3d.VITRAY ile aynı (renkli kurşunlu cam)
+const SH_VITRAY: Shader = preload("res://world3d/vitray.gdshader")
 const CAM_ISIK: Color = Color(1.0, 0.76, 0.42)
 const SH_TAS: Shader = preload("res://world3d/cami_tas.gdshader")
 const SH_KURSUN: Shader = preload("res://world3d/kursun.gdshader")
@@ -81,6 +83,12 @@ static func mat_for(c: Color) -> Material:
 		gm.emission_energy_multiplier = maxf(0.0, _gece) * 1.1
 		_mats[c] = gm
 		return gm
+	if KILISE_MALZEME and c.is_equal_approx(VITRAY):
+		var vm: ShaderMaterial = ShaderMaterial.new()
+		vm.shader = SH_VITRAY
+		vm.set_shader_parameter("gece", maxf(0.0, _gece))
+		_mats[c] = vm
+		return vm
 	var sh: Shader = null
 	var d: int = 0
 	if c.is_equal_approx(LEAD):
