@@ -1,3 +1,4 @@
+- v473 (15.12): E4 yaya_tepki.cevre(at, tur): diyalog seçimi sonrası çevre tepkisi (homur/gul/takdir/fisilti, data/yaya_tepki.json).
 - v472 (15.12): E6 simitçiden simit/açma envantere (simit_arabasi._cebe, envanter YIYECEK Simit/Açma).
 - v471 (15.12): Beyoğlu Rum kiliseleri Panayia İsodion (7181), Aya Konstantin ve Eleni (7182), Panayia Evangelistria (7183; 29.52x17.03 m).
 - v470 (14.12): Aya Triada (Taksim), Sent Antuan (İstiklal), Kumkapı Panayia Elpida kiliseleri; kilise3d can_cift/can_kubbe; mekân 7178-7180.

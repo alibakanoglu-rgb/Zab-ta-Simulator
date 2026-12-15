@@ -5,5 +5,9 @@
 	"irkil": ["Ay! Ödüm koptu!", "Yavaş be! Yangından mal mı kaçırıyorsun?", "Ne oluyor, deprem mi?", "Koşuyor bak, kesin seyyar kaçtı."],
 	"bak1": ["Ne bakıyon?", "Hayırdır amirim, bir şey mi var?", "Yüzümde bir şey mi var?", "Abi tanışıyor muyuz?", "Bakma öyle, çekiniyorum.", "Ceza mı yazacaksın, ne bakıyorsun öyle?"],
 	"bak2": ["Tamam ya, gidiyorum, gidiyorum.", "Valla bir şey yapmadım! Ben kaçar.", "Garip adam vallahi... Neyse.", "Ruhsatım yok ama tezgâhım da yok, hoşça kal!"],
-	"merak": ["Ne oluyor orada?", "Zabıta yine birini yakaladı.", "Çekin çekin, videoya alın!", "Vay vay vay... Ben demiştim bu tezgâh başına iş açacak.", "Amirim haklısın, kaldırımdan geçilmiyordu!", "Bırak adamı ya, ekmeğinin peşinde."]
+	"merak": ["Ne oluyor orada?", "Zabıta yine birini yakaladı.", "Çekin çekin, videoya alın!", "Vay vay vay... Ben demiştim bu tezgâh başına iş açacak.", "Amirim haklısın, kaldırımdan geçilmiyordu!", "Bırak adamı ya, ekmeğinin peşinde."],
+	"homur": ["Hıh, adamın ekmeğiyle oynuyorlar.", "Bu kadar bağırmaya gerek var mıydı?", "Zabıtaya bak, kabadayı mı ne?", "Ayıp ayıp, yaşlı adam o.", "Ben olsam ben de toplardım ama böyle değil."],
+	"gul": ["Hahaha, tapusu nerede dedi!", "Bu zabıta komikmiş ya.", "Esnaf da güldü, oh ne güzel.", "Böyle zabıta görmedim, helal olsun."],
+	"takdir": ["Bak işte, kibar kibar da oluyormuş.", "Helal amirim, adam gibi konuştun.", "Keşke hepsi böyle olsa.", "Kaldırım açılsın, yeter."],
+	"fisilti": ["Gördün mü? Çayı aldı, gitti.", "Hah, işte bizim zabıta...", "Kimseye söyleme ama ben gördüm.", "Bir bardak çaya satıldı kaldırım."]
 }

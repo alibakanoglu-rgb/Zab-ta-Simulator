@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v473 — 15.12.2026 (test bekliyor)
+- Esnafla konuşmanın (Q) sonucu artık mahallede duyuluyor: 15 m içindeki en çok 3 yaya dönüp bakar, biri yorum yapar.
+- Sert konuşursan ya da el koyarsan homurdanırlar ("Bu kadar bağırmaya gerek var mıydı?"), şaka yaparsan gülerler, kibar ya da rüşvete kapalı konuşursan takdir ederler.
+- İkramı alıp göz yumarsan fısıldaşırlar: "Gördün mü? Çayı aldı, gitti."
+- Kapatma: `systems/yaya_tepki.gd` ENABLED = false.
+
 ## v472 — 15.12.2026 (test bekliyor)
 - Simitçi arabasında iki yeni seçenek: "Simit al, cebe koy" ve "Açma al, cebe koy". Hemen yemek zorunda değilsin; envantere girer (en çok 3 simit, 2 açma).
 - I envanterinde simit/açmayı sonra yiyebilir (enerji) ya da yakındaki birine verebilirsin; ikisinin de kendi teşekkür sözü var.

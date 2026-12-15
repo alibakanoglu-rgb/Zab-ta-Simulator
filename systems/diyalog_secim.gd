@@ -109,6 +109,8 @@ func _bitti(secim: String) -> void:
 		return
 	var sonuc: String = String((_secenek[k] as Dictionary).get("sonuc", "uyar"))
 	EH.yaz(_spot, EH.anahtar(String((_secenek[k] as Dictionary).get("tur", "")), sonuc))
+	if main.get("yaya_tepki") != null:                  # v473 E4: çevredekiler konuşmaya tepki verir
+		main.yaya_tepki.cevre(_pos, String((_secenek[k] as Dictionary).get("tur", "")))
 	match sonuc:
 		"topla":
 			main.patrol.act(_pos, true)

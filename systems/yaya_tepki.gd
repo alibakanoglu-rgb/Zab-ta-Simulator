@@ -185,6 +185,32 @@ func _soyle(p: Vector2, anahtar: String, zorla: bool) -> void:
 	_balon_cd = 2.5
 
 
+# v473 E4: esnafla konuşmanın sonucuna çevredekiler tepki verir (diyalog_secim._bitti çağırır).
+# tur: kibar/kural → "takdir", saka → "gul", sert → "homur", rusvet → "fisilti". 15 m içinde en çok 3 yaya
+# konuşma yerine döner, biri balonla söyler.
+func cevre(at: Vector2, tur: String) -> void:
+	if not ENABLED or main == null or main.get("npcs") == null:
+		return
+	var anahtar: String = {"kibar": "takdir", "kural": "takdir", "saka": "gul", "sert": "homur", "rusvet": "fisilti"}.get(tur, "")
+	if anahtar == "":
+		return
+	var peds: Array = main.npcs.peds
+	var secilen: Array = []
+	for i in peds.size():
+		var pp: Vector2 = (peds[i] as Dictionary)["p"]
+		if pp.distance_to(at) < MERAK_MESAFE:
+			secilen.append(i)
+			if secilen.size() >= 3:
+				break
+	if secilen.is_empty():
+		return
+	for j in secilen:
+		var i: int = int(j)
+		_tepki(peds, i, at, 2.5 + _rng.randf() * 1.5, "konus" if i == int(secilen[0]) else "dur")
+		_bekle[i] = _saat + 8.0
+	_soyle((peds[int(secilen[0])] as Dictionary)["p"], anahtar, true)
+
+
 # Kameranın yatay bakış yönü (2D px düzleminde: x → x, z → y).
 func _bakis() -> Vector2:
 	var cam: Camera3D = get_viewport().get_camera_3d()
