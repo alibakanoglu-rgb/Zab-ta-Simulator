@@ -78,6 +78,8 @@ func _raw_ok(tx: int, ty: int) -> bool:
 # bölünür; her karo aynı karoları denetlediğinden sonuç parseldeki tüm karolarda aynıdır (simetrik).
 func group(tx: int, ty: int) -> Array:
 	var single: Array = [-1, 1, true]
+	if b._bk != null and b._bk.on:
+		return single                           # v479 gerçek harita: parsel = OSM binası (bina_kimlik3d)
 	if not _raw_ok(tx, ty):
 		return single
 	var m: int = street_mask(tx, ty)
@@ -117,6 +119,8 @@ func _same(g0: int, n: int, o: int, ax: bool, m: int, sty: int) -> bool:
 
 
 func anchor(tx: int, ty: int) -> Vector2i:
+	if b._bk != null and b._bk.on:
+		return b._bk.kok_v(tx, ty)              # v479: çapa = binanın kök karosu
 	if tx < 0 or ty < 0 or tx >= _w or ty >= _h:
 		return Vector2i(tx, ty)
 	var i: int = ty * _w + tx

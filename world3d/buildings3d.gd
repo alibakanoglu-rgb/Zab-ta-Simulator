@@ -74,6 +74,10 @@ const KO = preload("res://world3d/kose3d.gd")        # v104 Ö3b kavisli köşe 
 const CB = preload("res://world3d/cumba3d.gd")       # v96 Ö3 Balat cumbası, zemin kat, palet (CB.ENABLED)
 const KC = preload("res://world3d/kapalicarsi_dis3d.gd")   # v393 Kapalıçarşı (KC.ENABLED)
 const BD = preload("res://world3d/baca_dumani3d.gd")  # v204 çatı bacaları + duman (BD.ENABLED)
+const BK = preload("res://world3d/bina_kimlik3d.gd")  # v479 gerçek haritada OSM binası başına tek kimlik + kırma çatı (BK.ENABLED)
+var _bk = null
+var _tx: int = 0               # v479: işlenen karo (kırma çatı için)
+var _ty: int = 0
 var _pc = null
 var _part: bool = false        # bu karo parselin ikinci yarısı mı (giriş kapısı çapada)
 var _pdir: int = 0             # parsel eşinin yönü (parcels3d.partner_dir)
@@ -96,6 +100,7 @@ func _init(c, facade: Array, pal: Array) -> void:
 	city = c
 	_fl = FL.new(self)
 	_pc = PC.new(self)
+	_bk = BK.new()
 	_facade = facade
 	_pal = pal
 
@@ -125,7 +130,11 @@ func reset(w: int, h: int) -> void:
 				_bina = null
 	_type.resize(w * h)
 	_type.fill(255)
-	_pc.reset(w, h)
+	_bk.reset(city, w, h, _bina != null)                # v479: gerçek haritada bina kimliği
+	if _bk.on:
+		_pc.reset(0, 0)                               # parsel çapası = bina kökü (parcels3d.anchor), ızgara gerekmez
+	else:
+		_pc.reset(w, h)
 	KD.reset(city, _pc, w, h)
 	BD.sifirla()
 
@@ -142,6 +151,12 @@ func kind_of(tx: int, ty: int) -> int:
 	var v: int = _type[i]
 	if v != 255:
 		return v
+	if _bk.on:
+		var kv: Vector2i = _bk.kok_v(tx, ty)
+		if kv.x != tx or kv.y != ty:
+			v = kind_of(kv.x, kv.y)             # v479: bütün bina kökün tipini alır
+			_type[i] = v
+			return v
 	v = _pick(tx, ty)
 	if _bina != null:
 		var sn: int = int(round(_bina_px(tx, ty).g * 255.0))
@@ -199,6 +214,10 @@ func _floors(k: int, tx: int, ty: int) -> int:
 		return 0                                # v393: Kapalıçarşı tek kat
 	if KC.yakin(tx, ty):
 		return 1 + city._g(tx, ty) % 2          # v421: çevredeki hanlar 1-2 üst kat (apartman çarşıya yapışmasın)
+	if _bk.on:
+		var kv: Vector2i = _bk.kok_v(tx, ty)    # v479: bütün bina kökün katını alır (kırıntı karolar dahil)
+		tx = kv.x
+		ty = kv.y
 	if _bina != null:
 		var kat: int = int(round(_bina_px(tx, ty).r * 255.0))
 		if kat > 0:
@@ -257,6 +276,12 @@ func height(tx: int, ty: int) -> float:
 # --- geometri yardımcıları ---
 func _dk(c: Color, f: float) -> Color:
 	return Color(c.r * f, c.g * f, c.b * f, c.a)
+
+
+# v479: binaya sabit kiremit tonu (eski/yeni kiremit, yosun): aynı binanın bütün karoları aynı rengi alır.
+func _kiremit(c: Color) -> Color:
+	var f: float = 0.84 + 0.24 * _ah
+	return Color(c.r * f, c.g * (f - 0.04 * _ah), c.b * (f - 0.06 * _ah), c.a)
 
 
 func _wa(c: Color, a: float) -> Color:
@@ -343,6 +368,8 @@ func build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 	_x0 = float(tx) * TILE
 	_z0 = float(ty) * TILE
+	_tx = tx
+	_ty = ty
 	var ax: int = tx
 	var ay: int = ty
 	_pdir = 0
@@ -352,6 +379,8 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 		ay = an.y
 		_pdir = _pc.partner_dir(tx, ty)
 	_part = (not _pc.door_tile(tx, ty)) if PC.ENABLED else false     # v40: üçlü parselde giriş ortada
+	if _bk.on:
+		_part = not _bk.kapi(tx, ty)             # v479: binada tek giriş (sokağa bakan cephenin ortası)
 	_ah = city._hash(ax + 5, ay + 9)
 	rng.seed = ax * 92821 + ay * 68917 + 7
 	var k: int = kind_of(tx, ty)
@@ -412,6 +441,11 @@ func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 		blank = wall
 	_pc.begin(tx, ty, k, n)
 	var hip: bool = k == APT and sty <= 2 and n >= 2 and city._hash(ax + 13, ay + 71) < (0.7 if _moda else 0.38) and not _pc.on
+	if _bk.on:
+		# v479: çatı kararı bütün binaya; kırma çatılı binada köşe pahı yok (çatı pahın üstünde havada kalmasın)
+		hip = k == APT and sty <= 2 and n >= 2 and _bk.boyut(tx, ty) <= 160 and city._hash(ax + 13, ay + 71) < (0.75 if _moda else 0.5)
+		if hip:
+			_pc.on = false
 	var pw_top: float = h - 0.5 if hip else h
 	var roof: Color = _pal[sty * 5 + g % 5]
 	roof = Color(roof.r, roof.g, roof.b).lerp(Color(0.55, 0.54, 0.52), 0.5)
@@ -491,6 +525,10 @@ func _baca(sd: SurfaceTool, k: int, h: float, hip: bool, tx: int, ty: int) -> vo
 	if k == OLD or hip:
 		taban = h
 		tepe = h + (2.5 if k == OLD else 1.9)    # kiremit çatının mahyasını aşsın
+		if _bk.on:
+			var cy: float = _bk.cati_y(tx, ty, x, z, h if k == OLD else h - 0.5)   # v479: bina çatısının o noktadaki kotu
+			taban = cy - 0.3
+			tepe = cy + (1.4 if k == OLD else 1.1)
 	var tug: Color = Color(0.55, 0.3, 0.22) if k != STONE else Color(0.78, 0.74, 0.66)
 	if k == KACAK and r1 > 0.6:
 		tug = Color(0.62, 0.6, 0.56)              # briket baca
@@ -659,11 +697,14 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 		_pc.diag_band(sd, h - 0.1, h + 0.06, 0.12, trim, _dk(trim, 0.85), true)
 	if hip:
 		var tcol: Color = _wa(TILE_PAL[int(_ah * 3.0) % 3], A_TILE)
-		if _pdir > 0:
+		if _bk.on:
+			_bk.kirma(st, _tx, _ty, h - 0.5, _kiremit(tcol), 0.5, _wa(_dk(wall, 0.5), 1.0), _wa(trim, 1.0))   # v479 bina boyunca tek çatı
+		elif _pdir > 0:
 			_pc.hip_half(st, h - 0.5, 1.6, 0.4, tcol, _pdir)      # v35: iki karoya yayılan mahyalı çatı
 		else:
 			_hip(st, h - 0.5, 1.6, 0.4, tcol)
-		_top(st, h - 0.5, roof)
+		if not _bk.on:
+			_top(st, h - 0.5, roof)
 	else:
 		_pc.top(st, h - 0.4, roof)
 		_parapet_back(st, street, h, wall)
@@ -750,17 +791,25 @@ func _old(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 		KO.wood_corner(self, st, sd, street, gh, fh, n, h, od, wall)
 	var tile: Color = _wa(TILE_PAL[rng.randi() % 3], A_TILE)
 	var end: Color = _wa(wall, A_BLANK)
-	if _wood:
-		for s in 4:
-			if street[s] and ((s >= 2) == any_ns):
-				var sa: int = 0 if s >= 2 else 2
-				AE.soffit(self, sd, s, od, float(e[s]), float(e[sa]), float(e[sa + 1]), h)
-	_gable(st, h, 1.7, e, o, any_ns, tile, end)
+	if _bk.on:
+		# v479: bütün binaya tek kırma çatı (eski konakların çoğu kırma çatılı); kiremit rengi binaya sabit
+		tile = _kiremit(_wa(TILE_PAL[int(_ah * 3.0) % 3], A_TILE))
+		_bk.kirma(st, _tx, _ty, h, tile, od + (AE.EAVE if _wood else 0.45), _wa(_dk(wall, 0.45), 1.0), _wa(_dk(wall, 0.8), 1.0))
+	else:
+		if _wood:
+			for s in 4:
+				if street[s] and ((s >= 2) == any_ns):
+					var sa: int = 0 if s >= 2 else 2
+					AE.soffit(self, sd, s, od, float(e[s]), float(e[sa]), float(e[sa + 1]), h)
+		_gable(st, h, 1.7, e, o, any_ns, tile, end)
 	if rng.randf() < (0.65 if CB.ENABLED else 0.35):
 		# tuğla baca
 		var bx: float = _x0 + 1.0 + rng.randf() * 3.5
 		var bz: float = _z0 + 1.0 + rng.randf() * 3.5
-		_box(sd, bx, bz, bx + 0.45, bz + 0.45, h, h + 2.3, Color(0.5, 0.3, 0.24), Color(0.6, 0.34, 0.26), false)
+		var by: float = h
+		if _bk.on:
+			by = _bk.cati_y(_tx, _ty, bx + 0.22, bz + 0.22, h) - 0.3
+		_box(sd, bx, bz, bx + 0.45, bz + 0.45, by, by + 2.3, Color(0.5, 0.3, 0.24), Color(0.6, 0.34, 0.26), false)
 
 
 # (c) 19. yy taş apartman (Beyoğlu): yüksek kat, kat silmeleri, Fransız balkonlar, büyük korniş, bazen cumba.

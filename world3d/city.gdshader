@@ -182,9 +182,12 @@ void fragment() {
 		rough = 0.6;
 	}
 	if (kind == 7) {
-		// kiremit sıraları
-		c *= fract(wpos.y / 0.28) < 0.18 ? 0.78 : 1.0;
-		c *= fract(along / 0.32) < 0.1 ? 0.9 : 1.0;
+		// kiremit sıraları; v479: düşey derz eğimin yatay doğrultusunda, kiremit başına ton farkı, uzakta desen söner
+		float al7 = abs(wnrm.x) > abs(wnrm.z) ? wpos.z : wpos.x;
+		float k7 = 1.0 - smoothstep(70.0, 190.0, length(wpos - CAMERA_POSITION_WORLD));
+		float r7 = floor(wpos.y / 0.16);
+		float t7 = rnd(vec2(floor((al7 + mod(r7, 2.0) * 0.16) / 0.32), r7));
+		c *= mix(1.0, (fract(wpos.y / 0.16) < 0.2 ? 0.74 : 1.0) * (fract((al7 + mod(r7, 2.0) * 0.16) / 0.32) < 0.08 ? 0.86 : 1.0) * (0.88 + 0.2 * t7), k7);
 	}
 	// LOD: 280 m ötesinde pencere/vitrin deseni yok (uzakta titreşim yapar, boşuna hesaplanır);
 	// gece uzak duvarlar ortalama pencere ışığıyla hafif parlar.

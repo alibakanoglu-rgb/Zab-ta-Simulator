@@ -50,7 +50,10 @@ static func base(tx: int, ty: int) -> float:
 	if _base[i] > -1.0e8:
 		return _base[i]
 	var tiles: Array = [Vector2i(tx, ty)]
-	if PC.ENABLED and _pc != null:
+	var bk = _pc.b._bk if _pc != null else null
+	if bk != null and bk.on:
+		tiles = bk.karolar(tx, ty)                # v479: bütün OSM binası tek tabanla kalkar
+	elif PC.ENABLED and _pc != null:
 		var gr: Array = _pc.group(tx, ty)
 		var g0: int = int(gr[0])
 		if g0 >= 0:
@@ -62,11 +65,14 @@ static func base(tx: int, ty: int) -> float:
 					tiles.append(Vector2i(tx, g0 + k))
 	var lo: float = 1.0e9
 	var hi: float = -1.0e9
+	var ince: int = 3 if tiles.size() <= 48 else 1      # v479: büyük binada karo başına tek örnek
 	for t in tiles:
 		var v: Vector2i = t
-		for sy in 3:
-			for sx in 3:
-				var hgt: float = TR.at((float(v.x) + float(sx) * 0.5) * TR.TILE_M, (float(v.y) + float(sy) * 0.5) * TR.TILE_M)
+		for sy in ince:
+			for sx in ince:
+				var fx: float = float(sx) * 0.5 if ince == 3 else 0.5
+				var fy: float = float(sy) * 0.5 if ince == 3 else 0.5
+				var hgt: float = TR.at((float(v.x) + fx) * TR.TILE_M, (float(v.y) + fy) * TR.TILE_M)
 				lo = minf(lo, hgt)
 				hi = maxf(hi, hgt)
 	var b: float = minf(hi, lo + MAX_KAIDE)

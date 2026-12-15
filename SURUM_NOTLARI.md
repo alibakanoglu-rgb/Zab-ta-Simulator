@@ -2,6 +2,14 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v479 — 15.12.2026 (test bekliyor)
+- Gerçek İstanbul haritasında her bina artık tek parça: OSM'deki bir binanın bütün 6 m karoları aynı tipi, rengi, kat sayısını ve tabanı alır. Eskiden her karo ayrı bina gibi çiziliyordu; çatı çizgisi her 6 m'de kırılıyor, renkler yamalı görünüyordu ("piksel" görünümün asıl sebebi).
+- Kırma çatılı binalarda çatı bütün binayı tek parça örter (mahya, kırma, dere), saçak taşar, altı gölgeli, alın tahtası var. Eskiden her karoya ayrı küçük piramit oturuyordu.
+- Binanın tek giriş kapısı sokağa bakan cephenin ortasında; eskiden her 6 m'de bir kapı vardı.
+- Kiremitler daha küçük sıralı, kiremit başına ton farkı var; uzakta desen titremesin diye söner. Bacalar yeni çatının üstüne oturur.
+- Riskler: büyük binalar yokuşta tek tabanla kalkar, alçak ucunda kaide görünebilir; çapraz sokaklarda bina kenarları hâlâ 6 m'lik basamaklı.
+- Kapatma: `world3d/bina_kimlik3d.gd` ENABLED = false (v478 karo başına bina).
+
 ## v478 — 15.12.2026 (test bekliyor)
 - Mekân içinde (kafe, lokanta, çay bahçesi...) bir müşterinin yanında E artık küçük bir menü açar: sohbet et, hal hatır sor, mekânı sor (ruhsat/temizlik/fiyat), şaka yap.
 - Müşteri seçtiğin tona göre cevap verir (balonda ve bildirimde); bazı cevaplar mekânın adını anar.
