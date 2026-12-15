@@ -70,6 +70,7 @@ var acik_hava: bool = false                 # v147: açık hava mekânı (çay b
 var floor_y: float = DERIN
 var tip: String = ""
 var _v: Dictionary = {}                     # içinde bulunulan mekân
+var _sohbet = preload("res://systems/ic_sohbet_secim.gd").new()   # v478 E2
 var _cer: Dictionary = {}                   # mekân id → {"a": Vector2 kapı (m), "f": Vector2 içeri, "r": Vector2 sağ}
 var _a: Vector2 = Vector2.ZERO
 var _f: Vector2 = Vector2(0, -1)
@@ -383,6 +384,8 @@ func key_e() -> bool:
 	var sl: Array = _satirlar("sohbet", SOHBET.get(tip, EK.SOHBET.get(tip, [])))
 	if not en.is_empty() and not sl.is_empty():
 		var s: String = String(sl[_rng.randi() % sl.size()])
+		if _sohbet.ac(self, en, s):                 # v478 E2: seçenekli sohbet (systems/ic_sohbet_secim.gd)
+			return true
 		_balon(en, s.replace("\"", ""))
 		Game.toast.emit(s)
 		return true

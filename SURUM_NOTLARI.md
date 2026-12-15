@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v478 — 15.12.2026 (test bekliyor)
+- Mekân içinde (kafe, lokanta, çay bahçesi...) bir müşterinin yanında E artık küçük bir menü açar: sohbet et, hal hatır sor, mekânı sor (ruhsat/temizlik/fiyat), şaka yap.
+- Müşteri seçtiğin tona göre cevap verir (balonda ve bildirimde); bazı cevaplar mekânın adını anar.
+- Etkisi mekân başına günde bir kez: kibar vicdan +1, görev sorusu amir +1 / esnaf -1, şaka esnaf +1. Aynı gün tekrar sorarsan "bugün açtın" der.
+- Kapatma: `systems/ic_sohbet_secim.gd` ENABLED = false (eski tek satırlık sohbet).
+
 ## v477 — 15.12.2026 (test bekliyor)
 - Kiliselerin yan pencereleri ve batı cephesindeki gül pencere artık vitray: kurşun çubuklarla ayrılmış yakut, kobalt, kehribar, zümrüt cam parçaları.
 - Gündüz dışarıdan koyu ve parlak görünür (gerçekte de öyledir); akşam 18.30'dan sonra içerideki ışıkla renkli yanar, sabah söner.

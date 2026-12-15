@@ -1,3 +1,4 @@
+- v478 (15.12): E2 mekân içi müşteri sohbetinde seçenek (systems/ic_sohbet_secim.gd; mekan_ici3d._sohbet; günlük fx Game.flags ics_<id>_<tur>).
 - v477 (15.12): gerçekçilik turu — kilise vitrayı (world3d/vitray.gdshader, kilise3d VITRAY rengi, cami_malzeme.mat_for; gece katsayısıyla yanar).
 - v476 (15.12): E7 berber direği sokak cephesinde (berber_ici3d.dis + berber_direk.gdshader TIME sarmal şerit; DIREK).
 - v475 (15.12): E3 otururken Q çay söyle (oturma.cay_tus/_cay_geldi; çay bahçesi garson 20 ₺, bankta seyyar çaycı 15 ₺ %60).
