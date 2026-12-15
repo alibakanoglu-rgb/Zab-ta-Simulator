@@ -240,12 +240,12 @@ func _ground_color(t: int, x: int, y: int, st: int) -> Color:
 			if st == 0:
 				return Color(0.42, 0.40, 0.38) * n          # Arnavut kaldırımı tonu
 			if st == 4:
-				return Color(0.56, 0.54, 0.50) * n          # Ege taş döşeme (v465: 0.68 → 0.56, güneşte bembeyaz parlıyordu)
+				return Color(0.50, 0.48, 0.45) * n          # Ege taş döşeme (v465: 0.68 → 0.56, v481: 0.50)
 			return Color(0.33, 0.34, 0.37) * n
 		ROAD:
 			return Color(0.24, 0.25, 0.28) * n
 		PLAZA, LANDMARK:
-			return Color(0.58, 0.55, 0.50) * n          # v465: 0.74 → 0.58 (meydanlar güneşte bembeyazdı; gerçek taş ~0,5)
+			return Color(0.50, 0.48, 0.44) * n          # v465: 0.74 → 0.58, v481: 0.50 (güçlü güneşte meydan bembeyaz kalmasın)
 		PARK:
 			return Color(0.30, 0.50, 0.24) * n
 		RAIL:
@@ -253,7 +253,7 @@ func _ground_color(t: int, x: int, y: int, st: int) -> Color:
 		BRIDGE:
 			return Color(0.36, 0.36, 0.38)
 		QUAY:
-			return Color(0.56, 0.55, 0.52) * n          # v465: 0.70 → 0.56
+			return Color(0.50, 0.49, 0.46) * n          # v465: 0.70 → 0.56, v481: 0.50
 		SAND:
 			return Color(0.88, 0.80, 0.58) * n
 		PITCH:

@@ -6,7 +6,7 @@ extends RefCounted
 const ENABLED: bool = true
 const BAS: float = 180.0
 const SON: float = 1100.0
-const EGRI: float = 1.3
+const EGRI: float = 1.8                     # v481: 1.3 → 1.8, pus orta mesafede incelir, şehrin kenarında yine tam
 
 
 # wet: 0 kuru, 1 sağanak. Kuru havada far_city3d, her karede rain_look3d çağırır.

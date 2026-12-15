@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v481 — 15.12.2026 (test bekliyor)
+- Gündüz güneş daha güçlü, gök ışığı daha zayıf: güneşli cepheler sıcak ve parlak, gölgeler daha derin ve serin. Görüntü eskisi kadar düz ve soluk değil.
+- Gök tepesi daha koyu mavi; orta mesafedeki pus inceldi (şehrin kenarı yine göğe erir).
+- Meydan, rıhtım ve taş döşeme biraz koyulaştı, güçlü güneşte bembeyaz kalmasın diye. Gece ve mekân içinde değişiklik yok.
+- Riskler: sabah ve akşam güneşi daha parlak; gölgeler fazla karanlık gelirse `ORTAM_K` yükseltilir.
+- Kapatma: `world3d/isik_dengesi3d.gd` ENABLED = false (pus eğrisi `berrak_hava3d.gd` EGRI = 1.3).
+
 ## v480 — 15.12.2026 (test bekliyor)
 - Pencereler artık cepheye boyanmış mavi dikdörtgen değil: duvarın içine girintili. Bakış açısına göre yan pervaz, lento altı ve denizlik görünür.
 - Camın ardında oda var: arka duvar, yan duvarlar, tavan, parke ya da karo; bazı odalarda kanepe, tablo, gardırop. Kimi pencerede tül, yan perde ya da yarı inik stor. Gündüz içerisi dışarıdan karanlık görünür, gece yanan odada tavan ve duvar farklı parlar.

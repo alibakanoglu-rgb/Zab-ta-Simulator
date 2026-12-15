@@ -104,6 +104,7 @@ func update(h: float, elev: float, day: float) -> void:
 	w.env.tonemap_exposure = lerpf(1.25, 1.05, day)     # gece biraz açık: karanlıkta da şehir okunsun
 	w.env.adjustment_saturation = 1.08 + low * 0.12 - _night * 0.12
 	ULTRA.guncelle(w)                         # v462: iç mekânda SDFGI kapalı, Ultra'da SSR açık
+	preload("res://world3d/isik_dengesi3d.gd").uygula(w, day)   # v481 gündüz güneş/gölge dengesi (isik_dengesi3d.gd ENABLED)
 	_update_lamps()
 
 
