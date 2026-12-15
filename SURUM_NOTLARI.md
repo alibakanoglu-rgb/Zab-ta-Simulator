@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v472 — 15.12.2026 (test bekliyor)
+- Simitçi arabasında iki yeni seçenek: "Simit al, cebe koy" ve "Açma al, cebe koy". Hemen yemek zorunda değilsin; envantere girer (en çok 3 simit, 2 açma).
+- I envanterinde simit/açmayı sonra yiyebilir (enerji) ya da yakındaki birine verebilirsin; ikisinin de kendi teşekkür sözü var.
+- Cep doluysa para alınmaz, simitçi "önce onları ye" der.
+- Kapatma: `systems/envanter.gd` ENABLED = false (seçenekler de kaybolur).
+
 ## v471 — 15.12.2026 (test bekliyor)
 - Dolapdere'deki Panayia Evangelistria Kilisesi gerçek ölçüsüyle (29,5 x 17 m): yüksek kasnaklı kubbe, batı köşelerinde iki sivri külahlı çan kulesi, taş cephe.
 - Kalyoncukulluğu'ndaki Aya Konstantin ve Eleni Kilisesi: kubbeli, iki çan kuleli, yüksek duvarlı avlu içinde.

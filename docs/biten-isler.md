@@ -1,3 +1,4 @@
+- v472 (15.12): E6 simitçiden simit/açma envantere (simit_arabasi._cebe, envanter YIYECEK Simit/Açma).
 - v471 (15.12): Beyoğlu Rum kiliseleri Panayia İsodion (7181), Aya Konstantin ve Eleni (7182), Panayia Evangelistria (7183; 29.52x17.03 m).
 - v470 (14.12): Aya Triada (Taksim), Sent Antuan (İstiklal), Kumkapı Panayia Elpida kiliseleri; kilise3d can_cift/can_kubbe; mekân 7178-7180.
 - v469 (14.12): su2 uzun dalga alanı vn2 ile bükülür (pw; dama girişimi), h renk etkisi 0.95+0.25h; ultra3d SDFGI_ON=false (v466 Ali kartında gölge cepheler siyah).

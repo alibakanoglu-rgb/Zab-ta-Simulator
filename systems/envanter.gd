@@ -21,6 +21,8 @@ const YIYECEK: Dictionary = {
 	"Ayran": {"en": 6, "max": 3, "ver": "Ayran mı? Amirim sen adamın dilinden anlıyorsun."},       # v436 marketten
 	"Paketli kek": {"en": 8, "max": 3, "ver": "Kek! Çocuklara götürürüm, sağ ol."},
 	"Gofret": {"en": 5, "max": 4, "ver": "Gofret mi? Bizim zamanımızda bunun kuponu çıkardı!"},
+	"Simit": {"en": 4, "max": 3, "ver": "Simit mi? Çayı da sen mi ısmarlıyorsun amirim?"},          # v472 simitçiden
+	"Açma": {"en": 5, "max": 2, "ver": "Açma hâlâ sıcak, eline sağlık amirim."},
 }
 const TELSIZ: Array = [
 	"Merkez: \"Anlaşıldı. Bölgende sakinlik var, çayını iç, tamam.\"",

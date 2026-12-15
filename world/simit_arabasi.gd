@@ -256,6 +256,9 @@ func key_e() -> bool:
 		{"t": "Açma al (20 ₺) — enerji +5", "cb": _buy.bind(20, 5, "Açma sıcacık. Simitçi \"Yanına çay al, ben ararım çaycıyı\" dedi.")},
 		{"t": "Ruhsatına bak (zabıta)", "cb": _ruhsat.bind(_near_i)},
 	]
+	if main.get("envanter") != null and bool(main.envanter.ENABLED):      # v472 E6: sonraya sakla
+		opts.insert(2, {"t": "Simit al, cebe koy (15 ₺) — envantere", "cb": _cebe.bind(15, "Simit")})
+		opts.insert(3, {"t": "Açma al, cebe koy (20 ₺) — envantere", "cb": _cebe.bind(20, "Açma")})
 	main.menu.open("Simitçi arabası — Enerji: %d/100   Cüzdan: %s ₺" % [Game.energy, Game.fmt(Game.money)], opts)
 	return true
 
@@ -269,6 +272,20 @@ func _buy(price: int, en: int, msg: String) -> void:
 	Game.stat("simit")
 	Game.energy = mini(100, Game.energy + en)
 	main._on_toast(msg)
+
+
+# v472 E6: yemeden envantere koy (I ile ye ya da birine ver). Cep doluysa para alınmaz.
+func _cebe(price: int, ad: String) -> void:
+	if Game.money < price:
+		main._on_toast("Para yetmedi. Simitçi \"Yarın verirsin\" dedi; gururun izin vermedi.")
+		return
+	if not bool(main.envanter.ekle(ad, 1)):
+		main._on_toast("Cebin %s dolu. Simitçi: \"Amirim önce onları ye, bayatlamasın.\"" % ad.to_lower())
+		return
+	Game.money -= price
+	Game.stat("harcama", price)
+	Game.stat("simit")
+	main._on_toast("%s kâğıda sarıldı, cebe girdi. I ile ye ya da birine ver." % ad)
 
 
 func _ruhsat(i: int) -> void:
