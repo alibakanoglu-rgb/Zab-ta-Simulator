@@ -1,3 +1,4 @@
+- v482 (15.12): grafik — vitrin içi (city.gdshader vitrin_ic: 6 m dükkân iç mekân haritalama, market rafı/giyim/kafe/beyaz raf, tavan lamba paneli ışıması, alüminyum doğrama, cam spec).
 - v481 (15.12): grafik — gündüz ışık dengesi (world3d/isik_dengesi3d.gd: güneş x1.8, gök ışığı x0.52, pozlama 0.86, kontrast 1.12, gök tepesi koyu mavi; berrak_hava EGRI 1.8; meydan/rıhtım/Ege taşı albedo 0.50).
 - v480 (15.12): grafik — derin pencere (city.gdshader derin_cam: girinti ışını, doğrama, iç mekân haritalama oda + perde, cam spec 0.5/rough 0.06; buildings3d.build_tile UV = bina tohumu → pencere modülü ve cephe tonu; derin_pencere3d.gd).
 - v479 (15.12): grafik — gerçek haritada OSM binası başına tek kimlik (world3d/bina_kimlik3d.gd: tiles.png G bileşeni, kök karo; tip/kat/renk/taban/kapı kökten; parcels3d.anchor/kaide3d.base binaya; bina boyunca Chebyshev uzaklıklı kırma çatı + saçak; city.gdshader kiremit).

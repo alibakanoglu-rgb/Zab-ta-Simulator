@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v482 — 15.12.2026 (test bekliyor)
+- Dükkân camlarının ardında artık dükkânın içi görünüyor: raflı market (rengârenk paketler), askılı giyim, ahşap lambrili kafe ya da beyaz raflı eczane; arkada tezgâh.
+- Tavan lambaları gündüz de yanar; gece vitrin ışığı içerinin yüzeylerine göre parlar.
+- Vitrinler alüminyum doğramalı, cam gökyüzünü yansıtır. 120 m ötesinde eski düz vitrin çizilir.
+- Kapatma: `world3d/derin_pencere3d.gd` ENABLED = false (pencere ve vitrin birlikte kapanır).
+
 ## v481 — 15.12.2026 (test bekliyor)
 - Gündüz güneş daha güçlü, gök ışığı daha zayıf: güneşli cepheler sıcak ve parlak, gölgeler daha derin ve serin. Görüntü eskisi kadar düz ve soluk değil.
 - Gök tepesi daha koyu mavi; orta mesafedeki pus inceldi (şehrin kenarı yine göğe erir).

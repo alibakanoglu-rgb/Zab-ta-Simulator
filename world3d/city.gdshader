@@ -213,6 +213,67 @@ vec3 derin_cam(vec3 d, vec3 N, vec3 T, float u, float y, vec4 pk, vec4 oda, floa
 	return col * mix(1.0, 0.5, clamp(derinlik / D, 0.0, 1.0));
 }
 
+// v482 vitrin içi (iç mekân haritalama): camın ardında 6 m'lik dükkân. Işın arka duvar, yan duvar, tavan ya da döşemeye
+// çarpar; dükkân türüne göre raflı market (renkli paketler), giyim (askılı kıyafet), kafe (ahşap lambri, masa).
+// d görüş yönü, N duvar normali, T cephe ekseni, (u, y) cam noktası, oda (u0, u1, taban, tavan), t dükkân tohumu.
+// isik = 1: tavan lambası paneli (gündüz de yanar). Dönüş rgb < 0: ışın çok yatık.
+vec3 vitrin_ic(vec3 d, vec3 N, vec3 T, float u, float y, vec4 oda, float t, out float isik) {
+	isik = 0.0;
+	float dn = -dot(d, N);
+	if (dn < 0.04) {
+		return vec3(-1.0);
+	}
+	float du = dot(d, T);
+	float dv = d.y;
+	float D = 4.5 + 2.5 * t;
+	float sb = D / dn;
+	float su = abs(du) < 1.0e-4 ? 1.0e4 : (du > 0.0 ? (oda.y - u) / du : (oda.x - u) / du);
+	float sv = abs(dv) < 1.0e-4 ? 1.0e4 : (dv > 0.0 ? (oda.w - y) / dv : (oda.z - y) / dv);
+	float sh = min(sb, min(su, sv));
+	vec2 hp = vec2(u + du * sh, y + dv * sh);
+	float dz = dn * sh;
+	float hy = hp.y - oda.z;
+	vec3 col;
+	if (sh == sv && dv > 0.0) {
+		col = vec3(0.86, 0.86, 0.84);                                                   // asma tavan
+		if (fract(dz / 1.6) < 0.32 && abs(fract(hp.x / 1.5) - 0.5) < 0.22) {
+			col = vec3(1.0, 0.98, 0.94);
+			isik = 1.0;                                                                 // lamba paneli
+		}
+	} else if (sh == sv) {
+		float kr = step(0.5, fract((floor(hp.x / 0.6) + floor(dz / 0.6)) * 0.5));
+		col = t > 0.5 && t < 0.72 ? mix(vec3(0.42, 0.30, 0.2), vec3(0.36, 0.25, 0.17), kr) : mix(vec3(0.66, 0.64, 0.6), vec3(0.56, 0.55, 0.52), kr);
+	} else {
+		float al = sh == sb ? hp.x : dz;
+		col = vec3(0.86, 0.85, 0.81);
+		if (t < 0.5) {
+			if (t < 0.25 && hy > 0.2 && hy < 2.2) {
+				// market rafları: 45 cm raf, rengârenk paketler
+				float rf = fract(hy / 0.45);
+				if (rf < 0.09) {
+					col = vec3(0.6, 0.6, 0.62);
+				} else {
+					float pr = rnd(vec2(floor(al / 0.2), floor(hy / 0.45) + t * 53.0));
+					col = pr < 0.33 ? vec3(0.78, 0.22, 0.18) : (pr < 0.6 ? vec3(0.18, 0.42, 0.72) : (pr < 0.8 ? vec3(0.92, 0.78, 0.2) : vec3(0.9, 0.9, 0.86)));
+					col *= rf > 0.85 ? 0.6 : (0.8 + 0.2 * step(0.25, fract(al / 0.2)));
+				}
+			} else if (t >= 0.25 && hy > 0.7 && hy < 1.75) {
+				// giyim: askıda kıyafetler
+				float pr2 = rnd(vec2(floor(al / 0.09), t * 17.0));
+				col = mix(vec3(0.2, 0.22, 0.3), vec3(0.75, 0.62, 0.5), pr2) * (hy > 1.7 ? 0.5 : 1.0);
+			}
+		} else if (t < 0.72) {
+			col = hy < 1.1 ? vec3(0.40, 0.28, 0.18) : vec3(0.82, 0.72, 0.58);         // kafe: ahşap lambri, sıcak duvar
+		} else if (hy > 0.3 && hy < 2.0 && fract(hy / 0.5) < 0.08) {
+			col = vec3(0.7, 0.72, 0.74);                                                // beyaz raf (eczane, elektronik)
+		}
+		if (sh == sb && hy < 1.0 && abs(hp.x - (oda.x + oda.y) * 0.5) < 1.2) {
+			col = t > 0.5 && t < 0.72 ? vec3(0.30, 0.20, 0.13) : vec3(0.32, 0.33, 0.36);   // tezgâh
+		}
+	}
+	return col * mix(1.0, 0.72, clamp(dz / D, 0.0, 1.0));
+}
+
 void fragment() {
 	float agac_isik = 0.0;                                     // v465: tacın ışık geçirgenliği (BACKLIGHT)
 	vec3 c = COLOR.rgb;
@@ -341,6 +402,32 @@ void fragment() {
 				} else {
 					c = vec3(0.16, 0.21, 0.25);                                   // vitrin camı
 					em = night * 0.8 + 0.08;
+					if (bina_t && cam_d < 120.0) {
+						// v482 vitrin içi: alüminyum doğrama + camın ardında dükkân (vitrin_ic)
+						float gx0 = floor(along / 3.0) * 3.0 + (kesme ? 0.17 : 0.08) * 3.0;
+						float gx1 = floor(along / 3.0) * 3.0 + (kesme ? 0.83 : 0.92) * 3.0;
+						if (along - gx0 < 0.05 || gx1 - along < 0.05 || wpos.y < 0.55 || wpos.y > G - 0.75 || abs(along - (gx0 + gx1) * 0.5) < 0.025) {
+							c = vec3(0.24, 0.25, 0.27);                           // alüminyum doğrama
+							em = 0.0;
+							cam_tur = 4;
+						} else {
+							vec3 nw2 = normalize(wnrm);
+							vec3 tal2 = abs(wnrm.x) > 0.5 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+							vec3 gd2 = normalize(wpos + vec3(0.0, arazi_y, 0.0) - CAMERA_POSITION_WORLD);
+							float c6 = floor(along / 6.0) * 6.0;
+							float dt = rnd(vec2(cell + bs * 13.0, 2.9));
+							float lamba = 0.0;
+							vec3 vc = vitrin_ic(gd2, nw2, tal2, along, wpos.y, vec4(c6, c6 + 6.0, 0.0, G - 0.35), dt, lamba);
+							if (vc.r >= 0.0) {
+								c = vc * 0.78;
+								cam_tur = 0;
+								if (lamba > 0.5) {
+									em = max(em, 0.55);
+									emc = vec3(1.0, 0.97, 0.9);
+								}
+							}
+						}
+					}
 				}
 			} else if (kesme && rustik * kesme_tas * (1.0 - smoothstep(60.0, 140.0, cam_d)) > 0.01) {
 				// v355: kesme taş binanın zemin katı rustik bosajlı: 45 cm sıra, 1.1 m şaşırtmalı iri blok, derin V derz,
