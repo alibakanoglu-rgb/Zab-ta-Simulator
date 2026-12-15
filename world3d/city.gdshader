@@ -27,7 +27,8 @@ uniform vec3 agac_ton = vec3(0.4, 0.7, 0.25);
 uniform float agac_ton_k = 0.0;
 uniform float agac_seyrek = 0.0;
 uniform vec2 kesinti_c = vec2(0.0, 0.0);   // v245: elektrik kesintisi merkezi (elektrik_kesinti3d.gd)
-uniform float kesinti_r = 0.0;            // v245: >0 ise bu yarıçapta pencere/vitrin/lamba söner, birkaç pencerede mum kalır
+uniform float kesinti_r = 0.0;
+uniform float derin_pencere = 1.0;        // v480: 1 ise pencere girintisi + oda içi + doğrama + yansıyan cam (derin_pencere3d.gd)            // v245: >0 ise bu yarıçapta pencere/vitrin/lamba söner, birkaç pencerede mum kalır
 varying float agac_m;
 varying vec3 wpos;
 varying vec3 wnrm;
@@ -140,6 +141,78 @@ float win(float fx, float fy, vec4 b, float fr) {
 	return 2.0;
 }
 
+// v480 derin pencere: görüş ışını cephe girintisine (r m) iner; açıklığın dışına çıkarsa pervaz yüzüne çarpar
+// (tur 1 yan, 2 lento, 3 denizlik), içindeyse cam düzleminde doğramaya (tur 4) ya da camdan geçip odaya (tur 0).
+// Oda: iç mekân haritalama — ışın arka duvar, yan duvar, tavan ya da döşemeden hangisine önce çarpıyorsa o.
+// d: görüş yönü (dünya), N duvar normali (dışa), T cephe boyu ekseni; (u, y) cephe noktası; pk pencere açıklığı
+// (x0, x1, y0, y1) m; oda (u0, u1, v0, v1) m; r girinti; t oda tohumu. tur -1: ışın çok yatık (eski düz cam).
+vec3 derin_cam(vec3 d, vec3 N, vec3 T, float u, float y, vec4 pk, vec4 oda, float r, float t, vec3 dograma, out int tur, out vec2 gp) {
+	tur = -1;
+	gp = vec2(u, y);
+	float dn = -dot(d, N);
+	if (dn < 0.04) {
+		return vec3(0.0);
+	}
+	float du = dot(d, T);
+	float dv = d.y;
+	float ug = u + du / dn * r;
+	float vg = y + dv / dn * r;
+	gp = vec2(ug, vg);
+	if (ug < pk.x || ug > pk.y) {
+		tur = 1;
+		return vec3(0.0);
+	}
+	if (vg > pk.w) {
+		tur = 2;
+		return vec3(0.0);
+	}
+	if (vg < pk.z) {
+		tur = 3;
+		return vec3(0.0);
+	}
+	float fw = 0.055;
+	float mx = (pk.x + pk.y) * 0.5;
+	bool kasa = ug < pk.x + fw || ug > pk.y - fw || vg < pk.z + fw || vg > pk.w - fw;
+	bool kayit = (pk.y - pk.x > 0.95 && abs(ug - mx) < 0.032) || (t > 0.6 && abs(vg - mix(pk.z, pk.w, 0.74)) < 0.028);
+	if (kasa || kayit) {
+		tur = 4;
+		return dograma * (kasa && vg > pk.w - fw ? 0.8 : 1.0);
+	}
+	tur = 0;
+	float D = 3.4 + 1.2 * t;
+	float sb = D / dn;
+	float su = abs(du) < 1.0e-4 ? 1.0e4 : (du > 0.0 ? (oda.y - ug) / du : (oda.x - ug) / du);
+	float sv = abs(dv) < 1.0e-4 ? 1.0e4 : (dv > 0.0 ? (oda.w - vg) / dv : (oda.z - vg) / dv);
+	float sh = min(sb, min(su, sv));
+	vec2 hp = vec2(ug + du * sh, vg + dv * sh);
+	float derinlik = dn * sh;
+	vec3 ic = mix(vec3(0.80, 0.76, 0.68), vec3(0.68, 0.74, 0.76), step(0.55, t));
+	if (t > 0.86) {
+		ic = vec3(0.78, 0.68, 0.58);
+	}
+	vec3 col;
+	if (sh == sb) {
+		col = ic * 0.86;
+		float hx = (hp.x - oda.x) / max(oda.y - oda.x, 0.1);
+		float hy = hp.y - oda.z;
+		if (t < 0.45 && hy < 0.85 && hx > 0.15 && hx < 0.85) {
+			col = mix(vec3(0.30, 0.24, 0.20), vec3(0.42, 0.40, 0.44), step(0.22, t));   // kanepe / dolap
+		} else if (t > 0.5 && hy > 1.2 && hy < 1.9 && abs(hx - 0.5) < 0.18) {
+			col = vec3(0.30, 0.34, 0.40);                                                 // tablo
+		}
+	} else if (sh == su) {
+		col = ic * 0.72;
+		if (t > 0.7 && hp.y - oda.z < 2.0) {
+			col = vec3(0.36, 0.27, 0.19);                                                 // gardırop
+		}
+	} else if (dv > 0.0) {
+		col = vec3(0.86, 0.85, 0.82);                                                     // tavan
+	} else {
+		col = t > 0.5 ? vec3(0.40, 0.29, 0.19) : vec3(0.56, 0.54, 0.50);                  // parke / karo
+	}
+	return col * mix(1.0, 0.5, clamp(derinlik / D, 0.0, 1.0));
+}
+
 void fragment() {
 	float agac_isik = 0.0;                                     // v465: tacın ışık geçirgenliği (BACKLIGHT)
 	vec3 c = COLOR.rgb;
@@ -212,6 +285,30 @@ void fragment() {
 	else if (kind == 4) { G = 4.5; F = 3.6; }
 	else if (kind == 5) { G = -1.0; M = 3.0; wb = vec4(0.42, 0.58, 0.4, 0.62); }
 	if (moda) { M = 3.0; wb = vec4(0.12, 0.88, 0.3, 0.76); }                       // yatay geniş pencere
+	// v480: bina tohumu (buildings3d köşelere UV olarak yazar): pencere aralığı ve cephe tonu binaya göre değişir
+	bool bina_t = UV.y > 0.5 && derin_pencere > 0.5 && wall;
+	float bs = UV.x;
+	if (bina_t && !moda) {
+		if (kind == 0) {
+			if (bs < 0.34) { M = 2.0; wb = vec4(0.21, 0.79, 0.3, 0.82); }
+			else if (bs < 0.67) { M = 3.0; wb = vec4(0.27, 0.73, 0.28, 0.83); }
+		} else if (kind == 2 && bs > 0.5) {
+			M = 3.0;
+			wb = vec4(0.33, 0.67, 0.16, 0.82);                                          // taş apartman: yüksek, dar pencere
+		}
+		if ((kind == 0 || kind == 2) && !worn) {
+			float tn = fract(bs * 7.13);
+			vec3 ton = tn < 0.17 ? vec3(1.0, 0.95, 0.86) : (tn < 0.33 ? vec3(1.0, 0.89, 0.74) : (tn < 0.5 ? vec3(0.93, 0.94, 0.96)
+				: (tn < 0.67 ? vec3(1.0, 0.91, 0.88) : (tn < 0.83 ? vec3(1.0, 0.97, 0.83) : vec3(0.94, 0.98, 0.92)))));
+			c *= ton;
+		}
+	}
+	vec3 dograma = fract(bs * 3.71) < 0.6 ? vec3(0.9, 0.9, 0.88) : (fract(bs * 3.71) < 0.85 ? vec3(0.33, 0.22, 0.14) : vec3(0.22, 0.23, 0.25));
+	if (kind == 1) {
+		dograma = fract(bs * 3.71) < 0.5 ? vec3(0.88, 0.87, 0.82) : vec3(0.36, 0.24, 0.15);
+	}
+	int cam_tur = -2;
+	vec2 cam_gp = vec2(0.0);
 	float cell = floor(along / 6.0);
 	vec2 kb = vec2(0.0);                        // v218: kabartma eğimi (x: cephe boyunca +along, y: yukarı)
 	if (wall && wpos.y < G) {
@@ -419,9 +516,49 @@ void fragment() {
 			if (m > 0.5 && m < 1.5) {
 				c = mix(c, vec3(0.93, 0.92, 0.88), kind == 3 ? 0.2 : (worn ? 0.35 : (moda ? 0.9 : 0.65)));      // pervaz
 			} else if (m > 1.5 && m < 2.5) {
+				vec3 duvar_c = c;
 				c = vec3(0.22, 0.30, 0.38) + vec3(0.10) * (fy - wb.z);
 				if (fy > wb.w - 0.07) {
 					c *= 0.55;                                                    // girinti gölgesi
+				}
+				if (bina_t && cam_d < 150.0) {
+					// v480 derin pencere: girinti + doğrama + oda içi (derin_cam)
+					vec3 nw = normalize(wnrm);
+					vec3 tal = abs(wnrm.x) > 0.5 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+					float u0c = floor(along / M) * M;
+					float v0f = G + fl * F;
+					vec4 pk = vec4(u0c + wb.x * M, u0c + wb.y * M, v0f + wb.z * F, v0f + wb.w * F);
+					vec4 oda = vec4(u0c, u0c + M, v0f, v0f + F - 0.28);
+					float to = rnd(vec2(fl * 1.7 + bs * 31.0, floor(along / M) + bs * 17.0));
+					vec3 gd = normalize(wpos + vec3(0.0, arazi_y, 0.0) - CAMERA_POSITION_WORLD);
+					vec3 dc = derin_cam(gd, nw, tal, along, wpos.y, pk, oda, kind == 2 ? 0.26 : (kind == 1 ? 0.12 : 0.17), to, dograma, cam_tur, cam_gp);
+					if (cam_tur == 1) {
+						c = duvar_c * 0.8;                                        // yan pervaz yüzü
+						kb = vec2(cam_gp.x < pk.x ? 0.9 : -0.9, 0.0);
+					} else if (cam_tur == 2) {
+						c = duvar_c * 0.62;                                       // lento altı
+						kb = vec2(0.0, -0.9);
+					} else if (cam_tur == 3) {
+						c = mix(duvar_c, vec3(0.9, 0.89, 0.86), 0.5);             // denizlik
+						kb = vec2(0.0, 0.9);
+					} else if (cam_tur >= 0) {
+						kb = vec2(0.0);
+						c = dc;
+						if (cam_tur == 0) {
+							// perde: tül, yan perdeler ya da yarı inik stor; gündüz içerisi dışarıdan karanlık görünür
+							float pr = rnd(vec2(to * 13.0, fl + 0.37));
+							float sx2 = (cam_gp.x - pk.x) / max(pk.y - pk.x, 0.1);
+							float sy2 = (cam_gp.y - pk.z) / max(pk.w - pk.z, 0.1);
+							if (pr < 0.32) {
+								c = mix(c, vec3(0.86, 0.85, 0.8), 0.58 + 0.08 * sin(cam_gp.x * 40.0));
+							} else if (pr < 0.5 && (sx2 < 0.2 || sx2 > 0.8)) {
+								c = mix(vec3(0.55, 0.32, 0.26), vec3(0.42, 0.46, 0.36), step(0.4, fract(bs * 5.3))) * (0.85 + 0.15 * sin(cam_gp.x * 60.0));
+							} else if (pr < 0.6 && sy2 > 1.0 - fract(pr * 37.0) * 0.8) {
+								c = vec3(0.82, 0.78, 0.68) * (fract(cam_gp.y / 0.06) < 0.25 ? 0.88 : 1.0);
+							}
+							c *= 0.42;
+						}
+					}
 				}
 				if (saat < 0.0) {
 					if (wid > 0.55) {
@@ -456,6 +593,13 @@ void fragment() {
 				}
 			}
 		}
+	}
+	// v480: derin pencerede pervaz ve doğrama ışımaz; gece camın ardındaki oda yüzeyleri farklı parlar, cam gökyüzünü yansıtır
+	if (cam_tur >= 1) {
+		em = 0.0;
+	} else if (cam_tur == 0) {
+		em *= 0.45 + 1.1 * dot(c, vec3(0.3, 0.59, 0.11)) / 0.42;
+		rough = 0.06;
 	}
 	// H4 arnavut kaldırımı: yarım kaydırmalı sıralarda yuvarlak hatlı taşlar, koyu derz
 	if (kind == 10 && near_detail) {
@@ -579,6 +723,9 @@ void fragment() {
 		em = night * 2.5;                       // sokak lambası
 	}
 	float spec = 0.0;                           // v188: varsayılan 0 = eski specular_disabled görünümü
+	if (cam_tur == 0 || cam_tur == 4) {
+		spec = cam_tur == 0 ? 0.5 : 0.25;       // v480: cam gök ve karşı cepheyi yansıtır (Ultra'da SSR)
+	}
 	if (islak_parlak > 0.5 && kind == 4 && vert) {
 		spec = 0.32;                            // cam plaza: güneş ve gök yansır
 		rough = min(rough, 0.28);

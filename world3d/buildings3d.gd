@@ -360,9 +360,17 @@ func _rail(s2: SurfaceTool, s: int, u0: float, u1: float, d: float, y0: float, y
 # st = ana mesh (gölgeli), sd = ayrıntı mesh'i (150 m ötesinde çizilmez, gölgesiz)
 func build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:
 	var a0: int = _pc.ads.size()
+	var an: Vector2i = _pc.anchor(tx, ty)
+	var tohum: Vector2 = Vector2(city._hash(an.x * 3 + 17, an.y * 5 + 29), 1.0)   # v480: bina tohumu (derin pencere, cephe tonu)
+	st.set_uv(tohum)
+	if sd != st:
+		sd.set_uv(tohum)
 	_kb = KD.tile_begin(st, sd, tx, ty)             # v60: bütün karo tek tabanla kalkar (kaide3d)
 	_build_tile(st, sd, tx, ty)
 	KD.tile_end(st, sd, _pc.ads, a0, _kb)
+	st.set_uv(Vector2.ZERO)
+	if sd != st:
+		sd.set_uv(Vector2.ZERO)
 
 
 func _build_tile(st: SurfaceTool, sd: SurfaceTool, tx: int, ty: int) -> void:

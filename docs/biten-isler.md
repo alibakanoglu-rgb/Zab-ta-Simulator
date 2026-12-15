@@ -1,3 +1,4 @@
+- v480 (15.12): grafik — derin pencere (city.gdshader derin_cam: girinti ışını, doğrama, iç mekân haritalama oda + perde, cam spec 0.5/rough 0.06; buildings3d.build_tile UV = bina tohumu → pencere modülü ve cephe tonu; derin_pencere3d.gd).
 - v479 (15.12): grafik — gerçek haritada OSM binası başına tek kimlik (world3d/bina_kimlik3d.gd: tiles.png G bileşeni, kök karo; tip/kat/renk/taban/kapı kökten; parcels3d.anchor/kaide3d.base binaya; bina boyunca Chebyshev uzaklıklı kırma çatı + saçak; city.gdshader kiremit).
 - v478 (15.12): E2 mekân içi müşteri sohbetinde seçenek (systems/ic_sohbet_secim.gd; mekan_ici3d._sohbet; günlük fx Game.flags ics_<id>_<tur>).
 - v477 (15.12): gerçekçilik turu — kilise vitrayı (world3d/vitray.gdshader, kilise3d VITRAY rengi, cami_malzeme.mat_for; gece katsayısıyla yanar).

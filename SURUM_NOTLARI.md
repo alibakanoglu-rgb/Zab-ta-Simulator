@@ -2,6 +2,13 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v480 — 15.12.2026 (test bekliyor)
+- Pencereler artık cepheye boyanmış mavi dikdörtgen değil: duvarın içine girintili. Bakış açısına göre yan pervaz, lento altı ve denizlik görünür.
+- Camın ardında oda var: arka duvar, yan duvarlar, tavan, parke ya da karo; bazı odalarda kanepe, tablo, gardırop. Kimi pencerede tül, yan perde ya da yarı inik stor. Gündüz içerisi dışarıdan karanlık görünür, gece yanan odada tavan ve duvar farklı parlar.
+- Doğrama binaya göre beyaz PVC, ahşap ya da antrasit; cam gökyüzünü yansıtır (Ultra'da karşı cepheyi de).
+- Her binanın kendi pencere aralığı (1,5 / 2 / 3 m) ve cephe tonu var (krem, aşı boyası, açık gri, toz pembe, açık sarı, adaçayı). 150 m ötesinde eski düz pencere çizilir.
+- Kapatma: `world3d/derin_pencere3d.gd` ENABLED = false (v479 düz pencereler).
+
 ## v479 — 15.12.2026 (test bekliyor)
 - Gerçek İstanbul haritasında her bina artık tek parça: OSM'deki bir binanın bütün 6 m karoları aynı tipi, rengi, kat sayısını ve tabanı alır. Eskiden her karo ayrı bina gibi çiziliyordu; çatı çizgisi her 6 m'de kırılıyor, renkler yamalı görünüyordu ("piksel" görünümün asıl sebebi).
 - Kırma çatılı binalarda çatı bütün binayı tek parça örter (mahya, kırma, dere), saçak taşar, altı gölgeli, alın tahtası var. Eskiden her karoya ayrı küçük piramit oturuyordu.
