@@ -10,12 +10,14 @@ extends RefCounted
 # Kapatma: ENABLED = false → v478 (karo başına tip/kat/çatı, parcels3d ikili/üçlü parselleri).
 
 const ENABLED: bool = true
+const CATI_KATI: bool = true      # v483: düz çatılı apartmanların ~%45'inde geri çekilmiş çatı katı (false → v482)
 const BUILD_T: int = 3            # city3d.BUILD
 const KIRINTI_G: int = 1          # uret.py: izi olmayan bina karosu
 const MAX_KARO: int = 6000        # tek binada en fazla karo (güvenlik sınırı; en büyük bina ~1300)
 const EGIM: float = 0.42          # kırma çatı eğimi (≈ 23°)
 const TEPE_M: float = 4.2         # mahya en fazla bu kadar yükselir; geniş binada çatının üstü düzleşir
 const TILE: float = 6.0
+const GERI: float = 1.8           # v483 çatı katı: bina sınırından içeri çekilme (m)
 const NB: Array = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
 
 var city                          # city3d.gd
@@ -382,3 +384,32 @@ func cati_y(x: int, y: int, px: float, pz: float, h: float) -> float:
 	var wb: float = ((m.y - a.y) * (p.x - m.x) + (a.x - m.x) * (p.y - m.y)) / den
 	var wm: float = 1.0 - wa - wb
 	return h + wa * ha + wb * hb + wm * c[4]
+
+
+# v483 Çatı katı: düz çatılı apartmanın üstünde bina sınırından GERI m içeri çekilmiş bir kat (önünde teras).
+# Karonun payı: sınır kenarlarında içeri çekilmiş dikdörtgen; duvar yalnız sınır kenarlarında (komşu karo aynı binaysa
+# kat kesintisiz sürer). duvar rengi apartman alfasıyla gelir: pencereleri city.gdshader çizer.
+func cati_kati(st: SurfaceTool, x: int, y: int, taban: float, kat_h: float, duvar: Color, tavan: Color) -> void:
+	var r: int = kok(x, y)
+	var e: Array = [0.0, 0.0, 0.0, 0.0]
+	for s in 4:
+		var v: Vector2i = NB[s]
+		if not _ayni(x + v.x, y + v.y, r):
+			e[s] = GERI
+	var xa: float = float(x) * TILE + float(e[0])
+	var xb: float = float(x + 1) * TILE - float(e[1])
+	var za: float = float(y) * TILE + float(e[2])
+	var zb: float = float(y + 1) * TILE - float(e[3])
+	if xb - xa < 0.8 or zb - za < 0.8:
+		return
+	var yt: float = taban + kat_h
+	var yp: float = yt + 0.35
+	if float(e[0]) > 0.0:
+		_dortgen(st, Vector3(xa, taban, za), Vector3(xa, taban, zb), Vector3(xa, yp, zb), Vector3(xa, yp, za), Vector3.LEFT, duvar)
+	if float(e[1]) > 0.0:
+		_dortgen(st, Vector3(xb, taban, za), Vector3(xb, taban, zb), Vector3(xb, yp, zb), Vector3(xb, yp, za), Vector3.RIGHT, duvar)
+	if float(e[2]) > 0.0:
+		_dortgen(st, Vector3(xa, taban, za), Vector3(xb, taban, za), Vector3(xb, yp, za), Vector3(xa, yp, za), Vector3.FORWARD, duvar)
+	if float(e[3]) > 0.0:
+		_dortgen(st, Vector3(xa, taban, zb), Vector3(xb, taban, zb), Vector3(xb, yp, zb), Vector3(xa, yp, zb), Vector3.BACK, duvar)
+	_dortgen(st, Vector3(xa, yt, za), Vector3(xb, yt, za), Vector3(xb, yt, zb), Vector3(xa, yt, zb), Vector3.UP, tavan)

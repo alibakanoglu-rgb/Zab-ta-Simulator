@@ -278,6 +278,14 @@ func _dk(c: Color, f: float) -> Color:
 	return Color(c.r * f, c.g * f, c.b * f, c.a)
 
 
+# v483: düz çatılı apartmanın çatı katı var mı (binaya sabit; dev binada yok).
+func _cati_kati_var() -> bool:
+	if not BK.CATI_KATI:
+		return false
+	var kv: Vector2i = _bk.kok_v(_tx, _ty)
+	return _bk.boyut(_tx, _ty) <= 120 and city._hash(kv.x + 41, kv.y + 23) < 0.45
+
+
 # v479: binaya sabit kiremit tonu (eski/yeni kiremit, yosun): aynı binanın bütün karoları aynı rengi alır.
 func _kiremit(c: Color) -> Color:
 	var f: float = 0.84 + 0.24 * _ah
@@ -716,7 +724,9 @@ func _apt(st: SurfaceTool, sd: SurfaceTool, street: Array, gh: float, fh: float,
 	else:
 		_pc.top(st, h - 0.4, roof)
 		_parapet_back(st, street, h, wall)
-		if not _pc.on:
+		if _bk.on and n >= 3 and _cati_kati_var():
+			_bk.cati_kati(st, _tx, _ty, h - 0.4, 2.9, wall, _wa(roof, 1.0))   # v483 geri çekilmiş çatı katı + teras
+		elif not _pc.on:
 			_roof_items(st, sd, h - 0.4, wall, n >= 3)
 
 

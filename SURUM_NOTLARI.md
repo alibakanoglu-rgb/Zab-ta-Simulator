@@ -2,6 +2,12 @@
 
 En yeni sürüm en üstte. "test bekliyor" = kullanıcı henüz Godot'ta denemedi.
 
+## v483 — 15.12.2026 (test bekliyor)
+- Düz çatılı apartmanların yaklaşık yarısında geri çekilmiş bir çatı katı var: cepheden 1,8 m içeride, pencereli, önünde teras. Çatı silueti artık tek düze kutu değil.
+- Çatı katlı binada çatıda depo ve güneş paneli yok (teras temiz); kombi bacaları parapet kenarında kalır.
+- Riskler: çok girintili binada çatı katı parçalı görünebilir; kamera çarpışması çatı katını bilmiyor (havadan kamera içinden geçebilir).
+- Kapatma: `world3d/bina_kimlik3d.gd` CATI_KATI = false.
+
 ## v482 — 15.12.2026 (test bekliyor)
 - Dükkân camlarının ardında artık dükkânın içi görünüyor: raflı market (rengârenk paketler), askılı giyim, ahşap lambrili kafe ya da beyaz raflı eczane; arkada tezgâh.
 - Tavan lambaları gündüz de yanar; gece vitrin ışığı içerinin yüzeylerine göre parlar.
